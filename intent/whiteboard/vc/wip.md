@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: 301174e0-2250-4de5-9e32-7381abe29fc6
-heartbeat_at: 2026-11-27 09:49Z
+session_id: 22d14adb-b8eb-4a7e-be65-48ea0d18c89c
+heartbeat_at: 2026-11-29 15:06Z
 status: active
-focus: "2026-11-27 09:49Z by date -u. DOING: holding, not released, for devbin-vc's word. TODO: the Not Started threads wait on hv (intent st list --status tbc)."
+focus: "2026-11-29 15:06Z by date -u. DOING: holding for hv's word. TODO: the open issues wait on hv's go, as one batch for the next cut; the Not Started threads wait on hv."
 claims: []
 ---
 
