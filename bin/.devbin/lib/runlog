@@ -450,6 +450,10 @@ seal_signal() {
 note_invocation() {
   local log="$1" source="$2" a i=0
   shift 2
+  # The commit is read once, here, and kept in DEVBIN_RUN_COMMIT_OPEN, as
+  # open_run_log keeps DEVBIN_RUN_T0: run_gate's seal line names the commit
+  # from this same read, so the line and the log cannot disagree.
+  DEVBIN_RUN_COMMIT_OPEN="$(git_head_identity "${PROJECT_ROOT:-.}")"
   {
     printf '%sinvocation, one argument per line:\n' "$_DEVBIN_INVOKE_TAG"
     # WHICH MACHINE, written into the ARTEFACT and not only onto a terminal
@@ -477,7 +481,7 @@ note_invocation() {
     # a checkout. note_commit_close writes it again before the seal, and
     # seal_verdict remembers a green for a commit only when the two agree and
     # both are clean.
-    printf '%s  commit: %s\n' "$_DEVBIN_INVOKE_TAG" "$(git_head_identity "${PROJECT_ROOT:-.}")"
+    printf '%s  commit: %s\n' "$_DEVBIN_INVOKE_TAG" "$DEVBIN_RUN_COMMIT_OPEN"
     [ -z "$source" ] ||
       printf '%s  from: %s\n' "$_DEVBIN_INVOKE_TAG" "$source"
     # WHERE IT RAN, when that is not the project root (issue 0225): a cargo
@@ -506,11 +510,13 @@ note_invocation() {
 # commit holds. So the same identity is read again here, and seal_verdict takes
 # a green for a commit only when this line and the open one name it alike, both
 # clean. Tagged, as every line devbin writes into a log on every run is, so no
-# grammar can read it.
+# grammar can read it. The identity is kept in DEVBIN_RUN_COMMIT_CLOSE, as
+# note_invocation keeps the open one, for the seal line.
 note_commit_close() {
   local log="$1"
+  DEVBIN_RUN_COMMIT_CLOSE="$(git_head_identity "${PROJECT_ROOT:-.}")"
   [ -n "$log" ] || return 0
-  printf '%scommit at close: %s\n' "$_DEVBIN_INVOKE_TAG" "$(git_head_identity "${PROJECT_ROOT:-.}")" >>"$log" ||
+  printf '%scommit at close: %s\n' "$_DEVBIN_INVOKE_TAG" "$DEVBIN_RUN_COMMIT_CLOSE" >>"$log" ||
     warn "could not record the commit at close in $log -- no green of this run will be remembered"
   return 0
 }
@@ -529,6 +535,19 @@ note_end() {
   [ -n "$log" ] || return 0
   printf '%send: %s\n' "$_DEVBIN_INVOKE_TAG" "$(runlog_clock)" >>"$log" ||
     warn "could not record the end in $log -- the kept run will not say when it ended"
+  return 0
+}
+
+# note_seal <log> <seal> -- the seal line (seal_line, THE SEAL LINE below)
+# appended to <log> after the commit at close and before `end:` and the
+# referent, which stays last. Written by note_line, as run_gate_report writes
+# the console copy, so both copies carry the one tag: no grammar reads it, and
+# a reader finds both by one prefix. An empty <seal> writes nothing.
+note_seal() {
+  local log="$1"
+  [ -n "$log" ] && [ -n "${2:-}" ] || return 0
+  note_line "$_DEVBIN_SEAL_LABEL$2" >>"$log" ||
+    warn "could not record the seal line in $log -- the kept run will not carry its machine-read verdict"
   return 0
 }
 
@@ -1045,23 +1064,52 @@ grammar_for() {
 # A grammar with NO counter returns empty and is never promoted. That is the
 # safe direction: guessing "no countable output means nothing ran" would fail
 # every gate whose tool devbin has no reader for.
+#
+# THE SPLIT, FOR THE SEAL LINE (devbin-seal/1). Each counter has a second
+# output, which the awk variable `want` selects:
+# `log_awk "$(count_for <name>)" want=split <log>` prints one line,
+# `<executed> <passed> <failed> <skipped>`. The variable is an operand after
+# the program, which awk assigns before it reads <log>, so the program stays
+# log_awk's first argument, where a test's stand-in for a failing awk looks
+# for it (issue 0231). <executed> is the integer above,
+# from the same rules, and `null` is a field this counter cannot read, the
+# JSON word the seal line gives for it: never `-`, which is devbin's "no
+# default" sentinel in a config (is_no_default) and has its one home there. The
+# default output stays that one integer, because three users read it: tap_ran
+# in lib/bats-lanes, _dormancy_count in lib/cmd/dormancy, and the counter
+# tests. run_gate reads the split on every run, and its promotion reads the
+# first field, so ONE PROGRAM reads each tool's trailer for both: the counts
+# in a seal line can never come from a different reading than the promotion.
+# A counter of what its tool EXAMINED (credo, critic) gives `null` for the three
+# test fields; count_examines names those.
 
 # Elixir 1.20's ExUnit CLI formatter, which replaced "N tests, M failures".
 # Its forms: `Result: 13 passed, 9 excluded` and the failing `Result: 0/1
 # passed`. Excluded and skipped are NOT executed, so they are deliberately not
-# counted -- a fully-excluded run IS an empty run and should promote.
+# counted -- a fully-excluded run IS an empty run and should promote. The
+# split gives `S skipped` in its own field, the failures of `P/T passed` as
+# T less P, and an excluded test in no field, because it did not run.
 # shellcheck disable=SC2016
 _DEVBIN_COUNT_MIX='
 /^Result: / {
   seen = 1
   if (match($0, /[0-9]+\/[0-9]+ passed/)) {
-    s = substr($0, RSTART, RLENGTH); sub(/.*\//, "", s); sub(/ .*/, "", s); total += s + 0
+    s = substr($0, RSTART, RLENGTH); sub(/ .*/, "", s)
+    t = s; sub(/.*\//, "", t); p = s; sub(/\/.*/, "", p)
+    total += t + 0; passed += p + 0; failed += t - p
   } else if (match($0, /[0-9]+ passed/)) {
-    s = substr($0, RSTART, RLENGTH); sub(/ .*/, "", s); total += s + 0
+    s = substr($0, RSTART, RLENGTH); sub(/ .*/, "", s); total += s + 0; passed += s + 0
+  }
+  if (match($0, /[0-9]+ skipped/)) {
+    s = substr($0, RSTART, RLENGTH); sub(/ .*/, "", s); skipped += s + 0
   }
   next
 }
-END { if (seen) print total + 0 }
+END {
+  if (!seen) exit
+  if (want == "split") print total + 0, passed + 0, failed + 0, skipped + 0
+  else print total + 0
+}
 '
 
 # `intent critic` reports what it EXAMINED, and both of its green forms are
@@ -1103,21 +1151,32 @@ _DEVBIN_COUNT_CRITIC='
   }
   next
 }
-END { if (seen) print total + 0 }
+END {
+  if (!seen) exit
+  if (want == "split") print total + 0, "null", "null", "null"
+  else print total + 0
+}
 '
 
 # Summed across EVERY trailer, not inferred from a trailer being present: a
 # filter matching nothing still prints `test result: ok. 0 passed; 0 failed;
-# 41 filtered out`, which a presence check reads as a healthy run.
+# 41 filtered out`, which a presence check reads as a healthy run. The split
+# gives skipped as 0, because cargo has no skip of a test that ran: a test
+# marked #[ignore] did not run, as `measured` and `filtered out` did not, so
+# `N ignored` is in no field, beside them.
 # shellcheck disable=SC2016
 _DEVBIN_COUNT_CARGO='
 /^test result: / {
   seen = 1; p = 0; f = 0
   if (match($0, /[0-9]+ passed/)) { s = substr($0, RSTART, RLENGTH); sub(/ .*/, "", s); p = s + 0 }
   if (match($0, /[0-9]+ failed/)) { s = substr($0, RSTART, RLENGTH); sub(/ .*/, "", s); f = s + 0 }
-  total += p + f
+  total += p + f; passed += p; failed += f
 }
-END { if (seen) print total + 0 }
+END {
+  if (!seen) exit
+  if (want == "split") print total + 0, passed + 0, failed + 0, 0
+  else print total + 0
+}
 '
 
 # BOTH test systems count. Checking only XCTest's `Test Case ` was a live trap
@@ -1163,38 +1222,64 @@ END { if (seen) print total + 0 }
 #     seen: parallel XCTest writes `Test case '...' passed on '<clone>'`, with
 #     a lower-case `case`, so both spellings count. swift-testing's
 #     `recorded an issue` lines are not completions, and are not counted.
+#   - The split gives the completions that passed and those that failed. Its
+#     skipped field is `null`: an arm for XCTest's and swift-testing's skipped
+#     lines waits for a real log to measure it against.
 # shellcheck disable=SC2016
 _DEVBIN_COUNT_XCODEBUILD='
 { sub(/^'"$_DEVBIN_XC_ZWSP"'/, "") }
-/^Test (Case|case) .* passed/                   { total += 1; next }
-/^Test (Case|case) .* failed/                   { total += 1; next }
+/^Test (Case|case) .* passed/                   { total += 1; passed += 1; next }
+/^Test (Case|case) .* failed/                   { total += 1; failed += 1; next }
 /^[ \t]*Executed [0-9]+ test/                   { seen = 1; next }
 /^'"$_DEVBIN_XC_PASS"' Test run with /          { seen = 1; next }
 /^'"$_DEVBIN_XC_FAIL"' Test run with /          { seen = 1; next }
 /^'"$_DEVBIN_XC_FAIL"' Test .* recorded an issue/ { next }
-/^'"$_DEVBIN_XC_PASS"' Test /                   { total += 1; next }
-/^'"$_DEVBIN_XC_FAIL"' Test /                   { total += 1; next }
+/^'"$_DEVBIN_XC_PASS"' Test /                   { total += 1; passed += 1; next }
+/^'"$_DEVBIN_XC_FAIL"' Test /                   { total += 1; failed += 1; next }
 /^\*\* TEST (EXECUTE )?(SUCCEEDED|FAILED) \*\*/ { action = 1; next }
 /^The following build commands failed:/         { buildfailed = 1; next }
-END { if (seen || (action && !buildfailed)) print total + 0 }
+END {
+  if (!(seen || (action && !buildfailed))) exit
+  if (want == "split") print total + 0, passed + 0, failed + 0, "null"
+  else print total + 0
+}
 '
 
 # Credo reports what it examined rather than what it ran. Zero source files is
 # the same false green wearing static-analysis clothes.
 # shellcheck disable=SC2016
 _DEVBIN_COUNT_CREDO='
-/^Checking [0-9]+ source file/ { print $2 + 0; exit }
+/^Checking [0-9]+ source file/ {
+  if (want == "split") print $2 + 0, "null", "null", "null"
+  else print $2 + 0
+  exit
+}
 '
 
 # TAP results, which is what bats emits. The plan line is deliberately NOT the
 # count: `1..0` is a plan for nothing, and a plan is a promise rather than a
-# record.
+# record. An `ok` line with TAP's SKIP directive is executed, as every `ok`
+# line is, and the split gives it as skipped rather than passed. The directive
+# is a `#`, optional blanks, and `skip` in any case, with no word character
+# after it: `# skip why`, `# SKIP: why` and `# skip (why)` are skips, and a
+# description that holds `#skipped` is not. A description that holds
+# ` # skip ` still reads as a skip, because TAP gives no other way to tell the
+# two apart. Two patterns rather than one with `$` inside a group, which not
+# every awk reads as an anchor.
 # shellcheck disable=SC2016
 _DEVBIN_COUNT_SHELL='
 /^1\.\.[0-9]+/ { seen = 1; next }
-/^ok /         { total += 1; next }
-/^not ok /     { total += 1; next }
-END { if (seen) print total + 0 }
+/^ok /         {
+  total += 1
+  if ($0 ~ /#[ \t]*[Ss][Kk][Ii][Pp]$/ || $0 ~ /#[ \t]*[Ss][Kk][Ii][Pp][^A-Za-z0-9_]/) skipped += 1; else passed += 1
+  next
+}
+/^not ok /     { total += 1; failed += 1; next }
+END {
+  if (!seen) exit
+  if (want == "split") print total + 0, passed + 0, failed + 0, skipped + 0
+  else print total + 0
+}
 '
 
 # count_for <name> -- the named counter, or EMPTY when devbin cannot count this
@@ -1212,6 +1297,17 @@ count_for() {
     shell | bats) printf '%s' "$_DEVBIN_COUNT_SHELL" ;;
     critic) printf '%s' "$_DEVBIN_COUNT_CRITIC" ;;
     *) printf '' ;;
+  esac
+}
+
+# count_examines <name> -- true when the named counter counts what its tool
+# EXAMINED, files rather than tests run: credo and critic. A seal line gives
+# their first field as `examined`, and no test counts. Beside count_for, so the
+# names a counter answers to are read in one place.
+count_examines() {
+  case "$1" in
+    credo | critic) return 0 ;;
+    *) return 1 ;;
   esac
 }
 
@@ -1727,7 +1823,6 @@ print_run_verdict() {
 # means no ledger written, so a gate run directly is unaffected.
 record_seal() {
   local rc="$1" label="$2" errors="$3"
-  [ -n "${DEVBIN_SEAL_LEDGER:-}" ] || return 0
   # A ROW FROM ANOTHER RUN IS NOT WRITTEN (ported from a fix in one project's
   # vendored copy). run_all EXPORTS its ledger, so a nested devbin inherits
   # it: a witness run failing on purpose put its red row into the PARENT's
@@ -1740,14 +1835,259 @@ record_seal() {
   # A first cut keyed on the witness flag. The flag is inherited, so it also
   # emptied a witness `all`'s OWN ledger -- no FAILED seal lines and no
   # disagreement check, a false green. A ledger with no owner recorded -- one
-  # not set by run_all -- takes every row, as before.
-  if [ -n "${DEVBIN_SEAL_LEDGER_RUN:-}" ] && [ "$DEVBIN_SEAL_LEDGER_RUN" != "$(run_identity)" ]; then
-    return 0
-  fi
+  # not set by run_all -- takes every row, as before (seal_ledger_owned).
+  seal_ledger_owned || return 0
   [ -n "$errors" ] || return 0
   printf '%s\t%s\t%s\n' "$rc" "$label" "$(abs_path "$errors")" >>"$DEVBIN_SEAL_LEDGER" ||
     warn "could not record the seal for $label in the run ledger"
   return 0
+}
+
+# seal_ledger_owned -- true when the environment holds a seal ledger that this
+# run owns: DEVBIN_SEAL_LEDGER is set, and DEVBIN_SEAL_LEDGER_RUN names this run
+# (run_identity), or names no run, as a ledger that run_all did not make does
+# not. THE ONE READING of whose ledger it is: record_seal writes a row only to
+# such a ledger, and run_gate leaves a verdict it refuses to the `all` that owns
+# one.
+seal_ledger_owned() {
+  [ -n "${DEVBIN_SEAL_LEDGER:-}" ] || return 1
+  [ -z "${DEVBIN_SEAL_LEDGER_RUN:-}" ] || [ "$DEVBIN_SEAL_LEDGER_RUN" = "$(run_identity)" ]
+}
+
+# ============================================================================
+# THE SEAL LINE -- devbin-seal/1
+# ============================================================================
+#
+# One line of JSON that says what a gate's seal says, for a machine that runs
+# devbin's verbs and must not parse devbin's console, or read its kept files,
+# to learn a gate's verdict and its counts. run_gate writes it twice, behind
+# the tag, as `devbin| seal: devbin-seal/1 {...}`: into the .out log after the
+# commit at close (note_seal), and as the last line of the gate's report on
+# stdout, from a top-level gate only (run_gate_report). A verb that runs
+# several gates prints one line for each, so a reader scans all of stdout.
+#
+# THE FIELDS, IN THIS ORDER, EACH IN A CLOSED SET:
+#
+#   verdict          "green" or "red": run_gate's, after the promotion; or
+#                    "refused" on the console, where the seal does not back
+#                    the return code (seal_refuses)
+#   exit             the tool's own exit code; null when a signal ended the run
+#   grammar          the declared grammar's name
+#   gate             the suffix that names the gate's files
+#   counts           null, or exactly {passed, failed, skipped}, each a
+#                    non-negative integer, or null for a field its counter
+#                    cannot read, and each field null when the counter failed
+#                    or its split is not four fields; null when the counter
+#                    found no trailer, when it counts what was examined, and
+#                    when the grammar has no counter. So a gate whose count
+#                    failed reads apart from a gate that counts no tests.
+#   examined         what credo or critic examined, an integer; null otherwise
+#   commit           git_head_identity at the open, from note_invocation's read
+#   commit_at_close  git_head_identity at the close, from note_commit_close's
+#   log, errors      the kept pair, relative to PROJECT_ROOT; null at --no-out
+#
+# A promoted run reads exit 0 and verdict red. A refused line has null counts
+# and examined, and its exit is still the tool's own. A count and exit have at
+# most 15 digits, below 2^53, so a reader that parses a JSON number as a
+# double reads each one exactly. A value outside its set is given as null,
+# with a warning, so the line holds no absolute path, no host name, and no
+# account name, and no value in it needs a JSON escape. seal_values checks
+# each value once, and seal_line builds the line for a verdict from them, so a
+# gate whose console copy says refused warns once for both copies.
+#
+# THE BOUND: the whole line, its tag and its LF included, is at most
+# _DEVBIN_SEAL_BOUND bytes, so that the console copy fits one write to a pipe
+# that POSIX lets no other writer split: _POSIX_PIPE_BUF, the least PIPE_BUF a
+# system can have, is 512 bytes, and macOS's PIPE_BUF is 512. A longer line
+# gives gate as null first (log's own name names the gate), then errors, then
+# log, each with a warning. With each other value at the limit of its set, the
+# line with those three null is 473 bytes, so it fits; a line that is still
+# longer says so.
+#
+# A new field may come within devbin-seal/1, because a reader ignores a field
+# it does not know. A change of a field's type or meaning is devbin-seal/2.
+_DEVBIN_SEAL_VERSION='devbin-seal/1'
+_DEVBIN_SEAL_LABEL='seal: '
+_DEVBIN_SEAL_BOUND=512
+
+# _seal_json_text <name> <value> <ere> -- <value> as a JSON string when the
+# extended regex <ere> matches it whole; null when it is empty; null with a
+# warning when it is outside its set. No caller's pattern allows a quote, a
+# backslash, or a control byte, so no value needs an escape.
+_seal_json_text() {
+  if [ -z "$2" ]; then
+    printf 'null'
+  elif [[ $2 =~ $3 ]]; then
+    printf '"%s"' "$2"
+  else
+    warn "the seal line gives $1 as null: '$2' is outside its set"
+    printf 'null'
+  fi
+}
+
+# _seal_json_count <name> <value> -- <value> as a JSON integer of at most 15
+# digits, with no sign and no leading zero; null when it is empty or `null`, a
+# field its counter cannot read; null with a warning when it is anything else.
+_seal_json_count() {
+  local count='^(0|[1-9][0-9]{0,14})$'
+  case "$2" in
+    "" | null) printf 'null' ;;
+    *)
+      if [[ $2 =~ $count ]]; then
+        printf '%s' "$2"
+      else
+        warn "the seal line gives $1 as null: '$2' is not a count of at most 15 digits"
+        printf 'null'
+      fi
+      ;;
+  esac
+}
+
+# _seal_json_commit <name> <identity> -- git_head_identity's form as a JSON
+# string: a whole commit name, by is_commit_sha's full form (lib/helpers, the
+# one sha check, issue 0079), with " +dirty" or " +unreadable" after it, or
+# "unknown". Null when it is empty; null with a warning when it is outside
+# that set.
+_seal_json_commit() {
+  local sha="$2"
+  case "$sha" in
+    *" +dirty") sha="${sha%" +dirty"}" ;;
+    *" +unreadable") sha="${sha%" +unreadable"}" ;;
+  esac
+  if [ -z "$2" ]; then
+    printf 'null'
+  elif [ "$2" = unknown ] || is_commit_sha "$sha" full; then
+    printf '"%s"' "$2"
+  else
+    warn "the seal line gives $1 as null: '$2' is outside its set"
+    printf 'null'
+  fi
+}
+
+# _seal_json_path <name> <path> -- <path> relative to PROJECT_ROOT, as a JSON
+# string. An absolute path loses the root's prefix; a relative one is relative
+# to the root already, as abs_path reads it. Null when it is empty, as a
+# --no-out gate's pair is; null with a warning when it is outside the root,
+# holds a `..`, or holds a byte outside [A-Za-z0-9._/-].
+_seal_json_path() {
+  local p="$2" root="${PROJECT_ROOT:-}"
+  case "$p" in
+    "")
+      printf 'null'
+      return 0
+      ;;
+    /*)
+      if [ -z "$root" ] || [ "${p#"$root"/}" = "$p" ]; then
+        warn "the seal line gives $1 as null: '$2' is not under PROJECT_ROOT"
+        printf 'null'
+        return 0
+      fi
+      p="${p#"$root"/}"
+      ;;
+  esac
+  case "$p" in
+    *..*)
+      warn "the seal line gives $1 as null: '$2' holds .."
+      printf 'null'
+      ;;
+    *) _seal_json_text "$1" "$p" '^[A-Za-z0-9._-][A-Za-z0-9._/-]*$' ;;
+  esac
+}
+
+# _seal_json <verdict> <exit> <grammar> <gate> <counts> <examined> <commit>
+#   <commit_at_close> <log> <errors> -- the line's text from values already in
+#   JSON: THE ONE PLACE THE FIELDS' ORDER IS WRITTEN.
+_seal_json() {
+  printf '%s {"verdict":"%s","exit":%s,"grammar":%s,"gate":%s,"counts":%s,"examined":%s,"commit":%s,"commit_at_close":%s,"log":%s,"errors":%s}' \
+    "$_DEVBIN_SEAL_VERSION" "$@"
+}
+
+# seal_values <array> <exit> <grammar> <gate> <split> <commit>
+#   <commit_at_close> <log> <errors> -- each field of a seal line but its
+#   verdict, checked once against its set and given as its JSON value, into
+#   the named array in the fields' order: exit, grammar, gate, counts,
+#   examined, commit, commit_at_close, log, errors. <exit> is the tool's own,
+#   empty when a signal ended the run; <split> the counter's split output (THE
+#   COUNT GRAMMARS), empty when there is none; <log> and <errors> the kept
+#   pair, empty at --no-out. The split is read by its shape, never by the
+#   caller's IFS, and one that is not four fields gives each count as null, as
+#   a counter that failed does. A warning on stderr for each value it gives as
+#   null. Under LC_ALL=C, so each pattern's ranges are bytes.
+seal_values() {
+  local -n _sv_out="$1"
+  local LC_ALL=C
+  local _sv_grammar="$3" _sv_split="$5"
+  local _sv_word='^[A-Za-z0-9._-]{1,64}$'
+  local _sv_shape='^([0-9]+|null) ([0-9]+|null) ([0-9]+|null) ([0-9]+|null)$'
+  local _sv_counts=null _sv_examined=null _sv_e="" _sv_p="" _sv_f="" _sv_s=""
+  if [ -n "$_sv_split" ]; then
+    if [[ $_sv_split =~ $_sv_shape ]]; then
+      _sv_e="${BASH_REMATCH[1]}" _sv_p="${BASH_REMATCH[2]}" _sv_f="${BASH_REMATCH[3]}" _sv_s="${BASH_REMATCH[4]}"
+    else
+      warn "the seal line gives each count as null: the split '$_sv_split' is not four fields"
+    fi
+    if count_examines "$_sv_grammar"; then
+      _sv_examined="$(_seal_json_count examined "$_sv_e")"
+    else
+      _sv_counts="{\"passed\":$(_seal_json_count passed "$_sv_p"),\"failed\":$(_seal_json_count failed "$_sv_f"),\"skipped\":$(_seal_json_count skipped "$_sv_s")}"
+    fi
+  fi
+  _sv_out=(
+    "$(_seal_json_count exit "$2")"
+    "$(_seal_json_text grammar "$_sv_grammar" "$_sv_word")"
+    "$(_seal_json_text gate "$4" "$_sv_word")"
+    "$_sv_counts"
+    "$_sv_examined"
+    "$(_seal_json_commit commit "$6")"
+    "$(_seal_json_commit commit_at_close "$7")"
+    "$(_seal_json_path log "$8")"
+    "$(_seal_json_path errors "$9")"
+  )
+}
+
+# _seal_line_bytes <text> -- the bytes the seal line of <text> takes, its tag
+# and its LF included, as THE BOUND counts them. Under seal_line's LC_ALL=C,
+# so a length is a count of bytes.
+_seal_line_bytes() {
+  printf '%s' $((${#_DEVBIN_INVOKE_TAG} + ${#_DEVBIN_SEAL_LABEL} + ${#1} + 1))
+}
+
+# seal_line <verdict> <exit> <grammar> <gate> <counts> <examined> <commit>
+#   <commit_at_close> <log> <errors> -- the seal line's text, `devbin-seal/1
+#   {...}`, without its tag, for <verdict> (green, red, or refused: run_gate
+#   says which), from the values seal_values gave, in its order. A refused
+#   line carries no counts and no examined. A line longer than the bound gives
+#   gate as null, then errors, then log, each with a warning (THE BOUND), and
+#   one still longer says so. Pure, but for those warnings on stderr. Under
+#   LC_ALL=C, so a length is a count of bytes.
+seal_line() {
+  local LC_ALL=C
+  local verdict="$1" j_exit="$2" j_grammar="$3" j_gate="$4" counts="$5" examined="$6"
+  local j_commit="$7" j_close="$8" j_log="$9" j_errors="${10}" text drop
+  [ "$verdict" != refused ] || counts=null examined=null
+  for drop in none gate errors log; do
+    case "$drop" in
+      gate) [ "$j_gate" = null ] || { j_gate=null && warn "the seal line gives gate as null: the line is longer than $_DEVBIN_SEAL_BOUND bytes"; } ;;
+      errors) [ "$j_errors" = null ] || { j_errors=null && warn "the seal line gives errors as null: the line is longer than $_DEVBIN_SEAL_BOUND bytes"; } ;;
+      log) [ "$j_log" = null ] || { j_log=null && warn "the seal line gives log as null: the line is longer than $_DEVBIN_SEAL_BOUND bytes"; } ;;
+    esac
+    text="$(_seal_json "$verdict" "$j_exit" "$j_grammar" "$j_gate" "$counts" "$examined" "$j_commit" "$j_close" "$j_log" "$j_errors")"
+    [ "$(_seal_line_bytes "$text")" -gt "$_DEVBIN_SEAL_BOUND" ] || break
+  done
+  [ "$(_seal_line_bytes "$text")" -le "$_DEVBIN_SEAL_BOUND" ] ||
+    warn "the seal line is longer than $_DEVBIN_SEAL_BOUND bytes with gate, errors, and log null, so a reader may refuse it"
+  printf '%s' "$text"
+}
+
+# seal_refuses <rc> <errors> -- true when a gate's console copy must say
+# refused: the return code and the seal disagree (seal_disagreement_reason,
+# the one home of that rule), or the run claims green and its kept seal is
+# absent, which every reader downstream takes for a gate that never ran
+# (write_errors_file could not make its directory again). A --no-out gate
+# keeps no seal, so it never refuses.
+seal_refuses() {
+  [ -z "$(seal_disagreement_reason "$1" "$2")" ] || return 0
+  [ "$1" = 0 ] && [ -n "$2" ] && [ "$(seal_state "$2")" = absent ]
 }
 
 # seal_failures <ledger> -- the formatted block naming each FAILED gate's seal.
@@ -2152,9 +2492,11 @@ option_seal_from() {
 #      What the command itself wrote to DEVBIN_GATE_PROGRESS is added after
 #      it, the command's own words, never the heartbeat's guess.
 #
-# It carries no trap: a trap here would displace the caller's, which is the same
-# rule that makes run_gate save and restore errexit rather than forcing it. The
-# loop watches its parent instead and exits when the parent goes away.
+# It sets no trap in its caller's shell: a trap there would displace the
+# caller's, which is the same rule that makes run_gate save and restore errexit
+# rather than forcing it. The loop watches its parent instead and exits when the
+# parent goes away. Its one trap is the beat's own, inside its subshell, which
+# no caller shares (below).
 gate_heartbeat_start() {
   local log="$1" label="$2" progress="${3:-}" tty=0 interval="${DEVBIN_HEARTBEAT_SECS:-30}" parent=$$
   _GATE_HEARTBEAT_PID=""
@@ -2188,6 +2530,17 @@ gate_heartbeat_start() {
     hb_since="$hb_start"
     hb_last=0
     [ -r "$log" ] && hb_last="$(wc -c <"$log" 2>/dev/null || printf 0)"
+    # THE SLEEP ENDS WITH THE BEAT (issue I18714e5). Stopping the beat sends
+    # this subshell TERM, and a sleep it ran in the foreground held that TERM
+    # until it ended, then ran on to the end of its interval with init as its
+    # parent and the tree as its working directory, which a check for a run's
+    # leftover processes reads as the run's. So the sleep runs in the
+    # background and the beat waits for it: a trapped signal ends the wait at
+    # once, and the trap ends the sleep and waits for it before the beat ends.
+    # TERM alone, the stop's signal: a signal to the whole group, eg a HUP,
+    # reaches the sleep itself, as it did before.
+    hb_sleep=""
+    trap 'kill "$hb_sleep" 2>/dev/null; wait "$hb_sleep" 2>/dev/null; exit 0' TERM
     while :; do
       # A sleep that refuses the interval ends the beat, silently, as the match
       # above does for a malformed one. The match reads how a value is written,
@@ -2195,13 +2548,18 @@ gate_heartbeat_start() {
       # Unchecked, a refusal let the loop spin, its complaint and a beat on
       # every pass.
       #
-      # THE SLEEP HOLDS NONE OF THE GATE'S OUTPUT (issue 0346). Stopping the
-      # beat ends this subshell, not the sleep it is in, which runs on to the
-      # end of its interval. Holding the gate's stdout and stderr, it kept a
-      # caller that captures the gate's output waiting out that interval after
-      # the gate had ended: a cut's bounded steps were held for 30s. So the
-      # sleep writes to neither.
-      sleep "$interval" >/dev/null 2>&1 || exit 0
+      # THE SLEEP HOLDS NONE OF THE GATE'S OUTPUT (issue 0346). A sleep that
+      # outlived the beat ran on to the end of its interval, and holding the
+      # gate's stdout and stderr, it kept a caller that captures the gate's
+      # output waiting out that interval after the gate had ended: a cut's
+      # bounded steps were held for 30s. So the sleep writes to neither.
+      #
+      # Its pid is cleared once the wait has reaped it, so the trap never sends
+      # TERM to a pid that another process may have taken since.
+      sleep "$interval" >/dev/null 2>&1 &
+      hb_sleep=$!
+      wait "$hb_sleep" || exit 0
+      hb_sleep=""
       kill -0 "$parent" 2>/dev/null || exit 0
       hb_now="${EPOCHREALTIME//[!0-9]/}"
       hb_size=0
@@ -2252,15 +2610,29 @@ fmt_duration() {
 }
 
 # run_gate_report <purge> <out-dir> <suffix> <log> <rc> <keep-log> <errors>
-# <label> -- run_gate's report once the seal is written, in its order: the old
-# runs purged where <purge> is 1, the verdict line, and the ledger row. THE ONE
-# STATEMENT of that order, which run_gate runs in its own shell, or in a
-# subshell for a run a signal ended (issue 0360). It sets nothing a caller
-# reads.
+# <label> [seal] -- run_gate's report once the seal is written, in its order:
+# the old runs purged where <purge> is 1, the verdict line, the ledger row, and
+# the seal line (THE SEAL LINE), last. THE ONE STATEMENT of that order, which
+# run_gate runs in its own shell, or in a subshell for a run a signal ended
+# (issue 0360). It sets nothing a caller reads.
+#
+# THE SEAL LINE COMES FROM A TOP-LEVEL GATE ONLY. A gate whose command runs
+# devbin again has its child's stdout in its own log, as the child wrote it
+# (issue 0046), so a child's line on the console would sit in its parent's
+# log. run_gate puts DEVBIN_GATE_PARENT in its command's environment alone; a
+# gate that finds it keeps its line in its own .out (note_seal), and prints
+# none here. A child that reaches a log another way still carries the tag,
+# which _seal_failure_blocks drops before any grammar reads that log.
+#
+# So a top-level gate prints exactly one seal line, and a reader that does not
+# know how many gates a verb runs can still trust that a gate it saw no line
+# for had none. A gate with no trustworthy verdict says so in its line
+# (run_gate: verdict refused), never by leaving it out.
 run_gate_report() {
   [ "$1" != 1 ] || purge_run_logs "$2" "$3" "$4"
   print_run_verdict "$5" "$6" "$4" "$7"
   record_seal "$5" "$8" "$7"
+  [ -z "${9:-}" ] || [ -n "${DEVBIN_GATE_PARENT:-}" ] || note_line "$_DEVBIN_SEAL_LABEL$9"
 }
 
 # THE SIGNAL HANDLING OF A GATED RUN, as functions (issue 0359): run_gate
@@ -2303,7 +2675,8 @@ run_gate() {
   local label="" suffix="" grammar=generic out_dir="tmp/gate" source=""
   local keep_log=1 purge=0 purge_only=0 want_color=auto allow_empty=0
   local rc=0 counter="" executed=0 count_rc=0 count_why=""
-  local -a rcs=()
+  local code="" split="" seal="" seal_log="" verdict="" refused=0
+  local -a rcs=() seal_v=()
 
   while [ $# -gt 0 ]; do
     case "$1" in
@@ -2381,6 +2754,11 @@ run_gate() {
   # appends rather than truncates. open_run_log has just created the log
   # exclusively (or as a fresh mktemp), so appending to it starts from empty --
   # `tee -a` and `tee` differ here only in whether this record survives.
+  #
+  # The two commits the seal line names come from note_invocation's read and
+  # note_commit_close's (THE SEAL LINE). Cleared first, so no gate's line can
+  # name a commit an earlier gate of this shell read.
+  DEVBIN_RUN_COMMIT_OPEN="" DEVBIN_RUN_COMMIT_CLOSE=""
   note_invocation "$log" "$source" "$@"
 
   # errexit is suspended around the pipeline so a red gate reaches the sealing
@@ -2469,8 +2847,18 @@ run_gate() {
   # and the progress file left. Ignored, the write fails and the run goes on to
   # the close. The caller's own SIGPIPE is put back with the rest
   # (traps_restore, below).
+  #
+  # A GATE INSIDE THIS ONE KNOWS IT IS, as DEVBIN_GATE_PARENT (this gate's
+  # label), for this command alone, as DEVBIN_GATE_LOG is: a nested gate keeps
+  # its seal line in its own .out and prints none, so this log, which takes the
+  # child's stdout, holds no child's seal line (run_gate_report). Never set in
+  # this shell, so the next gate of a synthesised `all` is a top-level one.
+  # DEVBIN_IN_GATE cannot serve: bin/devbin drops it as it starts (issue 0158),
+  # and this marker must reach a devbin that the command starts. It reaches
+  # every process below the command, so a program that runs devbin to read
+  # its seal line starts devbin without it (lib/pages/test.md).
   trap '' PIPE
-  { trap - PIPE; DEVBIN_GATE_LOG="$log" DEVBIN_GATE_PROGRESS="$progress" gate_exec "$@"; } 2>&1 | { trap - PIPE; tee -a "$log"; }
+  { trap - PIPE; DEVBIN_GATE_LOG="$log" DEVBIN_GATE_PROGRESS="$progress" DEVBIN_GATE_PARENT="$label" gate_exec "$@"; } 2>&1 | { trap - PIPE; tee -a "$log"; }
   # PIPESTATUS IS READ BEFORE THE BEAT IS STOPPED, and the order is load-bearing:
   # `kill` and `wait` both set $?, and PIPESTATUS is clobbered by the next
   # command to run. Stopping first would hand the gate the heartbeat's verdict.
@@ -2478,6 +2866,9 @@ run_gate() {
   gate_heartbeat_stop
   [ -z "$progress" ] || rm -f "$progress"
   rc="${rcs[0]}"
+  # The tool's own exit, for the seal line, before a signal or the promotion
+  # moves rc. A run a signal ended has none (below).
+  code="$rc"
   # A RUN A SIGNAL ENDED IS RED, whatever its command's own exit: it did not
   # finish. The signal ended this run's own tee too, so its exit says nothing
   # of a write that failed, and the sentence below says why the log stops
@@ -2491,6 +2882,7 @@ run_gate() {
     closed="$(gate_signal_close "$caught" "${label:-$suffix}")"
     rc="${closed%%$'\t'*}"
     said="${closed#*$'\t'}"
+    code=""
   else
     warn_if_tee_failed "${rcs[1]:-0}" "$log"
   fi
@@ -2504,7 +2896,16 @@ run_gate() {
   # extraction grammar finds nothing on a run the tool called green, so
   # write_errors_file falls to its log tail -- which the reason lands in, last.
   # A terminal is not an artifact.
+  #
+  # THE SPLIT IS READ ON EVERY RUN, a red one's too, for the counts its seal
+  # line carries (THE SEAL LINE): ONE READ of the log, and its first field is
+  # the executed count this promotion has always read. A counter that fails
+  # gives each count as null; on a red run that, and its warning, are all it
+  # does, because the run is red already.
   counter="$(count_for "$grammar")"
+  if [ -n "$counter" ]; then
+    split="$(log_awk "$counter" want=split "$log" 2>/dev/null)" || count_rc=$?
+  fi
   if [ "$rc" -eq 0 ] && [ -n "$counter" ]; then
     # EMPTY means the counter found no trailer, so this was not a counted run --
     # `check compile` declares the mix grammar without ever being a test run.
@@ -2520,9 +2921,9 @@ run_gate() {
     # count devbin could not read. The reason carries awk's own first line,
     # read by running the counter once more for its stderr alone, so a
     # passing count costs one read of the log.
-    executed="$(log_awk "$counter" "$log" 2>/dev/null)" || count_rc=$?
+    executed="${split%% *}"
     if [ "$count_rc" -ne 0 ]; then
-      count_why="$(log_awk "$counter" "$log" 2>&1 >/dev/null)" || true
+      count_why="$(log_awk "$counter" want=split "$log" 2>&1 >/dev/null)" || true
       count_why="${count_why%%$'\n'*}"
       note_promotion "$log" "${label:-$suffix}" \
         "the executed-test count could not be read (awk exited $count_rc on $log${count_why:+: $count_why}), so nothing says a test ran"
@@ -2541,19 +2942,52 @@ run_gate() {
         rc=1
       fi
     fi
+  elif [ "$count_rc" -ne 0 ]; then
+    # A red run's counter that failed: the promotion, which names the failure
+    # on a run its tool called green, does not run here, so this says why the
+    # seal line gives each count as null.
+    warn "the seal line gives each count as null: awk exited $count_rc on $log"
   fi
+  # A split that failed is no reading, so none of what it printed reaches the
+  # seal line: each count is null, which a reader takes for a gate that counts
+  # tests and could not be read, where null counts are a gate that counts none.
+  [ "$count_rc" -eq 0 ] || split='null null null null'
 
   # BEFORE THE SEAL, deliberately, and that ordering IS the fix for issue 0046.
   # write_errors_file is about to read this log; everything printed after this
   # point goes to a terminal or to a parent's tee and never to this run's own
   # kept artefact. The commit at close goes first, so the referent stays last.
+  #
+  # The seal line goes after the commit at close, from this run's own values,
+  # with no new read of the log (THE SEAL LINE). A --no-out gate keeps no
+  # pair, so its line names none: its errors is empty already, and its log is
+  # a spool nobody keeps.
   [ -z "$said" ] || note_signal "$log" "$said"
   note_commit_close "$log"
+  [ "$keep_log" != 1 ] || seal_log="$log"
+  seal_values seal_v "$code" "$grammar" "$suffix" "$split" "$DEVBIN_RUN_COMMIT_OPEN" "$DEVBIN_RUN_COMMIT_CLOSE" "$seal_log" "$errors"
+  verdict=red
+  [ "$rc" != 0 ] || verdict=green
+  seal="$(seal_line "$verdict" "${seal_v[@]}")"
+  note_seal "$log" "$seal"
   note_end "$log"
   note_referent "$log"
 
   write_errors_file "$rc" "$log" "$errors" "$(grammar_for "$grammar")"
   [ -z "$said" ] || seal_signal "$errors" "$said"
+
+  # THE CONSOLE COPY SAYS REFUSED WHERE THE SEAL DOES NOT BACK THE RETURN
+  # CODE. The .out copy above was written before the seal, from the return
+  # code; when the seal could not be written green (an unwritable seal, a
+  # vanished directory), it keeps a failure or the in-flight marker, or it is
+  # not there, and a console line saying green would be the false green this
+  # file exists to refuse. So the console copy, the one a reader takes, says
+  # refused, with no counts, from the same values. In this case only, the two
+  # copies differ, and the console's rules.
+  if seal_refuses "$rc" "$errors"; then
+    seal="$(seal_line refused "${seal_v[@]}")"
+    refused=1
+  fi
 
   # A RUN A SIGNAL ENDED REPORTS FROM A SUBSHELL (issue 0360). The signal can
   # have taken the readers of both streams, and each write to them then fails:
@@ -2563,15 +2997,25 @@ run_gate() {
   # subshell the failed writes and their bytes end with it, SIGPIPE ignored
   # there as here. Nothing the report does is read back by this shell.
   if [ -n "$caught" ]; then
-    (run_gate_report "$purge" "$out_dir" "$suffix" "$log" "$rc" "$keep_log" "$errors" "$label")
+    (run_gate_report "$purge" "$out_dir" "$suffix" "$log" "$rc" "$keep_log" "$errors" "$label" "$seal")
   else
-    run_gate_report "$purge" "$out_dir" "$suffix" "$log" "$rc" "$keep_log" "$errors" "$label"
+    run_gate_report "$purge" "$out_dir" "$suffix" "$log" "$rc" "$keep_log" "$errors" "$label" "$seal"
   fi
   # The caller's handlers back as they were saved, with no default between: a
   # signal the caller handled takes its handler back, and only one it did not
   # goes back to the default. Then the signal this run caught is sent to this
   # process again (above).
   traps_restore "$traps_were" INT TERM HUP PIPE
+  # A VERDICT DEVBIN REFUSES IS NO PASS (issue I23f3790). Its return code was
+  # the tool's 0, and a reader of the exit alone, eg CI or
+  # `bin/devbin test x && deploy`, took the run as green although devbin
+  # refused its verdict. Inside an `all` that owns
+  # the seal ledger (seal_ledger_owned), the return stays the tool's: the
+  # summary refuses the gate once, under REFUSING A VERDICT, and never under
+  # FAILED, and `all` exits 1. Anywhere else nothing later refuses it, so the
+  # gate returns 1. A run that a signal ended is red already, so its verdict is
+  # never refused.
+  [ "$refused" = 0 ] || seal_ledger_owned || rc=1
   [ "$errexit_was_on" = 0 ] || set -e
   [ -z "$caught" ] || kill -s "$caught" "$BASHPID"
   return "$rc"

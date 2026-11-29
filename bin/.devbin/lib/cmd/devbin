@@ -21,7 +21,7 @@ set -euo pipefail
 cd "${PROJECT_ROOT:?}" || die "cannot enter $PROJECT_ROOT"
 
 usage() {
-  printf 'usage: %s devbin [templates|--version]\n' "${DEVBIN_INVOKE:-bin/devbin}"
+  printf 'usage: %s devbin [templates|bash|--version]\n' "${DEVBIN_INVOKE:-bin/devbin}"
 }
 
 # The vendored runtime's own version: stamped into the manifest at install.
@@ -204,13 +204,13 @@ show_overview() {
   printf "answers as '%s'.\n\n" "${DEVBIN_NAME:-devbin}"
   printf 'The seam:\n'
   if [ -n "$vendored" ]; then
-    printf "  bin/devbin, %s/   devbin's -- replaced wholesale by upgrade\n" "$(lib_rel)"
+    printf "  bin/devbin, %s/     devbin's -- replaced wholesale by upgrade\n" "$(lib_rel)"
   else
     # The checkout has no vendored copy to replace: lib/ IS the source, and
     # upgrade here replaces the machine install instead.
-    printf "  bin/devbin, %s/               devbin's source -- this tree; nothing vendored\n" "$(lib_rel)"
+    printf "  bin/devbin, %s/                 devbin's source -- this tree; nothing vendored\n" "$(lib_rel)"
   fi
-  printf '  config.yaml, cmd/, help/       yours -- never written by install or upgrade\n\n'
+  printf '  config.yaml, cmd/, help/, howto/ yours -- never written by install or upgrade\n\n'
   printf 'The framework surface here: %s install | upgrade | vendor | doctor | new | shell-init\n' "${DEVBIN_INVOKE:-bin/devbin}"
   printf 'Reference config, every key annotated: %s/config.reference.yaml\n' "$(lib_rel)"
   printf 'Scaffold templates: %s devbin templates\n' "${DEVBIN_INVOKE:-bin/devbin}"
@@ -233,6 +233,9 @@ case "${1:-}" in
     exit 0
     ;;
   templates) show_templates ;;
+  # `bash` is in the usage line, and bin/devbin answers it before the floor's
+  # check, so no case here: the form with any other word after it is a usage
+  # error, below, as an unknown form is.
   --version | -v | version) show_version ;;
   *)
     usage >&2

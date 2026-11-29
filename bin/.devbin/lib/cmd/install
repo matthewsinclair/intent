@@ -320,8 +320,9 @@ main() {
 
   # --- the dirty gate ---------------------------------------------------------
   #
-  # WHOLE TREE, not just the vendored set. The manifest's claim is "these bytes
-  # are commit X", and that is only true when nothing in the tree is uncommitted.
+  # DEVBIN'S HALF, the runtime set the install ships (tree_dirty_paths). The
+  # manifest's claim is "these bytes are commit X", and that is true when
+  # nothing in the half is uncommitted, whatever the rest of the checkout holds.
   #
   # NO --force. This gate is the entire reason the install tree exists: an
   # install cut from a dirty checkout launders the same bytes through one more
@@ -355,7 +356,9 @@ main() {
 
   # A HOMEBREW KEG IS HOMEBREW'S TO REPLACE (issue 0195), and that comes first:
   # neither `upgrade` nor `--force`, the remedies below, may write into one.
-  install_managed_refusal "$dstroot" || return 1
+  # The formula's own publish, --managed-by brew, writes the fresh keg Homebrew
+  # builds, which has no manifest until it does.
+  install_managed_refusal "$dstroot" "$managed" || return 1
 
   # AN EXISTING INSTALL IS REPLACED ONLY WITH --force, in both modes, and in
   # PUBLISH that is the one re-publish route (docs/dev-opt-brew.md, T2; issue
@@ -377,6 +380,14 @@ main() {
     warn "  to re-vendor the runtime:   $DEVBIN_INVOKE install --into $dstroot --force"
     warn "  to update it in place:      cd $dstroot && bin/devbin upgrade"
     return 1
+  fi
+
+  # A PREFIX THAT HOLDS ANYTHING ELSE IS REFUSED (docs/dev-opt-brew.md, T2), in
+  # the words a tool's publish uses: a path that is no directory, and a
+  # directory that holds files and no manifest of devbin's, which the publish
+  # would write among. The blocks above handle a prefix that holds devbin.
+  if [ "$mode" = publish ]; then
+    publish_prefix_refusal "$dstroot" "$DEVBIN_SELF" "$DEVBIN_MANIFEST_REL"
   fi
 
   # A project that already has a config has already declared who it is, and that
@@ -482,7 +493,7 @@ main() {
   # never a cwd" therefore needs no check of its own and has no flag that turns
   # it off, which is the only kind of rule this project trusts.
   if [ "$mode" = publish ]; then
-    printf '  omitted    the project half (no config.yaml, cmd/ or help/)\n'
+    printf '  omitted    the project half (no config.yaml, cmd/, help/ or howto/)\n'
     printf '             -- which is what makes this an install and not a project\n'
   else
     # Created, never populated: an empty cmd/ is the invitation, and anything

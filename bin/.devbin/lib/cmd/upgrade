@@ -27,8 +27,8 @@ usage: $DEVBIN_INVOKE upgrade [--from <dir>] [--force]
   --force        overwrite vendored files that were edited in place, and, in
                  an install with no manifest, replace every one unchecked
 
-Replaces bin/devbin and bin/.devbin/lib/. Never touches config.yaml, cmd/ or
-help/ -- those are yours.
+Replaces bin/devbin and bin/.devbin/lib/. Never touches config.yaml, cmd/, help/
+or howto/ -- those are yours.
 
 Brings this project's vendored runtime forward. In devbin's own source tree it
 is refused: a checkout publishes its opt install with \`install\`, and

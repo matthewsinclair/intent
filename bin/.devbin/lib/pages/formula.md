@@ -50,7 +50,7 @@ It is opt-in: absent until a project asks for it with `commands.formula.enabled:
                       script that puts the formula's bash first on PATH;
                       default false, a link
 
-The keg's manifest, under libexec, is the tool's own, `install.manifest`, or `.<name>-install` where it is not declared, and the keg's executables are the tool's link set, `install.links`, each at `bin/<name>` in the tree.
+The keg's manifest, under libexec, is the tool's own, `install.manifest`, or `.<name>-install` where it is not declared, and devbin's is `bin/.devbin/manifest.sha256`. The keg's executables are the tool's link set, `install.links`, each at `bin/<name>` in the tree.
 
 A key the mode does not read is refused rather than ignored.
 

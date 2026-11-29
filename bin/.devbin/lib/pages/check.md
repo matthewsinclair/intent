@@ -26,6 +26,8 @@ A sealed gate writes `tmp/check/<stamp>.<SUFFIX>.out` under the project root, wi
 
 The `.errors` file starts as an in-flight marker and is sealed when the run ends, so it is EMPTY exactly when a completed run was green: a killed run keeps the marker, and a failed run always leaves its failures or its log tail. Each gate prints `verdict: <path>` naming its own seal, and `LATEST_<SUFFIX>.out` and `.errors` follow the newest run. `--purge` after the option deletes that gate's older runs, keeping the newest five, or `RUNLOG_KEEP_RUNS` of them.
 
+Each gate also prints a seal line last, `devbin| seal: devbin-seal/1 {...}`, for a program to read: its verdict, its counts, and its pair. `bin/devbin help test` gives its fields.
+
 ## all
 
 `bin/devbin check all` runs every active option not marked `in_all: false`, those named in config first and then the rest in the order above, and does not stop at the first breach. It ends with a count of the options that ran, were inactive here and were skipped, then `FAILED:` naming each failed option and its seal, or `all check options passed`. The summary is a convenience; the seals are the record. It exits non-zero if any option failed, and refuses a verdict if no option ran.

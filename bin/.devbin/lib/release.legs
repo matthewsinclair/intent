@@ -11,6 +11,7 @@
 #   release_leg_start <root> <host> <project> <sha> [<tag>] [<bound>]
 #                                                    R, and the previous release's tag, onto the host, and its gates started there
 #   release_leg_read <root> <host> <project> <sha>   the leg's word on R, read from its copied pair
+#   release_leg_token_make                           the token this process's starts hold a host's lock under
 #
 # Reach, start and read each print ONE line, `<word><TAB><detail>`, and
 # return 0 when they answered. The words are the seal's and ci-state's: green,
@@ -21,7 +22,9 @@
 # that is no host alias is absent at reach too, so pre-flight never starts it;
 # start and read run only for a host reach read as reached, and call such a
 # name unknown, a call that cannot be made. release.legs' value rule (lib/config)
-# refuses it before any cut, through the same test, is_host_alias.
+# refuses it before any cut, through the same test, is_host_alias. failed also
+# answers a start that the host's lock refused, which ran no gate there and
+# changed nothing a run there reads (THE LEG-START LOCK, below).
 #
 # THE LIBRARY NEVER READS CONFIG, as lib/release.steps does not: the loop reads
 # release.legs and the project's name and passes each in.
@@ -31,7 +34,8 @@
 # file's recipe, never config: the bare repo work/<project>-leg.git under its
 # home, the gates' own cache work/<project>-leg.cache beside it, held to the
 # bound each start is handed, and emptied on a disk with less than that free
-# (gate_cache_bound), and each run's worktree
+# (gate_cache_bound), the project's leg-start lock work/<project>-leg.lock
+# beside it, and each run's worktree
 # work/<project>-leg-<sha12>, with its log, its
 # gates' TMPDIR and, once its gates have ended, their exit status. The
 # runner installs and adjusts nothing there: the host carries what the
@@ -93,6 +97,50 @@
 # loop's deadline turns a lasting one into a timeout. No ssh call waits past
 # RELEASE_LEG_CONNECT_TIMEOUT to connect, so an unreachable host costs a poll
 # seconds, not minutes.
+#
+# THE LEG-START LOCK (ST7c3a851 WP-b4ff). A start tidies the host for its
+# project before its own run: its sweep clears ended runs at other commits and
+# gone runs at any, and deletes the leg refs no run holds. A second start of
+# the same project on the same host could do that under a first one's run: read
+# it as gone between its worktree add and its runner's launch, delete its ref
+# before its worktree add, or clear it once it has ended, before its own cut
+# reads it. So each start takes the project's lock on the host first, the
+# directory work/<project>-leg.lock, made by mkdir, which is atomic on every
+# leg host's file system, and holds it until its run is cleared. Its file
+# `holder` names the holder in key=value lines, read line by line and never
+# sourced: the project, the commit, the machine and tree the start came from,
+# the starting process and when it started, when the lock was taken by the
+# host's clock, the token, and, once its runner is launched, its worktree.
+#
+# THE TOKEN is the starting process's (release_leg_token_make), one for every
+# start it makes. Each half that changes the host (the sweep, the start and the
+# clear) first checks that the lock is held under its token, and refuses if
+# not, so a start whose lock was broken between its ssh steps changes nothing.
+# A process holds the lock again under its own token, so its second start on
+# one host is never refused by its first.
+#
+# A HELD LOCK REFUSES, AT ONCE: a start that finds it held by a live holder
+# takes nothing, sweeps nothing, sends nothing, and answers failed, naming the
+# holder and what ends it, so the cut stops red and a rehearsal exits 1. It
+# never queues: the booking of each run keeps starts apart, and the lock is
+# what holds when the booking does not. A holder is live while its runner is
+# alive, and, before its runner is launched or after its run has ended, while
+# the process that started it is alive on the machine the lock names, read by
+# its pid and its start time. A holder found gone is stale: the start breaks
+# the lock, warns once naming the holder, and goes on, and its sweep finishes
+# the holder's run as it finishes any. A holder on another machine cannot be
+# tested from here, so it is live, and only its refusal prints the step that
+# removes the lock by hand. A lock is never broken on a guess. At the holder's
+# own commit the start joins the holder's run, as it always has, but only once
+# the holder's starter is gone, since two readers of one run would each clear
+# it.
+#
+# THE LOCK IS FREED by the read that clears its run, and by a start that makes
+# no run, before it answers. A start whose ssh fails after the take cannot free
+# it: it names that start's process, and is stale once that process ends. A
+# sweep that finishes a broken holder's run leaves the lock alone, since the
+# start that broke it holds it. The lock is the project's on the host: other
+# projects' runs and the host's load stay outside it.
 
 [ -n "${_DEVBIN_RELEASE_LEGS_LOADED:-}" ] && return 0
 if ! declare -F warn >/dev/null || ! declare -F seal_verdict >/dev/null; then
@@ -123,9 +171,11 @@ RELEASE_LEG_SSH_OPTS=(-o BatchMode=yes -o "ConnectTimeout=$RELEASE_LEG_CONNECT_T
 # gates_cache_dir (lib/cmd/release) applies to this machine's cache and
 # _release_leg_remote_start to a host's; _release_leg_run_state, the one test
 # of whether a run is going, which the start's bound, its sweep of ended runs
-# and the probe each read; and _release_leg_gone_note, the line a gone run's
-# log is given before it goes back.
-RELEASE_LEG_REMOTE_SHARED=(gate_cache_bound _release_leg_run_state _release_leg_gone_note)
+# and the probe each read; _release_leg_gone_note, the line a gone run's log
+# is given before it goes back; _release_leg_lock_held_by, the one test of
+# whose the host's lock is; and _release_leg_lock_write, the one writer of its
+# holder file.
+RELEASE_LEG_REMOTE_SHARED=(gate_cache_bound _release_leg_run_state _release_leg_gone_note _release_leg_lock_held_by _release_leg_lock_write)
 
 # release_leg_dir <root> <host> -- where <host>'s pairs come back to: one
 # directory per host under the release's run logs, so every pair in it names
@@ -172,10 +222,18 @@ _release_leg_names_problem() {
 # own logs are R's runtime's, under tmp/release in its worktree, which these
 # name as written, since only this file's functions travel.
 
-# _release_leg_remote_init <project> -- the bare repo work/<project>-leg.git,
-# made when missing; one line, `ready<TAB><path>` or `refused<TAB><why>`.
+# _release_leg_remote_init <project> <token> -- the bare repo
+# work/<project>-leg.git, made when missing, then the project's lock on the
+# host taken under <token> with the start's record, RELEASE_LEG_DATA, which
+# must name that token. The repo first, since whenever a lock is held its
+# run's worktree hangs off that repo, so making it changes nothing a run reads.
+# One answer: `taken<TAB><path>` once the lock is taken now; `ready<TAB><path>`
+# when it is held under <token> already; `held<TAB><state>` and then the holder file's
+# lines, when another start holds it, <state> the word _release_leg_run_state
+# gives for the worktree the holder names, or `none` before its runner is
+# launched; or `refused<TAB><why>`. A held or refused answer takes nothing.
 _release_leg_remote_init() {
-  local repo="$HOME/work/$1-leg.git" err
+  local repo="$HOME/work/$1-leg.git" lock="$HOME/work/$1-leg.lock" err rec="" line wt="" state=none
   if [ ! -d "$repo" ]; then
     if ! err="$(mkdir -p "$HOME/work" 2>&1)"; then
       printf 'refused\t%s/work could not be made: %s\n' "$HOME" "${err%%$'\n'*}"
@@ -186,7 +244,116 @@ _release_leg_remote_init() {
       return 0
     fi
   fi
-  printf 'ready\t%s\n' "$repo"
+  case $'\n'"$RELEASE_LEG_DATA"$'\n' in
+    *$'\n'"token=$2"$'\n'*) ;;
+    *)
+      printf 'refused\tthe start sent no record naming its token, so the lock %s was not taken\n' "$lock"
+      return 0
+      ;;
+  esac
+  if mkdir "$lock" 2>/dev/null; then
+    if ! err="$(_release_leg_lock_write "$lock" 2>&1)"; then
+      rm -rf "$lock" 2>/dev/null || :
+      printf 'refused\tthe lock %s could not be written: %s\n' "$lock" "${err%%$'\n'*}"
+      return 0
+    fi
+    printf 'taken\t%s\n' "$repo"
+    return 0
+  fi
+  if [ ! -d "$lock" ]; then
+    printf 'refused\tthe lock %s could not be made\n' "$lock"
+    return 0
+  fi
+  if _release_leg_lock_held_by "$1" "$2"; then
+    printf 'ready\t%s\n' "$repo"
+    return 0
+  fi
+  rec="$(cat "$lock/holder" 2>/dev/null)" || rec=""
+  while IFS= read -r line; do
+    case "$line" in worktree=*) wt="${line#worktree=}" ;; esac
+  done <<<"$rec"
+  [ -z "$wt" ] || state="$(_release_leg_run_state "$wt")"
+  printf 'held\t%s\n%s\n' "$state" "$rec"
+}
+
+# _release_leg_lock_held_by <project> <token> -- 0 when the host's lock for
+# <project> is held under <token>: a line of its holder file is `token=<token>`.
+# THE ONE TEST of whose the lock is, which each half that changes the host asks
+# first, the take asks for a start that holds it already, and the break asks
+# of the holder it was handed.
+_release_leg_lock_held_by() {
+  local f="$HOME/work/$1-leg.lock/holder" line
+  [ -f "$f" ] || return 1
+  while IFS= read -r line || [ -n "$line" ]; do
+    [ "$line" != "token=$2" ] || return 0
+  done <"$f"
+  return 1
+}
+
+# _release_leg_lock_write <lock> -- the holder file of the lock <lock>: the
+# start's record, RELEASE_LEG_DATA, and the time the lock is taken, by this
+# host's clock. One write, with no rename: a reader that comes between its
+# open and its write finds no token, cannot test the holder, and refuses, so a
+# lock is never broken on a half-written record.
+_release_leg_lock_write() {
+  printf '%s\ntaken=%s\n' "$RELEASE_LEG_DATA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >"$1/holder"
+}
+
+# _release_leg_remote_lock_break <project> <its token> <token> -- the host's
+# lock for <project>, held under <its token> by a holder the start found gone,
+# taken under <token> with the start's record, RELEASE_LEG_DATA. One breaker at
+# a time: each first makes <lock>/breaking, by mkdir, which only one can make,
+# and the one that makes it writes its record only while the holder is still
+# <its token>, then removes it. One answer: `taken`; `lost` when another
+# breaker holds the break, or the holder is no longer <its token>, so the start
+# reads the lock again; `gone` when no lock is there, so the start takes one
+# afresh; or `refused<TAB><why>`.
+_release_leg_remote_lock_break() {
+  local lock="$HOME/work/$1-leg.lock" err
+  case $'\n'"$RELEASE_LEG_DATA"$'\n' in
+    *$'\n'"token=$3"$'\n'*) ;;
+    *)
+      printf 'refused\tthe start sent no record naming its token, so the lock %s was not broken\n' "$lock"
+      return 0
+      ;;
+  esac
+  if [ ! -d "$lock" ]; then
+    printf 'gone\n'
+    return 0
+  fi
+  if ! mkdir "$lock/breaking" 2>/dev/null; then
+    printf 'lost\n'
+    return 0
+  fi
+  if ! _release_leg_lock_held_by "$1" "$2"; then
+    rmdir "$lock/breaking" 2>/dev/null || :
+    printf 'lost\n'
+    return 0
+  fi
+  if ! err="$(_release_leg_lock_write "$lock" 2>&1)"; then
+    rmdir "$lock/breaking" 2>/dev/null || :
+    printf 'refused\tthe lock %s could not be written: %s\n' "$lock" "${err%%$'\n'*}"
+    return 0
+  fi
+  rmdir "$lock/breaking" 2>/dev/null || :
+  printf 'taken\n'
+}
+
+# _release_leg_remote_unlock <project> <token> -- the host's lock for <project>
+# removed, only while it is held under <token>. One answer: `freed`; `kept`
+# when it is not held under <token>, so nothing of another holder's is taken;
+# or `refused<TAB><why>`.
+_release_leg_remote_unlock() {
+  local lock="$HOME/work/$1-leg.lock" err
+  if ! _release_leg_lock_held_by "$1" "$2"; then
+    printf 'kept\n'
+    return 0
+  fi
+  if ! err="$(rm -rf "$lock" 2>&1)"; then
+    printf 'refused\tthe lock %s could not be removed: %s\n' "$lock" "${err%%$'\n'*}"
+    return 0
+  fi
+  printf 'freed\n'
 }
 
 # gate_cache_bound <dir> <bound> -- the gates' cache at <dir> held to <bound>,
@@ -309,10 +476,13 @@ _release_leg_gone_note() {
     "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >>"$log" 2>/dev/null || :
 }
 
-# _release_leg_remote_start <project> <sha> [<bound>] -- a worktree of the
-# bare repo at <sha>, and the project's gates started in it, detached, their
+# _release_leg_remote_start <project> <sha> <token> <keep> [<bound>] -- a worktree of
+# the bare repo at <sha>, and the project's gates started in it, detached, their
 # output in the worktree's log and their exit status written beside it when
-# they end; one line, `started<TAB><detail>` or `refused<TAB><why>`. A worktree
+# they end; one line, `started<TAB><detail>`, `refused<TAB><why>`, or
+# `locked<TAB><why>` when the host's lock is not held under <token>, which
+# changes nothing. The worktree goes into the lock's holder file once the
+# runner is launched, so a later start can read the holder's run. A worktree
 # already there is a run already started, whose seal is the record. A status
 # an earlier run at <sha> left beside a worktree since removed is removed
 # first, since it would read as this run's end; and a worktree made here that
@@ -356,13 +526,19 @@ _release_leg_gone_note() {
 # nothing. The log is the copy that comes back, and the status is written
 # last, so no read copies a log still being written.
 _release_leg_remote_start() {
-  local project="$1" sha="$2" bound="${3:-}" repo wt log tmp gcache t err why="" other cline script
+  local project="$1" sha="$2" token="$3" keep="${4:-no}" bound="${5:-}" repo wt log tmp gcache holder t err why="" other cline script
   repo="$HOME/work/$project-leg.git"
   wt="$HOME/work/$project-leg-${sha:0:12}"
   log="$wt.log"
   tmp="$wt.tmp"
   gcache="$HOME/work/$project-leg.cache"
+  holder="$HOME/work/$project-leg.lock/holder"
+  if ! _release_leg_lock_held_by "$project" "$token"; then
+    printf 'locked\tthe lock of %s on this host is not held under this start'"'"'s token, so nothing was started\n' "$project"
+    return 0
+  fi
   if [ -e "$wt" ]; then
+    grep -qxF -- "worktree=$wt" "$holder" 2>/dev/null || printf 'worktree=%s\n' "$wt" >>"$holder" 2>/dev/null || :
     printf 'started\ta run at %s was started there before, and its seal is the record\n' "${sha:0:12}"
     return 0
   fi
@@ -442,26 +618,36 @@ fi
 printf "%s\n" "$s" >"$1.rc.part" && mv -f "$1.rc.part" "$1.rc"'
   set -- bash -c "$script" release-leg "$wt"
   # The run's own TMPDIR and the project's gate cache, exported in this shell,
-  # which ends once the gates start.
-  export TMPDIR="$tmp" DEVBIN_GATE_CACHE="$gcache"
+  # which ends once the gates start. THE RUN'S MODE GOES IN ITS ENVIRONMENT TOO
+  # (issue I2d204af), never as an argument, since _release_leg_run_state finds
+  # the runner by how its arguments end: DEVBIN_RELEASE_GATES_KEEP_GOING, 1 when
+  # <keep> is yes, and DEVBIN_RELEASE_GATES_ONLY, the lines of release.gates the
+  # start sent in RELEASE_LEG_DATA, one a line, each set on every start, empty
+  # when not asked, so the host's own startup never chooses a mode.
+  export TMPDIR="$tmp" DEVBIN_GATE_CACHE="$gcache" DEVBIN_RELEASE_GATES_KEEP_GOING="" DEVBIN_RELEASE_GATES_ONLY="$RELEASE_LEG_DATA"
+  [ "$keep" != yes ] || DEVBIN_RELEASE_GATES_KEEP_GOING=1
   if command -v setsid >/dev/null 2>&1; then
     setsid nohup "$@" >>"$log" 2>&1 </dev/null &
   else
     nohup "$@" >>"$log" 2>&1 </dev/null &
   fi
+  printf 'worktree=%s\n' "$wt" >>"$holder" 2>/dev/null || :
   printf 'started\tthe gates at %s, pid %s, logging to %s\n' "${sha:0:12}" "$!" "$log"
 }
 
-# _release_leg_remote_probe <project> <sha> -- where the run at <sha> stands,
-# one line: `unstarted` when no run was started; `running` while its gates have
+# _release_leg_remote_probe <project> <sha> [<suffix>] -- where the run at <sha>
+# stands, one line: `unstarted` when no run was started; `running` while its gates have
 # not ended and their runner is alive; `gone<TAB><its log's last line>` once
 # that runner is gone with no status (_release_leg_run_state, issue I0a62f4a),
 # its log first given a line that says so, after the line named, which is the
-# gates' own last word; once the gates have ended, `sealed<TAB><status>` when a
-# GATES pair is there to copy, or `exited<TAB><status><TAB><its log's last
-# line>` when none is.
+# gates' own last word; once the gates have ended, `sealed<TAB><status><TAB><suffix>`
+# when a pair of <suffix>, GATES unless named, is there to copy, or
+# `exited<TAB><status><TAB><its log's last line>` when none is. A run asked for
+# a part of release.gates whose devbin is older than that word sealed every
+# gate under GATES, so a GATES pair answers for a GATESPART one, its suffix
+# named (issue I2d204af).
 _release_leg_remote_probe() {
-  local wt="$HOME/work/$1-leg-${2:0:12}" rc last="no log"
+  local wt="$HOME/work/$1-leg-${2:0:12}" suffix="${3:-GATES}" rc last="no log" s
   if [ ! -d "$wt" ]; then
     printf 'unstarted\n'
     return 0
@@ -479,17 +665,21 @@ _release_leg_remote_probe() {
       ;;
   esac
   rc="$(cat "$wt.rc")"
-  set -- "$wt"/tmp/release/*.GATES.out
-  if [ -e "$1" ]; then
-    printf 'sealed\t%s\n' "$rc"
-    return 0
-  fi
+  for s in "$suffix" GATES; do
+    set -- "$wt"/tmp/release/*."$s".out
+    if [ -e "$1" ]; then
+      printf 'sealed\t%s\t%s\n' "$rc" "$s"
+      return 0
+    fi
+  done
   [ ! -f "$wt.log" ] || last="$(tail -n 1 "$wt.log")"
   printf 'exited\t%s\t%s\n' "$rc" "$last"
 }
 
-# _release_leg_remote_ended <project> <sha> -- each run of <project> here that
-# a start clears before its own, one line each: `ended<TAB><commit>` for a run
+# _release_leg_remote_ended <project> <sha> <token> -- each run of <project>
+# here that a start clears before its own, one line each, or one line
+# `locked<TAB><why>` naming none, when the host's lock is not held under
+# <token>: `ended<TAB><commit>` for a run
 # at any commit but <sha> with its exit status beside it (issue 0367), and
 # `gone<TAB><commit>` for a run at any commit, <sha>'s included, whose runner
 # is gone with no status (_release_leg_run_state, issue I0a62f4a), whose log
@@ -502,6 +692,10 @@ _release_leg_remote_probe() {
 # at <sha>, the start's own, which its read collects.
 _release_leg_remote_ended() {
   local repo="$HOME/work/$1-leg.git" list line name=""
+  if ! _release_leg_lock_held_by "$1" "$3"; then
+    printf 'locked\tthe lock of %s on this host is not held under this start'"'"'s token, so no run was named\n' "$1"
+    return 0
+  fi
   [ -d "$repo" ] || return 0
   git -C "$repo" worktree prune
   list="$(git -C "$repo" worktree list --porcelain)"
@@ -525,7 +719,8 @@ _release_leg_remote_ended() {
   done <<<"$list"
 }
 
-# _release_leg_remote_refs <project> <sha> -- each leg ref in the bare repo,
+# _release_leg_remote_refs <project> <sha> <token> -- while the host's lock is
+# held under <token>, each leg ref in the bare repo,
 # refs/devbin/legs/<commit>, deleted where no run's worktree holds it, but
 # <sha>'s, the start's own, which its send-pack sends next (issue I0a62f4a). A
 # leg ref is the host's copy of R for one run: it lives as long as the run's
@@ -533,9 +728,14 @@ _release_leg_remote_ended() {
 # after its send-pack leaves, and every clear starts from a run's worktree, so
 # none reads it. Only refs/devbin/legs/ is read: the tags sent beside R stay.
 # One line for each ref deleted, `deleted<TAB><commit>`, or not,
-# `refused<TAB><commit><TAB><why>`.
+# `refused<TAB><commit><TAB><why>`; or one line `locked<TAB><why>`, deleting
+# none, when the lock is not held under <token>.
 _release_leg_remote_refs() {
   local repo="$HOME/work/$1-leg.git" refs ref c err
+  if ! _release_leg_lock_held_by "$1" "$3"; then
+    printf 'locked\tthe lock of %s on this host is not held under this start'"'"'s token, so no ref was deleted\n' "$1"
+    return 0
+  fi
   [ -d "$repo" ] || return 0
   refs="$(git -C "$repo" for-each-ref --format='%(refname)' refs/devbin/legs/)"
   while IFS= read -r ref; do
@@ -551,14 +751,20 @@ _release_leg_remote_refs() {
   done <<<"$refs"
 }
 
-# _release_leg_remote_clear <project> <sha> -- the ended run's worktree, log,
-# status, TMPDIR and ref removed, the bare repo and the gates' cache kept; one
-# line, `cleared<TAB><path>` or `refused<TAB><why>`. --force, because the
+# _release_leg_remote_clear <project> <sha> <token> -- the ended run's worktree,
+# log, status, TMPDIR and ref removed, the bare repo, the gates' cache and the
+# lock kept; one line, `cleared<TAB><path>`, `refused<TAB><why>`, or
+# `locked<TAB><why>` when the host's lock is not held under <token>, which
+# removes nothing. --force, because the
 # runner made this worktree on a test machine, and what it holds beyond R's
 # tree is the gates' own output, copied back before this runs. The TMPDIR is
 # made writable first, since a build can leave read-only directories in it.
 _release_leg_remote_clear() {
   local repo="$HOME/work/$1-leg.git" wt="$HOME/work/$1-leg-${2:0:12}" err
+  if ! _release_leg_lock_held_by "$1" "$3"; then
+    printf 'locked\tthe lock of %s on this host is not held under this start'"'"'s token, so the run at %s was not cleared\n' "$1" "${2:0:12}"
+    return 0
+  fi
   if ! err="$(git -C "$repo" worktree remove --force "$wt" 2>&1 >/dev/null)"; then
     printf 'refused\tgit could not remove the worktree %s: %s\n' "$wt" "${err%%$'\n'*}"
     return 0
@@ -622,16 +828,21 @@ release_leg_reach() {
 # 255 when the host could not be reached.
 # Each <word> has been held to a plain word (_release_leg_names_problem), and
 # they are joined by single spaces whatever IFS the caller holds, so the
-# host's shell reads each as itself.
+# host's shell reads each as itself. TEXT THAT IS NO PLAIN WORD, the lock's
+# record, goes as RELEASE_LEG_DATA, the caller's, set in the host's shell before
+# the call, quoted by printf %q, which the host's bash reads back as it was:
+# a function that reads none finds it empty.
 release_leg_remote() {
-  local host="$1" fn="$2" def IFS=' '
+  local host="$1" fn="$2" def data IFS=' '
   shift 2
   if ! def="$(declare -f "$fn" "${RELEASE_LEG_REMOTE_SHARED[@]}")"; then
     printf 'release: lib/release.legs holds no function %s, or no %s beside it, to send\n' "$fn" "${RELEASE_LEG_REMOTE_SHARED[*]}" >&2
     return 1
   fi
+  printf -v data '%q' "${RELEASE_LEG_DATA-}"
   # shellcheck disable=SC2029 # the words are this side's, plain words, meant for the host's command line
   ssh "${RELEASE_LEG_SSH_OPTS[@]}" "$host" "bash -s -- $*" <<<"set -euo pipefail
+RELEASE_LEG_DATA=$data
 $def
 $fn \"\$@\""
 }
@@ -652,24 +863,27 @@ _release_leg_failed() {
 
 # _release_leg_finish <host> <project> <sha> <dir> <err> -- an ended run's log
 # copied back into <dir> beside its pair, and only then the run cleared from
-# <host>: a log that cannot be copied keeps the run there, its only copy, and
-# the next read asks again. Either failing is warned of, naming it: the leg's
-# word is already read.
+# <host>, under this process's token (RELEASE_LEG_TOKEN): a log that cannot be
+# copied keeps the run there, its only copy, and the next read asks again.
+# Either failing is warned of, naming it: the leg's word is already read. 0
+# once the run is cleared, 1 when it is left there, so only a read that has
+# cleared its own run frees the lock.
 _release_leg_finish() {
   local host="$1" project="$2" sha="$3" dir="$4" err="$5" out why line rc=0
   scp -p -q "${RELEASE_LEG_SSH_OPTS[@]}" "$host:work/$project-leg-${sha:0:12}.log" "$dir/${sha:0:12}.log" 2>"$err" || rc=$?
   if [ "$rc" -ne 0 ]; then
     warn "release: the leg's log on $host could not be copied back to $dir, so the run is left there for the next read: $(head -n 1 "$err")"
-    return 0
+    return 1
   fi
   rc=0
-  out="$(release_leg_remote "$host" _release_leg_remote_clear "$project" "$sha" 2>"$err")" || rc=$?
+  out="$(release_leg_remote "$host" _release_leg_remote_clear "$project" "$sha" "$RELEASE_LEG_TOKEN" 2>"$err")" || rc=$?
   if [ "$rc" -ne 0 ] || [ "${out%%$'\t'*}" != cleared ]; then
     why="${out#*$'\t'}"
     line="$(head -n 1 "$err" 2>/dev/null)"
     [ -z "$why" ] || [ -z "$line" ] || why="$why; "
     [ -n "$why$line" ] || line="nothing was said"
     warn "release: the ended run at ${sha:0:12} on $host was not cleared: $why$line"
+    return 1
   fi
 }
 
@@ -678,9 +892,21 @@ _release_leg_finish() {
 # I0a62f4a), finished as an ended run is (_release_leg_finish), with one warn
 # line naming it: no status will come, and a run left there would read as
 # one at every later start. Its log already ends with the line that says so.
+# Its status is _release_leg_finish's.
 _release_leg_finish_gone() {
   warn "release: the run of $2 at ${3:0:12} on $1 has no exit status, and its runner is gone, so it is cleared as an ended run is, its log copied back to $4 first"
   _release_leg_finish "$@"
+}
+
+# _release_leg_finish_own <finish> <host> <project> <sha> <dir> <err> -- a
+# read's own run finished by <finish>, _release_leg_finish or
+# _release_leg_finish_gone, and once that run is cleared, the host's lock
+# freed (_release_leg_unlock): the read that clears its run frees the lock the
+# run held. A run left on the host keeps it.
+_release_leg_finish_own() {
+  if "$1" "${@:2}"; then
+    _release_leg_unlock "$2" "$3" "$6.unlock"
+  fi
 }
 
 # _release_leg_clear_ended <root> <host> <project> <sha> <err> -- each run of
@@ -700,9 +926,12 @@ _release_leg_finish_gone() {
 # goes on: a run left on a host never holds a cut up.
 _release_leg_clear_ended() {
   local root="$1" host="$2" project="$3" sha="$4" err="$5" out rc=0 line word ended dir
-  out="$(release_leg_remote "$host" _release_leg_remote_ended "$project" "$sha" 2>"$err")" || rc=$?
+  out="$(release_leg_remote "$host" _release_leg_remote_ended "$project" "$sha" "$RELEASE_LEG_TOKEN" 2>"$err")" || rc=$?
   if [ "$rc" -ne 0 ]; then
     warn "release: the ended runs of $project on $host could not be listed, so none was cleared: $(head -n 1 "$err")"
+  elif [ "${out%%$'\t'*}" = locked ]; then
+    warn "release: no ended run of $project on $host was cleared: ${out#*$'\t'}"
+    return 0
   elif [ -n "$out" ]; then
     dir="$(release_leg_dir "$root" "$host")"
     if ! mkdir -p "$dir" 2>"$err"; then
@@ -714,9 +943,11 @@ _release_leg_clear_ended() {
           ended | gone) is_commit_sha "$ended" full || word="" ;;
           *) word="" ;;
         esac
+        # A run the sweep could not clear is warned of, and stays there for the
+        # next start: the sweep holds no cut up.
         case "$word" in
-          ended) _release_leg_finish "$host" "$project" "$ended" "$dir" "$err" ;;
-          gone) _release_leg_finish_gone "$host" "$project" "$ended" "$dir" "$err" ;;
+          ended) _release_leg_finish "$host" "$project" "$ended" "$dir" "$err" || : ;;
+          gone) _release_leg_finish_gone "$host" "$project" "$ended" "$dir" "$err" || : ;;
           *) warn "release: $host named '$line' as an ended run of $project, which is no answer it gives, so it was left there" ;;
         esac
       done <<<"$out"
@@ -732,7 +963,7 @@ _release_leg_clear_ended() {
 # warned of, naming it, and the start goes on.
 _release_leg_clear_refs() {
   local host="$1" project="$2" sha="$3" err="$4" out rc=0 line c
-  out="$(release_leg_remote "$host" _release_leg_remote_refs "$project" "$sha" 2>"$err")" || rc=$?
+  out="$(release_leg_remote "$host" _release_leg_remote_refs "$project" "$sha" "$RELEASE_LEG_TOKEN" 2>"$err")" || rc=$?
   if [ "$rc" -ne 0 ]; then
     warn "release: the leg refs of $project on $host could not be read, so none was deleted: $(head -n 1 "$err")"
     return 0
@@ -740,6 +971,7 @@ _release_leg_clear_refs() {
   while IFS= read -r line; do
     case "$line" in
       '' | deleted$'\t'*) ;;
+      locked$'\t'*) warn "release: no leg ref of $project on $host was deleted: ${line#locked$'\t'}" ;;
       refused$'\t'*)
         c="${line#refused$'\t'}"
         warn "release: refs/devbin/legs/${c%%$'\t'*} on $host holds no run of $project, and could not be deleted: ${c#*$'\t'}"
@@ -747,6 +979,270 @@ _release_leg_clear_refs() {
       *) warn "release: $host answered the sweep of $project's leg refs with \"$line\", which is no answer it gives" ;;
     esac
   done <<<"$out"
+}
+
+# release_leg_token_make -- RELEASE_LEG_TOKEN, the token each start this
+# process makes takes a host's lock under, made once: t<pid>-<12 hex>-<this
+# machine's name>, a plain word (is_host_alias), so it reaches a host's command
+# line as itself. Called in the process that starts the legs, before its first
+# start, since each start runs in a subshell, where a token made would be lost.
+release_leg_token_make() {
+  local hex mach
+  [ -z "${RELEASE_LEG_TOKEN:-}" ] || return 0
+  hex="$(od -An -N6 -tx1 /dev/urandom 2>/dev/null | tr -d ' \n')" || hex=""
+  [ -n "$hex" ] || hex="$RANDOM$RANDOM$RANDOM"
+  mach="$(uname -n 2>/dev/null)" || mach=""
+  mach="${mach//[!A-Za-z0-9._-]/_}"
+  RELEASE_LEG_TOKEN="t$$-$hex-${mach:-host}"
+}
+
+# _release_leg_pid_start <pid> -- when the process <pid> started, as ps prints
+# it (`ps -o lstart=`, which macOS's ps and procps both take), its blanks
+# folded to single spaces, or nothing when no such process runs. Under the C
+# locale, so one process reads the same at every call.
+_release_leg_pid_start() {
+  local s IFS=' '
+  local -a _rlps_w
+  s="$(LC_ALL=C ps -o lstart= -p "$1" 2>/dev/null)" || return 0
+  read -r -a _rlps_w <<<"$s"
+  printf '%s\n' "${_rlps_w[*]}"
+}
+
+# _release_leg_mode <keep> <only> -- the run's mode as the lock's record holds
+# it, one line: `keep-going` or `first-red`, then the lines of release.gates
+# <only> names, joined by tabs, or nothing for every gate. Pure.
+_release_leg_mode() {
+  local w="first-red" only="${2//$'\n'/$'\t'}"
+  [ "$1" != 1 ] || w="keep-going"
+  printf '%s%s\n' "$w" "${only:+ only $only}"
+}
+
+# _release_leg_lock_record <root> <project> <sha> -- the record a start takes a
+# host's lock with, key=value lines: the project, the commit, this machine,
+# the tree the start came from, this process and when it started, the token,
+# and the run's mode (_release_leg_mode, from RELEASE_LEG_KEEP_GOING and
+# RELEASE_LEG_ONLY, issue I2d204af). The host adds the time it takes the lock,
+# and the worktree once the
+# runner is launched. A value's newlines are folded, so each key is one line.
+_release_leg_lock_record() {
+  local mach
+  mach="$(uname -n 2>/dev/null)" || mach=""
+  printf 'project=%s\ncommit=%s\nmachine=%s\ntree=%s\npid=%s\npid_start=%s\ntoken=%s\nmode=%s\n' \
+    "$2" "$3" "${mach//$'\n'/ }" "${1//$'\n'/ }" "$$" "$(_release_leg_pid_start "$$")" "$RELEASE_LEG_TOKEN" \
+    "$(_release_leg_mode "${RELEASE_LEG_KEEP_GOING:-0}" "${RELEASE_LEG_ONLY:-}")"
+}
+
+# _release_leg_holder_field <record> <key> -- the value of <key> in a holder's
+# record, its first `<key>=` line, or nothing. Pure.
+_release_leg_holder_field() {
+  local line
+  while IFS= read -r line; do
+    case "$line" in
+      "$2="*)
+        printf '%s\n' "${line#"$2="}"
+        return 0
+        ;;
+    esac
+  done <<<"$1"
+}
+
+# _release_leg_starter <record> -- whether the process that took the lock that
+# <record> names is alive, one word: `alive` while a process with its pid runs
+# on this machine with its start time; `gone` when none does; `untested` when
+# the record names another machine, or no pid or start time, since only the
+# machine it names could test it.
+_release_leg_starter() {
+  local mach here pid start now
+  mach="$(_release_leg_holder_field "$1" machine)"
+  pid="$(_release_leg_holder_field "$1" pid)"
+  start="$(_release_leg_holder_field "$1" pid_start)"
+  here="$(uname -n 2>/dev/null)" || here=""
+  if [ -z "$mach" ] || [ "$mach" != "$here" ] || [ -z "$start" ] || [[ ! "$pid" =~ ^[0-9]+$ ]]; then
+    printf 'untested\n'
+    return 0
+  fi
+  now="$(_release_leg_pid_start "$pid")"
+  if [ -n "$now" ] && [ "$now" = "$start" ]; then
+    printf 'alive\n'
+  else
+    printf 'gone\n'
+  fi
+}
+
+# _release_leg_lock_verdict <state> <same> <starter> -- what a start does with a
+# lock another start holds, one word, from the word the holder's run reads
+# (going, ended, gone, or none before its runner is launched), whether the
+# holder's commit is the start's own (<same>, yes or no), and whether its
+# starter is alive (_release_leg_starter): `break` when the holder is stale,
+# `refuse` when it is live, and `untested` when it cannot be tested from here,
+# which refuses too. A going run is live and a gone one stale, whoever started
+# it; an ended run, or one not yet launched, is live while its starter is. At
+# the start's own commit the starter alone decides, since the start then joins
+# the holder's run. A run at the start's commit in another mode (<same> is
+# `mode`) refuses while it is on the host, whoever holds it: one worktree holds
+# one run of a commit, so the start could only join a run that is not the one
+# it asked for (issue I2d204af). Pure. THE ONE RULE for a held lock.
+_release_leg_lock_verdict() {
+  local by_starter
+  case "$3" in
+    gone) by_starter="break" ;;
+    alive) by_starter="refuse" ;;
+    *) by_starter="untested" ;;
+  esac
+  if [ "$2" = mode ]; then
+    printf 'othermode\n'
+    return 0
+  fi
+  if [ "$2" = yes ]; then
+    printf '%s\n' "$by_starter"
+    return 0
+  fi
+  case "$1" in
+    going) printf 'refuse\n' ;;
+    gone) printf 'break\n' ;;
+    *) printf '%s\n' "$by_starter" ;;
+  esac
+}
+
+# _release_leg_holder_shown <record> -- the holder a line names: its commit,
+# when it was taken, and the machine, tree and process it came from. Pure.
+_release_leg_holder_shown() {
+  local c taken mach tree pid
+  c="$(_release_leg_holder_field "$1" commit)"
+  taken="$(_release_leg_holder_field "$1" taken)"
+  mach="$(_release_leg_holder_field "$1" machine)"
+  tree="$(_release_leg_holder_field "$1" tree)"
+  pid="$(_release_leg_holder_field "$1" pid)"
+  [ -z "$c" ] || c="${c:0:12}"
+  printf 'at %s, started at %s from %s:%s, pid %s\n' "${c:-an unknown commit}" "${taken:-an unknown time}" \
+    "${mach:-an unknown machine}" "${tree:-an unknown tree}" "${pid:-unknown}"
+}
+
+# _release_leg_lock_refusal <host> <project> <record> <state> <verdict> -- the
+# failed line for a start the host's lock refused: the holder, and what ends
+# it. Only a holder that cannot be tested from here gets the step that removes
+# the lock by hand. Removing a live holder's lock would let two runs share the
+# host, or two readers each clear one run.
+_release_leg_lock_refusal() {
+  local host="$1" project="$2" ends mode
+  if [ "$5" = othermode ]; then
+    # The record joins the lines of a part by tabs; a line shows them by commas.
+    mode="$(_release_leg_holder_field "$3" mode)"
+    ends="that run's mode is ${mode//$'\t'/, }, and one worktree holds one run of a commit: run in that mode to read it, or wait until a read or a later start clears it"
+  elif [ "$5" = untested ]; then
+    ends="it cannot be tested from this machine, so once no start of it runs, remove the lock by hand: ssh -n $host 'rm -rf -- \"\$HOME/work/$project-leg.lock\"'"
+  elif [ "$4" = going ]; then
+    ends="its gates are running there: wait for that run to end"
+  else
+    ends="the start that holds it is alive on this machine: stop that process, or wait for it to end"
+  fi
+  printf 'failed\t%s holds a run of %s %s, so this start ran no gate and changed nothing there; %s\n' \
+    "$host" "$project" "$(_release_leg_holder_shown "$3")" "$ends"
+}
+
+# _release_leg_take <root> <host> <project> <sha> <err> -- the host's lock for
+# <project> taken under this process's token, one line: `taken` once this
+# start has taken it, made or broken; `ready` when this process held it
+# already, for another start; `failed<TAB><detail>` when a live holder holds it, or one that
+# cannot be tested (_release_leg_lock_refusal), or when it changes hands under
+# each of three reads; `unknown<TAB><detail>` when the host could not be asked
+# or gave no answer it gives. A stale holder is broken, warned of once, naming
+# it, and the take goes on.
+_release_leg_take() {
+  local root="$1" host="$2" project="$3" sha="$4" err="$5" rec out rc first state held same starter verdict htoken stale tries=0
+  rec="$(_release_leg_lock_record "$root" "$project" "$sha")"
+  while :; do
+    rc=0
+    out="$(RELEASE_LEG_DATA="$rec" release_leg_remote "$host" _release_leg_remote_init "$project" "$RELEASE_LEG_TOKEN" 2>"$err")" || rc=$?
+    if [ "$rc" -ne 0 ]; then
+      _release_leg_failed "$host" "$err" "ssh, making the bare repo work/$project-leg.git and taking its lock,"
+      return 0
+    fi
+    first="${out%%$'\n'*}"
+    case "$first" in
+      taken$'\t'* | ready$'\t'*)
+        printf '%s\n' "${first%%$'\t'*}"
+        return 0
+        ;;
+      refused$'\t'*)
+        printf 'unknown\t%s: %s\n' "$host" "${first#*$'\t'}"
+        return 0
+        ;;
+      held$'\t'*) ;;
+      *)
+        printf 'unknown\t%s answered the take of its lock with "%s", which is no answer it gives\n' "$host" "${out//$'\n'/ }"
+        return 0
+        ;;
+    esac
+    state="${first#held$'\t'}"
+    held=""
+    [ "$out" = "$first" ] || held="${out#*$'\n'}"
+    same=no
+    [ "$(_release_leg_holder_field "$held" commit)" != "$sha" ] || same=yes
+    # A holder's record that names no mode ran every gate to its first red.
+    if [ "$same" = yes ] && [ "$(_release_leg_holder_field "$held" mode)" != "$(_release_leg_holder_field "$rec" mode)" ] &&
+      { [ -n "$(_release_leg_holder_field "$held" mode)" ] || [ "$(_release_leg_holder_field "$rec" mode)" != first-red ]; }; then
+      same=mode
+    fi
+    starter="$(_release_leg_starter "$held")"
+    verdict="$(_release_leg_lock_verdict "$state" "$same" "$starter")"
+    htoken="$(_release_leg_holder_field "$held" token)"
+    # A holder whose token cannot be named to the host cannot be broken.
+    if [ "$verdict" = break ] && { [ -z "$htoken" ] || ! is_host_alias "$htoken"; }; then
+      verdict=untested
+    fi
+    if [ "$verdict" != break ]; then
+      _release_leg_lock_refusal "$host" "$project" "$held" "$state" "$verdict"
+      return 0
+    fi
+    tries=$((tries + 1))
+    if [ "$tries" -gt 3 ]; then
+      printf 'failed\tthe lock of %s on %s changed hands under each of %s reads, so this start ran no gate and changed nothing there\n' "$project" "$host" "$((tries - 1))"
+      return 0
+    fi
+    rc=0
+    out="$(RELEASE_LEG_DATA="$rec" release_leg_remote "$host" _release_leg_remote_lock_break "$project" "$htoken" "$RELEASE_LEG_TOKEN" 2>"$err")" || rc=$?
+    if [ "$rc" -ne 0 ]; then
+      _release_leg_failed "$host" "$err" "ssh, breaking the stale lock of $project,"
+      return 0
+    fi
+    case "$out" in
+      taken)
+        stale="start is gone"
+        [ "$state" != gone ] || stale="run has no exit status and no runner"
+        warn "release: $host held a lock of $project $(_release_leg_holder_shown "$held"), whose $stale, so this start broke it and goes on"
+        printf 'taken\n'
+        return 0
+        ;;
+      lost | gone) ;;
+      refused$'\t'*)
+        printf 'unknown\t%s: %s\n' "$host" "${out#*$'\t'}"
+        return 0
+        ;;
+      *)
+        printf 'unknown\t%s answered the break of its lock with "%s", which is no answer it gives\n' "$host" "${out//$'\n'/ }"
+        return 0
+        ;;
+    esac
+  done
+}
+
+# _release_leg_unlock <host> <project> <err> -- the host's lock for <project>
+# freed, when it is held under this process's token: by a start that made no
+# run, and by a read that has cleared its run. A lock that could not be freed
+# is warned of: it names this process, so it is stale once this process ends.
+_release_leg_unlock() {
+  local out rc=0
+  out="$(release_leg_remote "$1" _release_leg_remote_unlock "$2" "$RELEASE_LEG_TOKEN" 2>"$3")" || rc=$?
+  if [ "$rc" -ne 0 ]; then
+    warn "release: the lock of $2 on $1 could not be freed, and is stale once this process ends: $(head -n 1 "$3")"
+    return 0
+  fi
+  case "$out" in
+    freed | kept) ;;
+    refused$'\t'*) warn "release: the lock of $2 on $1 could not be freed, and is stale once this process ends: ${out#*$'\t'}" ;;
+    *) warn "release: $1 answered the release of its lock with \"${out//$'\n'/ }\", which is no answer it gives" ;;
+  esac
 }
 
 # release_leg_start <root> <host> <project> <sha> [<tag>] [<bound>] -- the
@@ -757,16 +1253,28 @@ _release_leg_clear_refs() {
 # release finds it in a fresh bare repo with no step by hand; forced, since the
 # host's copy of a tag is only ever this machine's. <bound>, where given, is
 # the size in KiB the host's gate cache is held to before the gates start
-# (gate_cache_bound), the loop's reading of release.gate_cache.max. Before
+# (gate_cache_bound), the loop's reading of release.gate_cache.max. FIRST THE
+# START TAKES THE HOST'S LOCK for the project (_release_leg_take), under this
+# process's token, which release_leg_token_make makes: a live holder refuses
+# it, `failed`, before anything on the host changes. Before
 # its own run, the start clears the project's ended runs at other commits from
 # the host, and its gone runs at any commit, then deletes each of its leg refs
 # no run's worktree holds (_release_leg_clear_ended). `pending`
 # once they are started, with where they log; `unknown`, naming it, when any
-# of the three could not be done.
+# of the three could not be done, and the lock is freed again where this start
+# took it, since no run holds it. One process holds one lock on a host, so its
+# own second start there takes nothing and frees nothing. THE RUN'S MODE comes
+# from its caller's RELEASE_LEG_KEEP_GOING, 1 to run each gate past a red, and
+# RELEASE_LEG_ONLY, the lines of release.gates to run, one a line (issue
+# I2d204af): both go into the lock's record and to the host. A cut sets
+# neither, so its legs run every gate to the first red, as they did.
 release_leg_start() {
-  local root="$1" host="$2" project="$3" sha="$4" tag="${5:-}" bound="${6:-}" why scratch out rc sent
+  local root="$1" host="$2" project="$3" sha="$4" tag="${5:-}" bound="${6:-}" why scratch out rc sent took=no keepw
   local -a refspecs=("$sha:refs/devbin/legs/$sha")
   why="$(_release_leg_names_problem "$host" "$project" "$sha")"
+  if [ -z "$why" ] && ! is_host_alias "${RELEASE_LEG_TOKEN:-}"; then
+    why="this process made no token to hold the host's lock under (release_leg_token_make), so no start can take it"
+  fi
   if [ -z "$why" ] && [ -n "$bound" ] && [[ ! "$bound" =~ ^[0-9]+$ ]]; then
     why="the gate cache's bound '$bound' is not a whole number of KiB"
   fi
@@ -785,18 +1293,16 @@ release_leg_start() {
     printf 'unknown\tno scratch directory to start the leg on %s from\n' "$host"
     return 0
   }
-  rc=0
-  out="$(release_leg_remote "$host" _release_leg_remote_init "$project" 2>"$scratch/err")" || rc=$?
-  if [ "$rc" -ne 0 ]; then
-    _release_leg_failed "$host" "$scratch/err" "ssh, making the bare repo work/$project-leg.git,"
-    rm -rf "$scratch"
-    return 0
-  fi
-  if [ "${out%%$'\t'*}" != ready ]; then
-    printf 'unknown\t%s: %s\n' "$host" "${out#*$'\t'}"
-    rm -rf "$scratch"
-    return 0
-  fi
+  out="$(_release_leg_take "$root" "$host" "$project" "$sha" "$scratch/err")"
+  case "$out" in
+    taken) took=yes ;;
+    ready) ;;
+    *)
+      printf '%s\n' "$out"
+      rm -rf "$scratch"
+      return 0
+      ;;
+  esac
   _release_leg_clear_ended "$root" "$host" "$project" "$sha" "$scratch/err"
   rc=0
   # Through git_remote, the one runner of a call that reaches a remote, with
@@ -807,23 +1313,36 @@ release_leg_start() {
   if [ "$rc" -ne 0 ]; then
     sent="${sha:0:12}"
     [ -z "$tag" ] || sent="$sent and $tag"
-    _release_leg_failed "$host" "$scratch/err" "git send-pack of $sent"
+    out="$(_release_leg_failed "$host" "$scratch/err" "git send-pack of $sent")"
+    [ "$took" = no ] || _release_leg_unlock "$host" "$project" "$scratch/unlock.err"
+    printf '%s\n' "$out"
     rm -rf "$scratch"
     return 0
   fi
   rc=0
-  out="$(release_leg_remote "$host" _release_leg_remote_start "$project" "$sha" ${bound:+"$bound"} 2>"$scratch/err")" || rc=$?
+  keepw=no
+  [ "${RELEASE_LEG_KEEP_GOING:-0}" != 1 ] || keepw=yes
+  out="$(RELEASE_LEG_DATA="${RELEASE_LEG_ONLY:-}" release_leg_remote "$host" _release_leg_remote_start "$project" "$sha" "$RELEASE_LEG_TOKEN" "$keepw" ${bound:+"$bound"} 2>"$scratch/err")" || rc=$?
   if [ "$rc" -ne 0 ]; then
-    _release_leg_failed "$host" "$scratch/err" "ssh, starting the gates at ${sha:0:12},"
+    out="$(_release_leg_failed "$host" "$scratch/err" "ssh, starting the gates at ${sha:0:12},")"
+    [ "$took" = no ] || _release_leg_unlock "$host" "$project" "$scratch/unlock.err"
+    printf '%s\n' "$out"
     rm -rf "$scratch"
     return 0
   fi
-  rm -rf "$scratch"
   case "${out%%$'\t'*}" in
     started) printf 'pending\t%s on %s\n' "${out#*$'\t'}" "$host" ;;
-    refused) printf 'unknown\t%s: %s\n' "$host" "${out#*$'\t'}" ;;
-    *) printf 'unknown\t%s answered the start with "%s", which is no answer it gives\n' "$host" "${out//$'\n'/ }" ;;
+    locked) printf 'failed\t%s: %s\n' "$host" "${out#*$'\t'}" ;;
+    refused)
+      [ "$took" = no ] || _release_leg_unlock "$host" "$project" "$scratch/unlock.err"
+      printf 'unknown\t%s: %s\n' "$host" "${out#*$'\t'}"
+      ;;
+    *)
+      [ "$took" = no ] || _release_leg_unlock "$host" "$project" "$scratch/unlock.err"
+      printf 'unknown\t%s answered the start with "%s", which is no answer it gives\n' "$host" "${out//$'\n'/ }"
+      ;;
   esac
+  rm -rf "$scratch"
   return 0
 }
 
@@ -838,12 +1357,16 @@ release_leg_start() {
 # with any other. An ended run with no pair, with its seal still in flight, or
 # with a seal its status contradicts, is unknown, naming its exit status. An
 # ended run is then cleared from the host once its log is copied back, and
-# only then. A run never started is none, unless this machine holds a record
+# only then, and once it is cleared the host's lock is freed
+# (_release_leg_finish_own). A run never started is none, unless this machine holds a record
 # for <sha>: a kept pair is read for its word, and the log of a run cleared
 # with no pair kept is unknown, naming its last line, so a run cleared from the
-# host stays this machine's record either way.
+# host stays this machine's record either way. <suffix>, GATES unless named,
+# is the record's: GATESPART for a run of a part of release.gates (issue
+# I2d204af). Where the host sealed GATES for it, its devbin older than that
+# word, the GATES pair is read, since that run ran every gate.
 release_leg_read() {
-  local root="$1" host="$2" project="$3" sha="$4" why dir log scratch out rc word status last="" agrees err
+  local root="$1" host="$2" project="$3" sha="$4" suffix="${5:-GATES}" why dir log scratch out rc word status last="" agrees err psuffix
   why="$(_release_leg_names_problem "$host" "$project" "$sha")"
   if [ -n "$why" ]; then
     printf 'unknown\t%s\n' "$why"
@@ -856,7 +1379,7 @@ release_leg_read() {
     return 0
   }
   rc=0
-  out="$(release_leg_remote "$host" _release_leg_remote_probe "$project" "$sha" 2>"$scratch/err")" || rc=$?
+  out="$(release_leg_remote "$host" _release_leg_remote_probe "$project" "$sha" "$suffix" 2>"$scratch/err")" || rc=$?
   if [ "$rc" -ne 0 ]; then
     _release_leg_failed "$host" "$scratch/err" "ssh, reading the run at ${sha:0:12},"
     rm -rf "$scratch"
@@ -866,7 +1389,8 @@ release_leg_read() {
   case "$word" in
     unstarted)
       rm -rf "$scratch"
-      out="$(seal_verdict "$dir" GATES "$sha" "")"
+      out="$(seal_verdict "$dir" "$suffix" "$sha" "")"
+      [ "$suffix" = GATES ] || [ "${out%%$'\t'*}" != none ] || out="$(seal_verdict "$dir" GATES "$sha" "")"
       case "${out%%$'\t'*}" in
         green | failed | unknown) printf '%s\n' "$out" ;;
         # No pair kept here for <sha>. A run cleared with none left its log,
@@ -895,6 +1419,15 @@ release_leg_read() {
       ;;
   esac
   status="${out#*$'\t'}"
+  psuffix="$suffix"
+  if [ "$word" = sealed ]; then
+    case "$status" in
+      *$'\t'*)
+        psuffix="${status#*$'\t'}"
+        status="${status%%$'\t'*}"
+        ;;
+    esac
+  fi
   if [ "$word" = exited ]; then
     last="${status#*$'\t'}"
     status="${status%%$'\t'*}"
@@ -913,13 +1446,13 @@ release_leg_read() {
   # first: asked of <root>, the project the loop names, never an ambient one.
   PROJECT_ROOT="$root" gate_out_ignore "$root/$(gate_out_dir release)"
   if [ "$word" = gone ]; then
-    _release_leg_finish_gone "$host" "$project" "$sha" "$dir" "$scratch/err"
+    _release_leg_finish_own _release_leg_finish_gone "$host" "$project" "$sha" "$dir" "$scratch/err"
     rm -rf "$scratch"
     printf 'unknown\tthe gates at %s on %s have no exit status, and their runner is gone: %s\n' "${sha:0:12}" "$host" "$last"
     return 0
   fi
   if [ "$word" = exited ]; then
-    _release_leg_finish "$host" "$project" "$sha" "$dir" "$scratch/err"
+    _release_leg_finish_own _release_leg_finish "$host" "$project" "$sha" "$dir" "$scratch/err"
     rm -rf "$scratch"
     printf 'unknown\tthe gates at %s on %s exited %s with no seal: %s\n' "${sha:0:12}" "$host" "$status" "$last"
     return 0
@@ -931,7 +1464,7 @@ release_leg_read() {
   fi
   rc=0
   scp -p -q "${RELEASE_LEG_SSH_OPTS[@]}" \
-    "$host:work/$project-leg-${sha:0:12}/tmp/release/*.GATES.*" "$scratch/pair/" 2>"$scratch/err" || rc=$?
+    "$host:work/$project-leg-${sha:0:12}/tmp/release/*.$psuffix.*" "$scratch/pair/" 2>"$scratch/err" || rc=$?
   if [ "$rc" -ne 0 ]; then
     _release_leg_failed "$host" "$scratch/err" "scp, copying the seal at ${sha:0:12} back,"
     rm -rf "$scratch"
@@ -943,7 +1476,7 @@ release_leg_read() {
   # status: `release gates` exits 0 only when its gates passed (lib/cmd/release),
   # so a green seal beside another status is gates killed while their seal was
   # written, which empties it first, and a red one beside 0 is no run's word.
-  out="$(seal_verdict "$scratch/pair" GATES "$sha" "")"
+  out="$(seal_verdict "$scratch/pair" "$psuffix" "$sha" "")"
   word="${out%%$'\t'*}"
   agrees=no
   case "$word" in
@@ -953,7 +1486,7 @@ release_leg_read() {
   case "$word" in
     green | failed)
       if [ "$agrees" = no ]; then
-        _release_leg_finish "$host" "$project" "$sha" "$dir" "$scratch/err"
+        _release_leg_finish_own _release_leg_finish "$host" "$project" "$sha" "$dir" "$scratch/err"
         out="$(printf 'unknown\tthe gates at %s on %s exited %s, and their seal reads %s, so it is not their verdict and is not kept' "${sha:0:12}" "$host" "$status" "$word")"
       elif ! err="$(cp -p "$scratch/pair/"* "$dir/" 2>&1)"; then
         # Left on the host, the run is copied and read again at the next read.
@@ -961,12 +1494,12 @@ release_leg_read() {
       else
         # Read again where it is kept, so the word names the record this
         # machine keeps, of which the pair just kept is the newest.
-        out="$(seal_verdict "$dir" GATES "$sha" "")"
-        _release_leg_finish "$host" "$project" "$sha" "$dir" "$scratch/err"
+        out="$(seal_verdict "$dir" "$psuffix" "$sha" "")"
+        _release_leg_finish_own _release_leg_finish "$host" "$project" "$sha" "$dir" "$scratch/err"
       fi
       ;;
     pending)
-      _release_leg_finish "$host" "$project" "$sha" "$dir" "$scratch/err"
+      _release_leg_finish_own _release_leg_finish "$host" "$project" "$sha" "$dir" "$scratch/err"
       out="$(printf 'unknown\tthe gates at %s on %s exited %s with their seal unwritten' "${sha:0:12}" "$host" "$status")"
       ;;
     # A pair that names no run at <sha> is no verdict on R; the run is left on

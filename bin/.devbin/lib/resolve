@@ -471,6 +471,7 @@ exec_handler() {
     shift
   done
   exec "$handler" "$@"
+  die "could not run $handler"
 }
 
 # _options_switched_off <command> -- the command's options that config switches
@@ -1255,7 +1256,7 @@ fmt_arm_state() {
 run_all() {
   local cmd="$1"
   shift
-  local opt failed="" skipped="" rc=0 ledger="" label path srr why disagreed=""
+  local opt failed="" skipped="" rc=0 ledger="" label path srr why disagreed="" exit_was=""
   local executed=0 offered="" inactive="" ran="" gap="" torun="" refused="" takers=""
   # Read by _run_line's bare branch and by run_option's run tier, which see this
   # local because bash scopes it to every call made from here: inside `all` a
@@ -1343,6 +1344,21 @@ run_all() {
     # witness child that minted its own id -- is not this run's (lib/runlog).
     DEVBIN_SEAL_LEDGER_RUN="$(run_identity)"
     export DEVBIN_SEAL_LEDGER_RUN
+    # THE LEDGER GOES ON EVERY EXIT, NOT ONLY AT THE END (issue I218a062). Only
+    # the lines after the summary removed it, so a run that stopped before them
+    # left it in TMPDIR: a signal, which run_gate seals its gate red for and
+    # then sends on to this shell, where nothing caught it; a die; or errexit.
+    # An EXIT handler runs on each of these, a signal's included: bash runs it
+    # before a signal that it does not catch ends the shell. A subshell, a
+    # command substitution and a pipeline's element do not run it, so the
+    # ledger cannot go while the run still reads it.
+    #
+    # THE CALLER'S OWN EXIT HANDLER IS KEPT, NOT DISPLACED: this one runs it
+    # after the ledger goes (all_ledger_exit), and traps_restore puts it back
+    # as run_all returns.
+    exit_was="$(trap -p EXIT)"
+    # shellcheck disable=SC2064 # the ledger's path and the caller's handler, now
+    trap "$(all_ledger_exit "$ledger" "$exit_was")" EXIT
   fi
   for opt in $torun; do
     executed=$((executed + 1))
@@ -1450,8 +1466,24 @@ run_all() {
   if [ -n "$ledger" ]; then
     rm -f "$ledger"
     unset DEVBIN_SEAL_LEDGER DEVBIN_SEAL_LEDGER_RUN
+    traps_restore "$exit_was" EXIT ||
+      warn "could not put back the EXIT handler that was set before '$DEVBIN_INVOKE $cmd all' ran"
   fi
   return "$rc"
+}
+
+# all_ledger_exit <ledger> <saved> -- the text of run_all's EXIT handler: the
+# ledger removed, then the handler that <saved> holds, as `trap -p EXIT`
+# printed it, so a caller's own handler still runs. bash quotes what `trap -p`
+# prints, so <saved> is read back as the words of a `trap` call: its third is
+# the handler. Pure.
+all_ledger_exit() {
+  local ledger="$1" saved="$2" handler=""
+  if [ -n "$saved" ]; then
+    eval "set -- ${saved#trap }" || return 1
+    handler="$2"
+  fi
+  printf 'rm -f -- %q%s' "$ledger" "${handler:+; $handler}"
 }
 
 # run_option <command> <option> [args...] -- run one option.

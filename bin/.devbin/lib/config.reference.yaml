@@ -500,6 +500,9 @@ commands:
         # test run: `check compile` uses this grammar for its failure reader),
         # and never under `generic` or `lua`, which have no counter. A gate
         # whose suite may legitimately be empty declares `grammar: generic`.
+        # The same counter gives the counts in the gate's seal line, the line
+        # `devbin| seal: devbin-seal/1 {...}` that it prints last for a program
+        # to read (`bin/devbin help test`, "The seal line").
         # `grammar: "-"`, devbin's "no default" sentinel, means no grammar and
         # seals with `generic`, as the catalogue's own `-` does.
         # `log:` is what makes an option a sealed GATE. With it, the option

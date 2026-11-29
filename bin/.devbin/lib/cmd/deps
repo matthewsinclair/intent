@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+#
+# The built-in `deps` -- fetch the dependencies that the project's lock files
+# name, through bin/devbin, so a driver that builds and tests through it need
+# not call the language's own tool. Each option is a
+# catalogue line in lib/builtins, run as a sealed gate by the one runner that
+# every built-in gate command shares (lib/gatecmd), so a fetch leaves a verdict
+# file and a seal line, as a test or a check does.
+#
+# A FETCH NEVER CHANGES A LOCK FILE. Each line asks its tool to fail where the
+# lock would change (`--check-locked`, `--locked`), so a driver fetches what
+# the project pinned and nothing newer. A person who adds a dependency runs the
+# language's own tool, which writes the lock file on purpose.
+#
+set -euo pipefail
+# shellcheck source=lib/gatecmd
+. "${DEVBIN_LIB:?run me through bin/devbin}/gatecmd"
+
+run_builtin_gate deps "$@"

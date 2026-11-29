@@ -1,6 +1,6 @@
     bin/devbin upgrade [--from <dir>] [--force]
 
-Re-syncs a project's vendored runtime from a devbin source. It changes only devbin's half -- bin/devbin, bin/.devbin/lib/ and the manifest -- and devbin's line-ending block in .gitattributes, and never touches config.yaml, cmd/ or help/. It names its source (`Upgrading from <dir>`) before it writes.
+Re-syncs a project's vendored runtime from a devbin source. It changes only devbin's half -- bin/devbin, bin/.devbin/lib/ and the manifest -- and devbin's line-ending block in .gitattributes, and never touches config.yaml, cmd/, help/ or howto/. It names its source (`Upgrading from <dir>`) before it writes.
 
     --from <dir>   the devbin to upgrade from (default: the tree this machine's
                    switch names -- see The source)
@@ -82,7 +82,7 @@ There is no uninstall command. To take devbin out of a project it was installed 
 
 and the lines from `# >>> devbin: line endings >>>` to `# <<< devbin: line endings <<<` in `.gitattributes`.
 
-What is left -- config.yaml, cmd/ and help/ -- is your half of the seam, intact.
+What is left -- config.yaml, cmd/, help/ and howto/ -- is your half of the seam, intact.
 
 ## See also
 

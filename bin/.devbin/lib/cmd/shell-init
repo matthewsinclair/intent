@@ -30,13 +30,14 @@
 # above $PWD -- which is exactly the case the guard exists to catch.
 #
 # So it hands whatever was typed straight to that devbin and lets the guard
-# decide. `install` and `shell-init` are exempt and run; everything else is
-# refused with exit 4 naming the tree it would have acted on. THE FALLBACK
-# MUST NOT REIMPLEMENT THE EXEMPTION LIST: a second copy would drift the first
-# time an exemption changes, and the copy in the emitted function is the one
-# nobody would think to update.
+# decide. `install`, `shell-init`, `use`, the version forms and `devbin bash`
+# run, and from the machine install its help too; everything else is refused,
+# with exit 4 naming the tree it would have acted on. THE FALLBACK MUST NOT
+# REIMPLEMENT THE EXEMPTION LIST: a second copy would drift the first time an
+# exemption changes, and the copy in the emitted function is the one nobody
+# would think to update.
 
-set -uo pipefail
+set -euo pipefail
 
 # Root-relative, as every other source directive in this tree is. `../helpers`
 # is correct relative to THIS FILE and wrong relative to the shell gate, which
@@ -74,8 +75,9 @@ usage: $DEVBIN_INVOKE shell-init <zsh|bash>
   -- its root or its launcher -- that dvb falls back to first.
 
   The fallback runs whatever you typed against that devbin and lets its cwd
-  guard rule on it: install and shell-init are exempt, everything else is
-  refused by name rather than acting on the wrong tree.
+  guard rule on it: install, shell-init, use, the version forms and devbin bash
+  run, and from the machine install its help too; everything else is refused
+  by name rather than acting on the wrong tree.
 USAGE
 }
 

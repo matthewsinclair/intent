@@ -1028,6 +1028,12 @@ check_switch() {
       failed=yes
     fi
   fi
+  # DEVBIN'S OWN OPT OR BREW TREE AGAINST ITS MANIFEST (T3), in devbin's own
+  # checkout, where its maintainer runs doctor: the trees themselves refuse it.
+  # A project's doctor checks the copy it vendors instead (check_manifest).
+  if is_devbin_dev_tree "$PROJECT_ROOT" && root="$(machine_install_root 2>/dev/null)" && ! devbin_install_old "$root"; then
+    _check_devbin_tree "$root"
+  fi
   if p="$(devbin_home_pointer 2>/dev/null)" && { [ -e "$p" ] || [ -L "$p" ]; }; then
     _note "switch: $p is the retired machine pointer, and nothing reads it"
     # use brew alone to every reader, dev or opt only from a dev or opt tree
@@ -1361,6 +1367,61 @@ _check_tool_trees() {
   return 0
 }
 
+# _tree_body_row <label> <word> <root> <manifest> <states> <fix> -- the row for
+# the files of the <word> tree, opt or brew, at <root> against <manifest>, read
+# from <states>, the `<state><TAB><path>` lines its manifest check gave (T3):
+# each file edited, missing or unreadable is named with <fix>, a FAILURE, and
+# otherwise a PASS counts them. rc 1, a FAILURE with <fix>, when the manifest
+# records no file, so the caller checks nothing more of the tree. ONE WORDING
+# for devbin's own tree (_check_devbin_tree) and a tool's (_check_tool_tree).
+_tree_body_row() {
+  local label="$1" word="$2" root="$3" m="$4" states="$5" fix="$6" state rel
+  local -a bad=()
+  if [ -z "$states" ]; then
+    _fail "$label: $root/$m records no files, so no file of the $word install can be checked"
+    _detail "$fix"
+    return 1
+  fi
+  while IFS=$'\t' read -r state rel; do
+    case "$state" in
+      modified) bad+=("edited:  $rel") ;;
+      missing) bad+=("missing: $rel") ;;
+      unreadable) bad+=("unreadable: $rel") ;;
+    esac
+  done <<<"$states"
+  if [ "${#bad[@]}" -gt 0 ]; then
+    _fail "$label: the $word install at $root does not match its manifest"
+    for rel in "${bad[@]}"; do
+      _detail "$rel"
+    done
+    _detail "$fix"
+  else
+    _pass "$label: the $word install at $root, $(nonempty_lines "$states") file(s) as its manifest records"
+  fi
+  return 0
+}
+
+# _check_devbin_tree <root> -- devbin's own opt or brew tree at <root>, the one
+# its switch names, against its manifest (docs/dev-opt-brew.md, T3), from
+# devbin's checkout: its opt and brew trees refuse doctor. A dev tree is git's
+# to check, so it is passed over, and check_switch names an install in the
+# older form before this runs.
+_check_devbin_tree() {
+  local root="$1" word fix states
+  word="$(devbin_tree "$root")"
+  case "$word" in
+    opt) fix="republish it: bin/devbin install --force in the devbin checkout" ;;
+    brew) fix="reinstall it: brew reinstall devbin" ;;
+    *) return 0 ;;
+  esac
+  if ! states="$(manifest_check "$root")"; then
+    _fail "$DEVBIN_SELF tree: $(manifest_path "$root") cannot be read (named above), so no file of the $word install can be checked"
+    return 0
+  fi
+  _tree_body_row "$DEVBIN_SELF tree" "$word" "$root" "$DEVBIN_MANIFEST_REL" "$states" "$fix" || true
+  return 0
+}
+
 # _check_tool_tree <formula> <root> <names> -- one opt or brew tree at <root>,
 # and the copies there of <names>, the links it serves, one a line. Its files
 # against its manifest (tool_manifest_check, T3): each that does not match is
@@ -1376,8 +1437,7 @@ _check_tool_trees() {
 # read first, an older keg's files Homebrew had moved failed the row, and only
 # then came the note that said only a release could fix it.
 _check_tool_tree() {
-  local formula="$1" root="$2" m word fix states line state rel name got mine
-  local -a bad=()
+  local formula="$1" root="$2" m word fix states line name got mine
   m="$(cfg_tool_manifest)" || return 0
   word="$(tool_tree_word "$root")" || word=unknown
   case "$word" in
@@ -1413,27 +1473,7 @@ _check_tool_tree() {
     _fail "$formula tree: $root/$m cannot be read (named above), so no file of the $word install can be checked"
     return 0
   fi
-  if [ -z "$states" ]; then
-    _fail "$formula tree: $root/$m records no files, so no file of the $word install can be checked"
-    _detail "$fix"
-    return 0
-  fi
-  while IFS=$'\t' read -r state rel; do
-    case "$state" in
-      modified) bad+=("edited:  $rel") ;;
-      missing) bad+=("missing: $rel") ;;
-      unreadable) bad+=("unreadable: $rel") ;;
-    esac
-  done <<<"$states"
-  if [ "${#bad[@]}" -gt 0 ]; then
-    _fail "$formula tree: the $word install at $root does not match its manifest"
-    for rel in "${bad[@]}"; do
-      _detail "$rel"
-    done
-    _detail "$fix"
-  else
-    _pass "$formula tree: the $word install at $root, $(nonempty_lines "$states") file(s) as its manifest records"
-  fi
+  _tree_body_row "$formula tree" "$word" "$root" "$m" "$states" "$fix" || return 0
   while IFS= read -r name; do
     [ -n "$name" ] || continue
     if ! mine="$(tool_link_line "$line" "$name")"; then

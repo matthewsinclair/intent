@@ -39,6 +39,30 @@ The `.errors` file starts as an in-flight marker and is sealed when the run ends
 
 A run whose output shows it examined nothing (zero tests, or zero source files for credo) is PROMOTED TO FAILED, and the reason is written into the seal: a filter that matches nothing exits 0 and would otherwise read as a pass. Pass `--allow-empty` after the option when an empty run is intended, or declare `grammar: generic` on the option in config to stop the count. `lua` is never promoted, because devbin cannot count its output, and neither is output with no summary line to count. A run whose count devbin could not read, because its own reading of the output failed, is promoted too, with the failure named, and `--allow-empty` does not cover it.
 
+## The seal line
+
+Each sealed gate also prints one line for a program to read, as the last line of its report, and writes the same line into its `.out` log after `commit at close`:
+
+    devbin| seal: devbin-seal/1 {"verdict":"green","exit":0,"grammar":"shell","gate":"SHELL","counts":{"passed":41,"failed":0,"skipped":1},"examined":null,"commit":"<sha>","commit_at_close":"<sha>","log":"tmp/test/<stamp>.SHELL.out","errors":"tmp/test/<stamp>.SHELL.errors"}
+
+A program that runs devbin takes each stdout line that starts with `devbin| seal: devbin-seal/1 ` and reads the rest of it as one JSON object. A verb that runs several gates prints one line at the end of each gate's report, so read all of stdout, not only its last line. A gate that runs inside another gate's command writes its line only into its own `.out`, so a parent's log and console hold only the parent's line. devbin knows such a gate by `DEVBIN_GATE_PARENT`, which a gate puts in its command's environment and which reaches each process below it. So a program that runs devbin to read its seal line starts devbin without it, eg `env -u DEVBIN_GATE_PARENT bin/devbin test all`. A devbin that a gate's command starts without it, as under `env -i` or ssh, prints its own line onto its parent's console. The fields, in their order:
+
+    verdict          green or red, after the empty-run promotion; refused (below)
+    exit             the tool's own exit code, or null when a signal ended the run
+    grammar          the declared grammar's name
+    gate             the suffix that names the gate's files
+    counts           null, or passed, failed, and skipped, each an integer or null
+    examined         the files credo or critic examined, or null
+    commit           the commit at the start: the full sha, with " +dirty" or " +unreadable", or "unknown"
+    commit_at_close  the commit at the close, in the same form
+    log, errors      the kept pair, relative to the project root; null with --no-out
+
+The counts come from the counter that decides an empty run, and they are null when the grammar has none or when the tool printed no summary line. When devbin's count failed, or gave a reading that is not four fields, each count is null, with a warning, so a reader can tell a gate whose count failed from a gate that counts no tests. cargo's ignored, measured, and filtered-out tests did not run, so they are in no count. A bats skip is a skip: TAP's SKIP directive, a `#`, blanks, and `skip` in any case, with no word character after it. A promoted run reads exit 0 and verdict red. A run that a signal ended reads exit null and verdict red, and its counts are those of what ran before the signal. A count and exit have at most 15 digits. A value outside its set is null, with a warning, so the line holds no absolute path. The line, its LF included, is at most 512 bytes, so it fits one write to a pipe that no other writer can split: a longer one drops gate, then errors, then log.
+
+When devbin cannot write a seal green, the run prints REFUSING A VERDICT, and its console line says verdict refused, with null counts. So does the console line of a run that exited 0 and whose seal is gone at the close, because its directory could not be made again. The `.out` copy, written before the seal, still says green. In these cases only, the two copies differ, and the console's copy rules. Such a gate exits 1, so a reader of the exit alone does not take it as green. Inside `all`, the gate's own exit stays its tool's, the summary refuses its verdict once, under REFUSING A VERDICT, and `all` exits 1. A new field can come within devbin-seal/1, so a reader ignores a field it does not know. A change of a field's type or meaning is devbin-seal/2.
+
+A line is the verdict of one gate, and devbin's exit is the verdict of the whole run. They can differ: a step with no seal, eg an option with no `log:`, prints no line and can still fail the run, and so can `all`'s refusal of its own count. So a reader takes a run as green only when devbin exits 0 and each seal line that it printed says green. A verdict that the reader does not know, a line that it cannot read, and a line of a version that it does not know are each not green. With no line, because the verb ran no sealed gate or the devbin is older than the seal line, the exit is the whole verdict.
+
 ## all
 
 `bin/devbin test all` runs every active option not marked `in_all: false`, those named in config first and then the rest in the order above, and does not stop at the first failure. It ends with a count of the options that ran, were inactive here and were skipped, then `FAILED:` naming each failed option and its seal, or `all test options passed`. The summary is a convenience; the seals are the record. It exits non-zero if any option failed, and refuses a verdict if no option ran.

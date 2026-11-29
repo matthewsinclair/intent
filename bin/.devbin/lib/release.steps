@@ -20,9 +20,13 @@
 #   release_tree_state [all|out|in]              `<hash><TAB><path>` per dirty path, now
 #   release_tree_changed <before> <after>        the paths two tree states disagree on
 #   release_gates_run <gate>...                  the gates given, in place, failing a run the tree or HEAD moved under
-#   release_gates_verdict <sha>                  the gates' sealed verdict on <sha> on this platform
+#   release_gates_verdict <sha> [<suffix>]       the gates' sealed verdict on <sha> on this platform
 #   release_gates_word <sha> <verdict>           the local gates' state from a verdict, the one mapping (pure)
 #   release_gates_state <sha>                    release_gates_word over a fresh read, for status and release gates
+#   gates_mode_words <keep> <run> <all>          the words that name a run's mode (pure)
+#   gates_record_mode <out>                      the mode a GATES or GATESPART record names
+#   gates_leg_table <out> <leg> <sha> <list> <asked>
+#                                                one line per gate of release.gates, from a leg's record
 #   release_read_stamp <root> <version> <views>  the stamp step's postcondition, read under <root>
 #   release_read_clean                           the commit step's cleanliness clause, the working tree
 #   release_read_tag <tag> <root> <version>      the tag step's postcondition, with the reuse report
@@ -638,6 +642,13 @@ release_tree_changed() {
 # ran, fails the run. Exit 0 only when at least one gate ran, every gate passed
 # and nothing moved (ST0011).
 #
+# EACH GATE'S EXIT IS A LINE OF THE RECORD, `release: gates: gate "<gate>":
+# exit <n>`, printed as it ends, so a reader of the record knows what ran and
+# how each ended. UNDER RELEASE_GATES_KEEP_GOING, 1, which its caller sets as it
+# sets RELEASE_GATES_AT, every gate runs whatever an earlier one gave, and the
+# run fails at the end, after the tree and HEAD are read again, naming each
+# gate that failed (issue I2d204af).
+#
 # WHAT MOVED IS SAID, NOT WHO MOVED IT (issue 0355): two reads of the tree
 # cannot tell a gate's write from another session's in a checkout several
 # share, so each refusal names the paths or the commits and both causes.
@@ -665,7 +676,7 @@ release_tree_changed() {
 # one line goes there too, for the cut's summary row: under the seal this runs
 # in a pipeline's subshell, where a row it made would be lost.
 release_gates_run() {
-  local launcher="${PROJECT_ROOT:?}/bin/devbin" gate before after changed head_before head_after rc n=0
+  local launcher="${PROJECT_ROOT:?}/bin/devbin" gate before after changed head_before head_after rc n=0 red=""
   local ubefore="" uafter="" uchanged="" udirty=""
   local -a gw=()
   [ "$#" -gt 0 ] || { _release_gates_refuse "release.gates declares no gate, so there is nothing to run"; return 1; }
@@ -687,8 +698,15 @@ release_gates_run() {
     printf '\nrelease: gate: %s %s\n' "${DEVBIN_INVOKE:-bin/devbin}" "$gate"
     rc=0
     "$launcher" "${gw[@]}" || rc=$?
-    [ "$rc" -eq 0 ] || { _release_gates_refuse "gate '$gate' failed (exit $rc)"; return 1; }
+    printf 'release: gates: gate "%s": exit %s\n' "$gate" "$rc"
     n=$((n + 1))
+    [ "$rc" -eq 0 ] && continue
+    if [ "${RELEASE_GATES_KEEP_GOING:-}" = 1 ]; then
+      red+=", '$gate' (exit $rc)"
+      continue
+    fi
+    _release_gates_refuse "gate '$gate' failed (exit $rc)"
+    return 1
   done
   after="$(release_tree_state out)" || { _release_gates_refuse "the tree could not be read after the gates"; return 1; }
   changed="$(release_tree_changed "$before" "$after")" ||
@@ -708,6 +726,10 @@ release_gates_run() {
   head_after="$(git rev-parse HEAD)" || { _release_gates_refuse "HEAD could not be read after the gates"; return 1; }
   [ "$head_after" = "$head_before" ] ||
     { _release_gates_refuse "HEAD moved from ${head_before:0:12} to ${head_after:0:12} while the gates ran -- by a gate, or by another session in this checkout; the gates examine the release commit, so nothing may commit while they run"; return 1; }
+  if [ -n "$red" ]; then
+    _release_gates_refuse "each gate ran, and these failed: ${red#, }"
+    return 1
+  fi
   if [ -n "$uchanged" ]; then
     printf '\nrelease: gates: %s gate(s) passed on %s, and the tree changed only under release.unread, which no gate reads\n' "$n" "${head_before:0:12}"
   else
@@ -876,12 +898,14 @@ _release_preflight_refuse() {
   printf '%s\n' "$2" >>"$1"
 }
 
-# release_gates_verdict <sha> -- what the gates' sealed runs on this platform say
-# about <sha>: seal_verdict's word, a TAB and its detail, over the GATES pairs
-# under tmp/release/ (ST0011). release_gates_word maps it to the local gates'
-# state, and the cut's leg line carries the answer its legs step decided on.
+# release_gates_verdict <sha> [<suffix>] -- what the gates' sealed runs on this
+# platform say about <sha>: seal_verdict's word, a TAB and its detail, over the
+# GATES pairs under tmp/release/ (ST0011), or the pairs of <suffix>, GATESPART
+# for a run of a part of release.gates, which no reader of GATES takes (issue
+# I2d204af). release_gates_word maps it to the local gates' state, and the
+# cut's leg line carries the answer its legs step decided on.
 release_gates_verdict() {
-  seal_verdict "$(gate_out_dir release)" GATES "$1" "$(platform_identity)"
+  seal_verdict "$(gate_out_dir release)" "${2:-GATES}" "$1" "$(platform_identity)"
 }
 
 # release_gates_word <sha> <verdict> -- the local gates' state for <sha> on this
@@ -913,6 +937,100 @@ release_gates_word() {
 # release gates print.
 release_gates_state() {
   release_gates_word "$1" "$(release_gates_verdict "$1")"
+}
+
+# gates_mode_words <keep> <run> <all> -- the words that name a run's mode in
+# its record and its lines: `keep-going` when <keep> is 1, `only <run> of
+# <all>` when it runs a part of release.gates, both, or nothing for a run of
+# every gate stopping at the first red, as a cut's is. Pure.
+gates_mode_words() {
+  local w=""
+  [ "$1" != 1 ] || w="keep-going"
+  [ "$2" = "$3" ] || w="${w:+$w, }only $2 of $3"
+  printf '%s\n' "$w"
+}
+
+# gates_record_mode <out> -- the mode a GATES or GATESPART record names in its
+# `from:` line, gates_mode_words' words, empty for a run of every gate that
+# stops at its first red, which is what a record that names none ran: a
+# devbin older than these words ran that way whatever it was asked. Status 1
+# when <out> names no list of gates.
+gates_record_mode() {
+  local line rest
+  line="$(LC_ALL=C grep -m 1 -E '^devbin\| +from: release\.gates \(' "$1" 2>/dev/null)" || return 1
+  rest="${line#*release.gates (}"
+  rest="${rest#*)}"
+  rest="${rest% -- release_gates_run in this process, not a command line}"
+  case "$rest" in
+    ", "*) printf '%s\n' "${rest#, }" ;;
+    *) printf '\n' ;;
+  esac
+}
+
+# gates_leg_table <out> <leg> <sha> <list> <asked> -- one line for each gate of
+# <list>, release.gates at <sha>, in order, from the record <out>, a leg's kept
+# GATES or GATESPART log, sealed green or failed, so each gate it started has
+# its result there: `<leg> at <sha12>, gate <i> of <n>, "<gate>": exit <rc>`
+# for a gate the record ran, or `not run, <why>`, naming why: outside --only,
+# the gates stopped at an earlier red, or the run stopped before it. The exits
+# are the record's own lines, `release: gates: gate "<gate>": exit <rc>`; a
+# record an older devbin wrote has none, so a gate it started and named in no
+# failure passed, and the one it named failed. <asked> is the mode the caller
+# asked for (gates_mode_words), so a record that ran another one says so: its
+# devbin is older than these words (issue I2d204af).
+gates_leg_table() {
+  local out="$1" leg="$2" sha="$3" list="$4" asked="$5" g l rc mode ran="" from i=0 n red="" why
+  local -a _glt_all=() _glt_lines=()
+  mapfile -t _glt_all < <(printf '%s\n' "$list" | sed '/^$/d')
+  n="${#_glt_all[@]}"
+  [ ! -f "$out" ] || mapfile -t _glt_lines <"$out"
+  mode="$(gates_record_mode "$out")" || mode=""
+  # The gates the record says it ran: the list in its `from:` line.
+  for l in ${_glt_lines[@]+"${_glt_lines[@]}"}; do
+    case "$l" in
+      "devbin|"*"from: release.gates ("*)
+        from="${l#*release.gates (}"
+        ran=", ${from%%)*}, "
+        break
+        ;;
+    esac
+  done
+  if [ "$mode" != "$asked" ]; then
+    printf 'release: gates: %s at %s ran %s, not %s as asked: the devbin at %s is older than --keep-going and --only\n' \
+      "$leg" "${sha:0:12}" "${mode:-every gate to its first red}" "${asked:-every gate to its first red}" "${sha:0:12}"
+  fi
+  for g in ${_glt_all[@]+"${_glt_all[@]}"}; do
+    i=$((i + 1))
+    rc="" why=""
+    for l in ${_glt_lines[@]+"${_glt_lines[@]}"}; do
+      case "$l" in
+        "release: gates: gate \"$g\": exit "*) rc="${l##*: exit }" ;;
+        "release: gates: gate '$g' failed (exit "*)
+          if [ -z "$rc" ] || [ "$rc" = 0 ]; then
+            rc="${l##* }"
+            rc="${rc%)}"
+          fi
+          ;;
+        "release: gate: "*" $g") [ -n "$rc" ] || rc=0 ;;
+      esac
+    done
+    if [ -n "$rc" ]; then
+      printf 'release: gates: %s at %s, gate %s of %s, "%s": exit %s\n' "$leg" "${sha:0:12}" "$i" "$n" "$g" "$rc"
+      [ "$rc" = 0 ] || [ -n "$red" ] || red="$i"
+      continue
+    fi
+    case "$ran" in
+      *", $g, "*)
+        if [ -n "$red" ] && [[ "$mode" != *keep-going* ]]; then
+          why="the gates stopped at the red of gate $red"
+        else
+          why="the run stopped before it"
+        fi
+        ;;
+      *) why="outside --only" ;;
+    esac
+    printf 'release: gates: %s at %s, gate %s of %s, "%s": not run, %s\n' "$leg" "${sha:0:12}" "$i" "$n" "$g" "$why"
+  done
 }
 
 # release_read_clean -- the commit step's cleanliness clause over the working tree: no

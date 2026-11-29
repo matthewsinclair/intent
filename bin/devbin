@@ -71,6 +71,22 @@ else
 fi
 export BIN_DIR PROJECT_ROOT DEVBIN_DIR DEVBIN_LIB
 
+# `devbin bash` IS ANSWERED BEFORE THE FLOOR. It prints the
+# bash that devbin's handlers run on, for a caller that needs a bash at the
+# floor, and that caller can run below it, eg on macOS's /bin/bash 3.2. So this
+# reads the floor and the search alone, from the head of lib/helpers that
+# parses under any bash, as the lanes runner does, and answers before the
+# floor's check could refuse it. No config is read before it, so none decides
+# the answer. Any other words, or more of them, go on to the floor's check.
+if [ "$#" -eq 2 ] && [ "$1" = devbin ] && [ "$2" = bash ]; then
+  _DEVBIN_FLOOR_ONLY=1
+  # shellcheck source=lib/helpers
+  . "$DEVBIN_LIB/helpers"
+  unset _DEVBIN_FLOOR_ONLY
+  bash_for_devbin
+  exit 0
+fi
+
 # shellcheck source=lib/helpers
 . "$DEVBIN_LIB/helpers"
 require_path_bash_floor

@@ -440,25 +440,22 @@ _tool_publish_facts() {
 }
 
 # _tool_publish_target <prefix> <name> <manifest> <force> -- refuse a prefix the
-# publish may not write: a file, Homebrew's keg (its manifest says
-# `managed_by: brew`), another tool's install, this tool's without --force, or
-# a directory holding files and no manifest of this tool's (T2).
+# publish may not write: a file, or a directory holding files and no manifest
+# of this tool's (publish_prefix_refusal), Homebrew's keg (its manifest says
+# `managed_by: brew`), another tool's install, or this tool's without --force
+# (T2).
 _tool_publish_target() {
   local p="$1" name="$2" m="$3" force="$4" owner t
-  [ ! -e "$p" ] || [ -d "$p" ] || die "$p is not a directory, so $name cannot be published there"
-  if [ -f "$p/$m" ]; then
-    owner="$(tool_manifest_field "$p" "$m" managed_by 2>/dev/null || true)"
-    t="$(tool_manifest_field "$p" "$m" tool 2>/dev/null || true)"
-    [ "$owner" != brew ] || die "$p is the $name Homebrew installed, and Homebrew replaces it whole at each version, so devbin will not write into it
+  publish_prefix_refusal "$p" "$name" "$m"
+  [ -f "$p/$m" ] || return 0
+  owner="$(tool_manifest_field "$p" "$m" managed_by 2>/dev/null || true)"
+  t="$(tool_manifest_field "$p" "$m" tool 2>/dev/null || true)"
+  [ "$owner" != brew ] || die "$p is the $name Homebrew installed, and Homebrew replaces it whole at each version, so devbin will not write into it
        to update it:  brew upgrade $name"
-    [ "$t" = "$name" ] || die "$p holds an install whose manifest names ${t:-no tool}, not $name, so it is left as it is"
-    [ "$force" = yes ] || die "$name is already published at $p
+  [ "$t" = "$name" ] || die "$p holds an install whose manifest names ${t:-no tool}, not $name, so it is left as it is"
+  [ "$force" = yes ] || die "$name is already published at $p
        to replace it:  $DEVBIN_INVOKE install --force"
-    return 0
-  fi
-  if [ -d "$p" ] && [ -n "$(ls -A -- "$p" 2>/dev/null)" ]; then
-    die "$p holds files no install of $name wrote (it has no $m), so it is left as it is -- move it aside, or publish to another prefix"
-  fi
+  return 0
 }
 
 # _tool_publish_write <prefix> <manifest> <set> -- each place of <set> copied
@@ -830,10 +827,16 @@ _tool_use_point() {
 # _tool_use_brew <links> -- remove the tool's whole link set, once each link
 # there is one into the tool's own trees and Homebrew's copy would answer for
 # each once it is gone (tool_brew_answer_state); otherwise refuse, removing
-# nothing, naming the link and why, with that cause's remedy.
+# nothing (T5). A file where a link belongs, or a link into no tree of the
+# tool, stops it at once. A link that no Homebrew copy would answer for stops
+# it once every link is read: the refusal names the first such link, each
+# cause once, each link it would have removed and the tree that link serves
+# (_tool_state_words), and each cause's remedy, as devbin's own refusal names
+# its one link (_use_no_brew).
 _tool_use_brew() {
-  local name from p state brew why formula
-  local -a gone=()
+  local name from p state brew why fix formula first="" served="" whyl fixl
+  local -a gone=() whys=() fixes=()
+  local -A seen=()
   formula="$(cfg_formula_name)" || return 1
   while IFS=$'\t' read -r name from; do
     [ -n "$name" ] || continue
@@ -848,21 +851,32 @@ _tool_use_brew() {
       *) die "${state#bad }
        it is not a link into a tree of $formula, so use brew leaves it: remove it by hand" ;;
     esac
+    gone+=("$p")
+    served+=$'\n'"       the link $p stays, serving $(_tool_state_words "$state")"
     brew="$(tool_brew_answer_state "$formula" "$name")"
     case "$brew" in
-      "brew "*) ;;
+      "brew "*) continue ;;
       absent)
-        die "use brew removes nothing: no Homebrew $name would answer once the link is gone
-       $(tool_brew_none_why "$formula")
-       $(tool_brew_unplaced_fix "$formula"), then run bin/devbin use brew again, or stay on dev or opt" ;;
+        why="$(tool_brew_none_why "$formula")"
+        fix="$(tool_brew_unplaced_fix "$formula")"
+        ;;
       *)
         why="$(tool_brew_path_why "$formula" "$name" "$brew" "$p")" ||
           die "cannot tell what would answer $name on PATH once the link $p is gone: $brew"
-        die "use brew removes nothing: no Homebrew $name would answer once the link is gone
-       ${why%%$'\n'*}
-       ${why#*$'\n'}, then run bin/devbin use brew again, or stay on dev or opt" ;;
+        fix="${why#*$'\n'}"
+        why="${why%%$'\n'*}"
+        ;;
     esac
-    gone+=("$p")
+    [ -n "$first" ] || first="$name"
+    [ -n "${seen[why:$why]:-}" ] || { whys+=("$why"); seen[why:$why]=1; }
+    [ -n "${seen[fix:$fix]:-}" ] || { fixes+=("$fix"); seen[fix:$fix]=1; }
   done <<<"$1"
+  if [ -n "$first" ]; then
+    printf -v whyl '%s\n       ' "${whys[@]}"
+    printf -v fixl '%s; ' "${fixes[@]}"
+    die "use brew removes nothing: no Homebrew $first would answer once the link is gone
+       ${whyl%$'\n       '}$served
+       ${fixl%; }, then run bin/devbin use brew again, or stay on dev or opt"
+  fi
   [ "${#gone[@]}" -eq 0 ] || rm -f -- "${gone[@]}" || die "cannot remove the links: ${gone[*]}"
 }

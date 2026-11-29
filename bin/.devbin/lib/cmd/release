@@ -66,7 +66,7 @@ usage() {
       status) printf '%s %s %s <vX.Y.Z>\n' "$lead" "$me" "$v" ;;
       attach) printf '%s %s %s <vX.Y.Z> [--from <dir>]\n' "$lead" "$me" "$v" ;;
       snapshot) printf '%s %s %s <vX.Y.Z | --commit <rev>> <new-dir> [--no-parent]\n' "$lead" "$me" "$v" ;;
-      gates) printf '%s %s %s [--rerun] [--leg <host>]\n' "$lead" "$me" "$v" ;;
+      gates) printf '%s %s %s [--rerun] [--keep-going] [--only <gate>]... [--leg <host> [--undeclared] [--at <sha>]]\n' "$lead" "$me" "$v" ;;
       target) printf '%s %s %s [--ref <ref>]\n' "$lead" "$me" "$v" ;;
       *) printf '%s %s %s\n' "$lead" "$me" "$v" ;;
     esac
@@ -102,7 +102,12 @@ usage() {
     printf '  own, tmp/release/<stamp>.GATES.{out,errors}: the record a cut reads for the\n'
     printf '  commit the tree stands on and this platform before it runs them again.\n'
     printf '  It reads that record first, as a cut does, and runs nothing where a\n'
-    printf '  sealed green stands; --rerun runs them all the same.\n'
+    printf '  sealed green stands; --rerun runs them all the same. --keep-going runs\n'
+    printf '  each gate past a red, and --only <gate>, a whole line of release.gates,\n'
+    printf '  once for each, runs that part alone, under a seal of its own that no cut\n'
+    printf '  reads. --leg <host> runs them on a host release.legs names; with\n'
+    printf '  --undeclared, on one it does not, for one run no cut reads; --at <sha>\n'
+    printf '  runs them at that commit in place of HEAD, whatever the tree holds.\n'
   fi
   if offered target; then
     printf '  target: the release'"'"'s target as the tree declares it, the pair a cut\n'
@@ -174,6 +179,13 @@ snap_words=()
 rerun=0
 leg_host=""
 ref=""
+# release gates' own words (issue I2d204af): each gate past a red, a part of
+# release.gates by its lines, a host the run's commit does not declare, and a
+# named commit in place of HEAD.
+keep_going=0
+only_gates=()
+undeclared=0
+at_sha=""
 
 # Every verb but the cut has a word, read from the one list (cfg_release_verbs).
 if [ "$1" != cut ] && grep -qxF -- "$1" <<<"$ALL_VERBS"; then
@@ -257,6 +269,27 @@ while [ $# -gt 0 ]; do
       [ -z "$leg_host" ] || refuse "--leg once only, got $leg_host and ${2:-nothing}"
       [ $# -ge 2 ] && [ -n "$2" ] || refuse "--leg needs a host release.legs names"
       leg_host="$2"
+      shift
+      ;;
+    --keep-going)
+      [ "$verb" = gates ] || refuse "--keep-going applies to release gates, not to release $verb"
+      keep_going=1
+      ;;
+    --only)
+      [ "$verb" = gates ] || refuse "--only applies to release gates, not to release $verb"
+      [ $# -ge 2 ] && [ -n "$2" ] || refuse "--only needs a gate, a whole line of release.gates"
+      only_gates+=("$2")
+      shift
+      ;;
+    --undeclared)
+      [ "$verb" = gates ] || refuse "--undeclared applies to release gates --leg, not to release $verb"
+      undeclared=1
+      ;;
+    --at)
+      [ "$verb" = gates ] || refuse "--at applies to release gates --leg, not to release $verb"
+      [ -z "$at_sha" ] || refuse "--at once only, got $at_sha and ${2:-nothing}"
+      [ $# -ge 2 ] && [ -n "$2" ] || refuse "--at needs a commit's full sha"
+      at_sha="$2"
       shift
       ;;
     --ref)
@@ -727,8 +760,15 @@ gates_cache_bound_kib() {
 #
 # THE GATES ARE HANDED THEIR OWN DIRECTORY, DEVBIN_GATE_CACHE (gates_cache_dir,
 # issue 0335), or the run is refused before any gate starts, saying why.
+#
+# A RUN OF ANOTHER MODE (issue I2d204af), `release gates`' alone, names it
+# after the list in the same `from:` line: <suffix>, GATESPART for a part of
+# release.gates, which no reader of a GATES record takes; <keep>, 1 to run each
+# gate past a red (release_gates_run's RELEASE_GATES_KEEP_GOING); and <mode>,
+# the words the line carries, `keep-going`, `only <n> of <all>` or both. A cut
+# names none of the three, so its record and its line are as they were.
 gates_sealed() {
-  local sha="$1" why seal verdict gcache
+  local sha="$1" suffix="${4:-GATES}" keep="${5:-0}" mode="${6:-}" why seal verdict gcache
   if ! gcache="$(gates_cache_dir)"; then
     _release_gates_refuse "the gates' own directory cannot be handed them as DEVBIN_GATE_CACHE: $gcache"
     return 1
@@ -738,21 +778,21 @@ gates_sealed() {
   # commit, or the clean HEAD release gates read. Unset first, since a local
   # shadowing an exported value stays exported, so it reaches no gate; then
   # set here alone, as RELEASE_GATES_WHY is set by its caller alone.
-  unset RELEASE_GATES_AT
-  local RELEASE_GATES_AT="$sha"
+  unset RELEASE_GATES_AT RELEASE_GATES_KEEP_GOING
+  local RELEASE_GATES_AT="$sha" RELEASE_GATES_KEEP_GOING="$keep"
   # THE RECORD NAMES ITS SCOPE: the list goes in the invocation block's `from:`
   # line, and each gate is an argument of the one command the run ran. The
   # list is the declared one, never the verb's argv, so no flag of devbin's
   # reaches release_gates_run through it.
-  if ! DEVBIN_GATE_CACHE="$gcache" release_target_run "$2" "$3" run_gate --label "release gates" --suffix GATES --grammar generic --purge \
+  if ! DEVBIN_GATE_CACHE="$gcache" release_target_run "$2" "$3" run_gate --label "release gates" --suffix "$suffix" --grammar generic --purge \
     --out-dir "$(gate_out_dir release)" \
-    --source "release.gates ($(printf '%s, ' "${gl[@]}" | sed 's/, $//')) -- release_gates_run in this process, not a command line" \
+    --source "release.gates ($(printf '%s, ' "${gl[@]}" | sed 's/, $//'))${mode:+, $mode} -- release_gates_run in this process, not a command line" \
     -- release_gates_run "${gl[@]}"; then
     return 1
   fi
   # run_gate leaves the seal it wrote in its `errors` global (open_run_log).
   seal="$(abs_path "$errors")"
-  verdict="$(release_gates_verdict "$sha")"
+  verdict="$(release_gates_verdict "$sha" "$suffix")"
   if [ "${verdict%%$'\t'*}" = green ] && [ "${verdict#*$'\t'}" = "$seal" ]; then
     return 0
   fi
@@ -779,6 +819,45 @@ release_list_into() {
 # gates_list <list> -- the gates of release.gates, as read, into the caller's
 # array `gl`, one element per declared gate.
 gates_list() { release_list_into gl "$1"; }
+
+# gates_select <list> [<gate>...] -- the gates a run of release gates runs, from
+# <list>, release.gates as its commit declares it, into the caller's array
+# `gl`: every gate, or, given <gate>s, the lines --only named, each a whole line
+# of <list>, in <list>'s order, never the order given (issue I2d204af). Sets
+# GATES_ALL_N, the count of <list>'s gates. Status 1, with the reason in
+# GATES_SELECT_WHY, for a <gate> that is no line of <list> or one given twice,
+# so nothing runs. Run in the caller's shell, never in a substitution.
+GATES_ALL_N=0 GATES_SELECT_WHY=""
+gates_select() {
+  local list="$1" g a _gs_seen=$'\n' found
+  local -a _gs_all=()
+  shift
+  release_list_into _gs_all "$list"
+  GATES_ALL_N="${#_gs_all[@]}" GATES_SELECT_WHY=""
+  gl=(${_gs_all[@]+"${_gs_all[@]}"})
+  [ "$#" -gt 0 ] || return 0
+  for g in "$@"; do
+    case "$_gs_seen" in
+      *$'\n'"$g"$'\n'*)
+        GATES_SELECT_WHY="--only names the gate '$g' twice"
+        return 1
+        ;;
+    esac
+    _gs_seen+="$g"$'\n'
+    found=no
+    for a in ${_gs_all[@]+"${_gs_all[@]}"}; do
+      [ "$a" != "$g" ] || found=yes
+    done
+    if [ "$found" = no ]; then
+      GATES_SELECT_WHY="--only names '$g', which is no whole line of release.gates ($(printf '%s, ' ${_gs_all[@]+"${_gs_all[@]}"} | sed 's/, $//'))"
+      return 1
+    fi
+  done
+  gl=()
+  for a in ${_gs_all[@]+"${_gs_all[@]}"}; do
+    case "$_gs_seen" in *$'\n'"$a"$'\n'*) gl+=("$a") ;; esac
+  done
+}
 
 # gates_decision_words <state> -- release gates' decision in words, from a
 # release_gates_word line: `<detail>, so they are not run again` when it is
@@ -822,9 +901,19 @@ gates_decision_words() {
 # stands for one run of them whoever made it. A version that cannot be read is
 # refused before any gate runs, in version_unread's words, never run without.
 gates_verb() {
-  local stood list answer pair
+  local stood list answer pair keep="$keep_going" suffix=GATES mode
+  local -a _gv_only=(${only_gates[@]+"${only_gates[@]}"})
   unset RELEASE_GATES_WHY
   release_one_repository "release gates"
+  # A LEG'S HOST IS HANDED ITS MODE IN ITS ENVIRONMENT (issue I2d204af): the
+  # start on the host sets DEVBIN_RELEASE_GATES_KEEP_GOING, 1 or empty, and
+  # DEVBIN_RELEASE_GATES_ONLY, the lines --only named, one a line, or empty,
+  # both on every start, and the run there is `release gates` with no word of
+  # its own, which reads them. A word given here is the run's.
+  if [ "$keep" = 0 ] && [ "${#_gv_only[@]}" -eq 0 ]; then
+    [ "${DEVBIN_RELEASE_GATES_KEEP_GOING:-}" != 1 ] || keep=1
+    [ -z "${DEVBIN_RELEASE_GATES_ONLY:-}" ] || release_list_into _gv_only "$DEVBIN_RELEASE_GATES_ONLY"
+  fi
   # THE ONE READ OF release.unread HERE (issue 0355): the clean-tree read
   # below and the gates' seal leave its paths out, and the gates' record
   # names the list and what is dirty under it.
@@ -833,7 +922,14 @@ gates_verb() {
   git_identity_clean "$stood" ||
     die "release gates: the tree is not one commit, clean ($stood), so a run here would be a record of no commit -- commit or stash first"
   list="$(cfg_release_list gates)" || die "release gates: cannot read release.gates"
-  gates_list "$list"
+  gates_select "$list" ${_gv_only[@]+"${_gv_only[@]}"} || die "release gates: $GATES_SELECT_WHY, so nothing ran"
+  # A part of release.gates seals under GATESPART, a record no cut reads; a
+  # list that names every gate is the whole run.
+  [ "${#gl[@]}" = "$GATES_ALL_N" ] || suffix=GATESPART
+  mode="$(gates_mode_words "$keep" "${#gl[@]}" "$GATES_ALL_N")"
+  [ "$suffix" = GATES ] || printf 'release: gates: %s, so this run seals under GATESPART, a record no cut reads\n' "$mode"
+  # A sealed green of every gate stands for any part of them, and for a run
+  # past a red: each gate ran and passed.
   if [ "$rerun" = 0 ]; then
     answer="$(release_gates_state "$stood")"
     if [ "${answer%%$'\t'*}" = already ]; then
@@ -847,7 +943,7 @@ gates_verb() {
   runlog_assert_keep_runs
   pair="$(release_tree_target)" ||
     die "release gates: $pair; the gates are handed the release's target as DEVBIN_RELEASE_VERSION and DEVBIN_RELEASE_TARGET_TAG, so none runs without it"
-  gates_sealed "$stood" "${pair%%$'\t'*}" "${pair#*$'\t'}"
+  gates_sealed "$stood" "${pair%%$'\t'*}" "${pair#*$'\t'}" "$suffix" "$keep" "$mode"
 }
 
 # ---------------------------------------------------------------------------
@@ -923,30 +1019,61 @@ target_verb() {
 # declares (legs_rehearsal_problem).
 
 # gates_leg_verb <host> -- `release gates --leg <host>`: the remote leg on
-# <host>, a host release.legs names, at HEAD, a clean commit, sent the newest
-# release's tag beside it, as a cut sends its previous one; waited for under
-# ci.wait, each change of its answer said with the clock, as the cut's loop
-# says it (legs_say). 0 only on green. A green pair kept for HEAD answers
-# already and runs nothing, unless --rerun. A host that cannot be reached, a
-# start the host refuses, a red, an unknown and a run not green by the
-# deadline are each 1, saying why; a run still going at the deadline goes on
-# there, and the next run at HEAD reads it.
+# <host>, at HEAD, a clean commit, or at the commit --at names, whatever the
+# tree holds, sent the newest release's tag beside it, as a cut sends its
+# previous one; waited for under ci.wait, each change of its answer said with
+# the clock, as the cut's loop says it (legs_say). THE RUN'S COMMIT DECIDES
+# (issue I2d204af): its own config says whether release.legs names <host>,
+# which the rehearsal of a declared leg needs and --undeclared refuses, and
+# which gates it runs, the --only lines held to them. A run on a host its
+# commit does not name is no rehearsal: the pre-flight compares the leg config
+# at a record's commit with HEAD's, so it never reads one. --keep-going and
+# --only go to the host in the run's environment. Once the record is read, one
+# line for each gate of release.gates at the commit says its exit, or why it
+# did not run, in the mode the record names (gates_leg_table). 0 only on a
+# green record: of every gate, or of the part --only asked. A green pair of
+# every gate kept for the commit answers already and runs nothing, unless
+# --rerun. A host that cannot be reached, a start the host refuses, a red, an
+# unknown and a run not green by the deadline are each 1, saying why; a run
+# still going at the deadline goes on there, and the next run at the commit
+# reads it.
 gates_leg_verb() {
-  local host="$1" stood list project why tpl base sha secs kib t0 line word prev="" dir udirt
+  local host="$1" stood project why tpl base sha secs kib t0 line word prev="" dir udirt legs_at gates_at suffix=GATES mode rmode onlyl="" seal
   release_one_repository "release gates"
   # THE ONE READ OF release.unread HERE (issue 0355): the clean-tree read
   # leaves its paths out, and what is dirty under it is named, since the host
   # is sent HEAD's commit alone.
   release_unread_load || die "release gates --leg: cannot read release.unread"
-  stood="$(git_head_identity "$PROJECT_ROOT")"
-  git_identity_clean "$stood" ||
-    die "release gates --leg: the tree is not one commit, clean ($stood), so a run on $host would be a record of no commit -- commit or stash first"
-  udirt="$(release_dirt in)" || die "release gates --leg: git status failed"
-  [ -z "$udirt" ] ||
-    printf 'release: gates: dirty only under release.unread, which no gate reads, and %s is sent HEAD alone: %s\n' "$host" "${udirt//$'\n'/, }"
-  list="$(cfg_release_list legs)" || die "release gates --leg: cannot read release.legs"
-  grep -qxF -- "$host" <<<"$list" ||
-    die "release gates --leg: $host is no host release.legs names (${list//$'\n'/, }) -- the rehearsal runs a declared leg"
+  if [ -n "$at_sha" ]; then
+    is_commit_sha "$at_sha" full ||
+      die "release gates --leg: --at takes a commit's full sha, and '$at_sha' is none, so its record would name no exact commit"
+    git -C "$PROJECT_ROOT" cat-file -e "$at_sha^{commit}" 2>/dev/null ||
+      die "release gates --leg: $at_sha is no commit in this repository"
+    sha="$at_sha"
+    printf 'release: gates: --at %s: %s is sent that commit alone, so this tree and its HEAD are not read\n' "${sha:0:12}" "$host"
+  else
+    stood="$(git_head_identity "$PROJECT_ROOT")"
+    git_identity_clean "$stood" ||
+      die "release gates --leg: the tree is not one commit, clean ($stood), so a run on $host would be a record of no commit -- commit or stash first, or name the commit with --at"
+    udirt="$(release_dirt in)" || die "release gates --leg: git status failed"
+    [ -z "$udirt" ] ||
+      printf 'release: gates: dirty only under release.unread, which no gate reads, and %s is sent HEAD alone: %s\n' "$host" "${udirt//$'\n'/, }"
+    sha="$(git -C "$PROJECT_ROOT" rev-parse HEAD)" || die "release gates --leg: HEAD cannot be read"
+  fi
+  legs_at="$(release_list_at "$sha" legs)" || die "release gates --leg: release.legs cannot be read at ${sha:0:12}"
+  gates_at="$(release_list_at "$sha" gates)" || die "release gates --leg: release.gates cannot be read at ${sha:0:12}"
+  if grep -qxF -- "$host" <<<"$legs_at"; then
+    [ "$undeclared" = 0 ] ||
+      die "release gates --leg: release.legs names $host at ${sha:0:12}, so this run is that leg's rehearsal -- drop --undeclared"
+  elif [ "$undeclared" = 0 ]; then
+    die "release gates --leg: $host is no host release.legs names at ${sha:0:12} (${legs_at//$'\n'/, }) -- the rehearsal runs a declared leg, and --undeclared runs one it does not name, for one run no cut reads"
+  fi
+  gates_select "$gates_at" ${only_gates[@]+"${only_gates[@]}"} || die "release gates --leg: $GATES_SELECT_WHY, so nothing ran"
+  if [ "${#gl[@]}" != "$GATES_ALL_N" ]; then
+    suffix=GATESPART
+    onlyl="$(printf '%s\n' "${gl[@]}")"
+  fi
+  mode="$(gates_mode_words "$keep_going" "${#gl[@]}" "$GATES_ALL_N")"
   project="$(legs_project_name)"
   why="$(release_leg_project_problem "$project")"
   [ -z "$why" ] || die "release gates --leg: $why -- set project.name to one"
@@ -956,19 +1083,25 @@ gates_leg_verb() {
   secs="$(release_seconds "$(cfg_release_get ci.wait)")" ||
     die "release gates --leg: release.ci.wait is not a duration (a whole number of s, m or h), so the run has no deadline to wait to"
   kib="$(gates_cache_bound_kib)" || die "release gates --leg: $kib"
-  sha="$(git -C "$PROJECT_ROOT" rev-parse HEAD)" || die "release gates --leg: HEAD cannot be read"
   dir="$(release_leg_dir "$PROJECT_ROOT" "$host")"
+  # A green record of every gate stands for any part of them, and for a run
+  # past a red.
   if [ "$rerun" = 0 ]; then
     line="$(seal_verdict "$dir" GATES "$sha" "")"
     if [ "${line%%$'\t'*}" = green ]; then
       printf 'release: gates: legs.%s is green at %s already, kept at %s, so it is not run again (--rerun runs it)\n' "$host" "${sha:0:12}" "${line#*$'\t'}"
+      seal="${line#*$'\t'}"
+      gates_leg_table "${seal%.errors}.out" "legs.$host" "$sha" "$gates_at" "$(gates_record_mode "${seal%.errors}.out")"
       return 0
     fi
   fi
   line="$(release_leg_reach "$host")"
   [ "${line%%$'\t'*}" = reached ] || die "release gates --leg: $host cannot be reached: ${line#*$'\t'}"
+  # The token this process holds the host's lock under, made here, before the
+  # start's subshell (release_leg_token_make).
+  release_leg_token_make
   t0=$SECONDS
-  line="$(release_leg_start "$PROJECT_ROOT" "$host" "$project" "$sha" "$base" "$kib")"
+  line="$(RELEASE_LEG_KEEP_GOING="$keep_going" RELEASE_LEG_ONLY="$onlyl" release_leg_start "$PROJECT_ROOT" "$host" "$project" "$sha" "$base" "$kib")"
   while :; do
     if [ "$line" != "$prev" ]; then
       legs_say "legs.$host" "$line"
@@ -982,14 +1115,51 @@ gates_leg_verb() {
       return 1
     fi
     sleep "$RELEASE_POLL_SECONDS"
-    line="$(release_leg_read "$PROJECT_ROOT" "$host" "$project" "$sha")"
+    line="$(release_leg_read "$PROJECT_ROOT" "$host" "$project" "$sha" "$suffix")"
   done
+  # THE MODE THE RECORD NAMES IS THE ONE REPORTED, never the one asked for: a
+  # devbin at the commit older than these words ran every gate to its first
+  # red, whatever it was handed, and its table says so.
+  rmode=""
+  case "$word" in
+    green | failed)
+      seal="${line#*$'\t'}"
+      if [ -f "${seal%.errors}.out" ]; then
+        rmode="$(gates_record_mode "${seal%.errors}.out")" || rmode=""
+        gates_leg_table "${seal%.errors}.out" "legs.$host" "$sha" "$gates_at" "$mode"
+      fi
+      ;;
+  esac
+  [ "$undeclared" = 0 ] ||
+    printf 'release: gates: release.legs does not name %s at %s, so this run is no rehearsal of a declared leg, and no cut reads it\n' "$host" "${sha:0:12}"
   if [ "$word" = green ]; then
-    printf 'release: gates: legs.%s is green at %s, its pair kept under %s\n' "$host" "${sha:0:12}" "$dir"
+    printf 'release: gates: legs.%s is green at %s%s, its pair kept under %s\n' "$host" "${sha:0:12}" "${rmode:+ ($rmode)}" "$dir"
+    [[ "$rmode" != *"only "* ]] ||
+      printf 'release: gates: legs.%s ran a part of release.gates, sealed under GATESPART, which no cut reads as the leg'"'"'s green\n' "$host"
     return 0
   fi
   printf 'release: gates: legs.%s at %s is not green: %s, %s\n' "$host" "${sha:0:12}" "$word" "${line#*$'\t'}"
   return 1
+}
+
+# config_text_at <commit> -- the project's config.yaml as <commit> holds it,
+# read from git, never from the tree. THE ONE READ of a commit's own config,
+# which leg_config_lines and release_list_at each load in a subshell of their
+# own, so this run's config stays as it is.
+config_text_at() {
+  git -C "$PROJECT_ROOT" show "$1:${DEVBIN_DIR#"$PROJECT_ROOT"/}/config.yaml" 2>/dev/null
+}
+
+# release_list_at <commit> <key> -- the release list <key>, legs or gates, as
+# <commit>'s own config.yaml declares it, one line each, as cfg_release_list
+# reads the tree's (issue I2d204af); status 1 when it cannot be read.
+release_list_at() {
+  local text
+  text="$(config_text_at "$1")" || return 1
+  (
+    cfg_load_string <<<"$text" || exit 1
+    cfg_release_list "$2"
+  )
 }
 
 # leg_config_lines <commit> -- the leg config <commit> declares, which a
@@ -999,9 +1169,8 @@ gates_leg_verb() {
 # stays as it is. Prints them sorted; status 1 when the commit's config cannot
 # be read.
 leg_config_lines() {
-  local rel text
-  rel="${DEVBIN_DIR#"$PROJECT_ROOT"/}/config.yaml"
-  text="$(git -C "$PROJECT_ROOT" show "$1:$rel" 2>/dev/null)" || return 1
+  local text
+  text="$(config_text_at "$1")" || return 1
   (
     cfg_load_string <<<"$text" || exit 1
     legs="$(cfg_release_list legs)" || exit 1
@@ -2062,6 +2231,9 @@ legs_step() {
   fi
   LEG_ROOT="$PROJECT_ROOT" LEG_SHA="$commit" LEG_VERSION="$v" LEG_TAG="$tag"
   LEG_PROJECT="$(legs_project_name)"
+  # The token every remote leg's start in this cut holds its host's lock
+  # under, made once, beside the context each start reads (release_leg_token_make).
+  release_leg_token_make
   # The previous release's tag, read only for a cut with a remote leg, the one
   # leg it is sent to.
   if [ "${#LEGS_REMOTE[@]}" -gt 0 ]; then
@@ -6035,6 +6207,8 @@ case "$verb" in
     if [ -n "$leg_host" ]; then
       gates_leg_verb "$leg_host" || exit 1
     else
+      [ "$undeclared" = 0 ] || refuse "--undeclared applies to release gates --leg <host>: it names a host release.legs does not"
+      [ -z "$at_sha" ] || refuse "--at applies to release gates --leg <host>: in place, the gates run on the tree as it stands"
       gates_verb || exit 1
     fi
     ;;

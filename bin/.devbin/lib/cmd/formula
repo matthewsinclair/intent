@@ -602,7 +602,10 @@ publish_ruby() {
 # bin/<name> and each other runtime file at its place, as the release's own
 # archive packs it. Homebrew enters an archive's one top-level directory before
 # the install runs, so one that holds only bin/ stages as bin's own files, and
-# those go into libexec/bin.
+# those are copied into libexec/bin, as the root's are into libexec (T8: the
+# stage copied, never moved). A link among them stays a link: `cp_r` follows a
+# link given as a source unless `dereference_root: false` says not to, and a
+# utility linked to its dispatcher would then become a second copy of it.
 #
 # AN ARCHIVE PACKED AT THE ROOT IS COPIED INTO libexec, NEVER MOVED (issue
 # 0349). Once the install is done, Homebrew moves the stage's metafiles (a
@@ -633,7 +636,8 @@ publish_ruby() {
 # with the trailing comma Homebrew's style asks of a multi-line one.
 assets_ruby() {
   local n
-  printf '%s\n' 'if buildpath.basename.to_s == "bin"' '  (libexec/"bin").install Dir["*"]' 'else' \
+  printf '%s\n' 'if buildpath.basename.to_s == "bin"' '  (libexec/"bin").mkpath' \
+    '  cp_r Dir["*"], libexec/"bin", preserve: true, dereference_root: false' 'else' \
     '  libexec.mkpath' '  cp_r Dir["*"], libexec, preserve: true' 'end'
   for n in "${F_LINKS[@]}"; do
     printf 'chmod 0755, libexec/"bin/%s"\n' "$n"

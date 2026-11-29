@@ -204,6 +204,7 @@ infra_domain_pairs() {
     n="$(cfg_get "domains.$h.name" 2>/dev/null || true)"
     printf '%s\t%s\n' "$h" "$n"
   done
+  return 0
 }
 
 # SC2016 is suppressed for THIS function too, with its OWN directive rather

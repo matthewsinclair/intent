@@ -142,6 +142,27 @@ EOF
   return 1
 }
 
+# bash_for_devbin -- the bash that devbin's handlers run on, printed, for a
+# caller that needs a bash at the floor and keeps no copy of the floor or the
+# search (`devbin bash`). The bash PATH finds, when it
+# meets the floor, since every `#!/usr/bin/env bash` handler runs on it; else
+# the first bash at the floor that bash_floor_find finds, the one the floor's
+# refusal tells a caller to put first on PATH. When no bash meets the floor,
+# the floor's refusal for the bash PATH finds, exit 1. It parses and runs under
+# any bash, 3.2 included, because its caller can be below the floor.
+bash_for_devbin() {
+  local b="" v=""
+  if b="$(type -P bash)"; then
+    v="$(bash_floor_major "$b")" || v=""
+    if bash_meets_floor "$v"; then
+      printf '%s\n' "$b"
+      return 0
+    fi
+  fi
+  bash_floor_find && return 0
+  bash_floor_refuse "${v:-unknown}" "${b:-no bash on PATH}"
+}
+
 # THE FLOOR ALONE, FOR A CALLER UNDER ANY BASH (issue I5a905ad). The lanes
 # runner is started under the bash its suite runs under, which an older-shell
 # gate puts first on PATH, so it sources this file with _DEVBIN_FLOOR_ONLY set,
@@ -3173,6 +3194,7 @@ git_readonly() {
 # and git_readonly_index.
 _git_readonly_exec() {
   exec git --no-optional-locks -c core.fsmonitor=false -c core.untrackedCache=false "$@"
+  die "could not run git"
 }
 
 # git_readonly_index <index> <args...> -- git_readonly, asking against the
@@ -4483,6 +4505,7 @@ rlwrap_exec() {
   fi
   warn "rlwrap not found -- no history or tab completion (try: brew install rlwrap, or apt-get install rlwrap)"
   exec "$@"
+  die "could not run $1"
 }
 
 # ============================================================================
@@ -4839,14 +4862,24 @@ devbin_install_old() {
 }
 
 # tool_install_tree_word <root> <tool> <manifest> -- which tree an install
-# manifest at <root>/<manifest> says <root> is, one word, by T4's first two
-# rules: brew when it says `managed_by: brew`, opt when its `tool` is <tool>,
-# unknown otherwise, a manifest that cannot be read included. For a caller
-# that knows the manifest is an install's.
+# manifest at <root>/<manifest> says <root> is, one word, by tree_word_of, a
+# manifest that cannot be read reading as unknown. For a caller that knows the
+# manifest is an install's.
 tool_install_tree_word() {
-  if [ "$(tool_manifest_field "$1" "$3" managed_by 2>/dev/null || true)" = brew ]; then
+  local managed tool=""
+  managed="$(tool_manifest_field "$1" "$3" managed_by 2>/dev/null || true)"
+  [ "$managed" = brew ] || tool="$(tool_manifest_field "$1" "$3" tool 2>/dev/null || true)"
+  tree_word_of "$managed" "$tool" "$2"
+}
+
+# tree_word_of <managed_by> <tool> <self> -- T4's first two rules, for an
+# install manifest that records <managed_by> and <tool>: brew when brew manages
+# it, opt when its tool is <self>, unknown otherwise. The one statement of the
+# rules, for a reader of a manifest and for its writer, manifest_write. Pure.
+tree_word_of() {
+  if [ "$1" = brew ]; then
     printf 'brew\n'
-  elif [ "$(tool_manifest_field "$1" "$3" tool 2>/dev/null || true)" = "$2" ]; then
+  elif [ "$2" = "$3" ]; then
     printf 'opt\n'
   else
     printf 'unknown\n'
@@ -4870,6 +4903,22 @@ tool_unmanifested_keg() {
   [ "$a" = "$b" ]
 }
 
+# publish_prefix_refusal <prefix> <tool> <manifest> -- die, naming <prefix>,
+# where a publish of <tool> may not write (docs/dev-opt-brew.md, T2: a prefix
+# holding anything else is refused): a path that is no directory, or a
+# directory that holds files and no <manifest>, which are another's. A prefix
+# that is not there, an empty directory and one that holds <manifest> pass, to
+# the caller's own checks of the install there. The one statement of the rule
+# for devbin's own publish and a tool's (_tool_publish_target).
+publish_prefix_refusal() {
+  local p="$1" name="$2" m="$3"
+  [ ! -e "$p" ] || [ -d "$p" ] || die "$p is not a directory, so $name cannot be published there"
+  if [ -d "$p" ] && [ ! -f "$p/$m" ] && [ -n "$(ls -A -- "$p" 2>/dev/null)" ]; then
+    die "$p holds files no install of $name wrote (it has no $m), so it is left as it is -- move it aside, or publish to another prefix"
+  fi
+  return 0
+}
+
 # devbin_tree_line <root> -- the one line that says which devbin is running:
 # `devbin <version> (<tree>, <sha12>[+dirty])` (T4). In brew and opt the
 # version and the commit are the manifest's; in dev they are the checkout's
@@ -4880,12 +4929,8 @@ tool_unmanifested_keg() {
 # `command -v devbin`'s answer, so no caller adds one back.
 #
 # The line is tool_line's, which builds the field from its parts (issue 0244).
-#
-# A RECORDED +dirty IS KEPT (issue 0277). An install's manifest records a dirty
-# source as `<sha> +dirty (<answer>) -- THESE BYTES MATCH NO COMMIT`, the answer
-# named since issue 0318 and absent before it; the mark is read before the value
-# is cut to its commit, so the line says `<sha12>+dirty` as T4 has it, never the
-# bare commit a clean tree at that commit prints.
+# In brew and opt it is install_line's, from the manifest's version and stamp,
+# so it is the `line` that the manifest records (T3).
 devbin_tree_line() {
   local root="$1" tree ver sha dirty="" state
   tree="$(devbin_tree "$root")"
@@ -4902,14 +4947,31 @@ devbin_tree_line() {
       fi
       ;;
     *)
-      ver="$(manifest_version "$root" 2>/dev/null || true)"
-      sha="$(manifest_source_commit "$root" 2>/dev/null || true)"
-      case "$sha" in *" +dirty"*) dirty=+dirty ;; esac
-      sha="${sha%% *}"
-      is_commit_sha "$sha" || sha=unknown
+      install_line "$DEVBIN_SELF" "$(manifest_version "$root" 2>/dev/null || true)" "$tree" \
+        "$(manifest_source_commit "$root" 2>/dev/null || true)"
+      return
       ;;
   esac
   tool_line "$DEVBIN_SELF" "$ver" "$tree" "$sha" "$dirty"
+}
+
+# install_line <tool> <version> <tree> <stamp> -- the version line (T4) of an
+# install whose manifest records <version> and the source_commit <stamp>. The
+# one reading of a stamp for that line, for the line the install prints
+# (devbin_tree_line) and the `line` its manifest records (manifest_write). Pure.
+#
+# A RECORDED +dirty IS KEPT (issue 0277). An install's manifest records a dirty
+# source as `<sha> +dirty (<answer>) -- THESE BYTES MATCH NO COMMIT`, the answer
+# named since issue 0318 and absent before it; the mark is read before the value
+# is cut to its commit, so the line says `<sha12>+dirty` as T4 has it, never the
+# bare commit a clean tree at that commit prints. A stamp that names no commit
+# gives `unknown`.
+install_line() {
+  local sha="$4" mark=""
+  case "$sha" in *" +dirty"*) mark=+dirty ;; esac
+  sha="${sha%% *}"
+  is_commit_sha "$sha" || sha=unknown
+  tool_line "$1" "$2" "$3" "$sha" "$mark"
 }
 
 # tool_line <tool> <version> <tree> <commit> [<mark>] -- a tool's version line,

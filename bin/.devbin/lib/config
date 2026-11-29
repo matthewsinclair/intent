@@ -157,6 +157,12 @@ BEGIN { maxlevel = -1 }
     # bare `k: v` or a quoted key with its value, `"k": "v"`, is still a map.
     if (!quoted_scalar(val) && (val ~ /:[ ]/ || val ~ /:$/)) err("sequences of maps are not supported")
     if (val ~ /^[|>]/) err("block scalars are not supported")
+    # A LIST ITEM TAKES THE CHECKS A KEY'S VALUE TAKES.
+    # `- [a, b]` and `- &x y` were read as text, where `key: [a, b]` and
+    # `key: &x y` are refused, so one config could mean two things to two
+    # readers. A quoted item starts with its quote, so it stays text.
+    if (val ~ /^[\[{]/) err("flow collections are not supported; use block form")
+    if (val ~ /^&/ || val ~ /^\*/) err("anchors and aliases are not supported")
     path = joinpath(level - 1)
     if (path == "") err("a sequence must be under a key")
     # A key that already carried a SCALAR cannot also take sequence items.
@@ -346,6 +352,7 @@ cfg_list() {
   done <<EOF
 $_DEVBIN_CFG
 EOF
+  return 0
 }
 
 # cfg_dump -- the flattened form, for doctor and for debugging a config that is
@@ -507,7 +514,10 @@ _cfg_path_known() {
     formula)
       # Issue 0227's formula: block, the built-in formula's settings, ONE
       # table, _DEVBIN_FORMULA_SCHEMA below: a scalar at formula.<key>, a list
-      # item at formula.<key>.<N>.
+      # item at formula.<key>.<N>. A path of one segment, a scalar `formula:`,
+      # names no key, and is refused before p[1] is read: under set -u, that
+      # read was bash's own error beside the refusal (issue I222cdcb).
+      [ "$n" -ge 2 ] || return 1
       frow="$(_cfg_formula_row "${p[1]}")" || return 1
       [ "$n" -eq 2 ] && [ "${frow%%$'\t'*}" = scalar ] && return 0
       [ "$n" -eq 3 ] && [ "${frow%%$'\t'*}" = list ] && _cfg_is_index "${p[2]}" && return 0
@@ -1276,12 +1286,22 @@ cfg_tool_links() {
 # install.manifest, or .<formula name>-install where it is not declared. THE
 # ONE DERIVATION of that default: install, use, doctor and the formula's render
 # ask it, so none restates the fallback.
+#
+# devbin's own declaration, whose formula name is DEVBIN_SELF, declares none:
+# its path is DEVBIN_MANIFEST_REL, which devbin's code holds once for its
+# bootstrap, since its opt and brew trees carry no config (issue Ic1a6d32).
+# The declaration read decides, never PROJECT_ROOT, which can name another
+# project than that one. Needs lib/helpers.
 cfg_tool_manifest() {
-  local m
+  local m name
   m="$(cfg_get install.manifest "")"
   if [ -z "$m" ]; then
-    m="$(cfg_formula_name)" || return 1
-    m=".$m-install"
+    name="$(cfg_formula_name)" || return 1
+    if [ "$name" = "$DEVBIN_SELF" ]; then
+      m="$DEVBIN_MANIFEST_REL"
+    else
+      m=".$name-install"
+    fi
   fi
   printf '%s\n' "$m"
 }

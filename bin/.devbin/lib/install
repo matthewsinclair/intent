@@ -12,11 +12,11 @@
 #
 # THE SEAM, which is the whole vendoring design in one sentence: everything under
 # `bin/.devbin/lib/` plus `bin/devbin` is DEVBIN's and is replaced wholesale;
-# everything else under `bin/.devbin/` -- `config.yaml`, `cmd/`, `help/` -- is
-# the PROJECT's and is never written by any function in this file. The one
-# write outside bin/.devbin/ is devbin's marked line-ending block in the
-# project's root .gitattributes (lf_block_write), and only between its markers,
-# so no line the project authored is written there either. Devbin's
+# everything else under `bin/.devbin/` -- `config.yaml`, `cmd/`, `help/`,
+# `howto/` -- is the PROJECT's and is never written by any function in this
+# file. The one write outside bin/.devbin/ is devbin's marked line-ending block
+# in the project's root .gitattributes (lf_block_write), and only between its
+# markers, so no line the project authored is written there either. Devbin's
 # own help pages for its built-ins are on devbin's side: they ship under lib/
 # (lib/pages/) and are replaced with the rest of it (issue 0113). One rule,
 # stated once, and `vendored_paths` is the only thing that enumerates the first
@@ -190,7 +190,8 @@ die_install_prefix_unset() {
 }
 
 # publish_gate <srcroot> -- the dirty gate: refuse, by die, to publish an
-# install from <srcroot> unless git says the whole tree is exactly its commit.
+# install from <srcroot> unless git says devbin's half, the runtime set the
+# install ships, is exactly its commit (tree_dirty_paths).
 # install and upgrade both publish through it, so their refusals cannot drift
 # apart; each had a copy of the whole gate until issue 0185.
 #
@@ -218,12 +219,18 @@ publish_gate() {
   fi
 }
 
-# tree_dirty_paths <root> -- porcelain lines for an unclean tree, empty when clean.
+# tree_dirty_paths <root> -- porcelain lines for an unclean runtime set, empty
+# when it is clean.
 #
-# WHOLE TREE, not just the vendored set. The manifest's claim is "these
-# bytes are commit X", and that claim is only true when NOTHING in the tree is
-# uncommitted -- a dirty `.md` beside a clean `lib/` still means the recorded
-# commit does not describe the checkout the bytes came out of.
+# DEVBIN'S HALF, NOT THE WHOLE TREE (docs/dev-opt-brew.md, T2: only the runtime
+# set counts, so live project records do not block a publish). The manifest's
+# claim is "these bytes are commit X", and a file outside the seam cannot change
+# those bytes. The stamp was narrowed to the seam for the same reason (issue
+# 0033), and a tool's publish counts its runtime set alone. The gate asked the
+# whole tree, so a changed planning file beside a clean `lib/` refused the
+# publish. `vendored_scope` is a DIRECTORY pathspec, so a vendored file deleted
+# and not committed is still seen; where the half cannot be located, the whole
+# tree is asked, as the stamp asks it, so absent is never read as clean.
 #
 # A tree that is not a git repository at all returns non-zero rather than empty:
 # "no changes" and "cannot tell" must not render as the same answer. So does a
@@ -233,13 +240,19 @@ publish_gate() {
 # status lists no ignored file and reads no assume-unchanged mark, and those
 # are bytes that ship: an ignored `lib/.DS_Store` passed this gate and the
 # stamp, which asks seam_state_of, recorded `+dirty` on the install it let
-# through. The plain status still covers the rest of the tree; one extra line
+# through. The plain status names the half's changed paths; one extra line
 # names the seam's state whenever it is anything but committed, and the gate
 # refuses on it like any other.
 tree_dirty_paths() {
-  local root="$1" out state
+  local root="$1" out state scope_lines p
+  local -a scope=()
   git_readonly -C "$root" rev-parse --git-dir >/dev/null 2>&1 || return 2
-  out="$(git_readonly -C "$root" status --porcelain 2>/dev/null)" || return 2
+  if scope_lines="$(vendored_scope "$root")"; then
+    while IFS= read -r p; do
+      [ -n "$p" ] && scope+=("$p")
+    done <<<"$scope_lines"
+  fi
+  out="$(git_readonly -C "$root" status --porcelain -- ${scope[@]+"${scope[@]}"} 2>/dev/null)" || return 2
   state="$(seam_state_of "$root")"
   if [ "$state" != committed ]; then
     out="${out:+$out
@@ -317,9 +330,10 @@ publish_install() {
   return 0
 }
 
-# install_managed_refusal <root> -- a refusal, rc 1, when the install at <root>
-# is the one Homebrew placed, which its manifest says when the formula published
-# it with --managed-by brew (issue 0195); rc 0, saying nothing, otherwise.
+# install_managed_refusal <root> [<managed>] -- a refusal, rc 1, when the
+# install at <root> is the one Homebrew placed, which its manifest says when the
+# formula published it with --managed-by brew (issue 0195); rc 0, saying
+# nothing, otherwise. <managed> is the publish's own --managed-by.
 #
 # A KEG IS HOMEBREW'S TO REPLACE. brew writes one whole at each version and
 # deletes the last, so bytes devbin wrote into one would be lost at the next
@@ -333,8 +347,20 @@ publish_install() {
 # publish_install), publish-upgrade and install --into (issue 0144) -- so the
 # refusal is theirs, once, and localinstall.bats holds a keg unchanged under it.
 # So the guard fails closed through the writers rather than in this check.
+#
+# A KEG WITH NO MANIFEST IS HOMEBREW'S TOO: one from before kegs carried a
+# manifest, which devbin_tree reads as brew by its place under Homebrew's opt
+# link (_devbin_unmanifested_keg, T3). It has no mark to read, and was written
+# into by `install --force --prefix` and `install --into --force`. EXCEPT BY THE
+# FORMULA'S OWN PUBLISH, <managed> brew: Homebrew builds each keg fresh, with no
+# manifest until that publish writes one, and `brew reinstall` builds the new
+# keg at the place its opt link leads to.
 install_managed_refusal() {
-  [ "$(manifest_field "$1" managed_by 2>/dev/null || true)" = brew ] || return 0
+  if [ "$(manifest_field "$1" managed_by 2>/dev/null || true)" != brew ]; then
+    if [ "${2:-}" = brew ] || ! _devbin_unmanifested_keg "$1"; then
+      return 0
+    fi
+  fi
   warn "$1 is the devbin Homebrew installed, and Homebrew replaces it whole at each version, so devbin will not write into it"
   warn "  to update it:  brew upgrade devbin"
   return 1
@@ -1174,7 +1200,7 @@ _two_space_to_tab() {
 # out is never checked again. Each caller refuses as early as its flow allows,
 # so this is the last line rather than the only one.
 manifest_write() {
-  local dstroot="$1" srcroot="$2" version="$3" preserve="${4:-}" kind="${5:-}" managed="${6:-}" path rel sum old old_sum line ancestry paths sums token
+  local dstroot="$1" srcroot="$2" version="$3" preserve="${4:-}" kind="${5:-}" managed="${6:-}" path rel sum old old_sum line ancestry paths sums token stamp
   path="$(manifest_path "$dstroot")"
   # The shipped list, read with its status BEFORE the redirect below: inside
   # the heredoc at the foot of the block a failed enumeration was a shorter
@@ -1184,6 +1210,10 @@ manifest_write() {
     warn "refusing to write $path: devbin cannot read the file(s) named above, and a manifest short of a file devbin ships would never check that file again"
     return 1
   fi
+  # THE BODY IS IN C ORDER BY PATH, as T3 fixes it (docs/dev-opt-brew.md),
+  # whatever order vendored_paths copies in: it puts bin/devbin first, and
+  # `bin/.devbin/` sorts before it.
+  sums="$(printf '%s\n' "$sums" | LC_ALL=C sort -t $'\t' -k2)"
   # Read the old entries BEFORE the redirect below truncates the file. None
   # when there is no manifest yet; one it cannot read refuses (issue 0144),
   # since a preserved file's recorded checksum comes from it, and without it an
@@ -1203,11 +1233,13 @@ manifest_write() {
   # said when it will not lead back to the tree it names (issue 0153).
   token="$(manifest_source_token "$srcroot")" || return 1
   [ "$kind" = install ] || source_token_note "$srcroot" "$token"
+  # And the stamp, read once, for `source_commit` and an install's `line`.
+  stamp="$(source_commit_of "$srcroot")"
   mkdir -p "$(dirname "$path")" || return 1
   {
     printf '# devbin manifest -- written by: devbin install. Read by: devbin upgrade, devbin doctor.\n'
     printf '# Every line below is a file devbin owns. An edit to one is DETECTED, not overwritten.\n'
-    printf '# Files not listed here -- config.yaml, cmd/, help/ -- belong to the project.\n'
+    printf '# Files not listed here -- config.yaml, cmd/, help/, howto/ -- belong to the project.\n'
     printf '# devbin_version: %s\n' "$version"
     # `kind` is written ONLY for an install tree, and its absence is what marks a
     # project. An install is otherwise distinguished from a project by which
@@ -1226,15 +1258,18 @@ manifest_write() {
     # `version` beside devbin's own, and `managed_by` always, `devbin` for an
     # install devbin wrote and `brew` for the keg the formula publishes (issue
     # 0195), which install_managed_refusal reads. devbin_tree reads `tool` and
-    # `managed_by` to tell opt from brew.
+    # `managed_by` to tell opt from brew. And `line`, the version line the
+    # install prints (T4), from the same rules and the same stamp as
+    # devbin_tree_line reads it with (tree_word_of, install_line).
     if [ "$kind" = install ]; then
       printf '# tool: devbin\n'
       printf '# version: %s\n' "$version"
       printf '# managed_by: %s\n' "${managed:-devbin}"
+      printf '# line: %s\n' "$(install_line "$DEVBIN_SELF" "$version" "$(tree_word_of "${managed:-devbin}" devbin "$DEVBIN_SELF")" "$stamp")"
     fi
     # The KIND of source, never its place -- see manifest_source (issue 0153).
     printf '# source: %s\n' "$token"
-    printf '# source_commit: %s\n' "$(source_commit_of "$srcroot")"
+    printf '# source_commit: %s\n' "$stamp"
     # An install only: see install_ancestry. A consumer never writes one, because
     # a consumer has no history to vouch for -- it received a commit, it did not
     # publish one.
