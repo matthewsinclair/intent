@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I0bbeadfcdfe24f0c",
+  "origin": "01M8KXAM2X0PAZVNXYRXPH23S2",
+  "realised": true,
+  "slug": "intent-at-new-with-a-package-prefix-label-stores",
+  "title": "intent at new with a package-prefix label stores the row, then exits 1: it reads the row back by the label as typed",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`intent at new` with a short label stores the row under the whole label, and then exits 1. An example, on Intent 3.5.6 (brew, 7a540bfc552a): `intent at new` with the label `AT-87d6.1` and `--covers` stores the row as `AT-87d66d23.1`, and then exits 1 with `error: AT-87d6.1 was created and is not in <ST>'s contract`.\n\nThe cause is in two places:\n\n1. `Facade::at_new` (native/rust/crates/intentsvcs/src/facade.rs) stores the label that `created_label` returns. That label has its package prefix made whole (ST0095 WP-07).\n2. The `at new` arm of `at` (native/rust/crates/intent-cli/src/render.rs) then reads the row back from `at_list` by the label as typed. The stored label is not the typed label, so the read finds no row, and the command exits 1 after its write.\n\nThe `ok:` line that `reported` prints also names the typed label, not the stored label. `intent ac new` prints its `ok:` line the same way, but it reads nothing back, so it exits 0.\n\n## What it costs\n\nA write that succeeded reports a failure. A script or an agent that reads the exit code stops. A retry is refused, because the row now exists. The `state:` and `next:` lines, which say which verb moves the new row, are not printed. Molt's validation seat met the fault and worked past it.\n\n## What fixes it\n\n1. Make `Facade::at_new` and `Facade::ac_new` return the label that they stored.\n2. In the `at new` and `ac new` arms, print the `ok:` line with that label, and read the row back by that label for the `state:` and `next:` lines.\n3. Add a test that runs `intent at new` with a package-prefix label and `--covers`, and holds exit 0 and the stored label in the output.\n\n## Where it came from\n\nMolt's validation seat found it on Intent 3.5.6. Its report was read by 2026-11-27 20:15Z by date -u, on the clock of devbin's validation seat, which held the report for Intent's validation seat and relayed it on 2026-11-29. Intent's validation seat read the code path on 2026-11-29 and confirmed the cause above.\n"
+}
