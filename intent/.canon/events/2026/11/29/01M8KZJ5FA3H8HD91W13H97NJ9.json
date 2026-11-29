@@ -1,0 +1,15 @@
+{
+  "id": "01M8KZJ5FA3H8HD91W13H97NJ9",
+  "ts": "2026-11-29T15:42:45.226Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-11-29, by the question dialog in devbin-vc's window, read by 15:41Z on devbin-vc's date -u; relayed by devbin-vc as its decision 416, not heard first-hand by vc; the options' wording devbin-vc's, the choice hv's, in each case the recommended option) INTENT'S RECORD COMMITS STAY LOCAL, AND INTENT-VC CLOSES AFTER ITS RECORDS. hv chose \"Stay local (Recommended)\": \"They stay local until each project's next real push, so no extra CI cycles run now.\" So eea6eda9e, which holds issues I0bbeadf and Ie5462d5, and vc's board commits after it stay on Intent's local main until Intent's next real push. hv chose \"Close after records (Recommended)\": \"Each records your answers, leans its board and releases it, then tells devbin-vc that it is ready to close.\" hv has not ruled on when Intent's open issues are fixed: they wait on hv's go, as one batch for the next cut (intent/wip.md)."
+  }
+}

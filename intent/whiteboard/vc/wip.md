@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 22d14adb-b8eb-4a7e-be65-48ea0d18c89c
-heartbeat_at: 2026-11-29 15:06Z
-status: active
-focus: "2026-11-29 15:06Z by date -u. DOING: holding for hv's word. TODO: the open issues wait on hv's go, as one batch for the next cut; the Not Started threads wait on hv."
+heartbeat_at: 2026-11-29 15:43Z
+status: paused
+focus: "2026-11-29 15:43Z by date -u. DOING: none. TODO: the open issues wait on hv's go, as one batch for the next cut; the Not Started threads wait on hv; Intent's main goes to upstream with its next real push (hv decision 122)."
 claims: []
 ---
 
