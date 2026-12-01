@@ -1,0 +1,16 @@
+{
+  "id": "01M8RN1QEV9GBEQ9XT1WAY7YAK",
+  "ts": "2026-12-01T11:15:12.987Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 72,
+    "text": "The 3.6.0 batch: dc's final booking of 11:06Z was red (12 reds, each with its owner), and the fixes come in for one rerun of the whole booking, in the order of 10:47Z with new versions in place. Each fix is proved by its once-red tests in its builder's check slot (vc decision 136). In and taken: dc's gate test v2 (refs/bank/dc/i841398a-gate-test/v2, 9f7b3c0a3aa2; its red passed in light slot 01M8RMVKKRY8H8JT4E6DYZ1N61); cc's I841398a v2 (refs/bank/cc/i841398a/v2, 1a20d1826d6f: the staged checks run only while git makes a commit, so sync --apply still repairs a pull; each staged-drift remedy names intent sync --to-store <ID>, hv decision 124) and I7566fa7 v2 (refs/bank/cc/i7566fa7/v2, e088fefade77: the hook cites no issue id), with their three once-red tests green in run 6. To come: ic-2 v2 (its seven reds and the OUT_OF_ESTATE line for estate todo) and ST7fb2f12 v2, then cc's check that I542bd9c (08adcee0ae2b) applies after ic-2 v2. Unchanged and taken: the rest of the 19 banks as listed at 10:47Z. STb142f54 is closed. After a green rerun: vc lands, cc re-drives known-defects.md and takes the explorer shots, vc smokes the pair and commits step 2, the seats close their units, and vc tells laksa-vc that I7566fa7's hook is on main."
+  }
+}
