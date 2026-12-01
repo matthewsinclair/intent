@@ -1,0 +1,15 @@
+{
+  "id": "01M8RKVZ7ZH4BC23HW8YQMK0PV",
+  "ts": "2026-12-01T10:54:35.775Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-01, in devbin-vc's window, chosen at 10:53Z by devbin-vc's date -u; relayed by devbin-vc at 10:54Z and not heard first-hand by vc; the option's wording devbin-vc's, the choice hv's) THE STb142f54 CLEANUP GOES TO ALL THREE SYSADM SEATS. hv chose option A: each machine's sysadm seat cleans the subagents that a v1 manifest installed, once, as package d613a7a2 records (subagents sync --force; delete each v1-only agent file that still matches its v1 checksum; delete ~/.local/share/intent/agents/installed-agents.json). rhadamanth was done at 10:54:14Z: no v1-only agent file was on disk, and installed-agents.json is deleted, with a copy in rhadamanth-sysadm's backup. kovacs and gyges follow, and devbin-vc sends each result to vc. STb142f54's AC-d613a7a2.2 is satisfied when all three are in."
+  }
+}

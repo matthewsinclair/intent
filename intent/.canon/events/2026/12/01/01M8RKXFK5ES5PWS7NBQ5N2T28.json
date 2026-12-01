@@ -1,0 +1,16 @@
+{
+  "id": "01M8RKXFK5ES5PWS7NBQ5N2T28",
+  "ts": "2026-12-01T10:55:25.286Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 72,
+    "text": "The 3.6.0 batch: dc's final booking was ordered at 10:47Z and asked at 10:51Z (Desk ask 01M8RKKM51C25P10X45HCW986Z; stack commit 2ea3e10e4, reference scratch commit 3dbe65153, neither on main): 19 banks, the red leg, then gate all, build all and test shell. Banked and taken: dc's critic-followup/v1 (865b2726; I3140d68, I7e52f0e) and I841398a gate test (d0917c208dc9); ic's I0bbeadf (98c52111), Idb04c85 (0106ab2a), ST7fb2f12 (962e38d1), the I5967805 page line (c64bf3423c63) and I542bd9c's discover help (d84314098078); cc's I841398a (fee0f05bb74b), I7566fa7 (d213f34d8585), Iaa9b4ee (e0be8484a0c1), ST3024059 v2 (9c6189343a57), I2adb5e5 (4cc24eb1814b), I542bd9c (08adcee0ae2b) and root remedy v2 (b075c87db1ca). STb142f54: no code; its cleanup is done on all three machines by 10:54:18Z (hv decision 128), so cc satisfies AC-d613a7a2.2 and corrects d613a7a2's premise about gyges and kovacs. After dc's END: vc lands the 19 banks as 19 commits; cc re-drives known-defects.md and takes the explorer shots in one slot on the pair built at HEAD; vc smokes the pair, regenerates the reference, writes the CHANGELOG (draft in vc's scratchpad) and commits step 2; the seats close their units; vc tells laksa-vc that I7566fa7's hook is on main (Laksa has set the key)."
+  }
+}

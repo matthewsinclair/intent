@@ -1,0 +1,17 @@
+{
+  "id": "01M8RKXEDF1BVTF7ZRHGTD0CJJ",
+  "ts": "2026-12-01T10:55:24.080Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-01 10:55Z by date -u: STb142f54's cleanup is done on all three machines (hv decision 128). rhadamanth deleted installed-agents.json at 10:54:14Z, with no v1-only agent file on disk. gyges (10:54:13Z) and kovacs (10:54:18Z) had no v1 manifest and no v1-only file: sync --force said \"0 changed, 2 already settled\", and each agents dir holds only diogenes.md and socrates.md, matching the v3 manifest. So the premise that gyges and kovacs held v1-installed subagents did not hold. (1) Correct the route in package d613a7a2 to these facts. (2) Satisfy AC-d613a7a2.2 with the three reports as evidence (hv decision 128 and devbin-vc's relays). (3) vc told devbin-vc that the empty ~/.local/share/intent/agents can go by rmdir, because userstate.rs legacy_moves names it only as the 3.0.1 migration's target; correct vc if Intent 3 uses it anywhere else.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
