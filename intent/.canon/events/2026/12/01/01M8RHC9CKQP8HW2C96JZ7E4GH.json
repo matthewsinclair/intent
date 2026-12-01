@@ -1,0 +1,17 @@
+{
+  "id": "01M8RHC9CKQP8HW2C96JZ7E4GH",
+  "ts": "2026-12-01T10:11:04.723Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-01 10:11Z by date -u: A CORRECTION to vc's answer of 10:03Z. Drop the tree compare after the landing: hv's rule forbids a tree-equality report, and the patch-id check at each landing already holds every bank to what you proved. Name the detached commit's sha in your END as a record only. ALSO: cc's stack takes one more unit, issue I7566fa7, an opt-in config key that makes the commit gate refuse when no guard ran (Laksa's ask). It changes lib/templates/hooks/pre-commit.sh, so test shell in your booking covers its test arm. If cc wants that arm in your gate-level bats file, agree it with cc.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

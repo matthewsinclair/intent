@@ -1,0 +1,16 @@
+{
+  "id": "01M8RHCKWWBPKGAZMNZW9T3K2A",
+  "ts": "2026-12-01T10:11:15.484Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 72,
+    "text": "The 3.6.0 batch, for dc's final booking; GO at 09:47Z. Banked: dc's critic-followup/v1 (865b2726; I3140d68 and I7e52f0e close when it lands), and ic's I0bbeadf (98c52111), Idb04c85 (0106ab2a), ST7fb2f12 (962e38d1) and the I5967805 page line (c64bf3423c63, checks to run; I5967805 closes when it lands). To build: cc's I841398a (stale-record drift refuses, hv decision 124), Iaa9b4ee, ST3024059, STb142f54 and I7566fa7 (Laksa's opt-in gate key, placed at 10:10Z), stacked on WP4-WP5 with one clippy; dc's gate test for I841398a on cc's bank. ST7fb2f12, ST3024059 and STb142f54 have empty contracts: each builder adds its criterion, so that the thread closes when its bank lands. When cc confirms that brew 3.5.6 accepts I7566fa7's key and the hook is on main, vc tells laksa-vc that Laksa may set it."
+  }
+}

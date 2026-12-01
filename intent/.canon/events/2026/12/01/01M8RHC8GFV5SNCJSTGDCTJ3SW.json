@@ -1,0 +1,17 @@
+{
+  "id": "01M8RHC8GFV5SNCJSTGDCTJ3SW",
+  "ts": "2026-12-01T10:11:03.823Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-01 10:11Z by date -u: ONE MORE UNIT FOR YOUR STACK, before your one clippy: issue I7566fa7, filed at 10:10Z from Laksa's ask (relayed by devbin-vc, on hv's ruling in laksa-vc's session). An opt-in key in intent/.config/config.json, eg \"gate\": {\"on_no_guards\": \"refuse\"}, with the default \"warn\" as today. With \"refuse\", absences 1 and 2 in lib/templates/hooks/pre-commit.sh print what they print now, then exit 1, and the refusal names the key, its remedy and --no-verify. The issue's \"What fixes it\" has the constraints: in absence 1 the binary did not answer, so the hook reads the key without it, and it calls nothing newer than brew 3.5.6 (hv decision 107). The meaning is yours: confirm that brew 3.5.6 and this release both accept a config.json that carries the key, and tell vc, who tells Laksa when it may set it. One test arm; if it belongs in dc's gate-level bats file, agree it with dc. Size S. Put it in your one handover.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

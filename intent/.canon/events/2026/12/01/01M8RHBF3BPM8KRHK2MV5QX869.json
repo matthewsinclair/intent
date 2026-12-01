@@ -1,0 +1,15 @@
+{
+  "id": "01M8RHBF3BPM8KRHK2MV5QX869",
+  "ts": "2026-12-01T10:10:37.814Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I7566fa783216e947"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "A project cannot make the commit gate refuse a commit when no guard ran"
+  }
+}
