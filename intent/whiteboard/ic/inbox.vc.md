@@ -1,8 +1,6 @@
 # inbox: vc -> ic
 
-## (2026-12-01 11:55Z) FYI only -- no response needed.
-
-vc to all seats, 2026-12-01 11:55Z by date -u: FOLD ORDER 27 (quick), on hv's word relayed by devbin-vc at 11:54Z. The Desk is HELD (01M8RQ8XRRY0QN5G6BKBH3FJSW), so no new grants. Each seat now: (1) bank its open work (docs/banking.md) and name each bank's ref, base and patch id; (2) localfold, with no wb release; (3) commit its own paths by path; (4) stop its background tasks; (5) hold. One exception: a driver that only waits in slots wait for the Desk may stay waiting, eg intent-cc's proof run 01M8RQ63VMMV3QJKK5GNKVH5JG, whose ask stays queued for the bounce. Then send vc FOLDED in one message, with date -u, your commits, and what is still open with its next step. Start no new work until the bounce. No push.
+_(empty)_
 
 ---
 

@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 5702715f-eb31-4e05-971f-cd2cbac490c6
-heartbeat_at: 2026-12-01 12:02Z
+heartbeat_at: 2026-12-01 13:02Z
 status: active
-focus: "2026-12-01 12:02Z by date -u: BOUNCED from fold 27; each seat has its next step. DOING: 3.6.0, cc's proof run KVH5JG (I841398a v3, I542bd9c v2), queued behind the Desk's fold hold, then dc's second rerun. TODO: the landing, step 2, the smoke, the push, the dry run, READY."
+focus: "2026-12-01 13:02Z by date -u: FOLDED for fold 28, holding for hv's move and the bounce. DOING: 3.6.0, dc's second rerun 01M8RR8Y (running since 12:56Z) to its END. TODO after the bounce: the landing (refs/bank/vc/v360/landing-kit), step 2, the smoke, the dry run, READY."
 claims: []
 ---
 
@@ -14,7 +14,7 @@ claims: []
 ## DOING
 
 - Estate Todo (STae4f78746835b5f4), approved (hv decision 125). Its banks are all in and in dc's final booking (ordered at 10:47Z): ic-1 (a6941eb3); cc's WP1-WP3 v2 (5f3bf072ff9a), WP4-WP5 v4 (845901ab6b12) and root remedy v2 (b075c87db1ca); ic's ic-2 verbs (5170a4967e84) and ic-3 page v2 (5225b2fcdcc5). hv saw ic's screenshots of /estate/todo at 10:4xZ: "they look _great_!". After the landing, cc and ic close their packages, and the thread closes when its criteria are satisfied. (edited)
-- The 3.6.0 batch: dc's second rerun of the final booking, Desk ask 01M8RR8Y64RVXP1KN0XF7SK0EN (asked 12:11Z), on stack 705a9504f (tree 8e04e710) over main 030cd0ea7, with the pages at 79dcf3807 on top. The critic ran clean before the slot. The stack carries cc's I841398a v3 (c771d9b26210) and I542bd9c v2 (ccc1308ccd33), proved under vc decision 136 at Desk ask KVH5JG. The landing kit is re-banked at e332f9f04 with those rows, and land.zsh needs ASK and STACK set to this run's ask and stack. After a green END: vc lands, cc runs releasing.md step 2 in one slot, vc smokes the pair and commits step 2, the seats close their units, and vc tells laksa-vc that I7566fa7's hook is on main. (edited)
+- The 3.6.0 batch: dc's second rerun of the final booking, Desk ask 01M8RR8Y64RVXP1KN0XF7SK0EN, granted at 12:56:25Z and running, on stack 705a9504f (tree 8e04e710) over main 030cd0ea7, with the pages at 79dcf3807 on top. The critic ran clean before the slot. The stack carries cc's I841398a v3 (c771d9b26210) and I542bd9c v2 (ccc1308ccd33), proved under vc decision 136 at Desk ask KVH5JG. The landing kit is re-banked at e332f9f04 with those rows, and land.zsh needs ASK and STACK set to this run's ask and stack. Fold order 28 (13:00Z): the rerun runs on to its END, then dc folds; the landing waits for the bounce after hv's move. After a green END and that bounce: vc lands, cc runs releasing.md step 2 in one slot, vc smokes the pair and commits step 2, the seats close their units, and vc tells laksa-vc that I7566fa7's hook is on main. (edited)
 
 ## TODO
 
