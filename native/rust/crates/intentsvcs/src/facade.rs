@@ -13374,8 +13374,9 @@ impl Facade {
     Ok(())
   }
 
-  /// Send one message to every OTHER registered node, and say how many boards
-  /// it reached.
+  /// Send one message to every OTHER registered node that reads its inbox, and
+  /// say how many boards it reached: never a retired node, and on a board that
+  /// declares a team, never the human seat or a seat that never started.
   ///
   /// **IT IS `wb_ask` IN A LOOP RATHER THAN A SECOND WRITE PATH.** An announce
   /// that inserted rows itself would be a second place the bounds, the roster
@@ -13396,11 +13397,24 @@ impl Facade {
     // more open to a broadcast than to an ask.
     let declared = self.store.wb_declaration().map_err(FacadeError::Store)?;
     // A retired node reads no inbox, so an announce skips it (ST0092 WP-04,
-    // AC-04.1) where an ask to it is refused.
-    let retired: Vec<String> = self
+    // AC-04.1) where an ask to it is refused. **ON A BOARD THAT DECLARES A
+    // TEAM, A SEAT NO SESSION HAS EVER RUN IN READS NONE EITHER, AND IT IS
+    // SKIPPED FOR THAT REASON** (issue Ie5462d5, hv's go on option 1). The
+    // profile registers every seat whether or not a session ever runs in it,
+    // so nobody cleared that inbox: each announce left one more live copy
+    // there, and at the bound the next announce was refused for every seat. A
+    // board that declares no team registers each node by its own join, and is
+    // as it was (AT-05.7). An ask to a seat that never started is still taken,
+    // and bounded, because an ask is addressed on purpose.
+    let unread: Vec<String> = self
       .boards()?
       .into_iter()
-      .filter(|b| b.node.retired.is_some())
+      .filter(|b| {
+        b.node.retired.is_some()
+          || declared
+            .as_ref()
+            .is_some_and(|d| crate::seat::never_started(&b.node, &d.human))
+      })
       .map(|b| b.node.moniker)
       .collect();
     let recipients: Vec<String> = self
@@ -13409,7 +13423,7 @@ impl Facade {
       .map_err(FacadeError::Store)?
       .into_iter()
       .filter(|m| m != sender)
-      .filter(|m| !retired.contains(m))
+      .filter(|m| !unread.contains(m))
       .filter(|m| declared.as_ref().is_none_or(|d| m != &d.human))
       .filter(|m| crate::model::pair_open(declared.as_ref(), sender, m))
       .collect();

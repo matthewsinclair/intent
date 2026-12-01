@@ -99,12 +99,14 @@ fn at_05_2_an_ask_on_a_closed_pair_is_refused_naming_the_mediator() {
 }
 
 /// ST0092 AT-05.3: an announce sends no copy to the human seat, and reaches
-/// every other seat.
+/// every other seat that a session has run in (issue Ie5462d5).
 #[test]
 fn at_05_3_an_announce_sends_no_copy_to_hv() {
   let (fx, d) = declared();
   let w = worker(&d);
   let mut f = fx.facade_on_disk();
+  f.wb_pickup(&w, Some("session-w"), None, false)
+    .expect("a session picks the worker's seat up");
   f.wb_announce(&d.mediator, "to everyone")
     .expect("the announce");
   let sent = f.board(&d.mediator).expect("the mediator's board").sent;

@@ -43,6 +43,26 @@ fn applied(fx: &Fixture, profile: &str) -> Facade {
   f
 }
 
+/// Each of `seats` picked up under a session of its own, so each is a seat a
+/// session has run in and an announce reaches it (issue Ie5462d5).
+fn started(f: &mut Facade, seats: &[String]) {
+  for seat in seats {
+    let session = format!("session-{seat}");
+    f.wb_pickup(seat, Some(session.as_str()), None, false)
+      .expect("a session picks the seat up");
+  }
+}
+
+/// The profile's seats that sessions drive, other than the mediator.
+fn session_seats(profile: &str) -> Vec<String> {
+  let r = resolved(profile);
+  r.seats
+    .iter()
+    .map(|s| s.moniker.clone())
+    .filter(|m| *m != r.mediator && *m != r.human)
+    .collect()
+}
+
 fn retired_of(f: &Facade, moniker: &str) -> Option<intentsvcs::model::WbRetired> {
   f.boards()
     .expect("boards")
@@ -368,6 +388,7 @@ fn at_04_7_an_ask_to_a_retired_node_is_refused_and_an_announce_skips_it() {
   let mut f = applied(&fx, TEAM);
   let team = resolved(TEAM);
   let seat = a_retirable_seat(TEAM);
+  started(&mut f, &session_seats(TEAM));
   let reached_before = f
     .wb_announce(&team.mediator, "before the retirement")
     .expect("an announce");
@@ -408,6 +429,49 @@ fn at_04_7_an_ask_to_a_retired_node_is_refused_and_an_announce_skips_it() {
       .any(|m| m.recipient == seat && m.body == "after the retirement"),
     "the announce sent the retired seat a copy"
   );
+}
+
+/// Issue Ie5462d5: a seat no session has ever run in reads no inbox, so an
+/// announce sends it no copy, as it sends a retired seat none, and reaches
+/// every seat that has run. An ask to it is still taken.
+#[test]
+fn ie5462d5_an_announce_skips_a_seat_that_never_started_and_an_ask_still_reaches_it() {
+  let fx = Fixture::new();
+  let mut f = applied(&fx, TEAM);
+  let team = resolved(TEAM);
+  let idle = a_retirable_seat(TEAM);
+  let ran: Vec<String> = session_seats(TEAM)
+    .into_iter()
+    .filter(|m| *m != idle)
+    .collect();
+  assert!(
+    !ran.is_empty(),
+    "the profile declares no second session seat"
+  );
+  started(&mut f, &ran);
+
+  let reached = f
+    .wb_announce(&team.mediator, "to every seat that runs")
+    .expect("an announce");
+
+  assert_eq!(
+    reached,
+    ran.len(),
+    "the announce did not reach exactly the seats that have run"
+  );
+  let sent = f
+    .boards()
+    .expect("boards")
+    .into_iter()
+    .find(|b| b.node.moniker == team.mediator)
+    .expect("the mediator's board")
+    .sent;
+  assert!(
+    !sent.iter().any(|m| m.recipient == idle),
+    "the announce sent a seat that never started a copy"
+  );
+  f.wb_ask(&team.mediator, &idle, "when you start", None, false)
+    .expect("an ask to a seat that never started is taken");
 }
 
 /// ST0092 AT-04.8 (AC-04.3, bank (ii)): a message the leaver never handled is
