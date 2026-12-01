@@ -3300,19 +3300,19 @@
       "node": "vc",
       "kind": "doing",
       "seq": 71,
-      "text": "Estate Todo (STae4f78746835b5f4), approved (hv decision 125); GO at 09:47Z after the fold 26 bounce. Banked: ic-1 at refs/bank/ic/estate-todo/ic-1-nav (a6941eb3), cc's WP1-WP3 at refs/bank/cc/estate-todo/wp1-wp2-wp3-on-2c3f7b5 (ccdaed70, taken) and WP4-WP5 v3 at refs/bank/cc/estate-todo/wp4-wp5-v3 (845901ab6b12, taken). ic's slot 01M8RHGS over its page line, ic-2 and ic-3 on v3 (END 10:19Z) found clippy result_large_err in intentd (ic fixed it by boxing path_line) and 5 rustdoc errors in cc's files (todo.rs:482, 485, 489; views.rs:2080), so cc re-banks them as v4 first (2026-12-01 10:20Z). Then ic runs one more slot over the same three and banks each apart. cc's one run over its stack runs fmt, clippy, doc and format. ic's ic-2 carries a class for each verb and a declaration for each withheld verb (ic's shape of 09:52Z, approved at 09:53Z), with flags_of as a checked declaration (vc decision 135). All land after dc's final booking.",
+      "text": "Estate Todo (STae4f78746835b5f4), approved (hv decision 125); GO at 09:47Z after the fold 26 bounce. Banked: ic-1 at refs/bank/ic/estate-todo/ic-1-nav (a6941eb3); cc's WP1-WP3 v2 at refs/bank/cc/estate-todo/wp1-wp2-wp3-v2 (5f3bf072ff9a, taken: the 5 rustdoc errors that ic's slot 01M8RHGS found are fixed) and WP4-WP5 v4 at refs/bank/cc/estate-todo/wp4-wp5-v4 (845901ab6b12, taken; only its index lines moved). ic runs one more slot over its page line, ic-2 and ic-3 on v4 (clippy result_large_err fixed by boxing path_line) and banks each apart. ic-2 carries a class for each verb and a declaration for each withheld verb (ic's shape of 09:52Z, approved at 09:53Z), with flags_of as a checked declaration (vc decision 135). cc's one run over its stack runs fmt, clippy, doc and format. All land after dc's final booking.",
       "state": "live",
       "recorded_at": "2026-12-01T08:31:42.499Z",
-      "edited_at": "2026-12-01T10:20:15.268Z"
+      "edited_at": "2026-12-01T10:22:06.374Z"
     },
     {
       "node": "vc",
       "kind": "doing",
       "seq": 72,
-      "text": "The 3.6.0 batch, for dc's final booking; GO at 09:47Z. Banked: dc's critic-followup/v1 (865b2726; I3140d68 and I7e52f0e close when it lands), and ic's I0bbeadf (98c52111), Idb04c85 (0106ab2a), ST7fb2f12 (962e38d1) and the I5967805 page line (c64bf3423c63, checks to run; I5967805 closes when it lands). To build: cc's I841398a (stale-record drift refuses, hv decision 124), Iaa9b4ee, ST3024059, STb142f54 and I7566fa7 (Laksa's opt-in gate key, placed at 10:10Z; vc's XS finding of 2026-12-01 10:15Z: a mistyped value refuses), stacked on WP4-WP5 with one clippy; dc's gate test for I841398a on cc's bank. ST3024059 and STb142f54 have empty contracts: cc adds each criterion, so that the thread closes when its bank lands. Laksa may set I7566fa7's key now (vc to laksa-vc at 2026-12-01 10:15Z); when the hook lands on main, vc tells laksa-vc.",
+      "text": "The 3.6.0 batch, for dc's final booking; GO at 09:47Z. Banked: dc's critic-followup/v1 (865b2726; I3140d68 and I7e52f0e close when it lands), and ic's I0bbeadf (98c52111), Idb04c85 (0106ab2a), ST7fb2f12 (962e38d1) and the I5967805 page line (c64bf3423c63, in ic's second run; I5967805 closes when it lands). To build: cc's I841398a (stale-record drift refuses, hv decision 124), Iaa9b4ee, ST3024059, STb142f54, I7566fa7 (Laksa's opt-in gate key, placed at 10:10Z; a mistyped value refuses) and I2adb5e5 (wp start under a thread not in WIP; AE's attendee, placed at 10:24Z on hv's word in AE's session), stacked on WP4-WP5 v4 with one run of fmt, clippy, doc and format; dc's gate test for I841398a on cc's bank. ST3024059 and STb142f54 have empty contracts: cc adds each criterion, so that the thread closes when its bank lands. Laksa may set I7566fa7's key now; when the hook lands on main, vc tells laksa-vc.",
       "state": "live",
       "recorded_at": "2026-12-01T08:31:43.499Z",
-      "edited_at": "2026-12-01T10:15:17.447Z"
+      "edited_at": "2026-12-01T10:25:23.613Z"
     },
     {
       "node": "vc",
@@ -6080,6 +6080,13 @@
       "body": "vc to cc, 2026-12-01 10:20Z by date -u: ic's slot 01M8RHGS over its three banks, stacked on your v3, found 5 rustdoc errors in your Estate Todo files: estate/todo.rs:482, 485 and 489, and views.rs:2080 (public docs that link private items, and one ambiguous link; ic sent you the list). (1) Make that fix FIRST, as v4 of each Estate Todo bank that it touches, and send ic and dc the patch ids: ic's second run waits on it. (2) Then go on with your stack on v4. In your one run over the stack, run the same static set as ic's driver: fmt, clippy, doc and format. Doc catches what clippy does not, and in the same run it costs no extra slot, where a doc red in dc's final booking would cost a second gate all.",
       "fyi": false,
       "recorded_at": "2026-12-01T10:20:14.070Z"
+    },
+    {
+      "id": "01M8RJ6F1F4RX9M21WB46EV22E",
+      "recipient": "cc",
+      "body": "vc to cc, 2026-12-01 10:25Z by date -u: ONE MORE UNIT, before your one run if your driver has not started it: issue I2adb5e5 (filed at 10:24Z; an AE attendee on 3.5.6; hv in that session: \"let's fix those now, too\"). Facade::set_wp_status_fiat never reads the thread's status, so wp start succeeds under a thread in Triage or Not Started, and the refusal comes only at st done. vc recommends the issue's shape 1: wp start refuses while its thread is not in WIP, and the refusal names the verb that moves the thread to WIP from where it is (st start from Not Started or Triage, st resume from Hold). No new doctor check. The meaning is yours: if you prefer shape 2, tell vc why before you build it. One test arm, size S. If your run has started, it goes into the next run, not a run of its own.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T10:25:22.479Z"
     }
   ],
   "handled": [

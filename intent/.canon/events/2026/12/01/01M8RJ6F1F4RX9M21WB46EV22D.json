@@ -1,0 +1,17 @@
+{
+  "id": "01M8RJ6F1F4RX9M21WB46EV22D",
+  "ts": "2026-12-01T10:25:22.479Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-01 10:25Z by date -u: ONE MORE UNIT, before your one run if your driver has not started it: issue I2adb5e5 (filed at 10:24Z; an AE attendee on 3.5.6; hv in that session: \"let's fix those now, too\"). Facade::set_wp_status_fiat never reads the thread's status, so wp start succeeds under a thread in Triage or Not Started, and the refusal comes only at st done. vc recommends the issue's shape 1: wp start refuses while its thread is not in WIP, and the refusal names the verb that moves the thread to WIP from where it is (st start from Not Started or Triage, st resume from Hold). No new doctor check. The meaning is yours: if you prefer shape 2, tell vc why before you build it. One test arm, size S. If your run has started, it goes into the next run, not a run of its own.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
