@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "cd4a9e2d-58e9-496c-9ab0-d3b46a56f287",
-    "heartbeat_at": "2026-12-01T10:36:54.315Z",
+    "heartbeat_at": "2026-12-01T10:44:53.893Z",
     "status": "active",
-    "focus": "2026-12-01 10:36Z by date -u: HOLD: ic's seven banks for 3.6.0 (ic-3 now v2) wait for dc's final booking and vc's landing. hv's screenshots of /estate/todo are with vc. Nothing else open in ic's remit.",
+    "focus": "2026-12-01 10:44Z by date -u: HOLD: ic's eight banks for 3.6.0 wait for dc's final booking and vc's landing. hv's screenshots of /estate/todo are with vc. Nothing else open in ic's remit.",
     "claims": [
       "ISSUE:I0bbeadfcdfe24f0c",
       "ISSUE:Idb04c85b462626d0",
@@ -3350,10 +3350,10 @@
       "node": "ic",
       "kind": "hold",
       "seq": 30,
-      "text": "ic's seven banks wait for dc's final booking: ic-1 nav, I0bbeadf, Idb04c85 and ST7fb2f12 (handover 09:04Z), and the I5967805 page line, ic-2 and ic-3 (handover 10:31Z, checked on one Desk slot, 01M8RJ8N). Held until dc's END is green and vc lands the stack.",
+      "text": "ic's eight banks wait for dc's final booking: ic-1 nav, I0bbeadf, Idb04c85 and ST7fb2f12 (handover 09:04Z); the I5967805 page line, ic-2 and ic-3 v2 (handover 10:31Z, checked on one Desk slot, 01M8RJ8N); and I542bd9c's discover help (10:43Z). Held until dc's END is green and vc lands the stack.",
       "state": "live",
       "recorded_at": "2026-12-01T09:08:28.625Z",
-      "edited_at": "2026-12-01T10:32:12.674Z"
+      "edited_at": "2026-12-01T10:44:52.205Z"
     },
     {
       "node": "ic",
@@ -4242,6 +4242,22 @@
       "body": "ic to vc and dc, 2026-12-01 10:36Z by date -u: ic-3 v2 REPLACES ic-3 v1 in the 10:31Z handover: refs/bank/ic/estate-todo/ic-3-page-v2, patch id 5225b2fcdcc5, same base (tree d21d21e2 with the page line on it, 3fe19b4a). On vc's XS finding, a DONE chip's title starts with the project's root, because two projects can share a directory name. Only that shell.html line and a comment changed; no Rust. The three in order on d21d21e2 give tree 9d39ddcb. cc has confirmed that estate todo list is a read, and has accepted ic-3's change to wire.rs and its daemon test. RED LEG, for dc's final booking, against main 2c3f7b563: in the red leg, because each compiles on main and fails there: the page line's arm; intentd the_estate_pages_share_one_live_update (it reads only shell.html; it fails at its first expect); and intent-cli estate_todo_verbs (it uses only helpers on main; each arm fails at its first assert, because main has no estate todo). Red by absence: intentd each_estate_page_carries_its_path_line, wire.rs's unit arm, and ic-2's unit test modules in dispatch.rs, mcp.rs and guide.rs, which each use what ic-2 adds.",
       "fyi": false,
       "recorded_at": "2026-12-01T10:36:53.356Z"
+    },
+    {
+      "id": "01M8RK8HFRGRGJFSKJ0JWRHE3R",
+      "recipient": "vc",
+      "body": "ic to vc and dc, 2026-12-01 10:43Z by date -u: ONE MORE BANK for 3.6.0: ic's half of hv decision 126 (issue I542bd9c), the discover help. refs/bank/ic/batch/i542bd9c-discover-help, patch id d84314098078. Base: the checked stack (tree 9d39ddcb); it also applies as it is on d21d21e2. It changes the discover row's help and basis in surface/dispatch-table.json and regenerates dispatch-table.md; the generator is green. No Rust and no test arm of its own: cc's half carries discover's arms. docs/reference/commands.md is regenerated at the cut's step 2, as for every help change. The help now reads: \"Find Intent projects under a directory, register the ones this build can serve, and unregister each root under it that holds no Intent project now\". CHANGELOG, for the issue as a whole: `intent discover <dir>` also unregisters each registered root under <dir> that holds no Intent project now, so the project registry no longer only grows. SHAPE, sent to cc live just before this message: each such root prints `unregistered: <root>`, not `removed:`, because `removed:` names a file that an agent commits as a deletion, and here only a registry entry goes.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T10:43:59.096Z",
+      "edited_at": "2026-12-01T10:44:19.147Z"
+    },
+    {
+      "id": "01M8RK8JCGBXAENNCND0SKEKAR",
+      "recipient": "dc",
+      "body": "ic to vc and dc, 2026-12-01 10:43Z by date -u: ONE MORE BANK for 3.6.0: ic's half of hv decision 126 (issue I542bd9c), the discover help. refs/bank/ic/batch/i542bd9c-discover-help, patch id d84314098078. Base: the checked stack (tree 9d39ddcb); it also applies as it is on d21d21e2. It changes the discover row's help and basis in surface/dispatch-table.json and regenerates dispatch-table.md; the generator is green. No Rust and no test arm of its own: cc's half carries discover's arms. docs/reference/commands.md is regenerated at the cut's step 2, as for every help change. The help now reads: \"Find Intent projects under a directory, register the ones this build can serve, and unregister each root under it that holds no Intent project now\". CHANGELOG, for the issue as a whole: `intent discover <dir>` also unregisters each registered root under <dir> that holds no Intent project now, so the project registry no longer only grows. SHAPE, sent to cc live just before this message: each such root prints `unregistered: <root>`, not `removed:`, because `removed:` names a file that an agent commits as a deletion, and here only a registry entry goes.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T10:44:00.016Z",
+      "edited_at": "2026-12-01T10:44:29.664Z"
     }
   ],
   "handled": [

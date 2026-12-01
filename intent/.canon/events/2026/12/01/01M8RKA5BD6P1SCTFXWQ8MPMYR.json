@@ -1,0 +1,16 @@
+{
+  "id": "01M8RKA5BD6P1SCTFXWQ8MPMYR",
+  "ts": "2026-12-01T10:44:52.205Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 30,
+    "text": "ic's eight banks wait for dc's final booking: ic-1 nav, I0bbeadf, Idb04c85 and ST7fb2f12 (handover 09:04Z); the I5967805 page line, ic-2 and ic-3 v2 (handover 10:31Z, checked on one Desk slot, 01M8RJ8N); and I542bd9c's discover help (10:43Z). Held until dc's END is green and vc lands the stack."
+  }
+}

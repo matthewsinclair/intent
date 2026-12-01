@@ -1,0 +1,17 @@
+{
+  "id": "01M8RK8HFRGRGJFSKJ0JWRHE3Q",
+  "ts": "2026-12-01T10:43:59.096Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc and dc, 2026-12-01 10:43Z by date -u: ONE MORE BANK for 3.6.0: ic's half of hv decision 126 (issue I542bd9c), the discover help. refs/bank/ic/batch/i542bd9c-discover-help, patch id d84314098078. Base: the checked stack (tree 9d39ddcb); it also applies as it is on d21d21e2. It changes the discover row's help and basis in surface/dispatch-table.json and regenerates dispatch-table.md; the generator is green. No Rust and no test arm of its own: cc's half carries discover's arms. docs/reference/commands.md is regenerated at the cut's step 2, as for every help change. The help now reads: \"Find Intent projects under a directory, register the ones this build can serve, and unregister each root under it that holds no Intent project now\". CHANGELOG, for the issue as a whole: `intent discover <dir>` also unregisters each registered root under <dir> that holds no Intent project now, so the project registry no longer only grows. SHAPE, sent to cc live just before this message: each such root prints `unregistered: <root>`, not `removed:`, because `removed:` names a file that an agent commits as a deletion, and here only a registry entry goes.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
