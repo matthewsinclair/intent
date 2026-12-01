@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Idb04c85b462626d0",
+  "origin": "01M8RCFPC8SKEHS8HWNDGMYY2Q",
+  "realised": true,
+  "slug": "the-help-line-of-wb-announce-says-every-register",
+  "title": "The help line of wb announce says every registered node but the sender, and leaves out the nodes it skips",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-01",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nThe help line of `intent wb announce` says that it sends one message \"to every registered node but the sender\". That is false on a board that declares a profile. `Facade::wb_announce` (native/rust/crates/intentsvcs/src/facade.rs) also skips the human seat, a retired node, and a node on a pair that the profile closes. The help line is the `help` field of the `wb announce` row in surface/dispatch-table.json, which `intent wb announce --help` prints. The row's `when_to_use`, which the agent guide prints, names these three exceptions. The help line names none.\n\nWhen cc builds option 1 of issue Ie5462d5, an announce also skips a seat that was never started. Neither text names that yet.\n\n## What it costs\n\nAn agent or a person who reads `--help` expects a copy in hv's inbox, and none comes, by design (the in-whiteboard skill, ST0092 WP-05). A seat that needs hv to read a line can send it by announce on the help's word, and hv never gets it. The route to hv is the mediator.\n\n## What fixes it\n\n1. Change the `help` of the `wb announce` row to name each node that gets no copy: the sender, the human seat on a board that declares a profile, a retired node, a node on a pair that the profile closes, and a seat that was never started.\n2. Add the seat that was never started to the row's `when_to_use`, beside the three exceptions it names.\n3. Land it with cc's fix for Ie5462d5, so that the help does not name a skip that the code does not make.\n\n## Where it came from\n\nagentic-engineering-vc found it, and devbin-vc relayed it in the estate plan. Intent's validation seat gave it to the interface seat on 2026-12-01. The interface seat confirmed it against the table row and `Facade::wb_announce` on 2026-12-01.\n"
+}
