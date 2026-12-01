@@ -3,8 +3,8 @@
   "origin": "01M8E3PFW203NMV31VV3FFD5Y0",
   "title": "Remove the v1-installed subagents on gyges and kovacs, by the route hv picks",
   "scope": "S",
-  "status": "not-started",
+  "status": "wip",
   "objective": "",
-  "body": "",
+  "body": "## Route\n\nNo code change. `intent claude subagents uninstall` does not read the v1 manifest, and it will not. The v1 manifest is v2's record, and v3 never reads or writes v2's manifest paths (`userstate::tests::no_kinds_manifest_is_v2s`). hv's standing rules retire everything that is v2-only and add no shims. For a file that this build did not install, `uninstall` already removes nothing, names the file, says to delete it by hand, and exits 1.\n\n## The clean, once on each machine, by its sysadm seat\n\n1. Run `intent claude subagents sync --force`. It installs each subagent that v3 ships (the critics, diogenes and socrates) under v3's manifest. On gyges this already fixed diogenes and socrates.\n2. Read the v1 manifest, `~/.local/share/intent/agents/installed-agents.json`. For each name in it that `intent claude subagents list` does not show (on gyges: elixir, intent and worker-bee), compare the agent file in the `agents/` directory of the Claude Code config with the manifest's `checksum` (`shasum -a 256 <file>`). When they match, delete the file. When they differ, the file holds a hand edit: copy it out of the directory first, then delete it.\n3. Delete `~/.local/share/intent/agents/installed-agents.json`.\n\ngyges carries v1-installed subagents, and kovacs may. rhadamanth carries only the v1 manifest, so step 3 is its whole clean.\n",
   "preamble": ""
 }

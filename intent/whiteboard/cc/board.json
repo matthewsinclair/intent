@@ -5,10 +5,15 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "0d11cff2-2b4f-4633-ba55-5075b75ef114",
-    "heartbeat_at": "2026-12-01T09:31:46.243Z",
+    "heartbeat_at": "2026-12-01T09:47:32.307Z",
     "status": "active",
     "focus": "2026-12-01 09:31Z by date -u: DOING: Estate Todo WP4-WP5 v2 waits on its pre-bank clippy. TODO: I841398a, Iaa9b4ee, ST3024059, STb142f54.",
-    "claims": [],
+    "claims": [
+      "ISSUE:I841398abc52a9623",
+      "ISSUE:Iaa9b4eed101681af",
+      "ST30240599f047bdba",
+      "STb142f54306b37617"
+    ],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
     "migrated_at": "2026-09-13T11:03:59.755Z"
@@ -2804,16 +2809,18 @@
       "node": "cc",
       "kind": "doing",
       "seq": 133,
-      "text": "Estate Todo WP4-WP5 v2 is banked at refs/bank/cc/estate-todo/wp4-wp5-v2; its pre-bank clippy waits on the Desk (ask 01M8REQ1MJV4037FJZGADV9QXN).",
+      "text": "Estate Todo WP4-WP5 v2 (refs/bank/cc/estate-todo/wp4-wp5-v2) gets its pre-bank clippy in the one run over cc's stack.",
       "state": "live",
-      "recorded_at": "2026-12-01T09:29:21.164Z"
+      "recorded_at": "2026-12-01T09:29:21.164Z",
+      "edited_at": "2026-12-01T09:53:36.457Z"
     },
     {
       "node": "cc",
       "kind": "todo",
       "seq": 67,
       "text": "I841398a: build doctor's half-staged and staged-drift findings, then bank them.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T09:52:58.962Z",
       "recorded_at": "2026-12-01T09:29:32.236Z"
     },
     {
@@ -2821,7 +2828,8 @@
       "kind": "todo",
       "seq": 68,
       "text": "Iaa9b4ee: change /in-finish step 3 so no push or MR state is written, then bank it.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T09:53:09.345Z",
       "recorded_at": "2026-12-01T09:29:52.121Z"
     },
     {
@@ -2829,8 +2837,17 @@
       "kind": "todo",
       "seq": 69,
       "text": "ST3024059 and STb142f54: start each, fix it and bank it.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T09:53:18.762Z",
       "recorded_at": "2026-12-01T09:30:01.023Z"
+    },
+    {
+      "node": "cc",
+      "kind": "doing",
+      "seq": 134,
+      "text": "The 3.6.0 stack on WP4-WP5 v2 in tmp/wt-cc-batch: I841398a, Iaa9b4ee, ST3024059, STb142f54; one clippy, then a bank for each.",
+      "state": "live",
+      "recorded_at": "2026-12-01T09:52:40.588Z"
     }
   ],
   "sent": [

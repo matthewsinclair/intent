@@ -1,0 +1,15 @@
+{
+  "id": "01M8RGAK4C0P2VJQ5Z2DSVYN5Q",
+  "ts": "2026-12-01T09:52:40.588Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "The 3.6.0 stack on WP4-WP5 v2 in tmp/wt-cc-batch: I841398a, Iaa9b4ee, ST3024059, STb142f54; one clippy, then a bank for each."
+  }
+}

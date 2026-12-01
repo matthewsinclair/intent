@@ -1,0 +1,16 @@
+{
+  "id": "01M8RGC9P9D7HBSZDNXBV36F0D",
+  "ts": "2026-12-01T09:53:36.457Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 133,
+    "text": "Estate Todo WP4-WP5 v2 (refs/bank/cc/estate-todo/wp4-wp5-v2) gets its pre-bank clippy in the one run over cc's stack."
+  }
+}

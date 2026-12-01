@@ -3,23 +3,22 @@ node: cc
 name: Control Claude
 role: control
 session_id: 0d11cff2-2b4f-4633-ba55-5075b75ef114
-heartbeat_at: 2026-12-01 09:31Z
+heartbeat_at: 2026-12-01 09:47Z
 status: active
 focus: "2026-12-01 09:31Z by date -u: DOING: Estate Todo WP4-WP5 v2 waits on its pre-bank clippy. TODO: I841398a, Iaa9b4ee, ST3024059, STb142f54."
-claims: []
+claims: [ISSUE:I841398abc52a9623, ISSUE:Iaa9b4eed101681af, ST30240599f047bdba, STb142f54306b37617]
 ---
 
 # Control Claude (cc)
 
 ## DOING
 
-- Estate Todo WP4-WP5 v2 is banked at refs/bank/cc/estate-todo/wp4-wp5-v2; its pre-bank clippy waits on the Desk (ask 01M8REQ1MJV4037FJZGADV9QXN).
+- Estate Todo WP4-WP5 v2 (refs/bank/cc/estate-todo/wp4-wp5-v2) gets its pre-bank clippy in the one run over cc's stack. (edited)
+- The 3.6.0 stack on WP4-WP5 v2 in tmp/wt-cc-batch: I841398a, Iaa9b4ee, ST3024059, STb142f54; one clippy, then a bank for each.
 
 ## TODO
 
-- I841398a: build doctor's half-staged and staged-drift findings, then bank them.
-- Iaa9b4ee: change /in-finish step 3 so no push or MR state is written, then bank it.
-- ST3024059 and STb142f54: start each, fix it and bank it.
+_(none)_
 
 ## Holds
 
