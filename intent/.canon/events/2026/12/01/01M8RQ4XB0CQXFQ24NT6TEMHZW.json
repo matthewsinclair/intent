@@ -1,0 +1,15 @@
+{
+  "id": "01M8RQ4XB0CQXFQ24NT6TEMHZW",
+  "ts": "2026-12-01T11:51:54.464Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-01, first-hand in vc's question dialog, answered by 11:51Z on vc's date -u; the question and options vc's wording, the choice hv's and the recommended option) DOCTOR MAY READ GIT_INDEX_FILE, IN doctor.rs ALONE (AC-11.3). The commit-gate fix I841398a reads GIT_INDEX_FILE to know that git is making a commit, so that its staged checks (half-staged and staged-drift) judge only a commit, and intent sync --apply still repairs a pull in one command. hv allowed the read, confined to one file, doctor.rs, as HOME is confined to one file: git sets the variable in every commit hook, so it is git's hook protocol and not user configuration. cc adds the row to no_intent_home.rs's one-file allowances, citing this ruling. hv declined the other option: no new read, with the staged checks on every doctor run and an internal skip for sync --apply."
+  }
+}

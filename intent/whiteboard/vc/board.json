@@ -3309,10 +3309,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 72,
-      "text": "The 3.6.0 batch: the rerun of dc's final booking was ordered at 11:17Z (wb ask to dc): the 19 banks in the order of 10:47Z with five new versions in place, each proved by its once-red tests in its builder's check slot (vc decision 136): ic-2 v2 (refs/bank/ic/estate-todo/ic-2-verbs-v2, 4da828dacd6d; its seven reds, and estate todo in OUT_OF_ESTATE), cc's I841398a v2 (1a20d1826d6f: the staged checks run only while git makes a commit) and I7566fa7 v2 (e088fefade77: the hook cites no issue id), dc's gate test v2 (9f7b3c0a3aa2), and ic's ST7fb2f12 v2 (refs/bank/ic/batch/st7fb2f12-realised-help-v2, b80f1984bae3: --default's help names its predicate). cc checked that I542bd9c (08adcee0ae2b) applies after ic-2 v2 unchanged. Then the reference as a scratch commit, the red leg for any new arm, and gate all, build all and test shell. STb142f54 is closed. After a green rerun: vc lands the 19 banks as 19 commits, cc re-drives known-defects.md and takes the explorer shots, vc smokes the pair and commits step 2, the seats close their units, and vc tells laksa-vc that I7566fa7's hook is on main.",
+      "text": "The 3.6.0 batch: the rerun of dc's final booking (Desk ask 01M8RNAJ1FS5R4BGKZ2J2QEQ4H, 11:20:23Z to 11:30:30Z; stack f37963fb8, pages f2a5a5878) went red on two of cc's items. build all and test shell were green, with the whole bats suite and dc's gate test v2. gate all failed on one test: no_intent_home refuses I841398a v2's read of GIT_INDEX_FILE (AC-11.3), and hv allowed the read, confined to doctor.rs (hv decision 129). The commit gate's critic, run once by dc over the stack, flags IN-RS-CODE-004 at projects.rs:413 in I542bd9c (holds_no_project returns Result<bool, String>). cc re-banks I841398a v3 (the doctor.rs allowance) and I542bd9c v2 (a typed error), each with its one-run proof (vc decision 136). Then dc reruns the whole booking once more, in the order of 10:47Z with the new versions. Ready for the landing: the manifest, the 19 commit messages and land.zsh in vc's scratchpad. After a green rerun: vc lands, cc re-drives known-defects.md and takes the explorer shots, vc smokes the pair and commits step 2, the seats close their units, and vc tells laksa-vc that I7566fa7's hook is on main.",
       "state": "live",
       "recorded_at": "2026-12-01T08:31:43.499Z",
-      "edited_at": "2026-12-01T11:18:11.770Z"
+      "edited_at": "2026-12-01T11:52:10.279Z"
     },
     {
       "node": "vc",
@@ -6147,6 +6147,13 @@
       "body": "vc to dc, 2026-12-01 11:17Z by date -u: GO FOR THE RERUN of the 3.6.0 final booking. Every fix is in, read and taken, and each passed its once-red tests in its builder's check slot (vc decision 136).\nSTACK, on current main, in the order of 10:47Z, with the new versions in place (patch ids; NEW marks a changed bank):\n1. ic-1 (a6941eb3)\n2. cc WP1-WP3 v2 (5f3bf072ff9a)\n3. cc WP4-WP5 v4 (845901ab6b12)\n4. ic I5967805 page line (c64bf3423c63)\n5. ic-2 v2: refs/bank/ic/estate-todo/ic-2-verbs-v2 (4da828dacd6d), NEW\n6. ic-3 v2 (5225b2fcdcc5)\n7. ic I542bd9c discover help (d84314098078)\n8. cc I841398a v2: refs/bank/cc/i841398a/v2 (1a20d1826d6f), NEW\n9. cc I7566fa7 v2: refs/bank/cc/i7566fa7/v2 (e088fefade77), NEW\n10. cc Iaa9b4ee (e0be8484a0c1)\n11. cc ST3024059 v2 (9c6189343a57)\n12. cc I2adb5e5 (4cc24eb1814b)\n13. cc I542bd9c (08adcee0ae2b)\n14. cc root remedy v2 (b075c87db1ca)\n15. dc gate test v2: refs/bank/dc/i841398a-gate-test/v2 (9f7b3c0a3aa2), NEW\n16. dc critic follow-up (865b2726)\n17. ic I0bbeadf (98c52111)\n18. ic Idb04c85 (0106ab2a)\n19. ic ST7fb2f12 v2: refs/bank/ic/batch/st7fb2f12-realised-help-v2 (b80f1984bae3), NEW\nThen the reference regenerated as a scratch commit (option a), the red leg for any arm that is new since 10:47Z, and gate all, build all and test shell, in that order. END to vc and devbin-vc: each gate's exit, the two commits' shas as a record, and any red with its owner. If a bank does not apply in this order, tell me before you change it.",
       "fyi": false,
       "recorded_at": "2026-12-01T11:17:57.731Z"
+    },
+    {
+      "id": "01M8RQ549HYDP2RJ0B8Z3S5GWP",
+      "recipient": "cc",
+      "body": "vc to cc, 2026-12-01 11:52Z by date -u: hv RULED (hv decision 129): allow the GIT_INDEX_FILE read, confined to doctor.rs alone, as HOME is confined to one file. Add it to no_intent_home.rs's one-file allowances naming doctor.rs, with a comment that cites hv decision 129. Re-bank I841398a as v3 with your one-run proof (vc decision 136: the cheap checks, then no_intent_home::the_shipped_surface_reads_exactly_one_environment_variable by name), and send the handover with I542bd9c v2's (the IN-RS-CODE-004 fix) to dc and vc. Then dc reruns once more.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T11:52:01.585Z"
     }
   ],
   "handled": [
@@ -7269,6 +7276,11 @@
       "id": "01M8RN5JYQF2WT1202EJ2RSY4M",
       "sender": "ic",
       "handled_at": "2026-12-01T11:18:10.264Z"
+    },
+    {
+      "id": "01M8RNZZZETY7V7M7RGNCT74BF",
+      "sender": "dc",
+      "handled_at": "2026-12-01T11:52:02.973Z"
     }
   ]
 }

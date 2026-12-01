@@ -1309,6 +1309,14 @@
       "text": "(hv, 2026-12-01, in devbin-vc's window, chosen at 10:53Z by devbin-vc's date -u; relayed by devbin-vc at 10:54Z and not heard first-hand by vc; the option's wording devbin-vc's, the choice hv's) THE STb142f54 CLEANUP GOES TO ALL THREE SYSADM SEATS. hv chose option A: each machine's sysadm seat cleans the subagents that a v1 manifest installed, once, as package d613a7a2 records (subagents sync --force; delete each v1-only agent file that still matches its v1 checksum; delete ~/.local/share/intent/agents/installed-agents.json). rhadamanth was done at 10:54:14Z: no v1-only agent file was on disk, and installed-agents.json is deleted, with a copy in rhadamanth-sysadm's backup. kovacs and gyges follow, and devbin-vc sends each result to vc. STb142f54's AC-d613a7a2.2 is satisfied when all three are in.",
       "state": "live",
       "recorded_at": "2026-12-01T10:54:35.775Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 129,
+      "text": "(hv, 2026-12-01, first-hand in vc's question dialog, answered by 11:51Z on vc's date -u; the question and options vc's wording, the choice hv's and the recommended option) DOCTOR MAY READ GIT_INDEX_FILE, IN doctor.rs ALONE (AC-11.3). The commit-gate fix I841398a reads GIT_INDEX_FILE to know that git is making a commit, so that its staged checks (half-staged and staged-drift) judge only a commit, and intent sync --apply still repairs a pull in one command. hv allowed the read, confined to one file, doctor.rs, as HOME is confined to one file: git sets the variable in every commit hook, so it is git's hook protocol and not user configuration. cc adds the row to no_intent_home.rs's one-file allowances, citing this ruling. hv declined the other option: no new read, with the staged checks on every doctor run and an internal skip for sync --apply.",
+      "state": "live",
+      "recorded_at": "2026-12-01T11:51:54.464Z"
     }
   ],
   "sent": [],
