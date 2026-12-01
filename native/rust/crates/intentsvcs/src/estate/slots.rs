@@ -504,6 +504,9 @@ pub enum ReqState {
   Granted,
   Running,
   Ended,
+  /// Its asker released it while it was still asked, so it ended with no
+  /// grant (issue I7e52f0e).
+  Withdrawn,
   Denied,
   Revoked,
 }
@@ -515,6 +518,7 @@ impl ReqState {
       Self::Granted => "granted",
       Self::Running => "running",
       Self::Ended => "ended",
+      Self::Withdrawn => "withdrawn",
       Self::Denied => "denied",
       Self::Revoked => "revoked",
     }
@@ -533,15 +537,19 @@ pub struct Request {
 }
 
 impl Request {
-  /// The fold: revoked, else denied, else ended, else running, else granted,
-  /// else asked.
+  /// The fold: revoked, else denied, else ended, which is withdrawn when no
+  /// grant came before the end, else running, else granted, else asked.
   pub fn state(&self) -> ReqState {
     if self.revoke.is_some() {
       ReqState::Revoked
     } else if self.deny.is_some() {
       ReqState::Denied
     } else if self.end.is_some() {
-      ReqState::Ended
+      if self.grant.is_some() {
+        ReqState::Ended
+      } else {
+        ReqState::Withdrawn
+      }
     } else if self.start.is_some() {
       ReqState::Running
     } else if self.grant.is_some() {
@@ -559,7 +567,7 @@ impl Request {
   pub fn finished(&self) -> bool {
     matches!(
       self.state(),
-      ReqState::Ended | ReqState::Denied | ReqState::Revoked
+      ReqState::Ended | ReqState::Withdrawn | ReqState::Denied | ReqState::Revoked
     )
   }
 
@@ -576,7 +584,7 @@ impl Request {
     match self.state() {
       ReqState::Revoked => self.revoke.as_ref().and_then(|r| r.at),
       ReqState::Denied => self.deny.as_ref().and_then(|r| r.at),
-      ReqState::Ended => self.end.as_ref().and_then(|r| r.at),
+      ReqState::Ended | ReqState::Withdrawn => self.end.as_ref().and_then(|r| r.at),
       _ => None,
     }
   }
@@ -2076,14 +2084,14 @@ pub enum Answer {
 ///
 /// **A REVOKE ANSWERS WHENEVER IT LANDS**: the controller may end an ask it
 /// never granted, and the asker learns it the way it learns a denial. A
-/// request that has started was granted first, and one that ended was granted
-/// first unless its asker withdrew it while it was still asked.
+/// request that has started or ended was granted first. One that its asker
+/// withdrew has the fold's own state for it (issue I7e52f0e).
 pub fn answer(r: &Request) -> Option<Answer> {
   match r.state() {
     ReqState::Asked => None,
     ReqState::Denied => Some(Answer::Denied),
     ReqState::Revoked => Some(Answer::Revoked),
-    ReqState::Ended if r.grant.is_none() => Some(Answer::Withdrawn),
+    ReqState::Withdrawn => Some(Answer::Withdrawn),
     ReqState::Granted | ReqState::Running | ReqState::Ended => Some(Answer::Granted),
   }
 }
@@ -3069,9 +3077,10 @@ mod tests {
       release(&h.dirs, &other, &a, None, false),
       Err(SlotError::NotAsker { .. })
     ));
-    release(&h.dirs, &me, &a, Some("withdrawn"), false).expect("the asker withdraws");
+    release(&h.dirs, &me, &a, None, false).expect("the asker withdraws");
     let r = read_one(&h.dirs, &a).expect("the request");
-    assert_eq!(r.state(), ReqState::Ended);
+    // Issue I7e52f0e: the reader's row names the state, with no result text.
+    assert_eq!(row(&r)["state"], "withdrawn");
     assert_eq!(answer(&r), Some(Answer::Withdrawn));
     assert!(waiting(&read_strict(&h.dirs)).is_empty());
     assert!(matches!(
