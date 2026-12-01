@@ -1,0 +1,16 @@
+{
+  "id": "01M8RF06VD4EDVXH0AJS6R9KJ5",
+  "ts": "2026-12-01T09:29:31.757Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 72,
+    "text": "The 3.6.0 batch, for dc's final booking. Banked: dc's critic-followup/v1 (865b2726; I3140d68 and I7e52f0e close when it lands), and ic's I0bbeadf (98c52111), Idb04c85 (0106ab2a) and ST7fb2f12 (962e38d1). To build: cc's I841398a, with stale-record drift refusing (hv decision 124), the /in-finish push-state finding (to be filed), ST3024059 and STb142f54; dc's gate test for I841398a; ic's I5967805 page line (I5967805 closes when it lands)."
+  }
+}

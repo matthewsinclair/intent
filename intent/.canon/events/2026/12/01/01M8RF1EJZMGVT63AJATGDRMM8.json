@@ -1,0 +1,16 @@
+{
+  "id": "01M8RF1EJZMGVT63AJATGDRMM8",
+  "ts": "2026-12-01T09:30:12.448Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 71,
+    "text": "Estate Todo (STae4f78746835b5f4), approved (hv decision 125). Banked: ic-1 at refs/bank/ic/estate-todo/ic-1-nav (a6941eb3), and cc's WP1-WP3 at refs/bank/cc/estate-todo/wp1-wp2-wp3-on-2c3f7b5 (ccdaed70, read and taken). cc banks WP4-WP5 again as v2 for vc's finding of 09:23Z: the slots pending arm must not drop the asks on a registry fault. To build: ic-2, the verbs, with flags_of as a checked declaration (vc decision 135), and ic-3, the page with path_line. All land after dc's final booking."
+  }
+}

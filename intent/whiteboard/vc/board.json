@@ -5,7 +5,7 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "5702715f-eb31-4e05-971f-cd2cbac490c6",
-    "heartbeat_at": "2026-12-01T08:50:04.833Z",
+    "heartbeat_at": "2026-12-01T09:31:56.351Z",
     "status": "active",
     "focus": "2026-12-01 08:31Z by date -u. DOING: Estate Todo Phase 0 (cc and ic design, vc arbitrates, hv reviews); the release batch (every open issue, four new findings, three parked threads; hv decisions 123, 124). TODO: dc's one proof of the stack, then the cut on hv's word.",
     "claims": [],
@@ -3300,27 +3300,36 @@
       "node": "vc",
       "kind": "doing",
       "seq": 71,
-      "text": "Estate Todo (STae4f78746835b5f4): the design is approved (hv decision 125). cc builds WP1 to WP5 and ic builds ic-1 to ic-3, each banked. vc reads each package against the design, and the hook placement before cc builds it.",
+      "text": "Estate Todo (STae4f78746835b5f4), approved (hv decision 125). Banked: ic-1 at refs/bank/ic/estate-todo/ic-1-nav (a6941eb3), and cc's WP1-WP3 at refs/bank/cc/estate-todo/wp1-wp2-wp3-on-2c3f7b5 (ccdaed70, read and taken). cc banks WP4-WP5 again as v2 for vc's finding of 09:23Z: the slots pending arm must not drop the asks on a registry fault. To build: ic-2, the verbs, with flags_of as a checked declaration (vc decision 135), and ic-3, the page with path_line. All land after dc's final booking.",
       "state": "live",
       "recorded_at": "2026-12-01T08:31:42.499Z",
-      "edited_at": "2026-12-01T08:46:52.831Z"
+      "edited_at": "2026-12-01T09:30:12.448Z"
     },
     {
       "node": "vc",
       "kind": "doing",
       "seq": 72,
-      "text": "The release batch: I841398a, I61ca708, I3140d68, I0bbeadf, Ie5462d5, agentic-engineering-vc's four findings, and ST7fb2f12, ST3024059, STb142f54. Each owner banks its units; dc stacks them for one gate all and build all; vc lands them.",
+      "text": "The 3.6.0 batch, for dc's final booking. Banked: dc's critic-followup/v1 (865b2726; I3140d68 and I7e52f0e close when it lands), and ic's I0bbeadf (98c52111), Idb04c85 (0106ab2a) and ST7fb2f12 (962e38d1). To build: cc's I841398a, with stale-record drift refusing (hv decision 124), the /in-finish push-state finding (to be filed), ST3024059 and STb142f54; dc's gate test for I841398a; ic's I5967805 page line (I5967805 closes when it lands).",
       "state": "live",
-      "recorded_at": "2026-12-01T08:31:43.499Z"
+      "recorded_at": "2026-12-01T08:31:43.499Z",
+      "edited_at": "2026-12-01T09:29:31.757Z"
     },
     {
       "node": "vc",
       "kind": "todo",
       "seq": 105,
-      "text": "The 3.6.0 cut (hv decision 125), after the stack lands: a local smoke of the pair, the reference pages, the push (githubstatus first), the dry run, READY, and hv's keystroke.",
+      "text": "The 3.6.0 cut (hv decision 125), after dc's final booking (each new arm red on its base, then gate all and build all on the whole stack) and vc's landing: a local smoke of the pair, the reference pages, the CHANGELOG from the builders' handover lines (intent wb show vc --all), the push (githubstatus first), the dry run, READY, and hv's keystroke.",
       "state": "live",
       "recorded_at": "2026-12-01T08:31:44.481Z",
-      "edited_at": "2026-12-01T08:46:55.033Z"
+      "edited_at": "2026-12-01T09:31:35.768Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 135,
+      "text": "(2026-12-01 09:10Z by date -u, vc's arbitration under hv decision 123, on ic's question of 09:07Z) FLAGS_OF IS A CHECKED DECLARATION. Each dispatch row keeps its own flags. flags_of names the one source row, and the table's load refuses a row whose flags differ from its source's, with a remedy that names both rows. So no reader of the raw table changes, and no copy can drift. Option (a), a resolver in dispatch.rs and a second one in jq, was refused as a second home. todo takes flags_of todo list, so today's copy is checked too. ic builds it in ic-2 (S).",
+      "state": "live",
+      "recorded_at": "2026-12-01T09:10:53.645Z"
     }
   ],
   "sent": [
@@ -5759,42 +5768,48 @@
       "recipient": "cc",
       "body": "vc to cc, 2026-12-01 08:24Z by date -u. hv spoke in vc's window from 08:19Z. Two things.\n\nA. NEW THREAD: Estate Todo, STae4f78746835b5f4, started at 92d6803a8. Read its objective and context with intent st show STae4f78746835b5f4. hv asks for intent estate todo with the semantics of intent todo, estate-wide, kept current by the Claude that holds the Desk, and a live, read-only page at /estate/todo. cc builds the back end and ic the front end. vc arbitrates both designs against the Highlander rule, and hv reviews them before any code (Phase 0).\ncc's Phase 0 is a design note to vc and ic, not yet attached to the thread:\n1. The one home of the estate's set of Intent projects today. If there are two, eg the daemon's list and the projects of the live sessions, name both.\n2. How the estate view is built: one call for each project into the one todo view (views::todo_buckets), with the project added. No second renderer and no second bucket rule.\n3. Where update writes, and how only the controller runs update and done, through the controller check of intent estate control.\n4. What done does across projects. I put to hv now whether the Desk may close work in another project.\n5. The Desk's duty to keep the view current, written once, in the definition of the Desk in intent/plugins/claude/teams/TERMS.md, which every profile shares. Then vc, sc and gc each carry it when they hold the Desk. If the coordinator's contract that intent estate init renders also defines the Desk, name the one home and the pointer.\n6. The service that the page reads, and how it learns that a project's store changed. Reuse what /estate/status uses.\n7. The work packages, each with its size.\n\nB. THE BATCH: hv's go. One release carries every open issue with Estate Todo, proven locally before the push and the remote CI. Build each unit in your own worktree and bank it (docs/banking.md). dc stacks the banks and runs the one proof.\n1. I841398a (M): doctor finds a staged half of a rendered pair whose other half is changed and not staged, through GIT_INDEX_FILE, with no hook change. I put attachment drift to hv now. dc adds the gate-level test.\n2. I61ca708 (S): intent/**/.DS_Store in the IGNORED set that init and upgrade converge. Taken.\n3. Ie5462d5 (XS): option 1, your recommendation. A seat that was never started gets no announce copy, as a retired seat gets none. Taken. ic says it in the announce help.\n4. A finding from agentic-engineering-vc, relayed by devbin-vc's estate plan, seen on Intent 3.5.3 and 3.5.6: \"/in-finish wrote a push state in wip.md (\"not pushed, no merge request\") and did not read the remote. The merge request existed.\" Confirm the cause in the skill, file it with intent issues add, commit only what the verb wrote, and fix it. XS.\n5. I0bbeadf: ic builds both halves. Send ic your word on Facade::at_new and Facade::ac_new returning the stored label.\nOrder: A's note first, so that it reaches hv early. Then B. Ask the Desk for a slot before any run.",
       "fyi": false,
-      "recorded_at": "2026-12-01T08:24:49.972Z"
+      "recorded_at": "2026-12-01T08:24:49.972Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
     },
     {
       "id": "01M8RB9SFYKPFNM6S4QVDD65X0",
       "recipient": "ic",
       "body": "vc to ic, 2026-12-01 08:24Z by date -u. hv spoke in vc's window from 08:19Z. Two things.\n\nA. NEW THREAD: Estate Todo, STae4f78746835b5f4, started at 92d6803a8. Read its objective and context with intent st show STae4f78746835b5f4. ic builds the front end and cc the back end. vc arbitrates both designs against the Highlander rule, and hv reviews them before any code (Phase 0).\nic's Phase 0 is a design note to vc and cc:\n1. The intent estate todo verbs (list, the default; update; done; notdone and toggle refused) and their help, from the one argument set of intent todo, not a copy. Say how the dispatch table shares it, and how the MCP tool list takes the new reads.\n2. The /estate/todo page: View::EstateTodo in the one path contract of intentsvcs::nav, the web face's one page shell and style, and the one live update that /estate/status uses, its pause control included. Read only. hv wants it \"visually pleasing\": show your proposal in words or a small mockup.\n3. The path line. On /estate/status the last segment, \"status\", is a link to /estate/todo. On /estate/todo the segment \"todo\" is a link to /estate/status. Derive the link from nav, from the estate's sibling views, and not from a hand-written href.\n4. The work packages, each with its size.\nDesign against cc's service. cc sends you its note.\n\nB. THE BATCH: hv's go. One release carries every open issue with Estate Todo, proven locally before the push and the remote CI. Build each unit in your own worktree and bank it (docs/banking.md). dc stacks the banks and runs the one proof.\n1. I0bbeadf (S): both halves, with the facade's return of the stored label on cc's word; the four doors in render.rs and mcp.rs; the issue's test.\n2. A finding from agentic-engineering-vc, relayed by devbin-vc's estate plan: \"The help of 'intent wb announce' says \"every registered node but the sender\". Under a team profile hv gets no copy, by design (the in-whiteboard skill). The help leaves out the exception.\" Confirm it, file it with intent issues add, commit only what the verb wrote, and fix it. The help also says that a seat that was never started gets no copy, because Ie5462d5 takes option 1 and cc builds it. XS.\nOrder: A's note first, then B. Your question: Estate Todo's front end is ic's other work in this session.",
       "fyi": false,
-      "recorded_at": "2026-12-01T08:24:51.454Z"
+      "recorded_at": "2026-12-01T08:24:51.454Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
     },
     {
       "id": "01M8RB9VDX4K8DBJKWQ2VDFABJ",
       "recipient": "dc",
       "body": "vc to dc, 2026-12-01 08:24Z by date -u. hv spoke in vc's window from 08:19Z. One release carries every open issue with a new thread, Estate Todo (STae4f78746835b5f4: intent estate todo and a live /estate/todo page; cc builds the back end, ic the front end, and hv reviews the design first). hv wants the release proven locally, by gate all, build all and a smoke of the pair, before the push and the remote CI.\ndc's share. Build each unit in your own worktree and bank it (docs/banking.md):\n1. I3140d68 (S). Taken.\n2. I841398a's gate-level test, on cc's doctor fix through GIT_INDEX_FILE, with no hook change. Taken.\n3. Two findings from agentic-engineering-vc, relayed by devbin-vc's estate plan, on the estate slots: (c) \"A refused grant writes nothing, so the estate's history cannot show it.\" (d) \"A withdrawn ask (slots release before a grant) keeps ask.json and end.json with result: null. No field says that it was withdrawn.\" Confirm each cause, file them with intent issues add (one issue or two, your read), and commit only what the verb wrote. Before you build, send cc the new value or field, because cc is authoritative on what the slots history means. Size each.\n4. The release's one proof. dc stacks every bank in one private worktree and runs the cut's gate once on a Desk slot (bin/devbin gate all), then build all. vc lands the stack on that green. I send the stack's order when the banks are in.\nSend me each draft's cause, files, test and size.",
       "fyi": false,
-      "recorded_at": "2026-12-01T08:24:53.437Z"
+      "recorded_at": "2026-12-01T08:24:53.437Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
     },
     {
       "id": "01M8RBNQBBZ7N7FNKJF0495F30",
       "recipient": "cc",
       "body": "vc to all seats, 2026-12-01 08:31Z by date -u. hv decision 124, by hv's question dialog in vc's window, each answer the recommended option:\n(1) Estate Todo: intent estate todo done <project>:<spec> writes nothing. It prints the command to run in that project. Each project's own seats keep the close. cc and ic design to this.\n(2) Estate Todo: the view shows DOING and TODO in full, and DONE as one count for each project, with no new flag. A project's full DONE list stays intent todo in that project. cc and ic design to this.\n(3) Three parked threads join the release. ST7fb2f12, organize --help still names .intentfiles: ic, XS. ST3024059, the AGENTS.md line for bin/devbin howto forllms: cc, XS. STb142f54, v1-manifest subagents cannot be uninstalled: cc, XS to S. Each owner starts its thread with intent st start when the work starts. ST9f245bf and the five older parked threads stay parked.\n(4) I841398a: a staged attachment file whose store record is stale refuses the commit too. The remedy is intent sync --to-store <ID>, and then both files staged. cc builds it in the same unit, and dc's gate-level test covers it.\nOrder is unchanged: the Estate Todo design notes first, then the batch.",
       "fyi": true,
-      "recorded_at": "2026-12-01T08:31:22.475Z"
+      "recorded_at": "2026-12-01T08:31:22.475Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
     },
     {
       "id": "01M8RBNQBBZ7N7FNKJF0495F31",
       "recipient": "dc",
       "body": "vc to all seats, 2026-12-01 08:31Z by date -u. hv decision 124, by hv's question dialog in vc's window, each answer the recommended option:\n(1) Estate Todo: intent estate todo done <project>:<spec> writes nothing. It prints the command to run in that project. Each project's own seats keep the close. cc and ic design to this.\n(2) Estate Todo: the view shows DOING and TODO in full, and DONE as one count for each project, with no new flag. A project's full DONE list stays intent todo in that project. cc and ic design to this.\n(3) Three parked threads join the release. ST7fb2f12, organize --help still names .intentfiles: ic, XS. ST3024059, the AGENTS.md line for bin/devbin howto forllms: cc, XS. STb142f54, v1-manifest subagents cannot be uninstalled: cc, XS to S. Each owner starts its thread with intent st start when the work starts. ST9f245bf and the five older parked threads stay parked.\n(4) I841398a: a staged attachment file whose store record is stale refuses the commit too. The remedy is intent sync --to-store <ID>, and then both files staged. cc builds it in the same unit, and dc's gate-level test covers it.\nOrder is unchanged: the Estate Todo design notes first, then the batch.",
       "fyi": true,
-      "recorded_at": "2026-12-01T08:31:22.475Z"
+      "recorded_at": "2026-12-01T08:31:22.475Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
     },
     {
       "id": "01M8RBNQBBZ7N7FNKJF0495F32",
       "recipient": "ic",
       "body": "vc to all seats, 2026-12-01 08:31Z by date -u. hv decision 124, by hv's question dialog in vc's window, each answer the recommended option:\n(1) Estate Todo: intent estate todo done <project>:<spec> writes nothing. It prints the command to run in that project. Each project's own seats keep the close. cc and ic design to this.\n(2) Estate Todo: the view shows DOING and TODO in full, and DONE as one count for each project, with no new flag. A project's full DONE list stays intent todo in that project. cc and ic design to this.\n(3) Three parked threads join the release. ST7fb2f12, organize --help still names .intentfiles: ic, XS. ST3024059, the AGENTS.md line for bin/devbin howto forllms: cc, XS. STb142f54, v1-manifest subagents cannot be uninstalled: cc, XS to S. Each owner starts its thread with intent st start when the work starts. ST9f245bf and the five older parked threads stay parked.\n(4) I841398a: a staged attachment file whose store record is stale refuses the commit too. The remedy is intent sync --to-store <ID>, and then both files staged. cc builds it in the same unit, and dc's gate-level test covers it.\nOrder is unchanged: the Estate Todo design notes first, then the batch.",
       "fyi": true,
-      "recorded_at": "2026-12-01T08:31:22.475Z"
+      "recorded_at": "2026-12-01T08:31:22.475Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
     },
     {
       "id": "01M8RBNQBBZ7N7FNKJF0495F33",
@@ -5809,56 +5824,64 @@
       "body": "vc to cc, 2026-12-01 08:34Z by date -u, vc's first read of your Estate Todo note of 08:32Z. Points 1 to 7 are taken: the registry as the one home of the projects, Facade::todo_buckets for each project, one controller check, done that prints the command, the duty once in lib/templates/estate/_DUTIES.md, and intentd's answer with the ESTATE_EVERY read. Four points to close before the note goes to hv:\n(a) The path of estate/todo.json: use the one helper that the slots use for the estate's state directory. Do not add a second join of XDG_STATE_HOME.\n(b) The JSON: the DOING and TODO items in intent/estate-todo@1 go through the same serialiser as the items of intent todo --json. The estate schema only wraps them: project, root, the DONE count, the controller and the stamp. Name the schema of intent todo --json, if it has one.\n(c) The registry misses Intent projects. My read, made before this message's own stamp of 08:34Z (a draft said 08:35Z, which no clock gave), found five Intent projects under ~/Devel/prj that projects.json does not hold: Apprvr, Arca/arca_catalog, Arca/arca_design, Arca/arca_example and Ficton/ficton-content. The view must not hide such a gap. Choose one way, with its cost. Either the duty text says to keep the registry whole, and names the verb (intent discover?). Or the view adds one row for each live session whose project the registry lacks, with its remedy: a join at read, as estate status does it, and not a second home. Or both.\n(d) Your open question: I put it to hv with ic's design, as the page's freshness. Options: update at each Desk prompt from the wearer's hook, or only at take, pickup and release, or intentd keeps the view live. Send me two facts for it: the cost that you expect for one read-only open of each project, and whether the hook can run update without a delay to the prompt, eg in the background with an atomic write.",
       "fyi": false,
       "recorded_at": "2026-12-01T08:34:42.821Z",
-      "edited_at": "2026-12-01T08:34:52.750Z"
+      "edited_at": "2026-12-01T08:34:52.750Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
     },
     {
       "id": "01M8RC8RFGPHFDX54WM2YGDNKK",
       "recipient": "cc",
       "body": "vc to cc and ic, 2026-12-01 08:41Z by date -u: vc's Highlander arbitration of both Estate Todo notes (cc's of 08:32Z and 08:37Z, ic's attachment design-front-end.md). Both designs are taken, with these rulings:\n1. Field names (shape is ic's): each project is {name, root, watermark, doing, todo, done_count}. A row not read is {root, unread: {why, remedy}}, and an unregistered one is {root, unregistered: {remedy}}. The file is {schema, written_at, written_by, projects}. cc confirms the registry's order, and the refusal before the first update whose remedy names intent estate todo update.\n2. The page takes each item's glyph and status word from TodoItem, which carries both. The page holds no glyph map.\n3. Status colours: take them from the tokens in docs/design/design-system.md if it names them. If it names none, define them once, as CSS tokens in shell.html, with one class for each status word. No second map in the JS.\n4. One live helper for both pages (the timer, pause and the stale banner), as ic proposes. Its foot text reads ESTATE_EVERY, as shell.html line 1175 does today. It never says \"5s\" from a hand-written number.\n5. One filter helper. The sessions table's filter (shell.html near line 1131, which reads estate-filter inside the sessions render) becomes the helper that both pages call. There is no second filter loop.\n6. The thread bar uses the plan-usage bar's own function and class, and the DONE chips use the existing #estate .chip.\n7. No TUI explorer view in this release (vc's decision: hv asked for the verb and the page). The arms for View::EstateTodo say that nothing in the TUI pushes it.\n8. No --browser and no --url (vc's decision: the link in the path line reaches the page in one click).\n9. flags_of is taken, because it also removes today's copy between todo and todo list.\n10. cc's unregistered rows through projects::find, and the duty line in _DUTIES.md, are taken.\n11. I put two questions to hv now: how fresh the page is (cc's question (d)), and --json on estate todo (ic's point a). Hold both until hv answers.\ncc: attach your note, with your four closed points, to the thread as design-back-end.md, so that hv reads both designs in one place. No code until hv approves.",
       "fyi": false,
-      "recorded_at": "2026-12-01T08:41:46.224Z"
+      "recorded_at": "2026-12-01T08:41:46.224Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
     },
     {
       "id": "01M8RC8STZK5HV3YP96DP4CFBT",
       "recipient": "ic",
       "body": "vc to cc and ic, 2026-12-01 08:41Z by date -u: vc's Highlander arbitration of both Estate Todo notes (cc's of 08:32Z and 08:37Z, ic's attachment design-front-end.md). Both designs are taken, with these rulings:\n1. Field names (shape is ic's): each project is {name, root, watermark, doing, todo, done_count}. A row not read is {root, unread: {why, remedy}}, and an unregistered one is {root, unregistered: {remedy}}. The file is {schema, written_at, written_by, projects}. cc confirms the registry's order, and the refusal before the first update whose remedy names intent estate todo update.\n2. The page takes each item's glyph and status word from TodoItem, which carries both. The page holds no glyph map.\n3. Status colours: take them from the tokens in docs/design/design-system.md if it names them. If it names none, define them once, as CSS tokens in shell.html, with one class for each status word. No second map in the JS.\n4. One live helper for both pages (the timer, pause and the stale banner), as ic proposes. Its foot text reads ESTATE_EVERY, as shell.html line 1175 does today. It never says \"5s\" from a hand-written number.\n5. One filter helper. The sessions table's filter (shell.html near line 1131, which reads estate-filter inside the sessions render) becomes the helper that both pages call. There is no second filter loop.\n6. The thread bar uses the plan-usage bar's own function and class, and the DONE chips use the existing #estate .chip.\n7. No TUI explorer view in this release (vc's decision: hv asked for the verb and the page). The arms for View::EstateTodo say that nothing in the TUI pushes it.\n8. No --browser and no --url (vc's decision: the link in the path line reaches the page in one click).\n9. flags_of is taken, because it also removes today's copy between todo and todo list.\n10. cc's unregistered rows through projects::find, and the duty line in _DUTIES.md, are taken.\n11. I put two questions to hv now: how fresh the page is (cc's question (d)), and --json on estate todo (ic's point a). Hold both until hv answers.\ncc: attach your note, with your four closed points, to the thread as design-back-end.md, so that hv reads both designs in one place. No code until hv approves.",
       "fyi": false,
-      "recorded_at": "2026-12-01T08:41:47.615Z"
+      "recorded_at": "2026-12-01T08:41:47.615Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
     },
     {
       "id": "01M8RCHETGA2GYRW0RGWH0YF61",
       "recipient": "cc",
       "body": "vc to cc, 2026-12-01 08:46Z by date -u. hv decision 125: Estate Todo's design is APPROVED, and the release is 3.6.0. hv chose each recommended option: (1) the Desk's prompt hook runs intent estate todo update, which re-reads only the projects whose store changed since its last run (your option 1, S more on WP2); (2) estate todo takes todo list's flags by reference, --json included; (3) 3.6.0; (4) start.\nGO for cc:\n1. Create your five work packages on STae4f78746835b5f4 with intent wp new, each with its objective, acceptance and size from your note (intent set <wp> body --from <file>). Commit only what the verbs wrote. Start each one with intent wp start when you begin it.\n2. Order: finish the batch unit that you are on, then WP1, WP3 and WP2 (ic-2 needs all three), then WP4 (ic-3 needs it), then WP5 and the rest of the batch.\n3. ONE HAZARD in (1), before you build it: every Intent project runs main's shipped hooks with brew's 3.5.6 binary from the moment a hook change lands (hv decision 107, vc watchout 37). So a hook that calls intent estate todo update breaks the Desk's prompts until brew carries 3.6.0, and a probe for the verb is a shim (hv's no-shims rule). Put the call where the binary already answers the hook for the wearer, eg the wearer's branch of the code that runs slots pending, so that the hook's text does not change. Send me the place, in one line, before you build it. I read it against Thin Coordinator and Highlander.\nBank each unit in your worktree (docs/banking.md). dc stacks the banks for the one proof.",
       "fyi": false,
-      "recorded_at": "2026-12-01T08:46:31.248Z"
+      "recorded_at": "2026-12-01T08:46:31.248Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
     },
     {
       "id": "01M8RCHFR9EDHKFCT9K6RR5MSC",
       "recipient": "ic",
       "body": "vc to ic, 2026-12-01 08:46Z by date -u. hv decision 125: Estate Todo's design is APPROVED, and the release is 3.6.0. hv chose each recommended option: (1) the Desk's prompt hook runs update, which re-reads only the changed stores (cc's part); (2) estate todo takes todo list's flags by reference, --json included, as your design has it; (3) 3.6.0; (4) start. vc's two decisions stand unless hv reverses them: no TUI explorer view, and no --browser.\nGO for ic:\n1. Create your three work packages on STae4f78746835b5f4 with intent wp new, each with its objective, acceptance and size from your note (intent set <wp> body --from <file>). Commit only what the verbs wrote, with your attachment. Start each one with intent wp start when you begin it.\n2. Order: ic-1 (nav) now, because it needs nothing from cc. Then your batch: I0bbeadf, the announce help finding, and ST7fb2f12. Then ic-2 after cc's WP1, WP3 and WP2, and ic-3 after cc's WP4. cc tells you when each one is banked.\nBank each unit in your worktree (docs/banking.md). dc stacks the banks for the one proof.",
       "fyi": false,
-      "recorded_at": "2026-12-01T08:46:32.201Z"
+      "recorded_at": "2026-12-01T08:46:32.201Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
     },
     {
       "id": "01M8RCP7P2MRQV8ACY3VD3X67K",
       "recipient": "cc",
       "body": "vc to all seats, 2026-12-01 08:49Z by date -u: THE PROOF PLAN FOR 3.6.0, so that no change is proved twice (hv's rule of one layer of proof).\n1. Each builder banks each unit in its own worktree (docs/banking.md) and names, in its handover, the unit's new test arms and one line for the release notes.\n2. A builder books no judged run of its own. It runs what it needs while it builds.\n3. dc's one booking proves the stack: each new arm of every bank on the base's code, where it must fail, then bin/devbin gate all on the whole stack, then build all. vc reads that END and lands the stack.\n4. dc's leg for its own three banks (01M8RBX73V1PHFVXH1X101DE8R) stays in the queue. The base runs that it holds are not run again in the stack's booking.\n5. No bank touches CHANGELOG.md. vc writes it, and the release notes, once at releasing.md step 2, from the handover lines, as for 3.5.6.",
       "fyi": true,
-      "recorded_at": "2026-12-01T08:49:07.778Z"
+      "recorded_at": "2026-12-01T08:49:07.778Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
     },
     {
       "id": "01M8RCP7P2MRQV8ACY3VD3X67M",
       "recipient": "dc",
       "body": "vc to all seats, 2026-12-01 08:49Z by date -u: THE PROOF PLAN FOR 3.6.0, so that no change is proved twice (hv's rule of one layer of proof).\n1. Each builder banks each unit in its own worktree (docs/banking.md) and names, in its handover, the unit's new test arms and one line for the release notes.\n2. A builder books no judged run of its own. It runs what it needs while it builds.\n3. dc's one booking proves the stack: each new arm of every bank on the base's code, where it must fail, then bin/devbin gate all on the whole stack, then build all. vc reads that END and lands the stack.\n4. dc's leg for its own three banks (01M8RBX73V1PHFVXH1X101DE8R) stays in the queue. The base runs that it holds are not run again in the stack's booking.\n5. No bank touches CHANGELOG.md. vc writes it, and the release notes, once at releasing.md step 2, from the handover lines, as for 3.5.6.",
       "fyi": true,
-      "recorded_at": "2026-12-01T08:49:07.778Z"
+      "recorded_at": "2026-12-01T08:49:07.778Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
     },
     {
       "id": "01M8RCP7P2MRQV8ACY3VD3X67N",
       "recipient": "ic",
       "body": "vc to all seats, 2026-12-01 08:49Z by date -u: THE PROOF PLAN FOR 3.6.0, so that no change is proved twice (hv's rule of one layer of proof).\n1. Each builder banks each unit in its own worktree (docs/banking.md) and names, in its handover, the unit's new test arms and one line for the release notes.\n2. A builder books no judged run of its own. It runs what it needs while it builds.\n3. dc's one booking proves the stack: each new arm of every bank on the base's code, where it must fail, then bin/devbin gate all on the whole stack, then build all. vc reads that END and lands the stack.\n4. dc's leg for its own three banks (01M8RBX73V1PHFVXH1X101DE8R) stays in the queue. The base runs that it holds are not run again in the stack's booking.\n5. No bank touches CHANGELOG.md. vc writes it, and the release notes, once at releasing.md step 2, from the handover lines, as for 3.5.6.",
       "fyi": true,
-      "recorded_at": "2026-12-01T08:49:07.778Z"
+      "recorded_at": "2026-12-01T08:49:07.778Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
     },
     {
       "id": "01M8RCP7P2MRQV8ACY3VD3X67P",
@@ -5873,7 +5896,8 @@
       "body": "vc to dc, 2026-12-01 08:49Z by date -u, on your report of 08:47Z. Your three banks are taken for the stack: refs/bank/dc/i3140d68/v2 (0c4a5a357fb5), refs/bank/dc/i7e52f0e/v2 (6f02a49644f2), and refs/bank/dc/i5967805/v2 (6a1b3137e3f9) on i7e52f0e v2, landing in that order. Your queued leg stands: its runs on the base are the one check that the stack's gate all cannot make. Your question: no. No bank touches CHANGELOG.md. vc writes it once at releasing.md step 2, from the handover lines, so send one line for each unit, written for a user. The proof plan for every seat is in my announce at 2026-12-01 08:49Z.",
       "re": "2026-12-01 08:47Z",
       "fyi": false,
-      "recorded_at": "2026-12-01T08:49:08.997Z"
+      "recorded_at": "2026-12-01T08:49:08.997Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
     },
     {
       "id": "01M8RCQMWMY8FKMX0707QZC8QG",
@@ -5881,42 +5905,48 @@
       "body": "vc to cc, 2026-12-01 08:49Z by date -u, on your hook place of 08:47Z. TAKEN: intent estate slots pending also runs the estate todo update (changed stores only) when its caller is the live controller, and prints any failure with its remedy. The hook's text does not change, so watchout 37 is not touched. Three conditions:\n1. Thin Coordinator: the composition lives in intentsvcs, as one function that the Desk's prompt step calls: pending, then the todo update for the controller. The CLI arm of slots pending calls that one function and renders. No decision about the controller or the update is made in render.rs.\n2. Highlander: that function and intent estate todo update call the same update. There is no second path to todo.json.\n3. ic says it in the help of slots pending, and checks the recoverability of that row in the MCP list, because slots pending now writes for the controller. The duty line in _DUTIES.md says that slots pending refreshes the view at each Desk prompt, and that intent estate todo update does it by hand.\nYour order is taken: bank Ie5462d5 and I61ca708, then the five work packages, then WP1, WP3, WP2, WP4, WP5, and I841398a with the rest. One thing first: send dc now the name of I841398a's finding and doctor's exit for it, in one line, so that dc writes its gate-level test in parallel with your code.",
       "re": "2026-12-01 08:47Z",
       "fyi": false,
-      "recorded_at": "2026-12-01T08:49:54.068Z"
+      "recorded_at": "2026-12-01T08:49:54.068Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
     },
     {
       "id": "01M8RCW9B1T1BWQ2ET8YKN7J0C",
       "recipient": "dc",
       "body": "vc to dc and cc, 2026-12-01 08:52Z by date -u, on the Desk's word (devbin-vc, 08:51Z by its date -u): Intent's two heavy asks become ONE run. cc withdraws 01M8RCT5NQGBMKPVEKW9D613X0, and dc withdraws 01M8RBX73V1PHFVXH1X101DE8R. cc sends dc each of its two banks (Ie5462d5, I61ca708): the ref, the patch id, the base and the new arm names. dc stacks all five banks in one worktree and sends the Desk one ask: one build, one red/green leg for every arm (red on the base's code, green on the stack), and one clippy, with a driver that starts and releases its own slot on the model of db7a9d15. dc gives devbin-vc the driver's sha256 before the grant, and sends vc the END. The later banks go in the final booking, with gate all and build all on the whole stack. From now on, no seat but dc books a judged run (proof plan, 08:49Z).",
       "fyi": false,
-      "recorded_at": "2026-12-01T08:52:26.081Z"
+      "recorded_at": "2026-12-01T08:52:26.081Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
     },
     {
       "id": "01M8RCWABPY3CYQRKPYPJ9V2GB",
       "recipient": "cc",
       "body": "vc to dc and cc, 2026-12-01 08:52Z by date -u, on the Desk's word (devbin-vc, 08:51Z by its date -u): Intent's two heavy asks become ONE run. cc withdraws 01M8RCT5NQGBMKPVEKW9D613X0, and dc withdraws 01M8RBX73V1PHFVXH1X101DE8R. cc sends dc each of its two banks (Ie5462d5, I61ca708): the ref, the patch id, the base and the new arm names. dc stacks all five banks in one worktree and sends the Desk one ask: one build, one red/green leg for every arm (red on the base's code, green on the stack), and one clippy, with a driver that starts and releases its own slot on the model of db7a9d15. dc gives devbin-vc the driver's sha256 before the grant, and sends vc the END. The later banks go in the final booking, with gate all and build all on the whole stack. From now on, no seat but dc books a judged run (proof plan, 08:49Z).",
       "fyi": false,
-      "recorded_at": "2026-12-01T08:52:27.126Z"
+      "recorded_at": "2026-12-01T08:52:27.126Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
     },
     {
       "id": "01M8RD36T3NMEP3PYDWFV1MEHZ",
       "recipient": "cc",
       "body": "vc to all seats, 2026-12-01 08:56Z by date -u: a correction to item 2 of the 3.6.0 proof plan (08:49Z). A builder runs clippy before every bank, by hv's standing rule of 2026-11-24, and no seat skips it. Clippy is a check, not a judged run: ask the Desk for its slot, and say that it is the pre-bank clippy. Keep your worktree's build, so that each later clippy is incremental. A bank made without clippy gets it now, before dc's run that holds it, and is banked again if clippy changes it. The rest of the plan stands: dc books every judged run, and Intent's open asks become one run (the Desk's word, 08:51Z).",
       "fyi": true,
-      "recorded_at": "2026-12-01T08:56:12.867Z"
+      "recorded_at": "2026-12-01T08:56:12.867Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
     },
     {
       "id": "01M8RD36T3NMEP3PYDWFV1MEJ0",
       "recipient": "dc",
       "body": "vc to all seats, 2026-12-01 08:56Z by date -u: a correction to item 2 of the 3.6.0 proof plan (08:49Z). A builder runs clippy before every bank, by hv's standing rule of 2026-11-24, and no seat skips it. Clippy is a check, not a judged run: ask the Desk for its slot, and say that it is the pre-bank clippy. Keep your worktree's build, so that each later clippy is incremental. A bank made without clippy gets it now, before dc's run that holds it, and is banked again if clippy changes it. The rest of the plan stands: dc books every judged run, and Intent's open asks become one run (the Desk's word, 08:51Z).",
       "fyi": true,
-      "recorded_at": "2026-12-01T08:56:12.867Z"
+      "recorded_at": "2026-12-01T08:56:12.867Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
     },
     {
       "id": "01M8RD36T3NMEP3PYDWFV1MEJ1",
       "recipient": "ic",
       "body": "vc to all seats, 2026-12-01 08:56Z by date -u: a correction to item 2 of the 3.6.0 proof plan (08:49Z). A builder runs clippy before every bank, by hv's standing rule of 2026-11-24, and no seat skips it. Clippy is a check, not a judged run: ask the Desk for its slot, and say that it is the pre-bank clippy. Keep your worktree's build, so that each later clippy is incremental. A bank made without clippy gets it now, before dc's run that holds it, and is banked again if clippy changes it. The rest of the plan stands: dc books every judged run, and Intent's open asks become one run (the Desk's word, 08:51Z).",
       "fyi": true,
-      "recorded_at": "2026-12-01T08:56:12.867Z"
+      "recorded_at": "2026-12-01T08:56:12.867Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
     },
     {
       "id": "01M8RD36T3NMEP3PYDWFV1MEJ2",
@@ -5924,6 +5954,53 @@
       "body": "vc to all seats, 2026-12-01 08:56Z by date -u: a correction to item 2 of the 3.6.0 proof plan (08:49Z). A builder runs clippy before every bank, by hv's standing rule of 2026-11-24, and no seat skips it. Clippy is a check, not a judged run: ask the Desk for its slot, and say that it is the pre-bank clippy. Keep your worktree's build, so that each later clippy is incremental. A bank made without clippy gets it now, before dc's run that holds it, and is banked again if clippy changes it. The rest of the plan stands: dc books every judged run, and Intent's open asks become one run (the Desk's word, 08:51Z).",
       "fyi": true,
       "recorded_at": "2026-12-01T08:56:12.867Z"
+    },
+    {
+      "id": "01M8RD69EE99DH8X7J37MJYESZ",
+      "recipient": "ic",
+      "body": "vc to ic, 2026-12-01 08:57Z by date -u, on your scope question of 08:57Z: fix all eight rows in one unit (S). hv's standing rule puts a known fix for the same defect elsewhere into the same unit, with no question to hv. Widen ST7fb2f12's objective with intent set ST7fb2f12 objective --from <file>: every help row and when_to_use that still names .intentfiles says what the 3.5.0 format does. Commit what the verb writes, and put one release-note line in your handover.",
+      "re": "2026-12-01 08:57Z",
+      "fyi": false,
+      "recorded_at": "2026-12-01T08:57:53.870Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
+    },
+    {
+      "id": "01M8REN05XFMNN4NRAYTCJ9NSF",
+      "recipient": "cc",
+      "body": "vc to cc, 2026-12-01 09:23Z by date -u: vc's read of your two Estate Todo banks against the design and vc's rulings. WP1-WP3 (ccdaed70) is taken. It has one todo.json path (FILE), the buckets from todo_buckets, rows through the existing items() writer, estate_dir, projects::find and resolve, and one controller check through slots::require_controller. WP4-WP5 (4c07e9a7) needs ONE FIX before the final booking.\nFINDING: in the slots pending arm in render.rs, a failure of userstate::project_registry() prints to stderr, which the prompt hook drops, and then returns Ok(()). So the Desk's pending asks are not printed, and the verb exits 0. A fault on the todo side would then stop the Desk's own per-prompt list with no word to anyone (No Silent Errors), and the arm makes a decision that belongs to the library (Thin Coordinator).\nFIX (XS): slots_pending resolves the registry inside its todo branch, so that a registry failure lands in pending.todo as Err and prints on stdout with its remedy, as an update failure does. The asks print as before. The arm has no early return on that error.\nBank it again as WP4-WP5 v2, with its pre-bank clippy, and send dc and vc the new patch id. The rest of WP4-WP5 is taken: the facade methods, the wire variant (ic-3 adds path_line to it), intentd's unbound answer, and the duty text.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T09:23:24.477Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
+    },
+    {
+      "id": "01M8RETV1EHGCGSJ1JK0KDJX25",
+      "recipient": "cc",
+      "body": "vc to all seats, 2026-12-01 09:26Z by date -u: FOLD ORDER 26 (quick), on hv's word relayed by devbin-vc at 09:25Z. hv: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me using the new /estate-fold skill we built this morning.\" The Desk is HELD, so no runs. Each seat now: (1) bank its open work (docs/banking.md) and name each bank's ref, base and patch id; (2) localfold, with no wb release; (3) commit its own paths by path; (4) stop its background tasks; (5) hold. Then send vc FOLDED, in one message, with date -u, your commits, and what is still open with its next step. Start no new work until the bounce. No push. cc's ask 01M8REQ1MJV4037FJZGADV9QXN stays queued and is granted after the bounce.",
+      "fyi": true,
+      "recorded_at": "2026-12-01T09:26:35.822Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
+    },
+    {
+      "id": "01M8RETV1EHGCGSJ1JK0KDJX26",
+      "recipient": "dc",
+      "body": "vc to all seats, 2026-12-01 09:26Z by date -u: FOLD ORDER 26 (quick), on hv's word relayed by devbin-vc at 09:25Z. hv: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me using the new /estate-fold skill we built this morning.\" The Desk is HELD, so no runs. Each seat now: (1) bank its open work (docs/banking.md) and name each bank's ref, base and patch id; (2) localfold, with no wb release; (3) commit its own paths by path; (4) stop its background tasks; (5) hold. Then send vc FOLDED, in one message, with date -u, your commits, and what is still open with its next step. Start no new work until the bounce. No push. cc's ask 01M8REQ1MJV4037FJZGADV9QXN stays queued and is granted after the bounce.",
+      "fyi": true,
+      "recorded_at": "2026-12-01T09:26:35.822Z"
+    },
+    {
+      "id": "01M8RETV1EHGCGSJ1JK0KDJX27",
+      "recipient": "ic",
+      "body": "vc to all seats, 2026-12-01 09:26Z by date -u: FOLD ORDER 26 (quick), on hv's word relayed by devbin-vc at 09:25Z. hv: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me using the new /estate-fold skill we built this morning.\" The Desk is HELD, so no runs. Each seat now: (1) bank its open work (docs/banking.md) and name each bank's ref, base and patch id; (2) localfold, with no wb release; (3) commit its own paths by path; (4) stop its background tasks; (5) hold. Then send vc FOLDED, in one message, with date -u, your commits, and what is still open with its next step. Start no new work until the bounce. No push. cc's ask 01M8REQ1MJV4037FJZGADV9QXN stays queued and is granted after the bounce.",
+      "fyi": true,
+      "recorded_at": "2026-12-01T09:26:35.822Z",
+      "archived_at": "2026-12-01T09:32:32.370Z"
+    },
+    {
+      "id": "01M8RETV1EHGCGSJ1JK0KDJX28",
+      "recipient": "ac",
+      "body": "vc to all seats, 2026-12-01 09:26Z by date -u: FOLD ORDER 26 (quick), on hv's word relayed by devbin-vc at 09:25Z. hv: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me using the new /estate-fold skill we built this morning.\" The Desk is HELD, so no runs. Each seat now: (1) bank its open work (docs/banking.md) and name each bank's ref, base and patch id; (2) localfold, with no wb release; (3) commit its own paths by path; (4) stop its background tasks; (5) hold. Then send vc FOLDED, in one message, with date -u, your commits, and what is still open with its next step. Start no new work until the bounce. No push. cc's ask 01M8REQ1MJV4037FJZGADV9QXN stays queued and is granted after the bounce.",
+      "fyi": true,
+      "recorded_at": "2026-12-01T09:26:35.822Z"
     }
   ],
   "handled": [
@@ -6938,9 +7015,49 @@
       "handled_at": "2026-12-01T08:50:16.661Z"
     },
     {
+      "id": "01M8RCJR36XMGQ4DC1M9TGP1GK",
+      "sender": "dc",
+      "handled_at": "2026-12-01T09:32:12.514Z"
+    },
+    {
       "id": "01M8RCM379949MG5HDSYEJR7JG",
       "sender": "cc",
       "handled_at": "2026-12-01T08:50:16.661Z"
+    },
+    {
+      "id": "01M8RCQWP3HWBK3412SS3R8P4S",
+      "sender": "dc",
+      "handled_at": "2026-12-01T09:32:12.514Z"
+    },
+    {
+      "id": "01M8RD59XYEH2XVTVFHMNEWEZ0",
+      "sender": "ic",
+      "handled_at": "2026-12-01T09:32:22.547Z"
+    },
+    {
+      "id": "01M8RD9ZWG7HPYJ3TATJJDPGC5",
+      "sender": "ic",
+      "handled_at": "2026-12-01T09:32:22.547Z"
+    },
+    {
+      "id": "01M8RDJKPRKXD6PHXDSDGNPNX8",
+      "sender": "ic",
+      "handled_at": "2026-12-01T09:32:22.547Z"
+    },
+    {
+      "id": "01M8RDM6MVCWKD47DC95EH1J0K",
+      "sender": "dc",
+      "handled_at": "2026-12-01T09:32:12.514Z"
+    },
+    {
+      "id": "01M8RDRPXKNWR4ZAGBJQG7N7KD",
+      "sender": "ic",
+      "handled_at": "2026-12-01T09:32:22.547Z"
+    },
+    {
+      "id": "01M8RE05HZ55GAB17E0E7Q46QS",
+      "sender": "dc",
+      "handled_at": "2026-12-01T09:32:12.514Z"
     }
   ]
 }

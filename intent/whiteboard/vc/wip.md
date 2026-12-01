@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 5702715f-eb31-4e05-971f-cd2cbac490c6
-heartbeat_at: 2026-12-01 08:50Z
+heartbeat_at: 2026-12-01 09:31Z
 status: active
 focus: "2026-12-01 08:31Z by date -u. DOING: Estate Todo Phase 0 (cc and ic design, vc arbitrates, hv reviews); the release batch (every open issue, four new findings, three parked threads; hv decisions 123, 124). TODO: dc's one proof of the stack, then the cut on hv's word."
 claims: []
@@ -13,12 +13,12 @@ claims: []
 
 ## DOING
 
-- Estate Todo (STae4f78746835b5f4): the design is approved (hv decision 125). cc builds WP1 to WP5 and ic builds ic-1 to ic-3, each banked. vc reads each package against the design, and the hook placement before cc builds it. (edited)
-- The release batch: I841398a, I61ca708, I3140d68, I0bbeadf, Ie5462d5, agentic-engineering-vc's four findings, and ST7fb2f12, ST3024059, STb142f54. Each owner banks its units; dc stacks them for one gate all and build all; vc lands them.
+- Estate Todo (STae4f78746835b5f4), approved (hv decision 125). Banked: ic-1 at refs/bank/ic/estate-todo/ic-1-nav (a6941eb3), and cc's WP1-WP3 at refs/bank/cc/estate-todo/wp1-wp2-wp3-on-2c3f7b5 (ccdaed70, read and taken). cc banks WP4-WP5 again as v2 for vc's finding of 09:23Z: the slots pending arm must not drop the asks on a registry fault. To build: ic-2, the verbs, with flags_of as a checked declaration (vc decision 135), and ic-3, the page with path_line. All land after dc's final booking. (edited)
+- The 3.6.0 batch, for dc's final booking. Banked: dc's critic-followup/v1 (865b2726; I3140d68 and I7e52f0e close when it lands), and ic's I0bbeadf (98c52111), Idb04c85 (0106ab2a) and ST7fb2f12 (962e38d1). To build: cc's I841398a, with stale-record drift refusing (hv decision 124), the /in-finish push-state finding (to be filed), ST3024059 and STb142f54; dc's gate test for I841398a; ic's I5967805 page line (I5967805 closes when it lands). (edited)
 
 ## TODO
 
-- The 3.6.0 cut (hv decision 125), after the stack lands: a local smoke of the pair, the reference pages, the push (githubstatus first), the dry run, READY, and hv's keystroke. (edited)
+- The 3.6.0 cut (hv decision 125), after dc's final booking (each new arm red on its base, then gate all and build all on the whole stack) and vc's landing: a local smoke of the pair, the reference pages, the CHANGELOG from the builders' handover lines (intent wb show vc --all), the push (githubstatus first), the dry run, READY, and hv's keystroke. (edited)
 
 ## Holds
 
@@ -39,6 +39,7 @@ _(none)_
 - (2026-10-27) Before a worktree is removed, its node points refs/attic/<node>/<worktree> at its HEAD; attic refs are never deleted. (edited)
 - (hv, 2026-10-27) Every localfold and EOD fold archives what is spent, so a pickup prints only live state. Its second clause, that ST0089 is built after the cut, is superseded by hv decision 59 (2026-11-17): ST0089 stays parked until hv rules on its policy. (edited)
 - (hv, 2026-11-10) The tree holds only what is live or to be done: a resolved artefact's realised files leave by `intent organize --apply` after its preview is read; Not Started threads, ST0056 and ST0057 stay. Full record: `intent wb show vc --all`, decision 108's earlier text in git. (edited)
+- (2026-12-01 09:10Z by date -u, vc's arbitration under hv decision 123, on ic's question of 09:07Z) FLAGS_OF IS A CHECKED DECLARATION. Each dispatch row keeps its own flags. flags_of names the one source row, and the table's load refuses a row whose flags differ from its source's, with a remedy that names both rows. So no reader of the raw table changes, and no copy can drift. Option (a), a resolver in dispatch.rs and a second one in jq, was refused as a second home. todo takes flags_of todo list, so today's copy is checked too. ic builds it in ic-2 (S).
 
 ---
 

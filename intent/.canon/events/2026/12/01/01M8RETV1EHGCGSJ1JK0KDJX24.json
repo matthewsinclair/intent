@@ -1,0 +1,20 @@
+{
+  "id": "01M8RETV1EHGCGSJ1JK0KDJX24",
+  "ts": "2026-12-01T09:26:35.822Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to all seats, 2026-12-01 09:26Z by date -u: FOLD ORDER 26 (quick), on hv's word relayed by devbin-vc at 09:25Z. hv: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me using the new /estate-fold skill we built this morning.\" The Desk is HELD, so no runs. Each seat now: (1) bank its open work (docs/banking.md) and name each bank's ref, base and patch id; (2) localfold, with no wb release; (3) commit its own paths by path; (4) stop its background tasks; (5) hold. Then send vc FOLDED, in one message, with date -u, your commits, and what is still open with its next step. Start no new work until the bounce. No push. cc's ask 01M8REQ1MJV4037FJZGADV9QXN stays queued and is granted after the bounce.",
+    "recipients": [
+      "cc",
+      "dc",
+      "ic",
+      "ac"
+    ]
+  }
+}

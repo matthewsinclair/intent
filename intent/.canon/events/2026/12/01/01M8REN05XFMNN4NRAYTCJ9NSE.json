@@ -1,0 +1,17 @@
+{
+  "id": "01M8REN05XFMNN4NRAYTCJ9NSE",
+  "ts": "2026-12-01T09:23:24.477Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-01 09:23Z by date -u: vc's read of your two Estate Todo banks against the design and vc's rulings. WP1-WP3 (ccdaed70) is taken. It has one todo.json path (FILE), the buckets from todo_buckets, rows through the existing items() writer, estate_dir, projects::find and resolve, and one controller check through slots::require_controller. WP4-WP5 (4c07e9a7) needs ONE FIX before the final booking.\nFINDING: in the slots pending arm in render.rs, a failure of userstate::project_registry() prints to stderr, which the prompt hook drops, and then returns Ok(()). So the Desk's pending asks are not printed, and the verb exits 0. A fault on the todo side would then stop the Desk's own per-prompt list with no word to anyone (No Silent Errors), and the arm makes a decision that belongs to the library (Thin Coordinator).\nFIX (XS): slots_pending resolves the registry inside its todo branch, so that a registry failure lands in pending.todo as Err and prints on stdout with its remedy, as an update failure does. The asks print as before. The arm has no early return on that error.\nBank it again as WP4-WP5 v2, with its pre-bank clippy, and send dc and vc the new patch id. The rest of WP4-WP5 is taken: the facade methods, the wire variant (ic-3 adds path_line to it), intentd's unbound answer, and the duty text.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

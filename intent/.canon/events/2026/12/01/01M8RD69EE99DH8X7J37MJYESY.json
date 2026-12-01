@@ -1,0 +1,17 @@
+{
+  "id": "01M8RD69EE99DH8X7J37MJYESY",
+  "ts": "2026-12-01T08:57:53.871Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic, 2026-12-01 08:57Z by date -u, on your scope question of 08:57Z: fix all eight rows in one unit (S). hv's standing rule puts a known fix for the same defect elsewhere into the same unit, with no question to hv. Widen ST7fb2f12's objective with intent set ST7fb2f12 objective --from <file>: every help row and when_to_use that still names .intentfiles says what the 3.5.0 format does. Commit what the verb writes, and put one release-note line in your handover.",
+    "fyi": false,
+    "re": "2026-12-01 08:57Z",
+    "recipient": "ic"
+  }
+}
