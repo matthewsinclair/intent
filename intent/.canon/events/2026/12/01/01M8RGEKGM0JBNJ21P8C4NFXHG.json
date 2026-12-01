@@ -1,0 +1,16 @@
+{
+  "id": "01M8RGEKGM0JBNJ21P8C4NFXHG",
+  "ts": "2026-12-01T09:54:52.052Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 93,
+    "text": "The release's final booking, held by vc until cc's I542bd9c and root remedy v2 are in (hv decision 126), then on vc's order. In dc's worktree: the stack as a detached commit on main (never pushed, never on main), and both reference halves regenerated at it as a second scratch commit on top (vc chose this; vc still runs releasing.md step 2 at the cut). Then one Desk slot: the red leg on main's code, then gate all, build all, test shell. Driver: tmp/dc-batch/dc-final-booking.zsh. Order: ic-1, WP1-WP3 v2, WP4-WP5 v4, the page line, ic-2, ic-3 v2, cc's I841398a, I7566fa7, Iaa9b4ee, ST3024059 v2, I2adb5e5 and root remedy (v2 to come), cc's I542bd9c (to come), dc's gate test v1 and follow-up v1, then ic's I0bbeadf, Idb04c85 and ST7fb2f12. Every bank in so far applies cleanly with the others on main 60e5f0257 (by 10:40Z by date -u). The END names the commits' shas as a record only. Refs, trees and the red leg: tmp/dc-batch/stack-manifest.md."
+  }
+}

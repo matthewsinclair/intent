@@ -1,0 +1,16 @@
+{
+  "id": "01M8RJDM88XSGG49Q6TTPK7YT6",
+  "ts": "2026-12-01T10:29:17.192Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 94,
+    "text": "I841398a's gate-level test, tests/unit/pre_commit_staged_state.bats, banked as WIP: refs/bank/dc/i841398a-gate-test/wip-v1 (patch id d0917c208dc9). A real project behind the real gate. A commit holding half a pair is refused as half-staged. A staged attachment that its store record does not hold is refused as staged-drift, naming intent sync --to-store <ID> (hv decision 124). cc's fix is in: refs/bank/cc/i841398a/v1 (fee0f05bb74b). The proof run (ask 01M8RJADA07Z70Z0RZ44EH9NE4, driver tmp/dc-batch/dc-i841398a-proof.zsh, sha256 cb638ed4, accepted by devbin-vc) starts on the grant: the test on the base's build must fail, and on cc's fix it must pass. Next: on green, bank v1 and send vc the handover."
+  }
+}

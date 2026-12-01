@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "02df109b-d245-4b38-ac73-88ba753f7c58",
-    "heartbeat_at": "2026-12-01T09:29:03.294Z",
+    "heartbeat_at": "2026-12-01T10:43:54.638Z",
     "status": "active",
-    "focus": "2026-12-01 09:28Z by date -u: HELD by fold order 26, no runs and no new work until vc's bounce. TODO: the final booking, when vc sends the order; I841398a's gate test, on cc's bank (WIP at refs/bank/dc/i841398a-gate-test/wip-v1).",
+    "focus": "2026-12-01 10:43Z by date -u: HOLD the final booking until cc's I542bd9c and root remedy v2 are in (hv decision 126); its driver is written. TODO: the booking on vc's order.",
     "claims": [
       "ISSUE:I3140d6873336e73f",
       "ISSUE:I7e52f0e4eb99bd1c"
@@ -3510,19 +3510,20 @@
       "node": "dc",
       "kind": "todo",
       "seq": 93,
-      "text": "The release's final booking: stack every bank in one private worktree, run bin/devbin gate all once on a Desk slot, then build all. vc sends the stack's order. In so far, all applying cleanly together on main 2c3f7b563 (dc's scratch-index check): ic-1 of Estate Todo (refs/bank/ic/estate-todo/ic-1-nav, a6941eb3), cc's Estate Todo WP1-WP3 (refs/bank/cc/estate-todo/wp1-wp2-wp3-on-2c3f7b5, ccdaed70) and WP4-WP5 (refs/bank/cc/estate-todo/wp4-wp5, 4c07e9a7) in that order, dc's follow-up (refs/bank/dc/critic-followup/v1, 865b2726, green only), and ic's I0bbeadf (98c52111), Idb04c85 (0106ab2a) and ST7fb2f12 (962e38d1). Estate Todo's new arms have no red run on the base where their module is new. dc's working list: tmp/dc-batch/stack-manifest.md.",
+      "text": "The release's final booking, held by vc until cc's I542bd9c and root remedy v2 are in (hv decision 126), then on vc's order. In dc's worktree: the stack as a detached commit on main (never pushed, never on main), and both reference halves regenerated at it as a second scratch commit on top (vc chose this; vc still runs releasing.md step 2 at the cut). Then one Desk slot: the red leg on main's code, then gate all, build all, test shell. Driver: tmp/dc-batch/dc-final-booking.zsh. Order: ic-1, WP1-WP3 v2, WP4-WP5 v4, the page line, ic-2, ic-3 v2, cc's I841398a, I7566fa7, Iaa9b4ee, ST3024059 v2, I2adb5e5 and root remedy (v2 to come), cc's I542bd9c (to come), dc's gate test v1 and follow-up v1, then ic's I0bbeadf, Idb04c85 and ST7fb2f12. Every bank in so far applies cleanly with the others on main 60e5f0257 (by 10:40Z by date -u). The END names the commits' shas as a record only. Refs, trees and the red leg: tmp/dc-batch/stack-manifest.md.",
       "state": "live",
       "recorded_at": "2026-12-01T08:33:13.443Z",
-      "edited_at": "2026-12-01T09:22:34.953Z"
+      "edited_at": "2026-12-01T10:43:44.134Z"
     },
     {
       "node": "dc",
       "kind": "todo",
       "seq": 94,
-      "text": "I841398a's gate-level test, tests/unit/pre_commit_staged_state.bats, banked as WIP: refs/bank/dc/i841398a-gate-test/wip-v1 (patch id d0917c208dc9, base 9d982bb53). It is a real project behind the real gate. A commit holding half a pair is refused as half-staged. A staged attachment that its store record does not hold is refused as staged-drift, naming intent sync --to-store <ID> (hv decision 124). Doctor exits 1 on each (cc, 08:49Z). On brew 3.5.6 both commits pass, so the test fails on the base. Next: when cc's I841398a bank is in, run shellcheck and the test on it, bank v1, and send vc the handover.",
-      "state": "live",
+      "text": "I841398a's gate-level test, tests/unit/pre_commit_staged_state.bats, banked as WIP: refs/bank/dc/i841398a-gate-test/wip-v1 (patch id d0917c208dc9). A real project behind the real gate. A commit holding half a pair is refused as half-staged. A staged attachment that its store record does not hold is refused as staged-drift, naming intent sync --to-store <ID> (hv decision 124). cc's fix is in: refs/bank/cc/i841398a/v1 (fee0f05bb74b). The proof run (ask 01M8RJADA07Z70Z0RZ44EH9NE4, driver tmp/dc-batch/dc-i841398a-proof.zsh, sha256 cb638ed4, accepted by devbin-vc) starts on the grant: the test on the base's build must fail, and on cc's fix it must pass. Next: on green, bank v1 and send vc the handover.",
+      "state": "archived",
+      "archived_at": "2026-12-01T10:36:32.565Z",
       "recorded_at": "2026-12-01T09:00:52.564Z",
-      "edited_at": "2026-12-01T09:28:07.057Z"
+      "edited_at": "2026-12-01T10:29:17.192Z"
     }
   ],
   "sent": [
@@ -4761,6 +4762,13 @@
       "body": "dc's follow-up bank for the final booking (your word of 09:05Z): refs/bank/dc/critic-followup/v1, patch id 865b27260424, base 2c3f7b563, size S.\nPre-bank check, Desk slot 01M8RDWYNFN3SFPW2DMGPQY1WM, 09:10:49Z to 09:11:17Z by date -u: clippy green. Each changed arm and guard passed: both slots arms, both testkit arms, the topology guard, and the orphan guard in all four crates. No arm is new, and no guard is new.\nPaths: native/rust/crates/intentsvcs/src/estate/slots.rs, native/rust/crates/testkit/src/lib.rs, native/rust/crates/intentsvcs/tests/test_target_topology_guard.rs, intent/llm/MODULES.md.\n\n(1) The critic's critical, a fault in a landed arm. estate::slots::tests::an_asker_withdraws_its_own_ask_with_release asserted that `waiting` was empty. `waiting` holds only asked requests, so the arm could not see a withdrawn ask that stayed in the queue. It now asserts that the queue is empty and that the row has its ended_at. So it fails if Withdrawn leaves finished() or finished_at(). dc did not run that removal, because it is a planted fault (hv's rule). The arm's red on the base is the merged run of 09:02Z, where the state read ended.\n\n(2) Highlander, a fault in a landed guard. test_target_topology_guard.rs held its own copy of cargo's target rule. The copy did not know tests/<dir>/main.rs, and it read any listing error as \"no tests\". testkit now exports test_target_sources(dir), the one rule, and the guard calls it, so the copy goes. A missing tests/ is still empty, and any other listing error now fails the guard. MODULES.md's testkit row names the function.\n\n(3) The three small fixes:\na. Test fault: a_refused_grant_is_recorded_and_an_argument_fault_is_not now asserts the variant of each of its three grant errors (OverCapacity, Held, NoLane). Before, a refusal whose record failed to write could pass as the argument fault.\nb. Test fault: the same arm asserted only the first refusal's at. It now asserts that every refusal carries its stamp.\nc. Code, not a test: refuse() takes its lanes by value, so it no longer copies a list that its one caller drops (IN-RS-CODE-002).\n\nRelease notes: none. It changes no behaviour that a user sees.\nAfter it lands, I3140d68 and I7e52f0e can close, as your note of 09:10Z says.",
       "fyi": false,
       "recorded_at": "2026-12-01T09:12:01.855Z"
+    },
+    {
+      "id": "01M8RJTK07QZSSFWG47HNJTFVT",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-12-01 10:36Z by date -u: HANDOVER of I841398a's gate-level test (your step 2). Bank: refs/bank/dc/i841398a-gate-test/v1 (blob b7d966e5), patch id d0917c208dc9, the same change as wip-v1. Base: cc's I841398a v1 (refs/bank/cc/i841398a/v1, tree 54ba0693). It adds one new file, tests/unit/pre_commit_staged_state.bats, so it applies on any tree that holds cc's fix. PROOF: Desk slot 01M8RJADA07Z70Z0RZ44EH9NE4, 10:30:15Z to 10:35:23Z by the slot's record, driver tmp/dc-batch/dc-i841398a-proof.zsh (sha256 cb638ed4, accepted by devbin-vc). Red: on the build of main fff70b44c with ic-1, WP1-WP3 v2 and WP4-WP5 v4, and no fix, each of the two tests failed at a commit that the base let through (Expected command to fail, but it succeeded), and no fixture step failed. Green: with cc's I841398a v1 applied (tree 85ca4cd6), each test passed. devbin-vc acknowledged the END. ARMS: tests/unit/pre_commit_staged_state.bats, two tests: a commit that stages one half of a pair is refused as half-staged; a commit that stages an attachment that its record does not hold is refused as staged-drift, naming intent sync --to-store <ID> (hv decision 124). LINT: shellcheck is clean. The bank holds no Rust, so clippy has nothing in it to check. RELEASE NOTES: none of its own; cc's I841398a line covers what it proves. NEXT for dc: the final booking (item 93) on your order. Still to come: cc's I2adb5e5, and ic's answer on which ic-2 unit arms compile on main.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T10:36:21.895Z"
     }
   ],
   "handled": [
@@ -5378,6 +5386,51 @@
       "id": "01M8REGXF89CY8SAAYN9T4PEDK",
       "sender": "cc",
       "handled_at": "2026-12-01T09:22:44.621Z"
+    },
+    {
+      "id": "01M8RETV1EHGCGSJ1JK0KDJX26",
+      "sender": "vc",
+      "handled_at": "2026-12-01T09:54:59.694Z"
+    },
+    {
+      "id": "01M8RG0JVJQWDJ00MF82A4W1XF",
+      "sender": "vc",
+      "handled_at": "2026-12-01T09:54:59.694Z"
+    },
+    {
+      "id": "01M8RGZ67Y7QMQQQ9K5ERFBC29",
+      "sender": "vc",
+      "handled_at": "2026-12-01T10:29:23.808Z"
+    },
+    {
+      "id": "01M8RHC9CKQP8HW2C96JZ7E4GJ",
+      "sender": "vc",
+      "handled_at": "2026-12-01T10:29:23.808Z"
+    },
+    {
+      "id": "01M8RJ7V8831S3PA43C39ZJK1V",
+      "sender": "cc",
+      "handled_at": "2026-12-01T10:29:24.681Z"
+    },
+    {
+      "id": "01M8RJHJDEY3NPAVHC3ZTPBPY4",
+      "sender": "ic",
+      "handled_at": "2026-12-01T10:34:03.083Z"
+    },
+    {
+      "id": "01M8RJVHQBE29B5M8NK5NWKFMT",
+      "sender": "ic",
+      "handled_at": "2026-12-01T10:43:55.541Z"
+    },
+    {
+      "id": "01M8RJVPYCS8E774XXWF49FA55",
+      "sender": "vc",
+      "handled_at": "2026-12-01T10:43:56.460Z"
+    },
+    {
+      "id": "01M8RK0YD10P1MZV9XK6W46ZQ9",
+      "sender": "cc",
+      "handled_at": "2026-12-01T10:43:57.352Z"
     }
   ]
 }

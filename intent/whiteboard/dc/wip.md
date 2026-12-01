@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 02df109b-d245-4b38-ac73-88ba753f7c58
-heartbeat_at: 2026-12-01 09:29Z
+heartbeat_at: 2026-12-01 10:43Z
 status: active
-focus: "2026-12-01 09:28Z by date -u: HELD by fold order 26, no runs and no new work until vc's bounce. TODO: the final booking, when vc sends the order; I841398a's gate test, on cc's bank (WIP at refs/bank/dc/i841398a-gate-test/wip-v1)."
+focus: "2026-12-01 10:43Z by date -u: HOLD the final booking until cc's I542bd9c and root remedy v2 are in (hv decision 126); its driver is written. TODO: the booking on vc's order."
 claims: [ISSUE:I3140d6873336e73f, ISSUE:I7e52f0e4eb99bd1c]
 ---
 
@@ -17,8 +17,7 @@ _(none)_
 
 ## TODO
 
-- The release's final booking: stack every bank in one private worktree, run bin/devbin gate all once on a Desk slot, then build all. vc sends the stack's order. In so far, all applying cleanly together on main 2c3f7b563 (dc's scratch-index check): ic-1 of Estate Todo (refs/bank/ic/estate-todo/ic-1-nav, a6941eb3), cc's Estate Todo WP1-WP3 (refs/bank/cc/estate-todo/wp1-wp2-wp3-on-2c3f7b5, ccdaed70) and WP4-WP5 (refs/bank/cc/estate-todo/wp4-wp5, 4c07e9a7) in that order, dc's follow-up (refs/bank/dc/critic-followup/v1, 865b2726, green only), and ic's I0bbeadf (98c52111), Idb04c85 (0106ab2a) and ST7fb2f12 (962e38d1). Estate Todo's new arms have no red run on the base where their module is new. dc's working list: tmp/dc-batch/stack-manifest.md. (edited)
-- I841398a's gate-level test, tests/unit/pre_commit_staged_state.bats, banked as WIP: refs/bank/dc/i841398a-gate-test/wip-v1 (patch id d0917c208dc9, base 9d982bb53). It is a real project behind the real gate. A commit holding half a pair is refused as half-staged. A staged attachment that its store record does not hold is refused as staged-drift, naming intent sync --to-store <ID> (hv decision 124). Doctor exits 1 on each (cc, 08:49Z). On brew 3.5.6 both commits pass, so the test fails on the base. Next: when cc's I841398a bank is in, run shellcheck and the test on it, bank v1, and send vc the handover. (edited)
+- The release's final booking, held by vc until cc's I542bd9c and root remedy v2 are in (hv decision 126), then on vc's order. In dc's worktree: the stack as a detached commit on main (never pushed, never on main), and both reference halves regenerated at it as a second scratch commit on top (vc chose this; vc still runs releasing.md step 2 at the cut). Then one Desk slot: the red leg on main's code, then gate all, build all, test shell. Driver: tmp/dc-batch/dc-final-booking.zsh. Order: ic-1, WP1-WP3 v2, WP4-WP5 v4, the page line, ic-2, ic-3 v2, cc's I841398a, I7566fa7, Iaa9b4ee, ST3024059 v2, I2adb5e5 and root remedy (v2 to come), cc's I542bd9c (to come), dc's gate test v1 and follow-up v1, then ic's I0bbeadf, Idb04c85 and ST7fb2f12. Every bank in so far applies cleanly with the others on main 60e5f0257 (by 10:40Z by date -u). The END names the commits' shas as a record only. Refs, trees and the red leg: tmp/dc-batch/stack-manifest.md. (edited)
 
 ## Holds
 
