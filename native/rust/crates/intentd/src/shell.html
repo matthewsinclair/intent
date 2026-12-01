@@ -290,6 +290,9 @@
   #estate .unreadable .fix { padding-left: 2ch; }
   #estate .todo-done .chip { margin-left: 0; font-size: .75rem; padding: .05rem .4rem; }
   #estate .todo-done .chip b { color: var(--ink); }
+  #estate .todo-cols summary .hide { margin-left: auto; font-size: .7rem; padding: 0 .4rem; }
+  #estate .todo-done button.chip { cursor: pointer; background: var(--card); }
+  #estate .todo-done button.chip:hover { color: var(--ink); border-color: var(--accent); }
   </style>
 
 <main>
@@ -383,6 +386,7 @@
         <section><h2 class="cap">To do <span id="todo-todo-n"></span></h2><div id="todo-todo"></div></section>
       </div>
       <div class="todo-done"><span class="cap">Done</span><span class="chips" id="todo-done"></span></div>
+      <div class="todo-done" id="todo-hidden-box" hidden><span class="cap">Hidden</span><span class="chips" id="todo-hidden"></span></div>
       <div class="unreadable" id="todo-unread" hidden></div>
     </div>
 
@@ -1305,6 +1309,68 @@
     // Which project cards the reader folded, so the next read keeps them so.
     var todoFolded = {};
 
+    // **THE PROJECTS THE READER HID, BY ROOT, IN THIS BROWSER ALONE** (hv
+    // decision 133, issue Iac7d74e). A project's identity is its root, since
+    // two projects can share a directory name. The page writes nothing on the
+    // host and sends no new request; `intent estate todo` still shows every
+    // project. A browser that refuses storage keeps the set in memory for the
+    // page's life, as `takeFragment` does.
+    var KEY_HIDDEN = "intentd.estate.todo.hidden";
+    var hiddenInMemory = [];
+    var hiddenStorageRefused = false;
+
+    function hiddenRoots() {
+      if (hiddenStorageRefused) { return hiddenInMemory.slice(); }
+      try {
+        var raw = window.localStorage.getItem(KEY_HIDDEN);
+        var roots = raw ? JSON.parse(raw) : [];
+        return Array.isArray(roots) ? roots.filter(function (r) { return typeof r === "string"; }) : [];
+      } catch (e) {
+        return hiddenInMemory.slice();
+      }
+    }
+
+    function keepHidden(roots) {
+      hiddenInMemory = roots.slice();
+      try {
+        if (roots.length) {
+          window.localStorage.setItem(KEY_HIDDEN, JSON.stringify(roots));
+        } else {
+          window.localStorage.removeItem(KEY_HIDDEN);
+        }
+      } catch (e) {
+        // A private window can read storage and refuse a write: from here
+        // the set is read from memory, which lasts as long as this page.
+        hiddenStorageRefused = true;
+      }
+    }
+
+    // The answer's projects split into those shown and those hidden. Each
+    // render reads the set again, so a live update cannot show a hidden one.
+    function todoSplit(projects) {
+      var roots = hiddenRoots();
+      return {
+        shown: projects.filter(function (p) { return roots.indexOf(p.root) < 0; }),
+        hidden: projects.filter(function (p) { return roots.indexOf(p.root) >= 0; })
+      };
+    }
+
+    // A root the view no longer holds leaves the set, so it never grows and
+    // nothing is listed that cannot come back.
+    function pruneHidden(projects) {
+      var roots = hiddenRoots();
+      var held = roots.filter(function (r) { return projects.some(function (p) { return p.root === r; }); });
+      if (held.length !== roots.length) { keepHidden(held); }
+    }
+
+    // Hide or show one project, then draw the page again from the last answer.
+    function setHidden(root, hide) {
+      var roots = hiddenRoots().filter(function (r) { return r !== root; });
+      if (hide) { roots.push(root); }
+      keepHidden(roots);
+      if (estateLast && estateLast.todo) { renderTodo(estateLast); }
+    }
+
     function itemRow(item) {
       var row = el("div", "item s-" + statusOf(item));
       var pill = el("span", "pill", item.glyph);
@@ -1357,7 +1423,16 @@
         var head = el("summary");
         var name = el("span", "cap", p.name);
         name.title = p.root;
-        head.append(name, el("span", "sum", kept.length + (kept.length === 1 ? " thread" : " threads")));
+        // Hide sits in the summary, so its press must not fold the card.
+        var hide = el("button", "hide", "hide");
+        hide.type = "button";
+        hide.title = "Hide " + p.name + " (" + p.root + ") on this page, in this browser";
+        hide.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          setHidden(p.root, true);
+        });
+        head.append(name, el("span", "sum", kept.length + (kept.length === 1 ? " thread" : " threads")), hide);
         card.appendChild(head);
         kept.forEach(function (it) { card.appendChild(threadBlock(it)); });
         cards.push(card);
@@ -1372,7 +1447,7 @@
     // pause draw this part again, from the last answer.
     function renderTodoLists(body) {
       var q = filterQuery("todo-filter");
-      var projects = body.todo.projects || [];
+      var projects = todoSplit(body.todo.projects || []).shown;
       var doing = renderBucket("doing", projects, q);
       var todo = renderBucket("todo", projects, q);
       estateFoot(filterNote(q, doing.shown + todo.shown, doing.total + todo.total, "threads"),
@@ -1383,7 +1458,8 @@
     // wrote the view how long ago, on the host's one clock (hv, 2026-10-24).
     function renderTodoBand(body) {
       var t = body.todo;
-      var projects = t.projects || [];
+      var split = todoSplit(t.projects || []);
+      var projects = split.shown;
       function sum(f) { return projects.reduce(function (n, p) { return n + f(p); }, 0); }
       function figure(n, what) {
         var f = el("span");
@@ -1392,12 +1468,30 @@
       }
       var by = "written by " + (t.written_by || "the Desk");
       var stamp = t.written_at ? by + ", " + age(secs(Date.parse(t.written_at), Date.parse(body.taken_at))) + " old" : by;
-      document.getElementById("todo-band").replaceChildren(
+      var figures = [
         figure(projects.length, projects.length === 1 ? "project" : "projects"),
         figure(sum(function (p) { return (p.doing || []).length; }), "doing"),
         figure(sum(function (p) { return (p.todo || []).length; }), "to do"),
-        figure(sum(function (p) { return p.done_count || 0; }), "done"),
-        el("span", "stamp", stamp));
+        figure(sum(function (p) { return p.done_count || 0; }), "done")];
+      if (split.hidden.length) { figures.push(figure(split.hidden.length, "hidden")); }
+      figures.push(el("span", "stamp", stamp));
+      var band = document.getElementById("todo-band");
+      band.replaceChildren.apply(band, figures);
+    }
+
+    // HIDDEN: one chip for each project the reader hid, shaped like DONE's
+    // (hv decision 133). A press brings the project back into both columns.
+    function renderTodoHidden(hidden) {
+      var chips = hidden.map(function (p) {
+        var chip = el("button", "chip", p.name);
+        chip.type = "button";
+        chip.title = p.root + ": show it again";
+        chip.addEventListener("click", function () { setHidden(p.root, false); });
+        return chip;
+      });
+      var box = document.getElementById("todo-hidden");
+      box.replaceChildren.apply(box, chips);
+      document.getElementById("todo-hidden-box").hidden = !chips.length;
     }
 
     // DONE: one chip for each project read, with its count (hv decision 124).
@@ -1437,9 +1531,12 @@
     }
 
     function renderTodo(body) {
+      pruneHidden(body.todo.projects || []);
+      var split = todoSplit(body.todo.projects || []);
       renderTodoBand(body);
       renderTodoLists(body);
-      renderTodoDone(body.todo.projects || []);
+      renderTodoDone(split.shown);
+      renderTodoHidden(split.hidden);
       renderTodoUnread(body.todo);
       document.title = "estate todo: intentd";
     }
@@ -1520,6 +1617,10 @@
       document.getElementById(id).addEventListener("input", function () {
         if (estateLast) { estatePage.refresh(estateLast); }
       });
+    });
+    // A project hidden or shown in another tab of this browser is drawn so here.
+    window.addEventListener("storage", function (ev) {
+      if (ev.key === KEY_HIDDEN && estateLast && estateLast.todo) { renderTodo(estateLast); }
     });
     // Fold or open every panel at once; the button names what it will do.
     document.getElementById("estate-fold").addEventListener("click", function (ev) {

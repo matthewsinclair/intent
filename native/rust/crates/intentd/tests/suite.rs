@@ -75,3 +75,5 @@ mod the_estate_pages_share_one_live_update;
 mod the_page_without_a_token_says_how_to_open_it;
 #[path = "the_pipeline_shows_a_waiting_requests_last_refusal.rs"]
 mod the_pipeline_shows_a_waiting_requests_last_refusal;
+#[path = "the_todo_page_hides_a_project_in_this_browser.rs"]
+mod the_todo_page_hides_a_project_in_this_browser;
