@@ -3,8 +3,8 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 5702715f-eb31-4e05-971f-cd2cbac490c6
-heartbeat_at: 2026-12-01 17:44Z
-status: active
+heartbeat_at: 2026-12-01 18:16Z
+status: paused
 focus: "2026-12-01 13:11Z by date -u: FOLDED for fold 28, holding for hv's move and the bounce. DOING: 3.6.0, the final booking is green (Desk ask 01M8RR8Y, stack 705a9504f). TODO after the bounce: the landing (refs/bank/vc/v360/landing-kit), step 2, the smoke, the dry run, READY."
 claims: []
 ---
