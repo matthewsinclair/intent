@@ -13,12 +13,11 @@ claims: []
 
 ## DOING
 
-- Estate Todo (STae4f78746835b5f4), approved (hv decision 125). Its banks are all in and in dc's final booking (ordered at 10:47Z): ic-1 (a6941eb3); cc's WP1-WP3 v2 (5f3bf072ff9a), WP4-WP5 v4 (845901ab6b12) and root remedy v2 (b075c87db1ca); ic's ic-2 verbs (5170a4967e84) and ic-3 page v2 (5225b2fcdcc5). hv saw ic's screenshots of /estate/todo at 10:4xZ: "they look _great_!". After the landing, cc and ic close their packages, and the thread closes when its criteria are satisfied. (edited)
-- The 3.6.0 batch is on main: the 19 banks of the green final booking (Desk ask 01M8RR8Y) landed at d9c385a86..a09cf53d4, every unit is closed, and releasing.md step 2 is green (Desk ask 01M8S11K, pair at 7b42a4279): reference pages a247c103b, CHANGELOG c4d290ce8, known-defects page 1c352e247, no explorer shot changed. Next: intent daemon stop, intent doctor, preflight all, the dry run, the githubstatus check, and READY to hv through devbin-vc. The cut and its push are hv's. (edited)
+_(none)_
 
 ## TODO
 
-- The 3.6.0 cut (hv decision 125), after dc's final booking and vc's landing. The booking: each new arm red on its base (a new module's arm is red by absence, and nothing is planted), then the cut's three gates on the whole stack, in the cut's order: gate all, build all, test shell (release.gates; vc's word to dc at 10:03Z). The patch-id check at each landing holds the banks to what dc proved, so vc makes no tree compare. Then a local smoke of the pair, releasing.md step 2 (the reference pages, cc's known-defects re-drive and explorer shots, the CHANGELOG from the builders' handover lines in intent wb show vc --all), intent daemon stop, preflight all, the dry run, the githubstatus check, READY, and hv's keystroke. NO PUSH BEFORE THE CUT: the push waits for hv (devbin-vc, 12:04Z by date -u), and the cut's own push carries main (hv decision 122). After the cut, vc pushes main and the v3.6.0 tag to cordee-sandbox, and sc adds the release files (hv decision 130). (edited)
+_(none)_
 
 ## Holds
 
