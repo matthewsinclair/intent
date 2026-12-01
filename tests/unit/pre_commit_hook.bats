@@ -468,6 +468,20 @@ stage_bad_board() {
   refute_output_contains "was not found"
 }
 
+@test "resolver absent in a project that sets gate.on_no_guards to refuse: the commit is refused, naming the key (I7566fa7)" {
+  shim_intent v3
+  # The key goes into the fixture's own config, read with no call to `intent`.
+  sed 's/^{/{"gate":{"on_no_guards":"refuse"},/' intent/.config/config.json >config.json.next
+  mv config.json.next intent/.config/config.json
+  stage_bad_board
+  PATH="${TEST_TEMP_DIR}/shim:$PATH" run git commit -m "resolver-absent-refused"
+
+  assert_failure
+  assert_output_contains "NO guard ran for this commit"
+  assert_output_contains "gate.on_no_guards"
+  assert_output_contains "git commit --no-verify"
+}
+
 @test "resolver answers with a NON-PLACE: still TOTAL non-enforcement, not two small holes" {
   # THE REGRESSION THE FIRST FIX SHIPPED WITH, and the case a `brew install` of
   # v3 produces. `info` resolves nothing, prints `INTENT_HOME: <not set>`, and

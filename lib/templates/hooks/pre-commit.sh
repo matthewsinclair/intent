@@ -23,13 +23,17 @@
 # Configuration:
 #   Reads severity threshold from `.intent_critic.yml` at the project
 #   root. Default: warning (block on CRITICAL + WARNING).
+#   Reads `gate.on_no_guards` from `intent/.config/config.json`: "warn", the
+#   default, lets a commit through when no guard ran; "refuse", or any other
+#   value, blocks it.
 #
 # Opt-out:
 #   `git commit --no-verify` bypasses the hook. Use sparingly.
 #
 # Exit codes:
 #   0  the commit proceeds
-#   1  the commit is blocked: a guard refused, the `intent` CLI is not runnable
+#   1  the commit is blocked: a guard refused, no guard ran and the project
+#      sets `gate.on_no_guards` to a value other than "warn", the `intent` CLI is not runnable
 #      in an Intent project, a critic found issues at or above the threshold or
 #      refused (its exit 3), or `intent doctor` exited 1
 #   the hook exits nothing else
@@ -203,6 +207,45 @@ if [ -n "$_repo_root" ] \
 fi
 GUARD_RUNNER="${GUARD_HOME}/lib/templates/hooks/pre-commit-guards.sh"
 
+# WHAT A PROJECT CHOOSES WHEN NO GUARD RAN.
+# `gate.on_no_guards` in `intent/.config/config.json` is "warn", the default
+# and the behaviour before the key, or "refuse". Absences 1 and 2 below each
+# print what they print, then ask this.
+#
+# **READ WITHOUT THE BINARY AND WITHOUT jq.** Absence 1 is the binary not
+# answering, so a read through it fails in the one case the key is for. The
+# languages read left jq because a machine without jq disarmed every critic.
+# So this is text: whitespace is taken out first, so a key written across
+# lines reads the same. Every Intent version since 3.0 reads a config that
+# carries the key, because `Config` keeps the keys it does not model (hv
+# decision 107: this hook runs with brew's binary). The hook runs at the git
+# toplevel, where config.json marks the project.
+#
+# **ONLY "warn", OR NO KEY, LETS THE COMMIT THROUGH** (vc, 2026-12-01). The key
+# is read only on the day no guard runs, so a mistyped "refuse" that read as
+# "warn" would give the project the warn it set the key to avoid, and say
+# nothing. Any other value refuses and names the value read.
+#
+# The value as written, JSON quotes and all, or nothing when there is no key.
+on_no_guards_value() {
+  [ -f intent/.config/config.json ] || return 0
+  tr -d ' \t\r\n' <intent/.config/config.json \
+    | sed -n 's/.*"gate":{[^}]*"on_no_guards":\([^,}]*\).*/\1/p' | head -1
+}
+
+# The one refusal the two absences share, unless the project lets them warn.
+refuse_on_no_guards() {
+  local value
+  value="$(on_no_guards_value)"
+  case "$value" in
+    '' | '"warn"') return 0 ;;
+  esac
+  echo "intent gate: commit refused -- intent/.config/config.json sets gate.on_no_guards to ${value}, and only \"warn\", or no key, lets a commit through when no guard ran." >&2
+  echo "  remedy: fix the cause named above so the guards run, or set gate.on_no_guards to \"warn\" to let such a commit through with the warning." >&2
+  echo "  to bypass this one commit (eg the commit of an upgrade): git commit --no-verify" >&2
+  exit 1
+}
+
 # THE THREE ABSENCE BRANCHES BELOW NOW TEST `GUARD_HOME`, NOT
 # `INTENT_HOME_RESOLVED`, AND THAT IS LOAD-BEARING RATHER THAN TIDY. Absence 1
 # blames the resolver by name. If the self-hosted branch won, the resolver is
@@ -235,6 +278,9 @@ if [ ! -d "$GUARD_HOME" ]; then
   # is a tool that refuses everything, rebuilt on the git side, and that is a hard publication hold
   # precisely because a tool that refuses everything is worse than one that
   # says so. A guard that must be bypassed is a guard nobody keeps.
+  #
+  # A PROJECT MAY CHOOSE THE OTHER WAY: its config refuses.
+  refuse_on_no_guards
 elif [ ! -f "$GUARD_RUNNER" ]; then
   # ABSENCE 2. Also total, and deliberately NOT worded like absence 1: the
   # resolver worked and named a real directory, so telling the operator to go
@@ -253,7 +299,9 @@ elif [ ! -f "$GUARD_RUNNER" ]; then
     echo "  that install predates the delegated roster. Update it, then re-run \`intent claude upgrade --apply\`." >&2
   fi
   # Fail-open, for absence 1's reason. An operator mid-upgrade must not be
-  # unable to commit the upgrade.
+  # unable to commit the upgrade. A project that chose to refuse commits the
+  # upgrade with `--no-verify`, which the refusal names.
+  refuse_on_no_guards
 else
   # rc REPORTS, IT DOES NOT GATE -- and it is reported HERE rather than above
   # the branch, for two reasons vc priced before I did. The total-failure blocks
