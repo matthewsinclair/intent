@@ -5,6 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.0] - in progress
+
+### Added
+
+- **`intent estate todo` shows the DOING and TODO work of every registered Intent project** (thread STae4f787). It has the verbs of `intent todo`. `list`, the default, reads each project's store and writes nothing. `update` writes the estate's view, and only the session that holds the Desk runs it. `done <project>:<spec>` prints the command that closes the record in its own project, and writes nothing. `notdone` and `toggle` refuse, and name the way to reopen a record in its own project. DONE shows as one count for each project. A registered root that holds no Intent project, and an Intent project that is not registered, each show as a row with its remedy. MCP gets `intent_estate_todo_list`, a read, and `intent_estate_todo_update`.
+- **intentd serves `/estate/todo`, a live, read-only page of the estate's DOING and TODO work** (thread STae4f787). The page reads the view again every few seconds while it is open, and shows DONE as one count for each project. The last segment of each estate page's path line links to the other page, so `/estate/status` and `/estate/todo` are one click apart.
+- **The Desk keeps the estate's todo view current** (thread STae4f787). The Desk's prompt hook already runs `intent estate slots pending`. For the Desk, that command now also runs the update, which reads again only the stores that changed. At the Desk's prompt, a slot file that does not parse, or an update that fails, is said on stdout with its remedy.
+- **A project can make the commit gate refuse a commit when no guard ran** (issue I7566fa7). Set `"gate": {"on_no_guards": "refuse"}` in `intent/.config/config.json`. Only `"warn"`, the default, or no key lets such a commit through. Any other value refuses, and the refusal names the value that it read. The refusal also names `git commit --no-verify` for one commit, eg the commit of an upgrade.
+- **The estate records each refused slot grant in the request's history** (issue I5967805). `intent estate status --format json` lists them under `refusals`. On `/estate`, a waiting request's cell in the pipeline shows the last grant that the tool refused: why, and how long ago.
+- **In a project that vendors devbin, AGENTS.md tells each agent to run `bin/devbin howto forllms` before its first `bin/devbin` command** (thread ST3024059).
+
+### Changed
+
+- **`intent wp start` refuses under a thread that is not in WIP** (issue I2adb5e5). The refusal names the verb that moves the thread there, eg `intent st start` from Not Started or Triage, and `intent st resume` from Hold. So no work starts under a thread that cannot close.
+- **`intent discover <dir>` also unregisters each registered root under `<dir>` that holds no Intent project now** (issue I542bd9c). It prints `unregistered: <root>` for each one. A root that it cannot read stays registered, with a warning. So the project registry no longer only grows.
+- **`/in-finish` writes no push or merge request state into `wip.md` or `restart.md`** (issue Iaa9b4ee). A TODO to push a branch or to open its merge request needs a check in that turn that reads the remote.
+
+### Fixed
+
+- **The commit gate judges what the commit holds** (issue I841398a). While git makes a commit, doctor refuses one that stages one half of a pair that a verb writes together (half-staged), or an attachment whose record does not hold its bytes (staged-drift), and names what clears it. Outside a commit, doctor judges nothing staged, so `intent sync --apply` still repairs a pull in one command.
+- **A slot ask that its asker releases before any grant reads as withdrawn, not ended** (issue I7e52f0e). `intent estate status` and the estate page no longer show it as a finished run.
+- **`intent at new` and `intent ac new` with a package prefix in the label report the label that they stored** (issue I0bbeadf), and `intent at new` exits 0 after its write.
+- **`intent wb announce` sends no copy to a seat that was never started** (issue Ie5462d5), so one full inbox no longer stops every announce. Its help names each node that gets no copy (issue Idb04c85).
+- **Finder's `.DS_Store` files no longer make doctor refuse every commit** (issue I61ca708). `intent init` and `intent upgrade` add `intent/**/.DS_Store` to a project's `.gitignore`.
+- **The help of `organize`, of `hydrate` and `dehydrate`, and of the `--keep` flags no longer names `.intentfiles`** (thread ST7fb2f12). It says what the 3.5.0 format does: each record carries its own realised flag.
+
 ## [3.5.6] - 2026-11-27
 
 ### Fixed
