@@ -1,9 +1,9 @@
 ---
 st_id: STae4f787
 title: Estate Todo
-status: WIP
+status: Completed
 created: 2026-12-01
-completed:
+completed: 2026-12-01
 ---
 
 # STae4f787: Estate Todo

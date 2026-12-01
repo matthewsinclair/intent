@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I59678055505fa540",
   "origin": "01M8RBG4K1KN6NHHFN3P1SB8KF",
-  "realised": true,
   "slug": "a-refused-slot-grant-writes-nothing-so-the-estat",
   "title": "A refused slot grant writes nothing, so the estate's history cannot show it",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-12-01",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
   "body": "## What is broken\n\n`intent estate slots grant` is refused in these cases: a desk hold or a hold on a named lane stands, a `not-before` gate is unmet, the host's load is over a named lane's admission, the load cannot be read, or a named lane would go over its capacity (`grant_pinned` in native/rust/crates/intentsvcs/src/estate/slots.rs). Each refusal returns its error before any write. The request keeps only its `ask.json`. So its directory, and the history that it retires to, cannot show that the controller tried to grant it, when it tried, or why the tool refused.\n\n## What it costs\n\nA request that waited shows only its ask and its later grant. Nobody can read from the history why it waited: a hold, a full lane, the load or a gate. The refusal reaches only the controller's terminal, and it is lost there.\n\n## What fixes it\n\n1. Each refusal of a well-formed grant by the estate's state writes one record into the request's directory, `refused/<id>.json`. The record holds the lanes that the grant named, the reason, and the controller's node. Its stamp is the file's mtime, as for every slot record (D42). Each file has one writer, the controller, and is written once.\n2. A refusal for a malformed grant, for a request that is not asked, or for a caller that is not the controller writes nothing, as now.\n3. The fold ignores the records: a refused request stays `asked`.\n4. Each reader row carries the request's refusals, oldest first.\n5. Add a test: grant into a full lane, then grant under a desk hold. Hold two refusal records in the row, oldest first, and the state `asked`.\n\nA refused verb that writes a record is new to the slots protocol. The record is for cc to confirm before the fix is built, because cc is authoritative on what the slots history means.\n\n## Where it came from\n\nagentic-engineering-vc found it, and devbin-vc relayed it in the estate plan. Intent's validation seat gave it to the dev-x seat on 2026-12-01. The dev-x seat confirmed the cause in the code on 2026-12-01.\n"
 }
