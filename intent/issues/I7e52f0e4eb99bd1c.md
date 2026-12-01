@@ -1,9 +1,10 @@
 ---
 issue: I7e52f0e
 title: A withdrawn slot ask shows as ended: the request's state has no withdrawn value, and no field records it
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-12-01
+closed: 2026-12-01
 reporter: Matthew Sinclair
 ---
 
