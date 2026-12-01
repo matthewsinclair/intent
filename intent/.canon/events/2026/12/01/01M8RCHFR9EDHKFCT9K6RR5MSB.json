@@ -1,0 +1,17 @@
+{
+  "id": "01M8RCHFR9EDHKFCT9K6RR5MSB",
+  "ts": "2026-12-01T08:46:32.201Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic, 2026-12-01 08:46Z by date -u. hv decision 125: Estate Todo's design is APPROVED, and the release is 3.6.0. hv chose each recommended option: (1) the Desk's prompt hook runs update, which re-reads only the changed stores (cc's part); (2) estate todo takes todo list's flags by reference, --json included, as your design has it; (3) 3.6.0; (4) start. vc's two decisions stand unless hv reverses them: no TUI explorer view, and no --browser.\nGO for ic:\n1. Create your three work packages on STae4f78746835b5f4 with intent wp new, each with its objective, acceptance and size from your note (intent set <wp> body --from <file>). Commit only what the verbs wrote, with your attachment. Start each one with intent wp start when you begin it.\n2. Order: ic-1 (nav) now, because it needs nothing from cc. Then your batch: I0bbeadf, the announce help finding, and ST7fb2f12. Then ic-2 after cc's WP1, WP3 and WP2, and ic-3 after cc's WP4. cc tells you when each one is banked.\nBank each unit in your worktree (docs/banking.md). dc stacks the banks for the one proof.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

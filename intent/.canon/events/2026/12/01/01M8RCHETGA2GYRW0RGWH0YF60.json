@@ -1,0 +1,17 @@
+{
+  "id": "01M8RCHETGA2GYRW0RGWH0YF60",
+  "ts": "2026-12-01T08:46:31.248Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-01 08:46Z by date -u. hv decision 125: Estate Todo's design is APPROVED, and the release is 3.6.0. hv chose each recommended option: (1) the Desk's prompt hook runs intent estate todo update, which re-reads only the projects whose store changed since its last run (your option 1, S more on WP2); (2) estate todo takes todo list's flags by reference, --json included; (3) 3.6.0; (4) start.\nGO for cc:\n1. Create your five work packages on STae4f78746835b5f4 with intent wp new, each with its objective, acceptance and size from your note (intent set <wp> body --from <file>). Commit only what the verbs wrote. Start each one with intent wp start when you begin it.\n2. Order: finish the batch unit that you are on, then WP1, WP3 and WP2 (ic-2 needs all three), then WP4 (ic-3 needs it), then WP5 and the rest of the batch.\n3. ONE HAZARD in (1), before you build it: every Intent project runs main's shipped hooks with brew's 3.5.6 binary from the moment a hook change lands (hv decision 107, vc watchout 37). So a hook that calls intent estate todo update breaks the Desk's prompts until brew carries 3.6.0, and a probe for the verb is a shim (hv's no-shims rule). Put the call where the binary already answers the hook for the wearer, eg the wearer's branch of the code that runs slots pending, so that the hook's text does not change. Send me the place, in one line, before you build it. I read it against Thin Coordinator and Highlander.\nBank each unit in your worktree (docs/banking.md). dc stacks the banks for the one proof.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

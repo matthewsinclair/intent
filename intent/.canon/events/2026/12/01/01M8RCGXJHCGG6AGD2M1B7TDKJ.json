@@ -1,0 +1,15 @@
+{
+  "id": "01M8RCGXJHCGG6AGD2M1B7TDKJ",
+  "ts": "2026-12-01T08:46:13.585Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-01, first-hand in vc's question dialog, answered by 08:46Z on vc's date -u; the questions and options vc's wording, each choice hv's and each the recommended option) ESTATE TODO'S DESIGN IS APPROVED, AND THE RELEASE IS 3.6.0. (1) Freshness: the Desk's prompt hook runs intent estate todo update, which re-reads only the projects whose store changed since its last run. (2) intent estate todo takes the flags of todo list by reference, --json included, as intent todo does. (3) The next release is 3.6.0, a minor, for the new verb and the new page. (4) hv approved the Phase 0 design (design-back-end.md at 83a475551 and design-front-end.md, with vc's Highlander rulings of 08:41Z): cc and ic create their work packages from the notes, each with its objective, acceptance and size, and start the code. vc's decisions, which hv can reverse: no TUI explorer view in this release, and no --browser flag on estate todo."
+  }
+}

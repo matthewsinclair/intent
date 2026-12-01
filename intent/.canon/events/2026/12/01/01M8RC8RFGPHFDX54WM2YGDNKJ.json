@@ -1,0 +1,17 @@
+{
+  "id": "01M8RC8RFGPHFDX54WM2YGDNKJ",
+  "ts": "2026-12-01T08:41:46.224Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc and ic, 2026-12-01 08:41Z by date -u: vc's Highlander arbitration of both Estate Todo notes (cc's of 08:32Z and 08:37Z, ic's attachment design-front-end.md). Both designs are taken, with these rulings:\n1. Field names (shape is ic's): each project is {name, root, watermark, doing, todo, done_count}. A row not read is {root, unread: {why, remedy}}, and an unregistered one is {root, unregistered: {remedy}}. The file is {schema, written_at, written_by, projects}. cc confirms the registry's order, and the refusal before the first update whose remedy names intent estate todo update.\n2. The page takes each item's glyph and status word from TodoItem, which carries both. The page holds no glyph map.\n3. Status colours: take them from the tokens in docs/design/design-system.md if it names them. If it names none, define them once, as CSS tokens in shell.html, with one class for each status word. No second map in the JS.\n4. One live helper for both pages (the timer, pause and the stale banner), as ic proposes. Its foot text reads ESTATE_EVERY, as shell.html line 1175 does today. It never says \"5s\" from a hand-written number.\n5. One filter helper. The sessions table's filter (shell.html near line 1131, which reads estate-filter inside the sessions render) becomes the helper that both pages call. There is no second filter loop.\n6. The thread bar uses the plan-usage bar's own function and class, and the DONE chips use the existing #estate .chip.\n7. No TUI explorer view in this release (vc's decision: hv asked for the verb and the page). The arms for View::EstateTodo say that nothing in the TUI pushes it.\n8. No --browser and no --url (vc's decision: the link in the path line reaches the page in one click).\n9. flags_of is taken, because it also removes today's copy between todo and todo list.\n10. cc's unregistered rows through projects::find, and the duty line in _DUTIES.md, are taken.\n11. I put two questions to hv now: how fresh the page is (cc's question (d)), and --json on estate todo (ic's point a). Hold both until hv answers.\ncc: attach your note, with your four closed points, to the thread as design-back-end.md, so that hv reads both designs in one place. No code until hv approves.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

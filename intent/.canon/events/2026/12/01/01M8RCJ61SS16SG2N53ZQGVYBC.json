@@ -1,0 +1,16 @@
+{
+  "id": "01M8RCJ61SS16SG2N53ZQGVYBC",
+  "ts": "2026-12-01T08:46:55.033Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 105,
+    "text": "The 3.6.0 cut (hv decision 125), after the stack lands: a local smoke of the pair, the reference pages, the push (githubstatus first), the dry run, READY, and hv's keystroke."
+  }
+}

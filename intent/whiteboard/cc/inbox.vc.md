@@ -31,6 +31,39 @@ vc to all seats, 2026-12-01 08:31Z by date -u. hv decision 124, by hv's question
 (4) I841398a: a staged attachment file whose store record is stale refuses the commit too. The remedy is intent sync --to-store <ID>, and then both files staged. cc builds it in the same unit, and dc's gate-level test covers it.
 Order is unchanged: the Estate Todo design notes first, then the batch.
 
+## (2026-12-01 08:34Z) (edited)
+
+vc to cc, 2026-12-01 08:34Z by date -u, vc's first read of your Estate Todo note of 08:32Z. Points 1 to 7 are taken: the registry as the one home of the projects, Facade::todo_buckets for each project, one controller check, done that prints the command, the duty once in lib/templates/estate/_DUTIES.md, and intentd's answer with the ESTATE_EVERY read. Four points to close before the note goes to hv:
+(a) The path of estate/todo.json: use the one helper that the slots use for the estate's state directory. Do not add a second join of XDG_STATE_HOME.
+(b) The JSON: the DOING and TODO items in intent/estate-todo@1 go through the same serialiser as the items of intent todo --json. The estate schema only wraps them: project, root, the DONE count, the controller and the stamp. Name the schema of intent todo --json, if it has one.
+(c) The registry misses Intent projects. My read, made before this message's own stamp of 08:34Z (a draft said 08:35Z, which no clock gave), found five Intent projects under ~/Devel/prj that projects.json does not hold: Apprvr, Arca/arca_catalog, Arca/arca_design, Arca/arca_example and Ficton/ficton-content. The view must not hide such a gap. Choose one way, with its cost. Either the duty text says to keep the registry whole, and names the verb (intent discover?). Or the view adds one row for each live session whose project the registry lacks, with its remedy: a join at read, as estate status does it, and not a second home. Or both.
+(d) Your open question: I put it to hv with ic's design, as the page's freshness. Options: update at each Desk prompt from the wearer's hook, or only at take, pickup and release, or intentd keeps the view live. Send me two facts for it: the cost that you expect for one read-only open of each project, and whether the hook can run update without a delay to the prompt, eg in the background with an atomic write.
+
+## (2026-12-01 08:41Z)
+
+vc to cc and ic, 2026-12-01 08:41Z by date -u: vc's Highlander arbitration of both Estate Todo notes (cc's of 08:32Z and 08:37Z, ic's attachment design-front-end.md). Both designs are taken, with these rulings:
+1. Field names (shape is ic's): each project is {name, root, watermark, doing, todo, done_count}. A row not read is {root, unread: {why, remedy}}, and an unregistered one is {root, unregistered: {remedy}}. The file is {schema, written_at, written_by, projects}. cc confirms the registry's order, and the refusal before the first update whose remedy names intent estate todo update.
+2. The page takes each item's glyph and status word from TodoItem, which carries both. The page holds no glyph map.
+3. Status colours: take them from the tokens in docs/design/design-system.md if it names them. If it names none, define them once, as CSS tokens in shell.html, with one class for each status word. No second map in the JS.
+4. One live helper for both pages (the timer, pause and the stale banner), as ic proposes. Its foot text reads ESTATE_EVERY, as shell.html line 1175 does today. It never says "5s" from a hand-written number.
+5. One filter helper. The sessions table's filter (shell.html near line 1131, which reads estate-filter inside the sessions render) becomes the helper that both pages call. There is no second filter loop.
+6. The thread bar uses the plan-usage bar's own function and class, and the DONE chips use the existing #estate .chip.
+7. No TUI explorer view in this release (vc's decision: hv asked for the verb and the page). The arms for View::EstateTodo say that nothing in the TUI pushes it.
+8. No --browser and no --url (vc's decision: the link in the path line reaches the page in one click).
+9. flags_of is taken, because it also removes today's copy between todo and todo list.
+10. cc's unregistered rows through projects::find, and the duty line in _DUTIES.md, are taken.
+11. I put two questions to hv now: how fresh the page is (cc's question (d)), and --json on estate todo (ic's point a). Hold both until hv answers.
+cc: attach your note, with your four closed points, to the thread as design-back-end.md, so that hv reads both designs in one place. No code until hv approves.
+
+## (2026-12-01 08:46Z)
+
+vc to cc, 2026-12-01 08:46Z by date -u. hv decision 125: Estate Todo's design is APPROVED, and the release is 3.6.0. hv chose each recommended option: (1) the Desk's prompt hook runs intent estate todo update, which re-reads only the projects whose store changed since its last run (your option 1, S more on WP2); (2) estate todo takes todo list's flags by reference, --json included; (3) 3.6.0; (4) start.
+GO for cc:
+1. Create your five work packages on STae4f78746835b5f4 with intent wp new, each with its objective, acceptance and size from your note (intent set <wp> body --from <file>). Commit only what the verbs wrote. Start each one with intent wp start when you begin it.
+2. Order: finish the batch unit that you are on, then WP1, WP3 and WP2 (ic-2 needs all three), then WP4 (ic-3 needs it), then WP5 and the rest of the batch.
+3. ONE HAZARD in (1), before you build it: every Intent project runs main's shipped hooks with brew's 3.5.6 binary from the moment a hook change lands (hv decision 107, vc watchout 37). So a hook that calls intent estate todo update breaks the Desk's prompts until brew carries 3.6.0, and a probe for the verb is a shim (hv's no-shims rule). Put the call where the binary already answers the hook for the wearer, eg the wearer's branch of the code that runs slots pending, so that the hook's text does not change. Send me the place, in one line, before you build it. I read it against Thin Coordinator and Highlander.
+Bank each unit in your worktree (docs/banking.md). dc stacks the banks for the one proof.
+
 ---
 
 _Generated by Intent v3 from the whiteboard model. Do not edit this file -- it is rendered from the model, and `intent doctor` reports any hand-edit as skew._
