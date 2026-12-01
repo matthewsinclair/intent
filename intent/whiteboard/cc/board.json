@@ -2882,6 +2882,23 @@
       "state": "archived",
       "archived_at": "2026-12-01T14:58:40.602Z",
       "recorded_at": "2026-12-01T11:56:08.424Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 48,
+      "text": "Close issue I2b4e015 and remove tmp/wt-cc-i2b4e015 by the fold checks once vc lands refs/bank/cc/i2b4e015/v1 (patch id 86e59a9f43f7) on main.",
+      "state": "archived",
+      "archived_at": "2026-12-01T16:52:13.701Z",
+      "recorded_at": "2026-12-01T16:28:30.152Z"
+    },
+    {
+      "node": "cc",
+      "kind": "todo",
+      "seq": 71,
+      "text": "releasing.md step 2 for 3.6.1 (hv decision 134), in one Desk slot on vc's word after dc's final booking: driver cc-step2-361.sh with the tools under refs/bank/cc/kd361/prep.",
+      "state": "live",
+      "recorded_at": "2026-12-01T16:30:53.932Z"
     }
   ],
   "sent": [

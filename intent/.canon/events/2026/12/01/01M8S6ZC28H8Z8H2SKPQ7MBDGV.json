@@ -1,0 +1,15 @@
+{
+  "id": "01M8S6ZC28H8Z8H2SKPQ7MBDGV",
+  "ts": "2026-12-01T16:28:30.152Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Close issue I2b4e015 and remove tmp/wt-cc-i2b4e015 by the fold checks once vc lands refs/bank/cc/i2b4e015/v1 (patch id 86e59a9f43f7) on main."
+  }
+}

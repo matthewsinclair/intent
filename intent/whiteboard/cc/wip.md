@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- releasing.md step 2 for 3.6.1 (hv decision 134), in one Desk slot on vc's word after dc's final booking: driver cc-step2-361.sh with the tools under refs/bank/cc/kd361/prep.
 
 ## Holds
 
