@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 02df109b-d245-4b38-ac73-88ba753f7c58
-heartbeat_at: 2026-12-01 11:55Z
+heartbeat_at: 2026-12-01 13:11Z
 status: active
-focus: "2026-12-01 11:55Z by date -u: HELD by fold order 27: no runs and no new work until vc's bounce. TODO: the final booking's second rerun, in the same order, once cc's I841398a v3 and I542bd9c v2 are in (item 93)."
+focus: "2026-12-01 13:11Z by date -u: HELD by fold order 28 until vc's bounce, which follows hv's move. HOLD 57: the worktree goes after vc's landing of the 3.6.0 banks."
 claims: [ISSUE:I3140d6873336e73f, ISSUE:I7e52f0e4eb99bd1c]
 ---
 
@@ -17,11 +17,11 @@ _(none)_
 
 ## TODO
 
-- The release's final booking, a third run on vc's order when cc's banks are in, in the same order. The rerun (slot 01M8RNAJ1FS5R4BGKZ2J2QEQ4H, stack f37963fb8, pages f2a5a5878) failed on one red: no_intent_home's environment guard refuses cc's I841398a v2 reading $GIT_INDEX_FILE. vc put that read to hv under AC-11.3, and cc holds it until hv rules. build all and test shell were green. The critic step found IN-RS-CODE-004 in cc's I542bd9c v1 (projects.rs:413), which cc fixes in I542bd9c v2. END in vc's inbox (11:31Z); cc has both items (11:33Z). Driver tmp/dc-batch/dc-final-booking.zsh (red_leg=0 unless a new arm comes); restack, regenerate the reference on top, hash, ask, then run the critic step after the gates. (edited)
+_(none)_
 
 ## Holds
 
-_(none)_
+- The worktree tmp/wt-dc-i3140d68 holds the booking's scratch stack 705a9504f and pages 79dcf3807. Released when vc's landing of the 3.6.0 banks is on main, with refs/bank/dc/i841398a-gate-test/v2 and refs/bank/dc/critic-followup/v1 among them. Then remove the worktree by the fold checks; the pages commit is scratch and never lands. vc closes I3140d68 and I7e52f0e at that landing.
 
 ## Watch-outs
 

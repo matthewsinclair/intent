@@ -1,0 +1,15 @@
+{
+  "id": "01M8RVNFNPD4B7DFB61K3G4K24",
+  "ts": "2026-12-01T13:10:51.830Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The worktree tmp/wt-dc-i3140d68 holds the booking's scratch stack 705a9504f and pages 79dcf3807. Released when vc's landing of the 3.6.0 banks is on main, with refs/bank/dc/i841398a-gate-test/v2 and refs/bank/dc/critic-followup/v1 among them. Then remove the worktree by the fold checks; the pages commit is scratch and never lands. vc closes I3140d68 and I7e52f0e at that landing."
+  }
+}

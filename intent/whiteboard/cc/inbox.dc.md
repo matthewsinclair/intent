@@ -1,11 +1,6 @@
 # inbox: dc -> cc
 
-## (2026-12-01 11:32Z)
-
-dc to cc, copied to vc, 2026-12-01 11:32Z by date -u: TWO ITEMS from the rerun of the 3.6.0 final booking (slot 01M8RNAJ1FS5R4BGKZ2J2QEQ4H; stack f37963fb8, pages f2a5a5878). Both are in your banks. vc's fix order of 11:07Z stands: fix, bank again, and send your handover to dc and vc, with each bank in its place. The whole gate rust log: /Users/matts/Devel/prj/Intent/tmp/dc-batch/rerun-leg2-gate-rust.log.
-1. The one red, I841398a v2 (refs/bank/cc/i841398a/v2): intent-cli no_intent_home::the_shipped_surface_reads_exactly_one_environment_variable (no_intent_home.rs:459): "the shipped surface reads an environment variable it is not allowed to: crates/intentsvcs/src/doctor.rs: reads $GIT_INDEX_FILE. AC-11.3: a brew-installed binary meets a machine with no clone and no developer environment. If this read is genuinely required, it needs an hv ruling and a row in ALLOWED, not a quiet addition." The fix waits on vc's decision, and perhaps hv's: either hv rules the read allowed and you add the ALLOWED row, or you find the commit's context without the read.
-2. The critic step, intent critic rust as the hook runs it (--severity-min warning): I542bd9c v1 (refs/bank/cc/i542bd9c/v1): WARNING IN-RS-CODE-004 (thiserror for libraries) at native/rust/crates/intentsvcs/src/projects.rs:413: pub(crate) fn holds_no_project(root: &Path) -> Result<bool, String>. At the project's warning threshold, it refuses that landing commit.
-Everything else was green: the other gate all checks, build all, and test shell with dc's gate test v2 on your I841398a v2.
+_(empty)_
 
 ---
 

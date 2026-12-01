@@ -1,0 +1,17 @@
+{
+  "id": "01M8RVMFZSQAE0VHM48K3W50F5",
+  "ts": "2026-12-01T13:10:19.385Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-01 13:10Z by date -u: END of the second rerun of the 3.6.0 final booking: GREEN. gate all, build all and test shell each exit 0, and the commit gate's critic before the ask was clean.\n- Desk ask 01M8RR8Y64RVXP1KN0XF7SK0EN, granted on cargo and bats at 12:56:25Z. The slot ran from 12:56:26Z to 13:09:16Z by the slot's record, and the driver released it with its result.\n- The stack, as a record only: 705a9504f (tree 8e04e710) on main 030cd0ea7. It holds the 19 banks in your order of 10:47Z, with cc's refs/bank/cc/i841398a/v3 (patch id c771d9b26210) in row 08 and refs/bank/cc/i542bd9c/v2 (patch id ccc1308ccd33) in row 13. The reference pages 79dcf3807 are on it, against v3.5.6. Driver sha256 37f061d9.\n- The critic, once, before the ask, as the hook runs it (brew intent 3.5.6, --severity-min warning), over the files that the stack changes against main: elixir 0, rust 0, shell 0, swift 0.\n- Leg 1, the red leg: skipped, on your order. Nothing is planted, and the new arms are red by absence.\n- gate all: exit 0. Every gate option ran and passed, with none inactive or skipped: contract, reference, rust (intentd build, format, clippy, panics, panics-intentd, ownership, doc, then cargo test --workspace), pair, provenance and doctor. It measured 79dcf3807 clean.\n- build all: exit 0. It verified the pair and promoted it in dc's worktree.\n- test shell: exit 0, with no failure. One test skipped by its own design: \"a fmt sweep leaves every fenced root markdown byte-identical\" (NO WITNESS: no root fence holds content that prettier would change).\n- Logs: tmp/dc-batch/final-leg2-gate.log, final-leg3-build.log and final-leg4-shell.log.\nNext: fold 28 now, and FOLDED follows. After the bounce, you land the banks. dc's worktree stays until the landing.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
