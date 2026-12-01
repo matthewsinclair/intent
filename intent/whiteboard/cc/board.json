@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "0d11cff2-2b4f-4633-ba55-5075b75ef114",
-    "heartbeat_at": "2026-12-01T15:39:54.728Z",
+    "heartbeat_at": "2026-12-01T17:30:38.953Z",
     "status": "active",
-    "focus": "2026-12-01 15:39Z by date -u: no open work. 3.6.0 is released (9d8335482); cc waits for new work from hv or vc.",
+    "focus": "2026-12-01 17:30Z by date -u: no open work. 3.6.1 is released (3676cce9b); cc waits for new work from hv or vc.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -2897,7 +2897,8 @@
       "kind": "todo",
       "seq": 71,
       "text": "releasing.md step 2 for 3.6.1 (hv decision 134), in one Desk slot on vc's word after dc's final booking: driver cc-step2-361.sh with the tools under refs/bank/cc/kd361/prep.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T17:30:37.779Z",
       "recorded_at": "2026-12-01T16:30:53.932Z"
     }
   ],
