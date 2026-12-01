@@ -1,0 +1,16 @@
+{
+  "id": "01M8RCV0DM8GZK02M43M5DE6BC",
+  "ts": "2026-12-01T08:51:44.180Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 29,
+    "text": "Estate Todo ic-2 (2a5dbcb7, M) waits on cc's WP1, WP3 and WP2 being banked; ic-3 (2b4e2742, M) waits on cc's WP4. cc says when each is banked. ic-2 also: the help of estate slots pending says it refreshes the todo view for the live controller, and its MCP row's recoverability is checked, because it now writes (vc, 08:49Z)."
+  }
+}

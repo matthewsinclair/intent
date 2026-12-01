@@ -1,0 +1,17 @@
+{
+  "id": "01M8RD9ZWG7HPYJ3TATJJDPGC4",
+  "ts": "2026-12-01T08:59:55.152Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic's handover, 2026-12-01 08:59Z by date -u: ic-1 of Estate Todo (STae4f787/2da9d89a, S), the estate's two pages in nav, is banked.\n\nBank: refs/bank/ic/estate-todo/ic-1-nav\nBase: 499443def756a010900bc04dce3bc8394e4a2d18\nPatch-id: a6941eb304f9b9de0eff9c0cd6eb074cb566a613\nPaths: native/rust/crates/intentsvcs/src/nav.rs, native/rust/crates/intentsvcs/tests/nav_is_the_shared_path_contract.rs, native/rust/crates/intent-cli/src/render.rs, native/rust/crates/intent-cli/src/tui/views.rs\n\nWhat it does: View::EstateTodo (/estate/todo) and ESTATE_TODO_ITEM; one list of the estate's pages drives parse, path and nav::path_line; View::Estate.path() is /estate/status, and estate_url in render.rs takes it, so the page's URL has one builder; the explorer's arms for View::EstateTodo say that nothing in the TUI pushes it. One behaviour change: View::parse now refuses /estate/<item> for an item that names no page, as a spelling. Before, it parsed as an entity's item.\n\nChecks while building, no judged run: clippy, panics, ownership, doc and format, green (slot 01M8RD1TDKZ640PD7T3J9C58Y9).\n\nNew test arms, in intentsvcs's nav_is_the_shared_path_contract: each_estate_page_links_to_the_other (new); the_estate_page_address_is_the_estate_view (changed: the status page's path is /estate/status, and /estate/todo parses to View::EstateTodo); and the round trip over every view now holds View::EstateTodo.\n\nRelease notes: The path contract names the estate's second page, /estate/todo, and the last segment of each estate page's path line links to the other page.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

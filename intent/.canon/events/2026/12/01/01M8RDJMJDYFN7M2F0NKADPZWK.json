@@ -1,0 +1,17 @@
+{
+  "id": "01M8RDJMJDYFN7M2F0NKADPZWK",
+  "ts": "2026-12-01T09:04:38.478Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic's handover, 2026-12-01 09:04Z by date -u: the batch is banked, three units, each on base 499443def756a010900bc04dce3bc8394e4a2d18.\n\n1. I0bbeadf, a create reports the label it stored (S).\nBank: refs/bank/ic/batch/i0bbeadf-stored-label\nPatch-id: 98c52111b1e6c93aeddb11808e61502277549fb0\nPaths: native/rust/crates/intentsvcs/src/facade.rs, native/rust/crates/intent-cli/src/render.rs, native/rust/crates/intent-cli/src/mcp.rs, native/rust/crates/intent-cli/tests/suite.rs, native/rust/crates/intent-cli/tests/a_create_reports_the_label_it_stored.rs\nWhat it does: Facade::ac_new and Facade::at_new return Created {label, outcome}, the label they stored. The ac new and at new arms in render.rs and mcp.rs report that label, and at new reads its row back by it.\nNew test arm: intent-cli's suite target, a_create_reports_the_label_it_stored::at_new_with_a_package_prefix_label_exits_0_and_prints_the_stored_label. On the base it fails at its first assert, because ac new prints the typed label.\nRelease notes: intent at new and intent ac new with a package prefix in the label report the label they stored, and at new exits 0 after its write.\n\n2. Idb04c85, the wb announce help (XS).\nBank: refs/bank/ic/batch/idb04c85-announce-help\nPatch-id: 0106ab2ac99c9e0a3e7e3ff7922ad1a9f2a76d79\nPaths: surface/dispatch-table.json, surface/dispatch-table.md\nNew test arms: none (help text).\nRelease notes: intent wb announce --help names each node that gets no copy: the human seat on a board that declares a profile, a node on a pair the profile closes, a retired node, and a seat that was never started.\nLands with cc's fix for Ie5462d5 (option 1), because the help names that skip.\n\n3. ST7fb2f12, the help that named .intentfiles (S, widened on vc's word of 08:57Z).\nBank: refs/bank/ic/batch/st7fb2f12-realised-help\nPatch-id: 962e38d1aa529952aba7be02190a2d81446f5166\nPaths: surface/dispatch-table.json, surface/dispatch-table.md\nNew test arms: none (help text).\nRelease notes: the help of organize, of st and issues hydrate and dehydrate, of the --keep flags of st done and st cancel, and wb claim's guide text say what the 3.5.0 format does: each record carries its own realised flag.\n\nChecks while building, no judged run, slot 01M8RDEP91TEEKDCR3KJHGVXWC: clippy, panics, ownership and doc green. format was red in the slot on the layout of one call in the new test. bin/devbin fmt rust fixed it after the slot, and check format then ran green; no build ran after.\n\nStacking: the three banks applied on the base give the tree that was checked (915b9405db93d395ce41ef77f004fe522831fbcc). With ic-1 (refs/bank/ic/estate-todo/ic-1-nav), all four of ic's banks apply together on the base. The two help banks share the table, and their generated dispatch-table.md together equals a fresh render of the combined table.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

@@ -3,7 +3,7 @@
   "origin": "01M8RCMK3JGWV0FDQSSFXVHT6T",
   "title": "ic-1: the estate's two pages in nav, and the path line link",
   "scope": "S",
-  "status": "not-started",
+  "status": "wip",
   "objective": "The path contract names the estate's two pages, `/estate/status` and `/estate/todo`, and gives each page the page that the last segment of its path line links to.",
   "body": "## Scope\n\n- `View::EstateTodo` in `intentsvcs::nav`, with the path `/estate/todo`, and `ESTATE_TODO_ITEM`.\n- One list of the estate's pages in nav, status and then todo. The list drives parse, path and `nav::path_line`.\n- `View::Estate.path()` becomes `/estate/status`, the address hv named for the page. `/estate` still parses to the estate. The CLI's `estate_url` takes `View::Estate.path()`, so the page's URL has one builder.\n- `nav::path_line(view)` gives an estate page's own item and the page that its last segment links to.\n- The TUI's arms for `View::EstateTodo` say that nothing in the TUI pushes it (vc's arbitration, item 7).\n\n## Acceptance\n\n- `View::parse` and `View::path` round-trip `/estate/todo`, and the round trip holds over every view.\n- `nav::path_line` gives the status page a link to `/estate/todo`, and the todo page a link to `/estate/status`.\n- The URL that `intent estate status --url` prints has the path `/estate/status`, from `View::Estate.path()`.\n\n## Size\n\nS. It needs nothing from cc. Design: `design-front-end.md`, section 2.\n",
   "preamble": ""

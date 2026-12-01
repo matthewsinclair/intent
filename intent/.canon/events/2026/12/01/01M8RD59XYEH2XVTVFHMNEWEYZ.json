@@ -1,0 +1,17 @@
+{
+  "id": "01M8RD59XYEH2XVTVFHMNEWEYZ",
+  "ts": "2026-12-01T08:57:21.598Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, 2026-12-01 08:57Z by date -u. One scope question on ST7fb2f12 (organize --help still names .intentfiles), and ic's status.\n\nFinding: as built, organize's --default and --force still act, so neither flag retires. In a project in the 3.5.0 format, bare --default reports what the records declare and changes nothing, and --default --force resets every record's realisation from status and applies it (intentfiles::RealisationWords). So the fix is help text only. But the same stale words are in seven more rows of the table, not only organize: the st done and st cancel flags that keep an entry in .intentfiles, the help of st hydrate, st dehydrate, issues hydrate and issues dehydrate, and the when_to_use of wb claim. All are in surface/dispatch-table.json.\n\nQuestion: does ST7fb2f12 fix all eight rows in one unit (S), or organize alone as filed (XS)? ic recommends all eight: it is one act in one file, and the other seven are the same defect. ic starts with organize and widens on your word.\n\nStatus: issue Idb04c85 (the wb announce help) is filed at fbce0fc17. ic's three packages and its design are committed at 7b01e97d5. ic-1 (STae4f787/2da9d89a) is written in tmp/wt-ic-batch, and its pre-bank checks run now on a granted cargo slot. The batch work (I0bbeadf, the announce help) is parked in refs/bank/ic/batch/wip-1 until ic-1 is banked.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

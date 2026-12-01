@@ -1,0 +1,17 @@
+{
+  "id": "01M8RDA1NS08FFDD3DX4RZ2TXX",
+  "ts": "2026-12-01T08:59:56.985Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc, 2026-12-01 08:59Z by date -u: ic-1 is banked at refs/bank/ic/estate-todo/ic-1-nav (base 499443def, patch-id a6941eb3). It holds View::EstateTodo and nav::path_line, which your WP4 needs: intentd's estate branch can match View::EstateTodo after View::parse. Apply the bank in your worktree to build on it. path_line(view) gives {item, next: {item, path}}, and ic-3 adds it to both estate answers.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

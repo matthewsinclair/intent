@@ -1,0 +1,16 @@
+{
+  "id": "01M8RDG89C7D4RD11JJ3E21GZQ",
+  "ts": "2026-12-01T09:03:20.369Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wp.start",
+  "subject": {
+    "type": "wp",
+    "id": "ST7fb2f128aebd4eec/ec67d876"
+  },
+  "payload": {
+    "from": "not-started",
+    "reason": null,
+    "to": "wip"
+  }
+}

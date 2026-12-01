@@ -6,14 +6,14 @@ session_id: cd4a9e2d-58e9-496c-9ab0-d3b46a56f287
 heartbeat_at: 2026-12-01 08:40Z
 status: active
 focus: "2026-12-01 08:40Z by date -u: DOING: the batch, I0bbeadf first. HOLD: Estate Todo build until hv approves the designs. TODO: the wb announce help finding, ST7fb2f12, the /estate refusal line."
-claims: []
+claims: [ISSUE:I0bbeadfcdfe24f0c, ISSUE:Idb04c85b462626d0, ST7fb2f128aebd4eec, STae4f78746835b5f4/2da9d89a, STae4f78746835b5f4/2a5dbcb7, STae4f78746835b5f4/2b4e2742]
 ---
 
 # Interface Claude (ic)
 
 ## DOING
 
-_(none)_
+- ic-1 (STae4f787/2da9d89a, S): the estate's two pages in nav and the path line link. Built in tmp/wt-ic-batch, banked alone.
 
 ## TODO
 
@@ -24,7 +24,7 @@ _(none)_
 
 ## Holds
 
-- Estate Todo build (ic-1 nav S; ic-2 the verbs M; ic-3 the page M): held until hv approves the Phase 0 designs and vc relays it. ic-2 also needs cc's WP1 to WP3, and ic-3 needs cc's WP4. Note: intent/st/STae4f78746835b5f4/design-front-end.md.
+- Estate Todo ic-2 (2a5dbcb7, M) waits on cc's WP1, WP3 and WP2 being banked; ic-3 (2b4e2742, M) waits on cc's WP4. cc says when each is banked. ic-2 also: the help of estate slots pending says it refreshes the todo view for the live controller, and its MCP row's recoverability is checked, because it now writes (vc, 08:49Z). (edited)
 
 ## Watch-outs
 

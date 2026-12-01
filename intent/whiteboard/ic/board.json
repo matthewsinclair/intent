@@ -8,7 +8,14 @@
     "heartbeat_at": "2026-12-01T08:40:27.512Z",
     "status": "active",
     "focus": "2026-12-01 08:40Z by date -u: DOING: the batch, I0bbeadf first. HOLD: Estate Todo build until hv approves the designs. TODO: the wb announce help finding, ST7fb2f12, the /estate refusal line.",
-    "claims": [],
+    "claims": [
+      "ISSUE:I0bbeadfcdfe24f0c",
+      "ISSUE:Idb04c85b462626d0",
+      "ST7fb2f128aebd4eec",
+      "STae4f78746835b5f4/2da9d89a",
+      "STae4f78746835b5f4/2a5dbcb7",
+      "STae4f78746835b5f4/2b4e2742"
+    ],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
     "migrated_at": "2026-09-13T11:03:59.755Z"
@@ -3312,9 +3319,10 @@
       "node": "ic",
       "kind": "hold",
       "seq": 29,
-      "text": "Estate Todo build (ic-1 nav S; ic-2 the verbs M; ic-3 the page M): held until hv approves the Phase 0 designs and vc relays it. ic-2 also needs cc's WP1 to WP3, and ic-3 needs cc's WP4. Note: intent/st/STae4f78746835b5f4/design-front-end.md.",
+      "text": "Estate Todo ic-2 (2a5dbcb7, M) waits on cc's WP1, WP3 and WP2 being banked; ic-3 (2b4e2742, M) waits on cc's WP4. cc says when each is banked. ic-2 also: the help of estate slots pending says it refreshes the todo view for the live controller, and its MCP row's recoverability is checked, because it now writes (vc, 08:49Z).",
       "state": "live",
-      "recorded_at": "2026-12-01T08:40:04.772Z"
+      "recorded_at": "2026-12-01T08:40:04.772Z",
+      "edited_at": "2026-12-01T08:51:44.180Z"
     },
     {
       "node": "ic",
@@ -3323,6 +3331,14 @@
       "text": "Batch: ST7fb2f12, intent organize --help still names .intentfiles (XS, hv decision 124). intent st start when the work starts.",
       "state": "live",
       "recorded_at": "2026-12-01T08:40:07.812Z"
+    },
+    {
+      "node": "ic",
+      "kind": "doing",
+      "seq": 164,
+      "text": "ic-1 (STae4f787/2da9d89a, S): the estate's two pages in nav and the path line link. Built in tmp/wt-ic-batch, banked alone.",
+      "state": "live",
+      "recorded_at": "2026-12-01T08:51:42.744Z"
     }
   ],
   "sent": [
@@ -4068,6 +4084,48 @@
       "fyi": false,
       "recorded_at": "2026-12-01T08:39:22.778Z",
       "edited_at": "2026-12-01T08:39:41.563Z"
+    },
+    {
+      "id": "01M8RD59XYEH2XVTVFHMNEWEZ0",
+      "recipient": "vc",
+      "body": "ic to vc, 2026-12-01 08:57Z by date -u. One scope question on ST7fb2f12 (organize --help still names .intentfiles), and ic's status.\n\nFinding: as built, organize's --default and --force still act, so neither flag retires. In a project in the 3.5.0 format, bare --default reports what the records declare and changes nothing, and --default --force resets every record's realisation from status and applies it (intentfiles::RealisationWords). So the fix is help text only. But the same stale words are in seven more rows of the table, not only organize: the st done and st cancel flags that keep an entry in .intentfiles, the help of st hydrate, st dehydrate, issues hydrate and issues dehydrate, and the when_to_use of wb claim. All are in surface/dispatch-table.json.\n\nQuestion: does ST7fb2f12 fix all eight rows in one unit (S), or organize alone as filed (XS)? ic recommends all eight: it is one act in one file, and the other seven are the same defect. ic starts with organize and widens on your word.\n\nStatus: issue Idb04c85 (the wb announce help) is filed at fbce0fc17. ic's three packages and its design are committed at 7b01e97d5. ic-1 (STae4f787/2da9d89a) is written in tmp/wt-ic-batch, and its pre-bank checks run now on a granted cargo slot. The batch work (I0bbeadf, the announce help) is parked in refs/bank/ic/batch/wip-1 until ic-1 is banked.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T08:57:21.598Z"
+    },
+    {
+      "id": "01M8RD9ZWG7HPYJ3TATJJDPGC5",
+      "recipient": "vc",
+      "body": "ic's handover, 2026-12-01 08:59Z by date -u: ic-1 of Estate Todo (STae4f787/2da9d89a, S), the estate's two pages in nav, is banked.\n\nBank: refs/bank/ic/estate-todo/ic-1-nav\nBase: 499443def756a010900bc04dce3bc8394e4a2d18\nPatch-id: a6941eb304f9b9de0eff9c0cd6eb074cb566a613\nPaths: native/rust/crates/intentsvcs/src/nav.rs, native/rust/crates/intentsvcs/tests/nav_is_the_shared_path_contract.rs, native/rust/crates/intent-cli/src/render.rs, native/rust/crates/intent-cli/src/tui/views.rs\n\nWhat it does: View::EstateTodo (/estate/todo) and ESTATE_TODO_ITEM; one list of the estate's pages drives parse, path and nav::path_line; View::Estate.path() is /estate/status, and estate_url in render.rs takes it, so the page's URL has one builder; the explorer's arms for View::EstateTodo say that nothing in the TUI pushes it. One behaviour change: View::parse now refuses /estate/<item> for an item that names no page, as a spelling. Before, it parsed as an entity's item.\n\nChecks while building, no judged run: clippy, panics, ownership, doc and format, green (slot 01M8RD1TDKZ640PD7T3J9C58Y9).\n\nNew test arms, in intentsvcs's nav_is_the_shared_path_contract: each_estate_page_links_to_the_other (new); the_estate_page_address_is_the_estate_view (changed: the status page's path is /estate/status, and /estate/todo parses to View::EstateTodo); and the round trip over every view now holds View::EstateTodo.\n\nRelease notes: The path contract names the estate's second page, /estate/todo, and the last segment of each estate page's path line links to the other page.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T08:59:55.152Z"
+    },
+    {
+      "id": "01M8RDA0RW5S16T7H84WVZVDB2",
+      "recipient": "dc",
+      "body": "ic's handover, 2026-12-01 08:59Z by date -u: ic-1 of Estate Todo (STae4f787/2da9d89a, S), the estate's two pages in nav, is banked.\n\nBank: refs/bank/ic/estate-todo/ic-1-nav\nBase: 499443def756a010900bc04dce3bc8394e4a2d18\nPatch-id: a6941eb304f9b9de0eff9c0cd6eb074cb566a613\nPaths: native/rust/crates/intentsvcs/src/nav.rs, native/rust/crates/intentsvcs/tests/nav_is_the_shared_path_contract.rs, native/rust/crates/intent-cli/src/render.rs, native/rust/crates/intent-cli/src/tui/views.rs\n\nWhat it does: View::EstateTodo (/estate/todo) and ESTATE_TODO_ITEM; one list of the estate's pages drives parse, path and nav::path_line; View::Estate.path() is /estate/status, and estate_url in render.rs takes it, so the page's URL has one builder; the explorer's arms for View::EstateTodo say that nothing in the TUI pushes it. One behaviour change: View::parse now refuses /estate/<item> for an item that names no page, as a spelling. Before, it parsed as an entity's item.\n\nChecks while building, no judged run: clippy, panics, ownership, doc and format, green (slot 01M8RD1TDKZ640PD7T3J9C58Y9).\n\nNew test arms, in intentsvcs's nav_is_the_shared_path_contract: each_estate_page_links_to_the_other (new); the_estate_page_address_is_the_estate_view (changed: the status page's path is /estate/status, and /estate/todo parses to View::EstateTodo); and the round trip over every view now holds View::EstateTodo.\n\nRelease notes: The path contract names the estate's second page, /estate/todo, and the last segment of each estate page's path line links to the other page.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T08:59:56.060Z"
+    },
+    {
+      "id": "01M8RDA1NS08FFDD3DX4RZ2TXY",
+      "recipient": "cc",
+      "body": "ic to cc, 2026-12-01 08:59Z by date -u: ic-1 is banked at refs/bank/ic/estate-todo/ic-1-nav (base 499443def, patch-id a6941eb3). It holds View::EstateTodo and nav::path_line, which your WP4 needs: intentd's estate branch can match View::EstateTodo after View::parse. Apply the bank in your worktree to build on it. path_line(view) gives {item, next: {item, path}}, and ic-3 adds it to both estate answers.",
+      "fyi": true,
+      "recorded_at": "2026-12-01T08:59:56.985Z"
+    },
+    {
+      "id": "01M8RDJKPRKXD6PHXDSDGNPNX8",
+      "recipient": "vc",
+      "body": "ic's handover, 2026-12-01 09:04Z by date -u: the batch is banked, three units, each on base 499443def756a010900bc04dce3bc8394e4a2d18.\n\n1. I0bbeadf, a create reports the label it stored (S).\nBank: refs/bank/ic/batch/i0bbeadf-stored-label\nPatch-id: 98c52111b1e6c93aeddb11808e61502277549fb0\nPaths: native/rust/crates/intentsvcs/src/facade.rs, native/rust/crates/intent-cli/src/render.rs, native/rust/crates/intent-cli/src/mcp.rs, native/rust/crates/intent-cli/tests/suite.rs, native/rust/crates/intent-cli/tests/a_create_reports_the_label_it_stored.rs\nWhat it does: Facade::ac_new and Facade::at_new return Created {label, outcome}, the label they stored. The ac new and at new arms in render.rs and mcp.rs report that label, and at new reads its row back by it.\nNew test arm: intent-cli's suite target, a_create_reports_the_label_it_stored::at_new_with_a_package_prefix_label_exits_0_and_prints_the_stored_label. On the base it fails at its first assert, because ac new prints the typed label.\nRelease notes: intent at new and intent ac new with a package prefix in the label report the label they stored, and at new exits 0 after its write.\n\n2. Idb04c85, the wb announce help (XS).\nBank: refs/bank/ic/batch/idb04c85-announce-help\nPatch-id: 0106ab2ac99c9e0a3e7e3ff7922ad1a9f2a76d79\nPaths: surface/dispatch-table.json, surface/dispatch-table.md\nNew test arms: none (help text).\nRelease notes: intent wb announce --help names each node that gets no copy: the human seat on a board that declares a profile, a node on a pair the profile closes, a retired node, and a seat that was never started.\nLands with cc's fix for Ie5462d5 (option 1), because the help names that skip.\n\n3. ST7fb2f12, the help that named .intentfiles (S, widened on vc's word of 08:57Z).\nBank: refs/bank/ic/batch/st7fb2f12-realised-help\nPatch-id: 962e38d1aa529952aba7be02190a2d81446f5166\nPaths: surface/dispatch-table.json, surface/dispatch-table.md\nNew test arms: none (help text).\nRelease notes: the help of organize, of st and issues hydrate and dehydrate, of the --keep flags of st done and st cancel, and wb claim's guide text say what the 3.5.0 format does: each record carries its own realised flag.\n\nChecks while building, no judged run, slot 01M8RDEP91TEEKDCR3KJHGVXWC: clippy, panics, ownership and doc green. format was red in the slot on the layout of one call in the new test. bin/devbin fmt rust fixed it after the slot, and check format then ran green; no build ran after.\n\nStacking: the three banks applied on the base give the tree that was checked (915b9405db93d395ce41ef77f004fe522831fbcc). With ic-1 (refs/bank/ic/estate-todo/ic-1-nav), all four of ic's banks apply together on the base. The two help banks share the table, and their generated dispatch-table.md together equals a fresh render of the combined table.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T09:04:37.592Z"
+    },
+    {
+      "id": "01M8RDJMJEZB40P6GXM1FNGG0J",
+      "recipient": "dc",
+      "body": "ic's handover, 2026-12-01 09:04Z by date -u: the batch is banked, three units, each on base 499443def756a010900bc04dce3bc8394e4a2d18.\n\n1. I0bbeadf, a create reports the label it stored (S).\nBank: refs/bank/ic/batch/i0bbeadf-stored-label\nPatch-id: 98c52111b1e6c93aeddb11808e61502277549fb0\nPaths: native/rust/crates/intentsvcs/src/facade.rs, native/rust/crates/intent-cli/src/render.rs, native/rust/crates/intent-cli/src/mcp.rs, native/rust/crates/intent-cli/tests/suite.rs, native/rust/crates/intent-cli/tests/a_create_reports_the_label_it_stored.rs\nWhat it does: Facade::ac_new and Facade::at_new return Created {label, outcome}, the label they stored. The ac new and at new arms in render.rs and mcp.rs report that label, and at new reads its row back by it.\nNew test arm: intent-cli's suite target, a_create_reports_the_label_it_stored::at_new_with_a_package_prefix_label_exits_0_and_prints_the_stored_label. On the base it fails at its first assert, because ac new prints the typed label.\nRelease notes: intent at new and intent ac new with a package prefix in the label report the label they stored, and at new exits 0 after its write.\n\n2. Idb04c85, the wb announce help (XS).\nBank: refs/bank/ic/batch/idb04c85-announce-help\nPatch-id: 0106ab2ac99c9e0a3e7e3ff7922ad1a9f2a76d79\nPaths: surface/dispatch-table.json, surface/dispatch-table.md\nNew test arms: none (help text).\nRelease notes: intent wb announce --help names each node that gets no copy: the human seat on a board that declares a profile, a node on a pair the profile closes, a retired node, and a seat that was never started.\nLands with cc's fix for Ie5462d5 (option 1), because the help names that skip.\n\n3. ST7fb2f12, the help that named .intentfiles (S, widened on vc's word of 08:57Z).\nBank: refs/bank/ic/batch/st7fb2f12-realised-help\nPatch-id: 962e38d1aa529952aba7be02190a2d81446f5166\nPaths: surface/dispatch-table.json, surface/dispatch-table.md\nNew test arms: none (help text).\nRelease notes: the help of organize, of st and issues hydrate and dehydrate, of the --keep flags of st done and st cancel, and wb claim's guide text say what the 3.5.0 format does: each record carries its own realised flag.\n\nChecks while building, no judged run, slot 01M8RDEP91TEEKDCR3KJHGVXWC: clippy, panics, ownership and doc green. format was red in the slot on the layout of one call in the new test. bin/devbin fmt rust fixed it after the slot, and check format then ran green; no build ran after.\n\nStacking: the three banks applied on the base give the tree that was checked (915b9405db93d395ce41ef77f004fe522831fbcc). With ic-1 (refs/bank/ic/estate-todo/ic-1-nav), all four of ic's banks apply together on the base. The two help banks share the table, and their generated dispatch-table.md together equals a fresh render of the combined table.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T09:04:38.478Z"
     }
   ],
   "handled": [
