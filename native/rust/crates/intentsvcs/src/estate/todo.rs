@@ -592,3 +592,73 @@ fn store_seen(root: &Path) -> Option<String> {
   };
   Some(format!("{size}@{modified},{wal}"))
 }
+
+/// The view file as intentd serves it at `/estate/todo` (STae4f787, WP
+/// b1805650): the file whole, as the Desk last wrote it, with `written_at`
+/// read from the file's own modified time, and `taken_at`, when it was read.
+///
+/// **NO RECORD OF THE ESTATE CARRIES A CLOCK READING** (D42): the write's time
+/// is the file's, set by the atomic rename that wrote it, as a slot record's
+/// is, and `taken_at` is [`super::taken_at`], the estate's one clock.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ServedView {
+  pub todo: Value,
+  pub taken_at: String,
+}
+
+/// Why the view file cannot be served. Nothing was written in any case.
+#[derive(Debug, Error)]
+pub enum ServeError {
+  #[error("the estate's todo view has not been written yet: there is no file at `{}`", path.display())]
+  Unwritten { path: PathBuf },
+  #[error("`{}` could not be read: {why}", path.display())]
+  Unreadable { path: PathBuf, why: String },
+}
+
+impl Remedy for ServeError {
+  fn remedy(&self) -> String {
+    match self {
+      Self::Unwritten { .. } => "the Desk writes it: run `intent estate todo update` in the session that holds the Desk. Nothing was written.".to_string(),
+      Self::Unreadable { .. } => "the Desk writes the file whole at each update: run `intent estate todo update` in the session that holds the Desk to write it again. Nothing was written.".to_string(),
+    }
+  }
+}
+
+/// The view file under `dirs` as intentd serves it, read and never written.
+///
+/// # Errors
+///
+/// [`ServeError`]: no update has written the file yet, or it does not read
+/// as JSON.
+pub fn served(dirs: &Dirs) -> Result<ServedView, ServeError> {
+  let path = file(dirs);
+  let text = match std::fs::read_to_string(&path) {
+    Ok(text) => text,
+    Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+      return Err(ServeError::Unwritten { path });
+    }
+    Err(e) => {
+      return Err(ServeError::Unreadable {
+        path,
+        why: e.to_string(),
+      });
+    }
+  };
+  let mut todo: Value = match serde_json::from_str(&text) {
+    Ok(todo) => todo,
+    Err(e) => {
+      return Err(ServeError::Unreadable {
+        path,
+        why: format!("not JSON: {e}"),
+      });
+    }
+  };
+  let written_at = super::stamped_at(&path).map_or(Value::Null, Value::String);
+  if let Some(fields) = todo.as_object_mut() {
+    fields.insert("written_at".to_string(), written_at);
+  }
+  Ok(ServedView {
+    todo,
+    taken_at: super::taken_at(),
+  })
+}

@@ -118,3 +118,68 @@ fn the_estate_form_is_answered_unbound_and_no_other_view_is() {
 
   let _ = std::fs::remove_dir_all(&claude);
 }
+
+/// STae4f787 AC-b1805650.1: **intentd answers the estate's todo page unbound,
+/// from the view file the Desk wrote.** Before the first update it answers a
+/// refusal whose remedy names the update; after it, the file whole, with when
+/// it was written and when it was read; and the root it was sent is never
+/// registered.
+#[test]
+fn the_estate_todo_form_is_answered_unbound_from_the_view_file() {
+  let daemon = RunningDaemon::start();
+  let nowhere = PathBuf::from("/nonexistent/estate-todo-root");
+  let ask = || {
+    daemon.ask(Request {
+      root: nowhere.clone(),
+      op: Op::Form {
+        view: "/estate/todo".to_string(),
+      },
+    })
+  };
+
+  match ask() {
+    Response::Error { remedy, .. } => assert!(
+      remedy.contains("intent estate todo update"),
+      "the refusal before the first update does not name the update: {remedy}"
+    ),
+    other => panic!("expected a refusal before the first update, got {other:?}"),
+  }
+
+  let file = intentsvcs::estate::todo::file(&intentsvcs::userstate::Dirs::at_home(daemon.home()));
+  std::fs::create_dir_all(file.parent().expect("the estate directory")).expect("mkdir");
+  std::fs::write(
+    &file,
+    format!(
+      "{{\"schema\": \"{}\", \"written_by\": \"desk-test\", \"projects\": []}}\n",
+      intentsvcs::estate::todo::SCHEMA
+    ),
+  )
+  .expect("write the view file");
+
+  match ask() {
+    Response::EstateTodo { todo, taken_at } => {
+      assert_eq!(todo["schema"], intentsvcs::estate::todo::SCHEMA);
+      assert_eq!(todo["written_by"], "desk-test");
+      assert!(
+        todo["written_at"].is_string(),
+        "the answer does not say when the file was written: {todo:#}"
+      );
+      assert!(
+        !taken_at.is_empty(),
+        "the answer does not say when it was read"
+      );
+    }
+    other => panic!("expected the estate's todo view, got {other:?}"),
+  }
+
+  let Response::Registry { projects } = daemon.ask(Request {
+    root: nowhere.clone(),
+    op: Op::Registry,
+  }) else {
+    panic!("expected a registry listing");
+  };
+  assert!(
+    projects.iter().all(|p| p.root != nowhere),
+    "answering the estate's todo page registered the root it was sent: {projects:?}"
+  );
+}

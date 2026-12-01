@@ -21,3 +21,11 @@ Arm the watch: `intent estate slots watch`. It prints one line per state change 
 - The wearer's own project books its runs through the same queue and is granted by the same judgement, on the record like any other.
 - The desk is released at session end: `intent estate control release`. The record stays, marked released, so the estate reads NO CONTROLLER rather than naming a controller that has gone.
 - It passes to another mediator on hv's word, quoted on the take with `--hv`.
+
+## Keeping the estate's todo view current
+
+The desk keeps the estate's todo view current: one DOING / TODO / DONE view of every Intent project in this host's registry, which `intent estate todo` prints and intentd shows at `/estate/todo`.
+
+- Run `intent estate todo update` when you take the desk and before you release it. While you wear the desk, `intent estate slots pending`, which the prompt hook runs at each prompt, runs the same update, so the view follows your prompts. A failed update is printed there with its remedy.
+- `intent estate todo done <project>:<spec>` writes nothing. It prints the command that closes the record in its own project, whose seats keep their own closes: pass it to that project's mediator.
+- When the view names an Intent project that the registry lacks, run the command it prints, which adds that project to the registry.

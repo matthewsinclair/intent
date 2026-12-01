@@ -1209,7 +1209,7 @@ fn read_strict(dirs: &Dirs) -> Slots {
 }
 
 /// A request directory that will not parse, as a verb's refusal.
-fn unreadable_request(u: Unreadable) -> SlotError {
+pub(crate) fn unreadable_request(u: Unreadable) -> SlotError {
   SlotError::Unreadable {
     path: PathBuf::from(u.path),
     why: u.why,

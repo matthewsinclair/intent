@@ -330,3 +330,56 @@ fn update_is_the_desks_alone_and_reads_again_only_the_stores_that_moved() {
     "an update after one store moved did not read that store alone"
   );
 }
+
+/// The session that the scrubbed Claude Code session fixture records.
+const FIXTURE_SESSION: &str = "00000000-0000-4000-8000-000000000000";
+
+/// A Claude Code directory under `base` holding the scrubbed session fixture,
+/// read where it lives rather than copied into this file.
+fn claude_dir(base: &Path) -> PathBuf {
+  let claude = base.join("claude");
+  std::fs::create_dir_all(claude.join("sessions")).expect("the sessions directory");
+  let fixture = Path::new(env!("CARGO_MANIFEST_DIR"))
+    .join("tests/fixtures/estate/claude-session-2.1.310-macos.json");
+  std::fs::copy(&fixture, claude.join("sessions/12345.json")).expect("the session fixture");
+  claude
+}
+
+/// AC-bdd64f8e.2: `slots pending`, which the prompt hook runs at every
+/// prompt, runs the estate's todo update for the session that holds the Desk,
+/// and for no other session.
+#[test]
+fn slots_pending_runs_the_update_for_the_desk_alone() {
+  let estate = Estate::new();
+  let alpha = estate.project("alpha");
+  facade(&alpha).st_new("work in hand").expect("a thread");
+  estate.register(&[alpha.as_path()]);
+  let state = tempfile::tempdir().expect("tempdir");
+  let dirs = dirs(state.path());
+  let claude = claude_dir(state.path());
+  let desk = slots::caller(&claude, FIXTURE_SESSION, None).expect("the fixture's session reads");
+  slots::control_take(&dirs, &claude, &desk, None).expect("the desk is taken");
+
+  let registry =
+    || -> Result<PathBuf, intentsvcs::userstate::UserStateError> { Ok(estate.registry.clone()) };
+  let other = intentsvcs::estate::slots_pending(&dirs, &claude, registry, "s-other");
+  assert!(
+    other.asks.is_none() && other.todo.is_none(),
+    "pending ran the Desk's work for a session that is not the Desk"
+  );
+  assert!(
+    !todo::file(&dirs).exists(),
+    "pending wrote the view for a session that is not the Desk"
+  );
+
+  let wearer = intentsvcs::estate::slots_pending(&dirs, &claude, registry, FIXTURE_SESSION);
+  assert!(
+    matches!(wearer.todo, Some(Ok(_))),
+    "pending did not update the view for the Desk: {:?}",
+    wearer.todo
+  );
+  assert!(
+    todo::file(&dirs).exists(),
+    "the Desk's pending wrote no view file"
+  );
+}

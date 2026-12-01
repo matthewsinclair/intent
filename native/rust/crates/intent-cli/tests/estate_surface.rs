@@ -1408,6 +1408,36 @@ fn pending_names_the_waiting_ask_to_the_controller_and_nothing_to_others() {
   );
 }
 
+/// STae4f787 (WP bdd64f8e), through the binary: the prompt hook drops stderr,
+/// so a request file the Desk could not read is said on stdout with its
+/// remedy, and a session that is not the Desk is told nothing.
+#[test]
+fn an_unreadable_request_is_said_to_the_desk_on_stdout_with_its_remedy() {
+  let host = Host::new();
+  desk_with_asks(&host, &["a judge"]);
+  let ask = host
+    .home
+    .join(".local/state/intent/estate/slots/requests/planted/ask.json");
+  std::fs::create_dir_all(ask.parent().expect("the request's dir"))
+    .expect("mkdir the request's dir");
+  std::fs::write(&ask, "not json").expect("plant a broken ask");
+
+  let to_ctl = ok_out(&slot(&host, "s-ctl", &["slots", "pending"]));
+  assert!(
+    to_ctl.lines().any(|l| l.starts_with("intent estate: `")
+      && l.contains("planted/ask.json` could not be read: not JSON")),
+    "{to_ctl}"
+  );
+  assert!(
+    to_ctl
+      .lines()
+      .any(|l| l.starts_with("  remedy: check the file")),
+    "{to_ctl}"
+  );
+  let to_other = ok_out(&slot(&host, "s-other", &["slots", "pending"]));
+  assert!(to_other.is_empty(), "{to_other}");
+}
+
 /// ST0086 AT-04.5
 ///
 /// AC-04.5 through the binary: `estate init` renders a coordinator's working

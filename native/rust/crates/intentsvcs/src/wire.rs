@@ -504,6 +504,17 @@ pub enum Response {
   /// which `Eq` cannot carry. So the value travels as the JSON its owner
   /// produced.
   EstateStatus { status: serde_json::Value },
+  /// The estate's todo view as the Desk last wrote it (STae4f787, WP
+  /// b1805650), from [`Response::estate_todo`]: `todo` is the view file whole,
+  /// with its `written_at`, and `taken_at` is when intentd read it.
+  ///
+  /// **ONE VALUE, FOR [`Response::EstateStatus`]'s REASON**: the schema
+  /// (`crate::estate::todo::SCHEMA`) is its owner's, and the file travels as
+  /// the JSON its writer produced.
+  EstateTodo {
+    todo: serde_json::Value,
+    taken_at: String,
+  },
   /// This connection is now a feed (`AC-08.6`).
   ///
   /// **THE SUBSCRIPTION IS ACKNOWLEDGED BEFORE ANY EVENT ARRIVES, AND THE
@@ -568,6 +579,22 @@ impl Response {
         format!("the estate could not be serialised: {cause}"),
         "this is a fault in this build rather than in the estate. Run `intent estate status` to read it in your own process.",
       ),
+      Err(refusal) => Response::error(refusal.to_string(), refusal.remedy()),
+    }
+  }
+
+  /// The estate's todo view as the Desk last wrote it, or why it cannot be
+  /// served with its remedy: before the first update, that the Desk runs
+  /// `intent estate todo update`.
+  pub fn estate_todo(
+    read: Result<crate::estate::todo::ServedView, crate::estate::EstateError>,
+  ) -> Response {
+    use crate::remedy::Remedy;
+    match read {
+      Ok(view) => Response::EstateTodo {
+        todo: view.todo,
+        taken_at: view.taken_at,
+      },
       Err(refusal) => Response::error(refusal.to_string(), refusal.remedy()),
     }
   }

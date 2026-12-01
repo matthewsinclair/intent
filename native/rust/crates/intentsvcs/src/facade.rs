@@ -10969,6 +10969,21 @@ impl Facade {
     Ok(crate::estate::host_statusline_report(text)?)
   }
 
+  /// The estate's todo view (STae4f787), read now from this host's project
+  /// registry. It writes nothing.
+  pub fn estate_todo(&self) -> Result<crate::estate::todo::EstateTodo, FacadeError> {
+    Ok(crate::estate::host_todo()?)
+  }
+
+  /// Writes the estate's todo view for the session `session_id`, which must
+  /// hold the Desk.
+  pub fn estate_todo_update(
+    &self,
+    session_id: &str,
+  ) -> Result<crate::estate::todo::Updated, FacadeError> {
+    Ok(crate::estate::host_todo_update(session_id)?)
+  }
+
   pub fn boards(&self) -> Result<Vec<Board>, FacadeError> {
     self.store.hydrate_boards().map_err(FacadeError::Store)
   }

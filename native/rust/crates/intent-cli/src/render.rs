@@ -12092,7 +12092,8 @@ fn slots_watch() -> Result<(), Failure> {
 /// ruling, 2026-10-26): one read of the controller's record, the requests only
 /// when this session holds control, no lock and no daemon. A read that fails
 /// is one `error:` line on stderr and exit 0, so nothing is put into a prompt
-/// and nothing is blocked.
+/// and nothing is blocked. For the Desk alone, a slot file it could not read
+/// is said on stdout with its remedy, because the hook drops stderr.
 fn slots_pending() -> Result<(), Failure> {
   let Some(session) = pickup_session(None) else {
     return Ok(());
@@ -12104,12 +12105,36 @@ fn slots_pending() -> Result<(), Failure> {
       return Ok(());
     }
   };
-  let mut unreadable = Vec::new();
-  let asks = intentsvcs::estate::slots::pending(&dirs, &session, &mut unreadable);
-  if let Some(u) = unreadable.first() {
-    eprintln!("error: {} could not be read: {}", u.path, u.why);
+  // The asks, and for the Desk the estate's todo update (STae4f787): the
+  // composition is the library's, and this arm renders what it answered. The
+  // registry is resolved inside the update, so a failure there is printed
+  // below with the asks, never instead of them.
+  let pending = intentsvcs::estate::slots_pending(
+    &dirs,
+    &claude,
+    intentsvcs::userstate::project_registry,
+    &session,
+  );
+  // **ON STDOUT, WHICH THE PROMPT HOOK GIVES THE DESK**: the hook drops
+  // stderr, so a slot file the Desk could not read, or a failed update, said
+  // there would reach nobody. A session that is not the Desk, or that cannot
+  // tell because the controller record will not parse, keeps one `error:`
+  // line on stderr, so nothing is put into its prompt (vc's ruling,
+  // 2026-10-26).
+  if pending.asks.is_some() {
+    for e in &pending.unreadable {
+      println!("intent estate: {e}\n  remedy: {}", e.remedy());
+    }
+  } else if let Some(e) = pending.unreadable.first() {
+    eprintln!("error: {e}");
   }
-  let Some(asks) = asks.filter(|asks| !asks.is_empty()) else {
+  if let Some(Err(e)) = &pending.todo {
+    println!(
+      "intent estate: the estate's todo view was not updated: {e}\n  remedy: {}",
+      e.remedy()
+    );
+  }
+  let Some(asks) = pending.asks.filter(|asks| !asks.is_empty()) else {
     return Ok(());
   };
   let names = slot_names(&claude);

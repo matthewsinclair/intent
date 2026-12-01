@@ -938,6 +938,26 @@ async fn dispatch(registry: &Registry, bound: &mut Option<PathBuf>, line: &[u8])
     );
   }
 
+  // **THE ESTATE'S TODO PAGE IS ANSWERED UNBOUND TOO, FROM THE FILE THE DESK
+  // WROTE** (STae4f787, WP b1805650). Like the status it is the host's and no
+  // project's, so no store is opened: the answer is one file read, and the
+  // page reads it again on its own interval, as it reads the status.
+  let estate_todo_form = matches!(
+    &request.op,
+    Op::Form { view } if matches!(intentsvcs::nav::View::parse(view), Some(intentsvcs::nav::View::EstateTodo))
+  );
+  if estate_todo_form {
+    return Served::Reply(
+      match tokio::task::spawn_blocking(intentsvcs::estate::host_todo_served).await {
+        Ok(read) => Response::estate_todo(read),
+        Err(cause) => Response::error(
+          format!("the estate's todo view read did not finish: {cause}"),
+          "this is a fault in intentd rather than in the estate. Run `intent estate todo` to read the view in your own process.",
+        ),
+      },
+    );
+  }
+
   // **THE BINDING IS CHECKED BEFORE ANYTHING IS OPENED.** Canonicalising is a
   // pure question about a path; opening starts a store thread and registers a
   // project. Asking for the handle first and comparing afterwards would refuse

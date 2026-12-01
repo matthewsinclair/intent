@@ -115,6 +115,15 @@ pub enum EstateError {
   Slot(#[from] slots::SlotError),
   #[error(transparent)]
   Coordinator(#[from] coordinator::InitError),
+  /// The project registry the estate's todo view reads (STae4f787).
+  #[error(transparent)]
+  Registry(#[from] crate::projects::ProjectsError),
+  #[error(transparent)]
+  TodoUpdate(#[from] todo::UpdateError),
+  #[error(transparent)]
+  TodoDone(#[from] todo::DoneError),
+  #[error(transparent)]
+  TodoServe(#[from] todo::ServeError),
 }
 
 impl crate::remedy::Remedy for EstateError {
@@ -132,6 +141,10 @@ impl crate::remedy::Remedy for EstateError {
       Self::UnreadableKept { .. } => "intentd starts holding no endpoint reading, as a daemon that never kept one does, and its next read writes the file whole again. Nothing was removed.".to_string(),
       Self::Slot(e) => e.remedy(),
       Self::Coordinator(e) => e.remedy(),
+      Self::Registry(e) => e.remedy(),
+      Self::TodoUpdate(e) => e.remedy(),
+      Self::TodoDone(e) => e.remedy(),
+      Self::TodoServe(e) => e.remedy(),
       Self::NoSessionsDir { configured, .. } => slots::no_sessions_dir_remedy(*configured),
       Self::NoLiveness { .. } => "prune must read which processes are running (`/bin/ps` on macOS, `/proc` on Linux) to tell a gone session from a live one, so nothing was removed. Run `intent estate status` to see what `ps` reported.".to_string(),
     }
@@ -1014,6 +1027,106 @@ pub fn host_census_unwatch(class: &str) -> Result<bool, EstateError> {
 /// place they resolve, so the CLI and the facade cannot write two estates.
 pub fn host_slot_dirs() -> Result<(Dirs, PathBuf), EstateError> {
   Ok((crate::userstate::dirs()?, crate::userstate::claude_dir()?))
+}
+
+/// The estate's todo view on this host, read now from its project registry
+/// (STae4f787, [`todo::read`]). It writes nothing.
+pub fn host_todo() -> Result<todo::EstateTodo, EstateError> {
+  Ok(todo::read(&crate::userstate::project_registry()?)?)
+}
+
+/// `estate todo update` on this host for the session `session_id`, read as
+/// the slot verbs read their caller, so only the Desk writes ([`todo::update`]).
+pub fn host_todo_update(session_id: &str) -> Result<todo::Updated, EstateError> {
+  let (dirs, claude) = host_slot_dirs()?;
+  let caller = slots::caller(&claude, session_id, None)?;
+  Ok(todo::update(
+    &dirs,
+    &caller,
+    &crate::userstate::project_registry()?,
+  )?)
+}
+
+/// `estate todo done <project>:<spec>` on this host ([`todo::done`]): the
+/// command that closes the record in its own project. It writes nothing.
+pub fn host_todo_done(project: &str, spec: &str) -> Result<todo::DoneThere, EstateError> {
+  Ok(todo::done(
+    &crate::userstate::project_registry()?,
+    project,
+    spec,
+  )?)
+}
+
+/// The view file this host's Desk last wrote, as intentd serves it at
+/// `/estate/todo` ([`todo::served`]).
+pub fn host_todo_served() -> Result<todo::ServedView, EstateError> {
+  Ok(todo::served(&crate::userstate::dirs()?)?)
+}
+
+/// What `intent estate slots pending` answers (STae4f787, WP bdd64f8e): the
+/// asks waiting for the Desk, and the estate's todo view brought up to date.
+#[derive(Debug)]
+pub struct SlotsPending {
+  /// The asks waiting for the Desk, oldest first. `None` when the session
+  /// does not hold it, and then nothing else was read or written.
+  pub asks: Option<Vec<slots::Request>>,
+  /// Each slot file that would not parse, as the refusal a slot verb gives for
+  /// it, so its words and its remedy are the slots' own.
+  pub unreadable: Vec<slots::SlotError>,
+  /// The Desk's update of the estate's todo view: `None` for any other
+  /// session, else what it wrote or why it wrote nothing.
+  pub todo: Option<Result<todo::Updated, EstateError>>,
+}
+
+/// `slots pending`, then, for the session that holds the Desk, the estate's
+/// todo update.
+///
+/// **ONE FUNCTION, SO THE PROMPT HOOK'S TEXT DOES NOT CHANGE** (vc, 2026-12-01,
+/// on hv's approval of the hook's run). The hook already runs `intent estate
+/// slots pending` at every prompt, and brew's binary answers it as it always
+/// has, so the update reaches the Desk's prompts with the release that carries
+/// it and breaks nothing before. The update is [`todo::update`] itself, so
+/// there is no second path to the view file, and it runs only where
+/// [`slots::pending`] found the Desk, so every other session still pays one
+/// small read.
+///
+/// **THE REGISTRY IS RESOLVED INSIDE THE UPDATE** (vc, 2026-12-01): `registry`
+/// is asked only for the Desk, and a failure to resolve it is the update's
+/// failure, in [`SlotsPending::todo`], so the asks are still answered and the
+/// failure reaches the Desk with them.
+pub fn slots_pending(
+  dirs: &Dirs,
+  claude_dir: &Path,
+  registry: impl FnOnce() -> Result<PathBuf, crate::userstate::UserStateError>,
+  session_id: &str,
+) -> SlotsPending {
+  let mut unreadable = Vec::new();
+  let asks = slots::pending(dirs, session_id, &mut unreadable);
+  let todo = asks
+    .is_some()
+    .then(|| -> Result<todo::Updated, EstateError> {
+      let caller = slots::caller(claude_dir, session_id, None)?;
+      Ok(todo::update(dirs, &caller, &registry()?)?)
+    });
+  SlotsPending {
+    asks,
+    unreadable: unreadable
+      .into_iter()
+      .map(slots::unreadable_request)
+      .collect(),
+    todo,
+  }
+}
+
+/// [`slots_pending`] on this host's own directories and project registry.
+pub fn host_slots_pending(session_id: &str) -> Result<SlotsPending, EstateError> {
+  let (dirs, claude) = host_slot_dirs()?;
+  Ok(slots_pending(
+    &dirs,
+    &claude,
+    crate::userstate::project_registry,
+    session_id,
+  ))
 }
 
 /// [`coordinator::init`] from the running install's templates (ST0086
