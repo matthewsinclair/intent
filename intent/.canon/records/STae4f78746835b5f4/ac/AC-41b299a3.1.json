@@ -1,0 +1,8 @@
+{
+  "id": "AC-41b299a3.1",
+  "text": "intent estate todo list shows each registered project in the registry's order, with its DOING and TODO items as intent todo --json gives them and its done_count, and writes nothing.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

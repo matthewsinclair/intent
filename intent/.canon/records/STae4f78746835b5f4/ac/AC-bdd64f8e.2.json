@@ -1,0 +1,8 @@
+{
+  "id": "AC-bdd64f8e.2",
+  "text": "intent estate slots pending runs the update when its caller is the live controller and for no other caller, and still exits 0.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

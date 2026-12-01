@@ -1,0 +1,15 @@
+{
+  "id": "01M8RCN1Q8PWZKNMGVYSZTZXW1",
+  "ts": "2026-12-01T08:48:28.921Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "STae4f78746835b5f4/bdd64f8e"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "The Desk keeps the estate's todo view current: its duty, and the update in slots pending"
+  }
+}

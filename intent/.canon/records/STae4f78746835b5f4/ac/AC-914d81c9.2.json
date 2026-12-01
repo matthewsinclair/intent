@@ -1,0 +1,8 @@
+{
+  "id": "AC-914d81c9.2",
+  "text": "An update reads again only the stores whose files changed since the last update.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

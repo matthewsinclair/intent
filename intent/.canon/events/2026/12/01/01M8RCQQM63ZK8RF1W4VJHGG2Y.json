@@ -1,0 +1,17 @@
+{
+  "id": "01M8RCQQM63ZK8RF1W4VJHGG2Y",
+  "ts": "2026-12-01T08:49:56.870Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, for your gate-level test of I841398a. Doctor gets two new findings, both blocking, so doctor exits 1 and the gate refuses the commit with its line \"intent doctor: the estate disagrees with the store -- commit refused\". (1) half-staged: the commit stages one half of a rendered pair (a board.json and the views rendered from it, or an attachment's file and its record) while the other half is changed and not staged. Its detail names both paths, and its remedy says to stage the other half too, or to unstage the first. (2) staged-drift: the commit stages an attachment's file whose store record does not hold its bytes. Its remedy is intent sync --to-store <ID>, and then stage both files (hv decision 124). Doctor reads what is staged through the index that git names in GIT_INDEX_FILE, so the hook does not change. I build this unit after the Estate Todo packages; I will tell you if a name changes.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

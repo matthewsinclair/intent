@@ -1,0 +1,10 @@
+{
+  "id": "b1805650",
+  "origin": "01M8RCN0EJSXZC4QKXVGHW0KR6",
+  "title": "intentd answers /estate/todo from the estate's view file",
+  "scope": "S",
+  "status": "not-started",
+  "objective": "intentd answers the form of `/estate/todo` unbound, with no store opened, as it answers `/estate/status`. The answer is `{result: estate_todo, todo: <estate/todo.json whole>, taken_at}`, and ic adds `path_line`. Before the first update it answers a refusal whose remedy says that the Desk runs `intent estate todo update`.",
+  "body": "",
+  "preamble": ""
+}

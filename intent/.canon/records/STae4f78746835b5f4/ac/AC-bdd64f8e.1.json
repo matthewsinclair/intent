@@ -1,0 +1,8 @@
+{
+  "id": "AC-bdd64f8e.1",
+  "text": "The Desk's duty to keep the estate's todo view current is written once, in lib/templates/estate/_DUTIES.md, and a desk wearer's pickup carries it.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

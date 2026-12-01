@@ -1,0 +1,10 @@
+{
+  "id": "b5e5f443",
+  "origin": "01M8RCMXWZJRVDF14EX4ZY74JE",
+  "title": "estate todo done: it writes nothing and prints the command to run in the project",
+  "scope": "XS",
+  "status": "not-started",
+  "objective": "`intent estate todo done <project>:<spec>` writes nothing (hv decision 124). It resolves `<project>` through `projects::resolve`, reads `<spec>` there read-only to confirm that it names a thread or a work package, and gives the command to run in that project. With `--flush` or `--prune` it gives that command for each project whose `done_count` is not zero. ic's verb prints what this returns.",
+  "body": "",
+  "preamble": ""
+}

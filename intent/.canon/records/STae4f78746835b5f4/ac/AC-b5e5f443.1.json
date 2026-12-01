@@ -1,0 +1,8 @@
+{
+  "id": "AC-b5e5f443.1",
+  "text": "intent estate todo done <project>:<spec> writes nothing and gives the command to run in that project, and a spec that names nothing there is refused with its remedy.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

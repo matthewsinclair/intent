@@ -1,0 +1,8 @@
+{
+  "id": "AC-914d81c9.1",
+  "text": "intent estate todo update writes the view to estate/todo.json with written_by and written_at when its caller is the live controller, and refuses with nothing written when it is not.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

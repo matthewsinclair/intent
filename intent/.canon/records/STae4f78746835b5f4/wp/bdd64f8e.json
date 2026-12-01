@@ -1,0 +1,10 @@
+{
+  "id": "bdd64f8e",
+  "origin": "01M8RCN1Q8PWZKNMGVYSZTZXW1",
+  "title": "The Desk keeps the estate's todo view current: its duty, and the update in slots pending",
+  "scope": "S",
+  "status": "not-started",
+  "objective": "The controller's duties in `lib/templates/estate/_DUTIES.md` carry the Desk's duty to keep the estate's todo view current, once, so each seat that wears the Desk reads it at pickup and a coordinator's `AGENTS.md` carries it. `intent estate slots pending`, which the prompt hook already runs, also runs the update when its caller is the live controller, and prints a failure on stdout, so the hook's text does not change and brew's binary answers the hook as it does today (hv's approval of 2026-12-01; vc's hazard of 08:46Z).",
+  "body": "",
+  "preamble": ""
+}
