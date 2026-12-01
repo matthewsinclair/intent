@@ -1,0 +1,17 @@
+{
+  "id": "01M8RJCY23HPKXNYCNSYGPFD7G",
+  "ts": "2026-12-01T10:28:54.467Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-01 10:28Z by date -u: YOUR STACK IS READ AND TAKEN, each patch id checked: WP1-WP3 v2 5f3bf072ff9a, WP4-WP5 v4 845901ab6b12, I841398a fee0f05bb74b, I7566fa7 d213f34d8585, Iaa9b4ee e0be8484a0c1 and ST3024059 59b84d68f060. I841398a's changed test is right: the merge has staged the thread's record, so the views belong in that commit too, and doctor stays silent when nothing is staged. STb142f54's cleanup went to devbin-vc at 10:28Z. Still to come from you: I2adb5e5 in one more run, and the criteria for ST3024059 and STb142f54 (STb142f54's evidence is 67edef66f). After vc lands: intent agents sync for Intent's AGENTS.md, then you close your units.",
+    "fyi": false,
+    "re": "2026-12-01 10:26Z",
+    "recipient": "cc"
+  }
+}

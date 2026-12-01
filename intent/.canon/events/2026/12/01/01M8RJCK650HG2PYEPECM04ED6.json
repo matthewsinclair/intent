@@ -1,0 +1,16 @@
+{
+  "id": "01M8RJCK650HG2PYEPECM04ED6",
+  "ts": "2026-12-01T10:28:43.334Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 72,
+    "text": "The 3.6.0 batch, for dc's final booking; GO at 09:47Z. Banked and taken: dc's critic-followup/v1 (865b2726; I3140d68 and I7e52f0e close when it lands); ic's I0bbeadf (98c52111), Idb04c85 (0106ab2a), ST7fb2f12 (962e38d1) and the I5967805 page line (c64bf3423c63, in ic's run 3; I5967805 closes when it lands); cc's stack on WP4-WP5 v4 (handover 10:25Z, one run green over tree bca42548), each unit on d21d21e2 alone: I841398a (refs/bank/cc/i841398a/v1, fee0f05bb74b), I7566fa7 (refs/bank/cc/i7566fa7/v1, d213f34d8585), Iaa9b4ee (refs/bank/cc/iaa9b4ee/v1, e0be8484a0c1) and ST3024059 (refs/bank/cc/st3024059/v1, 59b84d68f060). STb142f54 has no code: its route is in package d613a7a2 (67edef66f), and its one-time cleanup per machine went to devbin-vc at 10:28Z. To build: cc's I2adb5e5 in one more run; dc's gate test for I841398a (slot 01M8RJADA07Z70Z0RZ44EH9NE4). ST3024059 and STb142f54 need cc's criteria. After the landing: intent agents sync for AGENTS.md (ST3024059), and vc tells laksa-vc that I7566fa7's hook is on main."
+  }
+}
