@@ -3,10 +3,10 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: cd4a9e2d-58e9-496c-9ab0-d3b46a56f287
-heartbeat_at: 2026-12-01 14:20Z
+heartbeat_at: 2026-12-01 15:40Z
 status: active
-focus: "2026-12-01 14:20Z by date -u: BOUNCED by vc at 14:20Z. HOLD 30: no commit to main until vc's LANDED message. Then: close packages 2da9d89a, 2a5dbcb7 and 2b4e2742; AC-ec67d876.1 and ST7fb2f12; issues I0bbeadf and Idb04c85; remove tmp/wt-ic-batch by the fold checks. No push."
-claims: [ISSUE:I0bbeadfcdfe24f0c, ISSUE:Idb04c85b462626d0, ST7fb2f128aebd4eec, STae4f78746835b5f4/2da9d89a, STae4f78746835b5f4/2a5dbcb7, STae4f78746835b5f4/2b4e2742]
+focus: "2026-12-01 15:40Z by date -u: 3.6.0 is released (9d8335482), and ic has nothing left in it. No new work until hv or vc gives it."
+claims: []
 ---
 
 # Interface Claude (ic)
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- ic's banks wait for dc's re-booking: ic-1 nav, I0bbeadf and Idb04c85 (handover 09:04Z); the I5967805 page line, ic-2 v2 and ic-3 v2 (re-bank handover 11:17Z, run 4 green, the eight reds passed by name); ic's I542bd9c discover help (10:43Z); and ST7fb2f12 v2 (11:17Z). Held until dc's END is green and vc lands the stack. (edited)
+_(none)_
 
 ## Watch-outs
 
