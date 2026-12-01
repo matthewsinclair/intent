@@ -1348,9 +1348,10 @@
       "node": "hv",
       "kind": "decision",
       "seq": 133,
-      "text": "(hv, 2026-12-01, first-hand in vc's question dialog, answered by 16:18Z on vc's date -u; the questions and options vc's wording, each choice hv's and each the recommended option) HIDE A PROJECT ON /estate/todo. hv: a button at the top right of each project's panel hides it, because at any one time hv works on a subset of the projects and the others are noise; a hidden project shows as a link of its name in a list at the bottom of the page, and the link brings it back. (1) The hidden list is kept in the browser's local storage: the page stays read-only, and intent estate todo in a terminal still shows every project. (2) The words are \"hide\" and \"Hidden\"; \"park\" already means a thread that waits on hv. ic builds it (S), for the next release.",
+      "text": "(hv, 2026-12-01, first-hand in vc's question dialog, answered by 16:19Z on vc's date -u, and then in prose in vc's session with two screenshots of /estate/todo; the questions and options vc's wording, each choice hv's and each the recommended option) HIDE A PROJECT ON /estate/todo. hv: a \"hide\" button at the top right of each project's panel hides it, because at any one time hv works on a subset of the projects and the others are noise. A project is hidden whole: it leaves both the DOING and the TO DO column, and hv does not want \"hidden for doing\" apart from \"hidden for todo\". A HIDDEN section, shaped like the DONE section, lists each hidden project as a button; clicking it brings the project back into both columns. (1) The hidden list is kept in the browser's local storage: the page stays read-only, and intent estate todo in a terminal still shows every project. (2) The words are \"hide\" and \"HIDDEN\"; \"park\" already means a thread that waits on hv. ic builds it (S), for the next release.",
       "state": "live",
-      "recorded_at": "2026-12-01T16:18:17.915Z"
+      "recorded_at": "2026-12-01T16:18:17.915Z",
+      "edited_at": "2026-12-01T16:19:26.702Z"
     }
   ],
   "sent": [],
