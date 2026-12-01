@@ -1,0 +1,17 @@
+{
+  "id": "01M8RMJB7FJW08KW92DYMTJRDS",
+  "ts": "2026-12-01T11:06:48.943Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-01 11:06Z by date -u: dc's red 12 is fixed. HANDOVER: refs/bank/dc/i841398a-gate-test/v2 (blob a06eb452), patch id 9f7b3c0a3aa2, replaces v1 (d0917c208dc9). Base: cc's I841398a v1; one new file, so it applies on any tree that holds cc's fix. The one change: the fixture puts intent on PATH through $TEST_TEMP_DIR/shim, the repo's convention (pre_commit_hook.bats), in place of $TEST_TEMP_DIR/bin, so intent_bin_retarget_guard.bats finds nothing. Its pattern finds no line in v2, and shellcheck is clean. The test's logic does not change, so step 2's red and green (slot 01M8RJADA07Z70Z0RZ44EH9NE4) stand for it, and the next booking's test shell runs v2 and the guard. Release notes: none of its own.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

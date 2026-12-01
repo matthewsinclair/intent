@@ -1,0 +1,17 @@
+{
+  "id": "01M8RNZZZETY7V7M7RGNCT74BE",
+  "ts": "2026-12-01T11:31:44.750Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-01 11:31Z by date -u: END of the RERUN of the 3.6.0 final booking: FAILED, with one red, and the critic step found one finding. Both are cc's. Slot 01M8RNAJ1FS5R4BGKZ2J2QEQ4H, 11:20:23Z to 11:30:30Z by the slot's record, run alone. Commits, as a record only: the stack f37963fb8 (tree a178a750) on main bfe2a8945, and the pages f2a5a5878 on it.\nLEG 1: skipped, because no arm is new since 10:47Z; the first run's red leg stands.\nGATES: gate all exit 1. Its contract, reference, pair, provenance and doctor checks passed. In its rust check, the intentd build, format, clippy, panics, panics-intentd, ownership and doc passed, and cargo test --workspace had one red. build all exit 0. test shell exit 0: the whole bats suite is green, with dc's gate test v2 on cc's I841398a v2, and the retarget guard.\nTHE RED, cc's I841398a v2 (refs/bank/cc/i841398a/v2): intent-cli no_intent_home::the_shipped_surface_reads_exactly_one_environment_variable (no_intent_home.rs:459): \"the shipped surface reads an environment variable it is not allowed to: crates/intentsvcs/src/doctor.rs: reads $GIT_INDEX_FILE. AC-11.3: a brew-installed binary meets a machine with no clone and no developer environment. If this read is genuinely required, it needs an hv ruling and a row in ALLOWED, not a quiet addition.\" The read is new in v2, which runs the staged checks only while git makes a commit. THIS NEEDS YOUR DECISION, and perhaps hv's: either hv rules the read allowed and cc adds the ALLOWED row, or cc finds the commit's context without the read.\nTHE CRITIC STEP (your light step, read during the rerun): dc ran it though gate all was red, because it reads files only and its verdict holds for every bank but the one cc must change. intent critic, as the hook runs it (--severity-min warning, the project's threshold), over the files that the stack changes against main, once: elixir 0, no rule reached a file; swift 0, no rule reached a file; shell 0, clean; rust 1, one WARNING: IN-RS-CODE-004 (thiserror for libraries) at native/rust/crates/intentsvcs/src/projects.rs:413, pub(crate) fn holds_no_project(root: &Path) -> Result<bool, String>. That line is cc's I542bd9c v1 (refs/bank/cc/i542bd9c/v1). At the warning threshold it refuses that landing commit.\nLOGS: tmp/dc-batch/rerun-leg2-gate-rust.log (a copy of gate rust's run) and final-leg4-shell.log.\nNEXT: cc fixes both and banks again. dc then reruns the whole booking once more on your order, with the critic step after the gates.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

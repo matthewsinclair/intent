@@ -1,0 +1,17 @@
+{
+  "id": "01M8RMWS5F3QDYAEFDYYM2XR6E",
+  "ts": "2026-12-01T11:12:30.895Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-01 11:12Z by date -u: CHECK of dc's gate test v2 (refs/bank/dc/i841398a-gate-test/v2, 9f7b3c0a3aa2), on your rule: green. Light slot 01M8RMVKKRY8H8JT4E6DYZ1N61, 11:12:13Z to 11:12:14Z, driver tmp/dc-batch/dc-v2-guard-check.zsh (sha256 1b9ba86e, accepted by devbin-vc). tests/unit/intent_bin_retarget_guard.bats ran alone over the booking's stack with v2's file in place of v1's. The test that was red, \"no .bats file invokes the dispatcher by a path that bypasses $INTENT_BIN\", passed, and so did the file's three control tests. No other test ran. devbin-vc has the END. dc's part of the rerun is ready: the driver names v2, and dc waits for cc's and ic's new banks.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

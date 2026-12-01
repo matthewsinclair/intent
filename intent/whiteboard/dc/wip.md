@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 02df109b-d245-4b38-ac73-88ba753f7c58
-heartbeat_at: 2026-12-01 10:43Z
+heartbeat_at: 2026-12-01 11:55Z
 status: active
-focus: "2026-12-01 10:43Z by date -u: HOLD the final booking until cc's I542bd9c and root remedy v2 are in (hv decision 126); its driver is written. TODO: the booking on vc's order."
+focus: "2026-12-01 11:55Z by date -u: HELD by fold order 27: no runs and no new work until vc's bounce. TODO: the final booking's second rerun, in the same order, once cc's I841398a v3 and I542bd9c v2 are in (item 93)."
 claims: [ISSUE:I3140d6873336e73f, ISSUE:I7e52f0e4eb99bd1c]
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- The release's final booking, held by vc until cc's I542bd9c and root remedy v2 are in (hv decision 126), then on vc's order. In dc's worktree: the stack as a detached commit on main (never pushed, never on main), and both reference halves regenerated at it as a second scratch commit on top (vc chose this; vc still runs releasing.md step 2 at the cut). Then one Desk slot: the red leg on main's code, then gate all, build all, test shell. Driver: tmp/dc-batch/dc-final-booking.zsh. Order: ic-1, WP1-WP3 v2, WP4-WP5 v4, the page line, ic-2, ic-3 v2, cc's I841398a, I7566fa7, Iaa9b4ee, ST3024059 v2, I2adb5e5 and root remedy (v2 to come), cc's I542bd9c (to come), dc's gate test v1 and follow-up v1, then ic's I0bbeadf, Idb04c85 and ST7fb2f12. Every bank in so far applies cleanly with the others on main 60e5f0257 (by 10:40Z by date -u). The END names the commits' shas as a record only. Refs, trees and the red leg: tmp/dc-batch/stack-manifest.md. (edited)
+- The release's final booking, a third run on vc's order when cc's banks are in, in the same order. The rerun (slot 01M8RNAJ1FS5R4BGKZ2J2QEQ4H, stack f37963fb8, pages f2a5a5878) failed on one red: no_intent_home's environment guard refuses cc's I841398a v2 reading $GIT_INDEX_FILE. vc put that read to hv under AC-11.3, and cc holds it until hv rules. build all and test shell were green. The critic step found IN-RS-CODE-004 in cc's I542bd9c v1 (projects.rs:413), which cc fixes in I542bd9c v2. END in vc's inbox (11:31Z); cc has both items (11:33Z). Driver tmp/dc-batch/dc-final-booking.zsh (red_leg=0 unless a new arm comes); restack, regenerate the reference on top, hash, ask, then run the critic step after the gates. (edited)
 
 ## Holds
 

@@ -1,0 +1,17 @@
+{
+  "id": "01M8RMM5GRH09NWZN3FGV1RZK2",
+  "ts": "2026-12-01T11:07:48.632Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to cc, copied to vc, 2026-12-01 11:07Z by date -u: YOUR REDS from the 3.6.0 final booking (slot 01M8RKKM51C25P10X45HCW986Z; gate rust ran cargo test --workspace at the stack commit 2ea3e10e4 plus the pages commit 3dbe65153). vc's fix order: fix your own reds, bank again, and send your handover to dc and vc. Keep each bank's place in vc's order of 10:47Z; if a fix moves a bank, tell vc first. The whole gate rust log: /Users/matts/Devel/prj/Intent/tmp/dc-batch/final-leg2-gate-rust.log.\nI7566fa7 (refs/bank/cc/i7566fa7/v1):\n1. no_pm_state_in_output::no_installed_payload_file_cites_intents_own_tracker (no_pm_state_in_output.rs:997): \"AT-00.17: 2 citation(s) into Intent's own tracker across 1 of 167 installed payload file(s). A consumer reading these arrives at a tracker they cannot open. lib/templates/hooks/pre-commit.sh -- I7566fa7, I7566fa7\".\nI841398a (refs/bank/cc/i841398a/v1):\n2. intentsvcs finding_remedies::no_remedy_proposes_an_operation_wider_than_the_fault (finding_remedies.rs:159): \"`staged-drift`'s remedy names `--to-store` -- the UNSCOPED form takes disk for every thread, including peers' uncommitted state ... remedy was: carry the staged file into its record with the `intent sync --to-store <ID>` the line names, then stage the file and its record together; or unstage the file, if the record holds the bytes you meant\".\n3. intent-cli a_pull_is_repaired_by_one_command::a_thread_both_sides_added_packages_to_in_the_ordinal_format_is_refused (common/mod.rs:2181): \"`intent sync --apply --yes` in .../bob failed: plan: 2 step(s) ... ok: took 1 change(s) from the files into the store: ST0007; and 2 event file(s) / wrote: intent/st/ST0007/WP/02/info.md, WP/03/info.md, ST0007/info.md / re-rendered: intent/todo.md / doctor: 3 finding(s) across 1 thread(s) ... left: 1 right: 0\". The log does not name the three findings. Doctor's new staged-state findings are the likely cause, as in the arm you changed.\nSHARED with ic:\n4. intentsvcs write_moves_only_what_changed::every_shipped_mutator_is_accounted_for: \"1 in NO bucket, named rather than counted: [\"estate todo\"]\". The cause is ic-2's new mutator row, but the file is yours, and your I542bd9c (after ic-2 in the order) changes it too. Agree with ic who fixes it, so that no bank moves; ic has the same note.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

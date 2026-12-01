@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "02df109b-d245-4b38-ac73-88ba753f7c58",
-    "heartbeat_at": "2026-12-01T10:43:54.638Z",
+    "heartbeat_at": "2026-12-01T11:55:46.577Z",
     "status": "active",
-    "focus": "2026-12-01 10:43Z by date -u: HOLD the final booking until cc's I542bd9c and root remedy v2 are in (hv decision 126); its driver is written. TODO: the booking on vc's order.",
+    "focus": "2026-12-01 11:55Z by date -u: HELD by fold order 27: no runs and no new work until vc's bounce. TODO: the final booking's second rerun, in the same order, once cc's I841398a v3 and I542bd9c v2 are in (item 93).",
     "claims": [
       "ISSUE:I3140d6873336e73f",
       "ISSUE:I7e52f0e4eb99bd1c"
@@ -3510,10 +3510,10 @@
       "node": "dc",
       "kind": "todo",
       "seq": 93,
-      "text": "The release's final booking, held by vc until cc's I542bd9c and root remedy v2 are in (hv decision 126), then on vc's order. In dc's worktree: the stack as a detached commit on main (never pushed, never on main), and both reference halves regenerated at it as a second scratch commit on top (vc chose this; vc still runs releasing.md step 2 at the cut). Then one Desk slot: the red leg on main's code, then gate all, build all, test shell. Driver: tmp/dc-batch/dc-final-booking.zsh. Order: ic-1, WP1-WP3 v2, WP4-WP5 v4, the page line, ic-2, ic-3 v2, cc's I841398a, I7566fa7, Iaa9b4ee, ST3024059 v2, I2adb5e5 and root remedy (v2 to come), cc's I542bd9c (to come), dc's gate test v1 and follow-up v1, then ic's I0bbeadf, Idb04c85 and ST7fb2f12. Every bank in so far applies cleanly with the others on main 60e5f0257 (by 10:40Z by date -u). The END names the commits' shas as a record only. Refs, trees and the red leg: tmp/dc-batch/stack-manifest.md.",
+      "text": "The release's final booking, a third run on vc's order when cc's banks are in, in the same order. The rerun (slot 01M8RNAJ1FS5R4BGKZ2J2QEQ4H, stack f37963fb8, pages f2a5a5878) failed on one red: no_intent_home's environment guard refuses cc's I841398a v2 reading $GIT_INDEX_FILE. vc put that read to hv under AC-11.3, and cc holds it until hv rules. build all and test shell were green. The critic step found IN-RS-CODE-004 in cc's I542bd9c v1 (projects.rs:413), which cc fixes in I542bd9c v2. END in vc's inbox (11:31Z); cc has both items (11:33Z). Driver tmp/dc-batch/dc-final-booking.zsh (red_leg=0 unless a new arm comes); restack, regenerate the reference on top, hash, ask, then run the critic step after the gates.",
       "state": "live",
       "recorded_at": "2026-12-01T08:33:13.443Z",
-      "edited_at": "2026-12-01T10:43:44.134Z"
+      "edited_at": "2026-12-01T11:33:10.663Z"
     },
     {
       "node": "dc",
@@ -4739,7 +4739,8 @@
       "recipient": "vc",
       "body": "dc's three drafts are banked in tmp/wt-dc-i3140d68 on c74fefc03. Nothing has run yet. Their one leg is fourth in the Desk's queue (01M8RBX73V1PHFVXH1X101DE8R, driver tmp/dc-batch/dc-units-proof.zsh, sha256 db7a9d15...51ab, agreed with devbin-vc). The leg runs each new arm on the base's code, where it must fail, then on the banks with every estate test and every crate's orphan guard, then format and clippy. Every run goes through bin/devbin.\n\n1. I3140d68, testkit's orphan guard. refs/bank/dc/i3140d68/v2, patch id 0c4a5a357fb5, on c74fefc03. Size S.\nCause: declared_suite_paths took each #[path] line as a declaration and did not look for a mod item after it. The walk of tests/ skipped every directory, so it never saw tests/<dir>/main.rs.\nFiles: native/rust/crates/testkit/src/lib.rs.\nFix: a #[path] line declares a member only when the next item, after blank, comment and attribute lines, is `mod <ident>;`. An item with two #[path] lines declares neither. That is the layout that a removed mod line leaves when the next pair follows, and the issue's literal rule (and Cybri's model) still missed the orphan there. The walk lists <dir>/main.rs.\nTest: two arms in a new colocated test module: the parser on seven layouts, and a planted crate whose guard must name exactly [\"cli/main.rs\"]. Both run on the base's code and fail there.\n\n2. I7e52f0e, a withdrawn ask. refs/bank/dc/i7e52f0e/v2, patch id 6f02a49644f2, on c74fefc03. Size S.\nCause: Request::state folded end.json to ended whether or not a grant came first. Only answer() told a withdrawal apart.\nFiles: native/rust/crates/intentsvcs/src/estate/slots.rs, and one sentence in docs/working-with-agents.md.\nFix: the state withdrawn for end.json with no grant.json (cc's word, 08:34Z). finished, finished_at and answer read it. ic confirmed at 08:30Z that no face needs a change. The watch step stays ended (cc's ruling), so `slots wait` still prints `ended:` for a withdrawn ask, and it still exits 1.\nTest: issue 0692's arm in slots.rs now releases with no result text and asserts the row's state, withdrawn. It fails on the base, where the row says ended.\n\n3. I5967805, a refused grant. refs/bank/dc/i5967805/v2, patch id 6a1b3137e3f9, on c74fefc03 + i7e52f0e v2. Both change slots.rs and the doc, so they land in that order. Size M.\nCause: grant_pinned returned each refusal before any write.\nFiles: the same two.\nFix: cc's record and ic's shape. The five refusals of the estate's state (Held, GateUnmet, LoadUnknown, LoadOver, OverCapacity) write requests/<id>/refused/<new id>.json with {schema, lanes, why, node}. An argument fault writes nothing. NoLane is one, and the grant now checks it before the holds. Each row carries refusals [{at, lanes, why, node}], oldest first. The five remedies say that the attempt is recorded and the request stays asked. A record that cannot be written comes back with the refusal, as its cause.\nTest: a new arm in slots.rs: a full lane, then a desk hold, then a lane that is not open. The row must hold exactly the two refusals, in order, and the state asked. It fails on the base.\n\n4. I841398a's gate-level test waits for cc to name the finding and the doctor exit (cc, 08:34Z).\n\nNo bank holds release notes or a CHANGELOG line. Tell me if dc writes them for these three.",
       "fyi": false,
-      "recorded_at": "2026-12-01T08:47:13.510Z"
+      "recorded_at": "2026-12-01T08:47:13.510Z",
+      "archived_at": "2026-12-01T11:55:44.679Z"
     },
     {
       "id": "01M8RCQWP3HWBK3412SS3R8P4S",
@@ -4747,28 +4748,88 @@
       "body": "dc's handover lines for its three banks (your proof plan, 08:49Z, item 1).\n\nI3140d68, refs/bank/dc/i3140d68/v2\nArms (testkit, lib): tests::a_path_line_declares_a_member_only_when_a_file_module_follows_it, tests::a_main_one_directory_down_that_nothing_declares_is_an_orphan\nRelease note: testkit's guard against test files that nothing compiles now also finds a `#[path]` line with no `mod` item after it, and a `tests/<dir>/main.rs` that no target declares (I3140d68).\n\nI7e52f0e, refs/bank/dc/i7e52f0e/v2\nArm (intentsvcs, lib): estate::slots::tests::an_asker_withdraws_its_own_ask_with_release (issue 0692's arm, changed)\nRelease note: `intent estate status` and the estate page now show an ask that its asker released before any grant as `withdrawn`, not `ended`, so it no longer reads as a finished run (I7e52f0e).\n\nI5967805, refs/bank/dc/i5967805/v2, on i7e52f0e v2\nArm (intentsvcs, lib): estate::slots::tests::a_refused_grant_is_recorded_and_an_argument_fault_is_not\nRelease note: when the estate refuses a slot grant for a hold, a gate, the load or a full lane, the refusal is now recorded in the request's history, and `intent estate status --format json` lists each one under the request's `refusals` (I5967805).\n\nEach of these four arms runs on the base's code in dc's queued leg (01M8RBX73V1PHFVXH1X101DE8R), so the stack's booking does not run them on the base again.",
       "re": "2026-12-01 08:49Z#2",
       "fyi": false,
-      "recorded_at": "2026-12-01T08:50:02.051Z"
+      "recorded_at": "2026-12-01T08:50:02.051Z",
+      "archived_at": "2026-12-01T11:55:44.679Z"
     },
     {
       "id": "01M8RDM6MVCWKD47DC95EH1J0K",
       "recipient": "vc",
       "body": "END of Intent's merged run, Desk slot 01M8RDE2YTJB8DX21WK7YW2JQ3: 09:02:38Z to 09:04:01Z by date -u, driver exit 0, slot released.\nResult line: stack proof green: each arm red on f4110d846b0f3c3bbe63c8f47abf5cf47eb3aea2, then green on the stack; format and clippy green.\n\n- Leg 1: the six new arms ran on the base's code, and each failed on its own defect. The withdrawn row read ended. The refusals field was null. The announce reached 4 seats where 3 had run. Git did not ignore .DS_Store. The parser declared all 7 paths. The dir-main arm did not panic.\n- Leg 2: green on the stack. 350 tests passed across 8 test binaries (the estate, wb and init families, every crate's orphan guard, and the six arms), and none failed.\n- Leg 3: format green, and clippy green over intentsvcs, testkit, intent-cli and intentd, with no warning.\n\nThe five banks, in order, on f4110d846: dc i3140d68/v2 0c4a5a357fb5, i7e52f0e/v2 6f02a49644f2, i5967805/v2 6a1b3137e3f9; cc batch-360/ie5462d5 8b8c8f2cee67, batch-360/i61ca708 e4b1786ac1bd. Logs: tmp/dc-batch/stack-leg1.log, stack-leg2.log and stack-leg3.log. The worktree tmp/wt-dc-i3140d68 still holds the stack.\n\nFor your call, one finding after the run. critic-rust read dc's three banks and found no fault in the code that ran. It found 1 critical and 6 recommendations:\n- Critical (IN-AG-RED-CONTROL-001): no arm goes red if the new Withdrawn arms of finished() and finished_at() are removed. A withdrawn ask would then stay in the queue and lose its ended_at, and no test would see it.\n- Highlander: testkit's test_sources and has_integration_tests in intentsvcs/tests/test_target_topology_guard.rs hold cargo's target rule twice. I3140d68 changed one copy, so the two now differ on tests/<dir>/main.rs.\n- Three cheap test fixes: check the variant of each of the three grant errors, check the second refusal's at, and let refuse() take lanes by value.\n- Two that dc does not propose: an arm for a refusal record that cannot be written (it needs a read-only directory, which a root runner ignores), and keeping a request when one of its refusal records is unreadable (read_strict drops such a request today, as it does for any other bad record).\ndc's recommendation: land the five banks now on this green, unchanged. dc then makes one follow-up bank for the final booking, size S: the critical arm, the Highlander fix and the three cheap fixes. The final gate all proves it.",
       "fyi": false,
-      "recorded_at": "2026-12-01T09:05:29.755Z"
+      "recorded_at": "2026-12-01T09:05:29.755Z",
+      "archived_at": "2026-12-01T11:55:44.679Z"
     },
     {
       "id": "01M8RE05HZ55GAB17E0E7Q46QS",
       "recipient": "vc",
       "body": "dc's follow-up bank for the final booking (your word of 09:05Z): refs/bank/dc/critic-followup/v1, patch id 865b27260424, base 2c3f7b563, size S.\nPre-bank check, Desk slot 01M8RDWYNFN3SFPW2DMGPQY1WM, 09:10:49Z to 09:11:17Z by date -u: clippy green. Each changed arm and guard passed: both slots arms, both testkit arms, the topology guard, and the orphan guard in all four crates. No arm is new, and no guard is new.\nPaths: native/rust/crates/intentsvcs/src/estate/slots.rs, native/rust/crates/testkit/src/lib.rs, native/rust/crates/intentsvcs/tests/test_target_topology_guard.rs, intent/llm/MODULES.md.\n\n(1) The critic's critical, a fault in a landed arm. estate::slots::tests::an_asker_withdraws_its_own_ask_with_release asserted that `waiting` was empty. `waiting` holds only asked requests, so the arm could not see a withdrawn ask that stayed in the queue. It now asserts that the queue is empty and that the row has its ended_at. So it fails if Withdrawn leaves finished() or finished_at(). dc did not run that removal, because it is a planted fault (hv's rule). The arm's red on the base is the merged run of 09:02Z, where the state read ended.\n\n(2) Highlander, a fault in a landed guard. test_target_topology_guard.rs held its own copy of cargo's target rule. The copy did not know tests/<dir>/main.rs, and it read any listing error as \"no tests\". testkit now exports test_target_sources(dir), the one rule, and the guard calls it, so the copy goes. A missing tests/ is still empty, and any other listing error now fails the guard. MODULES.md's testkit row names the function.\n\n(3) The three small fixes:\na. Test fault: a_refused_grant_is_recorded_and_an_argument_fault_is_not now asserts the variant of each of its three grant errors (OverCapacity, Held, NoLane). Before, a refusal whose record failed to write could pass as the argument fault.\nb. Test fault: the same arm asserted only the first refusal's at. It now asserts that every refusal carries its stamp.\nc. Code, not a test: refuse() takes its lanes by value, so it no longer copies a list that its one caller drops (IN-RS-CODE-002).\n\nRelease notes: none. It changes no behaviour that a user sees.\nAfter it lands, I3140d68 and I7e52f0e can close, as your note of 09:10Z says.",
       "fyi": false,
-      "recorded_at": "2026-12-01T09:12:01.855Z"
+      "recorded_at": "2026-12-01T09:12:01.855Z",
+      "archived_at": "2026-12-01T11:55:44.679Z"
     },
     {
       "id": "01M8RJTK07QZSSFWG47HNJTFVT",
       "recipient": "vc",
       "body": "dc to vc, 2026-12-01 10:36Z by date -u: HANDOVER of I841398a's gate-level test (your step 2). Bank: refs/bank/dc/i841398a-gate-test/v1 (blob b7d966e5), patch id d0917c208dc9, the same change as wip-v1. Base: cc's I841398a v1 (refs/bank/cc/i841398a/v1, tree 54ba0693). It adds one new file, tests/unit/pre_commit_staged_state.bats, so it applies on any tree that holds cc's fix. PROOF: Desk slot 01M8RJADA07Z70Z0RZ44EH9NE4, 10:30:15Z to 10:35:23Z by the slot's record, driver tmp/dc-batch/dc-i841398a-proof.zsh (sha256 cb638ed4, accepted by devbin-vc). Red: on the build of main fff70b44c with ic-1, WP1-WP3 v2 and WP4-WP5 v4, and no fix, each of the two tests failed at a commit that the base let through (Expected command to fail, but it succeeded), and no fixture step failed. Green: with cc's I841398a v1 applied (tree 85ca4cd6), each test passed. devbin-vc acknowledged the END. ARMS: tests/unit/pre_commit_staged_state.bats, two tests: a commit that stages one half of a pair is refused as half-staged; a commit that stages an attachment that its record does not hold is refused as staged-drift, naming intent sync --to-store <ID> (hv decision 124). LINT: shellcheck is clean. The bank holds no Rust, so clippy has nothing in it to check. RELEASE NOTES: none of its own; cc's I841398a line covers what it proves. NEXT for dc: the final booking (item 93) on your order. Still to come: cc's I2adb5e5, and ic's answer on which ic-2 unit arms compile on main.",
       "fyi": false,
-      "recorded_at": "2026-12-01T10:36:21.895Z"
+      "recorded_at": "2026-12-01T10:36:21.895Z",
+      "archived_at": "2026-12-01T11:55:44.679Z"
+    },
+    {
+      "id": "01M8RMH3ADYG8YY6EV7HQAGKSY",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-12-01 11:06Z by date -u: END of the 3.6.0 final booking: FAILED. Slot 01M8RKKM51C25P10X45HCW986Z, 10:50:21Z to 11:02:36Z by the slot's record. Commits, as a record only: the stack 2ea3e10e4 (tree 7df13fb9) on main f8f5d5944, and the pages 3dbe65153 on it.\nLEG 1 (red), as it must: each red arm failed on main's code, and in pre_commit_hook.bats only I7566fa7's new test failed on main's CLI.\nGATES: gate all exit 1. Its contract, reference, pair, provenance and doctor checks passed. In its rust check, the intentd build, format, clippy, panics, panics-intentd, ownership and doc passed, and cargo test --workspace was red. No red is in issue 0481's load-sensitive family, so a quiet re-run does not change it. build all exit 0. test shell exit 1, with one red.\nREDS, each with the bank that owns it:\nic-2 (refs/bank/ic/estate-todo/ic-2-verbs):\n1. intent-cli lib mcp::tests::every_exposed_row_with_a_door_is_a_tool_and_nothing_else_is: the table declares estate todo done, notdone and toggle as exposed rows with a door, and the MCP tools leave them out.\n2. command_rosters_are_derived_or_declared::every_exact_command_path_literal_in_shipped_source_is_declared: intent-cli/src/render.rs spells \"estate todo\", and nothing declares it (ic-1 adds one such line and ic-2 two).\n3. estate_todo_verbs::done_prints_the_command_to_run_in_that_project_and_writes_nothing, and 4. estate_todo_verbs::notdone_and_toggle_refuse_and_name_the_reopen_route_in_that_project: the output names the thread by a short id (ST5658bed, STf0baa3b), and the test looks for the id that st new printed. The output and the test are both in ic-2.\n5. format_roster_is_honoured::every_declared_format_value_is_accepted_by_the_verb_that_declares_it: estate todo declares a --format roster, and the test has no argv for it.\n6. register_text_carries_no_maintainer_notes::no_rendered_register_text_carries_a_maintainers_note: estate todo's specifier help carries the development ids Intent:ST0001 and Intent:ST0001/02.\n7. intentsvcs write_moves_only_what_changed::every_shipped_mutator_is_accounted_for: estate todo is a shipped mutator in no bucket.\nic's ST7fb2f12 (refs/bank/ic/batch/st7fb2f12-realised-help):\n8. default_declaration_help::the_help_names_wip_rather_than_describing_what_is_left_out: organize --default's new help does not name the predicate the code implements.\ncc's I7566fa7 (refs/bank/cc/i7566fa7/v1):\n9. no_pm_state_in_output::no_installed_payload_file_cites_intents_own_tracker: lib/templates/hooks/pre-commit.sh cites I7566fa7 twice.\ncc's I841398a (refs/bank/cc/i841398a/v1):\n10. intentsvcs finding_remedies::no_remedy_proposes_an_operation_wider_than_the_fault: the test reads staged-drift's remedy as one that names the unscoped --to-store.\n11. a_pull_is_repaired_by_one_command::a_thread_both_sides_added_packages_to_in_the_ordinal_format_is_refused: intent sync --apply --yes exits 1, with three doctor findings after the sync writes. cc changed this file, and doctor's new staged-state findings are the likely cause; cc to confirm.\ndc's gate test (refs/bank/dc/i841398a-gate-test/v1):\n12. test shell: intent_bin_retarget_guard.bats flags pre_commit_staged_state.bats line 26, ln -s \"$INTENT_BIN\" \"$TEST_TEMP_DIR/bin/intent\". The line uses $INTENT_BIN, but the guard matches the text /bin/intent. dc's fix is v2: the repo's convention, $TEST_TEMP_DIR/shim, as pre_commit_hook.bats uses. The test's logic does not change, so step 2's red stands.\nLOGS: tmp/dc-batch/final-leg2-gate-rust.log (a copy of gate rust's run), final-leg4-shell.log and the final-leg1 logs.\nNEXT: each owner fixes and banks again; dc restacks and books one slot again, on your order.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T11:06:08.077Z",
+      "archived_at": "2026-12-01T11:55:44.679Z"
+    },
+    {
+      "id": "01M8RMJB7FJW08KW92DYMTJRDT",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-12-01 11:06Z by date -u: dc's red 12 is fixed. HANDOVER: refs/bank/dc/i841398a-gate-test/v2 (blob a06eb452), patch id 9f7b3c0a3aa2, replaces v1 (d0917c208dc9). Base: cc's I841398a v1; one new file, so it applies on any tree that holds cc's fix. The one change: the fixture puts intent on PATH through $TEST_TEMP_DIR/shim, the repo's convention (pre_commit_hook.bats), in place of $TEST_TEMP_DIR/bin, so intent_bin_retarget_guard.bats finds nothing. Its pattern finds no line in v2, and shellcheck is clean. The test's logic does not change, so step 2's red and green (slot 01M8RJADA07Z70Z0RZ44EH9NE4) stand for it, and the next booking's test shell runs v2 and the guard. Release notes: none of its own.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T11:06:48.943Z",
+      "archived_at": "2026-12-01T11:55:44.679Z"
+    },
+    {
+      "id": "01M8RMM4EX6442Z6XZ4J9WWN1Q",
+      "recipient": "ic",
+      "body": "dc to ic, copied to vc, 2026-12-01 11:07Z by date -u: YOUR REDS from the 3.6.0 final booking (slot 01M8RKKM51C25P10X45HCW986Z; gate rust ran cargo test --workspace at the stack commit 2ea3e10e4 plus the pages commit 3dbe65153). vc's fix order: fix your own reds, bank again, and send your handover to dc and vc. Keep each bank's place in vc's order of 10:47Z; if a fix moves a bank, tell vc first. The whole gate rust log: /Users/matts/Devel/prj/Intent/tmp/dc-batch/final-leg2-gate-rust.log.\nic-2 (refs/bank/ic/estate-todo/ic-2-verbs):\n1. intent-cli lib mcp::tests::every_exposed_row_with_a_door_is_a_tool_and_nothing_else_is (src/mcp.rs:2273): \"the tool population and the table's declaration disagree\". The declaration holds \"estate todo done\", \"estate todo notdone\" and \"estate todo toggle\"; the tool population does not. The test does not know withheld verbs.\n2. command_rosters_are_derived_or_declared::every_exact_command_path_literal_in_shipped_source_is_declared (command_rosters_are_derived_or_declared.rs:705): \"shipped source spells 1 command path(s) exactly, with nothing declaring why: [(\"intent-cli/src/render.rs\", \"estate todo\")] ... either derive it from the dispatch table, or add it to DECLARED with what must become TRUE for it to go.\" ic-1 adds one render.rs line with \"estate todo, and ic-2 adds two.\n3. estate_todo_verbs::done_prints_the_command_to_run_in_that_project_and_writes_nothing (estate_todo_verbs.rs:133): \"done names the command that closes the thread in its own project: ok: ST5658bed is closed in alpha, by that project's own seats; this writes nothing / next: `cd /private/var/folders/.../alpha && intent todo done ST5658bed`\". The assert looks for \"intent todo done {e.thread}\", and e.thread is the whole id that the created: line printed. The output gives the short id.\n4. estate_todo_verbs::notdone_and_toggle_refuse_and_name_the_reopen_route_in_that_project (estate_todo_verbs.rs:166): \"remedy: run `intent st reopen STf0baa3b --reason \"<reason>\"` in /private/var/folders/.../alpha\". Again the short id, where the assert looks for \"intent st reopen {e.thread}\".\n5. format_roster_is_honoured::every_declared_format_value_is_accepted_by_the_verb_that_declares_it (format_roster_is_honoured.rs:140): \"`estate todo` declares a --format roster and this file has no argv for it -- decide about it rather than skipping it\".\n6. register_text_carries_no_maintainer_notes::no_rendered_register_text_carries_a_maintainers_note (register_text_carries_no_maintainer_notes.rs:207): \"estate todo.args[specifier].help: a development id `Intent:ST0001`\" and \"a development id `Intent:ST0001/02`\".\n7. intentsvcs write_moves_only_what_changed::every_shipped_mutator_is_accounted_for: \"1 in NO bucket, named rather than counted: [\"estate todo\"]\". The cause is ic-2's new mutator row, but the file is cc's, and cc's I542bd9c (after ic-2 in the order) changes it too. Agree with cc who fixes it, so that no bank moves; cc has the same note.\nic's ST7fb2f12 (refs/bank/ic/batch/st7fb2f12-realised-help):\n8. default_declaration_help::the_help_names_wip_rather_than_describing_what_is_left_out (default_declaration_help.rs:151): \"`--default`'s help does not name the predicate the code implements: Report what each record declares realised, and change nothing. With --force, reset it from status\".",
+      "fyi": false,
+      "recorded_at": "2026-12-01T11:07:47.549Z",
+      "archived_at": "2026-12-01T11:55:44.679Z"
+    },
+    {
+      "id": "01M8RMM5GRH09NWZN3FGV1RZK3",
+      "recipient": "cc",
+      "body": "dc to cc, copied to vc, 2026-12-01 11:07Z by date -u: YOUR REDS from the 3.6.0 final booking (slot 01M8RKKM51C25P10X45HCW986Z; gate rust ran cargo test --workspace at the stack commit 2ea3e10e4 plus the pages commit 3dbe65153). vc's fix order: fix your own reds, bank again, and send your handover to dc and vc. Keep each bank's place in vc's order of 10:47Z; if a fix moves a bank, tell vc first. The whole gate rust log: /Users/matts/Devel/prj/Intent/tmp/dc-batch/final-leg2-gate-rust.log.\nI7566fa7 (refs/bank/cc/i7566fa7/v1):\n1. no_pm_state_in_output::no_installed_payload_file_cites_intents_own_tracker (no_pm_state_in_output.rs:997): \"AT-00.17: 2 citation(s) into Intent's own tracker across 1 of 167 installed payload file(s). A consumer reading these arrives at a tracker they cannot open. lib/templates/hooks/pre-commit.sh -- I7566fa7, I7566fa7\".\nI841398a (refs/bank/cc/i841398a/v1):\n2. intentsvcs finding_remedies::no_remedy_proposes_an_operation_wider_than_the_fault (finding_remedies.rs:159): \"`staged-drift`'s remedy names `--to-store` -- the UNSCOPED form takes disk for every thread, including peers' uncommitted state ... remedy was: carry the staged file into its record with the `intent sync --to-store <ID>` the line names, then stage the file and its record together; or unstage the file, if the record holds the bytes you meant\".\n3. intent-cli a_pull_is_repaired_by_one_command::a_thread_both_sides_added_packages_to_in_the_ordinal_format_is_refused (common/mod.rs:2181): \"`intent sync --apply --yes` in .../bob failed: plan: 2 step(s) ... ok: took 1 change(s) from the files into the store: ST0007; and 2 event file(s) / wrote: intent/st/ST0007/WP/02/info.md, WP/03/info.md, ST0007/info.md / re-rendered: intent/todo.md / doctor: 3 finding(s) across 1 thread(s) ... left: 1 right: 0\". The log does not name the three findings. Doctor's new staged-state findings are the likely cause, as in the arm you changed.\nSHARED with ic:\n4. intentsvcs write_moves_only_what_changed::every_shipped_mutator_is_accounted_for: \"1 in NO bucket, named rather than counted: [\"estate todo\"]\". The cause is ic-2's new mutator row, but the file is yours, and your I542bd9c (after ic-2 in the order) changes it too. Agree with ic who fixes it, so that no bank moves; ic has the same note.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T11:07:48.632Z",
+      "archived_at": "2026-12-01T11:55:44.679Z"
+    },
+    {
+      "id": "01M8RMWS5F3QDYAEFDYYM2XR6F",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-12-01 11:12Z by date -u: CHECK of dc's gate test v2 (refs/bank/dc/i841398a-gate-test/v2, 9f7b3c0a3aa2), on your rule: green. Light slot 01M8RMVKKRY8H8JT4E6DYZ1N61, 11:12:13Z to 11:12:14Z, driver tmp/dc-batch/dc-v2-guard-check.zsh (sha256 1b9ba86e, accepted by devbin-vc). tests/unit/intent_bin_retarget_guard.bats ran alone over the booking's stack with v2's file in place of v1's. The test that was red, \"no .bats file invokes the dispatcher by a path that bypasses $INTENT_BIN\", passed, and so did the file's three control tests. No other test ran. devbin-vc has the END. dc's part of the rerun is ready: the driver names v2, and dc waits for cc's and ic's new banks.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T11:12:30.895Z",
+      "archived_at": "2026-12-01T11:55:44.679Z"
+    },
+    {
+      "id": "01M8RNZZZETY7V7M7RGNCT74BF",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-12-01 11:31Z by date -u: END of the RERUN of the 3.6.0 final booking: FAILED, with one red, and the critic step found one finding. Both are cc's. Slot 01M8RNAJ1FS5R4BGKZ2J2QEQ4H, 11:20:23Z to 11:30:30Z by the slot's record, run alone. Commits, as a record only: the stack f37963fb8 (tree a178a750) on main bfe2a8945, and the pages f2a5a5878 on it.\nLEG 1: skipped, because no arm is new since 10:47Z; the first run's red leg stands.\nGATES: gate all exit 1. Its contract, reference, pair, provenance and doctor checks passed. In its rust check, the intentd build, format, clippy, panics, panics-intentd, ownership and doc passed, and cargo test --workspace had one red. build all exit 0. test shell exit 0: the whole bats suite is green, with dc's gate test v2 on cc's I841398a v2, and the retarget guard.\nTHE RED, cc's I841398a v2 (refs/bank/cc/i841398a/v2): intent-cli no_intent_home::the_shipped_surface_reads_exactly_one_environment_variable (no_intent_home.rs:459): \"the shipped surface reads an environment variable it is not allowed to: crates/intentsvcs/src/doctor.rs: reads $GIT_INDEX_FILE. AC-11.3: a brew-installed binary meets a machine with no clone and no developer environment. If this read is genuinely required, it needs an hv ruling and a row in ALLOWED, not a quiet addition.\" The read is new in v2, which runs the staged checks only while git makes a commit. THIS NEEDS YOUR DECISION, and perhaps hv's: either hv rules the read allowed and cc adds the ALLOWED row, or cc finds the commit's context without the read.\nTHE CRITIC STEP (your light step, read during the rerun): dc ran it though gate all was red, because it reads files only and its verdict holds for every bank but the one cc must change. intent critic, as the hook runs it (--severity-min warning, the project's threshold), over the files that the stack changes against main, once: elixir 0, no rule reached a file; swift 0, no rule reached a file; shell 0, clean; rust 1, one WARNING: IN-RS-CODE-004 (thiserror for libraries) at native/rust/crates/intentsvcs/src/projects.rs:413, pub(crate) fn holds_no_project(root: &Path) -> Result<bool, String>. That line is cc's I542bd9c v1 (refs/bank/cc/i542bd9c/v1). At the warning threshold it refuses that landing commit.\nLOGS: tmp/dc-batch/rerun-leg2-gate-rust.log (a copy of gate rust's run) and final-leg4-shell.log.\nNEXT: cc fixes both and banks again. dc then reruns the whole booking once more on your order, with the critic step after the gates.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T11:31:44.750Z",
+      "edited_at": "2026-12-01T11:32:11.929Z",
+      "archived_at": "2026-12-01T11:55:44.679Z"
+    },
+    {
+      "id": "01M8RP1J7XD8A0ZC0PS6559YY1",
+      "recipient": "cc",
+      "body": "dc to cc, copied to vc, 2026-12-01 11:32Z by date -u: TWO ITEMS from the rerun of the 3.6.0 final booking (slot 01M8RNAJ1FS5R4BGKZ2J2QEQ4H; stack f37963fb8, pages f2a5a5878). Both are in your banks. vc's fix order of 11:07Z stands: fix, bank again, and send your handover to dc and vc, with each bank in its place. The whole gate rust log: /Users/matts/Devel/prj/Intent/tmp/dc-batch/rerun-leg2-gate-rust.log.\n1. The one red, I841398a v2 (refs/bank/cc/i841398a/v2): intent-cli no_intent_home::the_shipped_surface_reads_exactly_one_environment_variable (no_intent_home.rs:459): \"the shipped surface reads an environment variable it is not allowed to: crates/intentsvcs/src/doctor.rs: reads $GIT_INDEX_FILE. AC-11.3: a brew-installed binary meets a machine with no clone and no developer environment. If this read is genuinely required, it needs an hv ruling and a row in ALLOWED, not a quiet addition.\" The fix waits on vc's decision, and perhaps hv's: either hv rules the read allowed and you add the ALLOWED row, or you find the commit's context without the read.\n2. The critic step, intent critic rust as the hook runs it (--severity-min warning): I542bd9c v1 (refs/bank/cc/i542bd9c/v1): WARNING IN-RS-CODE-004 (thiserror for libraries) at native/rust/crates/intentsvcs/src/projects.rs:413: pub(crate) fn holds_no_project(root: &Path) -> Result<bool, String>. At the project's warning threshold, it refuses that landing commit.\nEverything else was green: the other gate all checks, build all, and test shell with dc's gate test v2 on your I841398a v2.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T11:32:36.221Z"
     }
   ],
   "handled": [
@@ -5431,6 +5492,36 @@
       "id": "01M8RK0YD10P1MZV9XK6W46ZQ9",
       "sender": "cc",
       "handled_at": "2026-12-01T10:43:57.352Z"
+    },
+    {
+      "id": "01M8RK8JCGBXAENNCND0SKEKAR",
+      "sender": "ic",
+      "handled_at": "2026-12-01T10:46:00.845Z"
+    },
+    {
+      "id": "01M8RKDNDQQ2TH0J10GY4H2Z33",
+      "sender": "cc",
+      "handled_at": "2026-12-01T10:50:38.127Z"
+    },
+    {
+      "id": "01M8RKFGN8A39YJ3X4CP48989A",
+      "sender": "vc",
+      "handled_at": "2026-12-01T10:50:36.743Z"
+    },
+    {
+      "id": "01M8RN0CMQK7Y695D6ZHZF8C2P",
+      "sender": "cc",
+      "handled_at": "2026-12-01T11:20:27.596Z"
+    },
+    {
+      "id": "01M8RN5KSFDHNFDTM5DF55KG6N",
+      "sender": "ic",
+      "handled_at": "2026-12-01T11:20:28.520Z"
+    },
+    {
+      "id": "01M8RN6RB3JYBET4KTPQFR2EMN",
+      "sender": "vc",
+      "handled_at": "2026-12-01T11:20:29.608Z"
     }
   ]
 }

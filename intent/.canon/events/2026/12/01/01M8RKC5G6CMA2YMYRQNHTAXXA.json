@@ -1,0 +1,16 @@
+{
+  "id": "01M8RKC5G6CMA2YMYRQNHTAXXA",
+  "ts": "2026-12-01T10:45:57.894Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 93,
+    "text": "The release's final booking, a third run on vc's order when cc's banks are in, in the same order. The rerun (slot 01M8RNAJ1FS5R4BGKZ2J2QEQ4H, stack f37963fb8, pages f2a5a5878) failed on one red: no_intent_home's environment guard refuses cc's I841398a v2 reading $GIT_INDEX_FILE. vc put that read to hv under AC-11.3, and cc holds it until hv rules. build all and test shell were green. The critic step found IN-RS-CODE-004 in cc's I542bd9c v1 (projects.rs:413), which cc fixes in I542bd9c v2. END in vc's inbox (11:31Z); cc has both items (11:33Z). Driver tmp/dc-batch/dc-final-booking.zsh (red_leg=0 unless a new arm comes); restack, regenerate the reference on top, hash, ask, then run the critic step after the gates."
+  }
+}
