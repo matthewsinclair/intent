@@ -51,6 +51,7 @@ fn every_view(l: &Loaded) -> Vec<View> {
     },
     View::Outstanding,
     View::Estate,
+    View::EstateTodo,
   ];
   for kind in kinds(l) {
     out.push(View::Collection { kind: kind.clone() });
@@ -511,11 +512,31 @@ fn a_zero_padded_wp_address_lands_on_the_row_its_descent_names() {
   assert_eq!(bare, row, "the bare spelling lands on the same row");
 }
 
-/// ST0086: `/estate/status`, the page's address, is the estate itself, and the
-/// estate's own path stays `/estate`, so one parse serves the TUI and the page.
+/// ST0086: `/estate/status`, the page's address, is the estate itself, and a
+/// bare `/estate` parses to it too. STae4f787: the estate has two pages, so the
+/// status page's own path is the address hv named for it, and one builder
+/// gives the page's URL.
 #[test]
 fn the_estate_page_address_is_the_estate_view() {
   assert_eq!(View::parse("/estate/status"), Some(View::Estate));
   assert_eq!(View::parse("/estate"), Some(View::Estate));
-  assert_eq!(View::Estate.path(), "/estate");
+  assert_eq!(View::Estate.path(), "/estate/status");
+  assert_eq!(View::parse("/estate/todo"), Some(View::EstateTodo));
+}
+
+/// STae4f787: the last segment of each estate page's path line links to the
+/// other page, as hv asked ("status" to "todo" and back), and a view that is
+/// not an estate page has no path line.
+#[test]
+fn each_estate_page_links_to_the_other() {
+  let line = |view: &View| intentsvcs::nav::path_line(view).map(|l| (l.item, l.next.path));
+  assert_eq!(
+    line(&View::Estate),
+    Some(("status".to_string(), "/estate/todo".to_string()))
+  );
+  assert_eq!(
+    line(&View::EstateTodo),
+    Some(("todo".to_string(), "/estate/status".to_string()))
+  );
+  assert_eq!(line(&View::Outstanding), None);
 }

@@ -6879,6 +6879,9 @@ fn present(facade: &Facade, view: &intentsvcs::nav::View) -> bool {
     // **THE ESTATE IS ALWAYS PRESENT**, for the same reason: no sessions is the
     // summary line alone, and a reader that cannot answer is an error row.
     View::Estate => true,
+    // Nothing in the explorer pushes the estate's todo view (STae4f787), and
+    // its one row says where the view is, so it is present as that row.
+    View::EstateTodo => true,
     // **THE PROJECTS LIST IS ALWAYS PRESENT, AND SO IS A PROJECT CHOSEN FROM
     // IT** (issue 0418): whether a root can be entered is answered by
     // `tui::views::switch_to`, in words that say why, rather than here as a
@@ -6950,6 +6953,15 @@ fn unprojected_rows(
     // **THE HOST, NOT A PROJECT** (ST0086): the estate reads no store, so the
     // lobby shows it as the explorer inside a project does.
     View::Estate => estate_view(),
+    // **NOTHING IN THE EXPLORER PUSHES THE ESTATE'S TODO VIEW** (vc's
+    // arbitration of STae4f787, 2026-12-01): hv asked for the verb and the
+    // page, and the explorer has no view of it in this release. Should a stack
+    // ever hold it, its one row says where the view is.
+    View::EstateTodo => vec![Row::new(
+      "estate todo",
+      "not shown in the explorer -- print it with `intent estate todo`, or open /estate/todo",
+      "label",
+    )],
     // Never painted: the run loop switches before rows are read for it.
     View::Project { root } => vec![Row::new("project", root.clone(), "label")],
     _ => return None,
@@ -7552,9 +7564,12 @@ fn rows_for(
         Err(why) => vec![Row::new("search", format!("{why}"), "label")],
       }
     }
-    View::Help { .. } | View::Settings | View::Projects | View::Project { .. } | View::Estate => {
-      unprojected_rows(table, view).unwrap_or_default()
-    }
+    View::Help { .. }
+    | View::Settings
+    | View::Projects
+    | View::Project { .. }
+    | View::Estate
+    | View::EstateTodo => unprojected_rows(table, view).unwrap_or_default(),
     View::Outstanding => outstanding_view(facade),
     // **THE ORDER WAS ALREADY RIGHT AND THE SEAM WAS INVISIBLE** (hv,
     // 2026-09-03, asking for open threads at the top with a line under them).
@@ -10763,18 +10778,18 @@ fn estate_page(a: &ArgMatches) -> Result<(), Failure> {
 
 /// The estate page's URL, which `--browser` opens and `--url` prints.
 ///
-/// **THE PAGE'S PATH IS THE NAV CONTRACT'S**, the estate segment and its one
-/// item, so this and the daemon's parse of it cannot come to disagree.
+/// **THE PAGE'S PATH IS THE NAV CONTRACT'S**, the estate view's own path, so
+/// this and the daemon's parse of it cannot come to disagree, and the URL has
+/// one builder.
 /// **THE ROOT IN THE FRAGMENT IS ANY ROOT**: every request carries one and the
 /// daemon answers the estate without binding to it, so this run's project is
 /// sent when it stands in one and the home directory when it does not.
 fn estate_url() -> Result<String, Failure> {
-  use intentsvcs::nav::{ESTATE_DEFAULT_ITEM, ESTATE_SEGMENT};
   let root = match context() {
     Ok((project, _)) => project.root().to_path_buf(),
     Err(_) => intentsvcs::userstate::home().map_err(|e| Failure::Error(e.render()))?,
   };
-  served_url(&format!("/{ESTATE_SEGMENT}/{ESTATE_DEFAULT_ITEM}"), &root)
+  served_url(&intentsvcs::nav::View::Estate.path(), &root)
 }
 
 /// The reader's answer as the JSON every face reads (`intent/estate-status@1`).

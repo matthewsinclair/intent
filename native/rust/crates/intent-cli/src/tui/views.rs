@@ -423,6 +423,9 @@ pub fn app_line(view: &View) -> String {
     View::Project { root } => format!("project  {root}"),
     View::Outstanding => "outstanding".to_string(),
     View::Estate => "estate".to_string(),
+    // Nothing in the explorer pushes it (STae4f787); its title, should a stack
+    // ever hold it.
+    View::EstateTodo => "estate  todo".to_string(),
   }
 }
 

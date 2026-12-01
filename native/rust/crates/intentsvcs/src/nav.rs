@@ -55,9 +55,11 @@ pub const SEARCH_SEGMENT: &str = "search";
 pub const PROJECTS_SEGMENT: &str = "projects";
 pub const OUTSTANDING_SEGMENT: &str = "outstanding";
 pub const ESTATE_SEGMENT: &str = "estate";
-/// The estate's one item name: `/estate/status`, the page's address, is the
-/// estate itself.
+/// The estate's first page, its status: `/estate/status`, the address hv named
+/// for the page, is the estate itself, and a bare `/estate` opens it too.
 pub const ESTATE_DEFAULT_ITEM: &str = "status";
+/// The estate's second page, its todo view: `/estate/todo` (STae4f787).
+pub const ESTATE_TODO_ITEM: &str = "todo";
 
 /// Every segment the entity namespace may not use.
 ///
@@ -196,7 +198,69 @@ pub enum View {
   /// reads no project's store and a face can show it with none open. A face
   /// reads [`crate::estate::status`] and lays the sessions out in the order
   /// they arrive. Its segment is reserved for [`View::Settings`]' reason.
+  ///
+  /// Its path is `/estate/status`, the address hv named for the page, read
+  /// from the estate's one list of pages. A bare `/estate` parses to it too.
   Estate,
+  /// The estate's todo view: the DOING and TODO work of every registered
+  /// project, the view `intent estate todo` prints (STae4f787).
+  ///
+  /// **A SECOND PAGE OF THE ESTATE, NOT A SECOND ESTATE.** Like
+  /// [`View::Estate`] it reads no project's store. Its segment sits under the
+  /// estate's reserved one, so it reserves nothing new, and its item is read
+  /// from the estate's one list of pages, as the status page's is.
+  EstateTodo,
+}
+
+/// The estate's pages, in the order the path line steps through them, each
+/// with its item segment under `/estate`.
+///
+/// **ONE LIST, AND PARSE, PATH AND THE PATH LINE ALL READ IT** (STae4f787). hv
+/// asked for two pages, not two tabs, with the last segment of each page's
+/// path line a link to the other. A third page is one more row here.
+fn estate_pages() -> [(View, &'static str); 2] {
+  [
+    (View::Estate, ESTATE_DEFAULT_ITEM),
+    (View::EstateTodo, ESTATE_TODO_ITEM),
+  ]
+}
+
+/// An estate page's path line, as [`path_line`] gives it to a face.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PathLine {
+  /// The page's own item: the last segment of its path line.
+  pub item: String,
+  /// The page that the last segment links to.
+  pub next: PathLink,
+}
+
+/// One page that a path line links to: its item and its path.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct PathLink {
+  pub item: String,
+  pub path: String,
+}
+
+/// The path line of an estate page, or `None` for a view that is not one.
+///
+/// **THE LINK IS THE NEXT PAGE IN THE ESTATE'S ONE LIST, AND THE FIRST PAGE AFTER
+/// THE LAST** (STae4f787). hv asked that "status" jump to "todo" and back when
+/// clicked, so with two pages each links to the other. This says which page
+/// the segment names and where it leads, so no face writes an href by hand.
+/// Drawing it stays in the face, as a breadcrumb does (see the module's note
+/// on the view stack).
+pub fn path_line(view: &View) -> Option<PathLine> {
+  let pages = estate_pages();
+  let at = pages.iter().position(|(page, _)| page == view)?;
+  let (_, item) = pages.get(at)?;
+  let (next, next_item) = pages.get((at + 1) % pages.len())?;
+  Some(PathLine {
+    item: (*item).to_string(),
+    next: PathLink {
+      item: (*next_item).to_string(),
+      path: next.path(),
+    },
+  })
 }
 
 /// A record's id as a person reads it on a face (ST0095 WP-11, AC-11.1): its
@@ -260,7 +324,16 @@ impl View {
       View::Projects => format!("/{PROJECTS_SEGMENT}"),
       View::Project { root } => format!("/{PROJECTS_SEGMENT}/{root}"),
       View::Outstanding => format!("/{OUTSTANDING_SEGMENT}"),
-      View::Estate => format!("/{ESTATE_SEGMENT}"),
+      // **EACH ESTATE PAGE'S ITEM IS READ FROM THE ONE LIST** (STae4f787). A
+      // page the list lacked would fall back to the bare `/estate`, which parses
+      // to the status page, so the round trip over every view refuses it.
+      View::Estate | View::EstateTodo => estate_pages()
+        .into_iter()
+        .find(|(page, _)| page == self)
+        .map_or_else(
+          || format!("/{ESTATE_SEGMENT}"),
+          |(_, item)| format!("/{ESTATE_SEGMENT}/{item}"),
+        ),
     }
   }
 
@@ -308,8 +381,17 @@ impl View {
       [seg] if *seg == ESTATE_SEGMENT => Some(View::Estate),
       // **THE PAGE'S ADDRESS IS THE SAME VIEW, NOT A SECOND ROUTER** (vc, under
       // hv's pen, 2026-10-24): hv named `/estate/status` as the page, so `status`
-      // is the estate's default item and parses to the one place.
-      [seg, item] if *seg == ESTATE_SEGMENT && *item == ESTATE_DEFAULT_ITEM => Some(View::Estate),
+      // is the estate's default item and parses to the one place. Each page's
+      // item is read from the one list (STae4f787), and an item that names no
+      // page is refused as a spelling: the reservation reaches the second
+      // segment, as `help`'s does, so `/estate/x` is never an entity's item.
+      [seg, item] if *seg == ESTATE_SEGMENT => {
+        let item: &str = item;
+        estate_pages()
+          .into_iter()
+          .find(|(_, page)| *page == item)
+          .map(|(view, _)| view)
+      }
       [seg] if *seg == HELP_SEGMENT => Some(View::Help { of: None }),
       // **THE RESERVATION REACHES THE SECOND SEGMENT TOO**, or `/help/st`
       // would parse as the ITEM `st` of an entity kind called `help` -- the
