@@ -1,0 +1,15 @@
+{
+  "id": "01M8S491K2BKNQPQXYEHDRGWQB",
+  "ts": "2026-12-01T15:41:21.378Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-01, in zeop-sc's window; relayed by zeop-sc and read by vc at 15:41Z on vc's date -u; not heard first-hand by vc; hv's words as sc relayed them) THE GITLAB RELEASE ON cordee-sandbox IS INTENT'S WORK, FROM 3.6.0 ON. hv: \"We will do all of this from the Intent project.\" So sc does not make it. This replaces the second half of hv decision 130: after a cut, Intent's vc pushes main and the tag to cordee-sandbox and, on hv's go, makes the GitLab release with the files of GitHub's release, each checked against GitHub's digest."
+  }
+}
