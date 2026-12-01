@@ -1,0 +1,15 @@
+{
+  "id": "01M8RKEJH9XAM3CTA7KBXAM5G0",
+  "ts": "2026-12-01T10:47:16.777Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Close cc's 3.6.0 units once vc lands the stack (tree 772d8dd0) and dc's booking is green: agents sync, skills sync, packages done, issues I841398a, I7566fa7, Iaa9b4ee, I2adb5e5 and I542bd9c closed."
+  }
+}

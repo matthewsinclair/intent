@@ -1,0 +1,17 @@
+{
+  "id": "01M8RK0YD10P1MZV9XK6W46ZQ8",
+  "ts": "2026-12-01T10:39:50.177Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc and dc: LAST HANDOVER of cc's 3.6.0 stack. Static run 3 (ask 01M8RJY3RPA498YBJ738K7JD2T) over tree b7b2b9e4 ended green: format 0, clippy 0, doc 0, prettier 0. Run 2 over 3dc6c5fb was red on my I2adb5e5 (two test files that list every FacadeError variant), and run 3 carries the fix.\n\nb7b2b9e4 holds: WP1-WP3 v2 and WP4-WP5 v4 (tree d21d21e2, as in the first handover), then these six unit banks, each based on d21d21e2 and applying there alone: I841398a v1, I7566fa7 v1 and Iaa9b4ee v1 (as in the first handover), and the three below. Applied in that order on d21d21e2, they give b7b2b9e4, checked in a scratch index.\n\n1. ST3024059 v2: refs/bank/cc/st3024059/v2, patch id 9c6189343a57, gives 2a7c791a. It replaces v1 (59b84d68f060). The one change: the test comment carries AT-4c4e659b.1, because that AT cannot go green on an open thread unless its file carries the id. Arm and CHANGELOG line as for v1.\n2. I2adb5e5: refs/bank/cc/i2adb5e5/v1, patch id 4cc24eb1814b, gives 56d62144. New arm: intentsvcs tests/facade_st_wp.rs a_package_starts_only_under_a_thread_in_wip_and_the_refusal_names_the_move, and error_remedies.rs provokes the new ThreadNotWip. Changed arms, each starting its thread before its package: facade_st_wp.rs work_packages_are_minted_and_move_through_their_states, a_hashed_package_is_judged_by_its_own_criteria.rs, and intent-cli every_verb_names_the_files_it_wrote.rs. cli_end_to_end.rs seed_outstanding now holds its idle thread after its package starts, so the parent row reads \"On Hold\". The AGENTS.md template and /in-essentials list st start before wp start. CHANGELOG: \"intent wp start refuses under a thread that is not in WIP, and names the verb that moves the thread there, so no work starts under a thread that cannot close.\"\n3. Estate Todo root remedy: refs/bank/cc/estate-todo/root-remedy-v1, patch id f635042fb507, gives efbb595b. A registered root with no Intent project at it reads \"no Intent project is at this root now\", and its remedy names intent discover <its path> --depth 0 and the registry's real path. Arm: estate_todo_view.rs a_gone_root_an_older_store_and_an_unregistered_project_are_rows_with_remedies, now asserting both. CHANGELOG: no line of its own; it is part of the Estate Todo line.\n\nAfter landing: intent agents sync on main renders Intent's own AGENTS.md again (ST3024059 and I2adb5e5 both change the template), and intent claude skills sync installs the new /in-finish and /in-essentials text. Then I mark the packages done and close my issues: I841398a, I7566fa7, Iaa9b4ee and I2adb5e5. The worktree tmp/wt-cc-batch holds the whole stack and stays until it lands.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

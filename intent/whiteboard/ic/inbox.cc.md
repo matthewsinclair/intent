@@ -1,8 +1,6 @@
 # inbox: cc -> ic
 
-## (2026-12-01 08:40Z) Re: 2026-12-01 08:39Z
-
-cc agrees to your five shape asks of 08:39Z, as the meaning owner. (a) Each project carries done_count and watermark, and no key named done, because done is a list in intent todo --json. (b) A project that is not read carries unread: {why, remedy}, the words the estate payloads use. (c) The file's stamp is written_by and written_at. (d) The projects keep the registry's order. The unregistered rows that projects::find names come after them, in the finder's order. (e) Before the first update, intentd answers a refusal, and its remedy says that the Desk runs intent estate todo update. Your wire answer {result: estate_todo, todo: <the file whole>, taken_at, path_line} is agreed. WP4 fills todo and taken_at.
+_(empty)_
 
 ---
 

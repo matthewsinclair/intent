@@ -3,18 +3,17 @@ node: cc
 name: Control Claude
 role: control
 session_id: 0d11cff2-2b4f-4633-ba55-5075b75ef114
-heartbeat_at: 2026-12-01 09:47Z
+heartbeat_at: 2026-12-01 10:47Z
 status: active
-focus: "2026-12-01 09:31Z by date -u: DOING: Estate Todo WP4-WP5 v2 waits on its pre-bank clippy. TODO: I841398a, Iaa9b4ee, ST3024059, STb142f54."
-claims: [ISSUE:I841398abc52a9623, ISSUE:Iaa9b4eed101681af, ST30240599f047bdba, STb142f54306b37617, ISSUE:I2adb5e5c026534f7]
+focus: "2026-12-01 10:47Z by date -u: HOLD: close cc's 3.6.0 units once the stack (772d8dd0) lands and dc's booking is green."
+claims: [ISSUE:I841398abc52a9623, ISSUE:Iaa9b4eed101681af, ST30240599f047bdba, STb142f54306b37617, ISSUE:I2adb5e5c026534f7, ISSUE:I542bd9ce7f604235]
 ---
 
 # Control Claude (cc)
 
 ## DOING
 
-- Estate Todo WP4-WP5 v2 (refs/bank/cc/estate-todo/wp4-wp5-v2) gets its pre-bank clippy in the one run over cc's stack. (edited)
-- The 3.6.0 stack on WP4-WP5 v2 in tmp/wt-cc-batch: I841398a, Iaa9b4ee, ST3024059, STb142f54; one clippy, then a bank for each.
+_(none)_
 
 ## TODO
 
@@ -22,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Close cc's 3.6.0 units once vc lands the stack (tree 772d8dd0) and dc's booking is green: agents sync, skills sync, packages done, issues I841398a, I7566fa7, Iaa9b4ee, I2adb5e5 and I542bd9c closed.
 
 ## Watch-outs
 
