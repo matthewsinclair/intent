@@ -21,6 +21,11 @@ use std::process::Command;
 use crate::common::level_three::INITIALIZE;
 use crate::common::{RealDaemon, intent, mcp_session};
 
+/// Session ids in the form Claude Code gives a session, the one form a session
+/// record is written and read under (issue I2b4e015).
+const COORDINATOR_SESSION: &str = "0a1b2c3d-0000-4000-8000-0000000000c0";
+const ENDED_SESSION: &str = "0a1b2c3d-0000-4000-8000-0000000000e0";
+
 /// `pid`'s start in the form Claude Code writes as `procStart` on THIS OS.
 ///
 /// **TAKEN FROM THE ESTATE MODULE, NEVER RE-DERIVED HERE.** The form is per OS
@@ -290,7 +295,7 @@ fn wip_writes_a_line_the_status_shows_and_clear_removes_it() {
   std::fs::create_dir_all(&outside).unwrap();
   host.session(
     std::process::id(),
-    "sess-coord",
+    COORDINATOR_SESSION,
     "coordinator",
     &outside,
     "busy",
@@ -303,7 +308,7 @@ fn wip_writes_a_line_the_status_shows_and_clear_removes_it() {
       "wip",
       "judging asks on the slot desk",
       "--session",
-      "sess-coord",
+      COORDINATOR_SESSION,
     ])
     .output()
     .expect("run estate wip");
@@ -330,7 +335,7 @@ fn wip_writes_a_line_the_status_shows_and_clear_removes_it() {
 
   let clear = host
     .cmd()
-    .args(["estate", "wip", "--clear", "--session", "sess-coord"])
+    .args(["estate", "wip", "--clear", "--session", COORDINATOR_SESSION])
     .output()
     .expect("run estate wip --clear");
   assert!(
@@ -538,10 +543,10 @@ fn status_url_prints_the_url_browser_opens_and_opens_nothing() {
 fn prune_removes_a_gone_sessions_record_and_never_touches_the_claude_dir() {
   let host = Host::new();
   let gone = dead_pid();
-  let file = host.session(gone, "sess-ended", "ended", &host.home, "idle");
+  let file = host.session(gone, ENDED_SESSION, "ended", &host.home, "idle");
   let set = host
     .cmd()
-    .args(["estate", "wip", "was here", "--session", "sess-ended"])
+    .args(["estate", "wip", "was here", "--session", ENDED_SESSION])
     .output()
     .expect("run estate wip");
   assert!(

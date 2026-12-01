@@ -131,7 +131,7 @@ impl crate::remedy::Remedy for EstateError {
     match self {
       Self::Dirs(e) => e.remedy(),
       Self::Unlistable { .. } => "check the directory's permissions. Nothing was read or written.".to_string(),
-      Self::BadSessionId { .. } => "pass the session's own id, as Claude Code records it in `sessionId`: letters, digits and dashes. Nothing was written.".to_string(),
+      Self::BadSessionId { .. } => "pass the session's own id, as Claude Code records it in `sessionId`, eg `dfa4c175-e7e5-44cc-836b-a7c0b0461ec7`. Nothing was written.".to_string(),
       Self::BadLine { .. } => "give one non-empty line, or `--clear` to remove the record. Nothing was written.".to_string(),
       Self::Unwritable { .. } => "check that the estate directory is writable. The record was not changed.".to_string(),
       Self::Unremovable { .. } => "check the file's permissions and remove it by hand if it should go. Nothing else was removed.".to_string(),
@@ -895,6 +895,12 @@ fn read_records(dirs: &Dirs, unreadable: &mut Vec<Unreadable>) -> BTreeMap<Strin
 }
 
 /// `<session-id>.json` under the estate directory, skipping a write's temp file.
+///
+/// **A FILE IS A SESSION RECORD ONLY WHEN ITS STEM IS A SESSION ID IN THE UUID
+/// FORM** (issue I2b4e015): other files share this directory, eg the estate's
+/// todo view, and [`prune`] deletes each record whose session is gone, so it
+/// must delete only what it can prove is a record. [`wip`] writes a record
+/// only under such an id, so every record it writes is read here.
 fn record_paths(dirs: &Dirs) -> Vec<(String, PathBuf)> {
   let Ok(entries) = std::fs::read_dir(estate_dir(dirs)) else {
     return Vec::new();
@@ -908,7 +914,7 @@ fn record_paths(dirs: &Dirs) -> Vec<(String, PathBuf)> {
         .to_str()?
         .strip_suffix(".json")?
         .to_string();
-      valid_session_id(&id).then_some((id, path))
+      is_record_session_id(&id).then_some((id, path))
     })
     .collect();
   paths.sort();
@@ -917,6 +923,22 @@ fn record_paths(dirs: &Dirs) -> Vec<(String, PathBuf)> {
 
 fn valid_session_id(id: &str) -> bool {
   !id.is_empty() && id.chars().all(|c| c.is_ascii_alphanumeric() || c == '-')
+}
+
+/// A session id in the form Claude Code gives every session, eg
+/// `dfa4c175-e7e5-44cc-836b-a7c0b0461ec7`: five groups of lowercase hex, of 8,
+/// 4, 4, 4 and 12 digits, joined by dashes. The one form a session record is
+/// written and read under ([`record_paths`]).
+fn is_record_session_id(id: &str) -> bool {
+  const GROUPS: [usize; 5] = [8, 4, 4, 4, 12];
+  let groups: Vec<&str> = id.split('-').collect();
+  groups.len() == GROUPS.len()
+    && groups.iter().zip(GROUPS).all(|(g, n)| {
+      g.len() == n
+        && g
+          .chars()
+          .all(|c| c.is_ascii_digit() || ('a'..='f').contains(&c))
+    })
 }
 
 /// The estate on this host. Reads only: no store is opened and nothing is
@@ -1240,7 +1262,7 @@ pub fn host_resume_endpoint() -> Result<Option<usage::Resumed>, EstateError> {
 ///
 /// Written whole by atomic rename, by the session it names alone.
 pub fn wip(dirs: &Dirs, session_id: &str, line: Option<&str>) -> Result<WipWritten, EstateError> {
-  if !valid_session_id(session_id) {
+  if !is_record_session_id(session_id) {
     return Err(EstateError::BadSessionId {
       session_id: session_id.to_string(),
     });
@@ -1367,6 +1389,12 @@ pub fn prune(dirs: &Dirs, claude_dir: &Path) -> Result<Pruned, EstateError> {
 mod tests {
   use super::*;
   use serde_json::json;
+
+  /// Session ids in the form Claude Code gives a session, the one form a
+  /// session record is written and read under (issue I2b4e015).
+  const WRITER: &str = "0a1b2c3d-0000-4000-8000-000000000001";
+  const GONE: &str = "0a1b2c3d-0000-4000-8000-000000000002";
+  const CONTROLLER: &str = "0a1b2c3d-0000-4000-8000-000000000003";
 
   fn session(pid: u32, id: &str, cwd: &str, status: &str) -> ClaudeSession {
     ClaudeSession {
@@ -1694,7 +1722,7 @@ mod tests {
   fn wip_writes_a_whole_record_and_clear_removes_it() {
     let tmp = tempfile::tempdir().unwrap();
     let dirs = Dirs::at_home(tmp.path());
-    let written = wip(&dirs, "abc-1", Some("measuring")).unwrap();
+    let written = wip(&dirs, WRITER, Some("measuring")).unwrap();
     let record: WipRecord =
       serde_json::from_str(&std::fs::read_to_string(&written.path).unwrap()).unwrap();
     assert_eq!(record.schema, RECORD_SCHEMA);
@@ -1706,9 +1734,9 @@ mod tests {
     );
     let mut unreadable = Vec::new();
     let read = read_records(&dirs, &mut unreadable);
-    assert_eq!(read["abc-1"].wip_at, stamped_at(&written.path));
-    assert!(read["abc-1"].wip_at.is_some());
-    assert!(wip(&dirs, "abc-1", None).unwrap().cleared);
+    assert_eq!(read[WRITER].wip_at, stamped_at(&written.path));
+    assert!(read[WRITER].wip_at.is_some());
+    assert!(wip(&dirs, WRITER, None).unwrap().cleared);
     assert!(!written.path.exists());
   }
 
@@ -1720,10 +1748,37 @@ mod tests {
       wip(&dirs, "../x", Some("l")),
       Err(EstateError::BadSessionId { .. })
     ));
+    // Issue I2b4e015: a name that is not a session id in Claude Code's form
+    // gets no record, since no read would take it for one.
     assert!(matches!(
-      wip(&dirs, "a", Some("one\ntwo")),
+      wip(&dirs, "todo", Some("l")),
+      Err(EstateError::BadSessionId { .. })
+    ));
+    assert!(!estate_dir(&dirs).join("todo.json").exists());
+    assert!(matches!(
+      wip(&dirs, WRITER, Some("one\ntwo")),
       Err(EstateError::BadLine { .. })
     ));
+  }
+
+  /// Issue I2b4e015: a prune beside the estate's todo view leaves the view,
+  /// and still removes the record of a session that is gone. intentd prunes
+  /// on each census tick, so a view it took for a record was gone within
+  /// seconds of each write.
+  #[test]
+  fn issue_i2b4e015_a_prune_leaves_the_todo_view_and_removes_a_gone_record() {
+    let tmp = tempfile::tempdir().unwrap();
+    let dirs = Dirs::at_home(tmp.path());
+    let claude = tmp.path().join(".claude");
+    std::fs::create_dir_all(sessions_dir(&claude)).unwrap();
+    let view = todo::file(&dirs);
+    std::fs::create_dir_all(view.parent().unwrap()).unwrap();
+    std::fs::write(&view, "{}\n").unwrap();
+    let gone = wip(&dirs, GONE, Some("left behind")).unwrap().path;
+    let pruned = prune(&dirs, &claude).unwrap();
+    assert_eq!(pruned.removed, vec![gone.clone()]);
+    assert!(!gone.exists(), "the gone session's record was not removed");
+    assert!(view.exists(), "the prune removed the estate's todo view");
   }
 
   #[test]
@@ -1749,7 +1804,7 @@ mod tests {
     std::fs::create_dir_all(sessions_dir(&claude)).unwrap();
     let theirs = sessions_dir(&claude).join("999999.json");
     std::fs::write(&theirs, "{}").unwrap();
-    let mine = wip(&dirs, "nobody", Some("left behind")).unwrap().path;
+    let mine = wip(&dirs, GONE, Some("left behind")).unwrap().path;
     let pruned = prune(&dirs, &claude).unwrap();
     assert_eq!(pruned.removed, vec![mine.clone()]);
     assert!(!mine.exists());
@@ -1766,7 +1821,7 @@ mod tests {
     let pid = std::process::id();
     let body = json!({
       "pid": pid,
-      "sessionId": "ctl",
+      "sessionId": CONTROLLER,
       "cwd": "/",
       "name": "intent-vc",
       "status": "idle",
@@ -1779,9 +1834,9 @@ mod tests {
       body.to_string(),
     )
     .unwrap();
-    let ctl = slots::caller(&claude, "ctl", Some("vc")).unwrap();
+    let ctl = slots::caller(&claude, CONTROLLER, Some("vc")).unwrap();
     slots::control_take(&dirs, &claude, &ctl, None).unwrap();
-    wip(&dirs, "ctl", Some("judging")).unwrap();
+    wip(&dirs, CONTROLLER, Some("judging")).unwrap();
     std::fs::remove_dir_all(sessions_dir(&claude)).unwrap();
     (tmp, dirs, claude)
   }
