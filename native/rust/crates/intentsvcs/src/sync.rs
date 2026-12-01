@@ -1215,7 +1215,7 @@ pub enum NotInIndex {
 }
 
 impl NotInIndex {
-  fn describe(self) -> &'static str {
+  pub(crate) fn describe(self) -> &'static str {
     match self {
       Self::Modified => "edited in the working tree and not staged",
       Self::Deleted { in_head: true } => {

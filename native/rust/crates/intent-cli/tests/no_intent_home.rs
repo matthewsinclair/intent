@@ -105,6 +105,7 @@ const ALLOWED: &[&str] = &[
   "CLAUDE_CONFIG_DIR",
   "COLUMNS",
   "EDITOR",
+  "GIT_INDEX_FILE",
   "HOME",
   "INTENT_INSTALL_PREFIX",
   "USER",
@@ -166,6 +167,15 @@ const CONFINED: &[(&str, &str)] = &[
   // Claude Code sets. `render::pickup_session` is the one reader; the MCP tool
   // calls it rather than reading the variable itself.
   ("CLAUDE_CODE_SESSION_ID", "crates/intent-cli/src/render.rs"),
+  // **hv DECISION 129 (2026-12-01): THE STAGED CHECKS ARE THE COMMIT GATE'S**
+  // (issue I841398a). git names the index of the commit it is making in
+  // `GIT_INDEX_FILE` for every commit hook, and that is the one way to know a
+  // commit is being made: a plain `git commit` names `.git/index`, the default,
+  // so git's own answer cannot tell a commit from no commit. hv allowed the
+  // read, confined to one file as `HOME` is, and declined the other way, a
+  // doctor that judges the index on every run. `doctor::commit_index_named`
+  // is the one reader.
+  ("GIT_INDEX_FILE", "crates/intentsvcs/src/doctor.rs"),
 ];
 
 /// A variable read only under a non-release cargo feature, in exactly one file:

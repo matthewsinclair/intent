@@ -274,6 +274,26 @@ pub enum FindingClass {
   /// class would put "run the renderer" and "decide which of these you meant"
   /// behind the same word.
   AttachmentDrift,
+  /// The next commit stages one half of a pair of files that one verb writes
+  /// together, and the other half is changed and not staged (issue I841398a):
+  /// a board's `board.json` with its `wip.md` or with an inbox view rendered
+  /// from it, a thread's, a work package's or an issue's record with its view,
+  /// or an attachment's file with its record.
+  ///
+  /// **THE WORKING TREE AGREES WITH ITSELF, SO NO OTHER CHECK SEES IT.** Every
+  /// skew check reads the working tree, where both halves are current. The
+  /// commit holds one half, and the skew shows in every tree checked out from
+  /// it, not in the tree of the session that made it.
+  HalfStaged,
+  /// The next commit stages an attachment's file whose record does not hold
+  /// its bytes (issue I841398a, hv decision 124).
+  ///
+  /// **NOT [`FindingClass::AttachmentDrift`], AND THE DIFFERENCE IS WHAT A
+  /// COMMIT CARRIES.** That class says the working copy differs from the
+  /// record and owes nothing, since nothing is committed. This one says the
+  /// commit carries the difference, so every tree checked out from it holds a
+  /// file that its record does not describe.
+  StagedDrift,
   /// The canon parses and validates, but says two things that cannot both be
   /// true -- an acceptance test covering a criterion that does not exist, a
   /// completed thread with no completion date. The schema cannot catch these:
@@ -769,6 +789,22 @@ impl FindingClass {
         6,
         "attachment-drift",
         "copy the working file somewhere outside the project FIRST -- nothing can re-derive either side, so this is the only step that cannot lose anything. Then compare it against what the store holds and decide which one you meant, and put the text you meant where you want it BY HAND: an attachment is AUTHORED, so no sync direction rewrites it for you -- `--to-disk` re-derives the generated views and leaves this file exactly as it stands",
+      ),
+      // Rank 6 with the view and attachment classes: the same files, judged
+      // as the commit holds them. Each finding carries its own remedy, which
+      // names the files of its pair.
+      Self::HalfStaged => (
+        6,
+        "half-staged",
+        "stage the half the line names as well, so the commit holds the pair whole, or unstage the half that is staged: one verb writes the two together, and a commit that holds one of them shows a skew in every tree checked out from it",
+      ),
+      // **THE COMMAND IS ON EACH FINDING'S OWN REMEDY, SCOPED TO ITS THREAD**
+      // (hv decision 124). The blast-radius rule above refuses the unscoped
+      // store-ward sync in a class remedy, which replaces the whole store.
+      Self::StagedDrift => (
+        6,
+        "staged-drift",
+        "carry the staged file into its record with the sync, scoped to its one thread, that the finding's own remedy names; then stage the file and its record together. Or unstage the file, if the record holds the bytes you meant",
       ),
       Self::ModelInconsistent => (
         7,

@@ -2373,6 +2373,23 @@ fn file_checks(
   }
   report.unattached.sort();
 
+  // **WHAT A COMMIT HOLDS, READ ONLY WHILE GIT MAKES ONE** (issue I841398a).
+  // git names the index of the commit it is making in `GIT_INDEX_FILE` for
+  // every commit hook, a plain `git commit`, `--only` and `-a` alike, and each
+  // git read here then reads that index. So the gate judges the commit, and
+  // its hook does not change (hv decision 107). Outside a commit nothing
+  // staged is judged: the index is work in progress there. A repair that
+  // writes a thread's views while a merge has staged its record, as
+  // `sync --apply` does after a pull, ends in a doctor run of its own, and
+  // that run must not fail the repair for a state no commit holds (dc's
+  // booking, 2026-12-01). The commit that follows is judged at the gate.
+  let staged = if commit_index_named() {
+    staged_paths(project, report)
+  } else {
+    std::collections::BTreeSet::new()
+  };
+  half_staged(project, canon, &staged, report);
+
   // The working tree, scanned fresh. `previous` is empty deliberately: doctor
   // asks "can every modelled file be read as what it claims to be", which does
   // not depend on what changed since last time, and passing the stored index
@@ -2388,7 +2405,7 @@ fn file_checks(
       // said, by `Project::disk_folds_case`'s rule, and claims nothing.
       let (fold, unread) = crate::project::fold_or_finding(project);
       report.findings.extend(unread);
-      attachment_drift(project, canon, &entries, fold, report);
+      attachment_drift(project, canon, &entries, fold, &staged, report);
     }
     Err(e) => report.findings.push(Finding::new(
       project.relative(project.root()),
@@ -2396,6 +2413,204 @@ fn file_checks(
       format!("the working tree could not be scanned: {e}"),
     )),
   }
+}
+
+/// Whether git is making a commit and has named its index: git sets
+/// `GIT_INDEX_FILE` for every commit hook (issue I841398a). Read once, here,
+/// so the staged checks belong to the commit gate and to nothing else.
+fn commit_index_named() -> bool {
+  std::env::var_os("GIT_INDEX_FILE").is_some()
+}
+
+/// Every path the commit being made changes, project-relative (issue
+/// I841398a). Outside a work tree nothing is staged. A git that refuses is
+/// said, and nothing is taken as staged, so neither staged check claims a pass
+/// it did not make.
+fn staged_paths(project: &Project, report: &mut Report) -> std::collections::BTreeSet<String> {
+  match crate::gitstate::staged(project.root(), &[".".to_string()]) {
+    Ok(paths) => paths.into_iter().collect(),
+    Err(e) => {
+      report.findings.push(Finding::new(
+        project.relative(project.root()),
+        FindingClass::Advisory,
+        format!(
+          "git did not say what the next commit stages ({e}), so a commit that holds half of a pair, or an attachment its record does not hold, is not refused here"
+        ),
+      ));
+      std::collections::BTreeSet::new()
+    }
+  }
+}
+
+/// Each pair of files one verb writes together, project-relative (issue
+/// I841398a): a board's `board.json` with its `wip.md` and with each inbox
+/// view rendered from it, a thread's record with its cover, a work package's
+/// record with its cover, an issue's record with its view, and an
+/// attachment's file with its record.
+///
+/// **PAIRS, NOT A THREAD'S WHOLE SET OF FILES.** Two seats in one checkout
+/// work on one thread's packages, and each commits its own. A check over the
+/// whole set would refuse each seat's commit for the other seat's work.
+fn written_pairs(project: &Project, canon: &Canon, report: &mut Report) -> Vec<(String, String)> {
+  let rel = |path: std::path::PathBuf| project.relative(&path);
+  let mut pairs = Vec::new();
+  match project.board_nodes() {
+    Ok(nodes) => {
+      for node in &nodes {
+        let board = rel(project.board_json(node));
+        pairs.push((board.clone(), rel(project.wb_board_view(node))));
+        for recipient in nodes.iter().filter(|r| *r != node) {
+          pairs.push((board.clone(), rel(project.wb_inbox_view(recipient, node))));
+        }
+      }
+    }
+    Err(e) => report.findings.push(Finding::new(
+      rel(project.whiteboard_dir()),
+      FindingClass::Advisory,
+      format!(
+        "the whiteboard was not read ({e}), so a commit that holds half of a board's files is not refused here"
+      ),
+    )),
+  }
+  for thread in &canon.threads {
+    let files = ThreadFiles::of(project, thread);
+    pairs.push((
+      rel(project.thread_json(&thread.id)),
+      rel(project.info_view(&thread.id)),
+    ));
+    for wp in &thread.wps {
+      pairs.push((
+        files.wp(&wp.seq.stored()),
+        rel(project.wp_info_view(&thread.id, wp.seq)),
+      ));
+    }
+    for att in &thread.attachments {
+      pairs.push((
+        rel(project.thread_dir(&thread.id).join(&att.path)),
+        files.attachment(&att.path),
+      ));
+    }
+  }
+  for issue in &canon.issues {
+    pairs.push((
+      rel(project.issue_json(issue.number)),
+      rel(project.issue_view(issue.number)),
+    ));
+  }
+  pairs
+}
+
+/// **A COMMIT THAT HOLDS ONE HALF OF A PAIR IS REFUSED, AND THE OTHER HALF IS
+/// NAMED** (issue I841398a, the issue's own smaller step): a staged half whose
+/// other half is changed and not staged. Where both halves are staged, the
+/// commit holds the two as they were staged together, so nothing is said.
+fn half_staged(
+  project: &Project,
+  canon: &Canon,
+  staged: &std::collections::BTreeSet<String>,
+  report: &mut Report,
+) {
+  if staged.is_empty() {
+    return;
+  }
+  // Each half that is not staged, with the staged halves it is written with.
+  let mut lacks: std::collections::BTreeMap<String, std::collections::BTreeSet<String>> =
+    std::collections::BTreeMap::new();
+  for (one, other) in written_pairs(project, canon, report) {
+    for (held, lacked) in [(&one, &other), (&other, &one)] {
+      if staged.contains(held) && !staged.contains(lacked) {
+        lacks
+          .entry(lacked.clone())
+          .or_default()
+          .insert(held.clone());
+      }
+    }
+  }
+  if lacks.is_empty() {
+    return;
+  }
+  let asked: Vec<String> = lacks.keys().cloned().collect();
+  let Some(changed) = sync::uncommitted(project.root(), &asked) else {
+    report.findings.push(Finding::new(
+      project.relative(project.root()),
+      FindingClass::Advisory,
+      "git did not say which files are changed and not staged, so a commit that holds half of a pair is not refused here",
+    ));
+    return;
+  };
+  for lacked in changed {
+    let Some(held) = lacks.get(&lacked.path) else {
+      continue;
+    };
+    let verb = if held.len() == 1 { "is" } else { "are" };
+    let held = held
+      .iter()
+      .map(|h| format!("`{h}`"))
+      .collect::<Vec<_>>()
+      .join(" and ");
+    report.findings.push(
+      Finding::new(
+        &lacked.path,
+        FindingClass::HalfStaged,
+        format!(
+          "{held} {verb} staged, and this file, which the same verb writes, is {}: the commit holds one half of the pair",
+          lacked.state.describe()
+        ),
+      )
+      .with_remedy(format!(
+        "stage `{}` too, so the commit holds the pair whole, or unstage {held}",
+        lacked.path
+      )),
+    );
+  }
+}
+
+/// **WHAT THE COMMIT CARRIES OF AN ATTACHMENT, AGAINST ITS RECORD** (issue
+/// I841398a, hv decision 124): the bytes the index holds, hashed by the one
+/// hasher, so a file staged and then edited again is judged as it is staged.
+/// True when it made a finding, so the working copy's advisory does not say
+/// the same thing a second time.
+fn staged_drift(
+  project: &Project,
+  thread: &Thread,
+  att: &crate::model::Attachment,
+  rel: &str,
+  report: &mut Report,
+) -> bool {
+  let held = match crate::gitstate::blob(project.root(), "", rel) {
+    Ok(Some(bytes)) => crate::model::sha256_hex(&bytes),
+    // The commit removes the file, and absence is not drift.
+    Ok(None) => return false,
+    Err(e) => {
+      report.findings.push(Finding::new(
+        rel,
+        FindingClass::Advisory,
+        format!(
+          "the bytes the commit stages were not read ({e}), so whether it carries a file its record does not hold is not checked"
+        ),
+      ));
+      return false;
+    }
+  };
+  if held == att.sha256 {
+    return false;
+  }
+  let record = ThreadFiles::of(project, thread).attachment(&att.path);
+  report.findings.push(
+    Finding::new(
+      rel,
+      FindingClass::StagedDrift,
+      format!(
+        "the commit stages bytes that hash to {held}, and the file's record `{record}` holds {}",
+        att.sha256
+      ),
+    )
+    .with_remedy(format!(
+      "run `intent sync --to-store {}` to carry the file into its record, then stage `{rel}` and `{record}` together; or unstage `{rel}`, if the record holds the bytes you meant",
+      thread.id.stored()
+    )),
+  );
+  true
 }
 
 /// **An attachment whose working copy no longer matches the bytes canon
@@ -2435,6 +2650,7 @@ fn attachment_drift(
   canon: &Canon,
   entries: &[crate::sync::FileEntry],
   fold: Option<bool>,
+  staged: &std::collections::BTreeSet<String>,
   report: &mut Report,
 ) {
   let on_disk: std::collections::BTreeMap<&str, &crate::sync::FileEntry> =
@@ -2483,6 +2699,12 @@ fn attachment_drift(
           twin,
           &rel,
         ));
+      }
+      // **A STAGED FILE IS JUDGED AS THE COMMIT HOLDS IT, AND REFUSES** (issue
+      // I841398a, hv decision 124). The working copy's drift below stays
+      // advisory, for a file the commit does not carry.
+      if staged.contains(&rel) && staged_drift(project, thread, att, &rel, report) {
+        continue;
       }
       // The row's own spelling first; on a disk that folds, a twin IS the
       // row's working copy and is compared as it (no rename is inferred).
