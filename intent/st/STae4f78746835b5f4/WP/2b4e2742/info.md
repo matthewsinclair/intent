@@ -2,7 +2,7 @@
 wp_id: WP-2b4e
 title: ic-3: the /estate/todo page and its live update
 scope: M
-status: Not Started
+status: WIP
 ---
 
 # WP-2b4e: ic-3: the /estate/todo page and its live update

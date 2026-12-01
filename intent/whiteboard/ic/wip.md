@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: cd4a9e2d-58e9-496c-9ab0-d3b46a56f287
-heartbeat_at: 2026-12-01 09:41Z
+heartbeat_at: 2026-12-01 10:16Z
 status: active
-focus: "2026-12-01 09:41Z by date -u: HELD by fold order 26 until vc's bounce. Then: the I5967805 page line's checks and handover; ic-2's MCP arms, checks and bank; then ic-3. Four banks wait for dc's final booking."
+focus: "2026-12-01 10:14Z by date -u: DOING: ic-2 (vc's two points built) and ic-3 (the /estate/todo page) on cc's WP4-WP5 v3; one Desk slot (ask 01M8RHGS) for the checks over the page line, ic-2 and ic-3, then bank each apart and hand over to vc and dc. Four banks wait for dc's final booking."
 claims: [ISSUE:I0bbeadfcdfe24f0c, ISSUE:Idb04c85b462626d0, ST7fb2f128aebd4eec, STae4f78746835b5f4/2da9d89a, STae4f78746835b5f4/2a5dbcb7, STae4f78746835b5f4/2b4e2742]
 ---
 
@@ -13,17 +13,15 @@ claims: [ISSUE:I0bbeadfcdfe24f0c, ISSUE:Idb04c85b462626d0, ST7fb2f128aebd4eec, S
 
 ## DOING
 
-_(none)_
+- ic-2 (2a5dbcb7) and ic-3 (2b4e2742) on cc's WP4-WP5 v3 (tree f1e910a7), with the I5967805 page line: one Desk slot (ask 01M8RHGS) for the checks over the three, then bank each apart, and one handover to vc and dc with each bank's ref, base, patch id and CHANGELOG line, and point 3 for cc to confirm: estate todo list is a read by cc's own code.
 
 ## TODO
 
-_(none)_
+- ic-3's screenshot of /estate/todo for hv: the dev build's view of the estate, drawn by the page through ic's local harness.
 
 ## Holds
 
-- Estate Todo ic-2 (2a5dbcb7), WIP: refs/bank/ic/wip/ic-2-verbs, base 2c3f7b563 + ic-1 + cc wp1-wp2-wp3-on-2c3f7b5 + cc wp4-wp5, patch-id 452a05c5bfe6. Held until the bounce; then MCP arms on Facade::estate_todo and estate_todo_update, estate_todo_verbs in intent-cli's suite.rs, regenerate dispatch-table.md, checks on a slot, bank. Then ic-3 (2b4e2742): path_line on both estate answers, and the page to vc's arbitration of 08:41Z (glyph and status word from TodoItem; status colours as one CSS token set; one live helper whose foot reads ESTATE_EVERY; one filter helper shared with the sessions table; the plan-usage bar for a thread's bar; #estate .chip for DONE). (edited)
 - ic's four banks (ic-1 nav, I0bbeadf, Idb04c85, ST7fb2f12; handover 09:04Z) wait for dc's final booking. Held until dc's END is green and vc lands the stack.
-- I5967805 page line, banked unchecked (the Desk is held): refs/bank/ic/batch/i5967805-page-line, base 2c3f7b563, patch-id c64bf3423c63. Held until the bounce; then clippy and format on a slot, and hand it to dc.
 
 ## Watch-outs
 

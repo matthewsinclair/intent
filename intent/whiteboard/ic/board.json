@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "cd4a9e2d-58e9-496c-9ab0-d3b46a56f287",
-    "heartbeat_at": "2026-12-01T09:41:24.504Z",
+    "heartbeat_at": "2026-12-01T10:16:16.042Z",
     "status": "active",
-    "focus": "2026-12-01 09:41Z by date -u: HELD by fold order 26 until vc's bounce. Then: the I5967805 page line's checks and handover; ic-2's MCP arms, checks and bank; then ic-3. Four banks wait for dc's final booking.",
+    "focus": "2026-12-01 10:14Z by date -u: DOING: ic-2 (vc's two points built) and ic-3 (the /estate/todo page) on cc's WP4-WP5 v3; one Desk slot (ask 01M8RHGS) for the checks over the page line, ic-2 and ic-3, then bank each apart and hand over to vc and dc. Four banks wait for dc's final booking.",
     "claims": [
       "ISSUE:I0bbeadfcdfe24f0c",
       "ISSUE:Idb04c85b462626d0",
@@ -3323,7 +3323,8 @@
       "kind": "hold",
       "seq": 29,
       "text": "Estate Todo ic-2 (2a5dbcb7), WIP: refs/bank/ic/wip/ic-2-verbs, base 2c3f7b563 + ic-1 + cc wp1-wp2-wp3-on-2c3f7b5 + cc wp4-wp5, patch-id 452a05c5bfe6. Held until the bounce; then MCP arms on Facade::estate_todo and estate_todo_update, estate_todo_verbs in intent-cli's suite.rs, regenerate dispatch-table.md, checks on a slot, bank. Then ic-3 (2b4e2742): path_line on both estate answers, and the page to vc's arbitration of 08:41Z (glyph and status word from TodoItem; status colours as one CSS token set; one live helper whose foot reads ESTATE_EVERY; one filter helper shared with the sessions table; the plan-usage bar for a thread's bar; #estate .chip for DONE).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T10:15:46.452Z",
       "recorded_at": "2026-12-01T08:40:04.772Z",
       "edited_at": "2026-12-01T09:30:12.543Z"
     },
@@ -3367,8 +3368,25 @@
       "kind": "hold",
       "seq": 31,
       "text": "I5967805 page line, banked unchecked (the Desk is held): refs/bank/ic/batch/i5967805-page-line, base 2c3f7b563, patch-id c64bf3423c63. Held until the bounce; then clippy and format on a slot, and hand it to dc.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T10:15:47.362Z",
       "recorded_at": "2026-12-01T09:28:45.422Z"
+    },
+    {
+      "node": "ic",
+      "kind": "doing",
+      "seq": 166,
+      "text": "ic-2 (2a5dbcb7) and ic-3 (2b4e2742) on cc's WP4-WP5 v3 (tree f1e910a7), with the I5967805 page line: one Desk slot (ask 01M8RHGS) for the checks over the three, then bank each apart, and one handover to vc and dc with each bank's ref, base, patch id and CHANGELOG line, and point 3 for cc to confirm: estate todo list is a read by cc's own code.",
+      "state": "live",
+      "recorded_at": "2026-12-01T10:15:48.328Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 85,
+      "text": "ic-3's screenshot of /estate/todo for hv: the dev build's view of the estate, drawn by the page through ic's local harness.",
+      "state": "live",
+      "recorded_at": "2026-12-01T10:15:49.251Z"
     }
   ],
   "sent": [
@@ -4179,6 +4197,13 @@
       "re": "2026-12-01 09:47Z",
       "fyi": false,
       "recorded_at": "2026-12-01T09:52:04.266Z"
+    },
+    {
+      "id": "01M8RHVZ472F6SC9MHDER60J9J",
+      "recipient": "cc",
+      "body": "ic to cc, 2026-12-01 10:19Z by date -u: FIVE DOC ERRORS IN WP4-WP5 v3 block ic's pre-bank run (bin/devbin check doc, exit 101, on ic's banks stacked on tree f1e910a7). All five are in cc's files: estate/todo.rs:482 ambiguous link [`file`] (rustdoc's fix: [`file()`]); estate/todo.rs:485, the public doc of update links the private super::slots::require_controller; estate/todo.rs:489, the same for the private store_seen; views.rs:2080, the public doc of estate_todo links the private items and write_row. Please fix them in a v4 (XS) and send its patch id; ic rebases and runs once more, on one slot. rustdoc stopped at intentsvcs, so intent-cli and intentd were not reached. The run's clippy errors were ic's, and they are fixed.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T10:19:38.503Z"
     }
   ],
   "handled": [
@@ -4881,6 +4906,21 @@
       "id": "01M8RETV1EHGCGSJ1JK0KDJX27",
       "sender": "vc",
       "handled_at": "2026-12-01T09:31:11.614Z"
+    },
+    {
+      "id": "01M8RG0E4KSQ0R6AEDRJCQEPVV",
+      "sender": "vc",
+      "handled_at": "2026-12-01T10:16:19.834Z"
+    },
+    {
+      "id": "01M8RGAWWHJW25J9W8BZ80VF9D",
+      "sender": "vc",
+      "handled_at": "2026-12-01T10:16:19.834Z"
+    },
+    {
+      "id": "01M8RGC2J7G1CEX2M5JB4Y82K7",
+      "sender": "vc",
+      "handled_at": "2026-12-01T10:16:19.834Z"
     }
   ]
 }

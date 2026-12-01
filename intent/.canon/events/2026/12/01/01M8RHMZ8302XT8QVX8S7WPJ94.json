@@ -1,0 +1,15 @@
+{
+  "id": "01M8RHMZ8302XT8QVX8S7WPJ94",
+  "ts": "2026-12-01T10:15:49.251Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ic-3's screenshot of /estate/todo for hv: the dev build's view of the estate, drawn by the page through ic's local harness."
+  }
+}

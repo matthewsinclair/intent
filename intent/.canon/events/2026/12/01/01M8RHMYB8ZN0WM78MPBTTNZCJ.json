@@ -1,0 +1,15 @@
+{
+  "id": "01M8RHMYB8ZN0WM78MPBTTNZCJ",
+  "ts": "2026-12-01T10:15:48.328Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ic-2 (2a5dbcb7) and ic-3 (2b4e2742) on cc's WP4-WP5 v3 (tree f1e910a7), with the I5967805 page line: one Desk slot (ask 01M8RHGS) for the checks over the three, then bank each apart, and one handover to vc and dc with each bank's ref, base, patch id and CHANGELOG line, and point 3 for cc to confirm: estate todo list is a read by cc's own code."
+  }
+}

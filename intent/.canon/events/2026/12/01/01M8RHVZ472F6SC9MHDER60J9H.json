@@ -1,0 +1,17 @@
+{
+  "id": "01M8RHVZ472F6SC9MHDER60J9H",
+  "ts": "2026-12-01T10:19:38.503Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc, 2026-12-01 10:19Z by date -u: FIVE DOC ERRORS IN WP4-WP5 v3 block ic's pre-bank run (bin/devbin check doc, exit 101, on ic's banks stacked on tree f1e910a7). All five are in cc's files: estate/todo.rs:482 ambiguous link [`file`] (rustdoc's fix: [`file()`]); estate/todo.rs:485, the public doc of update links the private super::slots::require_controller; estate/todo.rs:489, the same for the private store_seen; views.rs:2080, the public doc of estate_todo links the private items and write_row. Please fix them in a v4 (XS) and send its patch id; ic rebases and runs once more, on one slot. rustdoc stopped at intentsvcs, so intent-cli and intentd were not reached. The run's clippy errors were ic's, and they are fixed.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
