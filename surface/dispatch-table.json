@@ -7443,7 +7443,7 @@
     },
     {
       "path": "discover",
-      "help": "Find Intent projects under a directory and register the ones this build can serve",
+      "help": "Find Intent projects under a directory, register the ones this build can serve, and unregister each root under it that holds no Intent project now",
       "args": [
         {
           "name": "fromdir",
@@ -7464,7 +7464,7 @@
           "disposition": "keep"
         }
       ],
-      "basis": "hv, 2026-09-13, first-hand: _we need an 'intent discover [fromdir]' command that looks for all intent projects from the current dir (by default) or a dir that is passed in as a param. Whenever it finds one, it confirms that it is 'config compatible' with the current intentd, and then ensures that it is registered in the global config for intentd to find._ The walk's bounds and what compatible means are in ST0074's design.md, WP-03.",
+      "basis": "hv, 2026-09-13, first-hand: _we need an 'intent discover [fromdir]' command that looks for all intent projects from the current dir (by default) or a dir that is passed in as a param. Whenever it finds one, it confirms that it is 'config compatible' with the current intentd, and then ensures that it is registered in the global config for intentd to find._ The walk's bounds and what compatible means are in ST0074's design.md, WP-03. hv decision 126 (2026-12-01, issue I542bd9c): it also unregisters each registered root under the start directory that holds no Intent project now, because no other verb removes a registry entry and the registry only grew.",
       "owner_wp": "ST0074 WP-03",
       "disposition": "new-surface",
       "read_or_mutate": "mutate",
