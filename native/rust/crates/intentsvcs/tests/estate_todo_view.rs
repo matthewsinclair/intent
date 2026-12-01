@@ -186,9 +186,17 @@ fn a_gone_root_an_older_store_and_an_unregistered_project_are_rows_with_remedies
     matches!(state_of(&view, &alpha), Some(ProjectState::Read { .. })),
     "alpha was not read: {view:?}"
   );
+  // A gone root names both ways out: register the project where it moved, or
+  // run discover over its parent at depth 0, which removes the entry and
+  // registers nothing under the parent (issue I542bd9c).
+  let removes = format!("intent discover {} --depth 0", estate.base.display());
   assert!(
-    matches!(state_of(&view, &gone), Some(ProjectState::Unread(u)) if !u.remedy.is_empty()),
-    "a gone root is not a row with a remedy: {view:?}"
+    matches!(
+      state_of(&view, &gone),
+      Some(ProjectState::Unread(u))
+        if u.remedy.contains("--depth 0`; if it is gone") && u.remedy.contains(&removes)
+    ),
+    "a gone root is not a row whose remedy names both ways out: {view:?}"
   );
   assert!(
     matches!(state_of(&view, &older), Some(ProjectState::Unread(u)) if !u.remedy.is_empty()),

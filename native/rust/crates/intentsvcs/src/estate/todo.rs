@@ -151,7 +151,10 @@ impl Serialize for ProjectTodo {
 /// be read is a row of the view, never an error of it.
 pub fn read(registry: &Path) -> Result<EstateTodo, ProjectsError> {
   let roots = crate::projects::load(registry)?.roots();
-  let mut projects: Vec<ProjectTodo> = roots.iter().map(|root| registered(root)).collect();
+  let mut projects: Vec<ProjectTodo> = roots
+    .iter()
+    .map(|root| registered(root, registry))
+    .collect();
   let (unlisted, unscanned) = unregistered(&roots);
   projects.extend(unlisted);
   Ok(EstateTodo {
@@ -162,8 +165,35 @@ pub fn read(registry: &Path) -> Result<EstateTodo, ProjectsError> {
 }
 
 /// One registered project's row: its buckets, or why it was not read.
-fn registered(root: &Path) -> ProjectTodo {
+///
+/// **A ROOT WITH NO PROJECT AT IT IS SAID AS THAT, NOT AS AN OS ERROR** (ic's
+/// read of the live view, 2026-12-01). The registry names a root where no
+/// Intent project is now, because the project moved or is gone. The test is
+/// discover's own, [`crate::projects::holds_no_project`], and `discover` over
+/// the root's parent at depth 0 unregisters the root and registers nothing
+/// under the parent (issue I542bd9c, hv decision 126). So the remedy names a
+/// verb, and no hand edit of the registry at `registry`. A root that could not
+/// be read is no proof, so it goes to `Project::open`, which says why.
+fn registered(root: &Path, registry: &Path) -> ProjectTodo {
   let shown = root.display().to_string();
+  if matches!(crate::projects::holds_no_project(root), Ok(true)) {
+    let parent = root.parent().unwrap_or(root);
+    return ProjectTodo {
+      name: directory_name(root),
+      root: shown,
+      state: ProjectState::Unread(Unread {
+        why: format!(
+          "no Intent project is at this root now: {} is not a file",
+          Project::config_path(root).display()
+        ),
+        remedy: format!(
+          "if the project moved, register it where it is now with `intent discover <its path> --depth 0`; if it is gone, `intent discover {} --depth 0` removes it from the registry at {}",
+          shell_word(parent),
+          registry.display()
+        ),
+      }),
+    };
+  }
   let project = match Project::open(root) {
     Ok(project) => project,
     Err(e) => {
@@ -515,7 +545,7 @@ pub fn update(dirs: &Dirs, caller: &Caller, registry: &Path) -> Result<Updated, 
         kept += 1;
       }
       _ => {
-        let mut row = serde_json::to_value(registered(root))?;
+        let mut row = serde_json::to_value(registered(root, registry))?;
         if let (Some(seen), Some(fields)) = (seen, row.as_object_mut()) {
           fields.insert("seen".to_string(), Value::String(seen));
         }
