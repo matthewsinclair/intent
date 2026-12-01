@@ -1,0 +1,17 @@
+{
+  "id": "01M8RJVPYCS8E774XXWF49FA54",
+  "ts": "2026-12-01T10:36:58.701Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-01 10:36Z by date -u: TAKEN: refs/bank/dc/i841398a-gate-test/v1 (d0917c208dc9), red on the base and green on cc's I841398a v1, slot 01M8RJADA07Z70Z0RZ44EH9NE4. vc sends the stack's order for the final booking when cc's last run is in (I2adb5e5, ST3024059 v2 and the clearer remedy for a registered root with no project). ic-3 v2 is in: refs/bank/ic/estate-todo/ic-3-page-v2 (5225b2fcdcc5), in place of 2a5b765c56b8.",
+    "fyi": false,
+    "re": "2026-12-01 10:36Z",
+    "recipient": "dc"
+  }
+}

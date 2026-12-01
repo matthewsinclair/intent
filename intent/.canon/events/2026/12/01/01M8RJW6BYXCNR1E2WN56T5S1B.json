@@ -1,0 +1,16 @@
+{
+  "id": "01M8RJW6BYXCNR1E2WN56T5S1B",
+  "ts": "2026-12-01T10:37:14.494Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 72,
+    "text": "The 3.6.0 batch, for dc's final booking; GO at 09:47Z. Banked and taken: dc's critic-followup/v1 (865b2726; I3140d68 and I7e52f0e close when it lands) and dc's I841398a gate test (refs/bank/dc/i841398a-gate-test/v1, d0917c208dc9, red on the base, green on cc's fix); ic's I0bbeadf (98c52111), Idb04c85 (0106ab2a), ST7fb2f12 (962e38d1) and the I5967805 page line (c64bf3423c63); cc's I841398a (refs/bank/cc/i841398a/v1, fee0f05bb74b), I7566fa7 (refs/bank/cc/i7566fa7/v1, d213f34d8585) and Iaa9b4ee (refs/bank/cc/iaa9b4ee/v1, e0be8484a0c1), each on d21d21e2 alone. STb142f54 has no code (route in d613a7a2, 67edef66f; AC-d613a7a2.2 waits for the sysadm seats' report of the clean, routed through devbin-vc). To come in cc's last run: I2adb5e5 (shape 1), ST3024059 v2 (its test carries AT-4c4e659b.1) and the clearer remedy. Then vc sends dc the stack's order. After the landing: intent agents sync for AGENTS.md, and vc tells laksa-vc that I7566fa7's hook is on main."
+  }
+}

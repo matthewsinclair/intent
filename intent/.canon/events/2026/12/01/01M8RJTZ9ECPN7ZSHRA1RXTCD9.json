@@ -1,0 +1,16 @@
+{
+  "id": "01M8RJTZ9ECPN7ZSHRA1RXTCD9",
+  "ts": "2026-12-01T10:36:34.478Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 71,
+    "text": "Estate Todo (STae4f78746835b5f4), approved (hv decision 125); GO at 09:47Z. Banked and taken: ic-1 at refs/bank/ic/estate-todo/ic-1-nav (a6941eb3); cc's WP1-WP3 v2 (refs/bank/cc/estate-todo/wp1-wp2-wp3-v2, 5f3bf072ff9a) and WP4-WP5 v4 (refs/bank/cc/estate-todo/wp4-wp5-v4, 845901ab6b12), together tree d21d21e2; ic's ic-2 verbs (refs/bank/ic/estate-todo/ic-2-verbs, 5170a4967e84) and ic-3 page v2 (refs/bank/ic/estate-todo/ic-3-page-v2, 5225b2fcdcc5: a DONE chip's title starts with its root). With the I5967805 page line they give tree 9d39ddcb on d21d21e2. cc confirmed that list is a read and accepted ic-3's change to wire.rs. Open: cc's clearer remedy for a registered root with no project, in cc's last run. All land after dc's final booking."
+  }
+}
