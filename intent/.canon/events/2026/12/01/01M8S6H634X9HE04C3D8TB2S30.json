@@ -1,0 +1,15 @@
+{
+  "id": "01M8S6H634X9HE04C3D8TB2S30",
+  "ts": "2026-12-01T16:20:45.296Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I2b4e015c0cbed800"
+  },
+  "payload": {
+    "severity": "high",
+    "title": "intentd's census prune deletes the estate todo view (todo.json reads as a session record)"
+  }
+}

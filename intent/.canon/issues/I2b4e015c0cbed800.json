@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I2b4e015c0cbed800",
+  "origin": "01M8S6H634X9HE04C3D8TB2S30",
+  "realised": true,
+  "slug": "intentd-s-census-prune-deletes-the-estate-todo-v",
+  "title": "intentd's census prune deletes the estate todo view (todo.json reads as a session record)",
+  "status": "open",
+  "severity": "high",
+  "created": "2026-12-01",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nIn 3.6.0, the Desk's estate todo view file, `~/.local/state/intent/estate/todo.json`, is deleted within one census tick of each write. So `/estate/todo` says the view \"has not been written yet\", whatever the Desk's prompt hook or a hand-run `intent estate todo update` writes.\n\n## Cause\n\n`intentsvcs::estate::prune` removes the record of each session that is gone. It finds a record as `<session-id>.json` in the estate directory (`record_paths`), and `valid_session_id` accepts any name made of ASCII letters, digits and `-`. `todo` is such a name, so `todo.json` reads as the record of a session called `todo`. No live session has that id, so `prune` removes the file. `intentd.endpoint.json` survives only because its stem holds a dot.\n\nintentd's census runs `estate::host_prune` on every whole tick (`intentd/src/census.rs`, `gather`), so a running intentd deletes the view seconds after each write. `intent estate prune` deletes it too.\n\nThe view file and the session records share one directory, and the record test matches the view's name. The update path (`slots pending` for the Desk, and `estate todo update`) writes the file correctly.\n\n## Evidence\n\n- 2026-12-01: `todo.json` was on disk at 16:19:23Z, written by the Desk's hand-run update at about 16:18Z. It was gone at 16:19:51Z, with intentd running.\n- Reproduced with brew's 3.6.0 (9d8335482afa), under an isolated `HOME`: a `todo.json` and an `intentd.endpoint.json` in the estate directory, no Claude sessions, then `intent estate prune` printed `removed: .../estate/todo.json` and `done: 1 removed`. The endpoint file stayed.\n\n## Fix\n\nThe prune must remove only session records. Keep the view file out of the set that `record_paths` returns, eg by giving the view a name that no session id can match, or by matching a record only to a well-formed Claude session id. Add a test: a prune beside a written view leaves the view.\n\n## Workaround until the fix ships\n\nNone that lasts: each write is deleted at the next census tick.\n"
+}
