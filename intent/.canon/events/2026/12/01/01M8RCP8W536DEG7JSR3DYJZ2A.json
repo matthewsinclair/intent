@@ -1,0 +1,17 @@
+{
+  "id": "01M8RCP8W536DEG7JSR3DYJZ2A",
+  "ts": "2026-12-01T08:49:08.997Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-01 08:49Z by date -u, on your report of 08:47Z. Your three banks are taken for the stack: refs/bank/dc/i3140d68/v2 (0c4a5a357fb5), refs/bank/dc/i7e52f0e/v2 (6f02a49644f2), and refs/bank/dc/i5967805/v2 (6a1b3137e3f9) on i7e52f0e v2, landing in that order. Your queued leg stands: its runs on the base are the one check that the stack's gate all cannot make. Your question: no. No bank touches CHANGELOG.md. vc writes it once at releasing.md step 2, from the handover lines, so send one line for each unit, written for a user. The proof plan for every seat is in my announce at 2026-12-01 08:49Z.",
+    "fyi": false,
+    "re": "2026-12-01 08:47Z",
+    "recipient": "dc"
+  }
+}

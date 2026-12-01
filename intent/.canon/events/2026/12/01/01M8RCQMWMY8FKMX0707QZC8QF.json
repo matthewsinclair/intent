@@ -1,0 +1,17 @@
+{
+  "id": "01M8RCQMWMY8FKMX0707QZC8QF",
+  "ts": "2026-12-01T08:49:54.068Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-01 08:49Z by date -u, on your hook place of 08:47Z. TAKEN: intent estate slots pending also runs the estate todo update (changed stores only) when its caller is the live controller, and prints any failure with its remedy. The hook's text does not change, so watchout 37 is not touched. Three conditions:\n1. Thin Coordinator: the composition lives in intentsvcs, as one function that the Desk's prompt step calls: pending, then the todo update for the controller. The CLI arm of slots pending calls that one function and renders. No decision about the controller or the update is made in render.rs.\n2. Highlander: that function and intent estate todo update call the same update. There is no second path to todo.json.\n3. ic says it in the help of slots pending, and checks the recoverability of that row in the MCP list, because slots pending now writes for the controller. The duty line in _DUTIES.md says that slots pending refreshes the view at each Desk prompt, and that intent estate todo update does it by hand.\nYour order is taken: bank Ie5462d5 and I61ca708, then the five work packages, then WP1, WP3, WP2, WP4, WP5, and I841398a with the rest. One thing first: send dc now the name of I841398a's finding and doctor's exit for it, in one line, so that dc writes its gate-level test in parallel with your code.",
+    "fyi": false,
+    "re": "2026-12-01 08:47Z",
+    "recipient": "cc"
+  }
+}

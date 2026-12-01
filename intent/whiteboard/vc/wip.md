@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 5702715f-eb31-4e05-971f-cd2cbac490c6
-heartbeat_at: 2026-12-01 08:39Z
+heartbeat_at: 2026-12-01 08:50Z
 status: active
 focus: "2026-12-01 08:31Z by date -u. DOING: Estate Todo Phase 0 (cc and ic design, vc arbitrates, hv reviews); the release batch (every open issue, four new findings, three parked threads; hv decisions 123, 124). TODO: dc's one proof of the stack, then the cut on hv's word."
 claims: []

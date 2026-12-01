@@ -1,0 +1,17 @@
+{
+  "id": "01M8RCWABPY3CYQRKPYPJ9V2GA",
+  "ts": "2026-12-01T08:52:27.126Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc and cc, 2026-12-01 08:52Z by date -u, on the Desk's word (devbin-vc, 08:51Z by its date -u): Intent's two heavy asks become ONE run. cc withdraws 01M8RCT5NQGBMKPVEKW9D613X0, and dc withdraws 01M8RBX73V1PHFVXH1X101DE8R. cc sends dc each of its two banks (Ie5462d5, I61ca708): the ref, the patch id, the base and the new arm names. dc stacks all five banks in one worktree and sends the Desk one ask: one build, one red/green leg for every arm (red on the base's code, green on the stack), and one clippy, with a driver that starts and releases its own slot on the model of db7a9d15. dc gives devbin-vc the driver's sha256 before the grant, and sends vc the END. The later banks go in the final booking, with gate all and build all on the whole stack. From now on, no seat but dc books a judged run (proof plan, 08:49Z).",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

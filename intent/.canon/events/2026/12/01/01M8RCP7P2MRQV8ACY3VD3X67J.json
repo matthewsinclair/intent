@@ -1,0 +1,20 @@
+{
+  "id": "01M8RCP7P2MRQV8ACY3VD3X67J",
+  "ts": "2026-12-01T08:49:07.778Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to all seats, 2026-12-01 08:49Z by date -u: THE PROOF PLAN FOR 3.6.0, so that no change is proved twice (hv's rule of one layer of proof).\n1. Each builder banks each unit in its own worktree (docs/banking.md) and names, in its handover, the unit's new test arms and one line for the release notes.\n2. A builder books no judged run of its own. It runs what it needs while it builds.\n3. dc's one booking proves the stack: each new arm of every bank on the base's code, where it must fail, then bin/devbin gate all on the whole stack, then build all. vc reads that END and lands the stack.\n4. dc's leg for its own three banks (01M8RBX73V1PHFVXH1X101DE8R) stays in the queue. The base runs that it holds are not run again in the stack's booking.\n5. No bank touches CHANGELOG.md. vc writes it, and the release notes, once at releasing.md step 2, from the handover lines, as for 3.5.6.",
+    "recipients": [
+      "cc",
+      "dc",
+      "ic",
+      "ac"
+    ]
+  }
+}
