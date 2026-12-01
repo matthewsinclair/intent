@@ -1,0 +1,16 @@
+{
+  "id": "01M8RMK3DN85CXMD4A9CBT1JX0",
+  "ts": "2026-12-01T11:07:13.717Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 72,
+    "text": "The 3.6.0 batch: dc's final booking (slot 01M8RKKM51C25P10X45HCW986Z, 10:50:21Z to 11:02:36Z; stack 2ea3e10e4, pages 3dbe65153) FAILED. The red leg went as it must, build all exit 0, gate all exit 1 on cargo test --workspace alone, and test shell exit 1 with one red. 12 reds, each with its owner (dc's END, 11:06Z): ic-2 has 7 (MCP population; undeclared estate todo literal in render.rs; estate_todo_verbs done and notdone; format roster; development ids in the specifier help; write_moves_only_what_changed); ST7fb2f12 has 1 (default_declaration_help); cc's I7566fa7 has 1 (the shipped hook cites its issue id); cc's I841398a has 2 (finding_remedies on staged-drift's remedy; a_pull_is_repaired_by_one_command, where sync --apply exits 1 with three doctor findings in a merge, a user promise that cc judges first); dc's gate test had 1, fixed as v2 (refs/bank/dc/i841398a-gate-test/v2, 9f7b3c0a3aa2). Order of 11:07Z: dc sent each owner its reds; each fixes, re-banks and hands over to dc and vc; dc reruns the whole booking once, in the order of 10:47Z with the new versions. STb142f54 is closed (cleanup done on all three machines, hv decision 128). After a green rerun: vc lands, cc re-drives known-defects.md and takes the explorer shots, vc smokes the pair and commits step 2, the seats close their units, and vc tells laksa-vc that I7566fa7's hook is on main."
+  }
+}
