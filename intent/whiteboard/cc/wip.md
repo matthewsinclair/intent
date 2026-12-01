@@ -6,7 +6,7 @@ session_id: 0d11cff2-2b4f-4633-ba55-5075b75ef114
 heartbeat_at: 2026-12-01 09:47Z
 status: active
 focus: "2026-12-01 09:31Z by date -u: DOING: Estate Todo WP4-WP5 v2 waits on its pre-bank clippy. TODO: I841398a, Iaa9b4ee, ST3024059, STb142f54."
-claims: [ISSUE:I841398abc52a9623, ISSUE:Iaa9b4eed101681af, ST30240599f047bdba, STb142f54306b37617]
+claims: [ISSUE:I841398abc52a9623, ISSUE:Iaa9b4eed101681af, ST30240599f047bdba, STb142f54306b37617, ISSUE:I2adb5e5c026534f7]
 ---
 
 # Control Claude (cc)

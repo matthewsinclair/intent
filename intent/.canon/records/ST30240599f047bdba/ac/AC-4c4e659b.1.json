@@ -1,0 +1,8 @@
+{
+  "id": "AC-4c4e659b.1",
+  "text": "In a project that vendors devbin, the AGENTS.md that Intent renders tells each agent to run `bin/devbin howto forllms` before its first `bin/devbin` command. A project without devbin gets no such line.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

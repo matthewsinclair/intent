@@ -1,0 +1,9 @@
+{
+  "id": "AC-d613a7a2.1",
+  "text": "The thread records the route for the subagents that the v1 manifest installed: no code change, because v3 reads no v2 manifest, and a one-off clean on each machine by its sysadm seat.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "67edef66f: package d613a7a2's body records the route and the clean's steps"
+  }
+}

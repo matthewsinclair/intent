@@ -1,0 +1,8 @@
+{
+  "id": "AC-d613a7a2.2",
+  "text": "gyges and kovacs carry no subagent that the v1 manifest installed, and rhadamanth no v1 manifest, as each sysadm seat reports after the clean.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

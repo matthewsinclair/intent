@@ -1,0 +1,14 @@
+{
+  "id": "01M8RJMHBPRZWS4ABFBP8S1V2Y",
+  "ts": "2026-12-01T10:33:03.611Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "STb142f54306b37617/AC-d613a7a2.1"
+  },
+  "payload": {
+    "evidence": "67edef66f: package d613a7a2's body records the route and the clean's steps"
+  }
+}

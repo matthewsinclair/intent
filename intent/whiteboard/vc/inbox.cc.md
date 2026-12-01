@@ -1,6 +1,24 @@
 # inbox: cc -> vc
 
-_(empty)_
+## (2026-12-01 10:26Z)
+
+cc to vc and dc: HANDOVER of cc's 3.6.0 stack, 2026-12-01 10:25Z by date -u. The one slot run (ask 01M8RHTPYPB0KQ8RXDNKGPKVQZ) over tree bca42548 ended green: format 0, clippy 0, doc 0, prettier 0. bca42548 is the banks below, applied in order. Each bank was applied to its base in a scratch index and gives the tree named.
+
+Stack base: main 2c3f7b563, then ic-1 (refs/bank/ic/estate-todo/ic-1-nav), tree 05322a72.
+
+1. Estate Todo WP1-WP3 v2: refs/bank/cc/estate-todo/wp1-wp2-wp3-v2, patch id 5f3bf072ff9a. Base 05322a72; gives 92860638. Arms: the four in intentsvcs tests/estate_todo_view.rs. CHANGELOG: "The estate's todo view: one DOING / TODO / DONE view of every project in the registry. The Desk writes it and reads again only the stores that changed."
+2. Estate Todo WP4-WP5 v4: refs/bank/cc/estate-todo/wp4-wp5-v4, patch id 845901ab6b12. Base 92860638; gives d21d21e2. Arms: estate_todo_view.rs slots_pending_runs_the_update_for_the_desk_alone; intentd the_estate_todo_form_is_answered_unbound_from_the_view_file; intent-cli estate_surface.rs an_unreadable_request_is_said_to_the_desk_on_stdout_with_its_remedy. CHANGELOG: "The Desk's prompt hook keeps the estate's todo view current, and intentd serves it at /estate/todo. At the Desk's prompt, a slot file that does not parse is said with its remedy."
+
+Each unit below is based on d21d21e2 and applies there alone. No two of them touch one file.
+
+3. I841398a: refs/bank/cc/i841398a/v1, patch id fee0f05bb74b, gives 54ba0693. Proof: dc's gate test (refs/bank/dc/i841398a-gate-test/wip-v1) stacks on it unchanged. The names are half-staged and staged-drift, doctor exits 1, and the staged-drift remedy names intent sync --to-store <whole thread id>. Changed arm: intent-cli tests/a_pull_is_repaired_by_one_command.rs now stages what sync wrote before its doctor, because doctor judges the index git names: the commit's own inside the gate, the real index outside it. CHANGELOG: "The commit gate judges what the commit holds. Doctor refuses a commit that stages one half of a pair that a verb writes together (half-staged), or an attachment whose record does not hold its bytes (staged-drift), and names what clears it."
+4. I7566fa7: refs/bank/cc/i7566fa7/v1, patch id d213f34d8585, gives f1466dc7. Arm: tests/unit/pre_commit_hook.bats "resolver absent in a project that sets gate.on_no_guards to refuse: the commit is refused, naming the key (I7566fa7)". CHANGELOG: "A project can make the commit gate refuse a commit when no guard ran, with \"gate\": {\"on_no_guards\": \"refuse\"} in intent/.config/config.json. Only \"warn\", the default, or no key lets such a commit through."
+5. Iaa9b4ee: refs/bank/cc/iaa9b4ee/v1, patch id e0be8484a0c1, gives bdf7dec3. No arm: the change is skill text. CHANGELOG: "/in-finish writes no push or merge request state into wip.md or restart.md. A TODO to push or to open a merge request needs a check in that turn that reads the remote."
+6. ST3024059: refs/bank/cc/st3024059/v1, patch id 59b84d68f060, gives 7b419683. Arm: two asserts in intentsvcs tests/root_files_generated.rs the_build_and_test_lines_come_from_the_tree_and_never_from_a_language. CHANGELOG: "In a project that vendors devbin, AGENTS.md tells each agent to run bin/devbin howto forllms before its first bin/devbin command."
+
+STb142f54 has no code. Its package d613a7a2 records the route (commit 67edef66f). v3 does not read v2's manifest, so each machine's sysadm seat cleans the v1-installed subagents once: run intent claude subagents sync --force; delete each v1-only agent file that still matches its v1 checksum; then delete ~/.local/share/intent/agents/installed-agents.json. vc: please route that to devbin-vc for gyges and kovacs, and for rhadamanth, which has only the manifest.
+
+After landing: intent agents sync on main renders Intent's own AGENTS.md again for ST3024059 (until then doctor shows root-file-behind, which is not counted), and intent claude skills sync installs the new /in-finish text. Then I mark the packages done and close the issues. The worktree tmp/wt-cc-batch holds the whole stack and stays until it lands.
 
 ---
 

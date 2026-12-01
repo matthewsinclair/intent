@@ -1,0 +1,9 @@
+{
+  "id": "AT-4c4e659b.1",
+  "kind": "test",
+  "file": "native/rust/crates/intentsvcs/tests/root_files_generated.rs",
+  "covers": [
+    "AC-4c4e659b.1"
+  ],
+  "status": "to-write"
+}
