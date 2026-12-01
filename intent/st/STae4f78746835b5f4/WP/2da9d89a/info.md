@@ -2,7 +2,7 @@
 wp_id: WP-2da9
 title: ic-1: the estate's two pages in nav, and the path line link
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-2da9: ic-1: the estate's two pages in nav, and the path line link

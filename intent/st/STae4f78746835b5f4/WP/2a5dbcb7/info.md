@@ -2,7 +2,7 @@
 wp_id: WP-2a5d
 title: ic-2: the intent estate todo verbs, from the todo argument set
 scope: M
-status: WIP
+status: Done
 ---
 
 # WP-2a5d: ic-2: the intent estate todo verbs, from the todo argument set

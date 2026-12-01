@@ -3,7 +3,7 @@
   "origin": "01M8RCMNZ8G7V2PTPPG2D725CN",
   "title": "ic-3: the /estate/todo page and its live update",
   "scope": "M",
-  "status": "wip",
+  "status": "done",
   "objective": "intentd's web face shows the estate's todo view, read only, at `/estate/todo`, and an open page reads it again every `ESTATE_EVERY`.",
   "body": "## Scope\n\n- The wire: `{result: \"estate_todo\", todo, taken_at, path_line}` for the form of `/estate/todo`, and `path_line` on the estate status answer for a page.\n- shell.html: one live helper for both estate pages (the timer at `ESTATE_EVERY`, pause, the stale banner, and a foot that reads `ESTATE_EVERY`); one filter helper, shared with the sessions table; and the path line, drawn from `path_line`.\n- The todo body: the summary band with the stamp; DOING and TODO in project cards; each item's glyph and status word from `TodoItem`; status colours from one set of CSS tokens, with one class for each status word; a thread's bar from the plan-usage bar's function and class; DONE as one `#estate .chip` for each project; and each row not read, with its reason and its remedy.\n\n## Acceptance\n\n- intentd answers the form of `/estate/todo` unbound, with `path_line`. The form of `/estate/status` carries `path_line` too.\n- The page shows the view, reads it again every `ESTATE_EVERY`, pauses and resumes, and keeps the last view under a stale banner when a read fails.\n- The last segment of each estate page's path line links to the other page.\n- A screenshot of the page goes to hv.\n\n## Size\n\nM. It needs cc's WP4. Design: `design-front-end.md`, section 3.\n",
   "preamble": ""
