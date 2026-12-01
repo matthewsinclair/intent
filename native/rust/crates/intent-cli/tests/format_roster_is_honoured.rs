@@ -93,6 +93,11 @@ fn argv_table<'a>(thread: &'a str, issue: &'a str) -> Vec<(&'static str, Vec<&'a
     // The host estate under the fixture HOME: no sessions, but both formats
     // render the host header, so neither value passes over an empty answer.
     ("estate status", vec!["estate", "status"]),
+    // The estate's todo view under the fixture HOME (STae4f787): no registry,
+    // which reads as an empty one, so the view holds no project. `json` prints
+    // the view with its schema; `terminal` and `md` print its text form. Each
+    // value is read through the flags of `todo list`, which the row takes.
+    ("estate todo", vec!["estate", "todo"]),
     ("st list", vec!["st", "list", "--status", "all"]),
     ("st sync", vec!["st", "sync"]),
     ("wp list", vec!["wp", "list", thread]),

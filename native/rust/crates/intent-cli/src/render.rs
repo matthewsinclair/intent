@@ -6956,10 +6956,12 @@ fn unprojected_rows(
     // **NOTHING IN THE EXPLORER PUSHES THE ESTATE'S TODO VIEW** (vc's
     // arbitration of STae4f787, 2026-12-01): hv asked for the verb and the
     // page, and the explorer has no view of it in this release. Should a stack
-    // ever hold it, its one row says where the view is.
+    // ever hold it, its one row says where the view is. The row is labelled
+    // with the view's own address from nav, so no command path is spelled
+    // here.
     View::EstateTodo => vec![Row::new(
-      "estate todo",
-      "not shown in the explorer -- print it with `intent estate todo`, or open /estate/todo",
+      intentsvcs::nav::View::EstateTodo.path(),
+      "not shown in the explorer: print it with `intent estate todo`, or open this address in a browser",
       "label",
     )],
     // Never painted: the run loop switches before rows are read for it.
@@ -9232,17 +9234,7 @@ fn todo(m: &ArgMatches) -> Result<(), Failure> {
   match m.subcommand() {
     None | Some(("list", _)) => {
       let f = open()?;
-      // `--json` is declared on BOTH the family and the `list` verb, so it is
-      // read from whichever level carried it -- `intent todo --json` and
-      // `intent todo list --json` are the same request.
-      // The flag may sit on the family or the subcommand, so both are asked and
-      // either answering json is json.
-      let json = output_of(m)?.format() == Format::Json
-        || match m.subcommand() {
-          Some((_, a)) => output_of(a)?.format() == Format::Json,
-          None => false,
-        };
-      if json {
+      if json_at_either_level(m)? {
         let buckets = f.todo_buckets().map_err(fail)?;
         println!(
           "{}",
@@ -9301,13 +9293,33 @@ fn todo(m: &ArgMatches) -> Result<(), Failure> {
           ),
         }
       };
-      Err(format!(
-        "error: `todo {verb}` reopens finished work, and a reopen must record why it happened\n  remedy: run {reopen}, which records the reason on the record and in the event log"
-      )
-      .into())
+      Err(reopen_refusal(&format!("todo {verb}"), &reopen))
     }
     Some((verb, _)) => unwired("todo", verb),
   }
+}
+
+/// Whether the JSON form was asked for at the family's level or at its `list`
+/// verb's. The flags sit on both, so `intent todo --json` and `intent todo
+/// list --json` are one request, and so are `intent estate todo --json` and
+/// `intent estate todo list --json` (STae4f787).
+fn json_at_either_level(m: &ArgMatches) -> Result<bool, Failure> {
+  Ok(
+    output_of(m)?.format() == Format::Json
+      || match m.subcommand() {
+        Some((_, a)) => output_of(a)?.format() == Format::Json,
+        None => false,
+      },
+  )
+}
+
+/// The refusal of a verb that would reopen finished work with no reason on
+/// record: `todo notdone` and `todo toggle`, and their `estate todo` twins. It
+/// names the route that records one.
+fn reopen_refusal(verb: &str, reopen: &str) -> Failure {
+  Failure::Error(format!(
+    "error: `{verb}` reopens finished work, and a reopen must record why it happened\n  remedy: run {reopen}, which records the reason on the record and in the event log"
+  ))
 }
 
 /// `intent todo done <specifier>` -- mark one thread or work package done.
@@ -10702,6 +10714,7 @@ fn estate(m: &ArgMatches) -> Result<(), Failure> {
     Some(("lane", sm)) => estate_lane(sm),
     Some(("slots", sm)) => estate_slots(sm),
     Some(("init", sm)) => estate_init(sm),
+    Some(("todo", sm)) => estate_todo(sm),
     Some((verb, _)) => unwired("estate", verb),
     None => unwired("estate", ""),
   }
@@ -10713,6 +10726,132 @@ fn estate(m: &ArgMatches) -> Result<(), Failure> {
 )]
 fn estate_fail(e: intentsvcs::estate::EstateError) -> Failure {
   Failure::Error(e.render())
+}
+
+/// `intent estate todo [list|update|done|notdone|toggle]` (STae4f787): the
+/// verbs of `intent todo`, over every registered project.
+///
+/// **PARSE, CALL, RENDER.** The view, the Desk's write and the commands that
+/// `done` prints are `intentsvcs::estate::todo`'s. This reads the flags that
+/// `todo` reads, and prints what the library answered.
+fn estate_todo(m: &ArgMatches) -> Result<(), Failure> {
+  match m.subcommand() {
+    None | Some(("list", _)) => estate_todo_list(m),
+    Some(("update", _)) => estate_todo_update(),
+    Some(("done", a)) => estate_todo_done(a),
+    Some((verb @ ("notdone" | "toggle"), a)) => estate_todo_reopen(verb, a),
+    Some((verb, _)) => unwired("estate", &format!("todo {verb}")),
+  }
+}
+
+/// `estate todo` and `estate todo list`: the live view, as text or as
+/// `intent/estate-todo@1`. It writes nothing, as `todo list` writes nothing.
+fn estate_todo_list(m: &ArgMatches) -> Result<(), Failure> {
+  let json = json_at_either_level(m)?;
+  let view = intentsvcs::estate::host_todo().map_err(estate_fail)?;
+  if json {
+    println!(
+      "{}",
+      serde_json::to_string_pretty(&view)
+        .map_err(|e| format!("error: the view could not be rendered as JSON: {e}"))?
+    );
+  } else {
+    print!("{}", intentsvcs::views::estate_todo(&view));
+  }
+  Ok(())
+}
+
+/// `estate todo update`: the Desk writes the estate's view, which the page
+/// `/estate/todo` shows. The controller check and its refusal are the slot
+/// verbs' own.
+fn estate_todo_update() -> Result<(), Failure> {
+  let updated = intentsvcs::estate::host_todo_update(&slot_session()?).map_err(estate_fail)?;
+  println!(
+    "ok: {} regenerated ({} project(s) read again, {} kept)",
+    updated.path.display(),
+    updated.read,
+    updated.kept
+  );
+  Ok(())
+}
+
+/// `estate todo done <project>:<spec>`, or `--flush` or `--prune`: it writes
+/// nothing and prints the command that acts in each project, whose own seats
+/// keep the close (hv decision 124).
+fn estate_todo_done(a: &ArgMatches) -> Result<(), Failure> {
+  let flush = given(a, "flush");
+  let prune = given(a, "prune");
+  match (opt(a, "specifier")?, flush || prune) {
+    (Some(raw), false) => {
+      let (project, spec) = project_spec(&raw)?;
+      let there = intentsvcs::estate::host_todo_done(project, spec).map_err(estate_fail)?;
+      println!(
+        "ok: {} is closed in {}, by that project's own seats; this writes nothing",
+        there.subject, there.project
+      );
+      println!("next: `{}`", there.command);
+      Ok(())
+    }
+    (None, true) => {
+      let view = intentsvcs::estate::host_todo().map_err(estate_fail)?;
+      let each = intentsvcs::estate::todo::flushes(&view, prune);
+      if each.is_empty() {
+        println!("ok: no project has DONE work, so there is nothing to run");
+      }
+      for there in &each {
+        println!("next: `{}`", there.command);
+      }
+      Ok(())
+    }
+    (Some(_), true) => Err(
+      "error: `estate todo done <project>:<spec>` names one record, and `--flush` and `--prune` name every project's DONE work; naming both asks for two answers at once\n  remedy: run them separately"
+        .into(),
+    ),
+    (None, false) => Err(
+      format!(
+        "error: `estate todo done` needs something to do\n  remedy: name a registered project, a colon and {}, eg `intent estate todo done Intent:ST0000`, or pass `--flush`",
+        intentsvcs::id::TARGET_FORMS
+      )
+      .into(),
+    ),
+  }
+}
+
+/// `estate todo notdone` and `estate todo toggle` refuse, as `todo`'s refuse:
+/// a reopen must record its reason, and it happens in the record's own
+/// project. The remedy names the verb and the project's root.
+fn estate_todo_reopen(verb: &str, a: &ArgMatches) -> Result<(), Failure> {
+  let reopen = match opt(a, "specifier")? {
+    None => "`intent st reopen <thread> --reason \"<reason>\"` (or `intent wp reopen <thread>/<package> --reason \"<reason>\"`) in the record's own project".to_string(),
+    Some(raw) => {
+      let (project, spec) = project_spec(&raw)?;
+      let there = intentsvcs::estate::host_todo_done(project, spec).map_err(estate_fail)?;
+      // Thread or package is the waist's one reader of an address.
+      let kind = if intentsvcs::id::split_wp_address(&there.subject).is_some() {
+        "wp"
+      } else {
+        "st"
+      };
+      format!(
+        "`intent {kind} reopen {} --reason \"<reason>\"` in {}",
+        there.subject, there.root
+      )
+    }
+  };
+  Err(reopen_refusal(&format!("estate todo {verb}"), &reopen))
+}
+
+/// `<project>:<spec>`, split at the last colon (STae4f787): a project's name
+/// may hold a colon, and a thread or package id never does.
+fn project_spec(raw: &str) -> Result<(&str, &str), Failure> {
+  raw
+    .rsplit_once(':')
+    .filter(|(project, spec)| !project.is_empty() && !spec.is_empty())
+    .ok_or_else(|| {
+      Failure::Error(format!(
+        "error: `{raw}` names no project\n  remedy: give a registered project's name, a colon and the record, eg `Intent:ST0000`; `intent estate todo` lists the projects"
+      ))
+    })
 }
 
 /// `intent estate status [--format terminal|json]`.
@@ -11593,16 +11732,23 @@ fn slot_caller(
   ),
   Failure,
 > {
-  let Some(session) = pickup_session(None) else {
-    return Err(Failure::Error(
-      "error: this runs in no Claude Code session, and a slot verb acts as the session it runs in\n  remedy: run it from inside a Claude Code session".to_string(),
-    ));
-  };
+  let session = slot_session()?;
   let (dirs, claude) = intentsvcs::estate::host_slot_dirs().map_err(estate_fail)?;
   let node = opt(a, "node")?;
   let caller = intentsvcs::estate::slots::caller(&claude, &session, node.as_deref())
     .map_err(|e| estate_fail(e.into()))?;
   Ok((dirs, caller))
+}
+
+/// The Claude Code session a slot verb runs in, or the refusal it gives
+/// outside one. `estate todo update` asks it too (STae4f787), because the
+/// Desk's write acts as the session that holds the Desk.
+fn slot_session() -> Result<String, Failure> {
+  pickup_session(None).ok_or_else(|| {
+    Failure::Error(
+      "error: this runs in no Claude Code session, and a slot verb acts as the session it runs in\n  remedy: run it from inside a Claude Code session".to_string(),
+    )
+  })
 }
 
 fn slot_fail(e: intentsvcs::estate::slots::SlotError) -> Failure {

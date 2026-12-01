@@ -157,6 +157,8 @@ mod embedded_init;
 mod error_literal_shape;
 #[path = "estate_surface.rs"]
 mod estate_surface;
+#[path = "estate_todo_verbs.rs"]
+mod estate_todo_verbs;
 #[path = "events_are_queryable.rs"]
 mod events_are_queryable;
 #[path = "every_door_reads_an_id_through_the_waist.rs"]

@@ -322,6 +322,20 @@ pub struct Entry {
   /// `intent/st/ST0056/parity/ac-09_6-mcp-facade-read.md` classifies each.
   #[serde(default)]
   pub facade: Option<String>,
+  /// The row whose every flag this row carries unchanged, eg `todo list`
+  /// (STae4f787).
+  ///
+  /// **A CHECKED DECLARATION, NOT A RESOLUTION** (vc's ruling, 2026-12-01).
+  /// The row keeps its flags in the file, so every reader of the raw table --
+  /// the parity scripts and the generated views among them -- sees them
+  /// without resolving anything. This names the one source row they copy, and
+  /// [`table`] refuses at load a row that lacks one of the source's flags or
+  /// carries it changed, a source that is absent, and a source that names a
+  /// source of its own. So a copy cannot drift, and the source stays the one
+  /// truth. A row may carry flags of its own beside the copies: `estate todo`
+  /// holds its `done` verb's flags in the same list (INV-11).
+  #[serde(default)]
+  pub flags_of: Option<String>,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -389,9 +403,32 @@ pub struct Arg {
   /// The facade method each verb serves through on MCP, keyed by the verb
   /// (ST0092 WP-02, ic's ruling of 2026-11-10). An exposed row with a valued
   /// slot publishes one tool per verb, and a verb with no entry here is the
-  /// same refusal as an exposed row with no `facade`.
+  /// same refusal as an exposed row with no `facade`, unless
+  /// [`value_withheld`](Self::value_withheld) declares the verb.
   #[serde(default)]
   pub value_facades: std::collections::BTreeMap<String, String>,
+  /// The class of each verb, keyed by the verb, for a row whose verbs do not
+  /// share one (STae4f787/2a5d, vc's ruling of 2026-12-01). Absent, every verb
+  /// takes the row's `read_or_mutate`. Present, it names every verb, and the
+  /// row's class is the union of its verbs' classes: `mutate` when any verb
+  /// mutates, `read` when none does. Each verb's MCP tool, the `written` in its
+  /// answer and its safety sentence read it through
+  /// [`Entry::read_or_mutate_of`], so `estate todo list` is a read beside the
+  /// `update` that writes. `check_vocabularies` refuses every other shape.
+  #[serde(default)]
+  pub value_read_or_mutate: std::collections::BTreeMap<String, String>,
+  /// The verbs that an exposed row does not publish on MCP, each with its
+  /// reason, keyed by the verb (STae4f787/2a5d, vc's ruling of 2026-12-01).
+  ///
+  /// **THE DECLARATION IS THE ONE WAY PAST AC-09.6.** An exposed row's verb
+  /// with no facade is refused at the load and at tool derivation, so a tool
+  /// the table promises is never dropped without a word. Both read
+  /// [`Arg::withholds`], so a verb named here is skipped by both and a verb in
+  /// neither map is refused by both. `check_vocabularies` refuses a reason on
+  /// a verb that has a facade, so the reason goes with its withhold, and a
+  /// reason on a row that MCP does not expose.
+  #[serde(default)]
+  pub value_withheld: std::collections::BTreeMap<String, String>,
   /// What the slot means when the caller leaves it out.
   ///
   /// **Deserialized and validated for every arg, and given to clap as its
@@ -518,6 +555,14 @@ impl Arg {
     }
     Some(self.value_args.get(verb).map_or(&[], Vec::as_slice))
   }
+
+  /// Does MCP withhold `verb`? Only when
+  /// [`value_withheld`](Self::value_withheld) declares it. The one predicate
+  /// that the load check and the MCP tool builder read, so the two cannot
+  /// disagree about which verbs need a facade.
+  pub fn withholds(&self, verb: &str) -> bool {
+    self.value_withheld.contains_key(verb)
+  }
 }
 
 /// The register's arity vocabulary, read as `(minimum, maximum)` values --
@@ -555,7 +600,9 @@ fn flag_exposed_default() -> bool {
   true
 }
 
-#[derive(Debug, Clone, Deserialize, Serialize)]
+/// `PartialEq` because a `flags_of` row's flags are compared with its
+/// source's at load ([`Entry::flags_of`]).
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
 pub struct Flag {
   #[serde(default)]
   pub spellings: Vec<String>,
@@ -841,6 +888,18 @@ impl Entry {
       .find(|a| a.kind == "subcommand" && !a.values.is_empty())
   }
 
+  /// The class of `verb` on this row: the slot's
+  /// [`value_read_or_mutate`](Arg::value_read_or_mutate) for it where the slot
+  /// declares one, and the row's own `read_or_mutate` otherwise, which is also
+  /// the answer for the row itself (`None`). The one accessor for a verb's
+  /// class: the MCP tool, the `written` in its answer and the safety sentence
+  /// all read it here.
+  pub fn read_or_mutate_of(&self, verb: Option<&str>) -> &str {
+    verb
+      .and_then(|v| self.valued_slot()?.value_read_or_mutate.get(v))
+      .map_or(self.read_or_mutate.as_str(), String::as_str)
+  }
+
   /// The flags the bare command reads when its verb slot is left out: the
   /// default verb's, where the slot is optional and names one, and none
   /// otherwise, since a required slot refuses the bare command and an optional
@@ -878,7 +937,57 @@ pub fn table() -> Table {
       unknown.join("\n  ")
     );
   }
+  if let Err(drifted) = check_flags_of(&table) {
+    panic!(
+      "the dispatch table carries a row whose flags are not its source's:\n  {}\n\
+       A row with `flags_of` keeps the named row's flags unchanged, so that every reader of the \
+       raw table sees them, and the load refuses a copy that drifted. Make the row and its \
+       source agree.",
+      drifted.join("\n  ")
+    );
+  }
   table
+}
+
+/// Every row that names a `flags_of` source carries each of the source's flags
+/// unchanged (STae4f787, vc's ruling of 2026-12-01).
+///
+/// **A REFUSAL AT LOAD, AS [`check_vocabularies`]'s IS**: the table is
+/// compiled in, so a copy that drifted from its source is a build defect, and
+/// each refusal names both rows.
+fn check_flags_of(table: &Table) -> Result<(), Vec<String>> {
+  let drifted: Vec<String> = all_entries(table)
+    .filter_map(|row| {
+      let source = row.flags_of.as_deref()?;
+      flags_of_refusal(row, entry(table, source))
+    })
+    .collect();
+  if drifted.is_empty() {
+    Ok(())
+  } else {
+    Err(drifted)
+  }
+}
+
+/// Why `row`'s flags fail the source that its `flags_of` names, or `None`
+/// when they match (or the row names no source).
+fn flags_of_refusal(row: &Entry, source: Option<&Entry>) -> Option<String> {
+  let named = row.flags_of.as_deref()?;
+  match source {
+    None => Some(format!(
+      "`{}` names `{named}` in `flags_of`, and no shipped row has that path",
+      row.path
+    )),
+    Some(src) if src.flags_of.is_some() => Some(format!(
+      "`{}` names `{named}` in `flags_of`, and `{named}` names a source of its own; a source holds its flags itself",
+      row.path
+    )),
+    Some(src) if src.flags.iter().any(|flag| !row.flags.contains(flag)) => Some(format!(
+      "`{}` lacks a flag of `{named}`, which its `flags_of` names, or carries one changed; copy each flag of `{named}` unchanged",
+      row.path
+    )),
+    Some(_) => None,
+  }
 }
 
 /// Every closed-domain value in the table is one the table declares.
@@ -1223,8 +1332,9 @@ fn value_flag_defects(entry: &Entry) -> Vec<String> {
 /// What is wrong with this entry's per-verb args and facades, one line per
 /// defect (INV-11). The same checks `value_flags` meets: only on a valued
 /// slot, every key a verb, every named arg a positional the row declares. And
-/// an exposed row with a valued slot names a facade for every verb, because
-/// each verb is its own MCP tool.
+/// an exposed row with a valued slot names a facade for every verb that it
+/// does not withhold, because each such verb is its own MCP tool. A verb's
+/// class and a verb's withhold meet their own checks below.
 fn value_arg_defects(entry: &Entry) -> Vec<String> {
   let mut bad = Vec::new();
   for arg in &entry.args {
@@ -1232,6 +1342,8 @@ fn value_arg_defects(entry: &Entry) -> Vec<String> {
     for (field, empty) in [
       ("value_args", arg.value_args.is_empty()),
       ("value_facades", arg.value_facades.is_empty()),
+      ("value_read_or_mutate", arg.value_read_or_mutate.is_empty()),
+      ("value_withheld", arg.value_withheld.is_empty()),
     ] {
       if !empty && !valued {
         bad.push(format!(
@@ -1254,7 +1366,14 @@ fn value_arg_defects(entry: &Entry) -> Vec<String> {
     .value_args
     .keys()
     .map(|k| ("value_args", k))
-    .chain(slot.value_facades.keys().map(|k| ("value_facades", k)));
+    .chain(slot.value_facades.keys().map(|k| ("value_facades", k)))
+    .chain(
+      slot
+        .value_read_or_mutate
+        .keys()
+        .map(|k| ("value_read_or_mutate", k)),
+    )
+    .chain(slot.value_withheld.keys().map(|k| ("value_withheld", k)));
   for (field, verb) in keys {
     if !slot.values.contains(verb) {
       bad.push(format!(
@@ -1295,11 +1414,66 @@ fn value_arg_defects(entry: &Entry) -> Vec<String> {
       }
     }
   }
-  if entry.exposed_on_mcp {
+  // **A VERB'S CLASS IS TOTAL WHERE THE SLOT DECLARES ANY, AND THE ROW IS THE
+  // UNION OF ITS VERBS' CLASSES** (vc's ruling of 2026-12-01). A verb with no
+  // class would take the row's while its siblings take their own, and a row
+  // that says less than its strictest verb would let the guide's row line
+  // understate a write.
+  if !slot.value_read_or_mutate.is_empty() {
     for verb in &slot.values {
+      match slot.value_read_or_mutate.get(verb).map(String::as_str) {
+        Some("read" | "mutate") => {}
+        Some(other) => bad.push(format!(
+          "`{}` value_read_or_mutate gives `{verb}` the class {other:?}, which is neither `read` nor `mutate`",
+          entry.path
+        )),
+        None => bad.push(format!(
+          "`{}` value_read_or_mutate has no class for its verb `{verb}`; give every verb its class",
+          entry.path
+        )),
+      }
+    }
+    let union = if slot.value_read_or_mutate.values().any(|c| c == "mutate") {
+      "mutate"
+    } else {
+      "read"
+    };
+    if entry.read_or_mutate != union {
+      bad.push(format!(
+        "`{}` is `{}`, and its verbs' classes make it `{union}`: a row's class is the union of its verbs' classes",
+        entry.path, entry.read_or_mutate
+      ));
+    }
+  }
+  // **A WITHHELD VERB HAS ITS REASON, AND THE REASON GOES WITH THE WITHHOLD**
+  // (AC-09.6, vc's ruling of 2026-12-01). On a row that MCP does not expose,
+  // or on a verb that a facade serves, a reason would explain a withhold that
+  // is not there.
+  for (verb, why) in &slot.value_withheld {
+    if !entry.exposed_on_mcp {
+      bad.push(format!(
+        "`{}` value_withheld names `{verb}`, and MCP does not expose the row, so there is nothing to withhold it from",
+        entry.path
+      ));
+    }
+    if slot.value_facades.contains_key(verb) {
+      bad.push(format!(
+        "`{}` value_withheld names `{verb}`, which value_facades serves; take the reason away with the withhold",
+        entry.path
+      ));
+    }
+    if why.trim().is_empty() {
+      bad.push(format!(
+        "`{}` value_withheld gives `{verb}` no reason; say why MCP does not publish it",
+        entry.path
+      ));
+    }
+  }
+  if entry.exposed_on_mcp {
+    for verb in slot.values.iter().filter(|v| !slot.withholds(v.as_str())) {
       if !slot.value_facades.contains_key(verb) {
         bad.push(format!(
-          "`{}` is exposed on MCP with a verb slot, and value_facades names no facade for `{verb}`, so that verb's tool has nothing to serve it (INV-11)",
+          "`{}` is exposed on MCP with a verb slot, and value_facades names no facade for `{verb}`, so that verb's tool has nothing to serve it (INV-11); serve it, or declare it in value_withheld with its reason",
           entry.path
         ));
       }
@@ -1551,6 +1725,104 @@ mod tests {
     );
   }
 
+  /// A verb slot's `value_withheld` and `value_read_or_mutate` meet their load
+  /// checks (vc's ruling of 2026-12-01, on STae4f787/2a5d). A withhold is the
+  /// one way past AC-09.6, on an exposed row only, on a verb with no facade,
+  /// and with its reason. A class is given for every verb, from the two
+  /// declared values, and their union is the row's class. Driven on `estate
+  /// todo`, the row that first mixed a read verb with a write.
+  #[test]
+  fn a_verbs_withhold_and_class_are_declared_whole_and_checked() {
+    assert!(
+      check_vocabularies(&table()).is_ok(),
+      "the committed table is conformant, or every case below passes for the wrong reason"
+    );
+    fn row(t: &mut Table) -> &mut Entry {
+      t.families
+        .iter_mut()
+        .flat_map(|f| f.entries.iter_mut())
+        .chain(t.new_surface.iter_mut())
+        .find(|e| e.path == "estate todo")
+        .expect("`estate todo` is a row")
+    }
+    fn slot(e: &mut Entry) -> &mut Arg {
+      e.args
+        .iter_mut()
+        .find(|a| a.kind == "subcommand")
+        .expect("its verb slot")
+    }
+    let refused = |mutate: &dyn Fn(&mut Entry), says: &str| {
+      let mut bad = table();
+      mutate(row(&mut bad));
+      let err = check_vocabularies(&bad).expect_err(says);
+      assert!(
+        err
+          .iter()
+          .any(|e| e.contains("`estate todo`") && e.contains(says)),
+        "{says}: {err:?}"
+      );
+    };
+    // The positive control: without its declaration, a withheld verb is the
+    // AC-09.6 refusal again.
+    refused(
+      &|e| {
+        slot(e).value_withheld.remove("done");
+      },
+      "names no facade for `done`",
+    );
+    refused(
+      &|e| {
+        slot(e)
+          .value_withheld
+          .insert("fly".to_string(), "a reason".to_string());
+      },
+      "value_withheld names `fly`, which is not one of its verbs",
+    );
+    refused(
+      &|e| {
+        slot(e)
+          .value_withheld
+          .insert("list".to_string(), "a reason".to_string());
+      },
+      "value_withheld names `list`, which value_facades serves",
+    );
+    refused(
+      &|e| {
+        slot(e)
+          .value_withheld
+          .insert("done".to_string(), " ".to_string());
+      },
+      "gives `done` no reason",
+    );
+    refused(&|e| e.exposed_on_mcp = false, "MCP does not expose the row");
+    refused(
+      &|e| {
+        slot(e).value_read_or_mutate.remove("toggle");
+      },
+      "has no class for its verb `toggle`",
+    );
+    refused(
+      &|e| {
+        slot(e)
+          .value_read_or_mutate
+          .insert("list".to_string(), "banana".to_string());
+      },
+      "gives `list` the class \"banana\"",
+    );
+    refused(
+      &|e| {
+        slot(e)
+          .value_read_or_mutate
+          .insert("update".to_string(), "read".to_string());
+      },
+      "its verbs' classes make it `read`",
+    );
+    refused(
+      &|e| e.read_or_mutate = "read".to_string(),
+      "its verbs' classes make it `mutate`",
+    );
+  }
+
   /// Issue 0661: a verb slot's `value_flags` is the one home of each verb's
   /// flags, so the load refuses every way the map can disagree with its row.
   #[test]
@@ -1707,6 +1979,7 @@ mod tests {
       read_or_mutate: "read".to_string(),
       recoverability: None,
       facade: None,
+      flags_of: None,
     };
     assert_eq!(st.family(), "st");
     assert_eq!(st.verb(), Some("new"));
@@ -1743,6 +2016,8 @@ mod tests {
       value_refusals: Default::default(),
       value_args: Default::default(),
       value_facades: Default::default(),
+      value_read_or_mutate: Default::default(),
+      value_withheld: Default::default(),
       required_unless: None,
     };
     let with = |arg: Arg| Entry {
@@ -1762,6 +2037,7 @@ mod tests {
       read_or_mutate: "read".to_string(),
       recoverability: None,
       facade: None,
+      flags_of: None,
     };
 
     assert!(
@@ -1788,6 +2064,61 @@ mod tests {
       )
       .is_empty(),
       "an OPEN domain is not checked, because nothing can tell a value from a description of one"
+    );
+  }
+
+  /// STae4f787: a row that names a `flags_of` source carries its flags
+  /// unchanged, and the load refuses one that does not. The real table loads
+  /// in every test, so each refusal is driven here on copies of a real row.
+  #[test]
+  fn a_flags_of_row_whose_flags_differ_from_its_source_is_refused() {
+    let t = table();
+    let source = entry(&t, "todo list").expect("`todo list` is a shipped row");
+    let copy = Entry {
+      path: "a copy".to_string(),
+      flags_of: Some(source.path.clone()),
+      ..source.clone()
+    };
+    assert_eq!(
+      flags_of_refusal(&copy, Some(source)),
+      None,
+      "an unchanged copy passes"
+    );
+
+    let mut wider = copy.clone();
+    wider.flags.push(Flag {
+      spellings: vec!["--of-its-own".to_string()],
+      ..source.flags[0].clone()
+    });
+    assert_eq!(
+      flags_of_refusal(&wider, Some(source)),
+      None,
+      "a row may carry a flag of its own beside the copies"
+    );
+
+    let mut drifted = copy.clone();
+    drifted.flags.pop();
+    assert!(
+      flags_of_refusal(&drifted, Some(source)).is_some_and(|why| why.contains("`todo list`")),
+      "a copy that lost a flag is refused, and the refusal names its source"
+    );
+    let mut changed = copy.clone();
+    changed.flags[0].help.push_str(", changed");
+    assert!(
+      flags_of_refusal(&changed, Some(source)).is_some(),
+      "a copy whose flag was changed is refused"
+    );
+    assert!(
+      flags_of_refusal(&copy, None).is_some(),
+      "a source that is no shipped row is refused"
+    );
+    let chained = Entry {
+      flags_of: Some("elsewhere".to_string()),
+      ..source.clone()
+    };
+    assert!(
+      flags_of_refusal(&copy, Some(&chained)).is_some(),
+      "a source that names a source of its own is refused"
     );
   }
 
@@ -1949,6 +2280,8 @@ mod tests {
       value_refusals: Default::default(),
       value_args: Default::default(),
       value_facades: Default::default(),
+      value_read_or_mutate: Default::default(),
+      value_withheld: Default::default(),
       required_unless: None,
     };
 

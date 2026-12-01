@@ -113,14 +113,16 @@ pub fn tools(table: &Table) -> Result<Vec<Tool>, Undeclarable> {
       continue;
     }
     // **A VALUED VERB SLOT IS ONE TOOL PER VERB (INV-11).** Each verb is
-    // named as its path would be, served through its own facade, and takes
-    // its own args and flags alone.
+    // named as its path would be, served through its own facade, takes its
+    // own args and flags alone, and carries its own class. A verb that the
+    // slot withholds, with its reason, is not published; a verb in neither
+    // `value_facades` nor `value_withheld` is the AC-09.6 refusal above.
     if let Some(slot) = entry.valued_slot() {
-      for verb in &slot.values {
+      for verb in slot.values.iter().filter(|v| !slot.withholds(v.as_str())) {
         let Some(facade) = slot.value_facades.get(verb) else {
           return Err(Undeclarable {
             path: format!("{} {verb}", entry.path),
-            why: "the table exposes its row on MCP and value_facades names no facade to serve this verb (INV-11)".to_string(),
+            why: "the table exposes its row on MCP, value_facades names no facade to serve this verb, and value_withheld gives no reason to withhold it (INV-11)".to_string(),
           });
         };
         let path = format!("{} {verb}", entry.path);
@@ -128,7 +130,7 @@ pub fn tools(table: &Table) -> Result<Vec<Tool>, Undeclarable> {
           name: tool_name(&path),
           path,
           facade: facade.clone(),
-          read_or_mutate: entry.read_or_mutate.clone(),
+          read_or_mutate: entry.read_or_mutate_of(Some(verb.as_str())).to_string(),
           description: description(entry, Some(verb)),
           input_schema: schema(entry, Some(verb))?,
         });
@@ -145,7 +147,7 @@ pub fn tools(table: &Table) -> Result<Vec<Tool>, Undeclarable> {
       name: tool_name(&entry.path),
       path: entry.path.clone(),
       facade: facade.to_string(),
-      read_or_mutate: entry.read_or_mutate.clone(),
+      read_or_mutate: entry.read_or_mutate_of(None).to_string(),
       description: description(entry, None),
       input_schema: schema(entry, None)?,
     });
@@ -170,7 +172,7 @@ fn description(entry: &Entry, verb: Option<&str>) -> String {
   let head = format!(
     "{} {}",
     help.trim_end_matches('.'),
-    crate::guide::safety(entry)
+    crate::guide::safety(entry, verb)
   );
   // **THE WHEN-AND-WHEN-NOT IS READ FROM THE ROW, NEVER WRITTEN HERE**
   // (AC-24.2). A model picks a tool from its description, and the half that
@@ -496,7 +498,7 @@ impl ServeError {
 /// end-to-end by `tests::every_roster_path_reaches_an_arm`. A row gaining its
 /// door joins `tools()` by regeneration and this list by hand -- the gate is
 /// what makes forgetting either half a red test rather than a silent gap.
-pub const SERVED: [&str; 82] = [
+pub const SERVED: [&str; 84] = [
   "st new",
   "st start",
   "st done",
@@ -565,6 +567,8 @@ pub const SERVED: [&str; 82] = [
   "wb pickup",
   "estate status",
   "estate wip",
+  "estate todo list",
+  "estate todo update",
   "wb touch",
   "wb release",
   "wb claim",
@@ -590,8 +594,9 @@ pub const SERVED: [&str; 82] = [
 /// [`ServeError::UnknownTool`] whether or not an arm exists below.
 ///
 /// **A WRITE THAT IS NOT A BOARD VERB NAMES WHAT IT WROTE** (issue 0624), as
-/// `written` beside its answer: the files an agent commits, read off the row's
-/// own `read_or_mutate` in this one place rather than added arm by arm, where
+/// `written` beside its answer: the files an agent commits, read off the
+/// verb's class ([`Entry::read_or_mutate_of`]) in this one place rather than
+/// added arm by arm, where
 /// an arm that forgot would answer without them. The board arms name theirs
 /// through `take_written`, split by the acting node, so they are left alone.
 pub fn serve(
@@ -607,7 +612,7 @@ pub fn serve(
     });
   };
   let mut answered = tool_answer(f, ctx, path, args, &table, entry, verb)?;
-  if entry.read_or_mutate == "mutate"
+  if entry.read_or_mutate_of(verb) == "mutate"
     && !path.starts_with("wb ")
     && let Value::Object(fields) = &mut answered
   {
@@ -1584,6 +1589,20 @@ fn tool_answer(
       };
       Ok(json!(f.estate_wip(&session, line)?))
     }
+    // `estate todo`'s two tools (STae4f787/2a5d). `list` answers the view
+    // whole, the same serialisation the CLI's `--json` prints. `update` writes
+    // the view as the session this server runs in, which must hold the Desk,
+    // and takes no session parameter, as `estate wip` takes none.
+    "estate todo list" => Ok(json!(f.estate_todo()?)),
+    "estate todo update" => {
+      let Some(session) = crate::render::pickup_session(None) else {
+        return Err(args_err(
+          path,
+          "this server runs in no Claude Code session, so no session here can hold the Desk to write the view".to_string(),
+        ));
+      };
+      Ok(json!(f.estate_todo_update(&session)?))
+    }
     "wb touch" => {
       let node = str_arg(args, "node", path)?;
       f.wb_touch(node)?;
@@ -2235,7 +2254,9 @@ mod tests {
   #[test]
   fn every_exposed_row_with_a_door_is_a_tool_and_nothing_else_is() {
     let table = dispatch::table();
-    // A row with a valued verb slot is one tool per verb (INV-11).
+    // A row with a valued verb slot is one tool per verb (INV-11), but for a
+    // verb that the slot withholds with its reason, read through the one
+    // predicate the builder reads.
     let expected: Vec<String> = dispatch::shipped_entries(&table)
       .into_iter()
       .filter(|e| e.exposed_on_mcp)
@@ -2243,6 +2264,7 @@ mod tests {
         Some(slot) => slot
           .values
           .iter()
+          .filter(|v| !slot.withholds(v.as_str()))
           .map(|v| format!("{} {v}", e.path))
           .collect::<Vec<_>>(),
         None if e.facade.is_some() => vec![e.path.clone()],
@@ -2955,10 +2977,22 @@ mod tests {
       let slot = row.valued_slot().expect("filtered above");
       for verb in &slot.values {
         let path = format!("{} {verb}", row.path);
+        if slot.withholds(verb) {
+          assert!(
+            tools.iter().all(|t| t.path != path),
+            "`{path}` is withheld with a reason and is published all the same"
+          );
+          continue;
+        }
         let tool = tools
           .iter()
           .find(|t| t.path == path)
           .unwrap_or_else(|| panic!("`{path}` is not a tool"));
+        assert_eq!(
+          tool.read_or_mutate,
+          row.read_or_mutate_of(Some(verb.as_str())),
+          "`{path}` carries another class than its verb's"
+        );
         let props = tool.input_schema["properties"]
           .as_object()
           .expect("an object schema");
@@ -3019,7 +3053,15 @@ mod tests {
         .iter_mut()
         .find(|a| a.kind == "subcommand" && !a.values.is_empty())
       {
-        let verb = slot.values[0].clone();
+        // A published verb: a withheld one has no facade to take away.
+        let Some(verb) = slot
+          .values
+          .iter()
+          .find(|v| !slot.withholds(v.as_str()))
+          .cloned()
+        else {
+          continue;
+        };
         slot.value_facades.remove(&verb);
         victim = Some(format!("{path} {verb}"));
       }
@@ -3027,5 +3069,75 @@ mod tests {
     let victim = victim.expect("planted no fixture: no exposed row has a valued slot");
     let err = tools(&table).expect_err("a verb with no facade must refuse");
     assert_eq!(err.path, victim, "the refusal names the verb's tool path");
+  }
+
+  /// A withheld verb is not published, and its declaration is the one way
+  /// past AC-09.6: take the declaration away and the builder refuses that
+  /// verb by name again (vc's ruling of 2026-12-01).
+  #[test]
+  fn a_withheld_verb_is_not_published_and_only_its_declaration_lets_it_pass() {
+    let table = dispatch::table();
+    let (row, verb) = dispatch::shipped_entries(&table)
+      .into_iter()
+      .filter(|e| e.exposed_on_mcp)
+      .find_map(|e| {
+        let slot = e.valued_slot()?;
+        let verb = slot.value_withheld.keys().next()?;
+        Some((e.path.clone(), verb.clone()))
+      })
+      .expect("no exposed row withholds a verb, so this arm checks nothing");
+    let path = format!("{row} {verb}");
+    assert!(
+      tools(&table)
+        .expect("the committed table derives its tools")
+        .iter()
+        .all(|t| t.path != path),
+      "`{path}` is withheld and published"
+    );
+    let mut bad = dispatch::table();
+    bad
+      .families
+      .iter_mut()
+      .flat_map(|f| f.entries.iter_mut())
+      .chain(bad.new_surface.iter_mut())
+      .find(|e| e.path == row)
+      .and_then(|e| e.args.iter_mut().find(|a| a.kind == "subcommand"))
+      .expect("the row and its verb slot")
+      .value_withheld
+      .remove(&verb);
+    let err = tools(&bad).expect_err("a verb neither served nor withheld must refuse");
+    assert_eq!(err.path, path, "the refusal names the verb's tool path");
+  }
+
+  /// A verb's tool carries its verb's class, in its `read_or_mutate` and in
+  /// its safety sentence (vc's ruling of 2026-12-01): `estate todo list` is a
+  /// read beside the `update` that writes, as its twin `todo list` is.
+  #[test]
+  fn a_verbs_tool_carries_its_verbs_own_class() {
+    let tools = all();
+    let class = |path: &str| {
+      let tool = tools
+        .iter()
+        .find(|t| t.path == path)
+        .unwrap_or_else(|| panic!("`{path}` is not a tool"));
+      (tool.read_or_mutate.clone(), tool.description.clone())
+    };
+    let (list, list_says) = class("estate todo list");
+    assert_eq!(list, "read", "estate todo list writes nothing");
+    assert!(
+      list_says.contains("`read`") && !list_says.contains("`mutate`"),
+      "the read tool's safety sentence says another class: {list_says:?}"
+    );
+    let (update, update_says) = class("estate todo update");
+    assert_eq!(update, "mutate", "estate todo update writes the view");
+    assert!(
+      update_says.contains("`mutate`") && update_says.contains("idempotent"),
+      "the write tool's safety sentence lost its class or its recoverability: {update_says:?}"
+    );
+    assert_eq!(
+      list,
+      class("todo list").0,
+      "the estate's list and its twin on `todo` are one class"
+    );
   }
 }

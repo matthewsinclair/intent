@@ -200,7 +200,7 @@ fn command_reference(table: &Table) -> String {
 fn entry_block(entry: &Entry) -> String {
   let mut out = format!("#### intent {}\n\n", entry.path);
 
-  out.push_str(&format!("- **safety:** {}\n", safety(entry)));
+  out.push_str(&format!("- **safety:** {}\n", safety(entry, None)));
   out.push_str(&format!(
     "- **call:** `{}`{}\n",
     call(entry),
@@ -235,15 +235,39 @@ fn entry_block(entry: &Entry) -> String {
     ));
   }
 
-  out.push_str(&format!(
-    "- **mcp:** {}\n\n",
-    if entry.exposed_on_mcp {
-      "also a tool on the MCP surface"
-    } else {
-      "CLI only -- call it directly"
-    }
-  ));
+  out.push_str(&format!("- **mcp:** {}\n\n", mcp_line(entry)));
   out
+}
+
+/// Where a row is on MCP. On a row whose verb slot withholds verbs, the line
+/// names the verbs that are tools and the verbs that are CLI only, so the
+/// guide offers no verb as a tool that MCP does not publish (vc's ruling of
+/// 2026-12-01). It reads [`Arg::withholds`], the predicate the tool builder
+/// reads.
+fn mcp_line(entry: &Entry) -> String {
+  if !entry.exposed_on_mcp {
+    return "CLI only -- call it directly".to_string();
+  }
+  let Some(slot) = entry
+    .valued_slot()
+    .filter(|s| s.values.iter().any(|v| s.withholds(v)))
+  else {
+    return "also a tool on the MCP surface".to_string();
+  };
+  let named = |withheld: bool| {
+    slot
+      .values
+      .iter()
+      .filter(|v| slot.withholds(v.as_str()) == withheld)
+      .map(|v| format!("`{v}`"))
+      .collect::<Vec<_>>()
+      .join(", ")
+  };
+  format!(
+    "also a tool on the MCP surface for {}; CLI only for {}",
+    named(false),
+    named(true)
+  )
 }
 
 /// ` (taken by `ask`, `start`)`: the verbs that take a flag, on a row whose
@@ -308,14 +332,36 @@ fn arg_takers(entry: &Entry, arg: &Arg) -> Option<String> {
 /// carries no `serde(default)` one layer down. Defaulting it to `mutate` would
 /// be safe and would also hide the defect. Printing the raw value makes a
 /// typo visible to the one reader who can act on it.
-pub(crate) fn safety(entry: &Entry) -> String {
-  match entry.read_or_mutate.as_str() {
+///
+/// **THE ONE HOME OF THE SENTENCE, FOR A ROW AND FOR ONE OF ITS VERBS**
+/// (vc's ruling of 2026-12-01). With a verb, it is that verb's class, read
+/// through [`Entry::read_or_mutate_of`], and a verb's MCP tool says it. With
+/// none, it is the row's class, and the row's line in the guide names each
+/// verb whose class is another, so the guide and the verb's tool say one
+/// thing about that verb.
+pub(crate) fn safety(entry: &Entry, verb: Option<&str>) -> String {
+  let class = entry.read_or_mutate_of(verb);
+  let sentence = match class {
     "read" => "`read` -- cannot change durable state".to_string(),
     "mutate" => format!(
       "`mutate` -- can change durable state; {}",
       recoverability(entry)
     ),
     other => format!("`{other}` -- UNDECLARED VALUE; treat as a mutation until it is classified"),
+  };
+  let others: Vec<String> = match (verb, entry.valued_slot()) {
+    (None, Some(slot)) => slot
+      .values
+      .iter()
+      .filter(|v| entry.read_or_mutate_of(Some(v.as_str())) != class)
+      .map(|v| format!("`{v}` is `{}`", entry.read_or_mutate_of(Some(v.as_str()))))
+      .collect(),
+    _ => Vec::new(),
+  };
+  if others.is_empty() {
+    sentence
+  } else {
+    format!("{sentence}; {}", others.join(", "))
   }
 }
 
@@ -836,7 +882,7 @@ mod tests {
     let table = dispatch::table();
     let mut entry = dispatch::shipped_entries(&table)[0].clone();
     entry.read_or_mutate = "banana".to_string();
-    let rendered = safety(&entry);
+    let rendered = safety(&entry, None);
     assert!(
       rendered.contains("banana") && rendered.contains("UNDECLARED"),
       "an unrecognised safety value must be visible to the reader who can fix it, got: {rendered}"
@@ -911,6 +957,8 @@ mod tests {
       value_refusals: Default::default(),
       value_args: Default::default(),
       value_facades: Default::default(),
+      value_read_or_mutate: Default::default(),
+      value_withheld: Default::default(),
       required_unless: None,
     };
     assert_eq!(delimit("x", &arg("1")), "<x>");
@@ -978,17 +1026,40 @@ mod tests {
       .clone();
 
     entry.recoverability = None;
-    let blank = safety(&entry);
+    let blank = safety(&entry, None);
     assert!(
       blank.contains("UNDECLARED") && blank.contains("treat as one-way"),
       "an absent classification must present as unknown-and-assume-the-worst, got: {blank}"
     );
 
     entry.recoverability = Some("banana".to_string());
-    let bogus = safety(&entry);
+    let bogus = safety(&entry, None);
     assert!(
       bogus.contains("banana") && bogus.contains("UNDECLARED"),
       "an unrecognised value must reach the reader who can fix it, got: {bogus}"
+    );
+  }
+
+  /// A row whose verbs differ from it in class or on MCP says so on its own
+  /// lines (vc's ruling of 2026-12-01), so the guide and the tools say one
+  /// thing: `estate todo` is a `mutate` row with read verbs, and some of its
+  /// verbs are CLI only.
+  #[test]
+  fn a_rows_lines_name_the_verbs_that_differ_from_it() {
+    let table = dispatch::table();
+    let row = dispatch::entry(&table, "estate todo").expect("`estate todo` is a row");
+    let block = entry_block(row);
+    assert!(
+      block.contains("- **safety:** `mutate` -- can change durable state;")
+        && block.contains("`list` is `read`")
+        && !block.contains("`update` is"),
+      "the row line names each read verb, and only those: {block}"
+    );
+    assert!(
+      block.contains(
+        "- **mcp:** also a tool on the MCP surface for `list`, `update`; CLI only for `done`, `notdone`, `toggle`"
+      ),
+      "the mcp line names the verbs that are tools and the verbs that are CLI only: {block}"
     );
   }
 

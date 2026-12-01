@@ -1601,6 +1601,7 @@ Show the DOING / TODO / DONE view of threads and work packages, as intent/todo.m
 - **MCP:** exposed as an agent tool -- read-only
 - **Wants review -- the classification disagrees with the verb name:** Bare `intent todo` is the default read of the whole tool and it inherits `list`'s generate-on-absent write.
 - **MCP classification grounded in:** bin/intent_todo:380 (`COMMAND="${1:-list}"`) -- bare `todo` IS `todo list`
+- **flags of:** todo list
 - **read or mutate correction:** CORRECTED 2026-09-25 (issue 0573). Was `mutate` and `idempotent`, carried from v2, whose bare `todo` and `todo list` generated intent/todo.md when it was absent (`bin/intent_todo:246`); the `mcp_review` on this row records that v2 behaviour. Measured on the v3 binary: with intent/todo.md absent, stale or current, bare `todo`, `todo list` and `todo --json` leave it exactly as found, and `todo update` is the only writer -- as this row's own help says.
 - **facade:** todo_buckets
 
@@ -3425,30 +3426,31 @@ Resolve references to the definitions they name with each language's own toolcha
 
 ## Family: `estate`
 
-Every Claude session on this host: who it is, where it stands, and what it is doing
+Every Claude session on this host: who it is, where it stands, and what it is doing; and the DOING and TODO work of every registered Intent project
 
 - **Owning work package:** WP-01
 
 - NEW SURFACE with no v2 antecedent, from ST0086 (the estate view). The estate is the HOST, not a project: these verbs answer the same wherever they are run, and none of them opens a project store.
 - Presence is Claude Code's own per-session file, read and never written (hv's ruling of 2026-10-24, ST0086 design.md); Intent adds only what that file lacks, and the one thing it writes per session is the WIP line `estate wip` sets for a session with no board. `status` renders what `intentsvcs::estate::status` returns, and `--format json` is that answer's own serialisation, the boundary the page and the TUI read too.
 
-| command             | args                    | flags                                                                                                                                                                                              | help                                                                                                                   | disposition |
-| ------------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------- |
-| `estate`            | <command>               | --                                                                                                                                                                                                 | Every Claude session on this host: who it is, where it stands, and what it is doing                                    | new-surface |
-| `estate status`     | --                      | --format terminal/json, --browser, --url                                                                                                                                                           | List every Claude session on this host with its project, node, state, claims and WIP or focus line                     | new-surface |
-| `estate wip`        | [line]                  | --clear, --session                                                                                                                                                                                 | Set or clear this session's WIP line, for a session that is not a whiteboard node                                      | new-surface |
-| `estate prune`      | --                      | --                                                                                                                                                                                                 | Remove Intent's own WIP records for sessions that are gone; Claude Code's files are never touched                      | new-surface |
-| `estate watch`      | <class> <pattern>       | --                                                                                                                                                                                                 | Declare a census class, or change its pattern: the daemon counts the processes whose command line matches it           | new-surface |
-| `estate unwatch`    | <class>                 | --                                                                                                                                                                                                 | Remove a census class: the daemon stops counting it and the page stops listing it                                      | new-surface |
-| `estate statusline` | --                      | --                                                                                                                                                                                                 | Keep the plan usage a statusline input carries, read from stdin, as this host's usage fallback                         | new-surface |
-| `estate control`    | <verb> [arg]            | --hv <words>, --node <node>                                                                                                                                                                        | Take, release or hold control of this host's slots: the controller alone grants, and holds stop every grant            | new-surface |
-| `estate lane`       | <verb> <lane> [arg]     | --type <type>, --capacity <n>, --load-under <load>, --node <node>                                                                                                                                  | Open, close or hold a lane: a scarce resource with a running capacity that grants are checked against                  | new-surface |
-| `estate slots`      | <verb> [subject] [text] | --lane <lane,...>, --named <k=v,...>, --pin <k=v,...>, --tag <tag,...>, --not-before <id,...>, --hold <condition>, --place-of <id>, --result <text>, --relayed, --timeout <seconds>, --node <node> | Ask for a slot, wait for the answer and run in it, or, as the controller, grant, deny or revoke one and watch them all | new-surface |
-| `estate init`       | [dir]                   | --                                                                                                                                                                                                 | Render a dedicated coordinator's working directory: the coordinator's contract and the hooks a project gets            | new-surface |
+| command             | args                    | flags                                                                                                                                                                                              | help                                                                                                                                                | disposition |
+| ------------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `estate`            | <command>               | --                                                                                                                                                                                                 | Every Claude session on this host: who it is, where it stands, and what it is doing; and the DOING and TODO work of every registered Intent project | new-surface |
+| `estate status`     | --                      | --format terminal/json, --browser, --url                                                                                                                                                           | List every Claude session on this host with its project, node, state, claims and WIP or focus line                                                  | new-surface |
+| `estate wip`        | [line]                  | --clear, --session                                                                                                                                                                                 | Set or clear this session's WIP line, for a session that is not a whiteboard node                                                                   | new-surface |
+| `estate prune`      | --                      | --                                                                                                                                                                                                 | Remove Intent's own WIP records for sessions that are gone; Claude Code's files are never touched                                                   | new-surface |
+| `estate watch`      | <class> <pattern>       | --                                                                                                                                                                                                 | Declare a census class, or change its pattern: the daemon counts the processes whose command line matches it                                        | new-surface |
+| `estate unwatch`    | <class>                 | --                                                                                                                                                                                                 | Remove a census class: the daemon stops counting it and the page stops listing it                                                                   | new-surface |
+| `estate statusline` | --                      | --                                                                                                                                                                                                 | Keep the plan usage a statusline input carries, read from stdin, as this host's usage fallback                                                      | new-surface |
+| `estate control`    | <verb> [arg]            | --hv <words>, --node <node>                                                                                                                                                                        | Take, release or hold control of this host's slots: the controller alone grants, and holds stop every grant                                         | new-surface |
+| `estate lane`       | <verb> <lane> [arg]     | --type <type>, --capacity <n>, --load-under <load>, --node <node>                                                                                                                                  | Open, close or hold a lane: a scarce resource with a running capacity that grants are checked against                                               | new-surface |
+| `estate slots`      | <verb> [subject] [text] | --lane <lane,...>, --named <k=v,...>, --pin <k=v,...>, --tag <tag,...>, --not-before <id,...>, --hold <condition>, --place-of <id>, --result <text>, --relayed, --timeout <seconds>, --node <node> | Ask for a slot, wait for the answer and run in it, or, as the controller, grant, deny or revoke one and watch them all                              | new-surface |
+| `estate init`       | [dir]                   | --                                                                                                                                                                                                 | Render a dedicated coordinator's working directory: the coordinator's contract and the hooks a project gets                                         | new-surface |
+| `estate todo`       | [verb] [specifier]      | --json, --format terminal/md/json, --flush, --prune                                                                                                                                                | The DOING / TODO / DONE view of the threads and work packages of every registered Intent project, with the verbs of `intent todo`                   | new-surface |
 
 ### `estate`
 
-Every Claude session on this host: who it is, where it stands, and what it is doing
+Every Claude session on this host: who it is, where it stands, and what it is doing; and the DOING and TODO work of every registered Intent project
 
 - **Arguments:**
   - `command` (subcommand, arity `1`)
@@ -3680,6 +3682,37 @@ Render a dedicated coordinator's working directory: the coordinator's contract a
 - **owner wp:** WP-04
 - **recoverability:** idempotent
 - **recoverability anomaly:** IDEMPOTENT AND WITHHELD: a re-run over files that match writes nothing, which is the class MCP offers, but it writes a working directory's contract and hooks outside any project, and an agent makes a coordinator only because hv assigned one.
+
+### `estate todo`
+
+The DOING / TODO / DONE view of the threads and work packages of every registered Intent project, with the verbs of `intent todo`
+
+- **Arguments:**
+  - `verb` (subcommand, arity `0..1`), default `list` -- one of: `list`, `update`, `done`, `notdone`, `toggle`
+    - flags by verb: `list`: `--json`, `--format`; `update`: none; `done`: `--flush`, `--prune`; `notdone`: none; `toggle`: none
+  - `specifier` (project:st-id[/NN], arity `0..1`) -- A registered project's name, a colon, and a thread or work package id in that project, eg Intent:ST3f9a2c1 or Intent:ST3f9a2c1/c2e4; `done` takes none with --flush or --prune
+- **Flags:**
+  - `--json` (bool) -- Emit the DOING/TODO/DONE view as JSON on stdout
+    - **disposition:** keep
+    - **exposed on mcp:** false
+  - `--format` `terminal|md|json` (enum) -- Output format
+    - **default:** terminal
+    - **disposition:** keep
+    - **exposed on mcp:** false
+  - `--flush` (bool) -- Print the command that advances the DONE watermark of each project with DONE work
+    - **disposition:** keep
+    - **disposition basis:** hv decision 124: a project's DONE cutoff is its own, so the estate moves none. The spelling is `todo done`'s, and the act is to print that project's command.
+  - `--prune` (bool) -- Print the command that emits and then flushes the DONE items of each project with DONE work
+    - **disposition:** keep
+    - **disposition basis:** hv decision 124, as `--flush`.
+- **Target:** `new-surface`
+- **MCP:** exposed as an agent tool -- **mutates**
+- **MCP note:** TWO VERBS ARE TOOLS, AS THEIR TWINS ON `todo` ARE: `list`, a read, and `update`, which writes the same view for the same estate. `value_read_or_mutate` gives each verb its class, so the `list` tool is a read and its answer carries no `written`, and the row is `mutate`, the union of its verbs' classes (vc's ruling of 2026-12-01). `done`, `notdone` and `toggle` are in `value_withheld`, each with its reason.
+- **when to use:** USE IT to see what is in progress and what comes next in every Intent project on this host, before you plan work that crosses projects. `list`, the default, reads each registered project's store and writes nothing: DOING and TODO whole, DONE as one count for each project, and a project that cannot be read as a row with its reason and its remedy. `update` writes the view that the page `/estate/todo` shows, and only the session that holds the Desk runs it. `done <project>:<spec>` writes nothing: it prints the command that closes the record in its own project, whose seats keep the close. DO NOT USE IT for one project's whole view, DONE included: `intent todo` in that project is that.
+- **flags of:** todo list
+- **basis:** STae4f787 (hv, 2026-12-01): `intent estate todo` has the verbs and the semantics of `intent todo`, over every registered project. hv decision 124: `done` writes nothing, and the view shows DONE as one count for each project. hv decision 125: the design, and `--json` through the flags of `todo list`. The verbs are a valued slot (INV-11), as on every row below a family.
+- **owner wp:** STae4f787/2a5d
+- **recoverability:** idempotent
 
 ## Known exposures -- defects this file does not have, and is not protected against
 
