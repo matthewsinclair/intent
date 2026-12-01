@@ -2,26 +2,29 @@
 wp_id: WP-d613
 title: Remove the v1-installed subagents on gyges and kovacs, by the route hv picks
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-d613: Remove the v1-installed subagents on gyges and kovacs, by the route hv picks
 
 ## Objective
 
-_(not yet written)_
+No machine in the estate carries a subagent or a manifest that the v1 manifest installed, and the thread records the route and that it needed no code change.
 
 ## Route
 
 No code change. `intent claude subagents uninstall` does not read the v1 manifest, and it will not. The v1 manifest is v2's record, and v3 never reads or writes v2's manifest paths (`userstate::tests::no_kinds_manifest_is_v2s`). hv's standing rules retire everything that is v2-only and add no shims. For a file that this build did not install, `uninstall` already removes nothing, names the file, says to delete it by hand, and exits 1.
 
-## The clean, once on each machine, by its sysadm seat
+## The clean, as it was done (hv decision 128)
 
-1. Run `intent claude subagents sync --force`. It installs each subagent that v3 ships (the critics, diogenes and socrates) under v3's manifest. On gyges this already fixed diogenes and socrates.
-2. Read the v1 manifest, `~/.local/share/intent/agents/installed-agents.json`. For each name in it that `intent claude subagents list` does not show (on gyges: elixir, intent and worker-bee), compare the agent file in the `agents/` directory of the Claude Code config with the manifest's `checksum` (`shasum -a 256 <file>`). When they match, delete the file. When they differ, the file holds a hand edit: copy it out of the directory first, then delete it.
-3. Delete `~/.local/share/intent/agents/installed-agents.json`.
+hv chose devbin-vc's option A on 2026-12-01 at 10:53Z, and each machine's sysadm seat ran it. The sysadm seats reported, and devbin-vc relayed between 10:54Z and 10:56Z:
 
-gyges carries v1-installed subagents, and kovacs may. rhadamanth carries only the v1 manifest, so step 3 is its whole clean.
+- rhadamanth held the v1 manifest and no v1-only agent file. It deleted `~/.local/share/intent/agents/installed-agents.json` at 10:54:14Z.
+- gyges (10:54:13Z) and kovacs (10:54:18Z) held no v1 manifest and no v1-only agent file. `intent claude subagents sync --force` printed "0 changed, 2 already settled", and each `agents/` directory holds only `diogenes.md` and `socrates.md`, which match v3's manifest.
+
+The thread's context names elixir, intent and worker-bee on gyges on 2026-11-27. None of them was on disk at the clean.
+
+The empty `~/.local/share/intent/agents` can go with `rmdir`. v3 names that directory only as the 3.0.1 migration's target (`userstate::legacy_moves`). v3's own subagent manifest is `subagents/installed-subagents.v3.json`.
 
 ## Acceptance
 

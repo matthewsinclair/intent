@@ -3,6 +3,7 @@
   "text": "gyges and kovacs carry no subagent that the v1 manifest installed, and rhadamanth no v1 manifest, as each sysadm seat reports after the clean.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "hv decision 128 (devbin-vc's option A, 10:53Z); the sysadm seats' reports, relayed by devbin-vc 10:54Z to 10:56Z: rhadamanth deleted its v1 manifest at 10:54:14Z; gyges (10:54:13Z) and kovacs (10:54:18Z) hold no v1 manifest and no v1-only agent file."
   }
 }

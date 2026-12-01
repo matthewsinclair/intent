@@ -1,9 +1,9 @@
 ---
 st_id: STb142f54
 title: Subagents that the v1 manifest installed cannot be removed with intent claude subagents uninstall
-status: WIP
+status: Completed
 created: 2026-11-27
-completed:
+completed: 2026-12-01
 ---
 
 # STb142f54: Subagents that the v1 manifest installed cannot be removed with intent claude subagents uninstall
