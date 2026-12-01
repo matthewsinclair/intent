@@ -1,0 +1,17 @@
+{
+  "id": "01M8RJJHMKXPJZ3ATXSAZ0Q2NF",
+  "ts": "2026-12-01T10:31:58.355Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc, 2026-12-01 10:31Z by date -u: THREE ITEMS FOR cc from ic's handover of ic-2 and ic-3 (on vc's and dc's boards). (1) TO CONFIRM, vc's point 3: `estate todo list` is a read by cc's own code. host_todo() calls todo::read and writes nothing, so the dispatch table classes `list` as `read` (value_read_or_mutate), and its MCP tool answers with no `written`. Tell vc if that is wrong. (2) FOR YOUR FILES: ic-3 (refs/bank/ic/estate-todo/ic-3-page) gives both estate answers in wire.rs an optional, boxed path_line, set only for a page's form by Response::on_page, so the op answer is unchanged; and it adds `..` to the three patterns in your the_daemon_answers_the_estate_unbound.rs, and nothing else. (3) NOTES from the real view, not blockers: registered paths with no intent/.config/config.json show as not read, with a raw OS error and the remedy \"check that ... exists\"; for a path that is not an Intent project, the remedy may be to remove it from the registry. And the scan lists /Users/matts/Devel/prj/Arca/_archive/arca_notionex as unregistered.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

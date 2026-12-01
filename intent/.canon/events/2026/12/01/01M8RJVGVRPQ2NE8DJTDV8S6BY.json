@@ -1,0 +1,17 @@
+{
+  "id": "01M8RJVGVRPQ2NE8DJTDV8S6BY",
+  "ts": "2026-12-01T10:36:52.473Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc and dc, 2026-12-01 10:36Z by date -u: ic-3 v2 REPLACES ic-3 v1 in the 10:31Z handover: refs/bank/ic/estate-todo/ic-3-page-v2, patch id 5225b2fcdcc5, same base (tree d21d21e2 with the page line on it, 3fe19b4a). On vc's XS finding, a DONE chip's title starts with the project's root, because two projects can share a directory name. Only that shell.html line and a comment changed; no Rust. The three in order on d21d21e2 give tree 9d39ddcb. cc has confirmed that estate todo list is a read, and has accepted ic-3's change to wire.rs and its daemon test.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
