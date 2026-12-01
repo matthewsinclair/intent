@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I7e52f0e4eb99bd1c",
+  "origin": "01M8RBG3NQNA9SSK3TBESGWKWG",
+  "realised": true,
+  "slug": "a-withdrawn-slot-ask-shows-as-ended-the-request",
+  "title": "A withdrawn slot ask shows as ended: the request's state has no withdrawn value, and no field records it",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-01",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`intent estate slots release` on a request that is still asked withdraws it. It writes `end.json`, with `result` null or with the text that the asker gives, and the request has no `grant.json`. The request's state is the fold of the files present (`Request::state` in native/rust/crates/intentsvcs/src/estate/slots.rs). The fold has no withdrawn state, so it gives `ended`, which is also the state of a run that was granted and finished. No field in `end.json` says that the ask was withdrawn.\n\n`answer` in the same file already knows a withdrawn ask: an `ended` request with no grant. Only `slots wait` uses it. Each reader row (`row`) prints the fold's state.\n\n## What it costs\n\n- `intent estate status --json` shows a withdrawn ask in `recent` with `state: \"ended\"`, the same as a run that finished.\n- The `/estate` page (native/rust/crates/intentd/src/shell.html) shows each `ended` request as done, so a withdrawn ask shows as a finished run.\n- An asker who wants the fact on record must type it into the free-text result. The slots history on rhadamanth holds withdrawn asks of both kinds: some with result null, and some whose asker typed \"withdrawn\" into the result.\n\n## What fixes it\n\n1. Add the state `withdrawn` to the fold: a request with `end.json`, no `grant.json`, and no deny or revoke is withdrawn. `finished`, `finished_at` and `answer` read the new state.\n2. The history needs no new file and no new field. Each withdrawn ask already on record reads as withdrawn when the fix lands.\n3. `slots watch` keeps the step `ended` for `end.json`, because a step names the file that it saw written.\n4. The `/estate` page needs no change: it labels each finished state other than `ended` with the state's own word.\n5. Add a test: release an ask before any grant, and hold `state: \"withdrawn\"` in the `recent` row of `intent estate status --json`.\n\nThe new value is for cc to confirm before the fix is built, because cc is authoritative on what the slots history means.\n\n## Where it came from\n\nagentic-engineering-vc found it, and devbin-vc relayed it in the estate plan. Intent's validation seat gave it to the dev-x seat on 2026-12-01. The dev-x seat confirmed the cause in the code and in the slots history on rhadamanth on 2026-12-01.\n"
+}

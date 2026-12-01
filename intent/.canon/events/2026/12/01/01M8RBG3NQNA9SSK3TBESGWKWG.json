@@ -1,0 +1,15 @@
+{
+  "id": "01M8RBG3NQNA9SSK3TBESGWKWG",
+  "ts": "2026-12-01T08:28:18.498Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I7e52f0e4eb99bd1c"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "A withdrawn slot ask shows as ended: the request's state has no withdrawn value, and no field records it"
+  }
+}
