@@ -98,6 +98,7 @@ Work is organised into **steel threads**, each containing **work packages** (`WP
 intent st list                 # list steel threads
 intent st new "Title"          # create new
 intent st show <id>            # inspect
+intent st start <id>           # mark WIP, before any of its packages
 intent wp list <thread>        # list work packages
 intent wp new <thread> "..."   # create work package
 intent wp start <thread>/<pkg> # mark WIP

@@ -43,6 +43,9 @@ fn wp_done_refuses_a_hashed_package_while_a_criterion_of_its_own_is_unsatisfied(
       AcKind::NonTest,
     )
     .expect("a criterion of its own, named by the package's short form");
+  facade
+    .st_start(&st)
+    .expect("the thread starts, so its package can");
   facade.wp_start(&st, seq).expect("started");
   let refused = facade.wp_done(&st, seq);
   assert!(

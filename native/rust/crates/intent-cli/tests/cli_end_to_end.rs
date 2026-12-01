@@ -1736,15 +1736,28 @@ struct Minted {
 }
 
 /// ST0079's estate, made through the real verbs: one outstanding row of each
-/// kind beside one that is not -- a WIP thread and an unstarted one, a WIP
-/// package under the UNSTARTED thread and an unstarted one under the WIP
-/// thread, an open issue and a closed one.
+/// kind beside one that is not -- a WIP thread and one on hold, a WIP package
+/// under the thread ON HOLD and an unstarted one under the WIP thread, an open
+/// issue and a closed one. The held thread is started first and held after
+/// its package starts, because a package starts only under a thread in WIP
+/// (issue I2adb5e5).
 fn seed_outstanding(root: &Path) -> Minted {
   let open = crate::common::created(&ok(root, &["st", "new", "open thread"]));
   ok(root, &["st", "start", open.as_str()]);
   let idle = crate::common::created(&ok(root, &["st", "new", "idle thread"]));
+  ok(root, &["st", "start", idle.as_str()]);
   let busy = crate::common::created(&ok(root, &["wp", "new", idle.as_str(), "busy package"]));
   ok(root, &["wp", "start", busy.as_str()]);
+  ok(
+    root,
+    &[
+      "st",
+      "hold",
+      idle.as_str(),
+      "--reason",
+      "parked with its package in progress",
+    ],
+  );
   ok(root, &["wp", "new", open.as_str(), "waiting package"]);
   let issue = crate::common::created(&ok(root, &["issues", "add", "an open issue"]));
   let closed = crate::common::created(&ok(root, &["issues", "add", "a closed issue"]));
@@ -1893,10 +1906,10 @@ fn outstanding_lists_what_bare_st_list_and_issues_list() {
   assert_eq!(
     ids_where(|(kind, _, _)| kind == "WP"),
     [crate::common::shown(&minted.busy)],
-    "the WIP package under the thread in triage, never the unstarted one under the WIP thread"
+    "the WIP package under the thread on hold, never the unstarted one under the WIP thread"
   );
   assert_eq!(
-    ids_where(|(kind, _, status)| kind == "ST" && status == "Triage"),
+    ids_where(|(kind, _, status)| kind == "ST" && status == "On Hold"),
     [crate::common::shown(&minted.idle)],
     "the thread `st list` hides comes in as its WIP package's parent, with its own status"
   );

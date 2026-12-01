@@ -1207,6 +1207,18 @@ fn provoked_errors() -> Vec<(&'static str, FacadeError)> {
       })
       .expect_err("a package under an issue's spelling"),
   ));
+  // A package started under a thread that is not in WIP (issue I2adb5e5). A
+  // new thread enters at triage. Last, so no earlier case sees the thread.
+  let triaged = facade.st_new("a thread in triage").expect("a thread");
+  let package = facade
+    .wp_new(&triaged, "a package", intentsvcs::model::TShirt::S)
+    .expect("a package");
+  out.push((
+    "a package started under a thread in triage",
+    facade
+      .wp_start(&triaged, package)
+      .expect_err("the thread is not in WIP"),
+  ));
 
   out
 }
@@ -1263,6 +1275,7 @@ fn variant(err: &FacadeError) -> &'static str {
     FacadeError::TestExists { .. } => "TestExists",
     FacadeError::NothingToChange { .. } => "NothingToChange",
     FacadeError::NoSuchWorkPackage { .. } => "NoSuchWorkPackage",
+    FacadeError::ThreadNotWip { .. } => "ThreadNotWip",
     FacadeError::NoSuchCriterion { .. } => "NoSuchCriterion",
     FacadeError::NoSuchTest { .. } => "NoSuchTest",
     FacadeError::GateBlocked { .. } => "GateBlocked",
@@ -1453,6 +1466,7 @@ const ALL_VARIANTS: &[&str] = &[
   "TestExists",
   "NothingToChange",
   "NoSuchWorkPackage",
+  "ThreadNotWip",
   "NoSuchCriterion",
   "NoSuchTest",
   "GateBlocked",

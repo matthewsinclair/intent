@@ -129,6 +129,9 @@ fn work_packages_are_minted_and_move_through_their_states() {
   let second = facade.wp_new(&id, "second", TShirt::L).unwrap();
   assert_ne!(first, second, "two packages were given one id");
 
+  facade
+    .st_start(&id)
+    .expect("the thread starts, so its packages can");
   facade.wp_start(&id, second).expect("start");
   let wps = facade.wp_list(&id).expect("list");
   let listed = |seq| {
@@ -150,6 +153,58 @@ fn work_packages_are_minted_and_move_through_their_states() {
       "a package's id is not its creation event's"
     );
   }
+}
+
+/// Issue I2adb5e5: a package starts only under a thread in WIP. The refusal
+/// comes at the start, names the verb that moves the thread there, and writes
+/// nothing, so no work is done under a thread that cannot close.
+#[test]
+fn a_package_starts_only_under_a_thread_in_wip_and_the_refusal_names_the_move() {
+  let fx = Fixture::new();
+  let mut facade = fx.facade();
+  let id = facade.st_new("a thread").expect("new");
+  let package = facade
+    .wp_new(&id, "the work", TShirt::S)
+    .expect("a package");
+
+  let refused = facade
+    .wp_start(&id, package)
+    .expect_err("a thread in Triage takes no started package");
+  assert!(
+    matches!(
+      refused,
+      FacadeError::ThreadNotWip {
+        status: ThreadStatus::Triage,
+        ..
+      }
+    ),
+    "{refused:?}"
+  );
+  assert!(
+    refused.remedy().contains("intent st start "),
+    "the remedy names the verb that moves the thread to WIP: {}",
+    refused.remedy()
+  );
+  let status_of = |facade: &intentsvcs::facade::Facade| {
+    facade
+      .wp_list(&id)
+      .expect("list")
+      .iter()
+      .find(|w| w.seq == package)
+      .expect("the package is listed")
+      .status
+  };
+  assert_eq!(
+    status_of(&facade),
+    WpStatus::NotStarted,
+    "the refusal wrote nothing"
+  );
+
+  facade.st_start(&id).expect("the thread starts");
+  facade
+    .wp_start(&id, package)
+    .expect("the package starts under a thread in WIP");
+  assert_eq!(status_of(&facade), WpStatus::Wip);
 }
 
 /// `st done` consults the close gate, and there is no path around it.

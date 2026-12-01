@@ -160,6 +160,9 @@ fn demanded_field(err: &FacadeError) -> Option<&'static str> {
     // `error_remedies.rs` drives by value.
     | FacadeError::NothingToChange { .. }
     | FacadeError::NoSuchWorkPackage { .. }
+    // A package started under a thread that is not in WIP (issue I2adb5e5):
+    // the thread's status is the reason, and no field was left out.
+    | FacadeError::ThreadNotWip { .. }
     | FacadeError::NoSuchCriterion { .. }
     | FacadeError::NoSuchTest { .. }
     | FacadeError::GateBlocked { .. }

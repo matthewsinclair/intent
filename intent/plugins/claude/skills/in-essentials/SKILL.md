@@ -85,9 +85,12 @@ echo "status: WIP" > intent/st/ST0000/WP/01/info.md
 # GOOD -- use the CLI
 intent wp new ST0000 "Implement core logic"
 intent wp list ST0000
+intent st start ST0000
 intent wp start ST0000/01
 intent wp done ST0000/01
 ```
+
+A package starts only under a thread in WIP: `intent wp start` refuses under any other thread, and names the verb that moves the thread to WIP.
 
 Beyond those, a package moves with `intent wp cancel`, `reopen`, `reinstate`, `unstart` and `rescope <spec> <XS|S|M|L|XL|XXL>`. `cancel`, `reopen` and `reinstate` refuse without `--reason "<why>"`. The help for `intent wp` lists them all.
 

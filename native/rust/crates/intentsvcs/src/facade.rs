@@ -1995,6 +1995,19 @@ pub enum FacadeError {
   /// spelling in its own words.
   #[error("{} has no {wp}", crate::nav::shown_or_as_is(.st))]
   NoSuchWorkPackage { st: String, wp: String },
+  /// `wp start` under a thread that is not in WIP (issue I2adb5e5). A thread
+  /// closes only from WIP, so work started under it was refused only at
+  /// `st done`, after all of it. `wp` is the package's heading.
+  #[error(
+    "{} is {}, so its {wp} cannot start: a work package starts only under a thread in WIP",
+    crate::nav::shown_or_as_is(.st),
+    .status.display()
+  )]
+  ThreadNotWip {
+    st: String,
+    wp: String,
+    status: ThreadStatus,
+  },
   #[error("no acceptance criterion {ac} in {}", crate::nav::shown_or_as_is(.st))]
   NoSuchCriterion { st: String, ac: String },
   #[error("no acceptance test {at} in {}", crate::nav::shown_or_as_is(.st))]
@@ -4028,6 +4041,29 @@ impl crate::remedy::Remedy for FacadeError {
       ),
       Self::NoSuchWorkPackage { st, .. } => {
         contract::see_the_work_packages(&crate::nav::shown_or_as_is(st))
+      }
+      // The verb that moves the thread to WIP from where it is, by the thread
+      // machine in `transitions.rs`.
+      Self::ThreadNotWip { st, status, .. } => {
+        let st = crate::nav::shown_or_as_is(st);
+        match status {
+          ThreadStatus::Triage | ThreadStatus::NotStarted => format!(
+            "run `intent st start {st}`, which moves the thread to WIP, then start the package again. Nothing was written."
+          ),
+          ThreadStatus::Hold => format!(
+            "run `intent st resume {st}`, which moves the thread back to WIP, then start the package again. Nothing was written."
+          ),
+          ThreadStatus::Completed => format!(
+            "run `intent st reopen {st} --reason \"<why>\"`, which moves the thread back to WIP, then start the package again. Nothing was written."
+          ),
+          ThreadStatus::Cancelled => format!(
+            "run `intent st reinstate {st} --reason \"<why>\"` and then `intent st start {st}`, which move the thread to WIP, then start the package again. Nothing was written."
+          ),
+          ThreadStatus::Wip => {
+            "the thread is in WIP now, so start the package again. Nothing was written."
+              .to_string()
+          }
+        }
       }
       Self::NoSuchCriterion { st, .. } => format!(
         "run `intent ac list {}` to see the criteria in its contract",
@@ -18665,8 +18701,9 @@ impl Facade {
     fiat: Option<&crate::model::FiatRecord>,
   ) -> Result<Outcome, FacadeError> {
     let label = crate::id::wp_address(st, seq);
-    let from = self
-      .st_show(st)?
+    let thread = self.st_show(st)?;
+    let thread_status = thread.status;
+    let from = thread
       .wps
       .iter()
       .find(|w| w.seq == seq)
@@ -18690,6 +18727,17 @@ impl Facade {
       &crate::model::enum_str(&from),
       &label,
     )?;
+    // **WORK STARTS ONLY UNDER A THREAD IN WIP** (issue I2adb5e5). A thread
+    // closes only from WIP, so a package started under one in Triage or Not
+    // Started was refused only at `st done`, after all its work. The refusal
+    // comes here, at the start, and names the verb that moves the thread.
+    if op == "wp.start" && thread_status != ThreadStatus::Wip {
+      return Err(FacadeError::ThreadNotWip {
+        st: st.to_string(),
+        wp: seq.heading(),
+        status: thread_status,
+      });
+    }
     self.check_gate(
       ("WorkPackage", "status", op),
       st,

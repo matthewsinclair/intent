@@ -157,6 +157,8 @@ fn the_work_package_verbs_name_every_file_they_wrote() {
     d,
     &["wp", "new", st.as_str(), "a probe package"],
   ));
+  // A package starts only under a thread in WIP (issue I2adb5e5).
+  setup(d, &["st", "start", st.as_str()]);
   names_what_it_wrote(d, &["wp", "start", wp.as_str()]);
   names_what_it_wrote(d, &["wp", "done", wp.as_str()]);
 }
