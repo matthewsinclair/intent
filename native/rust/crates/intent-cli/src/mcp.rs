@@ -1001,7 +1001,10 @@ fn tool_answer(
           ));
         }
       };
-      Ok(outcome_json(&f.ac_new(&st, id, text, kind)?, id))
+      // The subject is the label the row was stored under, as the CLI's door
+      // reports it (issue I0bbeadf).
+      let created = f.ac_new(&st, id, text, kind)?;
+      Ok(outcome_json(&created.outcome, &created.label))
     }
     "ac edit" => {
       let st = spec(path, f, need_s(path, map, "stid")?)?;
@@ -1113,10 +1116,8 @@ fn tool_answer(
       let file = opt_s(path, map, "file")?.map(str::to_string);
       let prose = opt_s(path, map, "prose")?.map(str::to_string);
       let note = opt_s(path, map, "note")?.map(str::to_string);
-      Ok(outcome_json(
-        &f.at_new(&st, id, kind, file, prose, covers, note)?,
-        id,
-      ))
+      let created = f.at_new(&st, id, kind, file, prose, covers, note)?;
+      Ok(outcome_json(&created.outcome, &created.label))
     }
     "at edit" => {
       let st = spec(path, f, need_s(path, map, "stid")?)?;

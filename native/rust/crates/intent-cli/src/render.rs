@@ -3391,8 +3391,10 @@ fn ac(m: &ArgMatches) -> Result<(), Failure> {
       // reader would infer the replace still happens. The repair it named lives
       // in `ac edit`, which changes the sentence and cannot touch the kind.
       let mut f = open()?;
-      let outcome = f.ac_new(&st, &id, &text, kind).map_err(fail)?;
-      reported(&mut f, &outcome, &id, "created");
+      // The answer names the label the row was stored under, which is not the
+      // typed label when its group was a package prefix (issue I0bbeadf).
+      let created = f.ac_new(&st, &id, &text, kind).map_err(fail)?;
+      reported(&mut f, &created.outcome, &created.label, "created");
       Ok(())
     }
     // **THE OTHER HALF OF hv's RULING, AND IT SHIPS IN THE SAME CHANGE.**
@@ -3627,7 +3629,7 @@ fn at(m: &ArgMatches) -> Result<(), Failure> {
         }
       };
       let mut f = open()?;
-      let outcome = f
+      let created = f
         .at_new(
           &st,
           &id,
@@ -3638,21 +3640,26 @@ fn at(m: &ArgMatches) -> Result<(), Failure> {
           opt(a, "note")?,
         )
         .map_err(fail)?;
-      reported(&mut f, &outcome, &id, "created");
+      // **THE ROW IS READ BACK BY THE LABEL IT WAS STORED UNDER** (issue
+      // I0bbeadf). A package prefix in the typed label is made whole before the
+      // write, so a read by the typed label found no row and exited 1 after a
+      // write that had worked.
+      let label = created.label;
+      reported(&mut f, &created.outcome, &label, "created");
       // AE finding 4: say which state the new row is in and which verb moves it.
       let status = f
         .at_list(&st)
         .map_err(fail)?
         .iter()
-        .find(|t| t.id == id)
+        .find(|t| t.id == label)
         .map(|t| t.status)
         .ok_or_else(|| {
           Failure::Error(format!(
-            "error: {id} was created and is not in {st}'s contract\n  remedy: run `intent at list {st}` to see the tests the store holds"
+            "error: {label} was created and is not in {st}'s contract\n  remedy: run `intent at list {st}` to see the tests the store holds"
           ))
         })?;
       println!("state: {}", status.display());
-      if let Some(next) = status.next().and_then(|s| s.command(&st, &id)) {
+      if let Some(next) = status.next().and_then(|s| s.command(&st, &label)) {
         println!("next: `{next}`");
       }
       Ok(())

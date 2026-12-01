@@ -5096,6 +5096,20 @@ pub struct Renumbering {
   pub prose: Vec<ProseMention>,
 }
 
+/// What the create of a criterion or a test did: the label it stored and the
+/// write's outcome (issue I0bbeadf).
+///
+/// **THE LABEL IS THE STORED ONE, NEVER THE ONE THE CALLER TYPED.** A package
+/// prefix in a label's group is made whole before the write (ST0095 WP-07), so
+/// the typed label and the row's label can differ. Every door reports this one
+/// and reads the row back by it. A door that used the typed label read back no
+/// row, and exited 1 after a write that had worked.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Created {
+  pub label: String,
+  pub outcome: Outcome,
+}
+
 /// One place the index found an id in authored text.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ProseMention {
@@ -18928,7 +18942,7 @@ impl Facade {
     ac: &str,
     text: &str,
     kind: AcKind,
-  ) -> Result<Outcome, FacadeError> {
+  ) -> Result<Created, FacadeError> {
     let whole = self.created_label(st, ac, crate::id::LabelKind::Criterion)?;
     let ac = whole.as_str();
     if self.st_show(st)?.criteria.iter().any(|c| c.id == ac) {
@@ -18951,13 +18965,17 @@ impl Facade {
       .local_url(),
       why: format!("the criterion could not be serialised: {e}"),
     })?;
-    self.put(
+    let outcome = self.put(
       &Address::local(AddrEntity::Ac {
         thread: st.to_string(),
         ac: ac.to_string(),
       }),
       &body,
-    )
+    )?;
+    Ok(Created {
+      label: whole,
+      outcome,
+    })
   }
 
   /// **CREATE AN ACCEPTANCE TEST THROUGH THE ADDRESSED SURFACE (AC-08.7).**
@@ -18995,7 +19013,7 @@ impl Facade {
     prose: Option<String>,
     covers: Vec<String>,
     note: Option<String>,
-  ) -> Result<Outcome, FacadeError> {
+  ) -> Result<Created, FacadeError> {
     // A package prefix in a label's group is stored whole (ST0095 WP-07).
     let whole = self.created_label(st, at, crate::id::LabelKind::Test)?;
     let at = whole.as_str();
@@ -19066,13 +19084,17 @@ impl Facade {
       .local_url(),
       why: format!("the acceptance test could not be serialised: {e}"),
     })?;
-    self.put(
+    let outcome = self.put(
       &Address::local(AddrEntity::At {
         thread: st.to_string(),
         at: at.to_string(),
       }),
       &body,
-    )
+    )?;
+    Ok(Created {
+      label: whole,
+      outcome,
+    })
   }
 
   /// **DOES THIS ROW INTRODUCE AN ACCEPTANCE-CONTRACT FINDING THAT IS NOT

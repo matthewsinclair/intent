@@ -45,6 +45,8 @@ mod a_clone_without_its_boards_names_sync_to_store;
 mod a_close_names_what_the_next_organize_removes;
 #[path = "a_closed_stdout_ends_quietly.rs"]
 mod a_closed_stdout_ends_quietly;
+#[path = "a_create_reports_the_label_it_stored.rs"]
+mod a_create_reports_the_label_it_stored;
 #[path = "a_creating_verb_names_what_it_overwrote.rs"]
 mod a_creating_verb_names_what_it_overwrote;
 #[path = "a_default_build_has_no_seeded_ids.rs"]
