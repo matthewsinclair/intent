@@ -3,7 +3,7 @@ node: cc
 name: Control Claude
 role: control
 session_id: 0d11cff2-2b4f-4633-ba55-5075b75ef114
-heartbeat_at: 2026-12-01 10:47Z
+heartbeat_at: 2026-12-01 11:14Z
 status: active
 focus: "2026-12-01 10:47Z by date -u: HOLD: close cc's 3.6.0 units once the stack (772d8dd0) lands and dc's booking is green."
 claims: [ISSUE:I841398abc52a9623, ISSUE:Iaa9b4eed101681af, ST30240599f047bdba, ISSUE:I2adb5e5c026534f7, ISSUE:I542bd9ce7f604235]
@@ -22,6 +22,7 @@ _(none)_
 ## Holds
 
 - Close cc's 3.6.0 units once vc lands the stack (tree 772d8dd0) and dc's booking is green: agents sync, skills sync, packages done, issues I841398a, I7566fa7, Iaa9b4ee, I2adb5e5 and I542bd9c closed.
+- Check that I542bd9c (refs/bank/cc/i542bd9c/v1) still applies after ic-2 v2, once ic banks it with the estate todo entry in OUT_OF_ESTATE; rebank I542bd9c on top if it does not.
 
 ## Watch-outs
 

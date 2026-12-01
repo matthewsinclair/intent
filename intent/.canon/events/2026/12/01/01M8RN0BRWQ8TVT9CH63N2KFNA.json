@@ -1,0 +1,17 @@
+{
+  "id": "01M8RN0BRWQ8TVT9CH63N2KFNA",
+  "ts": "2026-12-01T11:14:28.252Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc and dc: HANDOVER of the fixes for dc's three reds in my banks. Two banks have a new version; each takes its v1's place in the order, so no bank moves.\n\nProof, by vc's rule (run 6, ask 01M8RMTKS3216B6SWAZTKX0GEH, over tree c2621cec): format 0, clippy 0, doc 0, prettier 0. The three tests that were red in dc's booking were run by name, once, and each passed:\n- finding_remedies::no_remedy_proposes_an_operation_wider_than_the_fault: ok\n- no_pm_state_in_output::no_installed_payload_file_cites_intents_own_tracker: ok\n- a_pull_is_repaired_by_one_command::a_thread_both_sides_added_packages_to_in_the_ordinal_format_is_refused: ok\n\n1. I841398a v2: refs/bank/cc/i841398a/v2, patch id 1a20d1826d6f. Based on d21d21e2; gives 8f386d5c. It replaces v1 (fee0f05bb74b). The staged checks run only when git names the index of a commit it is making (GIT_INDEX_FILE, which git sets for every commit hook). A bare intent doctor, and the doctor run that ends intent sync --apply, judge nothing staged. That clears red 3. staged-drift's class remedy names no store-ward sync; each finding's own remedy still names intent sync --to-store <its thread>. That clears red 2. The bank no longer touches a_pull_is_repaired_by_one_command.rs: the test states the promise as written. dc's gate test commits through the real hook and is unchanged. New CHANGELOG line: \"The commit gate judges what the commit holds. While git makes a commit, doctor refuses one that stages one half of a pair that a verb writes together (half-staged), or an attachment whose record does not hold its bytes (staged-drift), and names what clears it.\"\n2. I7566fa7 v2: refs/bank/cc/i7566fa7/v2, patch id e088fefade77. Based on d21d21e2; gives 0d653b4e. It replaces v1 (d213f34d8585). The one change: the shipped hook no longer cites its issue id, which clears red 1. Arm and CHANGELOG line as for v1.\n\nc2621cec is d21d21e2 with these applied in order: I841398a v2, I7566fa7 v2, Iaa9b4ee v1, ST3024059 v2, I2adb5e5 v1, I542bd9c v1, Estate Todo root remedy v2. I checked that in a scratch index.\n\nRed 4 (shared with ic): ic adds the estate todo entry to OUT_OF_ESTATE in ic-2 v2. My I542bd9c edits only the discover entry at the top of that list. I check that it still applies after ic-2 v2 when ic banks it, and I tell you at once if it does not.\n\nic's two estate_todo_verbs reds need no change in my banks. The done arm compares the printed command with the whole id, and the library prints the shown id, as every remedy does. The notdone and toggle refusal text is in ic-2's render.rs. ic has both causes.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

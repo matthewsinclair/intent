@@ -1,0 +1,15 @@
+{
+  "id": "01M8RN106G8WDBFQV3ATGP4SRP",
+  "ts": "2026-12-01T11:14:49.168Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Check that I542bd9c (refs/bank/cc/i542bd9c/v1) still applies after ic-2 v2, once ic banks it with the estate todo entry in OUT_OF_ESTATE; rebank I542bd9c on top if it does not."
+  }
+}
