@@ -1334,6 +1334,14 @@
       "text": "(hv, 2026-12-01, in zeop-sc's window; relayed by zeop-sc and read by vc at 15:41Z on vc's date -u; not heard first-hand by vc; hv's words as sc relayed them) THE GITLAB RELEASE ON cordee-sandbox IS INTENT'S WORK, FROM 3.6.0 ON. hv: \"We will do all of this from the Intent project.\" So sc does not make it. This replaces the second half of hv decision 130: after a cut, Intent's vc pushes main and the tag to cordee-sandbox and, on hv's go, makes the GitLab release with the files of GitHub's release, each checked against GitHub's digest.",
       "state": "live",
       "recorded_at": "2026-12-01T15:41:21.378Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 132,
+      "text": "(hv, 2026-12-01, first-hand in devbin-vc's window, read by 15:59:37Z on devbin-vc's date -u; relayed by devbin-vc, not heard first-hand by vc; the wording devbin-vc's and vc's) AFTER EACH RELEASE, THE REPO PUSHES ONLY TO ITS local AND upstream REMOTES. Then it tells zeop-sc that the release is out, with the tag and its sha. zeop-sc pushes to the repo's third remote, the client sandbox, and owns everything on the client-facing side, its release object included. The repo does not push to that remote. This replaces the third-remote half of hv decision 130 and hv decision 131. For 3.6.0, vc had already pushed main and v3.6.0 there and made its release object under 131; zeop-sc has the shas to check them.",
+      "state": "live",
+      "recorded_at": "2026-12-01T15:59:58.712Z"
     }
   ],
   "sent": [],
