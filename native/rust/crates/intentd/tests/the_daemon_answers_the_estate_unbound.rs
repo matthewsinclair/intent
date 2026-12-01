@@ -33,7 +33,7 @@ fn the_estate_is_answered_for_a_root_that_names_no_project() {
     root: nowhere.clone(),
     op: Op::EstateStatus,
   }) {
-    Response::EstateStatus { status } => status,
+    Response::EstateStatus { status, .. } => status,
     other => panic!("expected the estate, got {other:?}"),
   };
   assert_eq!(status["schema"], intentsvcs::estate::STATUS_SCHEMA);
@@ -83,7 +83,7 @@ fn the_estate_form_is_answered_unbound_and_no_other_view_is() {
         view: view.to_string(),
       },
     }) {
-      Response::EstateStatus { status } => {
+      Response::EstateStatus { status, .. } => {
         assert_eq!(
           status["schema"],
           intentsvcs::estate::STATUS_SCHEMA,
@@ -157,7 +157,7 @@ fn the_estate_todo_form_is_answered_unbound_from_the_view_file() {
   .expect("write the view file");
 
   match ask() {
-    Response::EstateTodo { todo, taken_at } => {
+    Response::EstateTodo { todo, taken_at, .. } => {
       assert_eq!(todo["schema"], intentsvcs::estate::todo::SCHEMA);
       assert_eq!(todo["written_by"], "desk-test");
       assert!(

@@ -255,6 +255,41 @@
   @keyframes estate-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
   @media (prefers-reduced-motion: reduce) { #estate .cell.running .tag::before { animation: none; } }
   @media (max-width: 40rem) { #estate input[type=search] { min-width: 0; width: 100%; } }
+  /* THE PATH LINE (STae4f787): the last segment is the page's own item, bold
+     in the accent, with a swap mark, linked to the other estate page. */
+  #estate .crumbs a.here { font-weight: 700; color: var(--accent); text-decoration: none; }
+  #estate .crumbs a.here::after { content: " \21C4"; font-weight: 400; }
+  #estate .crumbs a.here:hover, #estate .crumbs a.here:focus-visible { text-decoration: underline; }
+  /* THE TODO PAGE (STae4f787, ic-3): DOING and TODO side by side on a wide
+     window and one above the other on a narrow one, each project a folding
+     card. ONE TOKEN SET FOR THE STATUSES: each status class sets --s once
+     here, and the pill and the item read it, so a status has one colour. */
+  #estate .s-wip { --s: var(--heavy); }
+  #estate .s-ns { --s: var(--muted); }
+  #estate .s-done { --s: var(--busy); }
+  #estate .s-cancelled { --s: var(--muted); }
+  #estate .s-triage { --s: var(--accent); }
+  #estate .s-hold { --s: var(--gone); }
+  #estate .todo-band { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; align-items: baseline; margin: 0 0 .8rem; }
+  #estate .todo-band .n { font-weight: 700; }
+  #estate .todo-band .stamp { margin-left: auto; color: var(--muted); }
+  #estate .todo-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; align-items: start; margin-top: .7rem; }
+  @media (max-width: 60rem) { #estate .todo-cols { grid-template-columns: minmax(0, 1fr); } }
+  #estate .todo-cols h2 { margin: 0 0 .45rem; }
+  #estate .todo-cols details.panel { margin: 0 0 .6rem; }
+  #estate .item { display: flex; gap: .55rem; align-items: baseline; padding: .08rem 0; }
+  #estate .item .ttl { min-width: 0; overflow-wrap: anywhere; }
+  #estate .item.s-cancelled .ttl { color: var(--muted); text-decoration: line-through; }
+  #estate .pill { flex: 0 0 auto; min-width: 1.35rem; text-align: center; white-space: pre; font-weight: 700; line-height: 1.25; color: var(--s); border: 1px solid color-mix(in srgb, var(--s) 55%, transparent); background: color-mix(in srgb, var(--s) 12%, transparent); border-radius: 4px; }
+  #estate .progress { display: grid; grid-template-columns: minmax(4rem, 10rem) auto; gap: .55rem; align-items: center; margin: .1rem 0 .2rem 1.9rem; color: var(--muted); font-size: .75rem; }
+  #estate .progress .fill { background: var(--busy); }
+  #estate .kids { margin: 0 0 .3rem 1.9rem; }
+  #estate .todo-done { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .35rem; align-items: baseline; }
+  #estate .todo-done .cap { margin-right: .4rem; }
+  #estate .todo-done .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+  #estate .unreadable .fix { padding-left: 2ch; }
+  #estate .todo-done .chip { margin-left: 0; font-size: .75rem; padding: .05rem .4rem; }
+  #estate .todo-done .chip b { color: var(--ink); }
   </style>
 
 <main>
@@ -271,11 +306,15 @@
        records. Every panel is a `<details>`: folding is the browser's, with no
        script and no stored state. -->
   <div id="estate" hidden>
-    <p class="crumbs"><a href="/">intentd</a> / estate / status
+    <!-- The last segment is the page's own item, linked to the other page,
+         both from the answer's path_line (STae4f787): no address is written
+         here by hand. -->
+    <p class="crumbs"><a href="/">intentd</a> / estate / <span id="estate-here"></span>
       <button type="button" id="estate-pause">pause</button>
       <button type="button" id="estate-fold">collapse all</button></p>
     <div class="stale" id="estate-stale" hidden></div>
 
+    <div id="estate-status-body" hidden>
     <div class="band">
       <details open class="panel">
         <summary><span class="cap">host</span><span class="sum" id="sum-head"></span></summary>
@@ -329,6 +368,23 @@
         </table>
       </div>
     </details>
+    </div>
+
+    <!-- **THE ESTATE'S TODO PAGE (STae4f787, ic-3)**: the DOING and TODO work
+         of every registered Intent project, from the view the Desk wrote, and
+         DONE as one count for each project (hv decision 124). Read only. -->
+    <div id="estate-todo-body" hidden>
+      <div class="panel todo-band" id="todo-band"></div>
+      <div class="bar">
+        <input type="search" id="todo-filter" placeholder="filter: project, id, title" aria-label="Filter the work">
+      </div>
+      <div class="todo-cols">
+        <section><h2 class="cap">Doing <span id="todo-doing-n"></span></h2><div id="todo-doing"></div></section>
+        <section><h2 class="cap">To do <span id="todo-todo-n"></span></h2><div id="todo-todo"></div></section>
+      </div>
+      <div class="todo-done"><span class="cap">Done</span><span class="chips" id="todo-done"></span></div>
+      <div class="unreadable" id="todo-unread" hidden></div>
+    </div>
 
     <p class="foot" id="estate-foot"></p>
   </div>
@@ -683,8 +739,14 @@
     var ESTATE_EVERY = 5000;
     var estateTimer = null;
     var estatePaused = false;
-    var lastEstate = null;
-    var lastReadAt = 0;
+    // **ONE LIVE UPDATE FOR BOTH ESTATE PAGES** (STae4f787, ic-3): the timer
+    // at ESTATE_EVERY, the pause, the last answer and the stale banner. The
+    // page shown is one of ESTATE_PAGES, which gives its result tag, its
+    // render and where its answer says it was taken, so both pages pause,
+    // resume and go stale the same way.
+    var estatePage = null;
+    var estateLast = null;
+    var estateReadAt = 0;
 
     function el(tag, cls, text) {
       var n = document.createElement(tag);
@@ -694,6 +756,23 @@
     }
     function td(text, cls) { return el("td", cls, text); }
     function put(id, text) { document.getElementById(id).textContent = text; }
+
+    // **ONE FILTER FOR THE ESTATE'S LISTS** (STae4f787, ic-3): a box's query in
+    // lower case, whether a row's own words hold it, and the foot's note of
+    // what the filter shows. The sessions table and the todo page read it.
+    function filterQuery(id) { return document.getElementById(id).value.trim().toLowerCase(); }
+    function filterHit(q, words) { return !q || words.join(" ").toLowerCase().indexOf(q) >= 0; }
+    function filterNote(q, shown, total, noun) {
+      return q ? shown + " of " + total + " " + noun + " match \"" + q + "\". " : "";
+    }
+
+    // The foot of either page: what its filter shows, when the page reads
+    // again, and what the page adds after that.
+    function estateFoot(before, after) {
+      put("estate-foot", (before || "") +
+        (estatePaused ? "Paused: press resume to read the estate again." : "Read again every " + ESTATE_EVERY / 1000 + "s while this page is open.") +
+        (after || ""));
+    }
 
     // Seconds between two moments, never negative: a clock a little behind the
     // daemon's must not print a negative age.
@@ -1138,14 +1217,13 @@
     }
 
     function renderSessions(s, ix) {
-      var q = document.getElementById("estate-filter").value.trim().toLowerCase();
+      var q = filterQuery("estate-filter");
       var body = document.getElementById("estate-sessions");
       var rows = document.createDocumentFragment();
       var shown = 0;
       s.sessions.forEach(function (x) {
         var project = x.project ? x.project.name + (x.worktree ? " (wt)" : "") : "";
-        var hay = [x.name, project, x.node || "", x.state, x.line || "", x.claims.join(" ")].join(" ").toLowerCase();
-        if (q && hay.indexOf(q) < 0) { return; }
+        if (!filterHit(q, [x.name, project, x.node || "", x.state, x.line || "", x.claims.join(" ")])) { return; }
         shown += 1;
         var tr = el("tr", x.state === "gone" ? "gone" : "");
         var slots = td("");
@@ -1181,8 +1259,7 @@
         rows.appendChild(none);
       }
       body.replaceChildren(rows);
-      put("estate-foot", (q ? shown + " of " + s.sessions.length + " sessions match \"" + q + "\". " : "") +
-        (estatePaused ? "Paused: press resume to read the estate again." : "Read again every " + ESTATE_EVERY / 1000 + "s while this page is open."));
+      estateFoot(filterNote(q, shown, s.sessions.length, "sessions"));
     }
 
     // The one line a folded panel still shows, from this answer, never stored.
@@ -1202,9 +1279,9 @@
       }).join(""));
     }
 
-    function renderEstate(status) {
-      lastEstate = status;
-      lastReadAt = Date.now();
+    // The status page, from its answer's `status`.
+    function renderStatus(body) {
+      var status = body.status;
       var ix = index(status);
       renderSummaries(status, ix);
       renderHead(status, ix);
@@ -1215,22 +1292,200 @@
       renderQueue(status, ix);
       renderLanes(status, ix);
       renderSessions(status, ix);
-      document.getElementById("estate-stale").hidden = true;
       document.title = "estate " + (status.host || "") + " -- intentd";
+    }
+
+    // ========================================================================
+    // **THE TODO PAGE (STae4f787, ic-3)**: the view the Desk wrote, drawn as
+    // the answer gives it. Each item's glyph, status word and label are the
+    // model's (TodoItem), and its status picks one class of the CSS token set.
+    // ========================================================================
+    var GLYPH_STATUS = { "-": "wip", " ": "ns", "x": "done", "~": "cancelled", "?": "triage", "!": "hold" };
+    function statusOf(item) { return GLYPH_STATUS[item.glyph] || "ns"; }
+    // Which project cards the reader folded, so the next read keeps them so.
+    var todoFolded = {};
+
+    function itemRow(item) {
+      var row = el("div", "item s-" + statusOf(item));
+      var pill = el("span", "pill", item.glyph);
+      pill.title = item.status;
+      pill.setAttribute("role", "img");
+      pill.setAttribute("aria-label", item.status);
+      row.append(pill, el("span", "ttl", item.label));
+      return row;
+    }
+
+    // A thread, then a bar for its done packages of all its packages, drawn
+    // as the plan-usage bars are, then its packages under it.
+    function threadBlock(item) {
+      var block = el("div", "thread");
+      block.appendChild(itemRow(item));
+      var kids = item.children || [];
+      if (kids.length) {
+        var done = kids.filter(function (k) { return statusOf(k) === "done"; }).length;
+        var bar = el("div", "progress");
+        var track = el("div", "track");
+        var fill = el("div", "fill");
+        fill.style.width = Math.round(done * 100 / kids.length) + "%";
+        track.appendChild(fill);
+        bar.append(track, el("span", "", done + " of " + kids.length + " done"));
+        var list = el("div", "kids");
+        kids.forEach(function (k) { list.appendChild(itemRow(k)); });
+        block.append(bar, list);
+      }
+      return block;
+    }
+
+    // One column, DOING or TODO: a folding card for each project with work in
+    // it, holding the threads the filter keeps.
+    function renderBucket(key, projects, q) {
+      var shown = 0;
+      var total = 0;
+      var cards = [];
+      projects.forEach(function (p) {
+        var all = p[key] || [];
+        total += all.length;
+        var kept = all.filter(function (it) {
+          return filterHit(q, [p.name, it.label].concat((it.children || []).map(function (k) { return k.label; })));
+        });
+        shown += kept.length;
+        if (!kept.length) { return; }
+        var fold = key + " " + p.name;
+        var card = el("details", "panel");
+        card.open = !todoFolded[fold];
+        card.addEventListener("toggle", function () { todoFolded[fold] = !card.open; });
+        var head = el("summary");
+        var name = el("span", "cap", p.name);
+        name.title = p.root;
+        head.append(name, el("span", "sum", kept.length + (kept.length === 1 ? " thread" : " threads")));
+        card.appendChild(head);
+        kept.forEach(function (it) { card.appendChild(threadBlock(it)); });
+        cards.push(card);
+      });
+      var box = document.getElementById("todo-" + key);
+      box.replaceChildren.apply(box, cards.length ? cards : [el("p", "muted", q ? "nothing here matches" : "nothing here")]);
+      put("todo-" + key + "-n", String(total));
+      return { shown: shown, total: total };
+    }
+
+    // The two columns, the filter's note and the foot. The filter and the
+    // pause draw this part again, from the last answer.
+    function renderTodoLists(body) {
+      var q = filterQuery("todo-filter");
+      var projects = body.todo.projects || [];
+      var doing = renderBucket("doing", projects, q);
+      var todo = renderBucket("todo", projects, q);
+      estateFoot(filterNote(q, doing.shown + todo.shown, doing.total + todo.total, "threads"),
+        " The Desk writes this view with `intent estate todo update`.");
+    }
+
+    // The band: how many projects and threads, how much is done, and who
+    // wrote the view how long ago, on the host's one clock (hv, 2026-10-24).
+    function renderTodoBand(body) {
+      var t = body.todo;
+      var projects = t.projects || [];
+      function sum(f) { return projects.reduce(function (n, p) { return n + f(p); }, 0); }
+      function figure(n, what) {
+        var f = el("span");
+        f.append(el("span", "n", String(n)), document.createTextNode(" " + what));
+        return f;
+      }
+      var by = "written by " + (t.written_by || "the Desk");
+      var stamp = t.written_at ? by + ", " + age(secs(Date.parse(t.written_at), Date.parse(body.taken_at))) + " old" : by;
+      document.getElementById("todo-band").replaceChildren(
+        figure(projects.length, projects.length === 1 ? "project" : "projects"),
+        figure(sum(function (p) { return (p.doing || []).length; }), "doing"),
+        figure(sum(function (p) { return (p.todo || []).length; }), "to do"),
+        figure(sum(function (p) { return p.done_count || 0; }), "done"),
+        el("span", "stamp", stamp));
+    }
+
+    // DONE: one chip for each project read, with its count (hv decision 124).
+    function renderTodoDone(projects) {
+      var chips = projects.filter(function (p) { return typeof p.done_count === "number"; }).map(function (p) {
+        var chip = el("span", "chip");
+        chip.append(document.createTextNode(p.name + " "), el("b", "", String(p.done_count)));
+        // The root comes first: two projects can share a directory name.
+        chip.title = p.root + ": " + (p.watermark ? "done since " + p.watermark : "every done item") + "; `intent todo` there lists them";
+        return chip;
+      });
+      var box = document.getElementById("todo-done");
+      box.replaceChildren.apply(box, chips.length ? chips : [el("span", "muted", "no project was read")]);
+    }
+
+    // A project not read or not registered, with why and the remedy, and each
+    // path the scan could not read, so a gap is said and never taken for none.
+    function renderTodoUnread(t) {
+      var rows = [];
+      (t.projects || []).forEach(function (p) {
+        var gap = p.unread || p.unregistered;
+        if (!gap) { return; }
+        var row = el("div");
+        row.append(el("span", "warn", p.unread ? "not read " : "not registered "), document.createTextNode(p.name + "  " + p.root));
+        if (p.unread) { row.appendChild(el("span", "k", ": " + p.unread.why)); }
+        row.appendChild(el("div", "k fix", "remedy: " + gap.remedy));
+        rows.push(row);
+      });
+      (t.unscanned || []).forEach(function (path) {
+        var row = el("div");
+        row.append(el("span", "warn", "not scanned "), document.createTextNode(path));
+        rows.push(row);
+      });
+      var box = document.getElementById("todo-unread");
+      box.replaceChildren.apply(box, rows);
+      box.hidden = !rows.length;
+    }
+
+    function renderTodo(body) {
+      renderTodoBand(body);
+      renderTodoLists(body);
+      renderTodoDone(body.todo.projects || []);
+      renderTodoUnread(body.todo);
+      document.title = "estate todo: intentd";
+    }
+
+    // The estate's pages, by the result tag that answers each. `refresh`
+    // draws a page's filtered part and its foot again from the last answer.
+    var ESTATE_PAGES = [
+      { tag: "estate_status", body: "estate-status-body", render: renderStatus,
+        taken: function (b) { return b.status.taken_at; },
+        refresh: function (b) { renderSessions(b.status, index(b.status)); } },
+      { tag: "estate_todo", body: "estate-todo-body", render: renderTodo,
+        taken: function (b) { return b.taken_at; },
+        refresh: renderTodoLists }
+    ];
+
+    // The page's path line, from the answer: its own item, linked to the page
+    // that `next` names. The page learns no address grammar.
+    function renderPathLine(line) {
+      var here = document.getElementById("estate-here");
+      if (!line) { here.replaceChildren(); return; }
+      var link = el("a", "here", line.item);
+      link.href = line.next.path;
+      link.title = "Open the estate's " + line.next.item + " page";
+      here.replaceChildren(link);
+    }
+
+    function renderLive(body) {
+      estateLast = body;
+      estateReadAt = Date.now();
+      renderPathLine(body.path_line);
+      estatePage.render(body);
+      document.getElementById("estate-stale").hidden = true;
     }
 
     // **A READ THAT FAILS AFTER ONE THAT WORKED KEEPS THE PAGE AND SAYS IT IS
     // OLD**, rather than blanking a table someone is reading; a first read that
     // fails is refused like any other view.
     function estateFailed(what, remedy) {
-      if (!lastEstate) {
+      if (!estateLast) {
         stopEstate();
         refuse(what, remedy);
         return;
       }
       var box = document.getElementById("estate-stale");
       box.textContent = what + (remedy ? " -- " + remedy : "") + " The page shows the last answer it read, " +
-        age(secs(lastReadAt, Date.now())) + " ago, taken at " + lastEstate.taken_at.replace("T", " ") + ".";
+        age(secs(estateReadAt, Date.now())) + " ago, taken at " + estatePage.taken(estateLast).replace("T", " ") + ".";
       box.hidden = false;
     }
 
@@ -1240,25 +1495,31 @@
 
     function readEstate() {
       call({ op: "form", view: window.location.pathname }, function (body) {
-        if (body.result === "estate_status") {
-          renderEstate(body.status);
+        if (body.result === estatePage.tag) {
+          renderLive(body);
         } else {
           estateFailed("The daemon stopped answering this address with the estate", "");
         }
       }, estateFailed);
     }
 
-    function showEstate(status) {
+    // Show one estate page and start the live update.
+    function showEstate(page, body) {
       home.hidden = true;
       entity.hidden = true;
       estate.hidden = false;
       document.body.classList.add("estate");
-      renderEstate(status);
+      ESTATE_PAGES.forEach(function (p) { document.getElementById(p.body).hidden = p !== page; });
+      estatePage = page;
+      renderLive(body);
       if (!estateTimer) { estateTimer = window.setInterval(function () { if (!estatePaused) { readEstate(); } }, ESTATE_EVERY); }
     }
 
-    document.getElementById("estate-filter").addEventListener("input", function () {
-      if (lastEstate) { renderSessions(lastEstate, index(lastEstate)); }
+    // Each filter draws its own page's list again from the last answer.
+    ["estate-filter", "todo-filter"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", function () {
+        if (estateLast) { estatePage.refresh(estateLast); }
+      });
     });
     // Fold or open every panel at once; the button names what it will do.
     document.getElementById("estate-fold").addEventListener("click", function (ev) {
@@ -1288,16 +1549,17 @@
       estatePaused = !estatePaused;
       ev.target.textContent = estatePaused ? "resume" : "pause";
       if (!estatePaused) { readEstate(); }
-      if (lastEstate) { renderSessions(lastEstate, index(lastEstate)); }
+      if (estateLast) { estatePage.refresh(estateLast); }
     });
 
-    // **ONE CALL DECIDES WHICH OF THE THREE SHAPES THIS DOCUMENT TAKES, AND
-    // THE RESULT TAG DECIDES IT**, so the page learns no address grammar: the
-    // daemon parses the path through the one nav contract, and answers the
-    // estate's address with the estate.
+    // **ONE CALL DECIDES WHICH OF THE SHAPES THIS DOCUMENT TAKES, AND THE
+    // RESULT TAG DECIDES IT**, so the page learns no address grammar: the
+    // daemon parses the path through the one nav contract, and answers each
+    // estate page's address with that page's answer.
     function landed(body) {
-      if (body.result === "estate_status") {
-        showEstate(body.status);
+      var page = ESTATE_PAGES.filter(function (p) { return p.tag === body.result; })[0];
+      if (page) {
+        showEstate(page, body);
       } else {
         renderForm(body);
       }

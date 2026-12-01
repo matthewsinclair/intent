@@ -47,6 +47,8 @@ mod arguments_do_not_start_a_daemon;
 mod daemon_stops_when_asked;
 #[path = "daemon_watch.rs"]
 mod daemon_watch;
+#[path = "each_estate_page_carries_its_path_line.rs"]
+mod each_estate_page_carries_its_path_line;
 #[path = "every_daemon_spawn_carries_a_lifeline.rs"]
 mod every_daemon_spawn_carries_a_lifeline;
 #[path = "every_notice_with_a_remedy_says_its_severity_once.rs"]
@@ -67,6 +69,8 @@ mod routing_against_a_real_daemon;
 mod the_daemon_answers_the_estate_unbound;
 #[path = "the_daemon_lists_the_project_registry.rs"]
 mod the_daemon_lists_the_project_registry;
+#[path = "the_estate_pages_share_one_live_update.rs"]
+mod the_estate_pages_share_one_live_update;
 #[path = "the_page_without_a_token_says_how_to_open_it.rs"]
 mod the_page_without_a_token_says_how_to_open_it;
 #[path = "the_pipeline_shows_a_waiting_requests_last_refusal.rs"]

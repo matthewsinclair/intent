@@ -925,17 +925,23 @@ async fn dispatch(registry: &Registry, bound: &mut Option<PathBuf>, line: &[u8])
     Op::Form { view } if matches!(intentsvcs::nav::View::parse(view), Some(intentsvcs::nav::View::Estate))
   );
   if matches!(request.op, Op::EstateStatus) || estate_form {
-    return Served::Reply(
-      match tokio::task::spawn_blocking(|| intentsvcs::estate::host_status_with(census::held()))
-        .await
-      {
-        Ok(read) => Response::estate_status(read),
-        Err(cause) => Response::error(
-          format!("the estate read did not finish: {cause}"),
-          "this is a fault in intentd rather than in the estate. Run `intent estate status` to read it in your own process.",
-        ),
-      },
-    );
+    let answer = match tokio::task::spawn_blocking(|| {
+      intentsvcs::estate::host_status_with(census::held())
+    })
+    .await
+    {
+      Ok(read) => Response::estate_status(read),
+      Err(cause) => Response::error(
+        format!("the estate read did not finish: {cause}"),
+        "this is a fault in intentd rather than in the estate. Run `intent estate status` to read it in your own process.",
+      ),
+    };
+    // The page's form carries its path line; the op answer is no page.
+    return Served::Reply(if estate_form {
+      answer.on_page(&intentsvcs::nav::View::Estate)
+    } else {
+      answer
+    });
   }
 
   // **THE ESTATE'S TODO PAGE IS ANSWERED UNBOUND TOO, FROM THE FILE THE DESK
@@ -949,7 +955,7 @@ async fn dispatch(registry: &Registry, bound: &mut Option<PathBuf>, line: &[u8])
   if estate_todo_form {
     return Served::Reply(
       match tokio::task::spawn_blocking(intentsvcs::estate::host_todo_served).await {
-        Ok(read) => Response::estate_todo(read),
+        Ok(read) => Response::estate_todo(read).on_page(&intentsvcs::nav::View::EstateTodo),
         Err(cause) => Response::error(
           format!("the estate's todo view read did not finish: {cause}"),
           "this is a fault in intentd rather than in the estate. Run `intent estate todo` to read the view in your own process.",

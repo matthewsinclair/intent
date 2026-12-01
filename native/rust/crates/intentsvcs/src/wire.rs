@@ -503,7 +503,17 @@ pub enum Response {
   /// type is written and never read back, and `census.load` is three `f64`s,
   /// which `Eq` cannot carry. So the value travels as the JSON its owner
   /// produced.
-  EstateStatus { status: serde_json::Value },
+  ///
+  /// `path_line` is the page's path line ([`crate::nav::path_line`]) when the
+  /// answer is an estate page's form, set by [`Response::on_page`], and is
+  /// absent for an [`Op::EstateStatus`], which is no page (STae4f787, ic-3).
+  /// It is boxed so that the answer stays small: each `Result<_, Response>`
+  /// in intentd carries the whole enum (`clippy::result_large_err`).
+  EstateStatus {
+    status: serde_json::Value,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    path_line: Option<Box<crate::nav::PathLine>>,
+  },
   /// The estate's todo view as the Desk last wrote it (STae4f787, WP
   /// b1805650), from [`Response::estate_todo`]: `todo` is the view file whole,
   /// with its `written_at`, and `taken_at` is when intentd read it.
@@ -511,9 +521,14 @@ pub enum Response {
   /// **ONE VALUE, FOR [`Response::EstateStatus`]'s REASON**: the schema
   /// (`crate::estate::todo::SCHEMA`) is its owner's, and the file travels as
   /// the JSON its writer produced.
+  ///
+  /// `path_line` is the page's path line, boxed, as on
+  /// [`Response::EstateStatus`].
   EstateTodo {
     todo: serde_json::Value,
     taken_at: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    path_line: Option<Box<crate::nav::PathLine>>,
   },
   /// This connection is now a feed (`AC-08.6`).
   ///
@@ -574,7 +589,10 @@ impl Response {
   ) -> Response {
     use crate::remedy::Remedy;
     match read.map(|status| serde_json::to_value(&status)) {
-      Ok(Ok(value)) => Response::EstateStatus { status: value },
+      Ok(Ok(value)) => Response::EstateStatus {
+        status: value,
+        path_line: None,
+      },
       Ok(Err(cause)) => Response::error(
         format!("the estate could not be serialised: {cause}"),
         "this is a fault in this build rather than in the estate. Run `intent estate status` to read it in your own process.",
@@ -594,8 +612,30 @@ impl Response {
       Ok(view) => Response::EstateTodo {
         todo: view.todo,
         taken_at: view.taken_at,
+        path_line: None,
       },
       Err(refusal) => Response::error(refusal.to_string(), refusal.remedy()),
+    }
+  }
+
+  /// The answer to an estate page's form, with that page's path line from
+  /// [`crate::nav::path_line`] (STae4f787, ic-3). The page draws its last
+  /// segment and that segment's link from it, so it learns no address
+  /// grammar and holds no address written by hand. Any other answer, a
+  /// refusal included, comes back as it went in.
+  pub fn on_page(self, view: &crate::nav::View) -> Response {
+    let line = crate::nav::path_line(view).map(Box::new);
+    match self {
+      Response::EstateStatus { status, .. } => Response::EstateStatus {
+        status,
+        path_line: line,
+      },
+      Response::EstateTodo { todo, taken_at, .. } => Response::EstateTodo {
+        todo,
+        taken_at,
+        path_line: line,
+      },
+      other => other,
     }
   }
 
@@ -870,10 +910,48 @@ mod tests {
 
     let answer = Response::EstateStatus {
       status: serde_json::json!({"schema": crate::estate::STATUS_SCHEMA}),
+      path_line: None,
     };
     assert_eq!(
       serde_json::to_string(&answer).expect("serialisable"),
       r#"{"result":"estate_status","status":{"schema":"intent/estate-status@1"}}"#
+    );
+  }
+
+  /// An estate page's form carries the page's path line, and its last
+  /// segment links to the other page; the op answer, which is no page,
+  /// carries none (STae4f787, ic-3).
+  #[test]
+  fn an_estate_pages_answer_carries_its_path_line_and_the_op_answer_does_not() {
+    use crate::nav::View;
+    let status = || Response::EstateStatus {
+      status: serde_json::json!({"schema": crate::estate::STATUS_SCHEMA}),
+      path_line: None,
+    };
+    let page = serde_json::to_value(status().on_page(&View::Estate)).expect("serialisable");
+    assert_eq!(
+      page["path_line"],
+      serde_json::json!({"item": "status", "next": {"item": "todo", "path": "/estate/todo"}})
+    );
+    let todo = Response::EstateTodo {
+      todo: serde_json::json!({}),
+      taken_at: "2026-12-01T10:00:00Z".to_string(),
+      path_line: None,
+    };
+    let page = serde_json::to_value(todo.on_page(&View::EstateTodo)).expect("serialisable");
+    assert_eq!(
+      page["path_line"],
+      serde_json::json!({"item": "todo", "next": {"item": "status", "path": "/estate/status"}})
+    );
+    let op = serde_json::to_value(status()).expect("serialisable");
+    assert!(
+      op.get("path_line").is_none(),
+      "the op answer is no page: {op}"
+    );
+    let refusal = Response::error("no view yet", "run it").on_page(&View::EstateTodo);
+    assert!(
+      matches!(refusal, Response::Error { .. }),
+      "a refusal comes back as it went in"
     );
   }
 
