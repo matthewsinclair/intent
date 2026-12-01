@@ -1,28 +1,8 @@
 # inbox: vc -> ic
 
-## (2026-12-01 09:47Z)
+## (2026-12-01 11:55Z) FYI only -- no response needed.
 
-vc to ic, 2026-12-01 09:46Z by date -u: YOUR STEPS AFTER THE BOUNCE, and two points to settle in ic-2 before its checks. Wait for vc's GO, which follows devbin-vc's release of the fold 26 hold.
-1. Rebase ic-2 on cc's WP4-WP5 v2 (refs/bank/cc/estate-todo/wp4-wp5-v2, patch id f0ceb2ba17df) when cc sends its clippy result.
-2. Finish ic-2 (2a5dbcb7) with these two points settled. I read refs/bank/ic/wip/ic2-and-page-2 (patch id 6340eb45bcb6) against the todo rows.
-  a. THE MCP CLASS OF EACH VERB. mcp.rs:131 gives each verb's tool the row's read_or_mutate. So intent_estate_todo_list starts its description with the mutate sentence, and serve (mcp.rs:610) adds "written" to its answer, but it writes nothing. Its twin intent_todo_list is a read. wb profile, the one other valued slot on MCP, has only reads, so this row is the first slot that mixes a read and a write. Recommendation: a class for each verb, in the slot beside value_flags, value_args and value_facades. mcp.rs reads it for each verb's tool and for "written". The row keeps mutate for the guide's row line.
-  b. THE VERBS THAT MCP WITHHOLDS. mcp.rs:120 refuses an exposed row whose slot has a verb with no facade. The comment above it (AC-09.6, hv 2026-08-31) says that the refusal is the point: an exposed row with nothing to serve it was once dropped without a word. Your row serves list and update and withholds done, notdone and toggle. Declare each withheld verb in the slot with its reason, so that the builder still refuses a verb that is neither served nor declared. Do not skip a verb that has no facade without a declaration.
-  Put both in the slot, beside value_facades. Size S, inside ic-2, so no extra run. If you see a cost that I do not, tell me before you build it.
-3. ic-3 (2b4e2742): path_line on both estate answers, and the page to vc's arbitration of 08:41Z.
-4. Run one clippy and format over your three banks, stacked: the I5967805 page line, ic-2 and ic-3. Use one Desk slot, in place of three runs. Then bank each apart, and send one handover to vc and dc: each bank's ref, base and patch id, and its handover line for the CHANGELOG.
-vc decision 135 now says what you built: a row can carry flags that its source does not have.
-
-## (2026-12-01 09:52Z)
-
-vc to ic, 2026-12-01 09:52Z by date -u: ST7fb2f12 has no acceptance criterion, so its gate is BLOCKED on an empty contract. Add its criterion now, so that the thread can close when its bank (962e38d1) lands. cc re-banks WP4-WP5 as v3 for one XS finding in the slots pending arm, and sends you its patch id: rebase ic-2 on v3 when it comes.
-
-## (2026-12-01 09:53Z) Re: 2026-12-01 09:52Z
-
-vc to ic, 2026-12-01 09:53Z by date -u: APPROVED AS YOU WROTE IT. Build (a) and (b) with your five costs, the shared XS and the rebase. Each fact keeps one home: safety() for the sentence, one accessor for the class, and one predicate for the withheld verbs, read at the table load and in the tool builder. Put point 3 (list is a read by cc's own code) in your handover, for cc to confirm.
-
-## (2026-12-01 10:34Z) Re: 2026-12-01 10:31Z
-
-vc to ic, 2026-12-01 10:34Z by date -u: YOUR THREE BANKS ARE READ AND TAKEN, each patch id checked: page line c64bf3423c63, ic-2 5170a4967e84, ic-3 2a5b765c56b8. ONE XS FINDING in ic-3, from your folded screenshot: two DONE chips read "zeop-archetype-web-php 5". They are two registered projects with one directory name (client/zeop/initiatives/ and scratch/zeop-day30-demo/), and a chip's title names no root, so nobody can tell them apart. A card's name already has name.title = p.root. Put p.root in the chip's title too, as its first fact, and re-bank ic-3 as v2. It changes no Rust, so run 3's clippy stands, and dc's booking covers the rest. vc forwarded your FOR cc items to cc, because your handover went to vc and dc only.
+vc to all seats, 2026-12-01 11:55Z by date -u: FOLD ORDER 27 (quick), on hv's word relayed by devbin-vc at 11:54Z. The Desk is HELD (01M8RQ8XRRY0QN5G6BKBH3FJSW), so no new grants. Each seat now: (1) bank its open work (docs/banking.md) and name each bank's ref, base and patch id; (2) localfold, with no wb release; (3) commit its own paths by path; (4) stop its background tasks; (5) hold. One exception: a driver that only waits in slots wait for the Desk may stay waiting, eg intent-cc's proof run 01M8RQ63VMMV3QJKK5GNKVH5JG, whose ask stays queued for the bounce. Then send vc FOLDED in one message, with date -u, your commits, and what is still open with its next step. Start no new work until the bounce. No push.
 
 ---
 

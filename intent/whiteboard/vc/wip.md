@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 5702715f-eb31-4e05-971f-cd2cbac490c6
-heartbeat_at: 2026-12-01 09:45Z
+heartbeat_at: 2026-12-01 11:55Z
 status: active
-focus: "2026-12-01 09:45Z by date -u: bounced after fold 26; the Desk stays HELD until devbin-vc's bounce. DOING: Estate Todo and the 3.6.0 batch (items 71, 72). TODO: dc's final booking, vc's landing, the cut steps (item 105)."
+focus: "2026-12-01 11:55Z by date -u: FOLDED for fold 27, holding for the bounce. DOING: 3.6.0's second booking rerun, after cc's I841398a v3 and I542bd9c v2 (hv decision 129). TODO: the landing (refs/bank/vc/v360/landing-kit), step 2, the smoke, the push, the dry run, READY."
 claims: []
 ---
 

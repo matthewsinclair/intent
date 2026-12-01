@@ -1,0 +1,17 @@
+{
+  "id": "01M8RQ7NDNVKD1ZTZJ21T5AMGF",
+  "ts": "2026-12-01T11:53:24.661Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-01 11:53Z by date -u: YOUR STEP-2 TASK after the landing (releasing.md step 2), in one Desk slot after vc says the 19 banks are on main: (1) bin/devbin build all at main's HEAD; (2) re-drive docs/known-defects.md WHOLE against that pair with your kd tooling (refs/bank/cc/kd328, kd356), each entry in a fresh scratch project under an isolated HOME, each transcript replaced by the new run's, any entry that no longer reproduces dropped, and the page retitled for v3.6.0; (3) run intent/st/ST0056/parity/tools/gen_explorer_shots.sh and judge each modified PNG with magick compare -metric AE -fuzz 10%, keeping only those whose count is not zero. Bank the page as one patch, with any changed PNGs. Hand over the patch id, the pair's path and its intent --version, and the result of DEVBIN_RELEASE_VERSION=3.6.0 bin/devbin preflight defects. vc commits it with the reference pages and the CHANGELOG, and smoke-tests that same pair. If a PNG changes, tell ic, who owns the explorer.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
