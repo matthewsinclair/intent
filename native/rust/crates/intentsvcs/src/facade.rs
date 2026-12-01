@@ -776,6 +776,15 @@ fn over_a_dirty_tree(project: &Project, paths: Vec<crate::sync::Uncommitted>) ->
 /// travels as one committed file per event under `.canon/events/`, which is
 /// already tracked, so there is nothing new to ignore. It is in [`RETIRED`], so
 /// a converge removes the rule rather than leaving it behind.
+///
+/// **`**/.DS_Store` IS THE ONE ROW THAT INTENT DOES NOT WRITE** (issue
+/// I61ca708). Finder writes it into any directory a window shows, the intent
+/// directory and every directory below it included. The corpus honours only
+/// the project's committed ignore rules ([`crate::sync`]'s `Ignored`, never the
+/// user's global excludes), so in a project whose `.gitignore` lacked the rule,
+/// doctor read the file as residue and the gate refused every commit while the
+/// window was open. The rule makes it a path git never carries, so the corpus
+/// never reads it either.
 const IGNORED: &[(&str, &str)] = &[
   (
     ".cache/",
@@ -784,6 +793,10 @@ const IGNORED: &[(&str, &str)] = &[
   (
     ".backup/",
     "Intent's store snapshots and text exports: per-machine, never committed.",
+  ),
+  (
+    "**/.DS_Store",
+    "Finder's view settings on macOS: per-machine, never committed.",
   ),
 ];
 
