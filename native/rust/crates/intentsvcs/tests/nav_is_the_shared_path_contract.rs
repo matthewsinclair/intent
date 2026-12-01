@@ -516,6 +516,7 @@ fn a_zero_padded_wp_address_lands_on_the_row_its_descent_names() {
 /// bare `/estate` parses to it too. STae4f787: the estate has two pages, so the
 /// status page's own path is the address hv named for it, and one builder
 /// gives the page's URL.
+// STae4f787 AT-2da9d89a.1: the arm below.
 #[test]
 fn the_estate_page_address_is_the_estate_view() {
   assert_eq!(View::parse("/estate/status"), Some(View::Estate));
@@ -527,6 +528,7 @@ fn the_estate_page_address_is_the_estate_view() {
 /// STae4f787: the last segment of each estate page's path line links to the
 /// other page, as hv asked ("status" to "todo" and back), and a view that is
 /// not an estate page has no path line.
+// STae4f787 AT-2da9d89a.2: the arm below.
 #[test]
 fn each_estate_page_links_to_the_other() {
   let line = |view: &View| intentsvcs::nav::path_line(view).map(|l| (l.item, l.next.path));

@@ -17,6 +17,7 @@ fn function(head: &str) -> &'static str {
   &from[..from.find("\n    }\n").expect("the function ends")]
 }
 
+// STae4f787 AT-2b4e2742.3: the arm below.
 #[test]
 fn the_estate_pages_share_one_live_update_and_hold_no_address() {
   let pages = &SHELL[SHELL

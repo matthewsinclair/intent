@@ -86,6 +86,7 @@ fn files(root: &Path) -> BTreeMap<String, Vec<u8>> {
   out
 }
 
+// STae4f787 AT-2a5dbcb7.1: the arm below.
 #[test]
 fn list_shows_a_registered_projects_work_and_writes_nothing() {
   let e = estate();
@@ -122,6 +123,7 @@ fn list_shows_a_registered_projects_work_and_writes_nothing() {
   );
 }
 
+// STae4f787 AT-2a5dbcb7.4: the arm below.
 #[test]
 fn done_prints_the_command_to_run_in_that_project_and_writes_nothing() {
   let e = estate();
@@ -143,6 +145,7 @@ fn done_prints_the_command_to_run_in_that_project_and_writes_nothing() {
   );
 }
 
+// STae4f787 AT-2a5dbcb7.3: the arm below.
 #[test]
 fn update_outside_a_session_that_holds_the_desk_is_refused_and_writes_nothing() {
   let e = estate();
@@ -158,6 +161,7 @@ fn update_outside_a_session_that_holds_the_desk_is_refused_and_writes_nothing() 
   );
 }
 
+// STae4f787 AT-2a5dbcb7.5: the arm below.
 #[test]
 fn notdone_and_toggle_refuse_and_name_the_reopen_route_in_that_project() {
   let e = estate();

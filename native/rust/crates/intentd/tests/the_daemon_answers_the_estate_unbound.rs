@@ -124,6 +124,7 @@ fn the_estate_form_is_answered_unbound_and_no_other_view_is() {
 /// refusal whose remedy names the update; after it, the file whole, with when
 /// it was written and when it was read; and the root it was sent is never
 /// registered.
+// STae4f787 AT-2b4e2742.1: the arm below.
 #[test]
 fn the_estate_todo_form_is_answered_unbound_from_the_view_file() {
   let daemon = RunningDaemon::start();

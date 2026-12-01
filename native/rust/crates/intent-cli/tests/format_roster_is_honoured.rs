@@ -97,6 +97,7 @@ fn argv_table<'a>(thread: &'a str, issue: &'a str) -> Vec<(&'static str, Vec<&'a
     // which reads as an empty one, so the view holds no project. `json` prints
     // the view with its schema; `terminal` and `md` print its text form. Each
     // value is read through the flags of `todo list`, which the row takes.
+    // STae4f787 AT-2a5dbcb7.2: the arm below.
     ("estate todo", vec!["estate", "todo"]),
     ("st list", vec!["st", "list", "--status", "all"]),
     ("st sync", vec!["st", "sync"]),

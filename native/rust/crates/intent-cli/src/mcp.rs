@@ -3075,6 +3075,7 @@ mod tests {
   /// A withheld verb is not published, and its declaration is the one way
   /// past AC-09.6: take the declaration away and the builder refuses that
   /// verb by name again (vc's ruling of 2026-12-01).
+  // STae4f787 AT-2a5dbcb7.7: the arm below.
   #[test]
   fn a_withheld_verb_is_not_published_and_only_its_declaration_lets_it_pass() {
     let table = dispatch::table();
@@ -3113,6 +3114,7 @@ mod tests {
   /// A verb's tool carries its verb's class, in its `read_or_mutate` and in
   /// its safety sentence (vc's ruling of 2026-12-01): `estate todo list` is a
   /// read beside the `update` that writes, as its twin `todo list` is.
+  // STae4f787 AT-2a5dbcb7.6: the arm below.
   #[test]
   fn a_verbs_tool_carries_its_verbs_own_class() {
     let tools = all();

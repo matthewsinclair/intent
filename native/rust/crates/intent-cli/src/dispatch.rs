@@ -1731,6 +1731,7 @@ mod tests {
   /// and with its reason. A class is given for every verb, from the two
   /// declared values, and their union is the row's class. Driven on `estate
   /// todo`, the row that first mixed a read verb with a write.
+  // STae4f787 AT-2a5dbcb7.8: the arm below.
   #[test]
   fn a_verbs_withhold_and_class_are_declared_whole_and_checked() {
     assert!(

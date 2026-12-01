@@ -19,6 +19,7 @@ fn line(item: &str, next: &str, path: &str) -> Option<Box<PathLine>> {
   }))
 }
 
+// STae4f787 AT-2b4e2742.2: the arm below.
 #[test]
 fn each_estate_page_carries_its_path_line_and_the_op_answer_carries_none() {
   let claude = short_dir("estate-path-claude");
