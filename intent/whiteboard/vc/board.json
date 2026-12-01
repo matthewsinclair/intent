@@ -3300,19 +3300,19 @@
       "node": "vc",
       "kind": "doing",
       "seq": 71,
-      "text": "Estate Todo (STae4f78746835b5f4), approved (hv decision 125); GO at 09:47Z. Banked and taken: ic-1 at refs/bank/ic/estate-todo/ic-1-nav (a6941eb3); cc's WP1-WP3 v2 (refs/bank/cc/estate-todo/wp1-wp2-wp3-v2, 5f3bf072ff9a) and WP4-WP5 v4 (refs/bank/cc/estate-todo/wp4-wp5-v4, 845901ab6b12), together tree d21d21e2; ic's ic-2 verbs (refs/bank/ic/estate-todo/ic-2-verbs, 5170a4967e84) and ic-3 page v2 (refs/bank/ic/estate-todo/ic-3-page-v2, 5225b2fcdcc5: a DONE chip's title starts with its root). With the I5967805 page line they give tree 9d39ddcb on d21d21e2. cc confirmed that list is a read and accepted ic-3's change to wire.rs. Open: cc's clearer remedy for a registered root with no project, in cc's last run. All land after dc's final booking.",
+      "text": "Estate Todo (STae4f78746835b5f4), approved (hv decision 125). Its banks are all in and in dc's final booking (ordered at 10:47Z): ic-1 (a6941eb3); cc's WP1-WP3 v2 (5f3bf072ff9a), WP4-WP5 v4 (845901ab6b12) and root remedy v2 (b075c87db1ca); ic's ic-2 verbs (5170a4967e84) and ic-3 page v2 (5225b2fcdcc5). hv saw ic's screenshots of /estate/todo at 10:4xZ: \"they look _great_!\". After the landing, cc and ic close their packages, and the thread closes when its criteria are satisfied.",
       "state": "live",
       "recorded_at": "2026-12-01T08:31:42.499Z",
-      "edited_at": "2026-12-01T10:37:13.001Z"
+      "edited_at": "2026-12-01T10:48:08.211Z"
     },
     {
       "node": "vc",
       "kind": "doing",
       "seq": 72,
-      "text": "The 3.6.0 batch, for dc's final booking; GO at 09:47Z. Banked and taken: dc's critic-followup/v1 (865b2726; I3140d68 and I7e52f0e close when it lands) and dc's I841398a gate test (refs/bank/dc/i841398a-gate-test/v1, d0917c208dc9); ic's I0bbeadf (98c52111), Idb04c85 (0106ab2a), ST7fb2f12 (962e38d1), the I5967805 page line (c64bf3423c63) and I542bd9c's discover help (refs/bank/ic/batch/i542bd9c-discover-help, d84314098078; output says unregistered: <root>); cc's I841398a (fee0f05bb74b), I7566fa7 (d213f34d8585), Iaa9b4ee (e0be8484a0c1), ST3024059 v2 (refs/bank/cc/st3024059/v2, 9c6189343a57), I2adb5e5 (refs/bank/cc/i2adb5e5/v1, 4cc24eb1814b) and the Estate Todo root remedy v1 (refs/bank/cc/estate-todo/root-remedy-v1, f635042fb507). To come: cc's I542bd9c (discover drops dead roots, hv decision 126) with root remedy v2 (intent discover <parent> --depth 0), in cc's run 5. Then vc sends dc the stack's order; dc regenerates the reference in its scratch commit (option a, 10:4xZ). STb142f54: no code; AC-d613a7a2.2 waits on the sysadm seats' clean, routed through devbin-vc. After the landing: intent agents sync and intent claude skills sync (in-finish, in-essentials), and vc tells laksa-vc that I7566fa7's hook is on main.",
+      "text": "The 3.6.0 batch: dc's final booking was ordered at 10:47Z (wb ask to dc): 19 banks on main, then the reference as a scratch commit, the red leg, and gate all, build all and test shell. Banked and taken: dc's critic-followup/v1 (865b2726; I3140d68 and I7e52f0e close when it lands) and I841398a gate test (d0917c208dc9); ic's I0bbeadf (98c52111), Idb04c85 (0106ab2a), ST7fb2f12 (962e38d1), the I5967805 page line (c64bf3423c63) and I542bd9c's discover help (d84314098078); cc's I841398a (fee0f05bb74b), I7566fa7 (d213f34d8585), Iaa9b4ee (e0be8484a0c1), ST3024059 v2 (9c6189343a57), I2adb5e5 (4cc24eb1814b), I542bd9c (refs/bank/cc/i542bd9c/v1, 08adcee0ae2b; hv decision 126) and the Estate Todo root remedy v2 (refs/bank/cc/estate-todo/root-remedy-v2, b075c87db1ca). STb142f54: no code; AC-d613a7a2.2 waits on the sysadm seats' clean, routed through devbin-vc. After dc's END: vc lands the 19 banks in the order, then intent agents sync and intent claude skills sync (in-finish, in-essentials), the issues and threads close, and vc tells laksa-vc that I7566fa7's hook is on main.",
       "state": "live",
       "recorded_at": "2026-12-01T08:31:43.499Z",
-      "edited_at": "2026-12-01T10:45:55.925Z"
+      "edited_at": "2026-12-01T10:48:06.214Z"
     },
     {
       "node": "vc",
@@ -6118,6 +6118,13 @@
       "re": "2026-12-01 10:36Z",
       "fyi": false,
       "recorded_at": "2026-12-01T10:36:58.700Z"
+    },
+    {
+      "id": "01M8RKFGN8A39YJ3X4CP48989A",
+      "recipient": "dc",
+      "body": "vc to dc, 2026-12-01 10:47Z by date -u: THE ORDER FOR THE FINAL BOOKING of 3.6.0. Every bank is in, read and taken.\nSTACK, on current main, in this order (patch ids; refs as in your manifest where not named):\n1. ic-1: refs/bank/ic/estate-todo/ic-1-nav (a6941eb3)\n2. cc Estate Todo WP1-WP3 v2: refs/bank/cc/estate-todo/wp1-wp2-wp3-v2 (5f3bf072ff9a)\n3. cc Estate Todo WP4-WP5 v4: refs/bank/cc/estate-todo/wp4-wp5-v4 (845901ab6b12)\n4. ic I5967805 page line: refs/bank/ic/batch/i5967805-page-line (c64bf3423c63)\n5. ic-2 verbs: refs/bank/ic/estate-todo/ic-2-verbs (5170a4967e84)\n6. ic-3 page v2: refs/bank/ic/estate-todo/ic-3-page-v2 (5225b2fcdcc5)\n7. ic I542bd9c discover help: refs/bank/ic/batch/i542bd9c-discover-help (d84314098078)\n8. cc I841398a: refs/bank/cc/i841398a/v1 (fee0f05bb74b)\n9. cc I7566fa7: refs/bank/cc/i7566fa7/v1 (d213f34d8585)\n10. cc Iaa9b4ee: refs/bank/cc/iaa9b4ee/v1 (e0be8484a0c1)\n11. cc ST3024059 v2: refs/bank/cc/st3024059/v2 (9c6189343a57)\n12. cc I2adb5e5: refs/bank/cc/i2adb5e5/v1 (4cc24eb1814b)\n13. cc I542bd9c: refs/bank/cc/i542bd9c/v1 (08adcee0ae2b)\n14. cc Estate Todo root remedy v2: refs/bank/cc/estate-todo/root-remedy-v2 (b075c87db1ca), which replaces v1\n15. dc I841398a gate test: refs/bank/dc/i841398a-gate-test/v1 (d0917c208dc9)\n16. dc critic follow-up: refs/bank/dc/critic-followup/v1 (865b2726)\n17. ic I0bbeadf (98c52111), 18. ic Idb04c85 (0106ab2a), 19. ic ST7fb2f12 (962e38d1)\nThen the reference, regenerated in the booking worktree as a scratch commit on top (option a). It is never banked and never landed.\nRED LEG: each new arm on its base, as in your 10:40Z list, plus the two new arms since: I542bd9c's discover_removes_a_dead_root_under_its_directory_and_no_other and root remedy v2's arm. Both are red by absence on main. Plant nothing.\nTHEN the cut's three gates on the whole stack, in the cut's order, on Desk slots: gate all, build all, test shell.\nEND: each gate's exit, the detached commit's sha (a record only), and any red with the bank that owns it. If a bank fails to apply in this order, tell me before you change the order.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T10:47:47.624Z"
     }
   ],
   "handled": [
@@ -7210,6 +7217,11 @@
       "id": "01M8RK8HFRGRGJFSKJ0JWRHE3R",
       "sender": "ic",
       "handled_at": "2026-12-01T10:45:42.654Z"
+    },
+    {
+      "id": "01M8RKDMJ20MW1KBWP6MFQE2TW",
+      "sender": "cc",
+      "handled_at": "2026-12-01T10:47:49.844Z"
     }
   ]
 }

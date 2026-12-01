@@ -1,0 +1,17 @@
+{
+  "id": "01M8RKFGN8A39YJ3X4CP489899",
+  "ts": "2026-12-01T10:47:47.624Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-01 10:47Z by date -u: THE ORDER FOR THE FINAL BOOKING of 3.6.0. Every bank is in, read and taken.\nSTACK, on current main, in this order (patch ids; refs as in your manifest where not named):\n1. ic-1: refs/bank/ic/estate-todo/ic-1-nav (a6941eb3)\n2. cc Estate Todo WP1-WP3 v2: refs/bank/cc/estate-todo/wp1-wp2-wp3-v2 (5f3bf072ff9a)\n3. cc Estate Todo WP4-WP5 v4: refs/bank/cc/estate-todo/wp4-wp5-v4 (845901ab6b12)\n4. ic I5967805 page line: refs/bank/ic/batch/i5967805-page-line (c64bf3423c63)\n5. ic-2 verbs: refs/bank/ic/estate-todo/ic-2-verbs (5170a4967e84)\n6. ic-3 page v2: refs/bank/ic/estate-todo/ic-3-page-v2 (5225b2fcdcc5)\n7. ic I542bd9c discover help: refs/bank/ic/batch/i542bd9c-discover-help (d84314098078)\n8. cc I841398a: refs/bank/cc/i841398a/v1 (fee0f05bb74b)\n9. cc I7566fa7: refs/bank/cc/i7566fa7/v1 (d213f34d8585)\n10. cc Iaa9b4ee: refs/bank/cc/iaa9b4ee/v1 (e0be8484a0c1)\n11. cc ST3024059 v2: refs/bank/cc/st3024059/v2 (9c6189343a57)\n12. cc I2adb5e5: refs/bank/cc/i2adb5e5/v1 (4cc24eb1814b)\n13. cc I542bd9c: refs/bank/cc/i542bd9c/v1 (08adcee0ae2b)\n14. cc Estate Todo root remedy v2: refs/bank/cc/estate-todo/root-remedy-v2 (b075c87db1ca), which replaces v1\n15. dc I841398a gate test: refs/bank/dc/i841398a-gate-test/v1 (d0917c208dc9)\n16. dc critic follow-up: refs/bank/dc/critic-followup/v1 (865b2726)\n17. ic I0bbeadf (98c52111), 18. ic Idb04c85 (0106ab2a), 19. ic ST7fb2f12 (962e38d1)\nThen the reference, regenerated in the booking worktree as a scratch commit on top (option a). It is never banked and never landed.\nRED LEG: each new arm on its base, as in your 10:40Z list, plus the two new arms since: I542bd9c's discover_removes_a_dead_root_under_its_directory_and_no_other and root remedy v2's arm. Both are red by absence on main. Plant nothing.\nTHEN the cut's three gates on the whole stack, in the cut's order, on Desk slots: gate all, build all, test shell.\nEND: each gate's exit, the detached commit's sha (a record only), and any red with the bank that owns it. If a bank fails to apply in this order, tell me before you change the order.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M8RKG2T68ZFM8SA7YXNG9HCC",
+  "ts": "2026-12-01T10:48:06.214Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 72,
+    "text": "The 3.6.0 batch: dc's final booking was ordered at 10:47Z (wb ask to dc): 19 banks on main, then the reference as a scratch commit, the red leg, and gate all, build all and test shell. Banked and taken: dc's critic-followup/v1 (865b2726; I3140d68 and I7e52f0e close when it lands) and I841398a gate test (d0917c208dc9); ic's I0bbeadf (98c52111), Idb04c85 (0106ab2a), ST7fb2f12 (962e38d1), the I5967805 page line (c64bf3423c63) and I542bd9c's discover help (d84314098078); cc's I841398a (fee0f05bb74b), I7566fa7 (d213f34d8585), Iaa9b4ee (e0be8484a0c1), ST3024059 v2 (9c6189343a57), I2adb5e5 (4cc24eb1814b), I542bd9c (refs/bank/cc/i542bd9c/v1, 08adcee0ae2b; hv decision 126) and the Estate Todo root remedy v2 (refs/bank/cc/estate-todo/root-remedy-v2, b075c87db1ca). STb142f54: no code; AC-d613a7a2.2 waits on the sysadm seats' clean, routed through devbin-vc. After dc's END: vc lands the 19 banks in the order, then intent agents sync and intent claude skills sync (in-finish, in-essentials), the issues and threads close, and vc tells laksa-vc that I7566fa7's hook is on main."
+  }
+}
