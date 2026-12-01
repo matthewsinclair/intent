@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.1] - in progress
+
+### Added
+
+- **`/estate/todo` can hide a project** (issue Iac7d74e). A "hide" button at the top right of each project's panel takes the project out of DOING, TO DO and DONE. A HIDDEN section after DONE shows each hidden project as a button, and a press brings it back. The band counts the hidden projects. The page keeps the hidden list in the browser's local storage, so the page stays read-only, and `intent estate todo` in a terminal still shows every project.
+
+### Fixed
+
+- **intentd no longer deletes the estate's todo view, so `/estate/todo` shows it again** (issue I2b4e015). `intent estate prune`, which intentd runs on every census tick, took `todo.json` for the record of a session that had ended and removed it seconds after each write. A file in the estate directory is now a session record only when its name is a Claude Code session id, and `intent estate wip` writes a record only under such an id.
+
 ## [3.6.0] - 2026-12-01
 
 ### Added
