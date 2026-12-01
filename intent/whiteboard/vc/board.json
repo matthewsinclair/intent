@@ -3331,6 +3331,14 @@
       "state": "live",
       "recorded_at": "2026-12-01T09:10:53.645Z",
       "edited_at": "2026-12-01T09:45:15.387Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 136,
+      "text": "(2026-12-01 11:11Z by date -u, vc's ruling on ic's question, for every rebank after dc's red booking of 11:06Z) A FIX TO A RED IN THE BOOKING IS PROVED BY ITS OWN TESTS, ONCE, IN THE BUILDER'S CHECK SLOT. After the cheap checks (fmt, clippy, doc, format), the builder runs only the tests that were red in the booking, by name, once, and puts each result in its handover. No run has seen those tests pass, so the run repeats nothing, and it spends no extra slot. It stops a second red booking, which costs far more. No other test runs. The rerun of the whole booking stays the one proof of the stack.",
+      "state": "live",
+      "recorded_at": "2026-12-01T11:11:20.860Z"
     }
   ],
   "sent": [
