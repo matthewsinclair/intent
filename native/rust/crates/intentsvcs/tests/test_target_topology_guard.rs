@@ -23,7 +23,7 @@
 
 use std::fs;
 use std::path::Path;
-use testkit::workspace_root;
+use testkit::{test_target_sources, workspace_root};
 
 /// Manifest content with `#` comment lines removed.
 fn without_comments(path: &Path) -> String {
@@ -35,16 +35,11 @@ fn without_comments(path: &Path) -> String {
     .join("\n")
 }
 
-/// Does this crate hold at least one `.rs` directly under `tests/`?
+/// Does this crate hold a file under `tests/` that cargo's discovery takes as a
+/// test target? testkit holds the one statement of cargo's rule, so this guard
+/// and the orphan guard cannot differ on it (issue I3140d68).
 fn has_integration_tests(crate_dir: &Path) -> bool {
-  let dir = crate_dir.join("tests");
-  let Ok(entries) = fs::read_dir(&dir) else {
-    return false;
-  };
-  entries.filter_map(Result::ok).any(|e| {
-    e.file_type().map(|t| t.is_file()).unwrap_or(false)
-      && e.file_name().to_string_lossy().ends_with(".rs")
-  })
+  !test_target_sources(&crate_dir.join("tests")).is_empty()
 }
 
 #[test]

@@ -310,7 +310,7 @@ fn suite_members(root: &Path) -> (BTreeSet<String>, Vec<String>) {
 
   let declared = declared_suite_paths(&suite);
   let independent = independently_declared_targets(&manifest);
-  let orphans = test_sources(&dir)
+  let orphans = test_target_sources(&dir)
     .into_iter()
     .filter(|name| name != "suite.rs" && !declared.contains(name) && !independent.contains(name))
     .collect();
@@ -319,12 +319,20 @@ fn suite_members(root: &Path) -> (BTreeSet<String>, Vec<String>) {
 
 /// The files that cargo's discovery takes as test targets in `dir`: each `.rs`
 /// file in it, and each `main.rs` one directory down, named `<dir>/main.rs`.
-/// The list is sorted. `autotests = false` turns the discovery off, so nothing
-/// compiles one of these files unless the suite or the manifest declares it
-/// (issue I3140d68).
-fn test_sources(dir: &Path) -> Vec<String> {
+/// The list is sorted, and it is empty when `dir` does not exist.
+/// `autotests = false` turns the discovery off, so nothing compiles one of
+/// these files unless the suite or the manifest declares it (issue I3140d68).
+///
+/// THE one statement of cargo's rule for this workspace's guards: the orphan
+/// guard and `test_target_topology_guard.rs` both read it.
+pub fn test_target_sources(dir: &Path) -> Vec<String> {
+  let listing = match std::fs::read_dir(dir) {
+    Ok(listing) => listing,
+    Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Vec::new(),
+    Err(e) => panic!("{} could not be listed: {e}", dir.display()),
+  };
   let mut sources = Vec::new();
-  for entry in std::fs::read_dir(dir).expect("tests/ must be readable") {
+  for entry in listing {
     let entry = entry.expect("a readable dir entry");
     let kind = entry.file_type().expect("a file type");
     let name = entry.file_name().to_string_lossy().to_string();

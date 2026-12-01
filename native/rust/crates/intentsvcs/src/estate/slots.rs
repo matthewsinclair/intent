@@ -1715,7 +1715,7 @@ pub fn grant_pinned(
     })
     .collect::<Result<Vec<_>, _>>()?;
   if let Some(refused) = refusal(&slots, r, &open, load1) {
-    return Err(refuse(dirs, caller, id, &named, refused));
+    return Err(refuse(dirs, caller, id, named, refused));
   }
   let path = requests_dir(dirs).join(id).join("grant.json");
   write_once(
@@ -1805,12 +1805,12 @@ fn refuse(
   dirs: &Dirs,
   caller: &Caller,
   id: &str,
-  lanes: &[String],
+  lanes: Vec<String>,
   refusal: SlotError,
 ) -> SlotError {
   let record = RefusedRecord {
     schema: SLOT_SCHEMA.to_string(),
-    lanes: lanes.to_vec(),
+    lanes,
     why: refusal.to_string(),
     node: caller.node.clone(),
   };
@@ -3233,7 +3233,11 @@ mod tests {
     // Issue I7e52f0e: the reader's row names the state, with no result text.
     assert_eq!(row(&r)["state"], "withdrawn");
     assert_eq!(answer(&r), Some(Answer::Withdrawn));
-    assert!(waiting(&read_strict(&h.dirs)).is_empty());
+    // A withdrawn ask is finished: it has its end's stamp, and it leaves the
+    // queue, which holds every request not finished. `waiting` alone holds only
+    // asked requests, so it could not see a withdrawn ask that stayed.
+    assert!(row(&r)["ended_at"].is_string(), "{}", row(&r));
+    assert_eq!(queue_value(&read_strict(&h.dirs)), json!([]));
     assert!(matches!(
       release(&h.dirs, &me, &a, None, false),
       Err(SlotError::WrongState { .. })
@@ -3261,10 +3265,17 @@ mod tests {
     grant(&h.dirs, &ctl, &a, &lanes(&["cargo"]), &quiet).expect("grant a");
     let cargo_full =
       grant(&h.dirs, &ctl, &b, &lanes(&["cargo"]), &quiet).expect_err("cargo is full");
+    assert!(
+      matches!(cargo_full, SlotError::OverCapacity { .. }),
+      "{cargo_full}"
+    );
     hold(&h.dirs, &ctl, None, "the desk is held").expect("hold the desk");
     let desk_held =
       grant(&h.dirs, &ctl, &b, &lanes(&["heavy"]), &quiet).expect_err("the desk is held");
-    grant(&h.dirs, &ctl, &b, &lanes(&["shut"]), &quiet).expect_err("no lane `shut` is open");
+    assert!(matches!(desk_held, SlotError::Held { .. }), "{desk_held}");
+    let shut =
+      grant(&h.dirs, &ctl, &b, &lanes(&["shut"]), &quiet).expect_err("no lane `shut` is open");
+    assert!(matches!(shut, SlotError::NoLane { .. }), "{shut}");
 
     let queue = queue_value(&read_strict(&h.dirs));
     let waits = queue
@@ -3279,7 +3290,12 @@ mod tests {
         {"at": waits["refusals"][1]["at"], "lanes": ["heavy"], "why": desk_held.to_string(), "node": "cc"},
       ])
     );
-    assert!(waits["refusals"][0]["at"].is_string(), "{waits}");
+    assert!(
+      waits["refusals"]
+        .as_array()
+        .is_some_and(|all| all.iter().all(|f| f["at"].is_string())),
+      "each refusal carries its stamp: {waits}"
+    );
   }
 
   /// Issue 0692: the read that finds a request finished retires it to the
