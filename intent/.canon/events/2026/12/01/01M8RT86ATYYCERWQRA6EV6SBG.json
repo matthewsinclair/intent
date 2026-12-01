@@ -1,0 +1,16 @@
+{
+  "id": "01M8RT86ATYYCERWQRA6EV6SBG",
+  "ts": "2026-12-01T12:46:07.706Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 130,
+    "text": "(hv, 2026-12-01, in zeop-sc's window; relayed by zeop-sc and read by vc at 12:39Z on vc's date -u; not heard first-hand by vc; the rule's wording sc's. hv confirmed it in devbin-vc's window, \"Yes, A.\", relayed by devbin-vc at 12:45Z by its date -u; the option's wording devbin-vc's) INTENT'S MAIN GOES TO cordee-sandbox AS WELL AS TO local AND upstream. sc renamed the client remote in Intent's checkout from cordee to cordee-sandbox between 12:27:19Z and 12:31:49Z by sc's date -u. The URL did not change, and no file in the tree names the remote. At 12:36:55Z by sc's date -u, sc pushed GitHub's main (aa15e90) and the tags v3.5.4 to v3.5.6 there from a mirror, with each release's files. Intent's pre-push hook refused sc's push of the local main because the pair did not describe the tree, and sc neither built nor bypassed it. Option A, as hv confirmed it: release.remotes does not change, so the cut pushes to local and upstream. After the cut, vc pushes main and the v3.6.0 tag to cordee-sandbox and tells sc. sc then adds the GitLab release on hv's word, with the files of GitHub's v3.6.0 release, each checked against GitHub's digest. No push before hv's cut (devbin-vc, 12:04Z)."
+  }
+}
