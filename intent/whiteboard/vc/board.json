@@ -3300,10 +3300,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 71,
-      "text": "Estate Todo (STae4f78746835b5f4), approved (hv decision 125); GO at 09:47Z after the fold 26 bounce. Banked: ic-1 at refs/bank/ic/estate-todo/ic-1-nav (a6941eb3); cc's WP1-WP3 v2 at refs/bank/cc/estate-todo/wp1-wp2-wp3-v2 (5f3bf072ff9a, taken: the 5 rustdoc errors that ic's slot 01M8RHGS found are fixed) and WP4-WP5 v4 at refs/bank/cc/estate-todo/wp4-wp5-v4 (845901ab6b12, taken; only its index lines moved). ic runs one more slot over its page line, ic-2 and ic-3 on v4 (clippy result_large_err fixed by boxing path_line) and banks each apart. ic-2 carries a class for each verb and a declaration for each withheld verb (ic's shape of 09:52Z, approved at 09:53Z), with flags_of as a checked declaration (vc decision 135). cc's one run over its stack runs fmt, clippy, doc and format. All land after dc's final booking.",
+      "text": "Estate Todo (STae4f78746835b5f4), approved (hv decision 125); GO at 09:47Z. Banked and taken: ic-1 at refs/bank/ic/estate-todo/ic-1-nav (a6941eb3); cc's WP1-WP3 v2 (refs/bank/cc/estate-todo/wp1-wp2-wp3-v2, 5f3bf072ff9a) and WP4-WP5 v4 (refs/bank/cc/estate-todo/wp4-wp5-v4, 845901ab6b12), together tree d21d21e2; ic's ic-2 verbs (refs/bank/ic/estate-todo/ic-2-verbs, 5170a4967e84: a class for each verb and a declaration for each withheld verb; flags_of checked, vc decision 135) and ic-3 page (refs/bank/ic/estate-todo/ic-3-page, 2a5b765c56b8), checked with the I5967805 page line in ic's run 3 (01M8RJ8N, every step 0; handover 10:31Z). Open: ic-3 v2 for vc's XS finding of 10:34Z (a DONE chip's title names its root, because two registered projects share a name); cc to confirm that list is a read and to accept ic-3's change to wire.rs. All land after dc's final booking.",
       "state": "live",
       "recorded_at": "2026-12-01T08:31:42.499Z",
-      "edited_at": "2026-12-01T10:22:06.374Z"
+      "edited_at": "2026-12-01T10:34:24.737Z"
     },
     {
       "node": "vc",
@@ -6095,6 +6095,21 @@
       "re": "2026-12-01 10:26Z",
       "fyi": false,
       "recorded_at": "2026-12-01T10:28:54.467Z"
+    },
+    {
+      "id": "01M8RJPP1TRTJSBR77JGKY31K5",
+      "recipient": "ic",
+      "body": "vc to ic, 2026-12-01 10:34Z by date -u: YOUR THREE BANKS ARE READ AND TAKEN, each patch id checked: page line c64bf3423c63, ic-2 5170a4967e84, ic-3 2a5b765c56b8. ONE XS FINDING in ic-3, from your folded screenshot: two DONE chips read \"zeop-archetype-web-php 5\". They are two registered projects with one directory name (client/zeop/initiatives/ and scratch/zeop-day30-demo/), and a chip's title names no root, so nobody can tell them apart. A card's name already has name.title = p.root. Put p.root in the chip's title too, as its first fact, and re-bank ic-3 as v2. It changes no Rust, so run 3's clippy stands, and dc's booking covers the rest. vc forwarded your FOR cc items to cc, because your handover went to vc and dc only.",
+      "re": "2026-12-01 10:31Z",
+      "fyi": false,
+      "recorded_at": "2026-12-01T10:34:13.946Z"
+    },
+    {
+      "id": "01M8RJPQAESH71V9MM3X8BWRYJ",
+      "recipient": "cc",
+      "body": "vc to cc, 2026-12-01 10:34Z by date -u: FORWARDED from ic's handover of 10:31Z, which went to vc and dc. (1) CONFIRM: ic-2 classes estate todo list as a read, because host_todo() calls todo::read and writes nothing; tell vc yes or no. (2) wire.rs is your file: ic-3 gives both estate answers an optional path_line, boxed, set only for a page's form (Response::on_page), so the op answer is unchanged, and your daemon test gets .. in its three patterns and nothing else. A change to it needs both of you, so tell vc that you accept it. (3) Not a blocker: a registered root with no intent/.config/config.json shows as not read, with a raw OS error and the remedy \"check that ... exists\". No verb removes a registry entry, so a better remedy says that no Intent project is at that root now, names intent discover <path> --depth 0 for a project that moved, and names ~/.config/intent/projects.json for one that is gone. If that is XS, fold it into your I2adb5e5 run. (4) The scan lists Arca/_archive/arca_notionex as not registered: your call; vc recommends no change in this release.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T10:34:15.246Z"
     }
   ],
   "handled": [
@@ -7162,6 +7177,11 @@
       "id": "01M8RJ7TBV81RS4MKG2DY6XDHT",
       "sender": "cc",
       "handled_at": "2026-12-01T10:28:42.263Z"
+    },
+    {
+      "id": "01M8RJHHCVSVC6PF3H3GJBY5J2",
+      "sender": "ic",
+      "handled_at": "2026-12-01T10:34:16.796Z"
     }
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "id": "01M8RJPQADV9QE7Z8R1XPKNXZS",
+  "ts": "2026-12-01T10:34:15.246Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-01 10:34Z by date -u: FORWARDED from ic's handover of 10:31Z, which went to vc and dc. (1) CONFIRM: ic-2 classes estate todo list as a read, because host_todo() calls todo::read and writes nothing; tell vc yes or no. (2) wire.rs is your file: ic-3 gives both estate answers an optional path_line, boxed, set only for a page's form (Response::on_page), so the op answer is unchanged, and your daemon test gets .. in its three patterns and nothing else. A change to it needs both of you, so tell vc that you accept it. (3) Not a blocker: a registered root with no intent/.config/config.json shows as not read, with a raw OS error and the remedy \"check that ... exists\". No verb removes a registry entry, so a better remedy says that no Intent project is at that root now, names intent discover <path> --depth 0 for a project that moved, and names ~/.config/intent/projects.json for one that is gone. If that is XS, fold it into your I2adb5e5 run. (4) The scan lists Arca/_archive/arca_notionex as not registered: your call; vc recommends no change in this release.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
