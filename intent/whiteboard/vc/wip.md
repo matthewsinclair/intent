@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 5702715f-eb31-4e05-971f-cd2cbac490c6
-heartbeat_at: 2026-12-01 14:20Z
+heartbeat_at: 2026-12-01 14:59Z
 status: active
 focus: "2026-12-01 13:11Z by date -u: FOLDED for fold 28, holding for hv's move and the bounce. DOING: 3.6.0, the final booking is green (Desk ask 01M8RR8Y, stack 705a9504f). TODO after the bounce: the landing (refs/bank/vc/v360/landing-kit), step 2, the smoke, the dry run, READY."
 claims: []
@@ -14,7 +14,7 @@ claims: []
 ## DOING
 
 - Estate Todo (STae4f78746835b5f4), approved (hv decision 125). Its banks are all in and in dc's final booking (ordered at 10:47Z): ic-1 (a6941eb3); cc's WP1-WP3 v2 (5f3bf072ff9a), WP4-WP5 v4 (845901ab6b12) and root remedy v2 (b075c87db1ca); ic's ic-2 verbs (5170a4967e84) and ic-3 page v2 (5225b2fcdcc5). hv saw ic's screenshots of /estate/todo at 10:4xZ: "they look _great_!". After the landing, cc and ic close their packages, and the thread closes when its criteria are satisfied. (edited)
-- The 3.6.0 batch: dc's second rerun of the final booking is GREEN. Desk ask 01M8RR8Y64RVXP1KN0XF7SK0EN, slot 12:56:26Z to 13:09:16Z: gate all, build all and test shell each exit 0, and the critic before the ask was clean. Stack 705a9504f (tree 8e04e710) over main 030cd0ea7, pages 79dcf3807 on top, driver 37f061d9. It carries cc's I841398a v3 (c771d9b26210) in row 08 and I542bd9c v2 (ccc1308ccd33) in row 13. The landing kit is banked at e332f9f04. After a session end, restore it first: git cat-file -p refs/bank/vc/v360/landing-kit | tar -xzf - -C <dir>, then set L in <dir>/land/land.zsh to <dir>/land. Run it as ASK=01M8RR8Y64RVXP1KN0XF7SK0EN STACK=705a9504f land.zsh. Fold order 28 (13:00Z): the landing waits for the bounce after hv's move. Then vc lands, cc runs releasing.md step 2 in one slot, vc smokes the pair and commits step 2, and the seats close their units: vc closes dc's I3140d68 and I7e52f0e, on dc's word at fold 28, and dc removes tmp/wt-dc-i3140d68. Then vc tells laksa-vc that I7566fa7's hook is on main. (edited)
+- The 3.6.0 batch is on main: the 19 banks of the green final booking (Desk ask 01M8RR8Y) landed at d9c385a86..a09cf53d4, every unit is closed, and releasing.md step 2 is green (Desk ask 01M8S11K, pair at 7b42a4279): reference pages a247c103b, CHANGELOG c4d290ce8, known-defects page 1c352e247, no explorer shot changed. Next: intent daemon stop, intent doctor, preflight all, the dry run, the githubstatus check, and READY to hv through devbin-vc. The cut and its push are hv's. (edited)
 
 ## TODO
 

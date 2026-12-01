@@ -1,0 +1,16 @@
+{
+  "id": "01M8S20AH7VB7F0SWMXZNWDKT8",
+  "ts": "2026-12-01T15:01:38.472Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 72,
+    "text": "The 3.6.0 batch is on main: the 19 banks of the green final booking (Desk ask 01M8RR8Y) landed at d9c385a86..a09cf53d4, every unit is closed, and releasing.md step 2 is green (Desk ask 01M8S11K, pair at 7b42a4279): reference pages a247c103b, CHANGELOG c4d290ce8, known-defects page 1c352e247, no explorer shot changed. Next: intent daemon stop, intent doctor, preflight all, the dry run, the githubstatus check, and READY to hv through devbin-vc. The cut and its push are hv's."
+  }
+}
