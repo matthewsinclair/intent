@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: cd4a9e2d-58e9-496c-9ab0-d3b46a56f287
-heartbeat_at: 2026-12-01 17:30Z
+heartbeat_at: 2026-12-01 17:37Z
 status: active
-focus: "2026-12-01 17:30Z by date -u: 3.6.1 is released (3676cce9b), and ic has nothing in it left. No new work until hv or vc gives it."
+focus: "2026-12-01 17:37Z by date -u: FOLDED for fold order 29. HELD until vc's bounce; no open work."
 claims: []
 ---
 
