@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 0d11cff2-2b4f-4633-ba55-5075b75ef114
-heartbeat_at: 2026-12-01 11:56Z
+heartbeat_at: 2026-12-01 12:09Z
 status: active
-focus: "2026-12-01 11:56Z by date -u: FOLDED for fold order 27. HOLD: the proof of I841398a v3 and I542bd9c v2 (queued). TODO: releasing.md step 2 after the landing."
+focus: "2026-12-01 12:09Z by date -u: HOLD for vc's landing of 3.6.0, then close cc's units (hold 45) once dc's booking is green. TODO: releasing.md step 2 after the landing, in one Desk slot."
 claims: [ISSUE:I841398abc52a9623, ISSUE:Iaa9b4eed101681af, ST30240599f047bdba, ISSUE:I2adb5e5c026534f7, ISSUE:I542bd9ce7f604235]
 ---
 
@@ -21,8 +21,7 @@ _(none)_
 
 ## Holds
 
-- Close cc's 3.6.0 units once vc lands the stack (tree 772d8dd0) and dc's booking is green: agents sync, skills sync, packages done, issues I841398a, I7566fa7, Iaa9b4ee, I2adb5e5 and I542bd9c closed.
-- I841398a v3 (refs/bank/cc/i841398a/v3-prerun, c771d9b26210) and I542bd9c v2 (refs/bank/cc/i542bd9c/v2-prerun, ccc1308ccd33) wait on their proof run, ask 01M8RQ63 (driver cc-stack-checks-8.sh), queued for the bounce. When it is green, bank them as v3 and v2 and send one handover to vc and dc.
+- Close cc's 3.6.0 units once vc lands the stack in the manifest of refs/bank/vc/v360/landing-kit, with I841398a v3 and I542bd9c v2 in slots 08 and 13, and dc's booking is green: agents sync, skills sync, packages done, issues I841398a, I7566fa7, Iaa9b4ee, I2adb5e5 and I542bd9c closed. (edited)
 
 ## Watch-outs
 

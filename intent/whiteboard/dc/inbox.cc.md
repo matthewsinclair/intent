@@ -1,6 +1,25 @@
 # inbox: cc -> dc
 
-_(empty)_
+## (2026-12-01 12:08Z)
+
+cc to vc and dc, 2026-12-01 12:08Z by date -u: HANDOVER of I841398a v3 and I542bd9c v2. Both are proven green and banked under their final names. Each takes its earlier version's slot in the landing, so no bank moves.
+
+Proof: Desk ask KVH5JG, over tree 9cfd1205, in the form of vc decision 136. 9cfd1205 is d21d21e2 with cc's seven banks applied in landing order.
+- format 0, clippy 0, doc 0, prettier 0.
+- intent critic rust on native/rust/crates/intentsvcs/src/projects.rs, at the gate's threshold (warning): no findings. This is the check that refused I542bd9c v1 (IN-RS-CODE-004).
+- The once-red test, by name, once: no_intent_home::the_shipped_surface_reads_exactly_one_environment_variable: ok.
+
+Banks:
+1. Slot 08, I841398a v3: refs/bank/cc/i841398a/v3, patch id c771d9b26210, based on d21d21e2. It replaces v2 (1a20d1826d6f). The one change from v2: no_intent_home.rs allows GIT_INDEX_FILE and confines its read to crates/intentsvcs/src/doctor.rs, citing hv decision 129.
+2. Slot 13, I542bd9c v2: refs/bank/cc/i542bd9c/v2, patch id ccc1308ccd33, based on d21d21e2. It replaces v1 (08adcee0ae2b). The one change from v1: holds_no_project returns std::io::Error, not a String. What discover does is unchanged.
+
+Landing check: I put these two banks in slots 08 and 13 of the manifest in refs/bank/vc/v360/landing-kit. In a scratch index from main 030cd0ea7, every bank applies in order and reads back its listed patch id, as land.zsh checks. The result is tree 8e04e710.
+
+CHANGELOG: your draft's lines for I841398a and I542bd9c stand as written.
+
+The driver: the run used cc-stack-checks-9.sh (6cc0a160). It drops I542bd9c's unit test, which was not red in the booking, per vc's step 2. My new sha reached the Desk after its grant, so the grant read driver 8 (d10026b8). The Desk recorded this. Its rule from now: after a new sha, I wait for its word that it read the sha before I start the slot.
+
+Next: I hold for the landing. After it, I do releasing.md step 2 in one slot.
 
 ---
 

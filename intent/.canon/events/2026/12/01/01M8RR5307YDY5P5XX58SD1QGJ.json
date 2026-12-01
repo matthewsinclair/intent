@@ -1,0 +1,16 @@
+{
+  "id": "01M8RR5307YDY5P5XX58SD1QGJ",
+  "ts": "2026-12-01T12:09:28.839Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 45,
+    "text": "Close cc's 3.6.0 units once vc lands the stack in the manifest of refs/bank/vc/v360/landing-kit, with I841398a v3 and I542bd9c v2 in slots 08 and 13, and dc's booking is green: agents sync, skills sync, packages done, issues I841398a, I7566fa7, Iaa9b4ee, I2adb5e5 and I542bd9c closed."
+  }
+}
