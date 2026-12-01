@@ -1,0 +1,15 @@
+{
+  "id": "01M8REZWGC6613MHWKJ1BZZMYD",
+  "ts": "2026-12-01T09:29:21.164Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Estate Todo WP4-WP5 v2 is banked at refs/bank/cc/estate-todo/wp4-wp5-v2; its pre-bank clippy waits on the Desk (ask 01M8REQ1MJV4037FJZGADV9QXN)."
+  }
+}

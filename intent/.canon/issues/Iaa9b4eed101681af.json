@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Iaa9b4eed101681af",
+  "origin": "01M8REVCD128D6WV32HZBYXMKC",
+  "realised": true,
+  "slug": "in-finish-writes-a-push-or-merge-request-state-i",
+  "title": "/in-finish writes a push or merge request state into wip.md, and the checks its rule names do not read the remote",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-12-01",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`/in-finish` lets a fold write a branch's push or merge request (MR) state into `intent/wip.md` and `intent/restart.md`. The rule in its step 3 permits that state \"only from a check you ran in this turn\", and it names `git status -sb` and `git ls-remote` as such checks. Neither can say whether an MR exists, and `git status -sb` does not read the remote at all: it compares the branch with its local remote-tracking ref, which is only as current as the last fetch.\n\nSo a fold that ran `git status -sb` obeyed the rule and could still write \"not pushed, no merge request\" while the MR existed. Before 2026-11-26 (01b821bb5, first in 3.5.6) the skill had no rule on this at all, so 3.5.3 wrote such a state with no check.\n\nThe state is also outside what these files may hold: hv decision 121 limits `wip.md` and `restart.md` to DOING and TODO, one short line each, and a push or MR state is neither.\n\n## What it costs\n\nA false state in `wip.md` or `restart.md` is read as fact by the next session, which then pushes work that is already pushed, or opens an MR that already exists.\n\n## What fixes it\n\n1. `/in-finish` writes no push or MR state into `wip.md` or `restart.md`. The remote answers that question when it is asked.\n2. A TODO to push a branch or to open its MR is written only when a check in that turn that reads the remote shows the step is not done: `git fetch` and then `git status -sb` for the push, and the forge's CLI (`gh pr view`, `glab mr view`) for the MR.\n\n## Where it came from\n\nagentic-engineering-vc saw it on Intent 3.5.3 and 3.5.6, and devbin-vc relayed it in the estate plan, read by 08:18Z on 2026-11-30 by date -u. Intent's validation seat gave it to the control seat on 2026-12-01. The control seat confirmed the cause in the skill on 2026-12-01.\n"
+}

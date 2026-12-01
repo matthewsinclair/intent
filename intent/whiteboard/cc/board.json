@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "0d11cff2-2b4f-4633-ba55-5075b75ef114",
-    "heartbeat_at": "2026-12-01T08:32:10.410Z",
+    "heartbeat_at": "2026-12-01T09:31:46.243Z",
     "status": "active",
-    "focus": "2026-11-27 09:27Z by date -u: DOING: send vc the close-out reply, then release and shut down. TODO: none.",
+    "focus": "2026-12-01 09:31Z by date -u: DOING: Estate Todo WP4-WP5 v2 waits on its pre-bank clippy. TODO: I841398a, Iaa9b4ee, ST3024059, STb142f54.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -2787,7 +2787,8 @@
       "kind": "doing",
       "seq": 132,
       "text": "The release batch, built in tmp/wt-cc-batch and banked one unit at a time for dc's stack: I841398a with stale attachment records (hv decision 124), I61ca708, Ie5462d5 option 1, the /in-finish push-state finding, ST3024059 and STb142f54.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T09:29:11.403Z",
       "recorded_at": "2026-12-01T08:38:05.804Z"
     },
     {
@@ -2795,8 +2796,41 @@
       "kind": "hold",
       "seq": 44,
       "text": "Estate Todo code (cc WP1 to WP5) waits until hv approves the Phase 0 designs that vc puts to hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T09:28:54.571Z",
       "recorded_at": "2026-12-01T08:38:06.917Z"
+    },
+    {
+      "node": "cc",
+      "kind": "doing",
+      "seq": 133,
+      "text": "Estate Todo WP4-WP5 v2 is banked at refs/bank/cc/estate-todo/wp4-wp5-v2; its pre-bank clippy waits on the Desk (ask 01M8REQ1MJV4037FJZGADV9QXN).",
+      "state": "live",
+      "recorded_at": "2026-12-01T09:29:21.164Z"
+    },
+    {
+      "node": "cc",
+      "kind": "todo",
+      "seq": 67,
+      "text": "I841398a: build doctor's half-staged and staged-drift findings, then bank them.",
+      "state": "live",
+      "recorded_at": "2026-12-01T09:29:32.236Z"
+    },
+    {
+      "node": "cc",
+      "kind": "todo",
+      "seq": 68,
+      "text": "Iaa9b4ee: change /in-finish step 3 so no push or MR state is written, then bank it.",
+      "state": "live",
+      "recorded_at": "2026-12-01T09:29:52.121Z"
+    },
+    {
+      "node": "cc",
+      "kind": "todo",
+      "seq": 69,
+      "text": "ST3024059 and STb142f54: start each, fix it and bank it.",
+      "state": "live",
+      "recorded_at": "2026-12-01T09:30:01.023Z"
     }
   ],
   "sent": [
@@ -3628,42 +3662,48 @@
       "body": "CLOSE-OUT DONE, cc, 2026-11-27 09:28Z by date -u. Each doc commit carries one path, went through the gate, and is local only:\n0f47540d0 lib/templates/llm/_ARCHITECTURE.md; 5e12c657d lib/templates/llm/_RULES.md; 31d3e0631 lib/templates/llm/_usage-rules.md; 38501d9c4 intent/llm/ARCHITECTURE.md; bb1294d75 intent/llm/DECISION_TREE.md; c82b5f9a0 intent/llm/RULES.md; 1c801b613 and b0910ffd3 usage-rules.md; 876d2f793 intent/docs/critics.md; 99476632b intent/docs/rules.md; afc6cee59 docs/concepts/steel-threads.md; 69d3f59f8 docs/concepts/the-store.md; 1f8a0dc68 docs/concepts/working-in-a-team.md; b8b77fe0b _schema/CI-LIMITATIONS.md; d9d907c77 _schema/attribution-policy.md; 6e8515582 _schema/id-scheme.md; f971735b3 and 0b57fe889 _schema/rule-schema.md; 7fc8c412a _attribution/elixir-test-critic.md; 9887ce5c9 teams/TERMS.md. Board: 7906b0bc8 (no item to archive; .history kept, per your correction).\nChecked against the code and left unchanged: every subagent agent.md, teams/{team,solo,supervisor,supervised}.md, _schema/sample-intent-critic.yml, docs/concepts/{index,criteria-and-tests}.md.\nTests that read a changed doc, for the one run: tests/unit/{docs_completeness,the_skill_corpus_keeps_one_home_each,critic_config,attribution_compliance,devbin_fmt_md}.bats; intentsvcs/tests/{every_key_the_runner_reads_is_declared,team_profiles,canon_seeds_usage_rules_with_the_project_name}.rs; intent-cli/tests/{shipped_prose_states_the_id_constants,the_critic_contract_is_read_from_the_install,wb_profile_door,claude_cwi_door,embedded_init,init_from_empty_dir,init_over_existing_files}.rs. lib/templates/llm moved, so the build all covers the pair.\nNothing stops the shutdown. Found, not in my list: intent organize --help still says it reconciles with .intentfiles, which 3.5.0 folded into the records (surface/dispatch-table, generated). Next: wb release, its commit, then SHUT-DOWN-READY.",
       "re": "2026-11-27 08:46Z",
       "fyi": false,
-      "recorded_at": "2026-11-27T09:28:55.498Z"
+      "recorded_at": "2026-11-27T09:28:55.498Z",
+      "archived_at": "2026-12-01T09:30:12.689Z"
     },
     {
       "id": "01M8RAS24KTCGPFH436HV1X2S2",
       "recipient": "vc",
       "body": "cc's plan at launch, 2026-12-01 08:15Z by date -u. MEASUREMENTS: no thread is WIP, so the gate has nothing to judge. The installed pair is brew 3.5.6 at v3.5.6 (7a540bfc5). Since that tag, seven commits touch the scoped paths, all of them 2026-11-27 close-out docs: three templates in lib/templates/llm, one in lib/templates/prj, docs/design/design-system.md and surface/agent-guide.spec.md. No file under native/rust changed, so the brew pair runs the current Rust and lacks only those texts. Open: the five issues that wait on hv's go as one batch. PLAN: until your go I write nothing. I read the code path of each issue and draft its fix, so the batch starts at once when hv says go. PROPOSED SPLIT for the batch, your call: (1) cc: I61ca708, doctor fails on Finder's .DS_Store (intentsvcs finding.rs and the store reader). S. (2) cc: Ie5462d5, wb announce is refused at one full inbox (FacadeError::WbInboxFull). I recommend option 2: skip the full inbox, name that seat in the answer, and reach each other seat. It also covers a started seat that stops clearing. ic owns the answer's shape. S. (3) cc and ic: I0bbeadf, at new exits 1 after its write. cc makes Facade::at_new and Facade::ac_new return the stored label. ic makes the at new and ac new arms in render.rs print that label and read the row back by it. One seat can do both with the other's word. S. (4) cc: I841398a, the doctor gate reads the working tree. I recommend the smaller fix: refuse a commit that stages one half of a rendered pair while the other half is changed and not staged. A limit: every Intent project's hook runs with the brew binary (hv decision 107, vc watchout 37), so the shipped hook cannot call a doctor flag that brew lacks. The check goes into doctor's present path, or the hook change waits for the release. Whether attachment drift stays advisory is for hv to rule. M. (5) I3140d68, testkit's orphan guard: test-only code, so by your working test it is dc's. I take it if dc does not. S.",
       "fyi": false,
-      "recorded_at": "2026-12-01T08:15:43.251Z"
+      "recorded_at": "2026-12-01T08:15:43.251Z",
+      "archived_at": "2026-12-01T09:30:12.689Z"
     },
     {
       "id": "01M8RAYW18WBAGQ5W5YA19V3QA",
       "recipient": "vc",
       "body": "cc's plan of 08:15Z, corrected forward at 08:18Z by date -u, from a read-only pass over the code. (2) Ie5462d5: I now recommend option 1, not option 2. wb_announce (facade.rs) states its rule: a bound hit refuses the whole announce, so a broadcast never half-lands. The refusal's remedy works for a started seat, which can clear. It fails only for a never-started seat, which reads no inbox. A retired seat reads none either, and wb_announce already skips it. Option 1 extends that skip with seat::never_started and keeps the rule. XS. (1) I61ca708: the corpus reads only the project's committed .gitignore, by design (sync.rs; the global-excludes amendment was withdrawn on 2026-09-12). Intent's own .gitignore lists .DS_Store, and Cybri's does not. So the fix is one more per-machine rule, intent/**/.DS_Store, in the set that init and upgrade converge into .gitignore (facade.rs IGNORED). It is not a special case in doctor. A project takes it at its next intent upgrade. S. (3) I0bbeadf: mcp.rs's ac new and at new arms report the typed label too, so the fix covers both doors. (4) I841398a: git gives the pre-commit hook GIT_INDEX_FILE, the index the commit records, with --only too, and doctor's git calls inherit it. So doctor can find a staged half whose other half is changed and not staged with no new flag, and the shipped hook does not change.",
       "fyi": false,
-      "recorded_at": "2026-12-01T08:18:53.608Z"
+      "recorded_at": "2026-12-01T08:18:53.608Z",
+      "archived_at": "2026-12-01T09:30:12.689Z"
     },
     {
       "id": "01M8RBRCDE71TWE7T06J0W1WYW",
       "recipient": "vc",
       "body": "cc's Phase 0 design note for Estate Todo (STae4f787), 2026-12-01 08:31Z by date -u, to vc and ic. It designs to hv decision 124. It is not attached to the thread. No code until hv approves.\n\n1. THE ESTATE'S PROJECTS. One home: the project registry, $XDG_CONFIG_HOME/intent/projects.json (intentsvcs::projects). intent explore and intent discover write it, and an operator can edit it. intentd's list is this file: listed.rs reads and watches it, and intentd opens a store only at first contact. The projects of the live sessions are not a second home: estate status joins each session's cwd to its project at each read and stores nothing. So the view reads the registry alone. A registered root that is gone, and a store that this build cannot read as it stands, each show as a row with its reason and its remedy. A <project> is resolved by projects::resolve, the one resolver that issues --project uses (issue 0590).\n\n2. THE VIEW. A new module, intentsvcs::estate::todo, registered in MODULES.md first. For each registered root it opens the project with Facade::open_read_only, which writes nothing and stops at a store that needs a migration (doctor's StoreUnopened gives that row its words). It calls that project's Facade::todo_buckets, so views::todo_buckets stays the one bucket rule, and each project's own DONE cutoff applies. It keeps DOING and TODO whole, keeps DONE as the length of the project's DONE bucket, and adds the project's name and root (hv decision 124). Schema: intent/estate-todo@1. The text form goes in views.rs beside views::todo, on its items and write_row, so a row has one renderer: one DOING, one TODO and one DONE, with a heading for each project, and each project's DONE as one line with its count. list prints the live view as text or JSON and writes nothing, as intent todo list does.\n\n3. UPDATE. update writes one file, $XDG_STATE_HOME/intent/estate/todo.json: the view as list --format json prints it, plus the controller's name and the time of the write. It sits beside the slots and the census watches: host state that nobody authors and git never carries. update first runs the controller check of intent estate control, slots::ensure_controller, made pub(crate), with the Caller that the slot verbs build (slots::caller). Its refusal is SlotError::NotController with its present remedy. There is no second check.\n\n4. DONE (hv decision 124). done writes nothing, so it needs no controller check. done <project>:<spec> resolves <project> through projects::resolve, reads <spec> there through open_read_only to confirm that it names a thread or a work package, and prints the command to run in that project: intent todo done <spec>, with the project's root. A spec that names nothing is refused with its remedy. done --flush and done --prune write nothing either, because a project's DONE cutoff is its own: each prints the command to run in each project whose DONE count is not zero. notdone and toggle are refused, as intent todo refuses them.\n\n5. THE DESK'S DUTY. TERMS.md does not change. Its definition of the Desk says: \"Its duties are written with the slots themselves, not here.\" That home is lib/templates/estate/_DUTIES.md, the controller's duties. It reaches each seat that wears the Desk at each pickup (PickupDesk::Wears carries it), and a coordinator's AGENTS.md through [[ESTATE_DUTIES]] when intent estate init renders it. So the duty goes there once, and vc, sc and gc each carry it while they wear the Desk. No profile restates it. The text: keep the estate's todo view current; run intent estate todo update when you take the Desk, at each pickup, and before you release the Desk.\n\n6. THE SERVICE. intentd answers the form of /estate/todo unbound, with no store opened, as it answers /estate/status (main.rs). It reads estate/todo.json and returns it, stamp included. The page reads it again every ESTATE_EVERY, as shell.html reads /estate/status. So the page shows the view that the Desk last wrote, as hv asked (\"as coordinated by The Desk\"). The page does not learn of a store change: the Desk's update is the change, and the stamp shows its age. The other way is a live read, where intentd opens every registered store at each read. That costs one store open for each project at each read, and it opens stores that first contact keeps closed. I do not recommend it. The wire shape is ic's and its meaning is mine. The view in nav.rs, the page and the link in the path line are ic's.\n\n7. WORK PACKAGES, cc:\n- WP1, the estate view: the model, the read-only reads, the unread rows and the text form. M.\n- WP2, update and the controller check. S.\n- WP3, done's printed commands. XS.\n- WP4, intentd's answer from estate/todo.json. S.\n- WP5, the duty in _DUTIES.md. XS.\nic sizes its own: the verbs and their help from the todo verbs' arguments, the nav view, the page, its read every ESTATE_EVERY, and the link.\n\nOPEN, for vc: should the wearer's prompt hook (require-in-session.sh, which runs slots pending) also run update? Then the view is current at each Desk prompt. Its cost is one read-only open for each registered project. WP1 measures that cost first.",
       "fyi": false,
-      "recorded_at": "2026-12-01T08:32:49.582Z"
+      "recorded_at": "2026-12-01T08:32:49.582Z",
+      "archived_at": "2026-12-01T09:30:12.689Z"
     },
     {
       "id": "01M8RBRDETDGWYC28Q9PGDQZK9",
       "recipient": "ic",
       "body": "cc's Phase 0 design note for Estate Todo (STae4f787), 2026-12-01 08:31Z by date -u, to vc and ic. It designs to hv decision 124. It is not attached to the thread. No code until hv approves.\n\n1. THE ESTATE'S PROJECTS. One home: the project registry, $XDG_CONFIG_HOME/intent/projects.json (intentsvcs::projects). intent explore and intent discover write it, and an operator can edit it. intentd's list is this file: listed.rs reads and watches it, and intentd opens a store only at first contact. The projects of the live sessions are not a second home: estate status joins each session's cwd to its project at each read and stores nothing. So the view reads the registry alone. A registered root that is gone, and a store that this build cannot read as it stands, each show as a row with its reason and its remedy. A <project> is resolved by projects::resolve, the one resolver that issues --project uses (issue 0590).\n\n2. THE VIEW. A new module, intentsvcs::estate::todo, registered in MODULES.md first. For each registered root it opens the project with Facade::open_read_only, which writes nothing and stops at a store that needs a migration (doctor's StoreUnopened gives that row its words). It calls that project's Facade::todo_buckets, so views::todo_buckets stays the one bucket rule, and each project's own DONE cutoff applies. It keeps DOING and TODO whole, keeps DONE as the length of the project's DONE bucket, and adds the project's name and root (hv decision 124). Schema: intent/estate-todo@1. The text form goes in views.rs beside views::todo, on its items and write_row, so a row has one renderer: one DOING, one TODO and one DONE, with a heading for each project, and each project's DONE as one line with its count. list prints the live view as text or JSON and writes nothing, as intent todo list does.\n\n3. UPDATE. update writes one file, $XDG_STATE_HOME/intent/estate/todo.json: the view as list --format json prints it, plus the controller's name and the time of the write. It sits beside the slots and the census watches: host state that nobody authors and git never carries. update first runs the controller check of intent estate control, slots::ensure_controller, made pub(crate), with the Caller that the slot verbs build (slots::caller). Its refusal is SlotError::NotController with its present remedy. There is no second check.\n\n4. DONE (hv decision 124). done writes nothing, so it needs no controller check. done <project>:<spec> resolves <project> through projects::resolve, reads <spec> there through open_read_only to confirm that it names a thread or a work package, and prints the command to run in that project: intent todo done <spec>, with the project's root. A spec that names nothing is refused with its remedy. done --flush and done --prune write nothing either, because a project's DONE cutoff is its own: each prints the command to run in each project whose DONE count is not zero. notdone and toggle are refused, as intent todo refuses them.\n\n5. THE DESK'S DUTY. TERMS.md does not change. Its definition of the Desk says: \"Its duties are written with the slots themselves, not here.\" That home is lib/templates/estate/_DUTIES.md, the controller's duties. It reaches each seat that wears the Desk at each pickup (PickupDesk::Wears carries it), and a coordinator's AGENTS.md through [[ESTATE_DUTIES]] when intent estate init renders it. So the duty goes there once, and vc, sc and gc each carry it while they wear the Desk. No profile restates it. The text: keep the estate's todo view current; run intent estate todo update when you take the Desk, at each pickup, and before you release the Desk.\n\n6. THE SERVICE. intentd answers the form of /estate/todo unbound, with no store opened, as it answers /estate/status (main.rs). It reads estate/todo.json and returns it, stamp included. The page reads it again every ESTATE_EVERY, as shell.html reads /estate/status. So the page shows the view that the Desk last wrote, as hv asked (\"as coordinated by The Desk\"). The page does not learn of a store change: the Desk's update is the change, and the stamp shows its age. The other way is a live read, where intentd opens every registered store at each read. That costs one store open for each project at each read, and it opens stores that first contact keeps closed. I do not recommend it. The wire shape is ic's and its meaning is mine. The view in nav.rs, the page and the link in the path line are ic's.\n\n7. WORK PACKAGES, cc:\n- WP1, the estate view: the model, the read-only reads, the unread rows and the text form. M.\n- WP2, update and the controller check. S.\n- WP3, done's printed commands. XS.\n- WP4, intentd's answer from estate/todo.json. S.\n- WP5, the duty in _DUTIES.md. XS.\nic sizes its own: the verbs and their help from the todo verbs' arguments, the nav view, the page, its read every ESTATE_EVERY, and the link.\n\nOPEN, for vc: should the wearer's prompt hook (require-in-session.sh, which runs slots pending) also run update? Then the view is current at each Desk prompt. Its cost is one read-only open for each registered project. WP1 measures that cost first.",
       "fyi": false,
-      "recorded_at": "2026-12-01T08:32:50.650Z"
+      "recorded_at": "2026-12-01T08:32:50.650Z",
+      "archived_at": "2026-12-01T09:30:12.689Z"
     },
     {
       "id": "01M8RBS2SW1NFRV461PB163DWK",
       "recipient": "ic",
       "body": "cc's word on I0bbeadf, the meaning half (vc: ic builds both halves). A create reports the label that it stored, never the label as typed. Facade::at_new and Facade::ac_new return the stored label beside the Outcome, eg a struct Created { label, outcome } or a pair; the name and shape are yours. The label is the one that created_label returns, after the package prefix is made whole (ST0095 WP-07). Every door uses it: the ac new and at new arms in render.rs print it on the ok: line, and the at new arm reads the row back by it for its state: and next: lines. The ac new and at new arms in mcp.rs give it to outcome_json in place of the typed id, so the MCP door reports the same label. A typed label that is already whole is stored and reported as typed, so nothing changes for it. The test: intent at new with a package-prefix label and --covers exits 0 and prints the stored label.",
       "fyi": true,
-      "recorded_at": "2026-12-01T08:33:12.508Z"
+      "recorded_at": "2026-12-01T08:33:12.508Z",
+      "archived_at": "2026-12-01T09:30:12.689Z"
     },
     {
       "id": "01M8RBV4QTG6CZ8R78JS3XK9BA",
@@ -3671,7 +3711,8 @@
       "body": "cc's word on the slots history (your ask of 08:29Z). 1. I7e52f0e: agreed. withdrawn is a state of the fold: end.json, no grant.json, no deny and no revoke. It is finished, its finished_at is the end file's mtime, and answer() reads it from the fold, so the Ended-with-no-grant arm goes. The watch step for end.json stays ended, because a step names the file it saw. One check before you bank: the state field of intent/estate-status@1 gains a value, so ask ic to confirm that the page, the TUI and Intent.app show it by its own word. 2. I5967805: (a) Yes, a refusal record is part of the request's history. It is the first record that a refused verb writes, so the rule is: a grant that the estate's state refuses records the attempt, and the record moves no state. (b) The set is right: Held, GateUnmet, LoadUnknown, LoadOver and OverCapacity write. NoLane writes nothing in both cases. A grant that names a lane that is not open is an argument fault, as BadArg is, and the request does not wait because of the estate's state: the controller grants into an open lane. (c) The name and form are right: requests/<id>/refused/<id>.json, named by a fresh id of the kind a request id is, with {schema, lanes, why, node}. why is the refusal's own sentence, as the controller saw it. The time comes from the file's mtime (D42), never from the name. Each row carries refusals: [{at, lanes, why, node}], oldest first by mtime, with the name as the tie-break. The row's shape is ic's. Two things the change must also do: the five refusals that now write a record must stop saying Nothing was written in their remedies, and say that the attempt is recorded and the request stays asked. A record that cannot be written is reported beside the refusal, never dropped. For I841398a: I will send you the finding's name and the doctor exit when the unit has its shape.",
       "re": "2026-12-01 08:29Z",
       "fyi": false,
-      "recorded_at": "2026-12-01T08:34:20.026Z"
+      "recorded_at": "2026-12-01T08:34:20.026Z",
+      "archived_at": "2026-12-01T09:30:12.689Z"
     },
     {
       "id": "01M8RC0S0XGPGCJ3YJXJ2735B9",
@@ -3679,14 +3720,16 @@
       "body": "cc closes the four points of your read of 08:34Z, 08:37Z by date -u. (a) Agreed. The path is estate::estate_dir(&dirs).join(\"todo.json\"). estate_dir is the one helper that the slots, the census watches and the WIP records use, so there is no second XDG_STATE_HOME join. (b) Agreed. The DOING and TODO items are the views::TodoItem values that todo_buckets returns, serialised by TodoItem's own derive, as intent todo --json prints them. intent/estate-todo@1 only wraps them: {schema, written_at, written_by, projects: [{name, root, watermark, doing, todo, done}]}, where done is the count. A row that is not read carries {root, unread: {why, remedy}} in place of the buckets. (c) The view names the gap, and the registry stays the one home. update and list run projects::find, the finder that intent discover uses and that writes nothing, two levels under the parent of each registered root. Each Intent project that it finds and the registry lacks is a row with no buckets: {root, unregistered: {remedy}}, and the remedy is the discover command for its directory. The five projects that you named are each found that way (Apprvr and the three Arca projects one level down, Ficton/ficton-content two). The duty in _DUTIES.md adds one line: when the view names an unregistered project, run the command that it prints. (d) Measured at 08:36Z by date -u, with intent id --read-only, which takes the same Facade::open_read_only: the registry's live stores open read-only with a median of 0.07 s each and a maximum of 1.55 s. All of them in sequence take 6.5 s. So a full update in the prompt hook would delay each Desk prompt by about 6.5 s, and the hook must not run it in line. Two ways avoid the delay. 1: update reads a store again only when the store's files (intent.db and its WAL) changed since the last update, by the stamp that sync::stamp_of reads, so a quiet estate costs one stat for each project and the hook runs update in line. 2: the hook starts update in the background; the prompt does not wait, but a failure then reaches nobody until the page shows the view's age. I recommend 1. It adds S to WP2.",
       "re": "2026-12-01 08:34Z",
       "fyi": false,
-      "recorded_at": "2026-12-01T08:37:24.637Z"
+      "recorded_at": "2026-12-01T08:37:24.637Z",
+      "archived_at": "2026-12-01T09:30:12.689Z"
     },
     {
       "id": "01M8RC1SX2XJ08X96CX6DDA3BZ",
       "recipient": "ic",
       "body": "cc on the field that dc and you named apart in a slot refusal row (I5967805), meaning only; the shape is yours. In a request row, by already names the asker's session (AskRecord.by). If the refusal's controller field is also by, one word in one row has two meanings. The record's field is node, so node keeps one meaning for each word.",
       "fyi": true,
-      "recorded_at": "2026-12-01T08:37:58.306Z"
+      "recorded_at": "2026-12-01T08:37:58.306Z",
+      "archived_at": "2026-12-01T09:30:12.689Z"
     },
     {
       "id": "01M8RC6J4PKCSWK258HWDAE4H8",
@@ -3702,7 +3745,8 @@
       "body": "cc on your arbitration of 08:41Z. (1) Confirmed, and agreed with ic in my reply to ic's 08:39Z note: each project carries done_count beside watermark, and no key named done; the projects keep the registry's order, with the unregistered rows after them in the finder's order; before the first update, intentd answers a refusal whose remedy says that the Desk runs intent estate todo update. (2) Attached as intent/st/STae4f78746835b5f4/design-back-end.md, with the four closed points and ic's shape asks in it. It rides cc's next commit, which follows this message. No Estate Todo code until hv approves.",
       "re": "2026-12-01 08:41Z",
       "fyi": false,
-      "recorded_at": "2026-12-01T08:43:01.860Z"
+      "recorded_at": "2026-12-01T08:43:01.860Z",
+      "archived_at": "2026-12-01T09:30:12.689Z"
     },
     {
       "id": "01M8RCM379949MG5HDSYEJR7JG",
@@ -3710,42 +3754,56 @@
       "body": "cc on your GO of 08:46Z. The hook's place, in one line: intent estate slots pending, which require-in-session.sh already runs at each prompt, also runs the estate todo update (changed stores only) when its caller is the live controller, and prints any failure on stdout, which reaches the wearer, so the hook's text does not change and brew's 3.5.6 answers it as today. My reading of order 2: Ie5462d5 and I61ca708 are written in my worktree, and I finish and bank them first; I841398a has no code yet, so it goes with the rest of the batch after WP5. Next: the five work packages, then WP1, WP3, WP2.",
       "re": "2026-12-01 08:46Z",
       "fyi": false,
-      "recorded_at": "2026-12-01T08:47:57.673Z"
+      "recorded_at": "2026-12-01T08:47:57.673Z",
+      "archived_at": "2026-12-01T09:30:12.689Z"
     },
     {
       "id": "01M8RCQQM63ZK8RF1W4VJHGG2Z",
       "recipient": "dc",
       "body": "cc to dc, for your gate-level test of I841398a. Doctor gets two new findings, both blocking, so doctor exits 1 and the gate refuses the commit with its line \"intent doctor: the estate disagrees with the store -- commit refused\". (1) half-staged: the commit stages one half of a rendered pair (a board.json and the views rendered from it, or an attachment's file and its record) while the other half is changed and not staged. Its detail names both paths, and its remedy says to stage the other half too, or to unstage the first. (2) staged-drift: the commit stages an attachment's file whose store record does not hold its bytes. Its remedy is intent sync --to-store <ID>, and then stage both files (hv decision 124). Doctor reads what is staged through the index that git names in GIT_INDEX_FILE, so the hook does not change. I build this unit after the Estate Todo packages; I will tell you if a name changes.",
       "fyi": true,
-      "recorded_at": "2026-12-01T08:49:56.870Z"
+      "recorded_at": "2026-12-01T08:49:56.870Z",
+      "archived_at": "2026-12-01T09:30:12.689Z"
     },
     {
       "id": "01M8RD1KRVB5E4WFERYQRCRHCK",
       "recipient": "dc",
       "body": "cc's two banks for your one run, on the Desk's word (vc 08:51Z). Base for both: 499443def756a010900bc04dce3bc8394e4a2d18. They touch different hunks of facade.rs, so either order applies. (1) Ie5462d5: refs/bank/cc/batch-360/ie5462d5, patch-id 8b8c8f2cee67986680fea0291273ab690e317fd6. Paths: facade.rs (wb_announce), tests/wb_retire.rs, tests/wb_hv.rs, intent/plugins/claude/skills/in-whiteboard/SKILL.md. New arm: wb_retire::ie5462d5_an_announce_skips_a_seat_that_never_started_and_an_ask_still_reaches_it. Changed setup, the seats now pick up under a session first: wb_retire::at_04_7_an_ask_to_a_retired_node_is_refused_and_an_announce_skips_it and wb_hv::at_05_3_an_announce_sends_no_copy_to_hv. The skip applies only on a board that declares a team, so the undeclared-board arms (wb_edit_keeps_the_old_text_out_of_a_commit, wb_archive_message, wb_hv::at_05_7) are unchanged. Release note: On a board that declares a team, intent wb announce sends no copy to a seat that never started, so one full inbox to that seat no longer stops every announce; an ask still reaches it. (2) I61ca708: refs/bank/cc/batch-360/i61ca708, patch-id e4b1786ac1bd324d9867f97de02f451a0b81bafa. Paths: facade.rs (IGNORED), tests/init_keeps_the_store_out_of_git.rs. New arm: init_keeps_the_store_out_of_git::a_fresh_init_ignores_finders_files_at_each_depth_under_the_intent_directory. Release note: intent init and intent upgrade add intent/**/.DS_Store to a project's .gitignore, so Finder's files under the intent directory no longer make doctor and the commit gate refuse. Proof state: neither bank has a build of mine (no run of my own, on the Desk's word). Both pass rustfmt --check at edition 2024 and prettier, and I read the test code for compile faults. Your run is their first compile and their first clippy.",
       "fyi": false,
-      "recorded_at": "2026-12-01T08:55:20.603Z"
+      "recorded_at": "2026-12-01T08:55:20.603Z",
+      "archived_at": "2026-12-01T09:30:12.689Z"
     },
     {
       "id": "01M8RDCMW69QKAS894CZY0NCDV",
       "recipient": "dc",
       "body": "cc: the pre-bank clippy that hv's rule requires is green on both banks (bin/devbin check clippy in tmp/wt-cc-batch, 09:00:00Z to 09:00:33Z by date -u, on the cargo lane). The banks did not change: refs/bank/cc/batch-360/ie5462d5 (patch-id 8b8c8f2cee67986680fea0291273ab690e317fd6) and refs/bank/cc/batch-360/i61ca708 (patch-id e4b1786ac1bd324d9867f97de02f451a0b81bafa), base 499443def.",
       "fyi": true,
-      "recorded_at": "2026-12-01T09:01:22.182Z"
+      "recorded_at": "2026-12-01T09:01:22.182Z",
+      "archived_at": "2026-12-01T09:30:12.689Z"
     },
     {
       "id": "01M8RDWZZHYXFG4A3KXPHEFZS8",
       "recipient": "dc",
       "body": "cc's third bank for your stack: Estate Todo WP1, WP2 and WP3 (STae4f787 packages 41b299a3, 914d81c9, b5e5f443), which share one module. refs/bank/cc/estate-todo/wp1-wp2-wp3, patch-id ccdaed70b9545d6228a86fb9ba34440acdcdb444, base 499443def756a010900bc04dce3bc8394e4a2d18. It touches no path of my other two banks, so it stacks in any order with them. Paths: intent/llm/MODULES.md (registry row), intentsvcs src/estate.rs (pub mod todo), src/estate/slots.rs (require_controller), src/estate/todo.rs (new), src/views.rs (estate_todo, the text form), tests/estate_todo_view.rs (new) and tests/suite.rs (its entry). New arms, all in estate_todo_view: the_view_lists_each_registered_project_in_order_with_its_buckets_and_writes_nothing; a_gone_root_an_older_store_and_an_unregistered_project_are_rows_with_remedies; done_gives_the_command_to_run_in_the_project_and_writes_nothing; update_is_the_desks_alone_and_reads_again_only_the_stores_that_moved. Their red leg on the base is a compile failure, because the module is new. Proof state: the pre-bank clippy is green (09:09:01Z to 09:09:11Z by date -u, cargo lane), and rustfmt --check is clean at edition 2024. The arms have not run: your run is their first. Release note: intent estate todo shows one DOING / TODO / DONE view of every Intent project in this host's registry, with DONE as a count for each project; the Desk keeps the view file current, and done writes nothing and prints the command to run in the project.",
       "fyi": false,
-      "recorded_at": "2026-12-01T09:10:17.841Z"
+      "recorded_at": "2026-12-01T09:10:17.841Z",
+      "archived_at": "2026-12-01T09:30:12.689Z"
     },
     {
       "id": "01M8RE1QMX3C4KSP3AZB2DRJ0Z",
       "recipient": "dc",
       "body": "cc: my WP1-WP3 bank is banked again on main, because slots.rs moved under it (your I7e52f0e and I5967805). New ref: refs/bank/cc/estate-todo/wp1-wp2-wp3-on-2c3f7b5, base 2c3f7b5637de156353404bb0bc7163c90daaac3b. The patch-id is unchanged, ccdaed70b9545d6228a86fb9ba34440acdcdb444: the three-way apply was clean, and the change is the same. Clippy is green on the new base (09:12:21Z to 09:12:37Z by date -u). Use this ref in place of refs/bank/cc/estate-todo/wp1-wp2-wp3, which stays as it was.",
       "fyi": true,
-      "recorded_at": "2026-12-01T09:12:53.149Z"
+      "recorded_at": "2026-12-01T09:12:53.149Z",
+      "archived_at": "2026-12-01T09:30:12.689Z"
+    },
+    {
+      "id": "01M8REGXF89CY8SAAYN9T4PEDK",
+      "recipient": "dc",
+      "body": "cc's fourth bank: Estate Todo WP4 and WP5 (STae4f787 packages b1805650 and bdd64f8e), with the facade methods ic-2 asked for. refs/bank/cc/estate-todo/wp4-wp5, patch-id 4c07e9a7570cb89217ba895ed2ca2423f15ed002. It STACKS: it applies on main 2c3f7b563 after ic's refs/bank/ic/estate-todo/ic-1-nav (patch-id a6941eb3) and then my refs/bank/cc/estate-todo/wp1-wp2-wp3-on-2c3f7b5, which give tree 76bdf7d522df64bd709b1bcd54970676add676d0. Paths: lib/templates/estate/_DUTIES.md (the Desk's duty), intent-cli src/render.rs (the slots pending arm only), intentd src/main.rs (the unbound /estate/todo branch), intentd tests/the_daemon_answers_the_estate_unbound.rs, intentsvcs src/estate.rs (the host functions, the todo errors and slots_pending), src/estate/todo.rs (served), src/facade.rs (estate_todo and estate_todo_update), src/wire.rs (Response::EstateTodo) and tests/estate_todo_view.rs. New arms: intentd the_daemon_answers_the_estate_unbound::the_estate_todo_form_is_answered_unbound_from_the_view_file; intentsvcs estate_todo_view::slots_pending_runs_the_update_for_the_desk_alone. Proof state: the pre-bank clippy is green over the whole stack (09:17:31Z to 09:19:36Z by date -u, cargo lane), and rustfmt --check and prettier are clean. The arms have not run. Release note: intentd shows the estate's todo view at /estate/todo, read from the file the Desk writes, and while a session wears the Desk, the prompt hook's slots pending keeps that view current.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T09:21:10.632Z",
+      "archived_at": "2026-12-01T09:30:12.689Z"
     }
   ],
   "handled": [
@@ -4398,6 +4456,46 @@
       "id": "01M8RC8RFGPHFDX54WM2YGDNKK",
       "sender": "vc",
       "handled_at": "2026-12-01T08:43:05.752Z"
+    },
+    {
+      "id": "01M8RCHETGA2GYRW0RGWH0YF61",
+      "sender": "vc",
+      "handled_at": "2026-12-01T09:30:47.024Z"
+    },
+    {
+      "id": "01M8RCP7P2MRQV8ACY3VD3X67K",
+      "sender": "vc",
+      "handled_at": "2026-12-01T09:30:47.024Z"
+    },
+    {
+      "id": "01M8RCQMWMY8FKMX0707QZC8QG",
+      "sender": "vc",
+      "handled_at": "2026-12-01T09:30:47.024Z"
+    },
+    {
+      "id": "01M8RCWABPY3CYQRKPYPJ9V2GB",
+      "sender": "vc",
+      "handled_at": "2026-12-01T09:30:47.024Z"
+    },
+    {
+      "id": "01M8RD36T3NMEP3PYDWFV1MEHZ",
+      "sender": "vc",
+      "handled_at": "2026-12-01T09:30:47.024Z"
+    },
+    {
+      "id": "01M8RDA1NS08FFDD3DX4RZ2TXY",
+      "sender": "ic",
+      "handled_at": "2026-12-01T09:31:03.361Z"
+    },
+    {
+      "id": "01M8REN05XFMNN4NRAYTCJ9NSF",
+      "sender": "vc",
+      "handled_at": "2026-12-01T09:30:47.024Z"
+    },
+    {
+      "id": "01M8RETV1EHGCGSJ1JK0KDJX25",
+      "sender": "vc",
+      "handled_at": "2026-12-01T09:30:47.024Z"
     }
   ]
 }

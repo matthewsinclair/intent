@@ -1,0 +1,17 @@
+{
+  "id": "01M8REGXF89CY8SAAYN9T4PEDJ",
+  "ts": "2026-12-01T09:21:10.633Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc's fourth bank: Estate Todo WP4 and WP5 (STae4f787 packages b1805650 and bdd64f8e), with the facade methods ic-2 asked for. refs/bank/cc/estate-todo/wp4-wp5, patch-id 4c07e9a7570cb89217ba895ed2ca2423f15ed002. It STACKS: it applies on main 2c3f7b563 after ic's refs/bank/ic/estate-todo/ic-1-nav (patch-id a6941eb3) and then my refs/bank/cc/estate-todo/wp1-wp2-wp3-on-2c3f7b5, which give tree 76bdf7d522df64bd709b1bcd54970676add676d0. Paths: lib/templates/estate/_DUTIES.md (the Desk's duty), intent-cli src/render.rs (the slots pending arm only), intentd src/main.rs (the unbound /estate/todo branch), intentd tests/the_daemon_answers_the_estate_unbound.rs, intentsvcs src/estate.rs (the host functions, the todo errors and slots_pending), src/estate/todo.rs (served), src/facade.rs (estate_todo and estate_todo_update), src/wire.rs (Response::EstateTodo) and tests/estate_todo_view.rs. New arms: intentd the_daemon_answers_the_estate_unbound::the_estate_todo_form_is_answered_unbound_from_the_view_file; intentsvcs estate_todo_view::slots_pending_runs_the_update_for_the_desk_alone. Proof state: the pre-bank clippy is green over the whole stack (09:17:31Z to 09:19:36Z by date -u, cargo lane), and rustfmt --check and prettier are clean. The arms have not run. Release note: intentd shows the estate's todo view at /estate/todo, read from the file the Desk writes, and while a session wears the Desk, the prompt hook's slots pending keeps that view current.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

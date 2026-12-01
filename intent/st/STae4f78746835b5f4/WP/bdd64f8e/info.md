@@ -2,7 +2,7 @@
 wp_id: WP-bdd6
 title: The Desk keeps the estate's todo view current: its duty, and the update in slots pending
 scope: S
-status: Not Started
+status: WIP
 ---
 
 # WP-bdd6: The Desk keeps the estate's todo view current: its duty, and the update in slots pending

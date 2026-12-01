@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 0d11cff2-2b4f-4633-ba55-5075b75ef114
-heartbeat_at: 2026-12-01 08:32Z
+heartbeat_at: 2026-12-01 09:31Z
 status: active
-focus: "2026-11-27 09:27Z by date -u: DOING: send vc the close-out reply, then release and shut down. TODO: none."
+focus: "2026-12-01 09:31Z by date -u: DOING: Estate Todo WP4-WP5 v2 waits on its pre-bank clippy. TODO: I841398a, Iaa9b4ee, ST3024059, STb142f54."
 claims: []
 ---
 
@@ -13,15 +13,17 @@ claims: []
 
 ## DOING
 
-- The release batch, built in tmp/wt-cc-batch and banked one unit at a time for dc's stack: I841398a with stale attachment records (hv decision 124), I61ca708, Ie5462d5 option 1, the /in-finish push-state finding, ST3024059 and STb142f54.
+- Estate Todo WP4-WP5 v2 is banked at refs/bank/cc/estate-todo/wp4-wp5-v2; its pre-bank clippy waits on the Desk (ask 01M8REQ1MJV4037FJZGADV9QXN).
 
 ## TODO
 
-_(none)_
+- I841398a: build doctor's half-staged and staged-drift findings, then bank them.
+- Iaa9b4ee: change /in-finish step 3 so no push or MR state is written, then bank it.
+- ST3024059 and STb142f54: start each, fix it and bank it.
 
 ## Holds
 
-- Estate Todo code (cc WP1 to WP5) waits until hv approves the Phase 0 designs that vc puts to hv.
+_(none)_
 
 ## Watch-outs
 
