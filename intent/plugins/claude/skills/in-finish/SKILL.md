@@ -47,7 +47,7 @@ Finished work already has homes that outlive the session and cannot rot -- the c
 
 The test before you write a line here: **would this line still be true if the work were abandoned tomorrow?** DOING and TODO survive that question. _What was accomplished_ does not -- it is a claim about the past, and `wip.md` is not a log.
 
-**Write a branch's push or merge request (MR) state only from a check you ran in this turn**, eg `git status -sb`, `git ls-remote`, or the forge's CLI (`gh pr view`, `glab mr view`). If you did not run one, leave the push or MR state out of `wip.md`. A state from memory or from an earlier turn can be wrong when you write it.
+**Write no push or merge request (MR) state into `wip.md`.** The remote answers whether a branch is pushed and whether its MR exists, when that question is asked. The next session reads a state written here as fact, after it can have changed. The one exception is a TODO to push a branch or to open its MR. Write it only when a check in this turn that reads the remote shows that the step is not done: `git fetch` and then `git status -sb` for the push, and the forge's CLI (`gh pr view`, `glab mr view`) for the MR. `git status -sb` alone does not read the remote: it compares the branch with the remote-tracking ref of the last fetch.
 
 ### 4. Update restart context, where the project keeps one
 
@@ -57,7 +57,7 @@ Where the project keeps an `intent/restart.md`, update it with:
 - Any decisions made or deferred
 - Pointers to relevant files and STs
 
-The rule in step 3 for a branch's push or MR state applies here too, for `restart.md`.
+The rule in step 3 on push and MR state applies to `restart.md` too.
 
 A `.claude/restart.md`, where the project keeps one, is the ENTRY POINT and holds NO STATE: it says where to start and points at the files above. Leave it alone unless the entry procedure itself changed. One fact in two of these files gets two values, so if you find yourself writing a supersedes banner, delete what it supersedes instead.
 
