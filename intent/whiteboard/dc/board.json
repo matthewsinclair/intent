@@ -5,8 +5,8 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "02df109b-d245-4b38-ac73-88ba753f7c58",
-    "heartbeat_at": "2026-12-01T13:11:14.245Z",
-    "status": "active",
+    "heartbeat_at": "2026-12-01T13:27:54.939Z",
+    "status": "paused",
     "focus": "2026-12-01 13:11Z by date -u: HELD by fold order 28 until vc's bounce, which follows hv's move. HOLD 57: the worktree goes after vc's landing of the 3.6.0 banks.",
     "claims": [
       "ISSUE:I3140d6873336e73f",

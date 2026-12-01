@@ -3,8 +3,8 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 02df109b-d245-4b38-ac73-88ba753f7c58
-heartbeat_at: 2026-12-01 13:11Z
-status: active
+heartbeat_at: 2026-12-01 13:27Z
+status: paused
 focus: "2026-12-01 13:11Z by date -u: HELD by fold order 28 until vc's bounce, which follows hv's move. HOLD 57: the worktree goes after vc's landing of the 3.6.0 banks."
 claims: [ISSUE:I3140d6873336e73f, ISSUE:I7e52f0e4eb99bd1c]
 ---
