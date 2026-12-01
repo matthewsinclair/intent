@@ -447,7 +447,7 @@
                 "--keep"
               ],
               "type": "bool",
-              "help": "Close the thread but leave its entry in .intentfiles, so its files stay on disk",
+              "help": "Close the thread but keep it realised, so its files stay on disk",
               "disposition": "keep",
               "disposition_basis": "**hv, 2026-08-19 (`d2b63bc3`, corrected at `8f9ba24a`): `.intentfiles` is DURABLE STATE -- the record of which database artefacts also have a realised form on disk.** Realisation is driven from it; COMMANDS CHANGE IT; `organize` realises it. **_Authored_ was vc's word and hv corrected it: it reads as _never touched by an intent command_, and the opposite is the design.** What changed from the two-region model is only that NOTHING RECOMPUTES the file -- no derivation from status overwrites what is there, which is why the protected region became unnecessary: **a write is a change to state, never a regeneration of it.** `organize` reads the list, writes what is listed and absent, removes what is present and unlisted. These verbs are the manual override over that list. **`st done` now REMOVES the entry, and this opts out. THE OPT-OUT POLARITY IS DEFENSIBLE HERE AND WOULD NOT BE ON `organize`, WHICH IS THE COMPARISON THAT HAD TO BE MADE.** ic ruled `organize` previews by default because safety-by-opt-in fails the operator who does not know to ask. That argument does not carry here for one reason: **the data-loss case is closed by a CONSTRAINT rather than by the operator remembering a flag.** AC requires `st done` to run the unsynced-attachment check first and REFUSE BY NAME when the artefact holds on-disk bytes the store has never seen (`Facade::sync_uncommitted`, cc's AC-03.5). A check is a claim about a reachable state; that refusal removes the state. What `--keep` opts out of is the removal of REPRODUCIBLE files, which the store can rewrite -- so the flag governs convenience, not loss."
             },
@@ -508,7 +508,7 @@
                 "--keep"
               ],
               "type": "bool",
-              "help": "Cancel the thread but leave its entry in .intentfiles, so its files stay on disk",
+              "help": "Cancel the thread but keep it realised, so its files stay on disk",
               "disposition": "keep",
               "disposition_basis": "**hv RULED THE ASYMMETRY OUT, 2026-08-20, ON ic's QUESTION.** AC-05.2 named `st done --keep` and said nothing about `st cancel`, so the surface shipped with the opt-out on one closing verb and not the other. ic asked whether that was deliberate and guessed it was -- reasoning that cancelling is the stronger statement and an operator is less likely to want the files. **hv ruled the opposite: the asymmetry is not wanted.** The guess was worth recording because it was plausible and wrong: **`--keep` is not about how sure you are that the work is over, it is about whether you still need to READ the files** -- and a cancelled thread is at least as likely to be one you are still mining for what it decided. `st done` and `st cancel` both REMOVE the entry, so both need the same override, and a flag on one of two identical acts is a surface that has to be memorised rather than understood. **Same flag, same word, same meaning: suppress this op's declared edit to the list, and never the close itself.**"
             },
@@ -692,7 +692,7 @@
         },
         {
           "path": "st hydrate",
-          "help": "Add a steel thread to .intentfiles and write its files",
+          "help": "Set a steel thread realised on its record and write its files",
           "args": [
             {
               "name": "id",
@@ -726,7 +726,7 @@
         },
         {
           "path": "st dehydrate",
-          "help": "Remove a steel thread from .intentfiles and delete its files",
+          "help": "Set a steel thread not realised on its record and delete its files",
           "args": [
             {
               "name": "id",
@@ -2891,7 +2891,7 @@
         },
         {
           "path": "issues hydrate",
-          "help": "Add an issue to .intentfiles and write its files",
+          "help": "Set an issue realised on its record and write its files",
           "args": [
             {
               "name": "id",
@@ -2916,7 +2916,7 @@
         },
         {
           "path": "issues dehydrate",
-          "help": "Remove an issue from .intentfiles and delete its files",
+          "help": "Set an issue not realised on its record and delete its files",
           "args": [
             {
               "name": "id",
@@ -5675,7 +5675,7 @@
         {
           "path": "wb claim",
           "help": "Add a steel thread, work package or issue to the acting node's claims",
-          "when_to_use": "USE IT to say which work this node has the pen on, so a peer reading the board at pickup can see the lane before starting something that collides. DO NOT USE IT for free text: a claim names something the board can point at, so it takes `ST0000`, `ST0000/01` or `ISSUE:0000`, or a git-style id whole, eg `ST3f9a2c1d4e5f6a7b`, `ST3f9a2c1d4e5f6a7b/c2e41a0b` or `ISSUE:I3f9a2c1d4e5f6a7b`, and refuses anything else. The issue form is the one `organize --default` writes into `intent/.intentfiles`, so issue work can be claimed like a thread. It is idempotent and reports what MOVED, so re-asserting your own lane at pickup is the normal case rather than an error. On a board that declares a team, writing as the human seat is taken only from the mediator's session or from a shell with no session.",
+          "when_to_use": "USE IT to say which work this node has the pen on, so a peer reading the board at pickup can see the lane before starting something that collides. DO NOT USE IT for free text: a claim names something the board can point at, so it takes `ST0000`, `ST0000/01` or `ISSUE:0000`, or a git-style id whole, eg `ST3f9a2c1d4e5f6a7b`, `ST3f9a2c1d4e5f6a7b/c2e41a0b` or `ISSUE:I3f9a2c1d4e5f6a7b`, and refuses anything else. The `ISSUE:` prefix says that the id names an issue, so issue work can be claimed like a thread. It is idempotent and reports what MOVED, so re-asserting your own lane at pickup is the normal case rather than an error. On a board that declares a team, writing as the human seat is taken only from the mediator's session or from a shell with no session.",
           "args": [{ "name": "id", "type": "claim-address", "arity": "1", "help": "What to claim: a thread as `ST0000` or `ST3f9a2c1d4e5f6a7b`, a work package as `ST0000/01` or `ST3f9a2c1d4e5f6a7b/c2e41a0b`, or an issue as `ISSUE:0000` or `ISSUE:I3f9a2c1d4e5f6a7b`" }],
           "basis": "ST0056/WP/14 info.md -- the inherited design ST0069 WP-14 builds. The `intent wb` family covers the `/in-whiteboard` verbs, `claim` among them; there is no v2 antecedent.",
           "owner_wp": "WP-14",
@@ -7027,7 +7027,7 @@
     },
     {
       "path": "organize",
-      "help": "Reconcile the tree with .intentfiles: realise what is declared, remove what is not (previews unless --apply)",
+      "help": "Reconcile the tree with what each record declares realised: realise what is declared, remove what is not (previews unless --apply)",
       "args": [],
       "flags": [
         {
@@ -7056,7 +7056,7 @@
             "--default"
           ],
           "type": "bool",
-          "help": "Write .intentfiles from status when it is absent: one STEELTHREAD line per WIP thread and one ISSUE line per open issue",
+          "help": "Report what each record declares realised, and change nothing. With --force, reset it from status: each WIP thread and each open issue realised",
           "disposition": "keep",
           "disposition_basis": "**hv, 2026-08-26, first-hand: `--default` never removes a file -- _\"Correct. Unless it is used with --force, which does remove files, after a confirm.\"_** ST0057 AC-11.1 through AC-11.4 are this flag's contract, and ST0057 WP-11 owns it. **IT EXISTS BECAUSE ABSENT IS NOT EMPTY.** An absent `.intentfiles` means nobody has said, so everything is realised; an empty one declares that NOTHING is, and `organize --apply` against that would remove the estate. So the file must never come into existence as a side effect, and the operator needs one spelling that writes the declaration a project should have: one `STEELTHREAD:<ID>` line per WIP thread and one `ISSUE:<nnnn>` line per OPEN issue. **THIS ROW SAID `per thread that is not Completed and not Cancelled` UNTIL 2026-09-12, WHICH IS THE DEFINITION BY EXCLUSION hv REJECTED IN AS MANY WORDS ON THE DATE THIS BASIS CARRIES.** _\"Now it has NOT STARTED STs!??!\"_ and _\"It should ONLY HAVE WIP STs!!!!!\"_, hv 2026-08-26 on a 57-thread realised set. Stated by exclusion the rule reads careful and is really a list of what to leave out, so every status nobody thought about -- Triage, NotStarted, Hold -- was swept IN by default; stated positively it cannot acquire members by accident. The code was corrected that day and the register was not, so the surface has carried the rejected rule as the flag's contract ever since. **AND `WIP` FOR THREADS BESIDE `OPEN` FOR ISSUES IS NOT AN INCONSISTENCY TO TIDY:** each entity's own status vocabulary defines it. A thread has a rich set of which `Wip` is the part somebody is working on; an issue has exactly Open and Closed, so every open issue is being worked on by definition. Forcing one word across both vocabularies would either sweep the Triage threads back in or drop open issues for a symmetry issues do not have. **THE SAME FUNCTION SERVES `init`, THE MIGRATION AND `upgrade` (AC-11.3), which is a criterion rather than a tidiness: callers deriving _the open set_ separately is a chance each to disagree about what open means, and the one that drifts is the one nobody runs.** `intentfiles::default_declaration` is that function. **Bare `--default` is NON-DESTRUCTIVE in every case**: absent, it writes; present, it changes not one byte, reports how many lines it declares, and names `--force`.",
           "exposed_on_mcp": false,
@@ -7067,7 +7067,7 @@
             "--force"
           ],
           "type": "bool",
-          "help": "With --default, regenerate an existing .intentfiles from status. Refuses without a tty; asks for confirmation on one",
+          "help": "With --default, reset each record's realisation from status (each WIP thread and each open issue realised), then apply it. Refuses without a tty; asks for confirmation on one",
           "disposition": "keep",
           "disposition_basis": "**ST0057 AC-11.2, and the tty is the mechanism rather than a courtesy: `--force` without a tty writes nothing and exits non-zero; `--force` answered `y` on a tty regenerates the file from status.** Ratified before hv's 2026-08-26 ruling and unchanged by it -- hv's _after a confirm_ lands on this row exactly. **THERE IS NO `--yes` AND NO ENVIRONMENT OVERRIDE, DELIBERATELY.** A flag-driven force without a tty WRITES, which would make AC-11.2 unmeasurable: the criterion's whole content is that the absence of a human IS the refusal, so an escape hatch does not weaken the gate a little, it removes the only thing the gate measures. **The consequence is accepted and named: no tool-driven caller can run the destructive arm** -- not the migration, not `upgrade`, not a fleet sweep. Those callers want bare `--default`, which writes a declaration and removes nothing, so nothing legitimate is blocked. **Precedent rather than invention: `int build release` already reads its confirmation from `/dev/tty`, and this estate never passes `--no-confirm` from a tool session.** With `--default` this is the destructive arm and the only one (AC-11.6).",
           "exposed_on_mcp": false,
