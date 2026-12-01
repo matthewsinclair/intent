@@ -1352,6 +1352,14 @@
       "state": "live",
       "recorded_at": "2026-12-01T16:18:17.915Z",
       "edited_at": "2026-12-01T16:19:26.702Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 134,
+      "text": "(hv, 2026-12-01, first-hand in vc's question dialog, answered by 16:29Z on vc's date -u; the question and options vc's wording, the choice hv's and the recommended option) CUT 3.6.1 NOW. It carries cc's I2b4e015 (intentd's census deleted the estate todo view, so /estate/todo did not work in 3.6.0) and ic's Iac7d74e (hide a project on /estate/todo, hv decision 133). The path is 3.6.0's: dc's final booking of the stack (gate all, build all, test shell), vc's landing, step 2, the dry run, READY, and hv's keystroke. Page changes ready before the booking ride too. After the cut, Intent pushes only to local and upstream and tells zeop-sc (hv decision 132).",
+      "state": "live",
+      "recorded_at": "2026-12-01T16:29:30.647Z"
     }
   ],
   "sent": [],
