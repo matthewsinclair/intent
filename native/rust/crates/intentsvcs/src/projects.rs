@@ -392,13 +392,30 @@ pub fn find(from: &Path, depth: usize) -> (Vec<PathBuf>, Vec<String>) {
   (found, unreadable)
 }
 
-/// What [`discover`] did with each project it found.
+/// What [`discover`] did with each project it found, and with each registered
+/// root under its directory that holds no project now.
 #[derive(Debug, Default, PartialEq, Eq)]
 pub struct Discovered {
   pub registered: Vec<PathBuf>,
   pub already: Vec<PathBuf>,
   pub refused: Vec<(PathBuf, Refusal)>,
   pub unreadable: Vec<String>,
+  /// Each registered root under the directory that holds no Intent project
+  /// now, taken out of the registry (issue I542bd9c, hv decision 126).
+  pub unregistered: Vec<PathBuf>,
+}
+
+/// Whether `root` holds no Intent project now: the root is gone, or it holds
+/// no `intent/.config/config.json` file, the finder's own test (issue
+/// I542bd9c). **A READ THAT FAILS FOR ANY OTHER REASON IS NO PROOF**, eg a
+/// directory this user cannot read, so it is that read's own error, and the
+/// caller keeps the root and says why.
+pub(crate) fn holds_no_project(root: &Path) -> Result<bool, std::io::Error> {
+  match std::fs::metadata(Project::config_path(root)) {
+    Ok(meta) => Ok(!meta.is_file()),
+    Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(true),
+    Err(e) => Err(e),
+  }
 }
 
 /// Find the projects under `from`, and add the compatible ones to the registry
@@ -406,8 +423,16 @@ pub struct Discovered {
 ///
 /// **IT MIGRATES AND REPAIRS NOTHING.** A project that cannot be registered is
 /// named with the reason, and fixing it is the operator's act.
+///
+/// **AND IT UNREGISTERS EACH REGISTERED ROOT UNDER `from` THAT HOLDS NO
+/// INTENT PROJECT NOW** (issue I542bd9c, hv decision 126), by
+/// `holds_no_project`. Only roots under `from` are judged, at any depth, so a
+/// run over one directory never drops a root elsewhere. A root whose config
+/// does not parse holds a project, which is refused above and stays
+/// registered, and so does a root that could not be read, which is said with
+/// the paths the walk could not read.
 pub fn discover(registry: &Path, from: &Path, depth: usize) -> Result<Discovered, ProjectsError> {
-  let (found, unreadable) = find(from, depth);
+  let (found, mut unreadable) = find(from, depth);
   let mut compatible = Vec::new();
   let mut refused = Vec::new();
   for root in found {
@@ -421,11 +446,28 @@ pub fn discover(registry: &Path, from: &Path, depth: usize) -> Result<Discovered
     .into_iter()
     .filter(|root| !registered.contains(root))
     .collect();
+  let mut dead = Vec::new();
+  for root in load(registry)?
+    .roots()
+    .into_iter()
+    .filter(|root| root.starts_with(from))
+  {
+    match holds_no_project(&root) {
+      Ok(true) => dead.push(root),
+      Ok(false) => {}
+      Err(why) => unreadable.push(format!(
+        "{}: registered, and whether a project is there could not be read, so it stays: {why}",
+        root.display()
+      )),
+    }
+  }
+  let unregistered = remove(registry, &dead)?;
   Ok(Discovered {
     registered,
     already,
     refused,
     unreadable,
+    unregistered,
   })
 }
 
@@ -661,5 +703,45 @@ mod tests {
     let again = discover(&registry, &from, 4).expect("again");
     assert!(again.registered.is_empty());
     assert_eq!(again.already, [from.join("current")]);
+  }
+
+  /// Issue I542bd9c (hv decision 126): discover removes each registered root
+  /// under its directory that holds no Intent project now, a gone root and one
+  /// with no config alike. A live root, and a dead root outside its directory,
+  /// stay. Driven in the estate view's remedy form, over the dead roots'
+  /// parent at depth 0, which therefore registers no project under it.
+  #[test]
+  fn discover_removes_a_dead_root_under_its_directory_and_no_other() {
+    let dir = tempfile::tempdir().expect("tempdir");
+    let base = dir.path().canonicalize().expect("canonical");
+    let from = base.join("work");
+    let live = from.join("live");
+    let unlisted = from.join("unlisted");
+    let gone = from.join("gone");
+    let emptied = from.join("emptied");
+    let elsewhere = base.join("elsewhere/gone");
+    project(&live, "3.0.2");
+    project(&unlisted, "3.0.2");
+    std::fs::create_dir_all(&emptied).expect("a directory with no config");
+    let registry = base.join("config/projects.json");
+    add(
+      &registry,
+      &[
+        live.clone(),
+        gone.clone(),
+        emptied.clone(),
+        elsewhere.clone(),
+      ],
+      AddedBy::Explore,
+    )
+    .expect("register four roots");
+
+    let found = discover(&registry, &from, 0).expect("discover");
+    assert_eq!(found.unregistered, [gone, emptied]);
+    assert!(
+      found.registered.is_empty(),
+      "a walk at depth 0 registered a project under its directory: {found:?}"
+    );
+    assert_eq!(load(&registry).expect("load").roots(), [live, elsewhere]);
   }
 }

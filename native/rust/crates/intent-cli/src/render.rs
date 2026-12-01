@@ -6321,11 +6321,22 @@ fn discover(m: &ArgMatches) -> Result<(), Failure> {
   for path in &found.unreadable {
     eprintln!("warning: not searched: {path}");
   }
+  // Issue I542bd9c (hv decision 126), in ic's shape: each registered root under
+  // the directory that holds no Intent project now. `unregistered:`, never
+  // `removed:`, which names a file a verb took off disk, and the reason is
+  // said once, in the done line.
+  for root in &found.unregistered {
+    println!("unregistered: {}", root.display());
+  }
+  if !found.registered.is_empty() || !found.unregistered.is_empty() {
+    println!("wrote: {}", registry.display());
+  }
   println!(
-    "done: {} registered, {} already registered, {} not registered, in {}",
+    "done: {} registered, {} already registered, {} not registered, {} unregistered because no Intent project is there now, in {}",
     found.registered.len(),
     found.already.len(),
     found.refused.len(),
+    found.unregistered.len(),
     registry.display()
   );
   Ok(())
