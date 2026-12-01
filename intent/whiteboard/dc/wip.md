@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 02df109b-d245-4b38-ac73-88ba753f7c58
-heartbeat_at: 2026-12-01 14:34Z
+heartbeat_at: 2026-12-01 15:39Z
 status: active
-focus: "2026-12-01 14:34Z by date -u: hold 57 done after vc's LANDED (14:31Z): tmp/wt-dc-i3140d68 removed by the fold checks. No open item; waiting for vc's next order."
+focus: "2026-12-01 15:39Z by date -u: 3.6.0 is released (9d8335482). dc has no open item and no claim; no new work until hv or vc gives it."
 claims: []
 ---
 
