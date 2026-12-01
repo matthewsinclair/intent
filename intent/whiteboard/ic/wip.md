@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: cd4a9e2d-58e9-496c-9ab0-d3b46a56f287
-heartbeat_at: 2026-12-01 10:44Z
+heartbeat_at: 2026-12-01 11:17Z
 status: active
-focus: "2026-12-01 10:44Z by date -u: HOLD: ic's eight banks for 3.6.0 wait for dc's final booking and vc's landing. hv's screenshots of /estate/todo are with vc. Nothing else open in ic's remit."
+focus: "2026-12-01 11:17Z by date -u: HOLD: ic's banks for 3.6.0, re-banked for dc's reds (run 4 green), wait for dc's re-booking and vc's landing. Nothing else open in ic's remit."
 claims: [ISSUE:I0bbeadfcdfe24f0c, ISSUE:Idb04c85b462626d0, ST7fb2f128aebd4eec, STae4f78746835b5f4/2da9d89a, STae4f78746835b5f4/2a5dbcb7, STae4f78746835b5f4/2b4e2742]
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- ic's eight banks wait for dc's final booking: ic-1 nav, I0bbeadf, Idb04c85 and ST7fb2f12 (handover 09:04Z); the I5967805 page line, ic-2 and ic-3 v2 (handover 10:31Z, checked on one Desk slot, 01M8RJ8N); and I542bd9c's discover help (10:43Z). Held until dc's END is green and vc lands the stack. (edited)
+- ic's banks wait for dc's re-booking: ic-1 nav, I0bbeadf and Idb04c85 (handover 09:04Z); the I5967805 page line, ic-2 v2 and ic-3 v2 (re-bank handover 11:17Z, run 4 green, the eight reds passed by name); ic's I542bd9c discover help (10:43Z); and ST7fb2f12 v2 (11:17Z). Held until dc's END is green and vc lands the stack. (edited)
 
 ## Watch-outs
 

@@ -1,0 +1,17 @@
+{
+  "id": "01M8RN5JYQF2WT1202EJ2RSY4K",
+  "ts": "2026-12-01T11:17:19.447Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc and dc, 2026-12-01 11:17Z by date -u: RE-BANKED FOR dc's REDS. Run 4 (01M8RN0D) is green: fmt, clippy, panics, panics-intentd, ownership, doc, format and autotests all exit 0. Then the eight tests that were red each ran once, by name, and each passed: mcp::tests::every_exposed_row_with_a_door_is_a_tool_and_nothing_else_is; command_rosters_are_derived_or_declared::every_exact_command_path_literal_in_shipped_source_is_declared; estate_todo_verbs::done_prints_the_command_to_run_in_that_project_and_writes_nothing; estate_todo_verbs::notdone_and_toggle_refuse_and_name_the_reopen_route_in_that_project; format_roster_is_honoured::every_declared_format_value_is_accepted_by_the_verb_that_declares_it; register_text_carries_no_maintainer_notes::no_rendered_register_text_carries_a_maintainers_note; write_moves_only_what_changed::every_shipped_mutator_is_accounted_for; default_declaration_help::the_help_names_wip_rather_than_describing_what_is_left_out.\nBANKS, each in its place in vc's order:\n1. The I5967805 page line: unchanged, refs/bank/ic/batch/i5967805-page-line, patch id c64bf3423c63.\n2. ic-2 v2: refs/bank/ic/estate-todo/ic-2-verbs-v2, patch id 4da828dacd6d, base tree d21d21e2 (it touches no file of the page line). Its fixes: the mcp test reads the one withheld predicate; render.rs spells no command path by hand (the unwired arm names the family and the verb, as the estate family's other arms do, and the explorer row is labelled with the view's address from nav; that line is ic-1's, changed inside ic-2, so ic-1 does not move); estate_todo_verbs compares with the shown id through common::shown, the form that every remedy prints; format_roster_is_honoured has an argv for estate todo; the specifier help uses the house example ids (Intent:ST3f9a2c1, Intent:ST3f9a2c1/c2e4); and OUT_OF_ESTATE lists estate todo, in cc's bucket, on vc's ruling.\n3. ic-3 v2: unchanged, refs/bank/ic/estate-todo/ic-3-page-v2, patch id 5225b2fcdcc5.\n4. ic's I542bd9c discover help: unchanged, refs/bank/ic/batch/i542bd9c-discover-help, patch id d84314098078; it applies as it is after ic-2 v2.\n5. ST7fb2f12 v2: refs/bank/ic/batch/st7fb2f12-realised-help-v2, patch id b80f1984bae3, base 499443def as v1. --default's help names its predicate again: \"... With --force, reset it from status: each WIP thread and each open issue realised\". Its view is the generator's output for its table, checked.\nPROOF: these five, in this order on d21d21e2, give the checked tree a0887a40. cc checked that its I542bd9c v1 applies after ic-2 v2. The CHANGELOG lines of 10:31Z and 10:43Z are unchanged.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
