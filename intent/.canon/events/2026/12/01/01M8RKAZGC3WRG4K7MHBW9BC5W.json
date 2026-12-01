@@ -1,0 +1,15 @@
+{
+  "id": "01M8RKAZGC3WRG4K7MHBW9BC5W",
+  "ts": "2026-12-01T10:45:18.988Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-01, first-hand in vc's question dialog, answered by 10:45Z on vc's date -u; the questions and options vc's wording, each choice hv's and each the recommended option) THE REGISTRY AUDIT THAT hv DECISION 126 ASKED FOR. vc removed the three dead roots (42 entries to 39) and audited the rest against the disk. hv chose (1) to remove a scratch copy of a client initiative, which was the second registered project of its name, and (2) to register the 12 live Intent projects on disk that the registry missed: five client initiatives, five projects under prj (Apprvr, Arca/arca_catalog, Arca/arca_design, Arca/arca_example and Ficton/ficton-content), and sparks and writing/Longform/Books/Nonfic/leading-innovation. vc did both by 10:45Z, each registration by intent discover <path> --depth 0: the registry holds 50 roots, each a live Intent project. Left out by the audit: an archived copy under Arca/_archive, a project nested inside arca_catalog, and the upgrade backups, worktrees and scratch clones. On ic's screenshots of the estate todo page, hv said: \"they look _great_! Nice work ... let's push on and get this shipped.\""
+  }
+}

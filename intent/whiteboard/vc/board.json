@@ -3309,10 +3309,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 72,
-      "text": "The 3.6.0 batch, for dc's final booking; GO at 09:47Z. Banked and taken: dc's critic-followup/v1 (865b2726; I3140d68 and I7e52f0e close when it lands) and dc's I841398a gate test (refs/bank/dc/i841398a-gate-test/v1, d0917c208dc9, red on the base, green on cc's fix); ic's I0bbeadf (98c52111), Idb04c85 (0106ab2a), ST7fb2f12 (962e38d1) and the I5967805 page line (c64bf3423c63); cc's I841398a (refs/bank/cc/i841398a/v1, fee0f05bb74b), I7566fa7 (refs/bank/cc/i7566fa7/v1, d213f34d8585) and Iaa9b4ee (refs/bank/cc/iaa9b4ee/v1, e0be8484a0c1), each on d21d21e2 alone. STb142f54 has no code (route in d613a7a2, 67edef66f; AC-d613a7a2.2 waits for the sysadm seats' report of the clean, routed through devbin-vc). To come in cc's last run: I2adb5e5 (shape 1), ST3024059 v2 (its test carries AT-4c4e659b.1) and the clearer remedy. Then vc sends dc the stack's order. After the landing: intent agents sync for AGENTS.md, and vc tells laksa-vc that I7566fa7's hook is on main.",
+      "text": "The 3.6.0 batch, for dc's final booking; GO at 09:47Z. Banked and taken: dc's critic-followup/v1 (865b2726; I3140d68 and I7e52f0e close when it lands) and dc's I841398a gate test (refs/bank/dc/i841398a-gate-test/v1, d0917c208dc9); ic's I0bbeadf (98c52111), Idb04c85 (0106ab2a), ST7fb2f12 (962e38d1), the I5967805 page line (c64bf3423c63) and I542bd9c's discover help (refs/bank/ic/batch/i542bd9c-discover-help, d84314098078; output says unregistered: <root>); cc's I841398a (fee0f05bb74b), I7566fa7 (d213f34d8585), Iaa9b4ee (e0be8484a0c1), ST3024059 v2 (refs/bank/cc/st3024059/v2, 9c6189343a57), I2adb5e5 (refs/bank/cc/i2adb5e5/v1, 4cc24eb1814b) and the Estate Todo root remedy v1 (refs/bank/cc/estate-todo/root-remedy-v1, f635042fb507). To come: cc's I542bd9c (discover drops dead roots, hv decision 126) with root remedy v2 (intent discover <parent> --depth 0), in cc's run 5. Then vc sends dc the stack's order; dc regenerates the reference in its scratch commit (option a, 10:4xZ). STb142f54: no code; AC-d613a7a2.2 waits on the sysadm seats' clean, routed through devbin-vc. After the landing: intent agents sync and intent claude skills sync (in-finish, in-essentials), and vc tells laksa-vc that I7566fa7's hook is on main.",
       "state": "live",
       "recorded_at": "2026-12-01T08:31:43.499Z",
-      "edited_at": "2026-12-01T10:37:14.494Z"
+      "edited_at": "2026-12-01T10:45:55.925Z"
     },
     {
       "node": "vc",
@@ -7195,6 +7195,21 @@
       "id": "01M8RJTK07QZSSFWG47HNJTFVT",
       "sender": "dc",
       "handled_at": "2026-12-01T10:36:59.646Z"
+    },
+    {
+      "id": "01M8RJVGVRPQ2NE8DJTDV8S6BZ",
+      "sender": "ic",
+      "handled_at": "2026-12-01T10:45:42.654Z"
+    },
+    {
+      "id": "01M8RK0XEQK264EVVYWYRTE2WN",
+      "sender": "cc",
+      "handled_at": "2026-12-01T10:45:44.699Z"
+    },
+    {
+      "id": "01M8RK8HFRGRGJFSKJ0JWRHE3R",
+      "sender": "ic",
+      "handled_at": "2026-12-01T10:45:42.654Z"
     }
   ]
 }

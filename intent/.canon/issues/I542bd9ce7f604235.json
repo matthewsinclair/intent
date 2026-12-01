@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I542bd9ce7f604235",
+  "origin": "01M8RK1T11TAHHDZZK00RQJBR8",
+  "realised": true,
+  "slug": "intent-discover-never-removes-a-registered-root",
+  "title": "intent discover never removes a registered root whose project is gone, so the project registry only grows",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-12-01",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nThe project registry (`~/.config/intent/projects.json`) only grows. `intent discover <dir>` adds the Intent projects that it finds under `<dir>`, and nothing removes a registered root whose project has died or moved. No verb removes an entry, so the registry keeps a dead root until someone edits the file by hand.\n\n## What it costs\n\nEvery reader of the whole registry meets the dead roots. The estate's todo view (thread STae4f787) reads every registered root, so it shows each dead root as \"not read\". On 2026-12-01 hv asked why three dead projects were on the page: `prj/A3/a3-content` and `prj/Arca/arca_notionex` are gone, and `prj/Courses` has moved under `writing/`.\n\n## What fixes it\n\nhv decision 126 (2026-12-01): `intent discover <dir>` also removes each registered root under `<dir>` that no longer holds an Intent project, and it prints each root that it removes.\n\n1. \"No Intent project\" means that the root is absent, or that it holds no `intent/.config/config.json`.\n2. Only roots under `<dir>` are judged, so a run over one directory never removes a root elsewhere.\n3. Each removal prints on its own line with its root, and the registry write prints as the other verbs' writes do.\n\n## Where it came from\n\nhv, in Intent's validation seat's question dialog, on 2026-12-01, answered by 10:40Z by date -u, after the estate todo page showed three dead roots.\n"
+}

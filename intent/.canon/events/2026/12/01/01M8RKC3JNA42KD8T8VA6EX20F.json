@@ -1,0 +1,16 @@
+{
+  "id": "01M8RKC3JNA42KD8T8VA6EX20F",
+  "ts": "2026-12-01T10:45:55.925Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 72,
+    "text": "The 3.6.0 batch, for dc's final booking; GO at 09:47Z. Banked and taken: dc's critic-followup/v1 (865b2726; I3140d68 and I7e52f0e close when it lands) and dc's I841398a gate test (refs/bank/dc/i841398a-gate-test/v1, d0917c208dc9); ic's I0bbeadf (98c52111), Idb04c85 (0106ab2a), ST7fb2f12 (962e38d1), the I5967805 page line (c64bf3423c63) and I542bd9c's discover help (refs/bank/ic/batch/i542bd9c-discover-help, d84314098078; output says unregistered: <root>); cc's I841398a (fee0f05bb74b), I7566fa7 (d213f34d8585), Iaa9b4ee (e0be8484a0c1), ST3024059 v2 (refs/bank/cc/st3024059/v2, 9c6189343a57), I2adb5e5 (refs/bank/cc/i2adb5e5/v1, 4cc24eb1814b) and the Estate Todo root remedy v1 (refs/bank/cc/estate-todo/root-remedy-v1, f635042fb507). To come: cc's I542bd9c (discover drops dead roots, hv decision 126) with root remedy v2 (intent discover <parent> --depth 0), in cc's run 5. Then vc sends dc the stack's order; dc regenerates the reference in its scratch commit (option a, 10:4xZ). STb142f54: no code; AC-d613a7a2.2 waits on the sysadm seats' clean, routed through devbin-vc. After the landing: intent agents sync and intent claude skills sync (in-finish, in-essentials), and vc tells laksa-vc that I7566fa7's hook is on main."
+  }
+}

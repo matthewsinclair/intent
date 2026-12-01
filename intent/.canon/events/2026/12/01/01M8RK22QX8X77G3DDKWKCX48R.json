@@ -1,0 +1,15 @@
+{
+  "id": "01M8RK22QX8X77G3DDKWKCX48R",
+  "ts": "2026-12-01T10:40:27.389Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-01, first-hand in vc's question dialog, answered by 10:39Z on vc's date -u; the questions and options vc's wording, each choice hv's) THE PROJECT REGISTRY: THREE DEAD ROOTS GO, THE REGISTRY IS AUDITED FOR DRIFT, AND DISCOVER DROPS DEAD ROOTS IN 3.6.0. hv, on the estate todo page's 'not read' rows: \"These two are dead: A3/a3-content Arca/arca_notionex. Why are they even in the list? And Courses is also dead, and has moved to Writing.\" vc's answer: intent discover registered them while they were live, and no Intent verb removes an entry from ~/.config/intent/projects.json. (1) hv chose to remove the three now, and added: \"Definitely do #1 above, but let's also have a look at what else is in there, and audit it properly for drift, too.\" (2) hv chose the recommended option: intent discover <dir> also removes each registered root under <dir> that no longer holds an Intent project, and prints each root that it removes. cc builds it in 3.6.0 as issue I542bd9c (S), in one more run before dc's final booking."
+  }
+}
