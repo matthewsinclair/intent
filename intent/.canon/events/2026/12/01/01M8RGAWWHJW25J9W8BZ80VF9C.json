@@ -1,0 +1,17 @@
+{
+  "id": "01M8RGAWWHJW25J9W8BZ80VF9C",
+  "ts": "2026-12-01T09:52:50.577Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic, 2026-12-01 09:52Z by date -u: ST7fb2f12 has no acceptance criterion, so its gate is BLOCKED on an empty contract. Add its criterion now, so that the thread can close when its bank (962e38d1) lands. cc re-banks WP4-WP5 as v3 for one XS finding in the slots pending arm, and sends you its patch id: rebase ic-2 on v3 when it comes.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}
