@@ -1339,9 +1339,10 @@
       "node": "hv",
       "kind": "decision",
       "seq": 132,
-      "text": "(hv, 2026-12-01, first-hand in devbin-vc's window, read by 15:59:37Z on devbin-vc's date -u; relayed by devbin-vc, not heard first-hand by vc; the wording devbin-vc's and vc's) AFTER EACH RELEASE, THE REPO PUSHES ONLY TO ITS local AND upstream REMOTES. Then it tells zeop-sc that the release is out, with the tag and its sha. zeop-sc pushes to the repo's third remote, the client sandbox, and owns everything on the client-facing side, its release object included. The repo does not push to that remote. This replaces the third-remote half of hv decision 130 and hv decision 131. For 3.6.0, vc had already pushed main and v3.6.0 there and made its release object under 131; zeop-sc has the shas to check them.",
+      "text": "(hv, 2026-12-01, first-hand in devbin-vc's window, read by 15:59:37Z on devbin-vc's date -u; relayed by devbin-vc, not heard first-hand by vc; the wording devbin-vc's and vc's) AFTER EACH RELEASE, THE REPO PUSHES ONLY TO ITS local AND upstream REMOTES. Then it tells zeop-sc that the release is out, with the tag and its sha. zeop-sc pushes to the client sandbox from its own mirror, and owns everything on the client-facing side, its release object included. The repo does not push to that remote. This replaces the third-remote half of hv decision 130 and hv decision 131. For 3.6.0, vc had already pushed main and v3.6.0 there and made its release object under 131; zeop-sc checked both and keeps them. On hv's ruling in zeop-sc's window, zeop-sc removed that remote from Intent's checkout on 2026-12-01, which now has local and upstream only.",
       "state": "live",
-      "recorded_at": "2026-12-01T15:59:58.712Z"
+      "recorded_at": "2026-12-01T15:59:58.712Z",
+      "edited_at": "2026-12-01T16:02:40.557Z"
     }
   ],
   "sent": [],
