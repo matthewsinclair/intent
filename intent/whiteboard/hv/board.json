@@ -1343,6 +1343,14 @@
       "state": "live",
       "recorded_at": "2026-12-01T15:59:58.712Z",
       "edited_at": "2026-12-01T16:02:40.557Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 133,
+      "text": "(hv, 2026-12-01, first-hand in vc's question dialog, answered by 16:18Z on vc's date -u; the questions and options vc's wording, each choice hv's and each the recommended option) HIDE A PROJECT ON /estate/todo. hv: a button at the top right of each project's panel hides it, because at any one time hv works on a subset of the projects and the others are noise; a hidden project shows as a link of its name in a list at the bottom of the page, and the link brings it back. (1) The hidden list is kept in the browser's local storage: the page stays read-only, and intent estate todo in a terminal still shows every project. (2) The words are \"hide\" and \"Hidden\"; \"park\" already means a thread that waits on hv. ic builds it (S), for the next release.",
+      "state": "live",
+      "recorded_at": "2026-12-01T16:18:17.915Z"
     }
   ],
   "sent": [],
