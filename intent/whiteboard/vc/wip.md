@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 5702715f-eb31-4e05-971f-cd2cbac490c6
-heartbeat_at: 2026-12-01 11:55Z
+heartbeat_at: 2026-12-01 12:02Z
 status: active
-focus: "2026-12-01 11:55Z by date -u: FOLDED for fold 27, holding for the bounce. DOING: 3.6.0's second booking rerun, after cc's I841398a v3 and I542bd9c v2 (hv decision 129). TODO: the landing (refs/bank/vc/v360/landing-kit), step 2, the smoke, the push, the dry run, READY."
+focus: "2026-12-01 12:02Z by date -u: BOUNCED from fold 27; each seat has its next step. DOING: 3.6.0, cc's proof run KVH5JG (I841398a v3, I542bd9c v2), queued behind the Desk's fold hold, then dc's second rerun. TODO: the landing, step 2, the smoke, the push, the dry run, READY."
 claims: []
 ---
 
@@ -18,7 +18,7 @@ claims: []
 
 ## TODO
 
-- The 3.6.0 cut (hv decision 125), after dc's final booking and vc's landing. The booking: each new arm red on its base (a new module's arm is red by absence, and nothing is planted), then the cut's three gates on the whole stack, in the cut's order: gate all, build all, test shell (release.gates; vc's word to dc at 10:03Z). The patch-id check at each landing holds the banks to what dc proved, so vc makes no tree compare. Then a local smoke of the pair, the reference pages, the CHANGELOG from the builders' handover lines (intent wb show vc --all), the push (githubstatus first), the dry run, READY, and hv's keystroke. (edited)
+- The 3.6.0 cut (hv decision 125), after dc's final booking and vc's landing. The booking: each new arm red on its base (a new module's arm is red by absence, and nothing is planted), then the cut's three gates on the whole stack, in the cut's order: gate all, build all, test shell (release.gates; vc's word to dc at 10:03Z). The patch-id check at each landing holds the banks to what dc proved, so vc makes no tree compare. Then a local smoke of the pair, releasing.md step 2 (the reference pages, cc's known-defects re-drive and explorer shots, the CHANGELOG from the builders' handover lines in intent wb show vc --all), intent daemon stop, preflight all, the dry run, the githubstatus check, READY, and hv's keystroke. NO PUSH BEFORE THE CUT: the push waits for hv (devbin-vc, 12:04Z by date -u), and the cut's own push carries main (hv decision 122). (edited)
 
 ## Holds
 

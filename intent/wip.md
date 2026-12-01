@@ -1,5 +1,5 @@
 ---
-verblock: "01 Dec 2026:v4.45: vc - DOING and TODO only, at fold 27"
+verblock: "01 Dec 2026:v4.46: vc - no push before hv's cut"
 intent_version: 3.5.6
 ---
 
@@ -11,7 +11,7 @@ intent_version: 3.5.6
 
 ## TODO
 
-- 3.6.0 after a green rerun: vc's landing (refs/bank/vc/v360/landing-kit), step 2, a local smoke of the pair, the push, the dry run and hv's cut.
+- 3.6.0 after a green rerun: vc's landing (refs/bank/vc/v360/landing-kit), step 2, a local smoke of the pair, the dry run and READY. No push before the cut: the cut's own push carries main.
 - Parked for hv: ST9f245bf and the older Not Started threads (`intent st list --status tbc`).
 - Laksa and Conflab take Intent's upgrade in their own sessions; both are on 3.5.3 (hv decision 114).
 - Intent's main goes out with this release's push (hv decision 122).

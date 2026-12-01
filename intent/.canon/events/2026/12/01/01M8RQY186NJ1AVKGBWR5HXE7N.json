@@ -1,0 +1,16 @@
+{
+  "id": "01M8RQY186NJ1AVKGBWR5HXE7N",
+  "ts": "2026-12-01T12:05:37.670Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 105,
+    "text": "The 3.6.0 cut (hv decision 125), after dc's final booking and vc's landing. The booking: each new arm red on its base (a new module's arm is red by absence, and nothing is planted), then the cut's three gates on the whole stack, in the cut's order: gate all, build all, test shell (release.gates; vc's word to dc at 10:03Z). The patch-id check at each landing holds the banks to what dc proved, so vc makes no tree compare. Then a local smoke of the pair, releasing.md step 2 (the reference pages, cc's known-defects re-drive and explorer shots, the CHANGELOG from the builders' handover lines in intent wb show vc --all), intent daemon stop, preflight all, the dry run, the githubstatus check, READY, and hv's keystroke. NO PUSH BEFORE THE CUT: the push waits for hv (devbin-vc, 12:04Z by date -u), and the cut's own push carries main (hv decision 122)."
+  }
+}
