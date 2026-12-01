@@ -1,0 +1,10 @@
+{
+  "id": "AT-2b4e2742.2",
+  "kind": "test",
+  "file": "native/rust/crates/intentd/tests/each_estate_page_carries_its_path_line.rs:23",
+  "covers": [
+    "AC-2b4e2742.1"
+  ],
+  "status": "green",
+  "note": "green in the 3.6.0 final booking (Desk ask 01M8RR8Y, dc's second rerun, stack 705a9504f); landed by vc at 409c931d5"
+}

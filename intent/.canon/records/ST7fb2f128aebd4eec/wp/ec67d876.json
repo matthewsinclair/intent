@@ -3,8 +3,8 @@
   "origin": "01M8E5DSCGG4R6TZT92WCQXYHR",
   "title": "Correct organize's help text, and retire --default and --force if .intentfiles was their only subject",
   "scope": "S",
-  "status": "wip",
-  "objective": "",
+  "status": "done",
+  "objective": "Make every help line, flag help and when_to_use in the dispatch table that named .intentfiles say what its command does in the 3.5.0 canon format, where each record carries its own realised flag.",
   "body": "",
   "preamble": ""
 }

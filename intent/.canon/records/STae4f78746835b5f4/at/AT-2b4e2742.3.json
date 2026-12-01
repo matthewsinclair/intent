@@ -1,0 +1,10 @@
+{
+  "id": "AT-2b4e2742.3",
+  "kind": "test",
+  "file": "native/rust/crates/intentd/tests/the_estate_pages_share_one_live_update.rs:21",
+  "covers": [
+    "AC-2b4e2742.2"
+  ],
+  "status": "green",
+  "note": "green in the 3.6.0 final booking (Desk ask 01M8RR8Y, dc's second rerun, stack 705a9504f); landed by vc at 409c931d5"
+}

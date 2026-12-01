@@ -2,14 +2,14 @@
 wp_id: WP-ec67
 title: Correct organize's help text, and retire --default and --force if .intentfiles was their only subject
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-ec67: Correct organize's help text, and retire --default and --force if .intentfiles was their only subject
 
 ## Objective
 
-_(not yet written)_
+Make every help line, flag help and when_to_use in the dispatch table that named .intentfiles say what its command does in the 3.5.0 canon format, where each record carries its own realised flag.
 
 ## Acceptance
 

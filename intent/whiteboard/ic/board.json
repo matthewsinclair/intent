@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "cd4a9e2d-58e9-496c-9ab0-d3b46a56f287",
-    "heartbeat_at": "2026-12-01T13:27:40.986Z",
-    "status": "paused",
-    "focus": "2026-12-01 13:02Z by date -u: HELD by fold order 28 until vc's bounce, which comes after hv's move. HOLD 30: ic's banks wait for dc's green second rerun and vc's landing on main, with no run before then. After the landing, in vc's order of 12:02Z: satisfy the criteria and close packages 2da9d89a, 2a5dbcb7 and 2b4e2742; satisfy AC-ec67d876.1 and close ST7fb2f12; close issues I0bbeadf and Idb04c85; remove the worktree by the fold checks.",
+    "heartbeat_at": "2026-12-01T14:20:28.501Z",
+    "status": "active",
+    "focus": "2026-12-01 14:20Z by date -u: BOUNCED by vc at 14:20Z. HOLD 30: no commit to main until vc's LANDED message. Then: close packages 2da9d89a, 2a5dbcb7 and 2b4e2742; AC-ec67d876.1 and ST7fb2f12; issues I0bbeadf and Idb04c85; remove tmp/wt-ic-batch by the fold checks. No push.",
     "claims": [
       "ISSUE:I0bbeadfcdfe24f0c",
       "ISSUE:Idb04c85b462626d0",

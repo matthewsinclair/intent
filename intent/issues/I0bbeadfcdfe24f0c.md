@@ -1,9 +1,10 @@
 ---
 issue: I0bbeadf
 title: intent at new with a package-prefix label stores the row, then exits 1: it reads the row back by the label as typed
-status: OPEN
+status: CLOSED
 severity: medium
 created: 2026-11-29
+closed: 2026-12-01
 reporter: Matthew Sinclair
 ---
 

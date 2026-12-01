@@ -3,6 +3,7 @@
   "text": "No help line, flag help or `when_to_use` in the dispatch table names `.intentfiles`, and this includes `intent organize --help`. Each row that named it says what its command does in the 3.5.0 canon format, where each record carries its own realised flag. `--default` and `--force` stay, because both still act in that format.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "a09cf53d4: no help line, flag help or when_to_use in surface/dispatch-table.json names .intentfiles; green in the 3.6.0 final booking (Desk ask 01M8RR8Y, stack 705a9504f)"
   }
 }

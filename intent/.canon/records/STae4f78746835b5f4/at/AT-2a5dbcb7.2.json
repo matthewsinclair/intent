@@ -1,0 +1,10 @@
+{
+  "id": "AT-2a5dbcb7.2",
+  "kind": "test",
+  "file": "native/rust/crates/intent-cli/tests/format_roster_is_honoured.rs:100",
+  "covers": [
+    "AC-2a5dbcb7.1"
+  ],
+  "status": "green",
+  "note": "green in the 3.6.0 final booking (Desk ask 01M8RR8Y, dc's second rerun, stack 705a9504f); landed by vc at a5fafecd2"
+}

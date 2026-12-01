@@ -1,0 +1,10 @@
+{
+  "id": "AT-2da9d89a.1",
+  "kind": "test",
+  "file": "native/rust/crates/intentsvcs/tests/nav_is_the_shared_path_contract.rs:520",
+  "covers": [
+    "AC-2da9d89a.1"
+  ],
+  "status": "green",
+  "note": "green in the 3.6.0 final booking (Desk ask 01M8RR8Y, dc's second rerun, stack 705a9504f); landed by vc at 73fbe9ac4"
+}

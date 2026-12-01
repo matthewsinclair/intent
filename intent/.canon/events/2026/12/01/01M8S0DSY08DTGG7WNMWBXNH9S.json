@@ -1,0 +1,14 @@
+{
+  "id": "01M8S0DSY08DTGG7WNMWBXNH9S",
+  "ts": "2026-12-01T14:34:03.079Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST7fb2f128aebd4eec/AC-ec67d876.1"
+  },
+  "payload": {
+    "evidence": "a09cf53d4: no help line, flag help or when_to_use in surface/dispatch-table.json names .intentfiles; green in the 3.6.0 final booking (Desk ask 01M8RR8Y, stack 705a9504f)"
+  }
+}

@@ -1,9 +1,9 @@
 ---
 st_id: ST7fb2f12
 title: intent organize --help still names .intentfiles, which the 3.5.0 canon format folded into each record
-status: WIP
+status: Completed
 created: 2026-11-27
-completed:
+completed: 2026-12-01
 ---
 
 # ST7fb2f12: intent organize --help still names .intentfiles, which the 3.5.0 canon format folded into each record
