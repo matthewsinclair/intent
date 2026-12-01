@@ -1,0 +1,8 @@
+{
+  "id": "AC-2b4e2742.1",
+  "text": "intentd answers the form of /estate/todo unbound, from the Desk's view file. Each estate page's answer carries its path line, and the op answer, which is no page, carries none.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

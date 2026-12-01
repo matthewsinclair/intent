@@ -1,0 +1,8 @@
+{
+  "id": "AC-2a5dbcb7.2",
+  "text": "intent estate todo update writes the estate's view only for the session that holds the Desk. For any other session it refuses with its remedy and writes no view file.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

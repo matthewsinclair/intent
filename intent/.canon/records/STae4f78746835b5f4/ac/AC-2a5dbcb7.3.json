@@ -1,0 +1,8 @@
+{
+  "id": "AC-2a5dbcb7.3",
+  "text": "intent estate todo done <project>:<spec> writes nothing and prints the command that closes the record in its own project. notdone and toggle refuse, and name the reopen route in that project.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

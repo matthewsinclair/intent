@@ -1,0 +1,8 @@
+{
+  "id": "AC-2a5dbcb7.1",
+  "text": "intent estate todo, with list as its default verb, prints the DOING and TODO work of every registered project and writes nothing. Its --json and --format are the flags of todo list, which the table load holds the same.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

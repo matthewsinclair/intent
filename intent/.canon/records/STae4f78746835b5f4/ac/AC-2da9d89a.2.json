@@ -1,0 +1,8 @@
+{
+  "id": "AC-2da9d89a.2",
+  "text": "The last segment of each estate page's path line links to the other page: the status page's to /estate/todo, and the todo page's to /estate/status.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

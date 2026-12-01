@@ -1,0 +1,8 @@
+{
+  "id": "AC-2a5dbcb7.4",
+  "text": "On MCP, intent_estate_todo_list is a read and intent_estate_todo_update is a write, each by its verb's own class. done, notdone and toggle are withheld, each with its reason. A verb with neither a facade nor a reason is refused at the table load and in the tool builder.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

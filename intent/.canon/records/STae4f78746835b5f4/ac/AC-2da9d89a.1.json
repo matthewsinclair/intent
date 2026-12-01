@@ -1,0 +1,8 @@
+{
+  "id": "AC-2da9d89a.1",
+  "text": "/estate/status and /estate/todo are the estate's two pages in the one path contract, intentsvcs::nav. Each path parses to its view, each view gives its path, and /estate still parses to the status page.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

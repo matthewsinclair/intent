@@ -1,0 +1,8 @@
+{
+  "id": "AC-2b4e2742.2",
+  "text": "The /estate/todo page shows the view and changes nothing. It shows DOING and TODO by project, each item with its glyph and status, and DONE as one chip for each project. It names each project that was not read or is not registered, with its remedy. Both estate pages share one live update, one filter and one path line, and no estate address is written into the page by hand.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}
