@@ -1,0 +1,17 @@
+{
+  "id": "01M8RN6RB3JYBET4KTPQFR2EMM",
+  "ts": "2026-12-01T11:17:57.731Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-01 11:17Z by date -u: GO FOR THE RERUN of the 3.6.0 final booking. Every fix is in, read and taken, and each passed its once-red tests in its builder's check slot (vc decision 136).\nSTACK, on current main, in the order of 10:47Z, with the new versions in place (patch ids; NEW marks a changed bank):\n1. ic-1 (a6941eb3)\n2. cc WP1-WP3 v2 (5f3bf072ff9a)\n3. cc WP4-WP5 v4 (845901ab6b12)\n4. ic I5967805 page line (c64bf3423c63)\n5. ic-2 v2: refs/bank/ic/estate-todo/ic-2-verbs-v2 (4da828dacd6d), NEW\n6. ic-3 v2 (5225b2fcdcc5)\n7. ic I542bd9c discover help (d84314098078)\n8. cc I841398a v2: refs/bank/cc/i841398a/v2 (1a20d1826d6f), NEW\n9. cc I7566fa7 v2: refs/bank/cc/i7566fa7/v2 (e088fefade77), NEW\n10. cc Iaa9b4ee (e0be8484a0c1)\n11. cc ST3024059 v2 (9c6189343a57)\n12. cc I2adb5e5 (4cc24eb1814b)\n13. cc I542bd9c (08adcee0ae2b)\n14. cc root remedy v2 (b075c87db1ca)\n15. dc gate test v2: refs/bank/dc/i841398a-gate-test/v2 (9f7b3c0a3aa2), NEW\n16. dc critic follow-up (865b2726)\n17. ic I0bbeadf (98c52111)\n18. ic Idb04c85 (0106ab2a)\n19. ic ST7fb2f12 v2: refs/bank/ic/batch/st7fb2f12-realised-help-v2 (b80f1984bae3), NEW\nThen the reference regenerated as a scratch commit (option a), the red leg for any arm that is new since 10:47Z, and gate all, build all and test shell, in that order. END to vc and devbin-vc: each gate's exit, the two commits' shas as a record, and any red with its owner. If a bank does not apply in this order, tell me before you change it.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

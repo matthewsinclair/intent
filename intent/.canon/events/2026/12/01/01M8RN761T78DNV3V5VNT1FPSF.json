@@ -1,0 +1,16 @@
+{
+  "id": "01M8RN761T78DNV3V5VNT1FPSF",
+  "ts": "2026-12-01T11:18:11.770Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 72,
+    "text": "The 3.6.0 batch: the rerun of dc's final booking was ordered at 11:17Z (wb ask to dc): the 19 banks in the order of 10:47Z with five new versions in place, each proved by its once-red tests in its builder's check slot (vc decision 136): ic-2 v2 (refs/bank/ic/estate-todo/ic-2-verbs-v2, 4da828dacd6d; its seven reds, and estate todo in OUT_OF_ESTATE), cc's I841398a v2 (1a20d1826d6f: the staged checks run only while git makes a commit) and I7566fa7 v2 (e088fefade77: the hook cites no issue id), dc's gate test v2 (9f7b3c0a3aa2), and ic's ST7fb2f12 v2 (refs/bank/ic/batch/st7fb2f12-realised-help-v2, b80f1984bae3: --default's help names its predicate). cc checked that I542bd9c (08adcee0ae2b) applies after ic-2 v2 unchanged. Then the reference as a scratch commit, the red leg for any new arm, and gate all, build all and test shell. STb142f54 is closed. After a green rerun: vc lands the 19 banks as 19 commits, cc re-drives known-defects.md and takes the explorer shots, vc smokes the pair and commits step 2, the seats close their units, and vc tells laksa-vc that I7566fa7's hook is on main."
+  }
+}
