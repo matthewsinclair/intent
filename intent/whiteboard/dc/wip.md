@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 02df109b-d245-4b38-ac73-88ba753f7c58
-heartbeat_at: 2026-12-01 17:30Z
+heartbeat_at: 2026-12-01 17:42Z
 status: active
-focus: "2026-12-01 17:30Z by date -u: 3.6.1 is released (3676cce9b). dc has no open item and no claim; no new work until hv or vc gives it."
+focus: "2026-12-01 17:42Z by date -u: FOLDED for fold order 29. No open item and no claim. The attic refs of dc's that hold changes not on main wait for vc's word. Start nothing until vc's bounce."
 claims: []
 ---
 
