@@ -3,10 +3,10 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: cd4a9e2d-58e9-496c-9ab0-d3b46a56f287
-heartbeat_at: 2026-12-01 15:40Z
+heartbeat_at: 2026-12-01 16:19Z
 status: active
-focus: "2026-12-01 15:40Z by date -u: 3.6.0 is released (9d8335482), and ic has nothing left in it. No new work until hv or vc gives it."
-claims: []
+focus: "2026-12-01 16:19Z by date -u: issue Iac7d74e (hv decision 133), hide a project on /estate/todo: design sent to vc; build starts on vc's go, in a worktree, banked for the next release."
+claims: [ISSUE:Iac7d74efddcecd57]
 ---
 
 # Interface Claude (ic)

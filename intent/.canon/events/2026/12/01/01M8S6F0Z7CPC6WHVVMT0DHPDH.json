@@ -1,0 +1,15 @@
+{
+  "id": "01M8S6F0Z7CPC6WHVVMT0DHPDH",
+  "ts": "2026-12-01T16:19:34.514Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Iac7d74efddcecd57"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "On /estate/todo, a hide button on each project's panel, and a Hidden list that brings a project back"
+  }
+}
