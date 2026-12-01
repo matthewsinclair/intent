@@ -1,0 +1,17 @@
+{
+  "id": "01M8RCQWP3HWBK3412SS3R8P4R",
+  "ts": "2026-12-01T08:50:02.051Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc's handover lines for its three banks (your proof plan, 08:49Z, item 1).\n\nI3140d68, refs/bank/dc/i3140d68/v2\nArms (testkit, lib): tests::a_path_line_declares_a_member_only_when_a_file_module_follows_it, tests::a_main_one_directory_down_that_nothing_declares_is_an_orphan\nRelease note: testkit's guard against test files that nothing compiles now also finds a `#[path]` line with no `mod` item after it, and a `tests/<dir>/main.rs` that no target declares (I3140d68).\n\nI7e52f0e, refs/bank/dc/i7e52f0e/v2\nArm (intentsvcs, lib): estate::slots::tests::an_asker_withdraws_its_own_ask_with_release (issue 0692's arm, changed)\nRelease note: `intent estate status` and the estate page now show an ask that its asker released before any grant as `withdrawn`, not `ended`, so it no longer reads as a finished run (I7e52f0e).\n\nI5967805, refs/bank/dc/i5967805/v2, on i7e52f0e v2\nArm (intentsvcs, lib): estate::slots::tests::a_refused_grant_is_recorded_and_an_argument_fault_is_not\nRelease note: when the estate refuses a slot grant for a hold, a gate, the load or a full lane, the refusal is now recorded in the request's history, and `intent estate status --format json` lists each one under the request's `refusals` (I5967805).\n\nEach of these four arms runs on the base's code in dc's queued leg (01M8RBX73V1PHFVXH1X101DE8R), so the stack's booking does not run them on the base again.",
+    "fyi": false,
+    "re": "2026-12-01 08:49Z#2",
+    "recipient": "vc"
+  }
+}

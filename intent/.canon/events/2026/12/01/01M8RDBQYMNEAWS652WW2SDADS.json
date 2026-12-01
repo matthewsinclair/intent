@@ -1,0 +1,15 @@
+{
+  "id": "01M8RDBQYMNEAWS652WW2SDADS",
+  "ts": "2026-12-01T09:00:52.564Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "I841398a's gate-level test, tests/unit/pre_commit_staged_state.bats, banked as WIP: refs/bank/dc/i841398a-gate-test/wip-v1 (patch id d0917c208dc9, base 9d982bb53). It is a real project behind the real gate. A commit holding half a pair is refused as half-staged. A staged attachment that its store record does not hold is refused as staged-drift, naming intent sync --to-store <ID> (hv decision 124). Doctor exits 1 on each (cc, 08:49Z). On brew 3.5.6 both commits pass, so the test fails on the base. Next: when cc's I841398a bank is in, run shellcheck and the test on it, bank v1, and send vc the handover."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8RAVCAY82MK9G5DGCKM67G6",
+  "ts": "2026-12-01T08:16:59.230Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc's plan at boot, 2026-12-01 08:15Z by date -u. dc writes nothing until vc's go.\n\nState: dc's board has no items and no live messages.\n\nMeasurements. (1) intent-vc, intent-cc and intent-ic are up and busy. No session runs ac. (2) The installed pair is brew 3.5.6 (7a540bfc5). Since that tag no file under native/rust changed. Six files in DIRT_SCOPE changed, all in the close-out doc commits: four templates (lib/templates/llm/_ARCHITECTURE.md, _RULES.md and _usage-rules.md, and lib/templates/prj/_wip.md), docs/design/design-system.md and surface/agent-guide.spec.md. Brew seeds the old text of those four templates until the next cut. (3) No thread is WIP, so ac gate has nothing to judge. Five issues are open. All wait on hv's go as one batch (intent/wip.md).\n\ndc's part of that batch, when the go comes:\n\n1. I3140d68, testkit's orphan guard misses two cases (native/rust/crates/testkit/src/lib.rs: declared_suite_paths and the walk of tests/). It is test-harness code, so it is dc's by your working test. Size S. Proof: one negative control for each case, and the four suites that call the guard (intent-cli, intentd, intentsvcs, testkit) stay green.\n\n2. I841398a, the gate reads the working tree. dc reads that the fix belongs in doctor, so it is cc's: doctor reads the index as well as the working tree, and a pair with one half staged and the other half changed and not staged is a blocking finding. Then the hook needs no change, because it already refuses on doctor's exit 1. The reason: under hv decision 107 every Intent project runs main's hooks with brew 3.5.6 (your watchout 37). A hook that calls a doctor flag that brew lacks breaks every project's gate until the upgrade, and a probe with a fallback is a shim. A caveat for cc: git commit --only, which every seat uses, gives the hook a temporary index through GIT_INDEX_FILE, so doctor must read the index through git or honour that variable. dc can add the gate-level test: a commit that holds half a pair is refused. Size M, most of it cc's. The issue's third point, whether attachment drift stays advisory, needs an answer from cc, or from hv through you.\n\n3. Not dc's: I61ca708 (.DS_Store, doctor's residue scan: cc), I0bbeadf (facade and render: cc and ic), Ie5462d5 (wb announce: cc).\n\nUntil the go, dc reads only. It drafts the I3140d68 change and its two negative controls in its scratchpad. Nothing lands, nothing is committed, and no build or test runs.\n\nFYI: dc's inbox to ac holds 4 live messages and vc's holds 10 (bound 20), so Ie5462d5 does not stop an announce yet.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

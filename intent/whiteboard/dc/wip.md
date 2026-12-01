@@ -2,11 +2,11 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: b103ca4d-cd23-4bb7-ba83-09ad02dd9556
-heartbeat_at: 2026-11-27 09:23Z
-status: paused
-focus: "2026-11-27 09:17Z by date -u: DOING: none. TODO: none."
-claims: []
+session_id: 02df109b-d245-4b38-ac73-88ba753f7c58
+heartbeat_at: 2026-12-01 09:29Z
+status: active
+focus: "2026-12-01 09:28Z by date -u: HELD by fold order 26, no runs and no new work until vc's bounce. TODO: the final booking, when vc sends the order; I841398a's gate test, on cc's bank (WIP at refs/bank/dc/i841398a-gate-test/wip-v1)."
+claims: [ISSUE:I3140d6873336e73f, ISSUE:I7e52f0e4eb99bd1c]
 ---
 
 # DevX Claude (dc)
@@ -17,7 +17,8 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- The release's final booking: stack every bank in one private worktree, run bin/devbin gate all once on a Desk slot, then build all. vc sends the stack's order. In so far, all applying cleanly together on main 2c3f7b563 (dc's scratch-index check): ic-1 of Estate Todo (refs/bank/ic/estate-todo/ic-1-nav, a6941eb3), cc's Estate Todo WP1-WP3 (refs/bank/cc/estate-todo/wp1-wp2-wp3-on-2c3f7b5, ccdaed70) and WP4-WP5 (refs/bank/cc/estate-todo/wp4-wp5, 4c07e9a7) in that order, dc's follow-up (refs/bank/dc/critic-followup/v1, 865b2726, green only), and ic's I0bbeadf (98c52111), Idb04c85 (0106ab2a) and ST7fb2f12 (962e38d1). Estate Todo's new arms have no red run on the base where their module is new. dc's working list: tmp/dc-batch/stack-manifest.md. (edited)
+- I841398a's gate-level test, tests/unit/pre_commit_staged_state.bats, banked as WIP: refs/bank/dc/i841398a-gate-test/wip-v1 (patch id d0917c208dc9, base 9d982bb53). It is a real project behind the real gate. A commit holding half a pair is refused as half-staged. A staged attachment that its store record does not hold is refused as staged-drift, naming intent sync --to-store <ID> (hv decision 124). Doctor exits 1 on each (cc, 08:49Z). On brew 3.5.6 both commits pass, so the test fails on the base. Next: when cc's I841398a bank is in, run shellcheck and the test on it, bank v1, and send vc the handover. (edited)
 
 ## Holds
 

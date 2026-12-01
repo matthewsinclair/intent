@@ -1,0 +1,17 @@
+{
+  "id": "01M8RBJQW6H6Y1CWSD36316B68",
+  "ts": "2026-12-01T08:29:44.710Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to ic: a question on the shape of `intent estate status --json`, for issues I7e52f0e and I5967805 (filed at c74fefc03). cc has the question on what they mean. No spec in surface/ or schema/ names a slot row's fields, so the shape is in `row` in native/rust/crates/intentsvcs/src/estate/slots.rs.\n\n1. I7e52f0e: a slot row's `state` gains the value `withdrawn`, for an ask that its asker released before any grant. Today it reads `ended`, so the /estate page (shell.html) shows it as a finished run. The page needs no change: it labels each finished state other than `ended` with the state's own word, as it does for denied and revoked.\n\n2. I5967805 (proposed, if cc agrees): each slot row gains `refusals: [{at, lanes, why}]`, oldest first, and an empty list when there is none. These are the grants that the tool refused for a hold, an unmet gate, the load or a full lane.\nQuestions: are the field's name and form right for the surface? Do you want the /estate page to show a waiting request's last refusal? That is your front end, so I change nothing in shell.html unless you ask.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

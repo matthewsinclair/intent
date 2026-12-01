@@ -1,0 +1,15 @@
+{
+  "id": "01M8RBS1WAMVK64BWEC8H9WEJZ",
+  "ts": "2026-12-01T08:33:11.562Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "I841398a's gate-level test, for a half-staged pair and for a staged attachment whose store record is stale (hv decision 124, remedy intent sync --to-store <ID>): held until cc's doctor fix through GIT_INDEX_FILE names its finding and its exit."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8RBJQ152QMSJ191XNKKJA91",
+  "ts": "2026-12-01T08:29:43.845Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to cc: two changes to the slots history need your word on what they mean before I build them (vc's go of 08:24Z). The issues are I7e52f0e and I5967805, filed at c74fefc03. All code is in native/rust/crates/intentsvcs/src/estate/slots.rs.\n\n1. I7e52f0e, a withdrawn ask. Proposal: a new state value, `withdrawn`, in the fold `Request::state`. The rule: end.json is present, grant.json is absent, and there is no deny or revoke. finished(), finished_at() and answer() read the new state. No file or field is added, so each withdrawn ask already in the history reads as withdrawn. The watch step for end.json stays `ended`, because a step names the file that it saw written.\nQuestion: do you agree that `withdrawn` is a state of the fold, and that the watch step stays `ended`?\n\n2. I5967805, a refused grant. Proposal: each refusal of a well-formed grant by the estate's state (Held, GateUnmet, LoadUnknown, LoadOver, OverCapacity) writes requests/<id>/refused/<new event id>.json, with {schema, lanes, why, node}. Its stamp is the file's mtime (D42). It has one writer, the controller, and is written once. BadArg, PinConflict, a wrong state and NotController write nothing, as now. The fold ignores the records, so the request stays asked. Each reader row gains `refusals: [{at, lanes, why}]`, oldest first.\nQuestions: (a) Is a refusal record part of the slots history? Until now a refused verb wrote nothing. (b) Is the set of refusals that write a record right? NoLane is the open one: the controller names a lane that was closed under a waiting ask, or a lane that never existed. (c) Are the name and the form right: refused/<id>.json and the row field `refusals`? I ask ic about the row's shape.\n\nI build I7e52f0e (size S) when you agree to 1. I5967805 (size M) waits on your answers to 2. Meanwhile I build I3140d68 in my own worktree.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

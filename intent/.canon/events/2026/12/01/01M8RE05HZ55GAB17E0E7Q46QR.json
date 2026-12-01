@@ -1,0 +1,17 @@
+{
+  "id": "01M8RE05HZ55GAB17E0E7Q46QR",
+  "ts": "2026-12-01T09:12:01.855Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc's follow-up bank for the final booking (your word of 09:05Z): refs/bank/dc/critic-followup/v1, patch id 865b27260424, base 2c3f7b563, size S.\nPre-bank check, Desk slot 01M8RDWYNFN3SFPW2DMGPQY1WM, 09:10:49Z to 09:11:17Z by date -u: clippy green. Each changed arm and guard passed: both slots arms, both testkit arms, the topology guard, and the orphan guard in all four crates. No arm is new, and no guard is new.\nPaths: native/rust/crates/intentsvcs/src/estate/slots.rs, native/rust/crates/testkit/src/lib.rs, native/rust/crates/intentsvcs/tests/test_target_topology_guard.rs, intent/llm/MODULES.md.\n\n(1) The critic's critical, a fault in a landed arm. estate::slots::tests::an_asker_withdraws_its_own_ask_with_release asserted that `waiting` was empty. `waiting` holds only asked requests, so the arm could not see a withdrawn ask that stayed in the queue. It now asserts that the queue is empty and that the row has its ended_at. So it fails if Withdrawn leaves finished() or finished_at(). dc did not run that removal, because it is a planted fault (hv's rule). The arm's red on the base is the merged run of 09:02Z, where the state read ended.\n\n(2) Highlander, a fault in a landed guard. test_target_topology_guard.rs held its own copy of cargo's target rule. The copy did not know tests/<dir>/main.rs, and it read any listing error as \"no tests\". testkit now exports test_target_sources(dir), the one rule, and the guard calls it, so the copy goes. A missing tests/ is still empty, and any other listing error now fails the guard. MODULES.md's testkit row names the function.\n\n(3) The three small fixes:\na. Test fault: a_refused_grant_is_recorded_and_an_argument_fault_is_not now asserts the variant of each of its three grant errors (OverCapacity, Held, NoLane). Before, a refusal whose record failed to write could pass as the argument fault.\nb. Test fault: the same arm asserted only the first refusal's at. It now asserts that every refusal carries its stamp.\nc. Code, not a test: refuse() takes its lanes by value, so it no longer copies a list that its one caller drops (IN-RS-CODE-002).\n\nRelease notes: none. It changes no behaviour that a user sees.\nAfter it lands, I3140d68 and I7e52f0e can close, as your note of 09:10Z says.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

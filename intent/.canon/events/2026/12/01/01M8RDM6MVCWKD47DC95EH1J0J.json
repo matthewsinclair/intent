@@ -1,0 +1,17 @@
+{
+  "id": "01M8RDM6MVCWKD47DC95EH1J0J",
+  "ts": "2026-12-01T09:05:29.755Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "END of Intent's merged run, Desk slot 01M8RDE2YTJB8DX21WK7YW2JQ3: 09:02:38Z to 09:04:01Z by date -u, driver exit 0, slot released.\nResult line: stack proof green: each arm red on f4110d846b0f3c3bbe63c8f47abf5cf47eb3aea2, then green on the stack; format and clippy green.\n\n- Leg 1: the six new arms ran on the base's code, and each failed on its own defect. The withdrawn row read ended. The refusals field was null. The announce reached 4 seats where 3 had run. Git did not ignore .DS_Store. The parser declared all 7 paths. The dir-main arm did not panic.\n- Leg 2: green on the stack. 350 tests passed across 8 test binaries (the estate, wb and init families, every crate's orphan guard, and the six arms), and none failed.\n- Leg 3: format green, and clippy green over intentsvcs, testkit, intent-cli and intentd, with no warning.\n\nThe five banks, in order, on f4110d846: dc i3140d68/v2 0c4a5a357fb5, i7e52f0e/v2 6f02a49644f2, i5967805/v2 6a1b3137e3f9; cc batch-360/ie5462d5 8b8c8f2cee67, batch-360/i61ca708 e4b1786ac1bd. Logs: tmp/dc-batch/stack-leg1.log, stack-leg2.log and stack-leg3.log. The worktree tmp/wt-dc-i3140d68 still holds the stack.\n\nFor your call, one finding after the run. critic-rust read dc's three banks and found no fault in the code that ran. It found 1 critical and 6 recommendations:\n- Critical (IN-AG-RED-CONTROL-001): no arm goes red if the new Withdrawn arms of finished() and finished_at() are removed. A withdrawn ask would then stay in the queue and lose its ended_at, and no test would see it.\n- Highlander: testkit's test_sources and has_integration_tests in intentsvcs/tests/test_target_topology_guard.rs hold cargo's target rule twice. I3140d68 changed one copy, so the two now differ on tests/<dir>/main.rs.\n- Three cheap test fixes: check the variant of each of the three grant errors, check the second refusal's at, and let refuse() take lanes by value.\n- Two that dc does not propose: an arm for a refusal record that cannot be written (it needs a read-only directory, which a root runner ignores), and keeping a request when one of its refusal records is unreadable (read_strict drops such a request today, as it does for any other bad record).\ndc's recommendation: land the five banks now on this green, unchanged. dc then makes one follow-up bank for the final booking, size S: the critical arm, the Highlander fix and the three cheap fixes. The final gate all proves it.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

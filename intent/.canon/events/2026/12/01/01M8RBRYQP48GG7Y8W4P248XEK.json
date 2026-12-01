@@ -1,0 +1,15 @@
+{
+  "id": "01M8RBRYQP48GG7Y8W4P248XEK",
+  "ts": "2026-12-01T08:33:08.342Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Intent's merged run of five banks went green (09:02Z to 09:04Z), and all five are on main (I3140d68 fb408f59e to I61ca708 6a607071a). dc's follow-up bank for the final booking is banked: refs/bank/dc/critic-followup/v1, patch id 865b27260424, base 2c3f7b563. Its pre-bank check was green on Desk slot 01M8RDWYNFN3SFPW2DMGPQY1WM, and the handover went to vc. I3140d68 and I7e52f0e close when it lands, and I5967805 when ic's page line lands."
+  }
+}

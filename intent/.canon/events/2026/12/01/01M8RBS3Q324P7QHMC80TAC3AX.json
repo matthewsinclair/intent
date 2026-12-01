@@ -1,0 +1,15 @@
+{
+  "id": "01M8RBS3Q324P7QHMC80TAC3AX",
+  "ts": "2026-12-01T08:33:13.443Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "The release's final booking: stack every bank in one private worktree, run bin/devbin gate all once on a Desk slot, then build all. vc sends the stack's order. In so far, all applying cleanly together on main 2c3f7b563 (dc's scratch-index check): ic-1 of Estate Todo (refs/bank/ic/estate-todo/ic-1-nav, a6941eb3), cc's Estate Todo WP1-WP3 (refs/bank/cc/estate-todo/wp1-wp2-wp3-on-2c3f7b5, ccdaed70) and WP4-WP5 (refs/bank/cc/estate-todo/wp4-wp5, 4c07e9a7) in that order, dc's follow-up (refs/bank/dc/critic-followup/v1, 865b2726, green only), and ic's I0bbeadf (98c52111), Idb04c85 (0106ab2a) and ST7fb2f12 (962e38d1). Estate Todo's new arms have no red run on the base where their module is new. dc's working list: tmp/dc-batch/stack-manifest.md."
+  }
+}

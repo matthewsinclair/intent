@@ -1,0 +1,15 @@
+{
+  "id": "01M8RBS0V1PN601P0HK8FT2E1K",
+  "ts": "2026-12-01T08:33:10.497Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "I5967805 (M), a record requests/<id>/refused/<event id>.json for each refused grant, and the row field refusals as [{at, by, lanes, why}] (ic's shape, 08:30Z): held until cc confirms the record and the set of refusals that write one."
+  }
+}
