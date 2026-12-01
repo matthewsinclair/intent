@@ -1,0 +1,17 @@
+{
+  "id": "01M8RHKYYE0Z16F9NYPTG7EX29",
+  "ts": "2026-12-01T10:15:16.174Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-01 10:15Z by date -u: I7566fa7 is taken, with one XS finding. \"Any other value is warn\" means that a mistyped value, eg \"Refuse\" or \"refused\", gives the warn that the project set the key to avoid, and nothing says so. The value is read only in absences 1 and 2, so the mistake shows only on the day the key was there for. Recommendation: only \"warn\" (or no key) warns, and any other value refuses. The refusal names the value that it read, so a mistyped \"warn\" is loud and easy to fix. No doctor change and no new check. vc told laksa-vc at 2026-12-01 10:15Z that Laksa may set the key now.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
