@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: cd4a9e2d-58e9-496c-9ab0-d3b46a56f287
-heartbeat_at: 2026-12-01 11:17Z
+heartbeat_at: 2026-12-01 11:55Z
 status: active
-focus: "2026-12-01 11:17Z by date -u: HOLD: ic's banks for 3.6.0, re-banked for dc's reds (run 4 green), wait for dc's re-booking and vc's landing. Nothing else open in ic's remit."
+focus: "2026-12-01 11:55Z by date -u: HELD by fold order 27 until vc's bounce. HOLD: ic's banks for 3.6.0 (re-banked for dc's reds, run 4 green) wait for dc's re-booking and vc's landing; then the work packages done, ST7fb2f12's criterion satisfied, and the worktree removed."
 claims: [ISSUE:I0bbeadfcdfe24f0c, ISSUE:Idb04c85b462626d0, ST7fb2f128aebd4eec, STae4f78746835b5f4/2da9d89a, STae4f78746835b5f4/2a5dbcb7, STae4f78746835b5f4/2b4e2742]
 ---
 
