@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: cd4a9e2d-58e9-496c-9ab0-d3b46a56f287
-heartbeat_at: 2026-12-01 09:30Z
+heartbeat_at: 2026-12-01 09:41Z
 status: active
-focus: "2026-12-01 08:40Z by date -u: DOING: the batch, I0bbeadf first. HOLD: Estate Todo build until hv approves the designs. TODO: the wb announce help finding, ST7fb2f12, the /estate refusal line."
+focus: "2026-12-01 09:41Z by date -u: HELD by fold order 26 until vc's bounce. Then: the I5967805 page line's checks and handover; ic-2's MCP arms, checks and bank; then ic-3. Four banks wait for dc's final booking."
 claims: [ISSUE:I0bbeadfcdfe24f0c, ISSUE:Idb04c85b462626d0, ST7fb2f128aebd4eec, STae4f78746835b5f4/2da9d89a, STae4f78746835b5f4/2a5dbcb7, STae4f78746835b5f4/2b4e2742]
 ---
 

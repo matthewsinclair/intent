@@ -1,0 +1,8 @@
+{
+  "id": "AC-ec67d876.1",
+  "text": "No help line, flag help or `when_to_use` in the dispatch table names `.intentfiles`, and this includes `intent organize --help`. Each row that named it says what its command does in the 3.5.0 canon format, where each record carries its own realised flag. `--default` and `--force` stay, because both still act in that format.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}
