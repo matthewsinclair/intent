@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 0d11cff2-2b4f-4633-ba55-5075b75ef114
-heartbeat_at: 2026-12-01 14:20Z
+heartbeat_at: 2026-12-01 14:58Z
 status: active
-focus: "2026-12-01 13:02Z by date -u: FOLDED for fold order 28. HOLD: close cc's 3.6.0 units after vc's landing and dc's green booking (hold 45). TODO: releasing.md step 2 after the landing, in one Desk slot (todo 70). Start nothing until vc's bounce, which comes after hv's move."
+focus: "2026-12-01 14:58Z by date -u: cc's 3.6.0 work is done (units closed at 0c16223f2, step 2 page landed at 1c352e247). FROZEN on vc's word for the dry run: no commit to main until vc says."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- releasing.md step 2 for 3.6.0, in one Desk slot once vc says the 19 banks are on main: build all, re-drive docs/known-defects.md with refs/bank/cc/kd360/prep, take the explorer shots, bank the page and any PNG, and hand over the patch id, the pair, its intent --version and the defects preflight.
+_(none)_
 
 ## Holds
 
