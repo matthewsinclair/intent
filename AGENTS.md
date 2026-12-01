@@ -27,6 +27,8 @@ intent doctor     # verify Intent configuration
 
 This project builds and tests through `bin/devbin`, and only through it: `bin/devbin --help` lists its verbs. Do not run a language's own build or test tools directly. `bin/devbin` books no slot itself, so where `intent estate status` shows the estate has a controller, ask it for one with `intent estate slots ask` before a build or a test.
 
+Run `bin/devbin howto forllms` before your first `bin/devbin` command. It tells an agent how to find and follow the instructions that devbin carries for LLMs.
+
 ### Validation
 
 ```bash
@@ -53,6 +55,7 @@ Work is organised into **steel threads**, each containing **work packages** (`WP
 intent st list                 # list steel threads
 intent st new "Title"          # create new
 intent st show <id>            # inspect
+intent st start <id>           # mark WIP, before any of its packages
 intent wp list <thread>        # list work packages
 intent wp new <thread> "..."   # create work package
 intent wp start <thread>/<pkg> # mark WIP
