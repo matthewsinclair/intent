@@ -37,6 +37,7 @@ _(none)_
     No seat waits idle on hv. A seat that needs a ruling asks vc, holds only the work that depends on the answer, and carries on with the rest.
     AT LAUNCH. The launcher's last step reads "Then STOP and wait for my instructions." On this board a seat other than vc sends its plan to vc and takes its go from vc, unless hv speaks to it directly. hv, 2026-11-10, to cc, dc and ic as each booted, as each relayed it to vc: "Boot and hold for instructions from VC."
     The terms: intent/plugins/claude/teams/TERMS.md. The roster, and where each remit lands in this tree: intent/whiteboard/README.md.
+- (hv, 2026-12-01, first-hand in prose in vc's session, read by 17:18Z on vc's date -u; hv's words) HV TRIES EVERY UX OR UI CHANGE ON THE LOCAL BUILD BEFORE ANY RELEASE RUN. hv: "A note for any future UX/UI work on Intent (or literally any project with UX/UI changes). We need to run off the local build and I need to test and work with the changes before we bother doing a full release. That wasted about an hour pf release dance when I would have picked that miss up in a heartbeat as soon as I looked at the app. Let's not do that again. It takes 10 seconds to "use dev" or "use opt" to test something like this." vc's reading: once a UI bank is proven, vc puts the pair on hv's machine (intent use dev or opt, the daemon included), tells hv what to try, and books the final run only on hv's word. Harness screenshots do not replace it. The miss was I2b4e015 in 3.6.0, which cost the 3.6.1 cut. (edited)
 
 ## Watch-outs
 

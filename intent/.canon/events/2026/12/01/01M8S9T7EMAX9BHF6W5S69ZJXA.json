@@ -1,0 +1,15 @@
+{
+  "id": "01M8S9T7EMAX9BHF6W5S69ZJXA",
+  "ts": "2026-12-01T17:18:07.316Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "directive",
+    "text": "(hv, 2026-12-01, first-hand in prose in vc's session, read by 17:18Z on vc's date -u; hv's words) HV TRIES EVERY UX OR UI CHANGE ON THE LOCAL BUILD BEFORE ANY RELEASE RUN. hv: \"A note for any future UX/UI work on Intent (or literally any project with UX/UI changes). We need to run off the local build and I need to test and work with the changes before we bother doing a full release. That wasted about an hour pf release dance when I would have picked that miss up in a heartbeat as soon as I looked at the app. Let's not do that again. It takes 10 seconds to \"use dev\" or \"use opt\" to test something like this.\" vc's reading: once a UI bank is proven, vc puts the pair on hv's machine (intent use dev or opt, the daemon included), tells hv what to try, and books the final run only on hv's word. Harness screenshots do not replace it. The miss was I2b4e015 in 3.6.0, which cost the 3.6.1 cut."
+  }
+}
