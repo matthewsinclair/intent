@@ -3300,10 +3300,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 71,
-      "text": "Estate Todo (STae4f78746835b5f4), approved (hv decision 125); GO at 09:47Z after the fold 26 bounce. Banked: ic-1 at refs/bank/ic/estate-todo/ic-1-nav (a6941eb3), cc's WP1-WP3 at refs/bank/cc/estate-todo/wp1-wp2-wp3-on-2c3f7b5 (ccdaed70, taken), and cc's WP4-WP5 v2 at refs/bank/cc/estate-todo/wp4-wp5-v2 (f0ceb2ba17df, taken with vc's XS finding of 09:52Z: the unreadable slot-file line goes to stdout too, so cc re-banks it as v3). cc's one clippy over its stack covers WP4-WP5, and ask DV9QXN was closed as withdrawn at 09:50:55Z. To build: ic-2, the verbs, with flags_of as a checked declaration (vc decision 135), a class for each verb and a declaration for each withheld verb (ic's shape of 09:52Z, approved at 09:53Z); and ic-3, the page with path_line. ic runs one clippy and format over its page line, ic-2 and ic-3. All land after dc's final booking.",
+      "text": "Estate Todo (STae4f78746835b5f4), approved (hv decision 125); GO at 09:47Z after the fold 26 bounce. Banked: ic-1 at refs/bank/ic/estate-todo/ic-1-nav (a6941eb3), cc's WP1-WP3 at refs/bank/cc/estate-todo/wp1-wp2-wp3-on-2c3f7b5 (ccdaed70, taken), and cc's WP4-WP5 v3 at refs/bank/cc/estate-todo/wp4-wp5-v3 (845901ab6b12, taken: the Desk gets an unreadable slot file on stdout with its remedy, for vc's XS finding of 09:52Z). cc's one clippy over its stack covers WP4-WP5, and ask DV9QXN was closed as withdrawn at 09:50:55Z. To build: ic-2, the verbs, with flags_of as a checked declaration (vc decision 135), a class for each verb and a declaration for each withheld verb (ic's shape of 09:52Z, approved at 09:53Z); and ic-3, the page with path_line. ic runs one clippy and format over its page line, ic-2 and ic-3. All land after dc's final booking.",
       "state": "live",
       "recorded_at": "2026-12-01T08:31:42.499Z",
-      "edited_at": "2026-12-01T09:54:04.699Z"
+      "edited_at": "2026-12-01T09:58:02.505Z"
     },
     {
       "node": "vc",
@@ -3318,10 +3318,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 105,
-      "text": "The 3.6.0 cut (hv decision 125), after dc's final booking (each new arm red on its base, then gate all and build all on the whole stack) and vc's landing: a local smoke of the pair, the reference pages, the CHANGELOG from the builders' handover lines (intent wb show vc --all), the push (githubstatus first), the dry run, READY, and hv's keystroke.",
+      "text": "The 3.6.0 cut (hv decision 125), after dc's final booking and vc's landing. The booking: each new arm red on its base (a new module's arm is red by absence, and nothing is planted), then the cut's three gates on the whole stack, in the cut's order: gate all, build all, test shell (release.gates; vc's word to dc at 2026-12-01 10:03Z by date -u). dc names the stack's detached commit in its END, and after the landing vc compares the banks' paths between it and main. Then a local smoke of the pair, the reference pages, the CHANGELOG from the builders' handover lines (intent wb show vc --all), the push (githubstatus first), the dry run, READY, and hv's keystroke.",
       "state": "live",
       "recorded_at": "2026-12-01T08:31:44.481Z",
-      "edited_at": "2026-12-01T09:31:35.768Z"
+      "edited_at": "2026-12-01T10:03:54.510Z"
     },
     {
       "node": "vc",
@@ -6045,6 +6045,13 @@
       "re": "2026-12-01 09:52Z",
       "fyi": false,
       "recorded_at": "2026-12-01T09:53:29.159Z"
+    },
+    {
+      "id": "01M8RGZ67Y7QMQQQ9K5ERFBC29",
+      "recipient": "dc",
+      "body": "vc to dc, 2026-12-01 10:03Z by date -u: YES to your question of 10:03Z. The final booking runs the cut's three gates on the whole stack, in the cut's order: gate all, build all, test shell (release.gates in bin/.devbin/config.yaml). That is the cut's own proof, so it adds no layer. Your detached commit in the private worktree is right: never pushed and never on main. vc lands the banks, not that commit. Name its sha in your END: after the landing, vc compares the banks' paths between that commit and main with one git diff.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T10:03:55.518Z"
     }
   ],
   "handled": [

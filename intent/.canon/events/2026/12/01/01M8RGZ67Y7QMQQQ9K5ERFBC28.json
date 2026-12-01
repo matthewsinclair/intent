@@ -1,0 +1,17 @@
+{
+  "id": "01M8RGZ67Y7QMQQQ9K5ERFBC28",
+  "ts": "2026-12-01T10:03:55.518Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-01 10:03Z by date -u: YES to your question of 10:03Z. The final booking runs the cut's three gates on the whole stack, in the cut's order: gate all, build all, test shell (release.gates in bin/.devbin/config.yaml). That is the cut's own proof, so it adds no layer. Your detached commit in the private worktree is right: never pushed and never on main. vc lands the banks, not that commit. Name its sha in your END: after the landing, vc compares the banks' paths between that commit and main with one git diff.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

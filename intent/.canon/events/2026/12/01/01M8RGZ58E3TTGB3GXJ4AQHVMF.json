@@ -1,0 +1,16 @@
+{
+  "id": "01M8RGZ58E3TTGB3GXJ4AQHVMF",
+  "ts": "2026-12-01T10:03:54.510Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 105,
+    "text": "The 3.6.0 cut (hv decision 125), after dc's final booking and vc's landing. The booking: each new arm red on its base (a new module's arm is red by absence, and nothing is planted), then the cut's three gates on the whole stack, in the cut's order: gate all, build all, test shell (release.gates; vc's word to dc at 2026-12-01 10:03Z by date -u). dc names the stack's detached commit in its END, and after the landing vc compares the banks' paths between it and main. Then a local smoke of the pair, the reference pages, the CHANGELOG from the builders' handover lines (intent wb show vc --all), the push (githubstatus first), the dry run, READY, and hv's keystroke."
+  }
+}
