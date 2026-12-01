@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 0d11cff2-2b4f-4633-ba55-5075b75ef114
-heartbeat_at: 2026-12-01 11:14Z
+heartbeat_at: 2026-12-01 11:56Z
 status: active
-focus: "2026-12-01 10:47Z by date -u: HOLD: close cc's 3.6.0 units once the stack (772d8dd0) lands and dc's booking is green."
+focus: "2026-12-01 11:56Z by date -u: FOLDED for fold order 27. HOLD: the proof of I841398a v3 and I542bd9c v2 (queued). TODO: releasing.md step 2 after the landing."
 claims: [ISSUE:I841398abc52a9623, ISSUE:Iaa9b4eed101681af, ST30240599f047bdba, ISSUE:I2adb5e5c026534f7, ISSUE:I542bd9ce7f604235]
 ---
 
@@ -17,11 +17,12 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- releasing.md step 2 for 3.6.0, in one Desk slot once vc says the 19 banks are on main: build all, re-drive docs/known-defects.md with refs/bank/cc/kd360/prep, take the explorer shots, bank the page and any PNG, and hand over the patch id, the pair, its intent --version and the defects preflight.
 
 ## Holds
 
 - Close cc's 3.6.0 units once vc lands the stack (tree 772d8dd0) and dc's booking is green: agents sync, skills sync, packages done, issues I841398a, I7566fa7, Iaa9b4ee, I2adb5e5 and I542bd9c closed.
+- I841398a v3 (refs/bank/cc/i841398a/v3-prerun, c771d9b26210) and I542bd9c v2 (refs/bank/cc/i542bd9c/v2-prerun, ccc1308ccd33) wait on their proof run, ask 01M8RQ63 (driver cc-stack-checks-8.sh), queued for the bounce. When it is green, bank them as v3 and v2 and send one handover to vc and dc.
 
 ## Watch-outs
 

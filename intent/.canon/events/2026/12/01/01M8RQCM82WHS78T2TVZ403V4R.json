@@ -1,0 +1,15 @@
+{
+  "id": "01M8RQCM82WHS78T2TVZ403V4R",
+  "ts": "2026-12-01T11:56:07.298Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "I841398a v3 (refs/bank/cc/i841398a/v3-prerun, c771d9b26210) and I542bd9c v2 (refs/bank/cc/i542bd9c/v2-prerun, ccc1308ccd33) wait on their proof run, ask 01M8RQ63 (driver cc-stack-checks-8.sh), queued for the bounce. When it is green, bank them as v3 and v2 and send one handover to vc and dc."
+  }
+}

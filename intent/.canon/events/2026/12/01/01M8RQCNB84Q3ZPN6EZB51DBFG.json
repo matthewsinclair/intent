@@ -1,0 +1,15 @@
+{
+  "id": "01M8RQCNB84Q3ZPN6EZB51DBFG",
+  "ts": "2026-12-01T11:56:08.424Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "releasing.md step 2 for 3.6.0, in one Desk slot once vc says the 19 banks are on main: build all, re-drive docs/known-defects.md with refs/bank/cc/kd360/prep, take the explorer shots, bank the page and any PNG, and hand over the patch id, the pair, its intent --version and the defects preflight."
+  }
+}
