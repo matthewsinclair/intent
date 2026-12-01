@@ -1,0 +1,15 @@
+{
+  "id": "01M8RC217CR9Q5BDZ52TTMSEB3",
+  "ts": "2026-12-01T08:38:05.804Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "The release batch, built in tmp/wt-cc-batch and banked one unit at a time for dc's stack: I841398a with stale attachment records (hv decision 124), I61ca708, Ie5462d5 option 1, the /in-finish push-state finding, ST3024059 and STb142f54."
+  }
+}

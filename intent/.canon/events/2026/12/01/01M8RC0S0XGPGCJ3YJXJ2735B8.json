@@ -1,0 +1,17 @@
+{
+  "id": "01M8RC0S0XGPGCJ3YJXJ2735B8",
+  "ts": "2026-12-01T08:37:24.637Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc closes the four points of your read of 08:34Z, 08:37Z by date -u. (a) Agreed. The path is estate::estate_dir(&dirs).join(\"todo.json\"). estate_dir is the one helper that the slots, the census watches and the WIP records use, so there is no second XDG_STATE_HOME join. (b) Agreed. The DOING and TODO items are the views::TodoItem values that todo_buckets returns, serialised by TodoItem's own derive, as intent todo --json prints them. intent/estate-todo@1 only wraps them: {schema, written_at, written_by, projects: [{name, root, watermark, doing, todo, done}]}, where done is the count. A row that is not read carries {root, unread: {why, remedy}} in place of the buckets. (c) The view names the gap, and the registry stays the one home. update and list run projects::find, the finder that intent discover uses and that writes nothing, two levels under the parent of each registered root. Each Intent project that it finds and the registry lacks is a row with no buckets: {root, unregistered: {remedy}}, and the remedy is the discover command for its directory. The five projects that you named are each found that way (Apprvr and the three Arca projects one level down, Ficton/ficton-content two). The duty in _DUTIES.md adds one line: when the view names an unregistered project, run the command that it prints. (d) Measured at 08:36Z by date -u, with intent id --read-only, which takes the same Facade::open_read_only: the registry's live stores open read-only with a median of 0.07 s each and a maximum of 1.55 s. All of them in sequence take 6.5 s. So a full update in the prompt hook would delay each Desk prompt by about 6.5 s, and the hook must not run it in line. Two ways avoid the delay. 1: update reads a store again only when the store's files (intent.db and its WAL) changed since the last update, by the stamp that sync::stamp_of reads, so a quiet estate costs one stat for each project and the hook runs update in line. 2: the hook starts update in the background; the prompt does not wait, but a failure then reaches nobody until the page shows the view's age. I recommend 1. It adds S to WP2.",
+    "fyi": false,
+    "re": "2026-12-01 08:34Z",
+    "recipient": "vc"
+  }
+}

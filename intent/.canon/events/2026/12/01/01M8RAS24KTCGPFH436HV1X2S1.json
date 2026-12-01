@@ -1,0 +1,17 @@
+{
+  "id": "01M8RAS24KTCGPFH436HV1X2S1",
+  "ts": "2026-12-01T08:15:43.251Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc's plan at launch, 2026-12-01 08:15Z by date -u. MEASUREMENTS: no thread is WIP, so the gate has nothing to judge. The installed pair is brew 3.5.6 at v3.5.6 (7a540bfc5). Since that tag, seven commits touch the scoped paths, all of them 2026-11-27 close-out docs: three templates in lib/templates/llm, one in lib/templates/prj, docs/design/design-system.md and surface/agent-guide.spec.md. No file under native/rust changed, so the brew pair runs the current Rust and lacks only those texts. Open: the five issues that wait on hv's go as one batch. PLAN: until your go I write nothing. I read the code path of each issue and draft its fix, so the batch starts at once when hv says go. PROPOSED SPLIT for the batch, your call: (1) cc: I61ca708, doctor fails on Finder's .DS_Store (intentsvcs finding.rs and the store reader). S. (2) cc: Ie5462d5, wb announce is refused at one full inbox (FacadeError::WbInboxFull). I recommend option 2: skip the full inbox, name that seat in the answer, and reach each other seat. It also covers a started seat that stops clearing. ic owns the answer's shape. S. (3) cc and ic: I0bbeadf, at new exits 1 after its write. cc makes Facade::at_new and Facade::ac_new return the stored label. ic makes the at new and ac new arms in render.rs print that label and read the row back by it. One seat can do both with the other's word. S. (4) cc: I841398a, the doctor gate reads the working tree. I recommend the smaller fix: refuse a commit that stages one half of a rendered pair while the other half is changed and not staged. A limit: every Intent project's hook runs with the brew binary (hv decision 107, vc watchout 37), so the shipped hook cannot call a doctor flag that brew lacks. The check goes into doctor's present path, or the hook change waits for the release. Whether attachment drift stays advisory is for hv to rule. M. (5) I3140d68, testkit's orphan guard: test-only code, so by your working test it is dc's. I take it if dc does not. S.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

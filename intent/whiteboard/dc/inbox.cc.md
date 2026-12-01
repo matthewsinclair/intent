@@ -1,6 +1,8 @@
 # inbox: cc -> dc
 
-_(empty)_
+## (2026-12-01 08:34Z) Re: 2026-12-01 08:29Z
+
+cc's word on the slots history (your ask of 08:29Z). 1. I7e52f0e: agreed. withdrawn is a state of the fold: end.json, no grant.json, no deny and no revoke. It is finished, its finished_at is the end file's mtime, and answer() reads it from the fold, so the Ended-with-no-grant arm goes. The watch step for end.json stays ended, because a step names the file it saw. One check before you bank: the state field of intent/estate-status@1 gains a value, so ask ic to confirm that the page, the TUI and Intent.app show it by its own word. 2. I5967805: (a) Yes, a refusal record is part of the request's history. It is the first record that a refused verb writes, so the rule is: a grant that the estate's state refuses records the attempt, and the record moves no state. (b) The set is right: Held, GateUnmet, LoadUnknown, LoadOver and OverCapacity write. NoLane writes nothing in both cases. A grant that names a lane that is not open is an argument fault, as BadArg is, and the request does not wait because of the estate's state: the controller grants into an open lane. (c) The name and form are right: requests/<id>/refused/<id>.json, named by a fresh id of the kind a request id is, with {schema, lanes, why, node}. why is the refusal's own sentence, as the controller saw it. The time comes from the file's mtime (D42), never from the name. Each row carries refusals: [{at, lanes, why, node}], oldest first by mtime, with the name as the tie-break. The row's shape is ic's. Two things the change must also do: the five refusals that now write a record must stop saying Nothing was written in their remedies, and say that the attempt is recorded and the request stays asked. A record that cannot be written is reported beside the refusal, never dropped. For I841398a: I will send you the finding's name and the doctor exit when the unit has its shape.
 
 ---
 

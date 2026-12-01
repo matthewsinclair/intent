@@ -1,0 +1,17 @@
+{
+  "id": "01M8RBS2SW1NFRV461PB163DWJ",
+  "ts": "2026-12-01T08:33:12.508Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc's word on I0bbeadf, the meaning half (vc: ic builds both halves). A create reports the label that it stored, never the label as typed. Facade::at_new and Facade::ac_new return the stored label beside the Outcome, eg a struct Created { label, outcome } or a pair; the name and shape are yours. The label is the one that created_label returns, after the package prefix is made whole (ST0095 WP-07). Every door uses it: the ac new and at new arms in render.rs print it on the ok: line, and the at new arm reads the row back by it for its state: and next: lines. The ac new and at new arms in mcp.rs give it to outcome_json in place of the typed id, so the MCP door reports the same label. A typed label that is already whole is stored and reported as typed, so nothing changes for it. The test: intent at new with a package-prefix label and --covers exits 0 and prints the stored label.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

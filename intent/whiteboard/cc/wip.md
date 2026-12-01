@@ -2,9 +2,9 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 6487d471-52ef-4083-9fd8-f1f0c35e1b20
-heartbeat_at: 2026-11-27 09:29Z
-status: paused
+session_id: 0d11cff2-2b4f-4633-ba55-5075b75ef114
+heartbeat_at: 2026-12-01 08:32Z
+status: active
 focus: "2026-11-27 09:27Z by date -u: DOING: send vc the close-out reply, then release and shut down. TODO: none."
 claims: []
 ---
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- The release batch, built in tmp/wt-cc-batch and banked one unit at a time for dc's stack: I841398a with stale attachment records (hv decision 124), I61ca708, Ie5462d5 option 1, the /in-finish push-state finding, ST3024059 and STb142f54.
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Estate Todo code (cc WP1 to WP5) waits until hv approves the Phase 0 designs that vc puts to hv.
 
 ## Watch-outs
 
