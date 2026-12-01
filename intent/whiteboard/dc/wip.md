@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 02df109b-d245-4b38-ac73-88ba753f7c58
-heartbeat_at: 2026-12-01 13:27Z
-status: paused
-focus: "2026-12-01 13:11Z by date -u: HELD by fold order 28 until vc's bounce, which follows hv's move. HOLD 57: the worktree goes after vc's landing of the 3.6.0 banks."
+heartbeat_at: 2026-12-01 14:34Z
+status: active
+focus: "2026-12-01 14:34Z by date -u: hold 57 done after vc's LANDED (14:31Z): tmp/wt-dc-i3140d68 removed by the fold checks. No open item; waiting for vc's next order."
 claims: [ISSUE:I3140d6873336e73f, ISSUE:I7e52f0e4eb99bd1c]
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- The worktree tmp/wt-dc-i3140d68 holds the booking's scratch stack 705a9504f and pages 79dcf3807. Released when vc's landing of the 3.6.0 banks is on main, with refs/bank/dc/i841398a-gate-test/v2 and refs/bank/dc/critic-followup/v1 among them. Then remove the worktree by the fold checks; the pages commit is scratch and never lands. vc closes I3140d68 and I7e52f0e at that landing.
+_(none)_
 
 ## Watch-outs
 
