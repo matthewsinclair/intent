@@ -3229,7 +3229,8 @@
       "kind": "watchout",
       "seq": 36,
       "text": "GitHub reported an incident from 2026-11-25 16:14Z (Git Operations degraded), relayed by devbin-vc. Before Intent's push and the cut, read https://www.githubstatus.com and push only when Git Operations is operational.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T17:37:27.069Z",
       "recorded_at": "2026-11-25T16:22:36.372Z"
     },
     {
@@ -3331,7 +3332,8 @@
       "kind": "decision",
       "seq": 135,
       "text": "(2026-12-01 09:10Z by date -u, vc's arbitration under hv decision 123, on ic's question of 09:07Z) FLAGS_OF IS A CHECKED DECLARATION. Each dispatch row keeps its own flags. flags_of names the one source row, and the table's load refuses a row that lacks one of its source's flags or carries one changed, with a remedy that names both rows. So no reader of the raw table changes, and no copy can drift. Option (a), a resolver in dispatch.rs and a second one in jq, was refused as a second home. todo takes flags_of todo list, so today's copy is checked too. ic builds it in ic-2 (S). Changed at 09:45Z by date -u, after vc read ic-2's WIP bank: a row can also carry flags that its source does not have, eg the --flush and --prune flags of estate todo's done verb.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T17:37:28.044Z",
       "recorded_at": "2026-12-01T09:10:53.645Z",
       "edited_at": "2026-12-01T09:45:15.387Z"
     },

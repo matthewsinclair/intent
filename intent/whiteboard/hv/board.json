@@ -1259,7 +1259,8 @@
       "kind": "decision",
       "seq": 122,
       "text": "(hv, 2026-11-29, by the question dialog in devbin-vc's window, read by 15:41Z on devbin-vc's date -u; relayed by devbin-vc as its decision 416, not heard first-hand by vc; the options' wording devbin-vc's, the choice hv's, in each case the recommended option) INTENT'S RECORD COMMITS STAY LOCAL, AND INTENT-VC CLOSES AFTER ITS RECORDS. hv chose \"Stay local (Recommended)\": \"They stay local until each project's next real push, so no extra CI cycles run now.\" So eea6eda9e, which holds issues I0bbeadf and Ie5462d5, and vc's board commits after it stay on Intent's local main until Intent's next real push. hv chose \"Close after records (Recommended)\": \"Each records your answers, leans its board and releases it, then tells devbin-vc that it is ready to close.\" hv has not ruled on when Intent's open issues are fixed: they wait on hv's go, as one batch for the next cut (intent/wip.md).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T17:37:15.304Z",
       "recorded_at": "2026-11-29T15:42:45.226Z"
     },
     {
@@ -1267,7 +1268,8 @@
       "kind": "decision",
       "seq": 123,
       "text": "(hv, 2026-12-01, first-hand in prose in vc's session, four messages read by 08:25Z on vc's date -u; hv's words, quoted in the context of thread STae4f78746835b5f4) ESTATE TODO, IN ONE RELEASE THAT IS PROVEN LOCALLY FIRST. hv asked for intent estate todo with the semantics of intent todo, estate-wide, kept current by the Claude that holds the Desk, and for a live, read-only page at /estate/todo. /estate/status and /estate/todo are two pages, and the last segment of each page's path line links to the other page. The vc profile, and perhaps sc's, says that it is the Desk's job to keep it current. vc made and started the thread on hv's word: Estate Todo, STae4f78746835b5f4, at 92d6803a8. cc builds the back end and ic the front end. vc arbitrates both designs against the Highlander rule, gives hv its own feedback on the ideas and the designs, and puts each open question to hv in vc's window with its context, the question, the options and a recommendation. hv on the release: \"AS ALWAYS I don't want multiple bitty releases; I just want a single release that we know has been built and tested locally and works before we go to the expense of remote CI/CD builds and the full release cycle.\" hv asked vc to review intent outstanding for what else rides it. vc's reading, not hv's words: this is hv's go for every open issue, as one batch in that release.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T17:37:16.544Z",
       "recorded_at": "2026-12-01T08:25:22.741Z"
     },
     {
@@ -1275,7 +1277,8 @@
       "kind": "decision",
       "seq": 124,
       "text": "(hv, 2026-12-01, first-hand in vc's question dialog, answered by 08:31Z on vc's date -u; the questions and options vc's wording, each choice hv's and each the recommended option) FOUR RULINGS FOR THE NEXT RELEASE. (1) intent estate todo done <project>:<spec> writes nothing: it prints the command to run in that project, so each project's own seats keep the close, and the Desk writes into no other project's store. (2) The estate view shows DOING and TODO in full, and DONE as one count for each project, with no new flag; a project's full DONE list stays intent todo in that project. (3) Three parked threads go into the release: ST7fb2f12 (organize --help still names .intentfiles; ic), ST3024059 (the AGENTS.md line for bin/devbin howto forllms; cc) and STb142f54 (v1-manifest subagents cannot be uninstalled; cc). ST9f245bf and the five older parked threads stay parked. (4) I841398a: a staged attachment file whose store record is stale refuses the commit too, with the remedy intent sync --to-store <ID> and then both files staged; cc builds it in the same unit.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T17:37:17.488Z",
       "recorded_at": "2026-12-01T08:31:13.417Z"
     },
     {
@@ -1283,7 +1286,8 @@
       "kind": "decision",
       "seq": 125,
       "text": "(hv, 2026-12-01, first-hand in vc's question dialog, answered by 08:46Z on vc's date -u; the questions and options vc's wording, each choice hv's and each the recommended option) ESTATE TODO'S DESIGN IS APPROVED, AND THE RELEASE IS 3.6.0. (1) Freshness: the Desk's prompt hook runs intent estate todo update, which re-reads only the projects whose store changed since its last run. (2) intent estate todo takes the flags of todo list by reference, --json included, as intent todo does. (3) The next release is 3.6.0, a minor, for the new verb and the new page. (4) hv approved the Phase 0 design (design-back-end.md at 83a475551 and design-front-end.md, with vc's Highlander rulings of 08:41Z): cc and ic create their work packages from the notes, each with its objective, acceptance and size, and start the code. vc's decisions, which hv can reverse: no TUI explorer view in this release, and no --browser flag on estate todo.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T17:37:18.437Z",
       "recorded_at": "2026-12-01T08:46:13.585Z"
     },
     {
@@ -1291,7 +1295,8 @@
       "kind": "decision",
       "seq": 126,
       "text": "(hv, 2026-12-01, first-hand in vc's question dialog, answered by 10:39Z on vc's date -u; the questions and options vc's wording, each choice hv's) THE PROJECT REGISTRY: THREE DEAD ROOTS GO, THE REGISTRY IS AUDITED FOR DRIFT, AND DISCOVER DROPS DEAD ROOTS IN 3.6.0. hv, on the estate todo page's 'not read' rows: \"These two are dead: A3/a3-content Arca/arca_notionex. Why are they even in the list? And Courses is also dead, and has moved to Writing.\" vc's answer: intent discover registered them while they were live, and no Intent verb removes an entry from ~/.config/intent/projects.json. (1) hv chose to remove the three now, and added: \"Definitely do #1 above, but let's also have a look at what else is in there, and audit it properly for drift, too.\" (2) hv chose the recommended option: intent discover <dir> also removes each registered root under <dir> that no longer holds an Intent project, and prints each root that it removes. cc builds it in 3.6.0 as issue I542bd9c (S), in one more run before dc's final booking.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T17:37:19.374Z",
       "recorded_at": "2026-12-01T10:40:27.389Z"
     },
     {
@@ -1299,7 +1304,8 @@
       "kind": "decision",
       "seq": 127,
       "text": "(hv, 2026-12-01, first-hand in vc's question dialog, answered by 10:45Z on vc's date -u; the questions and options vc's wording, each choice hv's and each the recommended option) THE REGISTRY AUDIT THAT hv DECISION 126 ASKED FOR. vc removed the three dead roots (42 entries to 39) and audited the rest against the disk. hv chose (1) to remove a scratch copy of a client initiative, which was the second registered project of its name, and (2) to register the 12 live Intent projects on disk that the registry missed: five client initiatives, five projects under prj (Apprvr, Arca/arca_catalog, Arca/arca_design, Arca/arca_example and Ficton/ficton-content), and sparks and writing/Longform/Books/Nonfic/leading-innovation. vc did both by 10:45Z, each registration by intent discover <path> --depth 0: the registry holds 50 roots, each a live Intent project. Left out by the audit: an archived copy under Arca/_archive, a project nested inside arca_catalog, and the upgrade backups, worktrees and scratch clones. On ic's screenshots of the estate todo page, hv said: \"they look _great_! Nice work ... let's push on and get this shipped.\"",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T17:37:20.351Z",
       "recorded_at": "2026-12-01T10:45:18.988Z"
     },
     {
@@ -1307,7 +1313,8 @@
       "kind": "decision",
       "seq": 128,
       "text": "(hv, 2026-12-01, in devbin-vc's window, chosen at 10:53Z by devbin-vc's date -u; relayed by devbin-vc at 10:54Z and not heard first-hand by vc; the option's wording devbin-vc's, the choice hv's) THE STb142f54 CLEANUP GOES TO ALL THREE SYSADM SEATS. hv chose option A: each machine's sysadm seat cleans the subagents that a v1 manifest installed, once, as package d613a7a2 records (subagents sync --force; delete each v1-only agent file that still matches its v1 checksum; delete ~/.local/share/intent/agents/installed-agents.json). rhadamanth was done at 10:54:14Z: no v1-only agent file was on disk, and installed-agents.json is deleted, with a copy in rhadamanth-sysadm's backup. kovacs and gyges follow, and devbin-vc sends each result to vc. STb142f54's AC-d613a7a2.2 is satisfied when all three are in.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T17:37:21.295Z",
       "recorded_at": "2026-12-01T10:54:35.775Z"
     },
     {
@@ -1315,7 +1322,8 @@
       "kind": "decision",
       "seq": 129,
       "text": "(hv, 2026-12-01, first-hand in vc's question dialog, answered by 11:51Z on vc's date -u; the question and options vc's wording, the choice hv's and the recommended option) DOCTOR MAY READ GIT_INDEX_FILE, IN doctor.rs ALONE (AC-11.3). The commit-gate fix I841398a reads GIT_INDEX_FILE to know that git is making a commit, so that its staged checks (half-staged and staged-drift) judge only a commit, and intent sync --apply still repairs a pull in one command. hv allowed the read, confined to one file, doctor.rs, as HOME is confined to one file: git sets the variable in every commit hook, so it is git's hook protocol and not user configuration. cc adds the row to no_intent_home.rs's one-file allowances, citing this ruling. hv declined the other option: no new read, with the staged checks on every doctor run and an internal skip for sync --apply.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T17:37:22.276Z",
       "recorded_at": "2026-12-01T11:51:54.464Z"
     },
     {
@@ -1323,7 +1331,8 @@
       "kind": "decision",
       "seq": 130,
       "text": "(hv, 2026-12-01, in zeop-sc's window; relayed by zeop-sc and read by vc at 12:39Z on vc's date -u; not heard first-hand by vc; the rule's wording sc's. hv confirmed it in devbin-vc's window, \"Yes, A.\", relayed by devbin-vc at 12:45Z by its date -u; the option's wording devbin-vc's) INTENT'S MAIN GOES TO cordee-sandbox AS WELL AS TO local AND upstream. sc renamed the client remote in Intent's checkout from cordee to cordee-sandbox between 12:27:19Z and 12:31:49Z by sc's date -u. The URL did not change, and no file in the tree names the remote. At 12:36:55Z by sc's date -u, sc pushed GitHub's main (aa15e90) and the tags v3.5.4 to v3.5.6 there from a mirror, with each release's files. Intent's pre-push hook refused sc's push of the local main because the pair did not describe the tree, and sc neither built nor bypassed it. Option A, as hv confirmed it: release.remotes does not change, so the cut pushes to local and upstream. After the cut, vc pushes main and the v3.6.0 tag to cordee-sandbox and tells sc. sc then adds the GitLab release on hv's word, with the files of GitHub's v3.6.0 release, each checked against GitHub's digest. No push before hv's cut (devbin-vc, 12:04Z).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T17:37:23.202Z",
       "recorded_at": "2026-12-01T12:39:46.480Z",
       "edited_at": "2026-12-01T12:46:07.706Z"
     },
@@ -1332,7 +1341,8 @@
       "kind": "decision",
       "seq": 131,
       "text": "(hv, 2026-12-01, in zeop-sc's window; relayed by zeop-sc and read by vc at 15:41Z on vc's date -u; not heard first-hand by vc; hv's words as sc relayed them) THE GITLAB RELEASE ON cordee-sandbox IS INTENT'S WORK, FROM 3.6.0 ON. hv: \"We will do all of this from the Intent project.\" So sc does not make it. This replaces the second half of hv decision 130: after a cut, Intent's vc pushes main and the tag to cordee-sandbox and, on hv's go, makes the GitLab release with the files of GitHub's release, each checked against GitHub's digest.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T17:37:24.159Z",
       "recorded_at": "2026-12-01T15:41:21.378Z"
     },
     {
@@ -1349,7 +1359,8 @@
       "kind": "decision",
       "seq": 133,
       "text": "(hv, 2026-12-01, first-hand in vc's question dialog, answered by 16:19Z on vc's date -u, and then in prose in vc's session with two screenshots of /estate/todo; the questions and options vc's wording, each choice hv's and each the recommended option) HIDE A PROJECT ON /estate/todo. hv: a \"hide\" button at the top right of each project's panel hides it, because at any one time hv works on a subset of the projects and the others are noise. A project is hidden whole: it leaves both the DOING and the TO DO column, and hv does not want \"hidden for doing\" apart from \"hidden for todo\". A HIDDEN section, shaped like the DONE section, lists each hidden project as a button; clicking it brings the project back into both columns. (1) The hidden list is kept in the browser's local storage: the page stays read-only, and intent estate todo in a terminal still shows every project. (2) The words are \"hide\" and \"HIDDEN\"; \"park\" already means a thread that waits on hv. ic builds it (S), for the next release.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T17:37:25.126Z",
       "recorded_at": "2026-12-01T16:18:17.915Z",
       "edited_at": "2026-12-01T16:19:26.702Z"
     },
@@ -1358,7 +1369,8 @@
       "kind": "decision",
       "seq": 134,
       "text": "(hv, 2026-12-01, first-hand in vc's question dialog, answered by 16:29Z on vc's date -u; the question and options vc's wording, the choice hv's and the recommended option) CUT 3.6.1 NOW. It carries cc's I2b4e015 (intentd's census deleted the estate todo view, so /estate/todo did not work in 3.6.0) and ic's Iac7d74e (hide a project on /estate/todo, hv decision 133). The path is 3.6.0's: dc's final booking of the stack (gate all, build all, test shell), vc's landing, step 2, the dry run, READY, and hv's keystroke. Page changes ready before the booking ride too. After the cut, Intent pushes only to local and upstream and tells zeop-sc (hv decision 132).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T17:37:26.067Z",
       "recorded_at": "2026-12-01T16:29:30.647Z"
     },
     {
