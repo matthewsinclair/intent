@@ -163,3 +163,6 @@ intent/todo.md
 
 # An Intent view of many records: every clone renders its own from the store, so none is committed.
 intent/st/*/acceptance.md
+
+# Finder's view settings on macOS: per-machine, never committed.
+intent/**/.DS_Store
