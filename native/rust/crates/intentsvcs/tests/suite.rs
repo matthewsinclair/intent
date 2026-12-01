@@ -247,6 +247,8 @@ mod egest_refuses_to_empty_the_estate;
 mod elixir_references_resolve_through_the_compiler_tracer;
 #[path = "error_remedies.rs"]
 mod error_remedies;
+#[path = "estate_todo_view.rs"]
+mod estate_todo_view;
 #[path = "event_log_envelopes.rs"]
 mod event_log_envelopes;
 #[path = "every_declared_form_resolves_to_an_entity.rs"]

@@ -2069,6 +2069,105 @@ fn write_row(out: &mut String, row: &TodoItem, depth: usize) {
   }
 }
 
+/// The paragraph under the estate view's heading.
+const ESTATE_TODO_INTRO: &str = "A DOING / TODO / DONE view of every Intent project in this host's registry: one row per steel thread, with its work packages nested beneath it, under its project. DONE is one count for each project, and `intent todo` in a project lists its own. Generated -- change a status with the CLI in its project, never by editing this view.\n\n";
+
+/// The estate's todo view as text (STae4f787): one DOING, one TODO and one
+/// DONE, with a heading for each project that has rows in a bucket, DONE as
+/// one count for each project read (hv decision 124), then the projects that
+/// were not read and the Intent projects that the registry lacks.
+///
+/// **ON THIS VIEW'S OWN ROW WRITER** (`items`, `write_row`), so a row in
+/// the estate's view reads as it reads in its project's `todo.md`.
+pub fn estate_todo(view: &crate::estate::todo::EstateTodo) -> String {
+  use crate::estate::todo::ProjectState;
+  let mut doing: Vec<(&str, &[TodoItem])> = Vec::new();
+  let mut todo: Vec<(&str, &[TodoItem])> = Vec::new();
+  let mut done: Vec<String> = Vec::new();
+  let mut unread: Vec<String> = Vec::new();
+  let mut unregistered: Vec<String> = Vec::new();
+  for project in &view.projects {
+    match &project.state {
+      ProjectState::Read {
+        watermark,
+        doing: doing_rows,
+        todo: todo_rows,
+        done_count,
+      } => {
+        doing.push((project.name.as_str(), doing_rows.as_slice()));
+        todo.push((project.name.as_str(), todo_rows.as_slice()));
+        done.push(match watermark {
+          Some(mark) => format!("- {}: {done_count} done since {mark}\n", project.name),
+          None => format!("- {}: {done_count} done\n", project.name),
+        });
+      }
+      ProjectState::Unread(why) => unread.push(format!(
+        "- {} (`{}`): {} Remedy: {}\n",
+        project.name, project.root, why.why, why.remedy
+      )),
+      ProjectState::Unregistered(how) => unregistered.push(format!(
+        "- {} (`{}`): {}\n",
+        project.name, project.root, how.remedy
+      )),
+    }
+  }
+  let mut out = String::from("# Estate TODO\n\n");
+  out.push_str(ESTATE_TODO_INTRO);
+  out.push_str(&estate_bucket("DOING", &doing));
+  out.push_str(&estate_bucket("TODO", &todo));
+  out.push_str(&estate_lines("DONE", &done));
+  if !unread.is_empty() {
+    out.push_str(&estate_lines("Not read", &unread));
+  }
+  if !unregistered.is_empty() {
+    out.push_str(&estate_lines("Not registered", &unregistered));
+  }
+  if !view.unscanned.is_empty() {
+    let lines: Vec<String> = view
+      .unscanned
+      .iter()
+      .map(|why| format!("- {why}\n"))
+      .collect();
+    out.push_str(&estate_lines(
+      "Not scanned for unregistered projects",
+      &lines,
+    ));
+  }
+  while out.ends_with('\n') {
+    out.pop();
+  }
+  out.push('\n');
+  out
+}
+
+/// One bucket of the estate's view: a heading for each project with rows in
+/// it, each project's rows by [`items`], and [`EMPTY_ITEMS`] when no project
+/// has any.
+fn estate_bucket(name: &str, projects: &[(&str, &[TodoItem])]) -> String {
+  let mut out = format!("## {name}\n\n");
+  let mut any = false;
+  for (project, rows) in projects {
+    if rows.is_empty() {
+      continue;
+    }
+    any = true;
+    out.push_str(&format!("### {project}\n\n{}", items(rows)));
+  }
+  if !any {
+    out.push_str(&format!("{EMPTY_ITEMS}\n\n"));
+  }
+  out
+}
+
+/// A section of the estate's view whose lines are written already, or
+/// [`EMPTY_ITEMS`] when it has none.
+fn estate_lines(name: &str, lines: &[String]) -> String {
+  if lines.is_empty() {
+    return format!("## {name}\n\n{EMPTY_ITEMS}\n\n");
+  }
+  format!("## {name}\n\n{}\n", lines.concat())
+}
+
 // ---------------------------------------------------------------------------
 // Rendering the whole estate, and the skew check
 // ---------------------------------------------------------------------------

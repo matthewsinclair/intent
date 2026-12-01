@@ -1177,6 +1177,17 @@ fn write_once<T: Serialize>(path: &Path, record: &T) -> Result<(), SlotError> {
   write(path, record)
 }
 
+/// Refuses unless the caller is the live controller, read from `dirs` now: the
+/// check every slot verb runs, for a verb outside the slots that only the Desk
+/// runs, eg `estate todo update` (STae4f787). One check, so one refusal.
+pub(crate) fn require_controller(
+  dirs: &Dirs,
+  caller: &Caller,
+  verb: &str,
+) -> Result<(), SlotError> {
+  ensure_controller(&read_strict(dirs), caller, verb)
+}
+
 /// Refuses unless the caller is the live controller.
 fn ensure_controller(slots: &Slots, caller: &Caller, verb: &str) -> Result<(), SlotError> {
   match slots.live_controller() {

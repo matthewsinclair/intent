@@ -35,6 +35,7 @@ pub mod census;
 pub mod clock;
 pub mod coordinator;
 pub mod slots;
+pub mod todo;
 pub mod usage;
 
 /// The schema of the value [`status`] returns.
