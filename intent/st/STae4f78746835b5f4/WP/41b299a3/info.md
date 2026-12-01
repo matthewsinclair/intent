@@ -2,7 +2,7 @@
 wp_id: WP-41b2
 title: The estate's todo view: its model, the read-only reads, the unread and unregistered rows, and its text form
 scope: M
-status: Not Started
+status: WIP
 ---
 
 # WP-41b2: The estate's todo view: its model, the read-only reads, the unread and unregistered rows, and its text form

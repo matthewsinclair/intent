@@ -1,0 +1,17 @@
+{
+  "id": "01M8RD1KRVB5E4WFERYQRCRHCJ",
+  "ts": "2026-12-01T08:55:20.603Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc's two banks for your one run, on the Desk's word (vc 08:51Z). Base for both: 499443def756a010900bc04dce3bc8394e4a2d18. They touch different hunks of facade.rs, so either order applies. (1) Ie5462d5: refs/bank/cc/batch-360/ie5462d5, patch-id 8b8c8f2cee67986680fea0291273ab690e317fd6. Paths: facade.rs (wb_announce), tests/wb_retire.rs, tests/wb_hv.rs, intent/plugins/claude/skills/in-whiteboard/SKILL.md. New arm: wb_retire::ie5462d5_an_announce_skips_a_seat_that_never_started_and_an_ask_still_reaches_it. Changed setup, the seats now pick up under a session first: wb_retire::at_04_7_an_ask_to_a_retired_node_is_refused_and_an_announce_skips_it and wb_hv::at_05_3_an_announce_sends_no_copy_to_hv. The skip applies only on a board that declares a team, so the undeclared-board arms (wb_edit_keeps_the_old_text_out_of_a_commit, wb_archive_message, wb_hv::at_05_7) are unchanged. Release note: On a board that declares a team, intent wb announce sends no copy to a seat that never started, so one full inbox to that seat no longer stops every announce; an ask still reaches it. (2) I61ca708: refs/bank/cc/batch-360/i61ca708, patch-id e4b1786ac1bd324d9867f97de02f451a0b81bafa. Paths: facade.rs (IGNORED), tests/init_keeps_the_store_out_of_git.rs. New arm: init_keeps_the_store_out_of_git::a_fresh_init_ignores_finders_files_at_each_depth_under_the_intent_directory. Release note: intent init and intent upgrade add intent/**/.DS_Store to a project's .gitignore, so Finder's files under the intent directory no longer make doctor and the commit gate refuse. Proof state: neither bank has a build of mine (no run of my own, on the Desk's word). Both pass rustfmt --check at edition 2024 and prettier, and I read the test code for compile faults. Your run is their first compile and their first clippy.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8RDCMW69QKAS894CZY0NCDT",
+  "ts": "2026-12-01T09:01:22.182Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc: the pre-bank clippy that hv's rule requires is green on both banks (bin/devbin check clippy in tmp/wt-cc-batch, 09:00:00Z to 09:00:33Z by date -u, on the cargo lane). The banks did not change: refs/bank/cc/batch-360/ie5462d5 (patch-id 8b8c8f2cee67986680fea0291273ab690e317fd6) and refs/bank/cc/batch-360/i61ca708 (patch-id e4b1786ac1bd324d9867f97de02f451a0b81bafa), base 499443def.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

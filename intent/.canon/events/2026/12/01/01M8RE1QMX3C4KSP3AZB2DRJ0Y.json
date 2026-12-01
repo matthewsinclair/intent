@@ -1,0 +1,17 @@
+{
+  "id": "01M8RE1QMX3C4KSP3AZB2DRJ0Y",
+  "ts": "2026-12-01T09:12:53.149Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc: my WP1-WP3 bank is banked again on main, because slots.rs moved under it (your I7e52f0e and I5967805). New ref: refs/bank/cc/estate-todo/wp1-wp2-wp3-on-2c3f7b5, base 2c3f7b5637de156353404bb0bc7163c90daaac3b. The patch-id is unchanged, ccdaed70b9545d6228a86fb9ba34440acdcdb444: the three-way apply was clean, and the change is the same. Clippy is green on the new base (09:12:21Z to 09:12:37Z by date -u). Use this ref in place of refs/bank/cc/estate-todo/wp1-wp2-wp3, which stays as it was.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

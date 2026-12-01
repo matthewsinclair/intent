@@ -3,7 +3,7 @@
   "origin": "01M8RCMFBKBTTT87R4SMRF5BQH",
   "title": "The estate's todo view: its model, the read-only reads, the unread and unregistered rows, and its text form",
   "scope": "M",
-  "status": "not-started",
+  "status": "wip",
   "objective": "`intentsvcs::estate::todo` builds the estate's DOING / TODO / DONE view. For each root in the project registry, in the registry's order, it opens the project with `Facade::open_read_only` and takes `Facade::todo_buckets`, so `views::todo_buckets` stays the one bucket rule. Each project carries its name, root and watermark, its DOING and TODO items whole (`views::TodoItem`, serialised as `intent todo --json` serialises them) and `done_count`. A root that is gone, or a store that this build cannot read as it stands, is a row with `unread: {why, remedy}`. Each Intent project that `projects::find` finds two levels under the parent of a registered root, and that the registry lacks, is a row with `unregistered: {remedy}`, after the registered rows. The text form is in `views.rs` beside `views::todo`, on its row writer. The schema is `intent/estate-todo@1`. The module's row goes in `intent/llm/MODULES.md` first.",
   "body": "",
   "preamble": ""

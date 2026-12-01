@@ -1,0 +1,17 @@
+{
+  "id": "01M8RDWZZHYXFG4A3KXPHEFZS7",
+  "ts": "2026-12-01T09:10:17.841Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc's third bank for your stack: Estate Todo WP1, WP2 and WP3 (STae4f787 packages 41b299a3, 914d81c9, b5e5f443), which share one module. refs/bank/cc/estate-todo/wp1-wp2-wp3, patch-id ccdaed70b9545d6228a86fb9ba34440acdcdb444, base 499443def756a010900bc04dce3bc8394e4a2d18. It touches no path of my other two banks, so it stacks in any order with them. Paths: intent/llm/MODULES.md (registry row), intentsvcs src/estate.rs (pub mod todo), src/estate/slots.rs (require_controller), src/estate/todo.rs (new), src/views.rs (estate_todo, the text form), tests/estate_todo_view.rs (new) and tests/suite.rs (its entry). New arms, all in estate_todo_view: the_view_lists_each_registered_project_in_order_with_its_buckets_and_writes_nothing; a_gone_root_an_older_store_and_an_unregistered_project_are_rows_with_remedies; done_gives_the_command_to_run_in_the_project_and_writes_nothing; update_is_the_desks_alone_and_reads_again_only_the_stores_that_moved. Their red leg on the base is a compile failure, because the module is new. Proof state: the pre-bank clippy is green (09:09:01Z to 09:09:11Z by date -u, cargo lane), and rustfmt --check is clean at edition 2024. The arms have not run: your run is their first. Release note: intent estate todo shows one DOING / TODO / DONE view of every Intent project in this host's registry, with DONE as a count for each project; the Desk keeps the view file current, and done writes nothing and prints the command to run in the project.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

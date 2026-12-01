@@ -2,7 +2,7 @@
 wp_id: WP-914d
 title: estate todo update: the controller check, the view file, and a read of only the stores that changed
 scope: M
-status: Not Started
+status: WIP
 ---
 
 # WP-914d: estate todo update: the controller check, the view file, and a read of only the stores that changed
