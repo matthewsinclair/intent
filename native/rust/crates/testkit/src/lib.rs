@@ -279,35 +279,13 @@ pub fn output_retrying_busy(mut build: impl FnMut() -> Command, what: &str) -> O
 /// Call it from a crate's suite with its own `CARGO_MANIFEST_DIR`.
 pub fn assert_no_orphan_suite_members(manifest_dir: &str) {
   let root = Path::new(manifest_dir);
-  let dir = root.join("tests");
-  let suite = std::fs::read_to_string(dir.join("suite.rs")).expect("the suite must exist");
-  let manifest = std::fs::read_to_string(root.join("Cargo.toml")).expect("the manifest must exist");
-
-  let declared = declared_suite_paths(&suite);
-  let independent = independently_declared_targets(&manifest);
-
-  let mut orphans: Vec<String> = Vec::new();
-  for entry in std::fs::read_dir(&dir).expect("tests/ must be readable") {
-    let entry = entry.expect("a readable dir entry");
-    if !entry.file_type().expect("a file type").is_file() {
-      continue;
-    }
-    let name = entry.file_name().to_string_lossy().to_string();
-    if !name.ends_with(".rs") || name == "suite.rs" {
-      continue;
-    }
-    if declared.contains(&name) || independent.contains(&name) {
-      continue;
-    }
-    orphans.push(name);
-  }
-  orphans.sort();
+  let (declared, orphans) = suite_members(root);
 
   assert!(
     orphans.is_empty(),
-    "these files under tests/ are compiled by NOTHING and run NOWHERE -- declare each in \
-     tests/suite.rs as `#[path = \"<name>\"] mod <stem>;`, or give it its own [[test]] in \
-     Cargo.toml if it must stay a separate process: {orphans:?}"
+    "these files under tests/ are compiled by NOTHING and run NOWHERE. Declare each in \
+     tests/suite.rs by a `#[path = \"<name>\"]` line with `mod <stem>;` after it, or give \
+     it its own [[test]] in Cargo.toml if it must stay a separate process: {orphans:?}"
   );
 
   // The guard's own positive control. A guard over a set it cannot read is a
@@ -315,10 +293,49 @@ pub fn assert_no_orphan_suite_members(manifest_dir: &str) {
   // make every branch above vacuous while reporting exactly the same green.
   assert!(
     !declared.is_empty(),
-    "no `#[path]` declarations parsed out of {} -- this guard was reading nothing \
+    "no `#[path]` declarations parsed out of {}: this guard was reading nothing \
      and would have passed over any orphan at all",
-    dir.join("suite.rs").display()
+    root.join("tests").join("suite.rs").display()
   );
+}
+
+/// The paths that `tests/suite.rs` under `root` declares, and the test sources
+/// under `root/tests/` that nothing compiles, sorted. A test source is
+/// compiled when the suite declares it, or when the manifest gives it a
+/// `[[test]]` target of its own.
+fn suite_members(root: &Path) -> (BTreeSet<String>, Vec<String>) {
+  let dir = root.join("tests");
+  let suite = std::fs::read_to_string(dir.join("suite.rs")).expect("the suite must exist");
+  let manifest = std::fs::read_to_string(root.join("Cargo.toml")).expect("the manifest must exist");
+
+  let declared = declared_suite_paths(&suite);
+  let independent = independently_declared_targets(&manifest);
+  let orphans = test_sources(&dir)
+    .into_iter()
+    .filter(|name| name != "suite.rs" && !declared.contains(name) && !independent.contains(name))
+    .collect();
+  (declared, orphans)
+}
+
+/// The files that cargo's discovery takes as test targets in `dir`: each `.rs`
+/// file in it, and each `main.rs` one directory down, named `<dir>/main.rs`.
+/// The list is sorted. `autotests = false` turns the discovery off, so nothing
+/// compiles one of these files unless the suite or the manifest declares it
+/// (issue I3140d68).
+fn test_sources(dir: &Path) -> Vec<String> {
+  let mut sources = Vec::new();
+  for entry in std::fs::read_dir(dir).expect("tests/ must be readable") {
+    let entry = entry.expect("a readable dir entry");
+    let kind = entry.file_type().expect("a file type");
+    let name = entry.file_name().to_string_lossy().to_string();
+    if kind.is_file() && name.ends_with(".rs") {
+      sources.push(name);
+    } else if kind.is_dir() && entry.path().join("main.rs").is_file() {
+      sources.push(format!("{name}/main.rs"));
+    }
+  }
+  sources.sort();
+  sources
 }
 
 /// Files that legitimately are not suite members: anything carrying its OWN
@@ -338,17 +355,73 @@ fn independently_declared_targets(manifest: &str) -> BTreeSet<String> {
   out
 }
 
+/// The paths that the suite declares. A `#[path = "<name>"]` line declares
+/// `<name>` only when the item after it is a file module, `mod <ident>;`.
+/// Blank lines, comment lines and other attribute lines can come between the
+/// two (issue I3140d68).
+///
+/// An item with two `#[path]` lines declares neither, and the guard reports
+/// both. This is the layout that a removed `mod` line leaves when the next pair
+/// follows: the stale `#[path]` line and the next pair's `#[path]` line apply
+/// to the same `mod` item.
+///
+/// The guard reads lines and has no lexer, so a pair inside a block comment
+/// still counts as a declaration.
 fn declared_suite_paths(suite: &str) -> BTreeSet<String> {
-  let mut out = BTreeSet::new();
-  for line in suite.lines() {
-    let line = line.trim();
-    if let Some(rest) = line.strip_prefix("#[path = \"")
-      && let Some(p) = rest.strip_suffix("\"]")
-    {
-      out.insert(p.to_string());
+  let mut declared = BTreeSet::new();
+  let mut paths: Vec<&str> = Vec::new();
+  for line in suite.lines().map(str::trim) {
+    if let Some(path) = path_attribute(line) {
+      paths.push(path);
+    } else if is_item(line) {
+      if let [path] = paths.as_slice()
+        && is_file_module(line)
+      {
+        declared.insert((*path).to_string());
+      }
+      paths.clear();
     }
   }
-  out
+  declared
+}
+
+/// The file that a `#[path = "<name>"]` line names.
+fn path_attribute(line: &str) -> Option<&str> {
+  line.strip_prefix("#[path = \"")?.strip_suffix("\"]")
+}
+
+/// Whether a trimmed line holds an item: it is not blank, a comment or an
+/// attribute. The attribute lines above an item apply to it.
+fn is_item(line: &str) -> bool {
+  !(line.is_empty() || line.starts_with("//") || line.starts_with("#["))
+}
+
+/// Whether an item line declares a module whose source is a file:
+/// `mod <ident>;`, with or without a visibility, and with or without a comment
+/// after it.
+fn is_file_module(line: &str) -> bool {
+  let code = line.split("//").next().unwrap_or_default().trim_end();
+  let Some(item) = code.strip_suffix(';') else {
+    return false;
+  };
+  let item = match item.strip_prefix("pub") {
+    Some(rest) if rest.starts_with('(') => rest.split_once(')').map_or("", |(_, after)| after),
+    Some(rest) if rest.starts_with(' ') => rest,
+    _ => item,
+  };
+  item
+    .trim_start()
+    .strip_prefix("mod ")
+    .is_some_and(|name| is_ident(name.trim()))
+}
+
+/// Whether a name is a plain Rust identifier.
+fn is_ident(name: &str) -> bool {
+  let mut chars = name.chars();
+  chars
+    .next()
+    .is_some_and(|c| c == '_' || c.is_ascii_alphabetic())
+    && chars.all(|c| c == '_' || c.is_ascii_alphanumeric())
 }
 
 /// What a sweep did, so a caller can assert on it rather than trust it.
@@ -662,4 +735,76 @@ fn wal_of(db: &Path) -> PathBuf {
   let mut name = db.as_os_str().to_os_string();
   name.push("-wal");
   PathBuf::from(name)
+}
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+
+  /// Issue I3140d68, case 1: a `#[path]` line declares a suite member only
+  /// when a file module item comes after it.
+  #[test]
+  fn a_path_line_declares_a_member_only_when_a_file_module_follows_it() {
+    let suite = [
+      "#[path = \"plain.rs\"]",
+      "mod plain;",
+      "",
+      "#[path = \"stacked.rs\"]",
+      "#[cfg(unix)]",
+      "",
+      "/// A note.",
+      "pub(crate) mod stacked; // a note",
+      "",
+      "#[path = \"removed.rs\"]",
+      "// mod removed;",
+      "",
+      "#[path = \"next.rs\"]",
+      "mod next;",
+      "",
+      "#[path = \"func.rs\"]",
+      "fn func() {}",
+      "",
+      "#[path = \"inline.rs\"]",
+      "mod inline {}",
+      "",
+      "#[path = \"last.rs\"]",
+    ]
+    .join("\n");
+    assert_eq!(
+      declared_suite_paths(&suite),
+      BTreeSet::from(["plain.rs".to_string(), "stacked.rs".to_string()])
+    );
+  }
+
+  /// Issue I3140d68, case 2: with `autotests = false`, nothing compiles a
+  /// `tests/<dir>/main.rs` that neither the suite nor the manifest declares.
+  /// The guard's message must name that file and no other: a `main.rs` that a
+  /// `[[test]]` target declares, and a directory with no `main.rs`, are not
+  /// orphans.
+  #[test]
+  #[should_panic(expected = "[\"cli/main.rs\"]")]
+  fn a_main_one_directory_down_that_nothing_declares_is_an_orphan() {
+    let root = fixture_home().join("orphan-guard").join("dir-main");
+    if root.exists() {
+      std::fs::remove_dir_all(&root).expect("remove the crate that an earlier run planted");
+    }
+    let manifest = "[package]\nname = \"planted\"\nautotests = false\n\n\
+                    [[test]]\nname = \"suite\"\npath = \"tests/suite.rs\"\n\n\
+                    [[test]]\nname = \"own\"\npath = \"tests/own/main.rs\"\n";
+    let files = [
+      ("Cargo.toml", manifest),
+      ("tests/suite.rs", "#[path = \"kept.rs\"]\nmod kept;\n"),
+      ("tests/kept.rs", ""),
+      ("tests/own/main.rs", ""),
+      ("tests/cli/main.rs", ""),
+      ("tests/data/input.txt", ""),
+    ];
+    for (path, text) in files {
+      let file = root.join(path);
+      std::fs::create_dir_all(file.parent().expect("a planted file has a parent"))
+        .expect("create the planted file's directory");
+      std::fs::write(&file, text).expect("plant the file");
+    }
+    assert_no_orphan_suite_members(root.to_str().expect("the fixture path is UTF-8"));
+  }
 }
