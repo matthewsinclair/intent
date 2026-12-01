@@ -1,0 +1,15 @@
+{
+  "id": "01M8REYSKEX6SDDPKV5FSAS7AZ",
+  "ts": "2026-12-01T09:28:45.422Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "I5967805 page line, banked unchecked (the Desk is held): refs/bank/ic/batch/i5967805-page-line, base 2c3f7b563, patch-id c64bf3423c63. Held until the bounce; then clippy and format on a slot, and hand it to dc."
+  }
+}

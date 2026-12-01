@@ -1,0 +1,15 @@
+{
+  "id": "01M8RDSNAH51TZRH4R1FBXQ4ET",
+  "ts": "2026-12-01T09:08:28.625Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ic's four banks (ic-1 nav, I0bbeadf, Idb04c85, ST7fb2f12; handover 09:04Z) wait for dc's final booking. Held until dc's END is green and vc lands the stack."
+  }
+}

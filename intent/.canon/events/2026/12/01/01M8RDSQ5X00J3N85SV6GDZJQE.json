@@ -1,0 +1,15 @@
+{
+  "id": "01M8RDSQ5X00J3N85SV6GDZJQE",
+  "ts": "2026-12-01T09:08:30.525Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I5967805 page line: a waiting cell in /estate's pipeline shows its last refusal. Bank on main 8d40ad941 (vc, 09:08Z). Withdrawn cells stay as they are (no word from vc)."
+  }
+}

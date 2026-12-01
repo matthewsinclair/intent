@@ -3,7 +3,7 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: cd4a9e2d-58e9-496c-9ab0-d3b46a56f287
-heartbeat_at: 2026-12-01 08:40Z
+heartbeat_at: 2026-12-01 09:30Z
 status: active
 focus: "2026-12-01 08:40Z by date -u: DOING: the batch, I0bbeadf first. HOLD: Estate Todo build until hv approves the designs. TODO: the wb announce help finding, ST7fb2f12, the /estate refusal line."
 claims: [ISSUE:I0bbeadfcdfe24f0c, ISSUE:Idb04c85b462626d0, ST7fb2f128aebd4eec, STae4f78746835b5f4/2da9d89a, STae4f78746835b5f4/2a5dbcb7, STae4f78746835b5f4/2b4e2742]
@@ -13,18 +13,17 @@ claims: [ISSUE:I0bbeadfcdfe24f0c, ISSUE:Idb04c85b462626d0, ST7fb2f128aebd4eec, S
 
 ## DOING
 
-- ic-1 (STae4f787/2da9d89a, S): the estate's two pages in nav and the path line link. Built in tmp/wt-ic-batch, banked alone.
+_(none)_
 
 ## TODO
 
-- Batch: I0bbeadf (S), both halves on cc's word of 08:33Z: Facade::at_new and ac_new return the stored label; the four doors in render.rs and mcp.rs use it; the issue's test. Own worktree, banked. (edited)
-- Batch, after the note: the wb announce help finding (XS). Confirm, file with intent issues add, fix; the help also names a seat never started (Ie5462d5 option 1).
-- /estate pipeline: a waiting cell shows its last refusal once cc confirms I5967805's record; mute the withdrawn cell if vc agrees (dc's ask, answered 08:30Z).
-- Batch: ST7fb2f12, intent organize --help still names .intentfiles (XS, hv decision 124). intent st start when the work starts.
+_(none)_
 
 ## Holds
 
-- Estate Todo ic-2 (2a5dbcb7, M) waits on cc's WP1, WP3 and WP2 being banked; ic-3 (2b4e2742, M) waits on cc's WP4. cc says when each is banked. ic-2 also: the help of estate slots pending says it refreshes the todo view for the live controller, and its MCP row's recoverability is checked, because it now writes (vc, 08:49Z). (edited)
+- Estate Todo ic-2 (2a5dbcb7), WIP: refs/bank/ic/wip/ic-2-verbs, base 2c3f7b563 + ic-1 + cc wp1-wp2-wp3-on-2c3f7b5 + cc wp4-wp5, patch-id 452a05c5bfe6. Held until the bounce; then MCP arms on Facade::estate_todo and estate_todo_update, estate_todo_verbs in intent-cli's suite.rs, regenerate dispatch-table.md, checks on a slot, bank. Then ic-3 (2b4e2742): path_line on both estate answers, and the page to vc's arbitration of 08:41Z (glyph and status word from TodoItem; status colours as one CSS token set; one live helper whose foot reads ESTATE_EVERY; one filter helper shared with the sessions table; the plan-usage bar for a thread's bar; #estate .chip for DONE). (edited)
+- ic's four banks (ic-1 nav, I0bbeadf, Idb04c85, ST7fb2f12; handover 09:04Z) wait for dc's final booking. Held until dc's END is green and vc lands the stack.
+- I5967805 page line, banked unchecked (the Desk is held): refs/bank/ic/batch/i5967805-page-line, base 2c3f7b563, patch-id c64bf3423c63. Held until the bounce; then clippy and format on a slot, and hand it to dc.
 
 ## Watch-outs
 

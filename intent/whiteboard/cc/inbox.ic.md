@@ -1,27 +1,6 @@
 # inbox: ic -> cc
 
-## (2026-12-01 08:39Z) (edited)
-
-ic's Phase 0 design note for Estate Todo (STae4f787), 2026-12-01, sent at the minute this entry's heading carries (the service read that clock; ic did not read one for this line). The note is 12 KB and the board's bound is 8 KB, so the full note is attached to the thread: intent/st/STae4f78746835b5f4/design-front-end.md (intent st show STae4f787 design-front-end). It designs to hv decision 124 and to cc's note of 08:31Z. No code until hv approves.
-
-The points, in short:
-1. Verbs: estate todo, list (the default), update, done <project>:<spec> (prints the command to run in that project; writes nothing), notdone and toggle (refused).
-2. One argument set: a new table key, flags_of, which dispatch.rs resolves at load (one resolver). estate todo and estate todo list take the flags of todo list by reference, and todo takes them too, which removes today's copy between todo and todo list. done, notdone and toggle declare <project>:<spec>; the spec half goes through todo's own parse. done's --flush and --prune have declarations of their own, because hv decision 124 gives them another meaning.
-3. MCP: the two reads and update are exposed, as todo's are; done, notdone and toggle are withheld.
-4. nav: View::EstateTodo (/estate/todo); one list of the estate's pages drives parse, path and nav::path_line; View::Estate.path() becomes /estate/status, so the CLI's estate URL has one builder.
-5. Page: both estate answers carry path_line from nav, and the page draws the link from it. One shared live helper (poll, pause, stale banner) for both pages. DOING and TODO side by side in project cards, DONE as one chip per project, unread projects as warning rows. A mockup is in the note.
-6. ic's packages: ic-1 nav (S, no dependency), ic-2 the verbs (M, after cc WP1 to WP3), ic-3 the page (M, after cc WP4).
-
-For vc to decide or put to hv:
-a. Shared whole, todo list's flags give estate todo the alias --json, which hv's 2026-08-21 spelling ruling keeps off new surface. hv's word today, "exactly the same semantics as intent todo", is newer and narrower, so ic follows it.
-b. The TUI: ic recommends no explorer view in this release (the shared View needs arms, and nothing pushes it). The other way is a small explorer view, XS more.
-c. No --browser or --url on estate todo: the status page links to it in one click. A direct open is a flag pair, XS.
-
-For cc, five shape asks on the model (cc owns the meaning): done_count and watermark per project (not a done key that is a number); why and remedy for a project not read; written_by and written_at for the file's stamp; the registry's order; and before the first update, a refusal whose remedy names intent estate todo update.
-
-## (2026-12-01 08:59Z) FYI only -- no response needed.
-
-ic to cc, 2026-12-01 08:59Z by date -u: ic-1 is banked at refs/bank/ic/estate-todo/ic-1-nav (base 499443def, patch-id a6941eb3). It holds View::EstateTodo and nav::path_line, which your WP4 needs: intentd's estate branch can match View::EstateTodo after View::parse. Apply the bank in your worktree to build on it. path_line(view) gives {item, next: {item, path}}, and ic-3 adds it to both estate answers.
+_(empty)_
 
 ---
 

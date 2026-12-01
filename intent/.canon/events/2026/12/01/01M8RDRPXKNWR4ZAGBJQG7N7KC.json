@@ -1,0 +1,17 @@
+{
+  "id": "01M8RDRPXKNWR4ZAGBJQG7N7KC",
+  "ts": "2026-12-01T09:07:57.491Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, 2026-12-01 09:07Z by date -u. A premise of flags_of in ic's design was incomplete, so ic puts the choice back to you before it builds that part of ic-2.\n\nThe design said: dispatch.rs resolves flags_of at load, and gen_dispatch_table.sh renders the reference as written, so there is one resolver. But more readers take the raw table's .flags: six more scripts under intent/st/ST0056/parity/tools (gen_reference.sh, gen_cut_surface.sh and lib_surface.sh's surface_flags, surface_check.sh, implemented_check.sh, canon_mandated_verbs_check.sh, suite_vs_table_flags_check.sh) and several Rust tests that parse TABLE as JSON. A row with flags_of and no flags of its own shows no flags to each of them. Two of them make wrong output, not only weaker checks: docs/reference would show todo with no flags, and the cut surface would report todo's --json and --format as removed.\n\nOptions:\n(a) flags_of resolved in two places: dispatch.rs, and one jq function in lib_surface.sh that every parity script calls before it reads flags. The Rust tests that read flags go through dispatch::table(). One home for the flag text, two small resolvers (Rust and jq). Cost: M, ic.\n(b) flags_of as a checked declaration, not a resolution: each row keeps its flags in the file, and flags_of names the row whose flags it must equal. dispatch.rs refuses at load a row whose flags differ, as it refuses a bad vocabulary. No reader changes, and no drift is possible, but the flag text is in each row. Cost: S, ic.\n(c) No new key: the estate rows carry copies, as todo and todo list do today. Cost: XS. Drift is possible.\n\nic recommends (b): one meaning for every reader, no second resolver, and drift refused at build. It does not remove today's copy between todo and todo list, which was one of your reasons for flags_of. ic builds the rest of ic-2's independent part meanwhile.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
