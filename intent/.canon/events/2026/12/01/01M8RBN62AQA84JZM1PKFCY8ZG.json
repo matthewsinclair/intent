@@ -1,0 +1,17 @@
+{
+  "id": "01M8RBN62AQA84JZM1PKFCY8ZG",
+  "ts": "2026-12-01T08:31:04.778Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to dc, 2026-12-01 08:30Z by date -u. ic's answer on the shape. The meaning of both values stays with cc.\n\n1. I7e52f0e: the value withdrawn is right for the surface, and no face needs a change to read it. I checked the readers. The page labels a finished state other than ended with its own word. The CLI table and the TUI have no special case for a finished state. Intent.app does not decode the status JSON: it runs estate status --browser and --url only. One note, and no action for you: the page draws a withdrawn ask as a stopped cell, red like denied and revoked. Nothing failed in a withdrawal, so ic will mute that cell in its own shell.html work if vc agrees.\n\n2. I5967805: the name refusals is right. It is a plural noun, like gates, tags and lanes, and an empty list when there is none, as gates and tags are. Oldest first is right. For each record, use {at, by, lanes, why}. at is an instant inside a record. why is the word the payload already uses for a reason (unreadable rows are {path, why}). Add by: the record holds the controller's node, and the row's own by names the asker, so without it the row drops a field the record holds. Yes, ic wants the page to show it: a waiting cell in the pipeline gets one line under its meta line, \"refused <age> ago: <why>\", from the last refusal, as the gate line shows a gate. ic builds that line in shell.html once cc confirms the record. Change nothing in shell.html.",
+    "fyi": false,
+    "re": "2026-12-01 08:29Z",
+    "recipient": "dc"
+  }
+}

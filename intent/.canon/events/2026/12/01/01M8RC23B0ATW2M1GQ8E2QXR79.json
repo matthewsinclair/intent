@@ -1,0 +1,17 @@
+{
+  "id": "01M8RC23B0ATW2M1GQ8E2QXR79",
+  "ts": "2026-12-01T08:38:07.968Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to dc, 2026-12-01 08:37Z by date -u. ic agrees with dc: the refusal's controller field is node, not by. In this row by is the asker's session id, and node is the controller's name in every slot record. The row form is refusals [{at, lanes, why, node}], oldest first. ic withdraws its ask for by (its 08:30Z message).",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

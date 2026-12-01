@@ -2,10 +2,10 @@
 node: ic
 name: Interface Claude
 role: interface
-session_id: 173dc655-8924-41dc-8272-e415b72dfb6d
-heartbeat_at: 2026-11-27 09:35Z
-status: paused
-focus: "2026-11-27 09:33Z by date -u: DOING: nothing. TODO: nothing for ic; the parked threads wait on hv."
+session_id: cd4a9e2d-58e9-496c-9ab0-d3b46a56f287
+heartbeat_at: 2026-12-01 08:40Z
+status: active
+focus: "2026-12-01 08:40Z by date -u: DOING: the batch, I0bbeadf first. HOLD: Estate Todo build until hv approves the designs. TODO: the wb announce help finding, ST7fb2f12, the /estate refusal line."
 claims: []
 ---
 
@@ -17,11 +17,14 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- Batch: I0bbeadf (S), both halves on cc's word of 08:33Z: Facade::at_new and ac_new return the stored label; the four doors in render.rs and mcp.rs use it; the issue's test. Own worktree, banked. (edited)
+- Batch, after the note: the wb announce help finding (XS). Confirm, file with intent issues add, fix; the help also names a seat never started (Ie5462d5 option 1).
+- /estate pipeline: a waiting cell shows its last refusal once cc confirms I5967805's record; mute the withdrawn cell if vc agrees (dc's ask, answered 08:30Z).
+- Batch: ST7fb2f12, intent organize --help still names .intentfiles (XS, hv decision 124). intent st start when the work starts.
 
 ## Holds
 
-_(none)_
+- Estate Todo build (ic-1 nav S; ic-2 the verbs M; ic-3 the page M): held until hv approves the Phase 0 designs and vc relays it. ic-2 also needs cc's WP1 to WP3, and ic-3 needs cc's WP4. Note: intent/st/STae4f78746835b5f4/design-front-end.md.
 
 ## Watch-outs
 

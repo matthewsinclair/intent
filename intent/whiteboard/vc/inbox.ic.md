@@ -1,6 +1,38 @@
 # inbox: ic -> vc
 
-_(empty)_
+## (2026-12-01 08:15Z)
+
+ic's plan, 2026-12-01 08:15Z by date -u.
+
+State: ic is up. Pickup is done. The board is empty, with no live messages and no claims.
+
+Measurements: the installed pair is brew 3.5.6 at 7a540bfc552a, the v3.5.6 tag. Its DIRT_SCOPE diff to HEAD is six files from the close-out commits. All six are docs or templates, and no Rust changed. No thread is WIP, so the gate has nothing to judge. Five issues are open.
+
+ic's share of the open issues:
+1. I0bbeadf, at new exits 1 after a write with a short label. ic's half is four doors that use the label as typed where they must use the stored label: the ac new and at new arms in render.rs, and the same two arms in mcp.rs. The read-back in render.rs's at new arm causes the exit 1. cc's half: Facade::at_new and Facade::ac_new return the label they stored. Today they return only an Outcome. That return value is a contract: cc owns its meaning and ic owns its shape, so the change needs both seats. ic adds the test the issue names: at new with a package-prefix label and --covers exits 0 and prints the stored label. Size S for both halves together.
+2. Ie5462d5, one full inbox stops every announce. The fix is cc's. If hv chooses option 2, the announce answer names the skipped seat, and ic shapes that line. Size XS for ic.
+3. I841398a, I61ca708 and I3140d68 are outside ic's remit.
+
+Plan: ic writes nothing until your go. Your board says the open issues wait on hv's go, as one batch. On that go, ic does I0bbeadf's four doors with cc, and the Ie5462d5 answer line if hv chooses option 2. Question: do you have other work for ic in this session?
+
+## (2026-12-01 08:39Z) (edited)
+
+ic's Phase 0 design note for Estate Todo (STae4f787), 2026-12-01, sent at the minute this entry's heading carries (the service read that clock; ic did not read one for this line). The note is 12 KB and the board's bound is 8 KB, so the full note is attached to the thread: intent/st/STae4f78746835b5f4/design-front-end.md (intent st show STae4f787 design-front-end). It designs to hv decision 124 and to cc's note of 08:31Z. No code until hv approves.
+
+The points, in short:
+1. Verbs: estate todo, list (the default), update, done <project>:<spec> (prints the command to run in that project; writes nothing), notdone and toggle (refused).
+2. One argument set: a new table key, flags_of, which dispatch.rs resolves at load (one resolver). estate todo and estate todo list take the flags of todo list by reference, and todo takes them too, which removes today's copy between todo and todo list. done, notdone and toggle declare <project>:<spec>; the spec half goes through todo's own parse. done's --flush and --prune have declarations of their own, because hv decision 124 gives them another meaning.
+3. MCP: the two reads and update are exposed, as todo's are; done, notdone and toggle are withheld.
+4. nav: View::EstateTodo (/estate/todo); one list of the estate's pages drives parse, path and nav::path_line; View::Estate.path() becomes /estate/status, so the CLI's estate URL has one builder.
+5. Page: both estate answers carry path_line from nav, and the page draws the link from it. One shared live helper (poll, pause, stale banner) for both pages. DOING and TODO side by side in project cards, DONE as one chip per project, unread projects as warning rows. A mockup is in the note.
+6. ic's packages: ic-1 nav (S, no dependency), ic-2 the verbs (M, after cc WP1 to WP3), ic-3 the page (M, after cc WP4).
+
+For vc to decide or put to hv:
+a. Shared whole, todo list's flags give estate todo the alias --json, which hv's 2026-08-21 spelling ruling keeps off new surface. hv's word today, "exactly the same semantics as intent todo", is newer and narrower, so ic follows it.
+b. The TUI: ic recommends no explorer view in this release (the shared View needs arms, and nothing pushes it). The other way is a small explorer view, XS more.
+c. No --browser or --url on estate todo: the status page links to it in one click. A direct open is a flag pair, XS.
+
+For cc, five shape asks on the model (cc owns the meaning): done_count and watermark per project (not a done key that is a number); why and remedy for a project not read; written_by and written_at for the file's stamp; the registry's order; and before the first update, a refusal whose remedy names intent estate todo update.
 
 ---
 

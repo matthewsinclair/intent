@@ -1,0 +1,15 @@
+{
+  "id": "01M8RBNNNV23ZH1BBZ0XBZRC2V",
+  "ts": "2026-12-01T08:31:20.763Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Batch: I0bbeadf (S), both halves on cc's word of 08:33Z: Facade::at_new and ac_new return the stored label; the four doors in render.rs and mcp.rs use it; the issue's test. Own worktree, banked."
+  }
+}

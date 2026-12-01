@@ -1,0 +1,15 @@
+{
+  "id": "01M8RBNR4JFX3KM5PXPAN8NFQA",
+  "ts": "2026-12-01T08:31:23.282Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "/estate pipeline: a waiting cell shows its last refusal once cc confirms I5967805's record; mute the withdrawn cell if vc agrees (dc's ask, answered 08:30Z)."
+  }
+}

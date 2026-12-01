@@ -1,0 +1,10 @@
+{
+  "id": "2a5dbcb7",
+  "origin": "01M8RCMMFSM5TD0M68QNS0S52H",
+  "title": "ic-2: the intent estate todo verbs, from the todo argument set",
+  "scope": "M",
+  "status": "not-started",
+  "objective": "`intent estate todo` has the verbs of `intent todo`: `list` (the default) and `update`; `done`, which prints the command to run in that project; and `notdone` and `toggle`, which are refused.",
+  "body": "## Scope\n\n- The table key `flags_of`: a row takes the named row's flags whole. `dispatch.rs` resolves it at load, and refuses a missing row, a row with flags of its own, and a chain. The key is in `key_classes.entry.declaration`. `gen_dispatch_table.sh` renders the reference as written.\n- `todo`, `estate todo` and `estate todo list` take the flags of `todo list` by reference, `--json` included (hv decision 125).\n- The six `estate todo` rows, with help and `when_to_use`. `done`, `notdone` and `toggle` take `<project>:<spec>`. The `--flush` and `--prune` of `done` print a command and write nothing (hv decision 124).\n- The render arm parses, calls cc's service and prints. todo's own parse reads the spec half. `notdone` and `toggle` share todo's refusal.\n- MCP: `estate todo`, `estate todo list` and `estate todo update` are exposed. `done`, `notdone` and `toggle` are withheld. The probe exclusion list gets `estate todo update`.\n\n## Acceptance\n\n- `intent estate todo` and `intent estate todo list` print the view and write nothing. `--format json` prints `intent/estate-todo@1`.\n- `intent estate todo update` is refused for a caller that does not hold the Desk.\n- `intent estate todo done <project>:<spec>` prints the command to run in that project and writes nothing.\n- `intent estate todo notdone` and `toggle` are refused, and the remedy names the reopen route.\n- The MCP tool list has `intent_estate_todo`, `intent_estate_todo_list` and `intent_estate_todo_update`.\n\n## Size\n\nM. It needs cc's WP1, WP2 and WP3. Design: `design-front-end.md`, section 1.\n",
+  "preamble": ""
+}

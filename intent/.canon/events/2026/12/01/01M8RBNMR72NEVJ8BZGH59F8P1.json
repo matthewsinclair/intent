@@ -1,0 +1,15 @@
+{
+  "id": "01M8RBNMR72NEVJ8BZGH59F8P1",
+  "ts": "2026-12-01T08:31:19.815Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Estate Todo (STae4f787) Phase 0: ic's design note to vc and cc (verbs from todo's argument set, /estate/todo page, path line link from nav, mockup, WPs with sizes). No code until hv approves."
+  }
+}

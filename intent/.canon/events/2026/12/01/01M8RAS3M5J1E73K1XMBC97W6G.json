@@ -1,0 +1,17 @@
+{
+  "id": "01M8RAS3M5J1E73K1XMBC97W6G",
+  "ts": "2026-12-01T08:15:44.773Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic's plan, 2026-12-01 08:15Z by date -u.\n\nState: ic is up. Pickup is done. The board is empty, with no live messages and no claims.\n\nMeasurements: the installed pair is brew 3.5.6 at 7a540bfc552a, the v3.5.6 tag. Its DIRT_SCOPE diff to HEAD is six files from the close-out commits. All six are docs or templates, and no Rust changed. No thread is WIP, so the gate has nothing to judge. Five issues are open.\n\nic's share of the open issues:\n1. I0bbeadf, at new exits 1 after a write with a short label. ic's half is four doors that use the label as typed where they must use the stored label: the ac new and at new arms in render.rs, and the same two arms in mcp.rs. The read-back in render.rs's at new arm causes the exit 1. cc's half: Facade::at_new and Facade::ac_new return the label they stored. Today they return only an Outcome. That return value is a contract: cc owns its meaning and ic owns its shape, so the change needs both seats. ic adds the test the issue names: at new with a package-prefix label and --covers exits 0 and prints the stored label. Size S for both halves together.\n2. Ie5462d5, one full inbox stops every announce. The fix is cc's. If hv chooses option 2, the announce answer names the skipped seat, and ic shapes that line. Size XS for ic.\n3. I841398a, I61ca708 and I3140d68 are outside ic's remit.\n\nPlan: ic writes nothing until your go. Your board says the open issues wait on hv's go, as one batch. On that go, ic does I0bbeadf's four doors with cc, and the Ie5462d5 answer line if hv chooses option 2. Question: do you have other work for ic in this session?",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

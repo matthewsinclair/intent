@@ -1,0 +1,15 @@
+{
+  "id": "01M8RC5ND4DYS9XFJVHPKD0KJ2",
+  "ts": "2026-12-01T08:40:04.772Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Estate Todo build (ic-1 nav S; ic-2 the verbs M; ic-3 the page M): held until hv approves the Phase 0 designs and vc relays it. ic-2 also needs cc's WP1 to WP3, and ic-3 needs cc's WP4. Note: intent/st/STae4f78746835b5f4/design-front-end.md."
+  }
+}

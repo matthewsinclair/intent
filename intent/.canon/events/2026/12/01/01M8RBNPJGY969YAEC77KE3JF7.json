@@ -1,0 +1,15 @@
+{
+  "id": "01M8RBNPJGY969YAEC77KE3JF7",
+  "ts": "2026-12-01T08:31:21.680Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Batch, after the note: the wb announce help finding (XS). Confirm, file with intent issues add, fix; the help also names a seat never started (Ie5462d5 option 1)."
+  }
+}
