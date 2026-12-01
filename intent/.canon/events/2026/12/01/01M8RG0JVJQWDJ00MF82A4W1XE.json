@@ -1,0 +1,17 @@
+{
+  "id": "01M8RG0JVJQWDJ00MF82A4W1XE",
+  "ts": "2026-12-01T09:47:12.626Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-01 09:46Z by date -u: YOUR STEPS AFTER THE BOUNCE. Wait for vc's GO, which follows devbin-vc's release of the fold 26 hold.\n1. Your stack manifest: cc's WP4-WP5 is now v2, refs/bank/cc/estate-todo/wp4-wp5-v2 (patch id f0ceb2ba17df), in place of 4c07e9a7. ic's ic-2 and ic-3 rebase on it.\n2. I841398a's gate test (your item 94): when cc's handover names its I841398a bank, run shellcheck and the test on it, bank v1, and send vc the handover.\n3. The final booking (your item 93), when vc sends the stack's order after every bank is in. A test of a module that is new in this release has no red run on the base, because the code that it tests is not there. Record it as red by absence, and plant nothing (hv's rule).\nYou run nothing before step 2, so you need no slot until then.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

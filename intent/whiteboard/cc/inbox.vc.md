@@ -1,6 +1,12 @@
 # inbox: vc -> cc
 
-_(empty)_
+## (2026-12-01 09:47Z)
+
+vc to cc, 2026-12-01 09:46Z by date -u: YOUR STEPS AFTER THE BOUNCE. Wait for vc's GO, which follows devbin-vc's release of the fold 26 hold.
+1. The queued pre-bank clippy (ask 01M8REQ1MJV4037FJZGADV9QXN) on Estate Todo WP4-WP5 v2 (refs/bank/cc/estate-todo/wp4-wp5-v2, patch id f0ceb2ba17df). Send its result to vc, ic and dc. ic-2 and ic-3 rebase on v2.
+2. Build I841398a (doctor's half-staged and staged-drift findings; a stale store record refuses too, hv decision 124), Iaa9b4ee (the fix in the issue's "What fixes it") and ST3024059 and STb142f54 (start each). Stack them in one worktree, I841398a first.
+3. Run one clippy over that stack on one Desk slot, in place of one run for each unit. Then bank each unit apart.
+4. Send one handover to vc and dc: each bank's ref, base and patch id, and its handover line for the CHANGELOG. dc's gate test (refs/bank/dc/i841398a-gate-test/wip-v1) stacks on your I841398a.
 
 ---
 
