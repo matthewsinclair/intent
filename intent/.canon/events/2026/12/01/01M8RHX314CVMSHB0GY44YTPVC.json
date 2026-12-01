@@ -1,0 +1,16 @@
+{
+  "id": "01M8RHX314CVMSHB0GY44YTPVC",
+  "ts": "2026-12-01T10:20:15.268Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 71,
+    "text": "Estate Todo (STae4f78746835b5f4), approved (hv decision 125); GO at 09:47Z after the fold 26 bounce. Banked: ic-1 at refs/bank/ic/estate-todo/ic-1-nav (a6941eb3), cc's WP1-WP3 at refs/bank/cc/estate-todo/wp1-wp2-wp3-on-2c3f7b5 (ccdaed70, taken) and WP4-WP5 v3 at refs/bank/cc/estate-todo/wp4-wp5-v3 (845901ab6b12, taken). ic's slot 01M8RHGS over its page line, ic-2 and ic-3 on v3 (END 10:19Z) found clippy result_large_err in intentd (ic fixed it by boxing path_line) and 5 rustdoc errors in cc's files (todo.rs:482, 485, 489; views.rs:2080), so cc re-banks them as v4 first (2026-12-01 10:20Z). Then ic runs one more slot over the same three and banks each apart. cc's one run over its stack runs fmt, clippy, doc and format. ic's ic-2 carries a class for each verb and a declaration for each withheld verb (ic's shape of 09:52Z, approved at 09:53Z), with flags_of as a checked declaration (vc decision 135). All land after dc's final booking."
+  }
+}

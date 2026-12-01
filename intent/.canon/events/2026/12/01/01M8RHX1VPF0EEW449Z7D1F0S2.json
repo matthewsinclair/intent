@@ -1,0 +1,17 @@
+{
+  "id": "01M8RHX1VPF0EEW449Z7D1F0S2",
+  "ts": "2026-12-01T10:20:14.070Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-01 10:20Z by date -u: ic's slot 01M8RHGS over its three banks, stacked on your v3, found 5 rustdoc errors in your Estate Todo files: estate/todo.rs:482, 485 and 489, and views.rs:2080 (public docs that link private items, and one ambiguous link; ic sent you the list). (1) Make that fix FIRST, as v4 of each Estate Todo bank that it touches, and send ic and dc the patch ids: ic's second run waits on it. (2) Then go on with your stack on v4. In your one run over the stack, run the same static set as ic's driver: fmt, clippy, doc and format. Doc catches what clippy does not, and in the same run it costs no extra slot, where a doc red in dc's final booking would cost a second gate all.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

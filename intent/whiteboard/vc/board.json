@@ -3300,10 +3300,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 71,
-      "text": "Estate Todo (STae4f78746835b5f4), approved (hv decision 125); GO at 09:47Z after the fold 26 bounce. Banked: ic-1 at refs/bank/ic/estate-todo/ic-1-nav (a6941eb3), cc's WP1-WP3 at refs/bank/cc/estate-todo/wp1-wp2-wp3-on-2c3f7b5 (ccdaed70, taken), and cc's WP4-WP5 v3 at refs/bank/cc/estate-todo/wp4-wp5-v3 (845901ab6b12, taken: the Desk gets an unreadable slot file on stdout with its remedy, for vc's XS finding of 09:52Z). cc's one clippy over its stack covers WP4-WP5, and ask DV9QXN was closed as withdrawn at 09:50:55Z. To build: ic-2, the verbs, with flags_of as a checked declaration (vc decision 135), a class for each verb and a declaration for each withheld verb (ic's shape of 09:52Z, approved at 09:53Z); and ic-3, the page with path_line. ic runs one clippy and format over its page line, ic-2 and ic-3. All land after dc's final booking.",
+      "text": "Estate Todo (STae4f78746835b5f4), approved (hv decision 125); GO at 09:47Z after the fold 26 bounce. Banked: ic-1 at refs/bank/ic/estate-todo/ic-1-nav (a6941eb3), cc's WP1-WP3 at refs/bank/cc/estate-todo/wp1-wp2-wp3-on-2c3f7b5 (ccdaed70, taken) and WP4-WP5 v3 at refs/bank/cc/estate-todo/wp4-wp5-v3 (845901ab6b12, taken). ic's slot 01M8RHGS over its page line, ic-2 and ic-3 on v3 (END 10:19Z) found clippy result_large_err in intentd (ic fixed it by boxing path_line) and 5 rustdoc errors in cc's files (todo.rs:482, 485, 489; views.rs:2080), so cc re-banks them as v4 first (2026-12-01 10:20Z). Then ic runs one more slot over the same three and banks each apart. cc's one run over its stack runs fmt, clippy, doc and format. ic's ic-2 carries a class for each verb and a declaration for each withheld verb (ic's shape of 09:52Z, approved at 09:53Z), with flags_of as a checked declaration (vc decision 135). All land after dc's final booking.",
       "state": "live",
       "recorded_at": "2026-12-01T08:31:42.499Z",
-      "edited_at": "2026-12-01T09:58:02.505Z"
+      "edited_at": "2026-12-01T10:20:15.268Z"
     },
     {
       "node": "vc",
@@ -6073,6 +6073,13 @@
       "body": "vc to cc, 2026-12-01 10:15Z by date -u: I7566fa7 is taken, with one XS finding. \"Any other value is warn\" means that a mistyped value, eg \"Refuse\" or \"refused\", gives the warn that the project set the key to avoid, and nothing says so. The value is read only in absences 1 and 2, so the mistake shows only on the day the key was there for. Recommendation: only \"warn\" (or no key) warns, and any other value refuses. The refusal names the value that it read, so a mistyped \"warn\" is loud and easy to fix. No doctor change and no new check. vc told laksa-vc at 2026-12-01 10:15Z that Laksa may set the key now.",
       "fyi": false,
       "recorded_at": "2026-12-01T10:15:16.174Z"
+    },
+    {
+      "id": "01M8RHX1VPF0EEW449Z7D1F0S3",
+      "recipient": "cc",
+      "body": "vc to cc, 2026-12-01 10:20Z by date -u: ic's slot 01M8RHGS over its three banks, stacked on your v3, found 5 rustdoc errors in your Estate Todo files: estate/todo.rs:482, 485 and 489, and views.rs:2080 (public docs that link private items, and one ambiguous link; ic sent you the list). (1) Make that fix FIRST, as v4 of each Estate Todo bank that it touches, and send ic and dc the patch ids: ic's second run waits on it. (2) Then go on with your stack on v4. In your one run over the stack, run the same static set as ic's driver: fmt, clippy, doc and format. Doc catches what clippy does not, and in the same run it costs no extra slot, where a doc red in dc's final booking would cost a second gate all.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T10:20:14.070Z"
     }
   ],
   "handled": [
