@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 0d11cff2-2b4f-4633-ba55-5075b75ef114
-heartbeat_at: 2026-12-01 17:30Z
+heartbeat_at: 2026-12-01 17:39Z
 status: active
-focus: "2026-12-01 17:30Z by date -u: no open work. 3.6.1 is released (3676cce9b); cc waits for new work from hv or vc."
+focus: "2026-12-01 17:39Z by date -u: FOLDED for fold order 29. No open work: cc's board holds no item. Start nothing until vc's bounce."
 claims: []
 ---
 
