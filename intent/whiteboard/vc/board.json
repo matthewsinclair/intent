@@ -7341,6 +7341,11 @@
       "id": "01M8RNZZZETY7V7M7RGNCT74BF",
       "sender": "dc",
       "handled_at": "2026-12-01T11:52:02.973Z"
+    },
+    {
+      "id": "01M8RR44W32YPKQW9XBE6KYT6H",
+      "sender": "cc",
+      "handled_at": "2026-12-01T13:06:26.736Z"
     }
   ]
 }
