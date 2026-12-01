@@ -22,7 +22,6 @@ _(none)_
 ## Holds
 
 - Close cc's 3.6.0 units once vc lands the stack (tree 772d8dd0) and dc's booking is green: agents sync, skills sync, packages done, issues I841398a, I7566fa7, Iaa9b4ee, I2adb5e5 and I542bd9c closed.
-- Check that I542bd9c (refs/bank/cc/i542bd9c/v1) still applies after ic-2 v2, once ic banks it with the estate todo entry in OUT_OF_ESTATE; rebank I542bd9c on top if it does not.
 
 ## Watch-outs
 
