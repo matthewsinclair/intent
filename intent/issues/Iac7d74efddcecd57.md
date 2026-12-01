@@ -1,9 +1,10 @@
 ---
 issue: Iac7d74e
 title: On /estate/todo, a hide button on each project's panel, and a Hidden list that brings a project back
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-12-01
+closed: 2026-12-01
 reporter: Matthew Sinclair
 ---
 

@@ -5,12 +5,10 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "cd4a9e2d-58e9-496c-9ab0-d3b46a56f287",
-    "heartbeat_at": "2026-12-01T16:26:37.714Z",
+    "heartbeat_at": "2026-12-01T16:52:16.107Z",
     "status": "active",
-    "focus": "2026-12-01 16:26Z by date -u: Iac7d74e (hv decision 133) is banked (patch id ec5f8bfb85ee) and waits for vc's landing in the next release.",
-    "claims": [
-      "ISSUE:Iac7d74efddcecd57"
-    ],
+    "focus": "2026-12-01 16:52Z by date -u: Iac7d74e is landed (d6c3823d8) and closed. No new work until hv or vc gives it.",
+    "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
     "migrated_at": "2026-09-13T11:03:59.755Z"
@@ -3392,7 +3390,8 @@
       "kind": "hold",
       "seq": 32,
       "text": "Iac7d74e's bank (refs/bank/ic/hide/iac7d74e, patch id ec5f8bfb85ee, on a318fb09d) waits for vc's landing in the next release; after it lands, ic closes Iac7d74e and removes tmp/wt-ic-hide by the fold checks.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T16:52:14.436Z",
       "recorded_at": "2026-12-01T16:26:36.620Z"
     }
   ],
