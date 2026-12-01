@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 0d11cff2-2b4f-4633-ba55-5075b75ef114
-heartbeat_at: 2026-12-01 14:58Z
+heartbeat_at: 2026-12-01 15:39Z
 status: active
-focus: "2026-12-01 14:58Z by date -u: cc's 3.6.0 work is done (units closed at 0c16223f2, step 2 page landed at 1c352e247). FROZEN on vc's word for the dry run: no commit to main until vc says."
+focus: "2026-12-01 15:39Z by date -u: no open work. 3.6.0 is released (9d8335482); cc waits for new work from hv or vc."
 claims: []
 ---
 
