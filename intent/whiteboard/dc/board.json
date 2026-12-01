@@ -8,10 +8,7 @@
     "heartbeat_at": "2026-12-01T14:34:24.692Z",
     "status": "active",
     "focus": "2026-12-01 14:34Z by date -u: hold 57 done after vc's LANDED (14:31Z): tmp/wt-dc-i3140d68 removed by the fold checks. No open item; waiting for vc's next order.",
-    "claims": [
-      "ISSUE:I3140d6873336e73f",
-      "ISSUE:I7e52f0e4eb99bd1c"
-    ],
+    "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
     "migrated_at": "2026-09-13T11:03:59.755Z"

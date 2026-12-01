@@ -6,7 +6,7 @@ session_id: 02df109b-d245-4b38-ac73-88ba753f7c58
 heartbeat_at: 2026-12-01 14:34Z
 status: active
 focus: "2026-12-01 14:34Z by date -u: hold 57 done after vc's LANDED (14:31Z): tmp/wt-dc-i3140d68 removed by the fold checks. No open item; waiting for vc's next order."
-claims: [ISSUE:I3140d6873336e73f, ISSUE:I7e52f0e4eb99bd1c]
+claims: []
 ---
 
 # DevX Claude (dc)
