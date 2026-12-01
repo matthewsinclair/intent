@@ -247,7 +247,9 @@
   #estate .pipe .now { flex: 0 0 2px; align-self: stretch; width: 2px; background: var(--accent); border-radius: 1px; margin: 0 .2rem; position: relative; }
   #estate .pipe .now::after { content: "now"; position: absolute; top: -1rem; left: -.7rem; font-size: .62rem; color: var(--accent); text-transform: uppercase; letter-spacing: .07em; }
   #estate .chip { display: inline-block; font-size: .66rem; padding: 0 .3rem; margin-left: .3rem; border: 1px solid var(--rule); border-radius: 3px; color: var(--muted); }
-  #estate .cell .gate { color: var(--accent); font-size: .74rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #estate .cell .gate, #estate .cell .refused { font-size: .74rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #estate .cell .gate { color: var(--accent); }
+  #estate .cell .refused { color: var(--gone); }
   #estate .pipe .held { flex: 0 0 auto; align-self: center; color: var(--gone); font-weight: 700; font-size: .7rem; text-transform: uppercase; letter-spacing: .07em; }
   #estate .pipe .none { flex: 0 0 auto; align-self: center; color: var(--muted); font-style: italic; }
   @keyframes estate-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
@@ -1036,6 +1038,14 @@
         var c = cell(q, "next " + q.state, q.state === "granted" ? "next" : "waiting",
           ix.who(q.by) + " \u00b7 " + laneText(q) + " \u00b7 " + ago(q.asked_at), ix);
         if (q.gates.length) { c.appendChild(el("div", "gate", gateText(q, ix))); }
+        // A waiting request's last refusal, from the reader's row (I5967805):
+        // why the controller could not grant it, and how long ago.
+        if (q.state === "asked" && q.refusals.length) {
+          var last = q.refusals[q.refusals.length - 1];
+          var refused = el("div", "refused", "refused" + (last.at ? " " + ago(last.at) + " ago" : "") + ": " + last.why);
+          refused.title = refused.textContent;
+          c.appendChild(refused);
+        }
         cells.push(c);
       });
       var out = document.createDocumentFragment();

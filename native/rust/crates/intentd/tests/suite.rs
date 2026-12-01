@@ -69,3 +69,5 @@ mod the_daemon_answers_the_estate_unbound;
 mod the_daemon_lists_the_project_registry;
 #[path = "the_page_without_a_token_says_how_to_open_it.rs"]
 mod the_page_without_a_token_says_how_to_open_it;
+#[path = "the_pipeline_shows_a_waiting_requests_last_refusal.rs"]
+mod the_pipeline_shows_a_waiting_requests_last_refusal;
