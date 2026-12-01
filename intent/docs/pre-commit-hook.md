@@ -180,6 +180,8 @@ An empty or absent array means no language critics run, and the gate prints a `0
 
 After the critics, the gate runs `intent doctor` and reads its exit code and nothing else. It does not parse doctor's output or decide which of its classes matter: doctor splits its own classes into counted findings and advisories, and it carries that split in its exit code, which the release preflight also reads.
 
+At a commit, doctor also judges what the commit holds (issue I841398a). It knows a commit by `GIT_INDEX_FILE`, which git sets for every commit hook, so a doctor run outside a commit does not judge the index. It refuses a commit that stages one half of a record and its view and leaves the other half changed, and its remedy names the other half. It also refuses a commit that stages a thread's attachment whose store record does not hold the staged bytes. The remedy is `intent sync --to-store <ID>`, and then stage the file and its record together.
+
 - Exit `0` prints `intent doctor gate: estate clean.` and the commit proceeds.
 - Exit `1` prints doctor's findings, then `intent doctor: the estate disagrees with the store -- commit refused.` Each group of findings prints one `remedy:` line, which names what clears them. Regenerating a view discards a hand edit, so copy out anything you meant to keep first.
 - Any other exit prints `intent doctor did not check (exit N) -- estate health is UNENFORCED in this commit.` and lets the commit through. This includes `4`, an estate doctor could not judge, and an older binary without the verb.
