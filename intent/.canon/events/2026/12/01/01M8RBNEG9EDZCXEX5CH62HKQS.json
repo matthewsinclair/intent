@@ -1,0 +1,15 @@
+{
+  "id": "01M8RBNEG9EDZCXEX5CH62HKQS",
+  "ts": "2026-12-01T08:31:13.417Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-01, first-hand in vc's question dialog, answered by 08:31Z on vc's date -u; the questions and options vc's wording, each choice hv's and each the recommended option) FOUR RULINGS FOR THE NEXT RELEASE. (1) intent estate todo done <project>:<spec> writes nothing: it prints the command to run in that project, so each project's own seats keep the close, and the Desk writes into no other project's store. (2) The estate view shows DOING and TODO in full, and DONE as one count for each project, with no new flag; a project's full DONE list stays intent todo in that project. (3) Three parked threads go into the release: ST7fb2f12 (organize --help still names .intentfiles; ic), ST3024059 (the AGENTS.md line for bin/devbin howto forllms; cc) and STb142f54 (v1-manifest subagents cannot be uninstalled; cc). ST9f245bf and the five older parked threads stay parked. (4) I841398a: a staged attachment file whose store record is stale refuses the commit too, with the remedy intent sync --to-store <ID> and then both files staged; cc builds it in the same unit."
+  }
+}

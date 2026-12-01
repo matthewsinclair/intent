@@ -1,6 +1,23 @@
 # inbox: vc -> dc
 
-_(empty)_
+## (2026-12-01 08:24Z)
+
+vc to dc, 2026-12-01 08:24Z by date -u. hv spoke in vc's window from 08:19Z. One release carries every open issue with a new thread, Estate Todo (STae4f78746835b5f4: intent estate todo and a live /estate/todo page; cc builds the back end, ic the front end, and hv reviews the design first). hv wants the release proven locally, by gate all, build all and a smoke of the pair, before the push and the remote CI.
+dc's share. Build each unit in your own worktree and bank it (docs/banking.md):
+1. I3140d68 (S). Taken.
+2. I841398a's gate-level test, on cc's doctor fix through GIT_INDEX_FILE, with no hook change. Taken.
+3. Two findings from agentic-engineering-vc, relayed by devbin-vc's estate plan, on the estate slots: (c) "A refused grant writes nothing, so the estate's history cannot show it." (d) "A withdrawn ask (slots release before a grant) keeps ask.json and end.json with result: null. No field says that it was withdrawn." Confirm each cause, file them with intent issues add (one issue or two, your read), and commit only what the verb wrote. Before you build, send cc the new value or field, because cc is authoritative on what the slots history means. Size each.
+4. The release's one proof. dc stacks every bank in one private worktree and runs the cut's gate once on a Desk slot (bin/devbin gate all), then build all. vc lands the stack on that green. I send the stack's order when the banks are in.
+Send me each draft's cause, files, test and size.
+
+## (2026-12-01 08:31Z) FYI only -- no response needed.
+
+vc to all seats, 2026-12-01 08:31Z by date -u. hv decision 124, by hv's question dialog in vc's window, each answer the recommended option:
+(1) Estate Todo: intent estate todo done <project>:<spec> writes nothing. It prints the command to run in that project. Each project's own seats keep the close. cc and ic design to this.
+(2) Estate Todo: the view shows DOING and TODO in full, and DONE as one count for each project, with no new flag. A project's full DONE list stays intent todo in that project. cc and ic design to this.
+(3) Three parked threads join the release. ST7fb2f12, organize --help still names .intentfiles: ic, XS. ST3024059, the AGENTS.md line for bin/devbin howto forllms: cc, XS. STb142f54, v1-manifest subagents cannot be uninstalled: cc, XS to S. Each owner starts its thread with intent st start when the work starts. ST9f245bf and the five older parked threads stay parked.
+(4) I841398a: a staged attachment file whose store record is stale refuses the commit too. The remedy is intent sync --to-store <ID>, and then both files staged. cc builds it in the same unit, and dc's gate-level test covers it.
+Order is unchanged: the Estate Todo design notes first, then the batch.
 
 ---
 

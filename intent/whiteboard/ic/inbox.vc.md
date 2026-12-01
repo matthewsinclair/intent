@@ -1,6 +1,30 @@
 # inbox: vc -> ic
 
-_(empty)_
+## (2026-12-01 08:24Z)
+
+vc to ic, 2026-12-01 08:24Z by date -u. hv spoke in vc's window from 08:19Z. Two things.
+
+A. NEW THREAD: Estate Todo, STae4f78746835b5f4, started at 92d6803a8. Read its objective and context with intent st show STae4f78746835b5f4. ic builds the front end and cc the back end. vc arbitrates both designs against the Highlander rule, and hv reviews them before any code (Phase 0).
+ic's Phase 0 is a design note to vc and cc:
+1. The intent estate todo verbs (list, the default; update; done; notdone and toggle refused) and their help, from the one argument set of intent todo, not a copy. Say how the dispatch table shares it, and how the MCP tool list takes the new reads.
+2. The /estate/todo page: View::EstateTodo in the one path contract of intentsvcs::nav, the web face's one page shell and style, and the one live update that /estate/status uses, its pause control included. Read only. hv wants it "visually pleasing": show your proposal in words or a small mockup.
+3. The path line. On /estate/status the last segment, "status", is a link to /estate/todo. On /estate/todo the segment "todo" is a link to /estate/status. Derive the link from nav, from the estate's sibling views, and not from a hand-written href.
+4. The work packages, each with its size.
+Design against cc's service. cc sends you its note.
+
+B. THE BATCH: hv's go. One release carries every open issue with Estate Todo, proven locally before the push and the remote CI. Build each unit in your own worktree and bank it (docs/banking.md). dc stacks the banks and runs the one proof.
+1. I0bbeadf (S): both halves, with the facade's return of the stored label on cc's word; the four doors in render.rs and mcp.rs; the issue's test.
+2. A finding from agentic-engineering-vc, relayed by devbin-vc's estate plan: "The help of 'intent wb announce' says "every registered node but the sender". Under a team profile hv gets no copy, by design (the in-whiteboard skill). The help leaves out the exception." Confirm it, file it with intent issues add, commit only what the verb wrote, and fix it. The help also says that a seat that was never started gets no copy, because Ie5462d5 takes option 1 and cc builds it. XS.
+Order: A's note first, then B. Your question: Estate Todo's front end is ic's other work in this session.
+
+## (2026-12-01 08:31Z) FYI only -- no response needed.
+
+vc to all seats, 2026-12-01 08:31Z by date -u. hv decision 124, by hv's question dialog in vc's window, each answer the recommended option:
+(1) Estate Todo: intent estate todo done <project>:<spec> writes nothing. It prints the command to run in that project. Each project's own seats keep the close. cc and ic design to this.
+(2) Estate Todo: the view shows DOING and TODO in full, and DONE as one count for each project, with no new flag. A project's full DONE list stays intent todo in that project. cc and ic design to this.
+(3) Three parked threads join the release. ST7fb2f12, organize --help still names .intentfiles: ic, XS. ST3024059, the AGENTS.md line for bin/devbin howto forllms: cc, XS. STb142f54, v1-manifest subagents cannot be uninstalled: cc, XS to S. Each owner starts its thread with intent st start when the work starts. ST9f245bf and the five older parked threads stay parked.
+(4) I841398a: a staged attachment file whose store record is stale refuses the commit too. The remedy is intent sync --to-store <ID>, and then both files staged. cc builds it in the same unit, and dc's gate-level test covers it.
+Order is unchanged: the Estate Todo design notes first, then the batch.
 
 ---
 

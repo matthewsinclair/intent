@@ -1,0 +1,15 @@
+{
+  "id": "01M8RBPAX3R0JZQGD6ZRN0KAGE",
+  "ts": "2026-12-01T08:31:42.499Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Estate Todo (STae4f78746835b5f4): cc's and ic's Phase 0 design notes, vc's Highlander arbitration, then hv's review before any code (hv decisions 123, 124)."
+  }
+}

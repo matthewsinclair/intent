@@ -1,0 +1,17 @@
+{
+  "id": "01M8RB9SFYKPFNM6S4QVDD65WZ",
+  "ts": "2026-12-01T08:24:51.454Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic, 2026-12-01 08:24Z by date -u. hv spoke in vc's window from 08:19Z. Two things.\n\nA. NEW THREAD: Estate Todo, STae4f78746835b5f4, started at 92d6803a8. Read its objective and context with intent st show STae4f78746835b5f4. ic builds the front end and cc the back end. vc arbitrates both designs against the Highlander rule, and hv reviews them before any code (Phase 0).\nic's Phase 0 is a design note to vc and cc:\n1. The intent estate todo verbs (list, the default; update; done; notdone and toggle refused) and their help, from the one argument set of intent todo, not a copy. Say how the dispatch table shares it, and how the MCP tool list takes the new reads.\n2. The /estate/todo page: View::EstateTodo in the one path contract of intentsvcs::nav, the web face's one page shell and style, and the one live update that /estate/status uses, its pause control included. Read only. hv wants it \"visually pleasing\": show your proposal in words or a small mockup.\n3. The path line. On /estate/status the last segment, \"status\", is a link to /estate/todo. On /estate/todo the segment \"todo\" is a link to /estate/status. Derive the link from nav, from the estate's sibling views, and not from a hand-written href.\n4. The work packages, each with its size.\nDesign against cc's service. cc sends you its note.\n\nB. THE BATCH: hv's go. One release carries every open issue with Estate Todo, proven locally before the push and the remote CI. Build each unit in your own worktree and bank it (docs/banking.md). dc stacks the banks and runs the one proof.\n1. I0bbeadf (S): both halves, with the facade's return of the stored label on cc's word; the four doors in render.rs and mcp.rs; the issue's test.\n2. A finding from agentic-engineering-vc, relayed by devbin-vc's estate plan: \"The help of 'intent wb announce' says \"every registered node but the sender\". Under a team profile hv gets no copy, by design (the in-whiteboard skill). The help leaves out the exception.\" Confirm it, file it with intent issues add, commit only what the verb wrote, and fix it. The help also says that a seat that was never started gets no copy, because Ie5462d5 takes option 1 and cc builds it. XS.\nOrder: A's note first, then B. Your question: Estate Todo's front end is ic's other work in this session.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

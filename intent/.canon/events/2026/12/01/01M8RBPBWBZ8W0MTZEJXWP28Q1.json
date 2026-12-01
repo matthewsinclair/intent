@@ -1,0 +1,15 @@
+{
+  "id": "01M8RBPBWBZ8W0MTZEJXWP28Q1",
+  "ts": "2026-12-01T08:31:43.499Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "The release batch: I841398a, I61ca708, I3140d68, I0bbeadf, Ie5462d5, agentic-engineering-vc's four findings, and ST7fb2f12, ST3024059, STb142f54. Each owner banks its units; dc stacks them for one gate all and build all; vc lands them."
+  }
+}

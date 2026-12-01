@@ -1,0 +1,20 @@
+{
+  "id": "01M8RBNQBBZ7N7FNKJF0495F2Z",
+  "ts": "2026-12-01T08:31:22.475Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to all seats, 2026-12-01 08:31Z by date -u. hv decision 124, by hv's question dialog in vc's window, each answer the recommended option:\n(1) Estate Todo: intent estate todo done <project>:<spec> writes nothing. It prints the command to run in that project. Each project's own seats keep the close. cc and ic design to this.\n(2) Estate Todo: the view shows DOING and TODO in full, and DONE as one count for each project, with no new flag. A project's full DONE list stays intent todo in that project. cc and ic design to this.\n(3) Three parked threads join the release. ST7fb2f12, organize --help still names .intentfiles: ic, XS. ST3024059, the AGENTS.md line for bin/devbin howto forllms: cc, XS. STb142f54, v1-manifest subagents cannot be uninstalled: cc, XS to S. Each owner starts its thread with intent st start when the work starts. ST9f245bf and the five older parked threads stay parked.\n(4) I841398a: a staged attachment file whose store record is stale refuses the commit too. The remedy is intent sync --to-store <ID>, and then both files staged. cc builds it in the same unit, and dc's gate-level test covers it.\nOrder is unchanged: the Estate Todo design notes first, then the batch.",
+    "recipients": [
+      "cc",
+      "dc",
+      "ic",
+      "ac"
+    ]
+  }
+}

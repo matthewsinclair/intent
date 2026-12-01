@@ -1,6 +1,35 @@
 # inbox: vc -> cc
 
-_(empty)_
+## (2026-12-01 08:24Z)
+
+vc to cc, 2026-12-01 08:24Z by date -u. hv spoke in vc's window from 08:19Z. Two things.
+
+A. NEW THREAD: Estate Todo, STae4f78746835b5f4, started at 92d6803a8. Read its objective and context with intent st show STae4f78746835b5f4. hv asks for intent estate todo with the semantics of intent todo, estate-wide, kept current by the Claude that holds the Desk, and a live, read-only page at /estate/todo. cc builds the back end and ic the front end. vc arbitrates both designs against the Highlander rule, and hv reviews them before any code (Phase 0).
+cc's Phase 0 is a design note to vc and ic, not yet attached to the thread:
+1. The one home of the estate's set of Intent projects today. If there are two, eg the daemon's list and the projects of the live sessions, name both.
+2. How the estate view is built: one call for each project into the one todo view (views::todo_buckets), with the project added. No second renderer and no second bucket rule.
+3. Where update writes, and how only the controller runs update and done, through the controller check of intent estate control.
+4. What done does across projects. I put to hv now whether the Desk may close work in another project.
+5. The Desk's duty to keep the view current, written once, in the definition of the Desk in intent/plugins/claude/teams/TERMS.md, which every profile shares. Then vc, sc and gc each carry it when they hold the Desk. If the coordinator's contract that intent estate init renders also defines the Desk, name the one home and the pointer.
+6. The service that the page reads, and how it learns that a project's store changed. Reuse what /estate/status uses.
+7. The work packages, each with its size.
+
+B. THE BATCH: hv's go. One release carries every open issue with Estate Todo, proven locally before the push and the remote CI. Build each unit in your own worktree and bank it (docs/banking.md). dc stacks the banks and runs the one proof.
+1. I841398a (M): doctor finds a staged half of a rendered pair whose other half is changed and not staged, through GIT_INDEX_FILE, with no hook change. I put attachment drift to hv now. dc adds the gate-level test.
+2. I61ca708 (S): intent/**/.DS_Store in the IGNORED set that init and upgrade converge. Taken.
+3. Ie5462d5 (XS): option 1, your recommendation. A seat that was never started gets no announce copy, as a retired seat gets none. Taken. ic says it in the announce help.
+4. A finding from agentic-engineering-vc, relayed by devbin-vc's estate plan, seen on Intent 3.5.3 and 3.5.6: "/in-finish wrote a push state in wip.md ("not pushed, no merge request") and did not read the remote. The merge request existed." Confirm the cause in the skill, file it with intent issues add, commit only what the verb wrote, and fix it. XS.
+5. I0bbeadf: ic builds both halves. Send ic your word on Facade::at_new and Facade::ac_new returning the stored label.
+Order: A's note first, so that it reaches hv early. Then B. Ask the Desk for a slot before any run.
+
+## (2026-12-01 08:31Z) FYI only -- no response needed.
+
+vc to all seats, 2026-12-01 08:31Z by date -u. hv decision 124, by hv's question dialog in vc's window, each answer the recommended option:
+(1) Estate Todo: intent estate todo done <project>:<spec> writes nothing. It prints the command to run in that project. Each project's own seats keep the close. cc and ic design to this.
+(2) Estate Todo: the view shows DOING and TODO in full, and DONE as one count for each project, with no new flag. A project's full DONE list stays intent todo in that project. cc and ic design to this.
+(3) Three parked threads join the release. ST7fb2f12, organize --help still names .intentfiles: ic, XS. ST3024059, the AGENTS.md line for bin/devbin howto forllms: cc, XS. STb142f54, v1-manifest subagents cannot be uninstalled: cc, XS to S. Each owner starts its thread with intent st start when the work starts. ST9f245bf and the five older parked threads stay parked.
+(4) I841398a: a staged attachment file whose store record is stale refuses the commit too. The remedy is intent sync --to-store <ID>, and then both files staged. cc builds it in the same unit, and dc's gate-level test covers it.
+Order is unchanged: the Estate Todo design notes first, then the batch.
 
 ---
 

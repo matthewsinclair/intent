@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 5702715f-eb31-4e05-971f-cd2cbac490c6
-heartbeat_at: 2026-12-01 08:13Z
+heartbeat_at: 2026-12-01 08:31Z
 status: active
-focus: "2026-11-29 15:43Z by date -u. DOING: none. TODO: the open issues wait on hv's go, as one batch for the next cut; the Not Started threads wait on hv; Intent's main goes to upstream with its next real push (hv decision 122)."
+focus: "2026-12-01 08:31Z by date -u. DOING: Estate Todo Phase 0 (cc and ic design, vc arbitrates, hv reviews); the release batch (every open issue, four new findings, three parked threads; hv decisions 123, 124). TODO: dc's one proof of the stack, then the cut on hv's word."
 claims: []
 ---
 
@@ -13,11 +13,12 @@ claims: []
 
 ## DOING
 
-_(none)_
+- Estate Todo (STae4f78746835b5f4): cc's and ic's Phase 0 design notes, vc's Highlander arbitration, then hv's review before any code (hv decisions 123, 124).
+- The release batch: I841398a, I61ca708, I3140d68, I0bbeadf, Ie5462d5, agentic-engineering-vc's four findings, and ST7fb2f12, ST3024059, STb142f54. Each owner banks its units; dc stacks them for one gate all and build all; vc lands them.
 
 ## TODO
 
-_(none)_
+- The cut, after the stack lands: a local smoke of the pair, the reference pages, the push (githubstatus first), the dry run, READY, and hv's keystroke. hv rules the version: vc proposes 3.6.0, because intent estate todo and /estate/todo are new surface.
 
 ## Holds
 

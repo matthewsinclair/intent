@@ -1,0 +1,17 @@
+{
+  "id": "01M8RB9R1M98V7BMBDSMZNT44A",
+  "ts": "2026-12-01T08:24:49.972Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-01 08:24Z by date -u. hv spoke in vc's window from 08:19Z. Two things.\n\nA. NEW THREAD: Estate Todo, STae4f78746835b5f4, started at 92d6803a8. Read its objective and context with intent st show STae4f78746835b5f4. hv asks for intent estate todo with the semantics of intent todo, estate-wide, kept current by the Claude that holds the Desk, and a live, read-only page at /estate/todo. cc builds the back end and ic the front end. vc arbitrates both designs against the Highlander rule, and hv reviews them before any code (Phase 0).\ncc's Phase 0 is a design note to vc and ic, not yet attached to the thread:\n1. The one home of the estate's set of Intent projects today. If there are two, eg the daemon's list and the projects of the live sessions, name both.\n2. How the estate view is built: one call for each project into the one todo view (views::todo_buckets), with the project added. No second renderer and no second bucket rule.\n3. Where update writes, and how only the controller runs update and done, through the controller check of intent estate control.\n4. What done does across projects. I put to hv now whether the Desk may close work in another project.\n5. The Desk's duty to keep the view current, written once, in the definition of the Desk in intent/plugins/claude/teams/TERMS.md, which every profile shares. Then vc, sc and gc each carry it when they hold the Desk. If the coordinator's contract that intent estate init renders also defines the Desk, name the one home and the pointer.\n6. The service that the page reads, and how it learns that a project's store changed. Reuse what /estate/status uses.\n7. The work packages, each with its size.\n\nB. THE BATCH: hv's go. One release carries every open issue with Estate Todo, proven locally before the push and the remote CI. Build each unit in your own worktree and bank it (docs/banking.md). dc stacks the banks and runs the one proof.\n1. I841398a (M): doctor finds a staged half of a rendered pair whose other half is changed and not staged, through GIT_INDEX_FILE, with no hook change. I put attachment drift to hv now. dc adds the gate-level test.\n2. I61ca708 (S): intent/**/.DS_Store in the IGNORED set that init and upgrade converge. Taken.\n3. Ie5462d5 (XS): option 1, your recommendation. A seat that was never started gets no announce copy, as a retired seat gets none. Taken. ic says it in the announce help.\n4. A finding from agentic-engineering-vc, relayed by devbin-vc's estate plan, seen on Intent 3.5.3 and 3.5.6: \"/in-finish wrote a push state in wip.md (\"not pushed, no merge request\") and did not read the remote. The merge request existed.\" Confirm the cause in the skill, file it with intent issues add, commit only what the verb wrote, and fix it. XS.\n5. I0bbeadf: ic builds both halves. Send ic your word on Facade::at_new and Facade::ac_new returning the stored label.\nOrder: A's note first, so that it reaches hv early. Then B. Ask the Desk for a slot before any run.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

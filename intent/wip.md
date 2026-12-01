@@ -1,5 +1,5 @@
 ---
-verblock: "29 Nov 2026:v4.42: vc - DOING and TODO only"
+verblock: "01 Dec 2026:v4.43: vc - DOING and TODO only"
 intent_version: 3.5.6
 ---
 
@@ -7,11 +7,12 @@ intent_version: 3.5.6
 
 ## DOING
 
-- Nothing.
+- Estate Todo (STae4f78746835b5f4): Phase 0 designs by cc and ic, vc's Highlander read, then hv's review (hv decisions 123, 124).
+- The release batch: every open issue (`intent outstanding`), four new findings, and ST7fb2f12, ST3024059, STb142f54 (hv decision 124).
 
 ## TODO
 
-- The open issues wait on hv's go, as one batch for the next cut (`intent outstanding`).
-- Parked for hv: every Not Started thread (`intent st list --status tbc`).
-- Laksa and Conflab take the Intent 3.5.6 upgrade in their own sessions (hv decision 114).
-- Push Intent's main with its next real push. Its record commits stay local until then (hv decision 122).
+- dc's one proof of the stack, then build all, a local smoke of the pair, the push, the dry run and hv's cut.
+- Parked for hv: ST9f245bf and the older Not Started threads (`intent st list --status tbc`).
+- Laksa and Conflab take Intent's upgrade in their own sessions; both are on 3.5.3 (hv decision 114).
+- Intent's main goes out with this release's push (hv decision 122).

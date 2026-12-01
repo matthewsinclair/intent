@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "5702715f-eb31-4e05-971f-cd2cbac490c6",
-    "heartbeat_at": "2026-12-01T08:13:23.199Z",
+    "heartbeat_at": "2026-12-01T08:31:50.141Z",
     "status": "active",
-    "focus": "2026-11-29 15:43Z by date -u. DOING: none. TODO: the open issues wait on hv's go, as one batch for the next cut; the Not Started threads wait on hv; Intent's main goes to upstream with its next real push (hv decision 122).",
+    "focus": "2026-12-01 08:31Z by date -u. DOING: Estate Todo Phase 0 (cc and ic design, vc arbitrates, hv reviews); the release batch (every open issue, four new findings, three parked threads; hv decisions 123, 124). TODO: dc's one proof of the stack, then the cut on hv's word.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.873Z",
     "authored_at": "2026-09-13 10:18Z",
@@ -3295,6 +3295,30 @@
       "archived_at": "2026-11-26T15:08:59.972Z",
       "recorded_at": "2026-11-26T14:42:42.387Z",
       "edited_at": "2026-11-26T14:55:18.027Z"
+    },
+    {
+      "node": "vc",
+      "kind": "doing",
+      "seq": 71,
+      "text": "Estate Todo (STae4f78746835b5f4): cc's and ic's Phase 0 design notes, vc's Highlander arbitration, then hv's review before any code (hv decisions 123, 124).",
+      "state": "live",
+      "recorded_at": "2026-12-01T08:31:42.499Z"
+    },
+    {
+      "node": "vc",
+      "kind": "doing",
+      "seq": 72,
+      "text": "The release batch: I841398a, I61ca708, I3140d68, I0bbeadf, Ie5462d5, agentic-engineering-vc's four findings, and ST7fb2f12, ST3024059, STb142f54. Each owner banks its units; dc stacks them for one gate all and build all; vc lands them.",
+      "state": "live",
+      "recorded_at": "2026-12-01T08:31:43.499Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 105,
+      "text": "The cut, after the stack lands: a local smoke of the pair, the reference pages, the push (githubstatus first), the dry run, READY, and hv's keystroke. hv rules the version: vc proposes 3.6.0, because intent estate todo and /estate/todo are new surface.",
+      "state": "live",
+      "recorded_at": "2026-12-01T08:31:44.481Z"
     }
   ],
   "sent": [
@@ -5727,6 +5751,55 @@
       "fyi": false,
       "recorded_at": "2026-11-27T08:47:48.746Z",
       "archived_at": "2026-11-27T09:36:41.414Z"
+    },
+    {
+      "id": "01M8RB9R1M98V7BMBDSMZNT44B",
+      "recipient": "cc",
+      "body": "vc to cc, 2026-12-01 08:24Z by date -u. hv spoke in vc's window from 08:19Z. Two things.\n\nA. NEW THREAD: Estate Todo, STae4f78746835b5f4, started at 92d6803a8. Read its objective and context with intent st show STae4f78746835b5f4. hv asks for intent estate todo with the semantics of intent todo, estate-wide, kept current by the Claude that holds the Desk, and a live, read-only page at /estate/todo. cc builds the back end and ic the front end. vc arbitrates both designs against the Highlander rule, and hv reviews them before any code (Phase 0).\ncc's Phase 0 is a design note to vc and ic, not yet attached to the thread:\n1. The one home of the estate's set of Intent projects today. If there are two, eg the daemon's list and the projects of the live sessions, name both.\n2. How the estate view is built: one call for each project into the one todo view (views::todo_buckets), with the project added. No second renderer and no second bucket rule.\n3. Where update writes, and how only the controller runs update and done, through the controller check of intent estate control.\n4. What done does across projects. I put to hv now whether the Desk may close work in another project.\n5. The Desk's duty to keep the view current, written once, in the definition of the Desk in intent/plugins/claude/teams/TERMS.md, which every profile shares. Then vc, sc and gc each carry it when they hold the Desk. If the coordinator's contract that intent estate init renders also defines the Desk, name the one home and the pointer.\n6. The service that the page reads, and how it learns that a project's store changed. Reuse what /estate/status uses.\n7. The work packages, each with its size.\n\nB. THE BATCH: hv's go. One release carries every open issue with Estate Todo, proven locally before the push and the remote CI. Build each unit in your own worktree and bank it (docs/banking.md). dc stacks the banks and runs the one proof.\n1. I841398a (M): doctor finds a staged half of a rendered pair whose other half is changed and not staged, through GIT_INDEX_FILE, with no hook change. I put attachment drift to hv now. dc adds the gate-level test.\n2. I61ca708 (S): intent/**/.DS_Store in the IGNORED set that init and upgrade converge. Taken.\n3. Ie5462d5 (XS): option 1, your recommendation. A seat that was never started gets no announce copy, as a retired seat gets none. Taken. ic says it in the announce help.\n4. A finding from agentic-engineering-vc, relayed by devbin-vc's estate plan, seen on Intent 3.5.3 and 3.5.6: \"/in-finish wrote a push state in wip.md (\"not pushed, no merge request\") and did not read the remote. The merge request existed.\" Confirm the cause in the skill, file it with intent issues add, commit only what the verb wrote, and fix it. XS.\n5. I0bbeadf: ic builds both halves. Send ic your word on Facade::at_new and Facade::ac_new returning the stored label.\nOrder: A's note first, so that it reaches hv early. Then B. Ask the Desk for a slot before any run.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T08:24:49.972Z"
+    },
+    {
+      "id": "01M8RB9SFYKPFNM6S4QVDD65X0",
+      "recipient": "ic",
+      "body": "vc to ic, 2026-12-01 08:24Z by date -u. hv spoke in vc's window from 08:19Z. Two things.\n\nA. NEW THREAD: Estate Todo, STae4f78746835b5f4, started at 92d6803a8. Read its objective and context with intent st show STae4f78746835b5f4. ic builds the front end and cc the back end. vc arbitrates both designs against the Highlander rule, and hv reviews them before any code (Phase 0).\nic's Phase 0 is a design note to vc and cc:\n1. The intent estate todo verbs (list, the default; update; done; notdone and toggle refused) and their help, from the one argument set of intent todo, not a copy. Say how the dispatch table shares it, and how the MCP tool list takes the new reads.\n2. The /estate/todo page: View::EstateTodo in the one path contract of intentsvcs::nav, the web face's one page shell and style, and the one live update that /estate/status uses, its pause control included. Read only. hv wants it \"visually pleasing\": show your proposal in words or a small mockup.\n3. The path line. On /estate/status the last segment, \"status\", is a link to /estate/todo. On /estate/todo the segment \"todo\" is a link to /estate/status. Derive the link from nav, from the estate's sibling views, and not from a hand-written href.\n4. The work packages, each with its size.\nDesign against cc's service. cc sends you its note.\n\nB. THE BATCH: hv's go. One release carries every open issue with Estate Todo, proven locally before the push and the remote CI. Build each unit in your own worktree and bank it (docs/banking.md). dc stacks the banks and runs the one proof.\n1. I0bbeadf (S): both halves, with the facade's return of the stored label on cc's word; the four doors in render.rs and mcp.rs; the issue's test.\n2. A finding from agentic-engineering-vc, relayed by devbin-vc's estate plan: \"The help of 'intent wb announce' says \"every registered node but the sender\". Under a team profile hv gets no copy, by design (the in-whiteboard skill). The help leaves out the exception.\" Confirm it, file it with intent issues add, commit only what the verb wrote, and fix it. The help also says that a seat that was never started gets no copy, because Ie5462d5 takes option 1 and cc builds it. XS.\nOrder: A's note first, then B. Your question: Estate Todo's front end is ic's other work in this session.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T08:24:51.454Z"
+    },
+    {
+      "id": "01M8RB9VDX4K8DBJKWQ2VDFABJ",
+      "recipient": "dc",
+      "body": "vc to dc, 2026-12-01 08:24Z by date -u. hv spoke in vc's window from 08:19Z. One release carries every open issue with a new thread, Estate Todo (STae4f78746835b5f4: intent estate todo and a live /estate/todo page; cc builds the back end, ic the front end, and hv reviews the design first). hv wants the release proven locally, by gate all, build all and a smoke of the pair, before the push and the remote CI.\ndc's share. Build each unit in your own worktree and bank it (docs/banking.md):\n1. I3140d68 (S). Taken.\n2. I841398a's gate-level test, on cc's doctor fix through GIT_INDEX_FILE, with no hook change. Taken.\n3. Two findings from agentic-engineering-vc, relayed by devbin-vc's estate plan, on the estate slots: (c) \"A refused grant writes nothing, so the estate's history cannot show it.\" (d) \"A withdrawn ask (slots release before a grant) keeps ask.json and end.json with result: null. No field says that it was withdrawn.\" Confirm each cause, file them with intent issues add (one issue or two, your read), and commit only what the verb wrote. Before you build, send cc the new value or field, because cc is authoritative on what the slots history means. Size each.\n4. The release's one proof. dc stacks every bank in one private worktree and runs the cut's gate once on a Desk slot (bin/devbin gate all), then build all. vc lands the stack on that green. I send the stack's order when the banks are in.\nSend me each draft's cause, files, test and size.",
+      "fyi": false,
+      "recorded_at": "2026-12-01T08:24:53.437Z"
+    },
+    {
+      "id": "01M8RBNQBBZ7N7FNKJF0495F30",
+      "recipient": "cc",
+      "body": "vc to all seats, 2026-12-01 08:31Z by date -u. hv decision 124, by hv's question dialog in vc's window, each answer the recommended option:\n(1) Estate Todo: intent estate todo done <project>:<spec> writes nothing. It prints the command to run in that project. Each project's own seats keep the close. cc and ic design to this.\n(2) Estate Todo: the view shows DOING and TODO in full, and DONE as one count for each project, with no new flag. A project's full DONE list stays intent todo in that project. cc and ic design to this.\n(3) Three parked threads join the release. ST7fb2f12, organize --help still names .intentfiles: ic, XS. ST3024059, the AGENTS.md line for bin/devbin howto forllms: cc, XS. STb142f54, v1-manifest subagents cannot be uninstalled: cc, XS to S. Each owner starts its thread with intent st start when the work starts. ST9f245bf and the five older parked threads stay parked.\n(4) I841398a: a staged attachment file whose store record is stale refuses the commit too. The remedy is intent sync --to-store <ID>, and then both files staged. cc builds it in the same unit, and dc's gate-level test covers it.\nOrder is unchanged: the Estate Todo design notes first, then the batch.",
+      "fyi": true,
+      "recorded_at": "2026-12-01T08:31:22.475Z"
+    },
+    {
+      "id": "01M8RBNQBBZ7N7FNKJF0495F31",
+      "recipient": "dc",
+      "body": "vc to all seats, 2026-12-01 08:31Z by date -u. hv decision 124, by hv's question dialog in vc's window, each answer the recommended option:\n(1) Estate Todo: intent estate todo done <project>:<spec> writes nothing. It prints the command to run in that project. Each project's own seats keep the close. cc and ic design to this.\n(2) Estate Todo: the view shows DOING and TODO in full, and DONE as one count for each project, with no new flag. A project's full DONE list stays intent todo in that project. cc and ic design to this.\n(3) Three parked threads join the release. ST7fb2f12, organize --help still names .intentfiles: ic, XS. ST3024059, the AGENTS.md line for bin/devbin howto forllms: cc, XS. STb142f54, v1-manifest subagents cannot be uninstalled: cc, XS to S. Each owner starts its thread with intent st start when the work starts. ST9f245bf and the five older parked threads stay parked.\n(4) I841398a: a staged attachment file whose store record is stale refuses the commit too. The remedy is intent sync --to-store <ID>, and then both files staged. cc builds it in the same unit, and dc's gate-level test covers it.\nOrder is unchanged: the Estate Todo design notes first, then the batch.",
+      "fyi": true,
+      "recorded_at": "2026-12-01T08:31:22.475Z"
+    },
+    {
+      "id": "01M8RBNQBBZ7N7FNKJF0495F32",
+      "recipient": "ic",
+      "body": "vc to all seats, 2026-12-01 08:31Z by date -u. hv decision 124, by hv's question dialog in vc's window, each answer the recommended option:\n(1) Estate Todo: intent estate todo done <project>:<spec> writes nothing. It prints the command to run in that project. Each project's own seats keep the close. cc and ic design to this.\n(2) Estate Todo: the view shows DOING and TODO in full, and DONE as one count for each project, with no new flag. A project's full DONE list stays intent todo in that project. cc and ic design to this.\n(3) Three parked threads join the release. ST7fb2f12, organize --help still names .intentfiles: ic, XS. ST3024059, the AGENTS.md line for bin/devbin howto forllms: cc, XS. STb142f54, v1-manifest subagents cannot be uninstalled: cc, XS to S. Each owner starts its thread with intent st start when the work starts. ST9f245bf and the five older parked threads stay parked.\n(4) I841398a: a staged attachment file whose store record is stale refuses the commit too. The remedy is intent sync --to-store <ID>, and then both files staged. cc builds it in the same unit, and dc's gate-level test covers it.\nOrder is unchanged: the Estate Todo design notes first, then the batch.",
+      "fyi": true,
+      "recorded_at": "2026-12-01T08:31:22.475Z"
+    },
+    {
+      "id": "01M8RBNQBBZ7N7FNKJF0495F33",
+      "recipient": "ac",
+      "body": "vc to all seats, 2026-12-01 08:31Z by date -u. hv decision 124, by hv's question dialog in vc's window, each answer the recommended option:\n(1) Estate Todo: intent estate todo done <project>:<spec> writes nothing. It prints the command to run in that project. Each project's own seats keep the close. cc and ic design to this.\n(2) Estate Todo: the view shows DOING and TODO in full, and DONE as one count for each project, with no new flag. A project's full DONE list stays intent todo in that project. cc and ic design to this.\n(3) Three parked threads join the release. ST7fb2f12, organize --help still names .intentfiles: ic, XS. ST3024059, the AGENTS.md line for bin/devbin howto forllms: cc, XS. STb142f54, v1-manifest subagents cannot be uninstalled: cc, XS to S. Each owner starts its thread with intent st start when the work starts. ST9f245bf and the five older parked threads stay parked.\n(4) I841398a: a staged attachment file whose store record is stale refuses the commit too. The remedy is intent sync --to-store <ID>, and then both files staged. cc builds it in the same unit, and dc's gate-level test covers it.\nOrder is unchanged: the Estate Todo design notes first, then the batch.",
+      "fyi": true,
+      "recorded_at": "2026-12-01T08:31:22.475Z"
     }
   ],
   "handled": [
@@ -6699,6 +6772,26 @@
       "id": "01M8E5C7EA2N5PZ3PDYESKJFWW",
       "sender": "cc",
       "handled_at": "2026-11-27T09:36:40.496Z"
+    },
+    {
+      "id": "01M8RAS24KTCGPFH436HV1X2S2",
+      "sender": "cc",
+      "handled_at": "2026-12-01T08:31:54.212Z"
+    },
+    {
+      "id": "01M8RAS3M5J1E73K1XMBC97W6H",
+      "sender": "ic",
+      "handled_at": "2026-12-01T08:31:55.242Z"
+    },
+    {
+      "id": "01M8RAVCAY82MK9G5DGCKM67G7",
+      "sender": "dc",
+      "handled_at": "2026-12-01T08:31:56.289Z"
+    },
+    {
+      "id": "01M8RAYW18WBAGQ5W5YA19V3QA",
+      "sender": "cc",
+      "handled_at": "2026-12-01T08:31:54.212Z"
     }
   ]
 }

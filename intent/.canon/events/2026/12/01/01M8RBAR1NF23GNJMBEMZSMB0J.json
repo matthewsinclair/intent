@@ -1,0 +1,15 @@
+{
+  "id": "01M8RBAR1NF23GNJMBEMZSMB0J",
+  "ts": "2026-12-01T08:25:22.741Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-01, first-hand in prose in vc's session, four messages read by 08:25Z on vc's date -u; hv's words, quoted in the context of thread STae4f78746835b5f4) ESTATE TODO, IN ONE RELEASE THAT IS PROVEN LOCALLY FIRST. hv asked for intent estate todo with the semantics of intent todo, estate-wide, kept current by the Claude that holds the Desk, and for a live, read-only page at /estate/todo. /estate/status and /estate/todo are two pages, and the last segment of each page's path line links to the other page. The vc profile, and perhaps sc's, says that it is the Desk's job to keep it current. vc made and started the thread on hv's word: Estate Todo, STae4f78746835b5f4, at 92d6803a8. cc builds the back end and ic the front end. vc arbitrates both designs against the Highlander rule, gives hv its own feedback on the ideas and the designs, and puts each open question to hv in vc's window with its context, the question, the options and a recommendation. hv on the release: \"AS ALWAYS I don't want multiple bitty releases; I just want a single release that we know has been built and tested locally and works before we go to the expense of remote CI/CD builds and the full release cycle.\" hv asked vc to review intent outstanding for what else rides it. vc's reading, not hv's words: this is hv's go for every open issue, as one batch in that release."
+  }
+}
