@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: cd4a9e2d-58e9-496c-9ab0-d3b46a56f287
-heartbeat_at: 2026-12-01 16:19Z
+heartbeat_at: 2026-12-01 16:26Z
 status: active
-focus: "2026-12-01 16:19Z by date -u: issue Iac7d74e (hv decision 133), hide a project on /estate/todo: design sent to vc; build starts on vc's go, in a worktree, banked for the next release."
+focus: "2026-12-01 16:26Z by date -u: Iac7d74e (hv decision 133) is banked (patch id ec5f8bfb85ee) and waits for vc's landing in the next release."
 claims: [ISSUE:Iac7d74efddcecd57]
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Iac7d74e's bank (refs/bank/ic/hide/iac7d74e, patch id ec5f8bfb85ee, on a318fb09d) waits for vc's landing in the next release; after it lands, ic closes Iac7d74e and removes tmp/wt-ic-hide by the fold checks.
 
 ## Watch-outs
 
