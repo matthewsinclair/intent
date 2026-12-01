@@ -117,6 +117,15 @@ pub enum SlotError {
   },
   #[error("request `{id}` is gated not before `{gate}`, which has not ended")]
   GateUnmet { id: String, gate: String },
+  /// A grant the estate refused, whose refusal record could not be written
+  /// (issue I5967805). Both are reported, so neither is lost: the failed
+  /// write is the cause, with its own cause after it.
+  #[error("{refusal}; and the refusal could not be recorded")]
+  RefusalUnrecorded {
+    refusal: Box<SlotError>,
+    #[source]
+    record: Box<SlotError>,
+  },
   #[error("request `{id}` was granted pinned to {pinned}, and this names {given}")]
   PinUnmet {
     id: String,
@@ -188,11 +197,19 @@ impl crate::remedy::Remedy for SlotError {
       Self::WrongState { .. } => "check the request's state with `intent estate status`; a finished request takes no further step, and a new booking is a new `intent estate slots ask`. Nothing was written.".to_string(),
       Self::NotAsker { .. } => "run it from the session that asked; the controller ends someone else's request with `revoke`. Nothing was written.".to_string(),
       Self::NoLane { .. } => "open it with `intent estate lane open <lane> --type <type> --capacity <n>`, or name an open lane. Nothing was written.".to_string(),
-      Self::OverCapacity { .. } => "wait for a holder to release, or raise the capacity with `intent estate lane open` if that is meant. Nothing was written.".to_string(),
-      Self::LoadOver { .. } => "wait for the load to fall, or change the lane's admission with `intent estate lane open --load-under`. Nothing was written.".to_string(),
-      Self::LoadUnknown { .. } => "the load comes from `sysctl` on macOS and `/proc/loadavg` on Linux; check it can be read. Nothing was written.".to_string(),
-      Self::Held { .. } => "release the hold with `intent estate control unhold <id>` or `intent estate lane unhold <lane> <id>` once its condition is met. Nothing was written.".to_string(),
-      Self::GateUnmet { .. } => "grant it after the gating request has ended, or revoke the gated one if the gate no longer applies. Nothing was written.".to_string(),
+      Self::OverCapacity { .. }
+      | Self::LoadOver { .. }
+      | Self::LoadUnknown { .. }
+      | Self::Held { .. }
+      | Self::GateUnmet { .. } => format!(
+        "{} The attempt is recorded in the request's history, and the request stays asked.",
+        self.refusal_action()
+      ),
+      Self::RefusalUnrecorded { refusal, record } => format!(
+        "{} The request stays asked, and the attempt is not in its history: {}",
+        refusal.refusal_action(),
+        crate::remedy::Remedy::remedy(record.as_ref())
+      ),
       Self::PinUnmet { .. } => "start it naming what the grant pinned, beside the set the ask named; a run on other bytes is a new booking, `intent estate slots ask`. Nothing was written.".to_string(),
       Self::PinConflict { .. } => "pin a key the ask does not name, or the value it names; a grant on other bytes than the ask's is a new booking, `intent estate slots ask`. Nothing was written.".to_string(),
       Self::NamedMismatch { .. } => "start it naming the same set the ask named, with what the grant pinned beside it; different bytes are a new booking, `intent estate slots ask`. Nothing was written.".to_string(),
@@ -208,6 +225,33 @@ impl crate::remedy::Remedy for SlotError {
       Self::NoLiveness { .. } => "a take must read which processes are running (`/bin/ps` on macOS, `/proc` on Linux) to tell a gone controller from a live one. Nothing was written.".to_string(),
       Self::Mint(cause) => crate::remedy::Remedy::remedy(cause),
     }
+  }
+}
+
+impl SlotError {
+  /// What the controller does about a grant that the estate refused: the first
+  /// part of the refusal's remedy, true whether or not the refusal was recorded
+  /// (issue I5967805). Any other error answers with its own remedy.
+  fn refusal_action(&self) -> String {
+    let action = match self {
+      Self::OverCapacity { .. } => {
+        "wait for a holder to release, or raise the capacity with `intent estate lane open` if that is meant."
+      }
+      Self::LoadOver { .. } => {
+        "wait for the load to fall, or change the lane's admission with `intent estate lane open --load-under`."
+      }
+      Self::LoadUnknown { .. } => {
+        "the load comes from `sysctl` on macOS and `/proc/loadavg` on Linux; check it can be read."
+      }
+      Self::Held { .. } => {
+        "release the hold with `intent estate control unhold <id>` or `intent estate lane unhold <lane> <id>` once its condition is met."
+      }
+      Self::GateUnmet { .. } => {
+        "grant it after the gating request has ended, or revoke the gated one if the gate no longer applies."
+      }
+      other => return crate::remedy::Remedy::remedy(other),
+    };
+    action.to_string()
   }
 }
 
@@ -459,6 +503,17 @@ pub struct WhyRecord {
   pub node: Option<String>,
 }
 
+/// `refused/<id>.json`: one grant that the estate refused (issue I5967805).
+/// The controller writes it, once for each refusal, and it moves no state.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct RefusedRecord {
+  pub schema: String,
+  /// Every lane the refused grant named; empty for a grant into no lane.
+  pub lanes: Vec<String>,
+  pub why: String,
+  pub node: Option<String>,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct StartRecord {
   pub schema: String,
@@ -534,6 +589,8 @@ pub struct Request {
   pub start: Option<Stamped<StartRecord>>,
   pub end: Option<Stamped<EndRecord>>,
   pub revoke: Option<Stamped<WhyRecord>>,
+  /// The grants the estate refused, oldest first. The fold ignores them.
+  pub refused: Vec<Stamped<RefusedRecord>>,
 }
 
 impl Request {
@@ -1033,7 +1090,25 @@ fn read_request(dir: &Path) -> Result<Option<Request>, Unreadable> {
     start: load(&dir.join("start.json"))?,
     end: load(&dir.join("end.json"))?,
     revoke: load(&dir.join("revoke.json"))?,
+    refused: load_refused(&dir.join("refused"))?,
   }))
+}
+
+/// The refusal records in a request's `refused/` directory, oldest first: by
+/// stamp, and by id where two stamps are equal (issue I5967805). A request with
+/// no `refused/` directory has none.
+fn load_refused(dir: &Path) -> Result<Vec<Stamped<RefusedRecord>>, Unreadable> {
+  let mut unlisted = Vec::new();
+  let paths = json_files(dir, &mut unlisted);
+  if let Some(u) = unlisted.pop() {
+    return Err(u);
+  }
+  let mut refused = Vec::new();
+  for path in &paths {
+    refused.extend(load::<RefusedRecord>(path)?);
+  }
+  refused.sort_by_key(|f| f.at);
+  Ok(refused)
 }
 
 fn valid_name(name: &str) -> bool {
@@ -1557,7 +1632,10 @@ pub fn ask(
 /// Refused while a desk hold stands, a hold on a named lane stands, a
 /// `not-before` gate is unmet, a named lane's load admission is not met, or
 /// any named lane would go over its capacity. `load1` is asked only when a
-/// named lane admits by load.
+/// named lane admits by load. Each of these refusals is recorded in the
+/// request's history (issue I5967805). A refusal of a malformed grant, of a
+/// request that is not asked, of a lane that is not open or of a caller that
+/// is not the controller writes nothing.
 pub fn grant(
   dirs: &Dirs,
   caller: &Caller,
@@ -1617,68 +1695,16 @@ pub fn grant_pinned(
       });
     }
   }
-  if let Some(h) = slots.holds.iter().find(|h| h.record.lane.is_none()) {
-    return Err(held(&h.record));
-  }
-  let mut open = Vec::new();
-  for l in &named {
-    let lane = slots
-      .lane(l)
-      .ok_or_else(|| SlotError::NoLane { lane: l.clone() })?;
-    if let Some(h) = slots
-      .holds
-      .iter()
-      .find(|h| h.record.lane.as_deref() == Some(l.as_str()))
-    {
-      return Err(held(&h.record));
-    }
-    open.push(lane);
-  }
-  for gate in &r.ask.record.gates {
-    if gate.kind == GATE_NOT_BEFORE
-      && let Some(gating) = &gate.reference
-    {
-      let ended = slots.request(gating).is_some_and(|g| g.end.is_some());
-      if !ended {
-        return Err(SlotError::GateUnmet {
-          id: id.to_string(),
-          gate: gating.clone(),
-        });
-      }
-    }
-  }
-  let mut load = None;
-  for lane in &open {
-    if let Some(under) = lane.load_under {
-      let reading = match &load {
-        Some(v) => *v,
-        None => {
-          let v = load1().map_err(|u| SlotError::LoadUnknown {
-            lane: lane.name.clone(),
-            why: u.why,
-          })?;
-          load = Some(v);
-          v
-        }
-      };
-      if reading >= under {
-        return Err(SlotError::LoadOver {
-          lane: lane.name.clone(),
-          load: reading,
-          under,
-        });
-      }
-    }
-  }
-  for lane in &open {
-    let held = slots.held_in(&lane.name);
-    if held + 1 > lane.capacity as usize {
-      return Err(SlotError::OverCapacity {
-        lane: lane.name.clone(),
-        held: u32::try_from(held).unwrap_or(u32::MAX),
-        capacity: lane.capacity,
-      });
-    }
+  let open = named
+    .iter()
+    .map(|l| {
+      slots
+        .lane(l)
+        .ok_or_else(|| SlotError::NoLane { lane: l.clone() })
+    })
+    .collect::<Result<Vec<_>, _>>()?;
+  if let Some(refused) = refusal(&slots, r, &open, load1) {
+    return Err(refuse(dirs, caller, id, &named, refused));
   }
   let path = requests_dir(dirs).join(id).join("grant.json");
   write_once(
@@ -1691,6 +1717,108 @@ pub fn grant_pinned(
     },
   )?;
   Ok(path)
+}
+
+/// Why the estate refuses a well-formed grant into `open` now, or nothing: a
+/// hold on the desk or on a named lane, an unmet `not-before` gate, a lane's
+/// load admission, or a lane at its capacity, in that order. `load1` is asked
+/// only when a named lane admits by load.
+fn refusal(
+  slots: &Slots,
+  r: &Request,
+  open: &[&LaneRecord],
+  load1: &dyn Fn() -> Result<f64, Unreadable>,
+) -> Option<SlotError> {
+  let hold_on = |lane: Option<&str>| {
+    slots
+      .holds
+      .iter()
+      .find(|h| h.record.lane.as_deref() == lane)
+  };
+  if let Some(h) = hold_on(None).or_else(|| {
+    open
+      .iter()
+      .find_map(|lane| hold_on(Some(lane.name.as_str())))
+  }) {
+    return Some(held(&h.record));
+  }
+  for gate in &r.ask.record.gates {
+    if gate.kind == GATE_NOT_BEFORE
+      && let Some(gating) = &gate.reference
+      && !slots.request(gating).is_some_and(|g| g.end.is_some())
+    {
+      return Some(SlotError::GateUnmet {
+        id: r.id().to_string(),
+        gate: gating.clone(),
+      });
+    }
+  }
+  let mut load = None;
+  for lane in open {
+    if let Some(under) = lane.load_under {
+      let reading = match load {
+        Some(v) => v,
+        None => match load1() {
+          Ok(v) => *load.insert(v),
+          Err(u) => {
+            return Some(SlotError::LoadUnknown {
+              lane: lane.name.clone(),
+              why: u.why,
+            });
+          }
+        },
+      };
+      if reading >= under {
+        return Some(SlotError::LoadOver {
+          lane: lane.name.clone(),
+          load: reading,
+          under,
+        });
+      }
+    }
+  }
+  open.iter().find_map(|lane| {
+    let held = slots.held_in(&lane.name);
+    (held + 1 > lane.capacity as usize).then(|| SlotError::OverCapacity {
+      lane: lane.name.clone(),
+      held: u32::try_from(held).unwrap_or(u32::MAX),
+      capacity: lane.capacity,
+    })
+  })
+}
+
+/// Records a grant that the estate refused in the request's `refused/`
+/// directory (issue I5967805), and gives the refusal back. A refusal whose
+/// record cannot be written comes back with the reason, never alone.
+fn refuse(
+  dirs: &Dirs,
+  caller: &Caller,
+  id: &str,
+  lanes: &[String],
+  refusal: SlotError,
+) -> SlotError {
+  let record = RefusedRecord {
+    schema: SLOT_SCHEMA.to_string(),
+    lanes: lanes.to_vec(),
+    why: refusal.to_string(),
+    node: caller.node.clone(),
+  };
+  let written = crate::event::next_id()
+    .map_err(SlotError::from)
+    .and_then(|name| {
+      let path = requests_dir(dirs)
+        .join(id)
+        .join("refused")
+        .join(format!("{name}.json"));
+      write_once(&path, &record)
+    });
+  match written {
+    Ok(()) => refusal,
+    Err(unwritten) => SlotError::RefusalUnrecorded {
+      refusal: Box::new(refusal),
+      record: Box::new(unwritten),
+    },
+  }
 }
 
 fn held(h: &HoldRecord) -> SlotError {
@@ -1968,6 +2096,18 @@ fn row(r: &Request) -> Value {
     "ended_at": stamp(r.finished_at()),
     "relayed": relayed,
     "by": a.by,
+    "refusals": r
+      .refused
+      .iter()
+      .map(|f| {
+        json!({
+          "at": stamp(f.at),
+          "lanes": f.record.lanes,
+          "why": f.record.why,
+          "node": f.record.node,
+        })
+      })
+      .collect::<Vec<_>>(),
   })
 }
 
@@ -3095,6 +3235,40 @@ mod tests {
       ask(&h.dirs, &me, "heavy", "a gate", again),
       Err(SlotError::BadPlaceOf { .. })
     ));
+  }
+
+  /// Issue I5967805: each grant that the estate refuses is recorded in the
+  /// request's history, oldest first, and the request stays asked. A grant
+  /// into a lane that is not open is an argument fault and records nothing.
+  #[test]
+  fn a_refused_grant_is_recorded_and_an_argument_fault_is_not() {
+    let h = host();
+    let ctl = desk(&h);
+    let me = who("me", "intent-dc", 1);
+    let (a, _) = ask(&h.dirs, &me, "heavy", "holds cargo", AskArgs::default()).expect("ask a");
+    let (b, _) = ask(&h.dirs, &me, "heavy", "waits", AskArgs::default()).expect("ask b");
+    grant(&h.dirs, &ctl, &a, &lanes(&["cargo"]), &quiet).expect("grant a");
+    let cargo_full =
+      grant(&h.dirs, &ctl, &b, &lanes(&["cargo"]), &quiet).expect_err("cargo is full");
+    hold(&h.dirs, &ctl, None, "the desk is held").expect("hold the desk");
+    let desk_held =
+      grant(&h.dirs, &ctl, &b, &lanes(&["heavy"]), &quiet).expect_err("the desk is held");
+    grant(&h.dirs, &ctl, &b, &lanes(&["shut"]), &quiet).expect_err("no lane `shut` is open");
+
+    let queue = queue_value(&read_strict(&h.dirs));
+    let waits = queue
+      .as_array()
+      .and_then(|rows| rows.iter().find(|r| r["id"] == b.as_str()))
+      .expect("b's row");
+    assert_eq!(waits["state"], "asked");
+    assert_eq!(
+      waits["refusals"],
+      json!([
+        {"at": waits["refusals"][0]["at"], "lanes": ["cargo"], "why": cargo_full.to_string(), "node": "cc"},
+        {"at": waits["refusals"][1]["at"], "lanes": ["heavy"], "why": desk_held.to_string(), "node": "cc"},
+      ])
+    );
+    assert!(waits["refusals"][0]["at"].is_string(), "{waits}");
   }
 
   /// Issue 0692: the read that finds a request finished retires it to the
