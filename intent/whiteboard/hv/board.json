@@ -1317,6 +1317,14 @@
       "text": "(hv, 2026-12-01, first-hand in vc's question dialog, answered by 11:51Z on vc's date -u; the question and options vc's wording, the choice hv's and the recommended option) DOCTOR MAY READ GIT_INDEX_FILE, IN doctor.rs ALONE (AC-11.3). The commit-gate fix I841398a reads GIT_INDEX_FILE to know that git is making a commit, so that its staged checks (half-staged and staged-drift) judge only a commit, and intent sync --apply still repairs a pull in one command. hv allowed the read, confined to one file, doctor.rs, as HOME is confined to one file: git sets the variable in every commit hook, so it is git's hook protocol and not user configuration. cc adds the row to no_intent_home.rs's one-file allowances, citing this ruling. hv declined the other option: no new read, with the staged checks on every doctor run and an internal skip for sync --apply.",
       "state": "live",
       "recorded_at": "2026-12-01T11:51:54.464Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 130,
+      "text": "(hv, 2026-12-01, in zeop-sc's window; relayed by zeop-sc and read by vc at 12:39Z on vc's date -u; not heard first-hand by vc; the rule's wording sc's) INTENT'S MAIN GOES TO cordee-sandbox AS WELL AS TO local AND upstream. sc renamed the client remote in Intent's checkout from cordee to cordee-sandbox between 12:27:19Z and 12:31:49Z by sc's date -u. The URL did not change, and no file in the tree names the remote. At 12:36:55Z by sc's date -u, sc pushed GitHub's main (aa15e90) and the tags v3.5.4 to v3.5.6 there from a mirror, with each release's files. Intent's pre-push hook refused sc's push of the local main because the pair did not describe the tree, and sc neither built nor bypassed it. vc's reading, not hv's words: no push before hv's cut (devbin-vc, 12:04Z). The cut pushes to local and upstream (release.remotes). Then vc pushes main and the v3.6.0 tag to cordee-sandbox, and sc adds the release files.",
+      "state": "live",
+      "recorded_at": "2026-12-01T12:39:46.480Z"
     }
   ],
   "sent": [],

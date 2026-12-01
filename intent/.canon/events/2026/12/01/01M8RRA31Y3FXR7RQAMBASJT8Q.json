@@ -1,0 +1,16 @@
+{
+  "id": "01M8RRA31Y3FXR7RQAMBASJT8Q",
+  "ts": "2026-12-01T12:12:12.734Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 72,
+    "text": "The 3.6.0 batch: dc's second rerun of the final booking, Desk ask 01M8RR8Y64RVXP1KN0XF7SK0EN (asked 12:11Z), on stack 705a9504f (tree 8e04e710) over main 030cd0ea7, with the pages at 79dcf3807 on top. The critic ran clean before the slot. The stack carries cc's I841398a v3 (c771d9b26210) and I542bd9c v2 (ccc1308ccd33), proved under vc decision 136 at Desk ask KVH5JG. The landing kit is re-banked at e332f9f04 with those rows, and land.zsh needs ASK and STACK set to this run's ask and stack. After a green END: vc lands, cc runs releasing.md step 2 in one slot, vc smokes the pair and commits step 2, the seats close their units, and vc tells laksa-vc that I7566fa7's hook is on main."
+  }
+}
