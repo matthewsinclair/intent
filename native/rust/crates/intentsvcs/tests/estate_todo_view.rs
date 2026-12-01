@@ -92,6 +92,7 @@ fn state_of<'a>(view: &'a todo::EstateTodo, root: &Path) -> Option<&'a ProjectSt
 /// AC-41b299a3.1: each registered project in the registry's order, with its
 /// DOING and TODO items as `intent todo --json` gives them and its
 /// done_count, and nothing written.
+// STae4f787 AT-41b299a3.1: the arm below.
 #[test]
 fn the_view_lists_each_registered_project_in_order_with_its_buckets_and_writes_nothing() {
   let estate = Estate::new();
@@ -164,6 +165,7 @@ fn the_view_lists_each_registered_project_in_order_with_its_buckets_and_writes_n
 /// AC-41b299a3.2: a registered root that is gone, a store that would have to
 /// migrate, and an Intent project the registry lacks are each a row with its
 /// remedy, and every other project is still read. The store is left as it was.
+// STae4f787 AT-41b299a3.2: the arm below.
 #[test]
 fn a_gone_root_an_older_store_and_an_unregistered_project_are_rows_with_remedies() {
   let estate = Estate::new();
@@ -223,6 +225,7 @@ fn a_gone_root_an_older_store_and_an_unregistered_project_are_rows_with_remedies
 /// AC-b5e5f443.1: `done` writes nothing and gives the command that closes the
 /// record in its own project; a spec that names nothing there, and a project
 /// the registry does not hold, are refused.
+// STae4f787 AT-b5e5f443.1: the arm below.
 #[test]
 fn done_gives_the_command_to_run_in_the_project_and_writes_nothing() {
   let estate = Estate::new();
@@ -288,6 +291,7 @@ fn caller(session: &str) -> Caller {
 /// AC-914d81c9.1 and AC-914d81c9.2: `update` writes the view file for the live
 /// controller alone, refuses any other caller with nothing written, and reads
 /// again only the stores whose files moved since the last update.
+// STae4f787 AT-914d81c9.1 AT-914d81c9.2: the arm below.
 #[test]
 fn update_is_the_desks_alone_and_reads_again_only_the_stores_that_moved() {
   let estate = Estate::new();
@@ -356,6 +360,7 @@ fn claude_dir(base: &Path) -> PathBuf {
 /// AC-bdd64f8e.2: `slots pending`, which the prompt hook runs at every
 /// prompt, runs the estate's todo update for the session that holds the Desk,
 /// and for no other session.
+// STae4f787 AT-bdd64f8e.2: the arm below.
 #[test]
 fn slots_pending_runs_the_update_for_the_desk_alone() {
   let estate = Estate::new();

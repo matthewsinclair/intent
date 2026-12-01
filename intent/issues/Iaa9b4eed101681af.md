@@ -1,9 +1,10 @@
 ---
 issue: Iaa9b4ee
 title: /in-finish writes a push or merge request state into wip.md, and the checks its rule names do not read the remote
-status: OPEN
+status: CLOSED
 severity: medium
 created: 2026-12-01
+closed: 2026-12-01
 reporter: Matthew Sinclair
 ---
 
@@ -27,6 +28,8 @@ A false state in `wip.md` or `restart.md` is read as fact by the next session, w
 ## Where it came from
 
 agentic-engineering-vc saw it on Intent 3.5.3 and 3.5.6, and devbin-vc relayed it in the estate plan, read by 08:18Z on 2026-11-30 by date -u. Intent's validation seat gave it to the control seat on 2026-12-01. The control seat confirmed the cause in the skill on 2026-12-01.
+
+Resolution: Landed at 83ac80365, proved in the 3.6.0 final booking (Desk ask 01M8RR8Y64RVXP1KN0XF7SK0EN, stack 705a9504f).
 
 ---
 

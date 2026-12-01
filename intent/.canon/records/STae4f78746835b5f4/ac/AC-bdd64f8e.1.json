@@ -3,6 +3,7 @@
   "text": "The Desk's duty to keep the estate's todo view current is written once, in lib/templates/estate/_DUTIES.md, and a desk wearer's pickup carries it.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "lib/templates/estate/_DUTIES.md, section 'Keeping the estate's todo view current' (landed at 974e28de5), read by the desk wearer's pickup through intentsvcs/src/estate/coordinator.rs"
   }
 }

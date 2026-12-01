@@ -1,9 +1,10 @@
 {
   "id": "AT-4c4e659b.1",
   "kind": "test",
-  "file": "native/rust/crates/intentsvcs/tests/root_files_generated.rs",
+  "file": "native/rust/crates/intentsvcs/tests/root_files_generated.rs:270",
   "covers": [
     "AC-4c4e659b.1"
   ],
-  "status": "to-write"
+  "status": "green",
+  "note": "the row was made after the code landed; red is its entry step to green. Then green in the 3.6.0 final booking (Desk ask 01M8RR8Y64RVXP1KN0XF7SK0EN, stack 705a9504f)"
 }

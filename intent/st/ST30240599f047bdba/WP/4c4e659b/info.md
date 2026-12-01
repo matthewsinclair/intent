@@ -2,7 +2,7 @@
 wp_id: WP-4c4e
 title: Add the bin/devbin howto forllms line to the AGENTS.md template, after devbin 0.1.36 is released
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-4c4e: Add the bin/devbin howto forllms line to the AGENTS.md template, after devbin 0.1.36 is released

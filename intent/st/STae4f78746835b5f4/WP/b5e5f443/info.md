@@ -2,7 +2,7 @@
 wp_id: WP-b5e5
 title: estate todo done: it writes nothing and prints the command to run in the project
 scope: XS
-status: WIP
+status: Done
 ---
 
 # WP-b5e5: estate todo done: it writes nothing and prints the command to run in the project

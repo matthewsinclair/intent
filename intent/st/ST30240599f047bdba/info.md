@@ -1,9 +1,9 @@
 ---
 st_id: ST3024059
 title: The AGENTS.md template points each agent at bin/devbin howto forllms in a project that vendors devbin
-status: WIP
+status: Completed
 created: 2026-11-27
-completed:
+completed: 2026-12-01
 ---
 
 # ST3024059: The AGENTS.md template points each agent at bin/devbin howto forllms in a project that vendors devbin

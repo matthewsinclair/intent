@@ -2,7 +2,7 @@
 wp_id: WP-b180
 title: intentd answers /estate/todo from the estate's view file
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-b180: intentd answers /estate/todo from the estate's view file

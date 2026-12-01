@@ -3,7 +3,7 @@
   "origin": "01M8RCMWWWQSW8D67JGQZ0B8C2",
   "title": "estate todo update: the controller check, the view file, and a read of only the stores that changed",
   "scope": "M",
-  "status": "wip",
+  "status": "done",
   "objective": "`intent estate todo update` writes the estate's view to `estate::estate_dir(&dirs).join(\"todo.json\")`, with `written_by` and `written_at`, after the controller check that `intent estate control` uses (`slots::ensure_controller`, made `pub(crate)`). Its refusal is `SlotError::NotController` with its remedy. It reads a project's store again only when the store's files (`intent.db` and its WAL) changed since the last update, by the stamp that `sync::stamp_of` reads, so an update over a quiet estate costs one stat for each project.",
   "body": "",
   "preamble": ""

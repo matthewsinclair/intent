@@ -1,0 +1,10 @@
+{
+  "id": "AT-b1805650.1",
+  "kind": "test",
+  "file": "native/rust/crates/intentd/tests/the_daemon_answers_the_estate_unbound.rs:128",
+  "covers": [
+    "AC-b1805650.1"
+  ],
+  "status": "green",
+  "note": "the row was made after the code landed; red is its entry step to green. Then green in the 3.6.0 final booking (Desk ask 01M8RR8Y64RVXP1KN0XF7SK0EN, stack 705a9504f)"
+}
