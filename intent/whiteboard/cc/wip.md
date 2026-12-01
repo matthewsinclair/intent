@@ -3,8 +3,8 @@ node: cc
 name: Control Claude
 role: control
 session_id: 0d11cff2-2b4f-4633-ba55-5075b75ef114
-heartbeat_at: 2026-12-01 13:02Z
-status: active
+heartbeat_at: 2026-12-01 13:27Z
+status: paused
 focus: "2026-12-01 13:02Z by date -u: FOLDED for fold order 28. HOLD: close cc's 3.6.0 units after vc's landing and dc's green booking (hold 45). TODO: releasing.md step 2 after the landing, in one Desk slot (todo 70). Start nothing until vc's bounce, which comes after hv's move."
 claims: [ISSUE:I841398abc52a9623, ISSUE:Iaa9b4eed101681af, ST30240599f047bdba, ISSUE:I2adb5e5c026534f7, ISSUE:I542bd9ce7f604235]
 ---
