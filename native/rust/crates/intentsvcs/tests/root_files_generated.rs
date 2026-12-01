@@ -267,6 +267,17 @@ fn the_build_and_test_lines_come_from_the_tree_and_never_from_a_language() {
     without.contains(none_line) && !without.contains(devbin_line),
     "a project without bin/devbin was not told that none is declared:\n{without}"
   );
+  // ST3024059 AT-4c4e659b.1: an agent is pointed at devbin's own instructions
+  // for it, and only where the project vendors devbin.
+  let howto_line = "`bin/devbin howto forllms`";
+  assert!(
+    with.contains(howto_line),
+    "a project with bin/devbin was not pointed at devbin's howto for LLMs:\n{with}"
+  );
+  assert!(
+    !without.contains(howto_line),
+    "a project without bin/devbin was pointed at a howto it cannot run:\n{without}"
+  );
   for (name, page) in [("with bin/devbin", &with), ("without bin/devbin", &without)] {
     let kept: Vec<&&str> = defaults.iter().filter(|d| page.contains(**d)).collect();
     assert!(

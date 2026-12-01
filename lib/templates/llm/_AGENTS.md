@@ -44,6 +44,8 @@ intent doctor     # verify Intent configuration
 
 This project builds and tests through `bin/devbin`, and only through it: `bin/devbin --help` lists its verbs. Do not run a language's own build or test tools directly. `bin/devbin` books no slot itself, so where `intent estate status` shows the estate has a controller, ask it for one with `intent estate slots ask` before a build or a test.
 
+Run `bin/devbin howto forllms` before your first `bin/devbin` command. It tells an agent how to find and follow the instructions that devbin carries for LLMs.
+
 [[/devbin]]
 [[#commands]]
 
