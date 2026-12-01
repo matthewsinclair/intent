@@ -5383,8 +5383,8 @@
         },
         {
           "path": "wb announce",
-          "help": "Send one message to every registered node but the sender",
-          "when_to_use": "USE IT when every node needs the same line -- before touching a shared layer, or to broadcast a ruling. It is marked FYI on every board it reaches, because a broadcast that expected a reply would expect one from everybody. DO NOT USE IT to reach one node: `wb ask` is the door and it threads. It reports how many boards it REACHED rather than the roster's size, so a one-node board is honestly reported as reaching nobody. On a board that declares a profile it sends no copy to the human seat, and none on a pair the profile closes. A retired node gets no copy.",
+          "help": "Send one message to every other registered node, except the human seat on a board that declares a profile, a node on a pair the profile closes, a retired node, and a seat that was never started",
+          "when_to_use": "USE IT when every node needs the same line -- before touching a shared layer, or to broadcast a ruling. It is marked FYI on every board it reaches, because a broadcast that expected a reply would expect one from everybody. DO NOT USE IT to reach one node: `wb ask` is the door and it threads. It reports how many boards it REACHED rather than the roster's size, so a one-node board is honestly reported as reaching nobody. On a board that declares a profile it sends no copy to the human seat, and none on a pair the profile closes. A retired node and a seat that was never started get no copy.",
           "args": [{ "name": "body", "type": "string", "arity": "1" }],
           "basis": "ST0056/WP/14 info.md -- the inherited design ST0069 WP-14 builds. ST0069's own design.md says of itself that it is the SEARCH leg and that the coordination model keeps its inherited design in ST0056's cancelled work package, so that is the document cited here. The `intent wb` family covers the `/in-whiteboard` verbs, `announce` among them. There is no v2 antecedent.",
           "owner_wp": "WP-14",
