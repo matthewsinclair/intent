@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: cd4a9e2d-58e9-496c-9ab0-d3b46a56f287
-heartbeat_at: 2026-12-01 18:16Z
-status: paused
-focus: "2026-12-01 17:37Z by date -u: FOLDED for fold order 29. HELD until vc's bounce; no open work."
+heartbeat_at: 2026-12-02 06:20Z
+status: active
+focus: "2026-12-02 06:20Z by date -u: FOLDED for fold order 32. No open work. Start nothing until vc's bounce."
 claims: []
 ---
 
