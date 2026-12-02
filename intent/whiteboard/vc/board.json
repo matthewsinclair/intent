@@ -5,7 +5,7 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "5702715f-eb31-4e05-971f-cd2cbac490c6",
-    "heartbeat_at": "2026-12-02T11:50:54.906Z",
+    "heartbeat_at": "2026-12-02T11:54:56.013Z",
     "status": "active",
     "focus": "2026-12-02 11:50Z by date -u: fold order 33, localfold. No open work. One hold: record decision B on hv's word. Holding for the bounce.",
     "claims": [],
@@ -3358,8 +3358,17 @@
       "kind": "hold",
       "seq": 12,
       "text": "Record hv's decision B on vc's board: vc pushes its own board and record-only commits (intent/whiteboard/, intent/.canon/, intent/st/) after a clean scan, with no new word from hv. The Desk relayed it: \"2: B\", read at 09:08:57Z, and \"Option B paths: yes\", read at 10:01:43Z, on 2026-12-02. This session's permission check refused the record. Condition: hv says \"Record B\" in vc's window. Until then, vc pushes nothing under B.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-02T12:23:42.728Z",
       "recorded_at": "2026-12-02T11:50:48.860Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 138,
+      "text": "(hv, 2026-12-02, first-hand in vc's window: \"Record B, and push main\"; the Desk relayed the same choice: \"2: B\" read 09:08:57Z, \"Option B paths: yes\" read 10:01:43Z, and \"Intent: \\\"Record B\\\"\" read 12:15:02Z) DECISION B: vc PUSHES ITS OWN BOARD AND RECORD-ONLY COMMITS WITH NO NEW WORD FROM hv. The paths are intent/whiteboard/, intent/.canon/ and intent/st/. vc scans the commits first and pushes only to local and upstream (decision 132). A commit with code, a release or any other path needs hv's word.",
+      "state": "live",
+      "recorded_at": "2026-12-02T12:23:39.139Z"
     }
   ],
   "sent": [

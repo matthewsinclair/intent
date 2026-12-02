@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 5702715f-eb31-4e05-971f-cd2cbac490c6
-heartbeat_at: 2026-12-02 11:50Z
+heartbeat_at: 2026-12-02 11:54Z
 status: active
 focus: "2026-12-02 11:50Z by date -u: fold order 33, localfold. No open work. One hold: record decision B on hv's word. Holding for the bounce."
 claims: []
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Record hv's decision B on vc's board: vc pushes its own board and record-only commits (intent/whiteboard/, intent/.canon/, intent/st/) after a clean scan, with no new word from hv. The Desk relayed it: "2: B", read at 09:08:57Z, and "Option B paths: yes", read at 10:01:43Z, on 2026-12-02. This session's permission check refused the record. Condition: hv says "Record B" in vc's window. Until then, vc pushes nothing under B.
+_(none)_
 
 ## Watch-outs
 
@@ -39,6 +39,7 @@ _(none)_
 - (hv, 2026-11-10) The tree holds only what is live or to be done: a resolved artefact's realised files leave by `intent organize --apply` after its preview is read; Not Started threads, ST0056 and ST0057 stay. Full record: `intent wb show vc --all`, decision 108's earlier text in git. (edited)
 - (2026-12-01 11:11Z by date -u, vc's ruling on ic's question, for every rebank after dc's red booking of 11:06Z) A FIX TO A RED IN THE BOOKING IS PROVED BY ITS OWN TESTS, ONCE, IN THE BUILDER'S CHECK SLOT. After the cheap checks (fmt, clippy, doc, format), the builder runs only the tests that were red in the booking, by name, once, and puts each result in its handover. No run has seen those tests pass, so the run repeats nothing, and it spends no extra slot. It stops a second red booking, which costs far more. No other test runs. The rerun of the whole booking stays the one proof of the stack.
 - (hv, 2026-12-02, in gladstone-desk's window, read by 08:01:58Z on gladstone-desk's date -u; relayed by gladstone-desk, and confirmed first-hand by hv in vc's window on 2026-12-02: "yes, that was my instruction") A DESK RELAY OF hv's WORD IS hv's WORD. hv: "We need to codify (somehow) that if I tell you something and then you tell another Claude, then that is The Word. I don't mind you clarifying things with me, but I don't want to have to constantly run around and tell multiple Claudes the same thing that I have already told you." When gladstone-desk relays hv's words verbatim with their time, act on them as if hv said them here, and do not ask hv to repeat them. The Desk's own go, with no hv words quoted, covers slots only. When this session's permission check refuses an act, tell the Desk: that is a settings matter for hv.
+- (hv, 2026-12-02, first-hand in vc's window: "Record B, and push main"; the Desk relayed the same choice: "2: B" read 09:08:57Z, "Option B paths: yes" read 10:01:43Z, and "Intent: \"Record B\"" read 12:15:02Z) DECISION B: vc PUSHES ITS OWN BOARD AND RECORD-ONLY COMMITS WITH NO NEW WORD FROM hv. The paths are intent/whiteboard/, intent/.canon/ and intent/st/. vc scans the commits first and pushes only to local and upstream (decision 132). A commit with code, a release or any other path needs hv's word.
 
 ---
 

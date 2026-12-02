@@ -1,0 +1,15 @@
+{
+  "id": "01M8VBBRC3VZG6YDFJ1P6AQ9JW",
+  "ts": "2026-12-02T12:23:39.139Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-02, first-hand in vc's window: \"Record B, and push main\"; the Desk relayed the same choice: \"2: B\" read 09:08:57Z, \"Option B paths: yes\" read 10:01:43Z, and \"Intent: \\\"Record B\\\"\" read 12:15:02Z) DECISION B: vc PUSHES ITS OWN BOARD AND RECORD-ONLY COMMITS WITH NO NEW WORD FROM hv. The paths are intent/whiteboard/, intent/.canon/ and intent/st/. vc scans the commits first and pushes only to local and upstream (decision 132). A commit with code, a release or any other path needs hv's word."
+  }
+}
