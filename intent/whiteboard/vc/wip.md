@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 5702715f-eb31-4e05-971f-cd2cbac490c6
-heartbeat_at: 2026-12-02 06:24Z
+heartbeat_at: 2026-12-02 11:50Z
 status: active
-focus: "2026-12-02 06:20Z by date -u: fold order 32, localfold. No open work. Holding for the bounce."
+focus: "2026-12-02 11:50Z by date -u: fold order 33, localfold. No open work. One hold: record decision B on hv's word. Holding for the bounce."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Record hv's decision B on vc's board: vc pushes its own board and record-only commits (intent/whiteboard/, intent/.canon/, intent/st/) after a clean scan, with no new word from hv. The Desk relayed it: "2: B", read at 09:08:57Z, and "Option B paths: yes", read at 10:01:43Z, on 2026-12-02. This session's permission check refused the record. Condition: hv says "Record B" in vc's window. Until then, vc pushes nothing under B.
 
 ## Watch-outs
 

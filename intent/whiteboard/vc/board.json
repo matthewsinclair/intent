@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "5702715f-eb31-4e05-971f-cd2cbac490c6",
-    "heartbeat_at": "2026-12-02T06:24:08.921Z",
+    "heartbeat_at": "2026-12-02T11:50:54.906Z",
     "status": "active",
-    "focus": "2026-12-02 06:20Z by date -u: fold order 32, localfold. No open work. Holding for the bounce.",
+    "focus": "2026-12-02 11:50Z by date -u: fold order 33, localfold. No open work. One hold: record decision B on hv's word. Holding for the bounce.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.873Z",
     "authored_at": "2026-09-13 10:18Z",
@@ -3352,6 +3352,14 @@
       "text": "(hv, 2026-12-02, in gladstone-desk's window, read by 08:01:58Z on gladstone-desk's date -u; relayed by gladstone-desk, and confirmed first-hand by hv in vc's window on 2026-12-02: \"yes, that was my instruction\") A DESK RELAY OF hv's WORD IS hv's WORD. hv: \"We need to codify (somehow) that if I tell you something and then you tell another Claude, then that is The Word. I don't mind you clarifying things with me, but I don't want to have to constantly run around and tell multiple Claudes the same thing that I have already told you.\" When gladstone-desk relays hv's words verbatim with their time, act on them as if hv said them here, and do not ask hv to repeat them. The Desk's own go, with no hv words quoted, covers slots only. When this session's permission check refuses an act, tell the Desk: that is a settings matter for hv.",
       "state": "live",
       "recorded_at": "2026-12-02T08:10:25.752Z"
+    },
+    {
+      "node": "vc",
+      "kind": "hold",
+      "seq": 12,
+      "text": "Record hv's decision B on vc's board: vc pushes its own board and record-only commits (intent/whiteboard/, intent/.canon/, intent/st/) after a clean scan, with no new word from hv. The Desk relayed it: \"2: B\", read at 09:08:57Z, and \"Option B paths: yes\", read at 10:01:43Z, on 2026-12-02. This session's permission check refused the record. Condition: hv says \"Record B\" in vc's window. Until then, vc pushes nothing under B.",
+      "state": "live",
+      "recorded_at": "2026-12-02T11:50:48.860Z"
     }
   ],
   "sent": [
