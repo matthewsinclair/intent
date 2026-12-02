@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 02df109b-d245-4b38-ac73-88ba753f7c58
-heartbeat_at: 2026-12-01 18:16Z
-status: paused
-focus: "2026-12-01 17:44Z by date -u: FOLDED for fold order 29. No open item and no claim. dc's attic refs are all in place under vc decision 98, and dc deletes no ref. Start nothing until vc's bounce."
+heartbeat_at: 2026-12-02 06:20Z
+status: active
+focus: "2026-12-02 06:20Z by date -u: FOLDED for fold order 32. No open item and no claim. Start nothing until vc's bounce."
 claims: []
 ---
 
