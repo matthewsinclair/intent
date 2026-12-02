@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 5702715f-eb31-4e05-971f-cd2cbac490c6
-heartbeat_at: 2026-12-02 14:10Z
+heartbeat_at: 2026-12-02 14:14Z
 status: active
 focus: "2026-12-02 14:10Z by date -u: fold order 34, localfold. No open work. Holding for the bounce."
 claims: []
@@ -40,6 +40,8 @@ _(none)_
 - (2026-12-01 11:11Z by date -u, vc's ruling on ic's question, for every rebank after dc's red booking of 11:06Z) A FIX TO A RED IN THE BOOKING IS PROVED BY ITS OWN TESTS, ONCE, IN THE BUILDER'S CHECK SLOT. After the cheap checks (fmt, clippy, doc, format), the builder runs only the tests that were red in the booking, by name, once, and puts each result in its handover. No run has seen those tests pass, so the run repeats nothing, and it spends no extra slot. It stops a second red booking, which costs far more. No other test runs. The rerun of the whole booking stays the one proof of the stack.
 - (hv, 2026-12-02, in gladstone-desk's window, read by 08:01:58Z on gladstone-desk's date -u; relayed by gladstone-desk, and confirmed first-hand by hv in vc's window on 2026-12-02: "yes, that was my instruction") A DESK RELAY OF hv's WORD IS hv's WORD. hv: "We need to codify (somehow) that if I tell you something and then you tell another Claude, then that is The Word. I don't mind you clarifying things with me, but I don't want to have to constantly run around and tell multiple Claudes the same thing that I have already told you." When gladstone-desk relays hv's words verbatim with their time, act on them as if hv said them here, and do not ask hv to repeat them. The Desk's own go, with no hv words quoted, covers slots only. When this session's permission check refuses an act, tell the Desk: that is a settings matter for hv.
 - (hv, 2026-12-02, first-hand in vc's window: "Record B, and push main"; the Desk relayed the same choice: "2: B" read 09:08:57Z, "Option B paths: yes" read 10:01:43Z, and "Intent: \"Record B\"" read 12:15:02Z) DECISION B: vc PUSHES ITS OWN BOARD AND RECORD-ONLY COMMITS WITH NO NEW WORD FROM hv. The paths are intent/whiteboard/, intent/.canon/ and intent/st/. vc scans the commits first and pushes only to local and upstream (decision 132). A commit with code, a release or any other path needs hv's word.
+- (hv, 2026-12-02, first-hand in vc's window: "Record widened B and the ac park, and push main"; the Desk relayed the same choice, read by 18:17:00Z on its date -u: "Push and widen B (Rec.)") DECISION B, WIDENED: EACH vc MAY PUSH ANY SEAT'S BOARD-ONLY COMMITS AFTER A CLEAN SCAN, WITH NO NEW WORD FROM hv. This widens decision 138 from vc's own commits to every seat's. The paths stay intent/whiteboard/, intent/.canon/ and intent/st/. The remotes stay local and upstream (decision 132). A commit with code, a release or any other path still needs hv's word.
+- (hv, 2026-12-02, first-hand in vc's window: "Record widened B and the ac park, and push main"; the Desk relayed the same choice, read by 18:17:00Z on its date -u: "Accept all (Recommended)" for "Intent: keep the 6 threads parked and park the ac seat.") THE AC SEAT IS PARKED, AND THE 6 NOT STARTED THREADS STAY PARKED: ST0060, ST0077, ST0082, ST0084, ST0089 and ST9f245bf. ac stays registered and paused, and its live messages stay on record. Start ac only on hv's word, when Intent has authoring work. No cut on 2026-12-02.
 
 ---
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M8VZNXR45DXZB48V97E6YNES",
+  "ts": "2026-12-02T18:18:43.844Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-02, first-hand in vc's window: \"Record widened B and the ac park, and push main\"; the Desk relayed the same choice, read by 18:17:00Z on its date -u: \"Accept all (Recommended)\" for \"Intent: keep the 6 threads parked and park the ac seat.\") THE AC SEAT IS PARKED, AND THE 6 NOT STARTED THREADS STAY PARKED: ST0060, ST0077, ST0082, ST0084, ST0089 and ST9f245bf. ac stays registered and paused, and its live messages stay on record. Start ac only on hv's word, when Intent has authoring work. No cut on 2026-12-02."
+  }
+}

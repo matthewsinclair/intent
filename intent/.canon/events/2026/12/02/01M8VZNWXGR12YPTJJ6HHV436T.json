@@ -1,0 +1,15 @@
+{
+  "id": "01M8VZNWXGR12YPTJJ6HHV436T",
+  "ts": "2026-12-02T18:18:42.992Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-02, first-hand in vc's window: \"Record widened B and the ac park, and push main\"; the Desk relayed the same choice, read by 18:17:00Z on its date -u: \"Push and widen B (Rec.)\") DECISION B, WIDENED: EACH vc MAY PUSH ANY SEAT'S BOARD-ONLY COMMITS AFTER A CLEAN SCAN, WITH NO NEW WORD FROM hv. This widens decision 138 from vc's own commits to every seat's. The paths stay intent/whiteboard/, intent/.canon/ and intent/st/. The remotes stay local and upstream (decision 132). A commit with code, a release or any other path still needs hv's word."
+  }
+}
