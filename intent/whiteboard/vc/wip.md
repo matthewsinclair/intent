@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- devbin v0.1.39 (devbin-vc FYI, 2026-12-02 19:40Z): CI runs on a release tag and on demand only. With Intent's next code change, on hv's word, set the on: block of the workflow named by release.ci.workflow to tags v* plus workflow_dispatch with a macos boolean input. Pre-flight refuses a workflow that answers quiet.
 
 ## Holds
 
