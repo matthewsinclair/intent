@@ -6,7 +6,7 @@ seats: [gc, hv]
 
 # One Claude and hv
 
-This project is worked by one Claude, the Generalist, and hv, the human. The Generalist works the whole project alone: it builds its own work and checks it, and nothing it lands is judged by another seat. The words this brief uses are defined once, in the terms document every profile shares, which `intent wb profile terms` prints.
+This project is worked by one Claude, the Generalist, and hv, the human. The Generalist works the whole project alone: it builds its own work and checks it, and nothing it lands is judged by another seat. The words this brief uses are defined once, in the terms document every profile shares, which `intent wb profile terms` prints. `intent estate status` names the session that wears the Desk, and the terms say how to work with it.
 
 ## Route to hv: the mediator
 

@@ -3,7 +3,7 @@
   "origin": "01M8TX8Z0PJFTRDNVS6ZT2HDMJ",
   "title": "Write the Desk role, its relay rule and the brief pointers",
   "scope": "S",
-  "status": "not-started",
+  "status": "wip",
   "objective": "",
   "body": "Edit intent/plugins/claude/teams/TERMS.md only, as follows.\n\n1. Rewrite the Desk entry under \"A hat\":\n   - Who wears it: one session on hv's word. That session is a project's mediator, a supervisor (sc), or a Desk session that holds no seat.\n   - Where its scope ends: the host, and a guest machine that books its runs on that host.\n   - How to find it: the `control` line of `intent estate status`.\n   - Its verbs: `intent estate control` and `intent estate slots`.\n2. Say what the Desk holds:\n   - control of the host's slots (grant, deny and hold);\n   - the estate fold and compact cycle, run on hv's word;\n   - the route for hv's estate-wide word to each project's mediator.\n3. Add the relay rule:\n   - A Desk's or a mediator's verbatim relay of hv's words, with the time hv said them, is hv's word. A seat acts on it and does not ask hv again.\n   - The Desk's own word, with no hv words quoted, covers slots only.\n   - A relay approves no permission prompt and changes no settings.\n   - When a seat's permission check refuses an act, the seat tells its mediator. It does not route the act through another seat.\n4. Under \"Other kinds of Claude\", add the Desk session: a session that holds no seat and wears the Desk.\n\nIn team.md and solo.md, add one sentence each. It says that `intent estate status` names the Desk and that the terms say how to work with it. It defines nothing.\n\nName no Desk session, host, project or user anywhere.\n",
   "preamble": ""

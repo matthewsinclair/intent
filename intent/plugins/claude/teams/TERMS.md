@@ -86,18 +86,36 @@ No seat broadcasts a start or an end around a commit; git's index lock orders co
 - A seat that disagrees with what the mediator has put to hv says so to the mediator, and the mediator puts the disagreement to hv in the seat's own words.
 - No seat waits idle on hv. A seat that needs a ruling asks the mediator, holds only the work that depends on the answer, and carries on with the rest.
 - A **directive** is hv's standing word to every seat. It stays on hv's board until hv withdraws it.
+- A **relay** is hv's words, passed on verbatim by a Desk or a mediator, with the time hv said them. A relay is hv's word: a seat acts on it and does not ask hv again.
+- The Desk's own word, with no words of hv's quoted, covers slots only.
+- A relay approves no permission prompt and changes no settings. When a seat's permission check refuses an act, the seat tells its mediator. It does not send the act through another seat.
 
 ## A hat
 
 A **hat** is a duty a seat carries on top of its role. One seat wears a hat at a time within the hat's scope, and a hat is taken and handed over by an explicit act.
 
-The **Desk** is a hat whose scope is one host: control of that host's slots, which decides how much heavy work runs on the machine at once. One mediator on a host wears it, on hv's word. A machine that books its runs on another host's desk, as a guest virtual machine does, is within that desk's scope. Its duties are written with the slots themselves, not here.
+The **Desk** is a hat whose scope is one host or several, and hv names the hosts. A guest machine that books its runs on a host in scope, eg a guest virtual machine, is in scope too. One session wears the Desk, on hv's word. That session is a project's mediator, a supervisor (sc), or a Desk session, which is defined below. The Desk is the one hat that a session with no seat can wear.
+
+A host in scope is one of two kinds:
+
+- A host with Claude sessions. The Desk reaches it through those sessions.
+- A worker node with no Claude, which only runs processing work. The Desk decides what runs there through slots or the estate's own tools. It never acts on the node itself without hv's word.
+
+`intent estate control` and `intent estate slots` work on one host at a time. On each host, the `control` line of that host's `intent estate status` names the session that holds control there. The Desk holds:
+
+- control of the slots on each host in its scope: it grants, denies and holds them, and so decides how much heavy work runs on each host at one time;
+- the estate fold and compact cycle, which it runs on hv's word;
+- the route for hv's word to each project's mediator, when that word is for the whole estate.
+
+The duties of each slot are written with the slots themselves, not here.
 
 The **pen** is a hat whose scope is one whiteboard: hv's leave for the mediator to rule where hv has not. The mediator wears it only on hv's word. A ruling made under it is recorded as the wearer's and never as hv's, and hv may reverse it. The pen does not reach what hv keeps: scope, release policy, the ratification of a decision, and anything hv has said is hv's alone. Those the mediator still presents and does not decide.
 
 ## Other kinds of Claude
 
 An **unseated session** is a Claude session in a project that holds no seat on its whiteboard. It is not `solo`: that word is the profile of one Claude and hv, and gc holds a seat.
+
+A **Desk session** is a session that holds no seat and wears the Desk. Its duties are the Desk's, under "A hat".
 
 Two other kinds of Claude hold no seat on any whiteboard, have no profile, and take their contracts from the tools that own them:
 

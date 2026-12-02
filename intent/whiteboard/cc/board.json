@@ -8,7 +8,9 @@
     "heartbeat_at": "2026-12-02T06:23:51.740Z",
     "status": "active",
     "focus": "2026-12-01 17:39Z by date -u: FOLDED for fold order 29. No open work: cc's board holds no item. Start nothing until vc's bounce.",
-    "claims": [],
+    "claims": [
+      "ST540dd9573fe72ad7/dd72c4ad"
+    ],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
     "migrated_at": "2026-09-13T11:03:59.755Z"

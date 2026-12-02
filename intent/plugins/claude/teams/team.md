@@ -6,7 +6,7 @@ seats: [vc, cc, ic, ac, dc, hv]
 
 # The standard Claude Team
 
-This project is worked by a Claude Team: a Claude for each of validation, control, interface, authoring and dev-x, and hv, the human. Every seat is registered on the whiteboard whether or not a session is ever started in it, and each seat's remit is on the roster. The words this brief uses (seat, mediator, hat, pen, Desk) are defined once, in the terms document every profile shares, which `intent wb profile terms` prints.
+This project is worked by a Claude Team: a Claude for each of validation, control, interface, authoring and dev-x, and hv, the human. Every seat is registered on the whiteboard whether or not a session is ever started in it, and each seat's remit is on the roster. The words this brief uses (seat, mediator, hat, pen, Desk) are defined once, in the terms document every profile shares, which `intent wb profile terms` prints. `intent estate status` names the session that wears the Desk, and the terms say how to work with it.
 
 Each seat works its own remit and writes only its own board. Where an interface has a contract, Control Claude is authoritative on what it means and Interface Claude on its shape and transport, and a change to it needs both. A seat that needs another seat's work asks that seat, on the whiteboard, and carries on with what does not depend on the answer.
 
