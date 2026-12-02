@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 0d11cff2-2b4f-4633-ba55-5075b75ef114
-heartbeat_at: 2026-12-02 06:23Z
+heartbeat_at: 2026-12-02 11:51Z
 status: active
-focus: "2026-12-01 17:39Z by date -u: FOLDED for fold order 29. No open work: cc's board holds no item. Start nothing until vc's bounce."
+focus: "2026-12-02 11:50Z by date -u: FOLDED for fold order 33. No item and no claim. Start nothing until vc's bounce."
 claims: []
 ---
 
