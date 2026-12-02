@@ -2,7 +2,7 @@
 wp_id: WP-dd72
 title: Write the Desk role, its relay rule and the brief pointers
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-dd72: Write the Desk role, its relay rule and the brief pointers

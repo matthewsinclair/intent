@@ -1,0 +1,9 @@
+{
+  "id": "AC-dd72c4ad.1",
+  "text": "TERMS.md defines the Desk as a generic role: its scope, the two kinds of host, what it holds, how a seat finds it, and the relay rule. It names no Desk session, host, project or user, and hv approved the text.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "63481f6c1; hv 'Approved.' relayed by the Desk, read by 09:01:49Z on 2026-12-02; team_profiles and wb_profile_door green in Desk slot 01M8TZY08H25VVTZNFGG20R4WW"
+  }
+}

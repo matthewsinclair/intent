@@ -1,9 +1,9 @@
 ---
 st_id: ST540dd95
 title: Generic Desk role in the team terms
-status: WIP
+status: Completed
 created: 2026-12-02
-completed:
+completed: 2026-12-02
 ---
 
 # ST540dd95: Generic Desk role in the team terms
