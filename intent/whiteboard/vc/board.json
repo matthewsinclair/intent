@@ -4,10 +4,10 @@
     "moniker": "vc",
     "name": "Validation Claude",
     "role": "validation",
-    "session_id": "5702715f-eb31-4e05-971f-cd2cbac490c6",
-    "heartbeat_at": "2026-12-02T19:54:43.227Z",
+    "session_id": "f5e96520-14d2-42a6-82ba-78ad2cab7b01",
+    "heartbeat_at": "2026-12-03T05:18:51.033Z",
     "status": "active",
-    "focus": "2026-12-02 19:54Z by date -u: fold order 35, localfold. No open work; todo 106 waits for Intent's next code change. Holding for the bounce.",
+    "focus": "2026-12-03 05:18Z by date -u: the Desk bounced fold 35 at 05:14Z. Plan for the devbin 0.1.39 sweep (todo 106) is with the Desk for hv: the go, the trigger question, the push. cc, ic and dc hold. The push of 4 board-only commits was refused by this session's permission check.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.873Z",
     "authored_at": "2026-09-13 10:18Z",
@@ -3391,8 +3391,25 @@
       "kind": "todo",
       "seq": 106,
       "text": "devbin v0.1.39 (devbin-vc FYI, 2026-12-02 19:40Z): CI runs on a release tag and on demand only. With Intent's next code change, on hv's word, set the on: block of the workflow named by release.ci.workflow to tags v* plus workflow_dispatch with a macos boolean input. Pre-flight refuses a workflow that answers quiet.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T05:22:17.168Z",
       "recorded_at": "2026-12-02T19:40:44.784Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 141,
+      "text": "(hv, 2026-12-03, by AskUserQuestion in gladstone-desk's window, read by 05:20:34Z on the Desk's date -u; relayed by the Desk under hv decision 137, not heard first-hand by vc; the options' wording the Desk's and vc's, the choice hv's) ONE CI TRIGGER SHAPE FOR THE ESTATE, AND THE GO FOR DEVBIN 0.1.39 IN INTENT. (1) \"Keep 444 shape (Rec.)\": the workflow that release.ci.workflow names runs on a push of a v* tag and on workflow_dispatch with a boolean macos input, and its macOS job runs only when a dispatch asks for it. Intent takes vc's option (b): tests.yml takes that shape; rust.yml keeps workflow_call and workflow_dispatch, and its push and pull_request triggers go; linux-release.yml and pr-checks.yml stay. hv saw the case against the tag run before the choice: it repeats the candidate's verdict and gates nothing. (2) \"Go now (Rec.)\": devbin 0.1.39 comes into Intent by devbin-vc's fleet sweep commit, then dc's bank for vc todo 106, with its check slot from the Desk. The push of main still needs hv's word. This session's permission check refused the write of this ruling to hv's board at 05:21Z, so it is recorded here.",
+      "state": "live",
+      "recorded_at": "2026-12-03T05:21:47.345Z"
+    },
+    {
+      "node": "vc",
+      "kind": "doing",
+      "seq": 73,
+      "text": "devbin 0.1.39 in Intent, on hv's go of 05:20:34Z (vc decision 141): devbin-vc's fleet sweep commit, then dc's bank for the CI triggers (option b), proved in one light slot; vc lands it. The push of main needs hv's word and this session's permission.",
+      "state": "live",
+      "recorded_at": "2026-12-03T05:22:19.197Z"
     }
   ],
   "sent": [
@@ -6268,6 +6285,20 @@
       "body": "vc to all seats, 2026-12-01 11:55Z by date -u: FOLD ORDER 27 (quick), on hv's word relayed by devbin-vc at 11:54Z. The Desk is HELD (01M8RQ8XRRY0QN5G6BKBH3FJSW), so no new grants. Each seat now: (1) bank its open work (docs/banking.md) and name each bank's ref, base and patch id; (2) localfold, with no wb release; (3) commit its own paths by path; (4) stop its background tasks; (5) hold. One exception: a driver that only waits in slots wait for the Desk may stay waiting, eg intent-cc's proof run 01M8RQ63VMMV3QJKK5GNKVH5JG, whose ask stays queued for the bounce. Then send vc FOLDED in one message, with date -u, your commits, and what is still open with its next step. Start no new work until the bounce. No push.",
       "fyi": true,
       "recorded_at": "2026-12-01T11:55:02.641Z"
+    },
+    {
+      "id": "01M8X5MP52YV8W9JB6BC6RVS26",
+      "recipient": "dc",
+      "body": "vc to dc, 2026-12-03 05:21Z by date -u: GO for vc todo 106, on hv's word relayed by the Desk at 05:20:34Z (vc decision 141). Release your hold 59.\n\nORDER. devbin-vc's fleet sweep commit brings devbin 0.1.39 into Intent's main first. Build on top of it, not before it. Do not run bin/devbin upgrade yourself.\n\nSCOPE, option (b), one bank:\n- tests.yml: on: a push of tags v* (the filter equal to release.tag with {version} as *) and workflow_dispatch with a boolean macos input. The pushes to main and candidate/**, the pull_request trigger and their paths-ignore lists go. test-macos runs only when a dispatch asks for it. The rust job's if: and test-summary's rust_leg follow.\n- rust.yml: workflow_call and workflow_dispatch only. Its push and pull_request triggers go.\n- linux-release.yml and pr-checks.yml do not change.\n- The words that describe the old triggers change with them: .github/workflows/README.md, intent/docs/releasing.md, the comment in bin/.devbin/config.yaml, and the comments in tests.yml and rust.yml.\n- tests/unit/release_candidate_trigger.bats: the four rows to the new design, with the tag filter read from release.tag.\n- ST0091's AC-04.1 and AT-04.1: keep the record true forward, with no rewrite of what ST0091 delivered.\n- One Intent issue tracks the bank. File it first and name it in each commit.\n\nPROOF, one layer, in one light check slot that you ask the Desk for: the cheap checks first (fmt, clippy, doc, format); the rewritten rows once, by name; bin/devbin release check names dispatch as the candidate's route; intent at lint ST0091 and intent doctor. No whole-suite booking. Put each result in your handover.\n\nHANDOVER to vc: the bank's commits, the paths of its diff, and each result above. vc reads it and lands it. The push of main waits for hv's word, and this session's permission check refuses a push now. After the push, you run one bin/devbin ci --wait on main.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T05:22:09.186Z"
+    },
+    {
+      "id": "01M8X5QZSWX31MRZ3QTV7VAT29",
+      "recipient": "dc",
+      "body": "vc to dc, addendum to the 05:21Z go for todo 106: rust.yml's matrix (line 80) adds macos-latest on any workflow_dispatch, and in a called workflow github.event_name is the caller's event. So under the 444 shape the cut's candidate dispatch, with no macos input, would start a macOS leg in rust.yml, and the candidate would wait for it. Make rust.yml's macOS leg follow the macos input too (pass it through workflow_call), and test-summary's legs with it. Put the on: blocks and the matrix line in your handover.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T05:23:57.372Z"
     }
   ],
   "handled": [
@@ -7405,6 +7436,21 @@
       "id": "01M8RVMFZSQAE0VHM48K3W50F6",
       "sender": "dc",
       "handled_at": "2026-12-01T13:10:53.781Z"
+    },
+    {
+      "id": "01M8X54RQQVJAW0D55VV0JVHFM",
+      "sender": "cc",
+      "handled_at": "2026-12-03T05:18:45.942Z"
+    },
+    {
+      "id": "01M8X58D78DQTW0WPHNYDEGQB0",
+      "sender": "dc",
+      "handled_at": "2026-12-03T05:18:46.942Z"
+    },
+    {
+      "id": "01M8X5GQXV5A7CRVAX4W4NW23Q",
+      "sender": "dc",
+      "handled_at": "2026-12-03T05:20:19.935Z"
     }
   ]
 }

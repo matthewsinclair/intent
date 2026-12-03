@@ -1,0 +1,17 @@
+{
+  "id": "01M8X5QZSWX31MRZ3QTV7VAT28",
+  "ts": "2026-12-03T05:23:57.372Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, addendum to the 05:21Z go for todo 106: rust.yml's matrix (line 80) adds macos-latest on any workflow_dispatch, and in a called workflow github.event_name is the caller's event. So under the 444 shape the cut's candidate dispatch, with no macos input, would start a macOS leg in rust.yml, and the candidate would wait for it. Make rust.yml's macOS leg follow the macos input too (pass it through workflow_call), and test-summary's legs with it. Put the on: blocks and the matrix line in your handover.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

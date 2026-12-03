@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: 5702715f-eb31-4e05-971f-cd2cbac490c6
-heartbeat_at: 2026-12-02 19:54Z
+session_id: f5e96520-14d2-42a6-82ba-78ad2cab7b01
+heartbeat_at: 2026-12-03 05:18Z
 status: active
-focus: "2026-12-02 19:54Z by date -u: fold order 35, localfold. No open work; todo 106 waits for Intent's next code change. Holding for the bounce."
+focus: "2026-12-03 05:18Z by date -u: the Desk bounced fold 35 at 05:14Z. Plan for the devbin 0.1.39 sweep (todo 106) is with the Desk for hv: the go, the trigger question, the push. cc, ic and dc hold. The push of 4 board-only commits was refused by this session's permission check."
 claims: []
 ---
 
@@ -13,11 +13,11 @@ claims: []
 
 ## DOING
 
-_(none)_
+- devbin 0.1.39 in Intent, on hv's go of 05:20:34Z (vc decision 141): devbin-vc's fleet sweep commit, then dc's bank for the CI triggers (option b), proved in one light slot; vc lands it. The push of main needs hv's word and this session's permission.
 
 ## TODO
 
-- devbin v0.1.39 (devbin-vc FYI, 2026-12-02 19:40Z): CI runs on a release tag and on demand only. With Intent's next code change, on hv's word, set the on: block of the workflow named by release.ci.workflow to tags v* plus workflow_dispatch with a macos boolean input. Pre-flight refuses a workflow that answers quiet.
+_(none)_
 
 ## Holds
 
@@ -42,6 +42,7 @@ _(none)_
 - (hv, 2026-12-02, first-hand in vc's window: "Record B, and push main"; the Desk relayed the same choice: "2: B" read 09:08:57Z, "Option B paths: yes" read 10:01:43Z, and "Intent: \"Record B\"" read 12:15:02Z) DECISION B: vc PUSHES ITS OWN BOARD AND RECORD-ONLY COMMITS WITH NO NEW WORD FROM hv. The paths are intent/whiteboard/, intent/.canon/ and intent/st/. vc scans the commits first and pushes only to local and upstream (decision 132). A commit with code, a release or any other path needs hv's word.
 - (hv, 2026-12-02, first-hand in vc's window: "Record widened B and the ac park, and push main"; the Desk relayed the same choice, read by 18:17:00Z on its date -u: "Push and widen B (Rec.)") DECISION B, WIDENED: EACH vc MAY PUSH ANY SEAT'S BOARD-ONLY COMMITS AFTER A CLEAN SCAN, WITH NO NEW WORD FROM hv. This widens decision 138 from vc's own commits to every seat's. The paths stay intent/whiteboard/, intent/.canon/ and intent/st/. The remotes stay local and upstream (decision 132). A commit with code, a release or any other path still needs hv's word.
 - (hv, 2026-12-02, first-hand in vc's window: "Record widened B and the ac park, and push main"; the Desk relayed the same choice, read by 18:17:00Z on its date -u: "Accept all (Recommended)" for "Intent: keep the 6 threads parked and park the ac seat.") THE AC SEAT IS PARKED, AND THE 6 NOT STARTED THREADS STAY PARKED: ST0060, ST0077, ST0082, ST0084, ST0089 and ST9f245bf. ac stays registered and paused, and its live messages stay on record. Start ac only on hv's word, when Intent has authoring work. No cut on 2026-12-02.
+- (hv, 2026-12-03, by AskUserQuestion in gladstone-desk's window, read by 05:20:34Z on the Desk's date -u; relayed by the Desk under hv decision 137, not heard first-hand by vc; the options' wording the Desk's and vc's, the choice hv's) ONE CI TRIGGER SHAPE FOR THE ESTATE, AND THE GO FOR DEVBIN 0.1.39 IN INTENT. (1) "Keep 444 shape (Rec.)": the workflow that release.ci.workflow names runs on a push of a v* tag and on workflow_dispatch with a boolean macos input, and its macOS job runs only when a dispatch asks for it. Intent takes vc's option (b): tests.yml takes that shape; rust.yml keeps workflow_call and workflow_dispatch, and its push and pull_request triggers go; linux-release.yml and pr-checks.yml stay. hv saw the case against the tag run before the choice: it repeats the candidate's verdict and gates nothing. (2) "Go now (Rec.)": devbin 0.1.39 comes into Intent by devbin-vc's fleet sweep commit, then dc's bank for vc todo 106, with its check slot from the Desk. The push of main still needs hv's word. This session's permission check refused the write of this ruling to hv's board at 05:21Z, so it is recorded here.
 
 ---
 

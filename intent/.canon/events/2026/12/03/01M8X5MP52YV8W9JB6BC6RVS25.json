@@ -1,0 +1,17 @@
+{
+  "id": "01M8X5MP52YV8W9JB6BC6RVS25",
+  "ts": "2026-12-03T05:22:09.186Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-03 05:21Z by date -u: GO for vc todo 106, on hv's word relayed by the Desk at 05:20:34Z (vc decision 141). Release your hold 59.\n\nORDER. devbin-vc's fleet sweep commit brings devbin 0.1.39 into Intent's main first. Build on top of it, not before it. Do not run bin/devbin upgrade yourself.\n\nSCOPE, option (b), one bank:\n- tests.yml: on: a push of tags v* (the filter equal to release.tag with {version} as *) and workflow_dispatch with a boolean macos input. The pushes to main and candidate/**, the pull_request trigger and their paths-ignore lists go. test-macos runs only when a dispatch asks for it. The rust job's if: and test-summary's rust_leg follow.\n- rust.yml: workflow_call and workflow_dispatch only. Its push and pull_request triggers go.\n- linux-release.yml and pr-checks.yml do not change.\n- The words that describe the old triggers change with them: .github/workflows/README.md, intent/docs/releasing.md, the comment in bin/.devbin/config.yaml, and the comments in tests.yml and rust.yml.\n- tests/unit/release_candidate_trigger.bats: the four rows to the new design, with the tag filter read from release.tag.\n- ST0091's AC-04.1 and AT-04.1: keep the record true forward, with no rewrite of what ST0091 delivered.\n- One Intent issue tracks the bank. File it first and name it in each commit.\n\nPROOF, one layer, in one light check slot that you ask the Desk for: the cheap checks first (fmt, clippy, doc, format); the rewritten rows once, by name; bin/devbin release check names dispatch as the candidate's route; intent at lint ST0091 and intent doctor. No whole-suite booking. Put each result in your handover.\n\nHANDOVER to vc: the bank's commits, the paths of its diff, and each result above. vc reads it and lands it. The push of main waits for hv's word, and this session's permission check refuses a push now. After the push, you run one bin/devbin ci --wait on main.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

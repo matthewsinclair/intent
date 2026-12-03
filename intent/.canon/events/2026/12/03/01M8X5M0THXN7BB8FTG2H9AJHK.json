@@ -1,0 +1,15 @@
+{
+  "id": "01M8X5M0THXN7BB8FTG2H9AJHK",
+  "ts": "2026-12-03T05:21:47.345Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-03, by AskUserQuestion in gladstone-desk's window, read by 05:20:34Z on the Desk's date -u; relayed by the Desk under hv decision 137, not heard first-hand by vc; the options' wording the Desk's and vc's, the choice hv's) ONE CI TRIGGER SHAPE FOR THE ESTATE, AND THE GO FOR DEVBIN 0.1.39 IN INTENT. (1) \"Keep 444 shape (Rec.)\": the workflow that release.ci.workflow names runs on a push of a v* tag and on workflow_dispatch with a boolean macos input, and its macOS job runs only when a dispatch asks for it. Intent takes vc's option (b): tests.yml takes that shape; rust.yml keeps workflow_call and workflow_dispatch, and its push and pull_request triggers go; linux-release.yml and pr-checks.yml stay. hv saw the case against the tag run before the choice: it repeats the candidate's verdict and gates nothing. (2) \"Go now (Rec.)\": devbin 0.1.39 comes into Intent by devbin-vc's fleet sweep commit, then dc's bank for vc todo 106, with its check slot from the Desk. The push of main still needs hv's word. This session's permission check refused the write of this ruling to hv's board at 05:21Z, so it is recorded here."
+  }
+}
