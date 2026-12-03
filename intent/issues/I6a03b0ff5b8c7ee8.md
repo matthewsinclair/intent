@@ -1,9 +1,10 @@
 ---
 issue: I6a03b0f
 title: An entity verb writes every board and view from the snapshot it opened with, so it can put an older file over a peer's newer one and warns of an edit nobody made
-status: OPEN
+status: CLOSED
 severity: medium
 created: 2026-12-03
+closed: 2026-12-03
 reporter: Matthew Sinclair
 ---
 
@@ -73,6 +74,8 @@ In `intentsvcs/tests`, with two facades on one store:
 ## Where it came from
 
 cc found it on 2026-12-03 in two closes of the batch's clean-up. ic's report of a locked store in the same minute led to the second part.
+
+Resolution: Fixed by bb82e2f28402 (bank refs/bank/cc/i6a03b0f/v2.diff, patch-id 281523eb4805). A thread, package or issue verb writes only the files that its own act changed, and it writes no board and no declaration. The index views it changes come from the store after the commit. An empty removal opens no transaction. Proved in cc's slots 01M8Y0T82G7X13T1J0ZSHTFCK5 and 01M8YAXSCG5AZDB6EG25ZK5Y57 and in dc's batch 2 re-run, slot 01M8YB4YRVTMB3G48AWDZNKT3D. CONDITION (c): in a fresh clone each realised thread's acceptance.md, like the two lists, stays missing until a write of its own or a sync. What stays open is 0441's residual, two writers that both change one file, and the milliseconds between a peer's file write and its row.
 
 ---
 
