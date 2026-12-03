@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- cc files, reproduces and designs a fix for two board-write defects seen on 2026-12-03 when several seats wrote in the same seconds: ic's (a verb's write after its transaction met "database is locked" without the 5-second wait) and cc's (an issue verb writes every board from its opening snapshot, warns of a hand edit that was not one, and can put an older board over a newer one; the residual that issue 0441 named). One design to vc before cc builds. S for both, next batch. No cut and no push.
+- cc files, reproduces and designs a fix for a board-write defect seen on 2026-12-03 when several seats wrote in the same seconds: an issue verb writes every board from its opening snapshot, warns of a hand edit that was not one, and can put an older board over a newer one (the residual that issue 0441 named). One design to vc before cc builds. S, next batch. ic's second finding of that day (a write refused without its wait) is withdrawn by ic: the write had its wait. No cut and no push. (edited)
 
 ## TODO
 

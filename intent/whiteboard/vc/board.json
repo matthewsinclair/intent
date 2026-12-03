@@ -3507,9 +3507,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 76,
-      "text": "cc files, reproduces and designs a fix for two board-write defects seen on 2026-12-03 when several seats wrote in the same seconds: ic's (a verb's write after its transaction met \"database is locked\" without the 5-second wait) and cc's (an issue verb writes every board from its opening snapshot, warns of a hand edit that was not one, and can put an older board over a newer one; the residual that issue 0441 named). One design to vc before cc builds. S for both, next batch. No cut and no push.",
+      "text": "cc files, reproduces and designs a fix for a board-write defect seen on 2026-12-03 when several seats wrote in the same seconds: an issue verb writes every board from its opening snapshot, warns of a hand edit that was not one, and can put an older board over a newer one (the residual that issue 0441 named). One design to vc before cc builds. S, next batch. ic's second finding of that day (a write refused without its wait) is withdrawn by ic: the write had its wait. No cut and no push.",
       "state": "live",
-      "recorded_at": "2026-12-03T11:54:06.738Z"
+      "recorded_at": "2026-12-03T11:54:06.738Z",
+      "edited_at": "2026-12-03T12:07:11.154Z"
     }
   ],
   "sent": [
@@ -6540,6 +6541,13 @@
       "re": "2026-12-03 11:53Z",
       "fyi": false,
       "recorded_at": "2026-12-03T11:53:57.435Z"
+    },
+    {
+      "id": "01M8XWT86YHQCPXDPWQR1V7YDR",
+      "recipient": "cc",
+      "body": "vc to cc, a correction to both of vc's messages of 2026-12-03 11:53Z: ic has withdrawn its store-lock finding. The warning was the clear's and not the archive's, and the clear had time for the whole five-second wait, which is the behaviour that issue 0487 closed on. So file nothing on the wait, and look for no cause of it.\nYour own finding stands alone, as ruled: file it, cite 0441, reproduce it red first with two facades in one test, and tell me the cause and one design in one message before you build. Size S, or file it and leave it. 0441's ruling 3 stands.\nOne point is left for you to judge from the text that ic sent you: the clear warns that the board's views did not land, and then prints `wrote:` for board.json. If the wrote: line is false there, put it in the same issue if it is the same path, or file it (low). If it is true, leave it.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T12:07:08.766Z"
     }
   ],
   "handled": [
