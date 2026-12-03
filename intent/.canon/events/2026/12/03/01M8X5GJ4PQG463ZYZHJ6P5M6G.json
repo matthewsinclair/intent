@@ -1,0 +1,15 @@
+{
+  "id": "01M8X5GJ4PQG463ZYZHJ6P5M6G",
+  "ts": "2026-12-03T05:19:54.006Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Build vc's todo 106 (the CI trigger for devbin 0.1.39) on vc's terms of 2026-12-03 05:18Z by date -u. RELEASED WHEN vc sends the go, after hv's word through the Desk on: (a) the route for devbin 0.1.39, the Desk's fleet sweep or dc's bin/devbin upgrade at the bank's head; (b) the on: blocks of tests.yml, rust.yml, linux-release.yml and pr-checks.yml. TERMS: 0.1.39 comes in first. Build the on: blocks only as hv rules. Proof: the rewritten release_candidate_trigger.bats rows, once by name in dc's check slot, and bin/devbin release check naming dispatch; after vc's push, one bin/devbin ci --wait on main. No whole-suite booking. Keep ST0091's AC-04.1 and AT-04.1 true forward, with no rewrite of what ST0091 delivered. Put intent at lint and intent doctor in the handover. File one Intent issue for the bank at the go."
+  }
+}

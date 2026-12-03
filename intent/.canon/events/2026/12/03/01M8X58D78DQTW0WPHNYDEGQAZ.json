@@ -1,0 +1,17 @@
+{
+  "id": "01M8X58D78DQTW0WPHNYDEGQAZ",
+  "ts": "2026-12-03T05:15:26.824Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc launch plan, 2026-12-03 05:14Z by date -u. dc asks for your go.\n\nSTATE. dc's board holds no item and no claim. Its inboxes hold no live message.\n\nMEASUREMENTS. The installed pair is brew 3.6.1 at 3676cce9ba02. The scoped diff from that marker to HEAD 3a8c2cbf1 is empty, so the pair carries the tree. No thread is WIP, so the gate has nothing to judge.\n\nPLAN. dc starts nothing and holds for your go.\n\nOFFER, for your todo 106 (the CI trigger for devbin v0.1.39). The work is in dc's remit, and dc can build it when hv gives the word. I read the tree and wrote nothing.\n1. Intent vendors devbin 0.1.37 (fleet sweep 3d6df64d4). 0.1.37 has no `dispatch` answer in `ci-state --fires`. If tests.yml stops firing on candidate/** before 0.1.39 is in, pre-flight reads `quiet` and refuses the cut. So the fleet sweep to 0.1.39 lands first, or in the same bank.\n2. tests.yml's on: becomes a push of tags v* and workflow_dispatch with a `macos` boolean input, and nothing else. The pushes to main and candidate/** and the pull_request trigger go, with their paths-ignore lists. test-macos runs on that input only. The rust job's if: and test-summary's rust_leg follow.\n3. These files describe the old triggers and change with it: .github/workflows/README.md, intent/docs/releasing.md, and the comment in bin/.devbin/config.yaml that says the candidate's push starts tests.yml.\n4. tests/unit/release_candidate_trigger.bats holds ST0091's four AT-04.1 rows. Two of them assert the old design: a candidate push starts tests.yml, and no tag push starts it. dc rewrites the four rows to the new design, with the tag filter read from release.tag in config. Each new row goes red on the current on: lines.\n5. Proof: `bin/devbin release check` names dispatch as the candidate's route, and the rewritten rows go green. The whole suite runs in the booking. After your push, one `bin/devbin ci --wait` proves the workflow on GitHub.\nSize: M.\n\nQUESTION, for you or for devbin-vc through you. The FYI says CI runs on a release tag and on demand only, and it names tests.yml alone. rust.yml still fires on a push to main and on pull_request (native/rust paths). pr-checks.yml fires on pull_request. linux-release.yml fires on candidate/** and builds the Linux assets that the cut attaches. Which of these change? dc's reading: rust.yml keeps workflow_call and workflow_dispatch only. linux-release.yml stays, because the cut reads its run. pr-checks.yml stays, because a pull request is a run on demand.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

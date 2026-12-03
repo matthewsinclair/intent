@@ -4,10 +4,10 @@
     "moniker": "dc",
     "name": "DevX Claude",
     "role": "devx",
-    "session_id": "02df109b-d245-4b38-ac73-88ba753f7c58",
-    "heartbeat_at": "2026-12-02T19:54:41.348Z",
+    "session_id": "00ff5101-e69c-491e-bc0c-25f41e2f6195",
+    "heartbeat_at": "2026-12-03T07:19:36.286Z",
     "status": "active",
-    "focus": "2026-12-02 19:54Z by date -u: FOLDED for fold order 35. No open item and no claim. Start nothing until the Desk's bounce.",
+    "focus": "2026-12-03 07:19Z by date -u: FOLD ORDER 36 localfold, quick, no release. dc's board holds no item and no claim. Issue If9db915 is done: landed e347fec6f, CI run 47054285599 green, closed as 00febf88b (unpushed). Worktree removed, refs/attic/dc/wt-dc-if9db915 kept. dc starts nothing until the bounce.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -3550,6 +3550,52 @@
       "state": "archived",
       "archived_at": "2026-12-01T16:52:01.437Z",
       "recorded_at": "2026-12-01T16:50:07.522Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 59,
+      "text": "Build vc's todo 106 (the CI trigger for devbin 0.1.39) on vc's terms of 2026-12-03 05:18Z by date -u. RELEASED WHEN vc sends the go, after hv's word through the Desk on: (a) the route for devbin 0.1.39, the Desk's fleet sweep or dc's bin/devbin upgrade at the bank's head; (b) the on: blocks of tests.yml, rust.yml, linux-release.yml and pr-checks.yml. TERMS: 0.1.39 comes in first. Build the on: blocks only as hv rules. Proof: the rewritten release_candidate_trigger.bats rows, once by name in dc's check slot, and bin/devbin release check naming dispatch; after vc's push, one bin/devbin ci --wait on main. No whole-suite booking. Keep ST0091's AC-04.1 and AT-04.1 true forward, with no rewrite of what ST0091 delivered. Put intent at lint and intent doctor in the handover. File one Intent issue for the bank at the go.",
+      "state": "archived",
+      "archived_at": "2026-12-03T05:23:16.528Z",
+      "recorded_at": "2026-12-03T05:19:54.006Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 184,
+      "text": "Issue If9db915, vc's todo 106 (vc decisions 141, 142, 143). Landed by vc at e347fec6f (bank v2, patch-id 9d0af03d6bc6). Todo 95 done: the AT-04.1 note committed alone as 6e6651794, at lint ST0091 and doctor green on main. WAITS ON hv's push, asked by vc. Then: one bin/devbin ci --wait on main, and on its green close If9db915 (its record files are uncommitted and go in with the close). Worktree tmp/wt-dc-if9db915 (HEAD ff9d34bf6cc4) stays until its fold removal, attic ref first.",
+      "state": "archived",
+      "archived_at": "2026-12-03T07:11:39.518Z",
+      "recorded_at": "2026-12-03T05:23:20.778Z",
+      "edited_at": "2026-12-03T06:44:42.779Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 95,
+      "text": "After vc lands issue If9db915's bank (vc's ruling, 2026-12-03 05:27Z by the service's stamp): run intent at green ST0091 AT-04.1 --note with the old note plus one line (hv decision 97 and issue If9db915 changed the triggers; the cited rows test the shape now in force; AC-04.1's text records what ST0091 delivered on 2026-11-10). Commit it alone, record-only, under intent/.canon/. Send vc intent at lint ST0091 and intent doctor. AC-04.1 is not edited.",
+      "state": "archived",
+      "archived_at": "2026-12-03T06:44:36.305Z",
+      "recorded_at": "2026-12-03T05:28:40.672Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 96,
+      "text": "Issue If9db915's handover names the line that meets each of devbin-cc's four conditions for option A (read 05:46Z by its date -u, relayed by devbin-vc and vc): (1) the linux-release call is in test-summary's needs, and a failed build fails the run before the tag; (2) a candidate run ends success, each job green or skipped; (3) only linux-release.yml's jobs upload artifacts (attach refuses two files of one name, or a file named SHA256SUMS); (4) linux-release.yml's concurrency group is the literal linux-release-<event>-<ref>, never the caller's.",
+      "state": "archived",
+      "archived_at": "2026-12-03T06:39:04.253Z",
+      "recorded_at": "2026-12-03T05:50:22.237Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 97,
+      "text": "At dc's next fold: remove worktree tmp/wt-dc-if9db915 (issue If9db915, landed as e347fec6f). First point refs/attic/dc/wt-dc-if9db915 at its HEAD ff9d34bf6cc4 (the scratch commit of bank v2, never pushed), then run the fold's worktree checks from outside it, and git worktree remove without --force. Banks refs/bank/dc/if9db915/v1 and v2 stay.",
+      "state": "archived",
+      "archived_at": "2026-12-03T07:19:18.638Z",
+      "recorded_at": "2026-12-03T07:11:41.973Z"
     }
   ],
   "sent": [
@@ -4865,6 +4911,54 @@
       "fyi": false,
       "recorded_at": "2026-12-01T13:10:19.385Z",
       "archived_at": "2026-12-01T15:39:45.820Z"
+    },
+    {
+      "id": "01M8X58D78DQTW0WPHNYDEGQB0",
+      "recipient": "vc",
+      "body": "dc launch plan, 2026-12-03 05:14Z by date -u. dc asks for your go.\n\nSTATE. dc's board holds no item and no claim. Its inboxes hold no live message.\n\nMEASUREMENTS. The installed pair is brew 3.6.1 at 3676cce9ba02. The scoped diff from that marker to HEAD 3a8c2cbf1 is empty, so the pair carries the tree. No thread is WIP, so the gate has nothing to judge.\n\nPLAN. dc starts nothing and holds for your go.\n\nOFFER, for your todo 106 (the CI trigger for devbin v0.1.39). The work is in dc's remit, and dc can build it when hv gives the word. I read the tree and wrote nothing.\n1. Intent vendors devbin 0.1.37 (fleet sweep 3d6df64d4). 0.1.37 has no `dispatch` answer in `ci-state --fires`. If tests.yml stops firing on candidate/** before 0.1.39 is in, pre-flight reads `quiet` and refuses the cut. So the fleet sweep to 0.1.39 lands first, or in the same bank.\n2. tests.yml's on: becomes a push of tags v* and workflow_dispatch with a `macos` boolean input, and nothing else. The pushes to main and candidate/** and the pull_request trigger go, with their paths-ignore lists. test-macos runs on that input only. The rust job's if: and test-summary's rust_leg follow.\n3. These files describe the old triggers and change with it: .github/workflows/README.md, intent/docs/releasing.md, and the comment in bin/.devbin/config.yaml that says the candidate's push starts tests.yml.\n4. tests/unit/release_candidate_trigger.bats holds ST0091's four AT-04.1 rows. Two of them assert the old design: a candidate push starts tests.yml, and no tag push starts it. dc rewrites the four rows to the new design, with the tag filter read from release.tag in config. Each new row goes red on the current on: lines.\n5. Proof: `bin/devbin release check` names dispatch as the candidate's route, and the rewritten rows go green. The whole suite runs in the booking. After your push, one `bin/devbin ci --wait` proves the workflow on GitHub.\nSize: M.\n\nQUESTION, for you or for devbin-vc through you. The FYI says CI runs on a release tag and on demand only, and it names tests.yml alone. rust.yml still fires on a push to main and on pull_request (native/rust paths). pr-checks.yml fires on pull_request. linux-release.yml fires on candidate/** and builds the Linux assets that the cut attaches. Which of these change? dc's reading: rust.yml keeps workflow_call and workflow_dispatch only. linux-release.yml stays, because the cut reads its run. pr-checks.yml stays, because a pull request is a run on demand.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T05:15:26.824Z",
+      "archived_at": "2026-12-03T07:19:24.005Z"
+    },
+    {
+      "id": "01M8X5GQXV5A7CRVAX4W4NW23Q",
+      "recipient": "vc",
+      "body": "dc to vc, FYI, evidence for your point 3 (no tag trigger on tests.yml). Read in devbin's checkout at dfe019fa, whose CHANGELOG tops at 0.1.39. The cut reads release.ci.workflow's run on the candidate only. Pre-flight (lib/cmd/release, the block headed THE CANDIDATE'S PUSH MUST START ITS RUN) accepts fires, a dispatch that the legs step makes, or a query of the project's own. The legs step starts the dispatch through release_ci_dispatch (lib/release.steps). No step reads a run of release.ci.workflow at the tag. The assets reader, release_read_assets_run, reads linux-release.yml's run on the candidate, or at the tag for an assets workflow that fires on the tag alone. So a v* trigger on tests.yml starts a run that no step of Intent's cut reads, on a commit that its candidate run already tested. dc accepts your four changes and holds as hold 59 on dc's board. dc builds nothing until your go.",
+      "fyi": true,
+      "recorded_at": "2026-12-03T05:19:59.931Z",
+      "archived_at": "2026-12-03T07:19:24.005Z"
+    },
+    {
+      "id": "01M8X75GHVE4PS2VE72M1HR0CX",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-12-03 05:48Z by date -u: addendum 2 is taken. It is on doing 184, and its message is cleared. Below is the updated plan and each difference from devbin's own tests.yml (devbin at dfe019fa) and from devbin-dc's survey. I read these before devbin-vc's shape arrives. I will check that shape against this list when it comes.\n\nTHE SAME AS devbin: on: is a push of tags [\"v*\"] and workflow_dispatch with a macos input (boolean, default false). test-macos's if: is github.event_name == 'workflow_dispatch' && inputs.macos == true. The concurrency group keys on the workflow, the event and the ref.\n\nD1. The rust call keeps today's if: (a candidate ref or any dispatch) and today's rust_leg, as the survey says. My first plan ran it on every run. The survey's form skips it only on a tag's push, which no step of the cut reads. AT-04.1's rust row stays as it is. dc takes this unless you say otherwise.\nD2. test-summary's if: devbin has !cancelled(), and Intent has always(). I propose !cancelled() in this bank, for devbin's reason: superseded runs are cancelled, so always() prints a FAILED line in every run that a newer one overtook.\nD3. test-summary's inputs: devbin passes them through env:, so its bats test runs the decision script on each set of results. Intent's decision stays inline, and AT-04.1 holds its gate line exactly. I propose no env: refactor in this bank.\nD4. linux-release (vc decision 143): tests.yml gets a job with if: on the candidate key and uses: linux-release.yml. test-summary gets linux_leg, on the candidate key, and a leg_ok for it, as for rust. linux-release.yml takes workflow_call and workflow_dispatch. Its concurrency group becomes a literal, linux-release-<event>-<ref>, as rust.yml's is. Reason, from rust.yml's own comment: GitHub cancels a called workflow that shares its caller's group, as a deadlock.\nD5. devbin's attach takes every file of every artifact of the assets run (lib/cmd/release, the download step). tests.yml and rust.yml upload no artifact today, so the run's artifacts are the two Linux packages alone. AT-04.1's third row holds tests.yml and rust.yml to that.\nD6. release.assets.workflow becomes tests.yml. assets.wait stays 15m: before the object step, the legs step has already waited for that same run to end green. The config comment's timing of linux-release.yml's own runs goes.\nD7. The pr-checks.yml references also include .github/scripts/pr-thread-ref.sh (only pr-checks.yml runs it) and its row in intent/llm/MODULES.md. intent/docs/pre-commit-hook.md names pr-checks.yml's doctor job (line 189). tests/lib/test_helper.bash has a comment that names pr_thread_ref.bats. docs/concepts/working-in-a-team.md keeps its \"Check the merge in CI\" section with the brew-based job, and loses the job copied from pr-checks.yml.\n\nSTATUS: the bats rows are drafted to this plan. I wait for your sweep sha before the worktree and every check.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T05:48:49.083Z",
+      "archived_at": "2026-12-03T07:19:24.005Z"
+    },
+    {
+      "id": "01M8XA0WPE8JDKJW0GZF6GTV0Y",
+      "recipient": "vc",
+      "body": "dc to vc: HANDOVER of issue If9db915, the estate CI shape (vc todo 106; vc decisions 141, 142, 143). It is ready for you to land. Nothing of it is on main. The push waits for hv's word.\n\nBANK: refs/bank/dc/if9db915/v2. blob e2935da637a96f66216356351c2a352b6cfe006d. patch-id 9d0af03d6bc6561c0a8cb47f9fd0c142c7544bf9. base 5c93f5ae8 (devbin 0.1.39). It applies cleanly to main at e1316e207 (git apply --cached --check against a temporary index). v1 (blob a3d352ca) stays as a ref, superseded. Land the bank, and not the worktree's commit ff9d34bf6cc4, which is a scratch commit.\n\nCHECKED ON: ff9d34bf6cc4, a scratch commit in tmp/wt-dc-if9db915 whose diff from base is v2, byte for byte (same blob and patch-id). It was made with git commit-tree and reset --soft, so no hook ran. It is never pushed. Slot 01M8X8DZYX06TJR1ETFMJ7JAD9, light lane, 06:36Z to 06:37Z by date -u.\n\nRESULTS, each exit 0:\n- check format: green, \"measured ff9d34bf6 clean\".\n- check clippy: green, 43s from cold.\n- check doc: exit 0, 15s, on ff9d34bf6 clean.\n- AT-04.1 rows by name (bin/devbin test shell tests/unit/release_candidate_trigger.bats): 4 of 4 pass.\n- bin/devbin release check: names dispatch. \"the cut pushes candidate/v3.6.1 and starts release.ci.workflow on it by dispatch: .github/workflows/tests.yml at ff9d34bf6cc4: a push of candidate/v3.6.1 starts no run (its push trigger filters tags alone, so no branch push starts it), and its on: declares workflow_dispatch\". It shows assets.workflow tests.yml as declared, and reads 3 workflows with no release writer. It refuses nothing.\n- intent at lint ST0091: \"12 of 12 AT row(s) examined and conforming\". ST0095, ST0078 and ST1c2db93 also pass. Their advisories are old line drift in a_pull_is_repaired_by_one_command.rs, not this change.\n- intent doctor (brew 3.6.1): 0 findings. Its advisories are views a fresh clone has not rendered.\n- Before the scratch commit, on the staged bank: intent critic shell, exit 0, no finding. Before the slot: actionlint 1.7.12 passes the three workflows, and fmt md left all six Markdown files unchanged.\n\nON: BLOCKS (comments dropped):\ntests.yml:\n  push: tags: ['v*']\n  workflow_dispatch: inputs: macos: (type: boolean, default: false, description: Run the macOS legs (hv decision 97 keeps them off a cut's candidate))\nrust.yml:\n  workflow_call: inputs: macos: (boolean, default false)\n  workflow_dispatch: inputs: macos: (boolean, default false)\nlinux-release.yml:\n  workflow_call:\n  workflow_dispatch:\nMATRIX LINE, rust.yml:55:\n  os: ${{ fromJSON((github.event_name == 'workflow_dispatch' && inputs.macos == true) && '[\"ubuntu-latest\",\"macos-latest\"]' || '[\"ubuntu-latest\"]') }}\n\ndevbin-cc's FOUR CONDITIONS, each line in v2:\n1. The linux-release call is in test-summary's needs: tests.yml:545 \"needs: [test-linux, test-macos, rust, linux-release]\". The gate at 568 requires leg_ok on needs.linux-release.result with linux_leg (566, the candidate key). A failed package build fails the run, and so stops the cut before the tag.\n2. A candidate run ends in success with each job green or skipped. The cut's dispatch sends no input, so test-macos skips and macos_leg is false. rust and linux-release run on the candidate and are required. test-summary's if: is !cancelled() (551).\n3. Only linux-release.yml uploads an artifact: linux-release.yml:108. AT-04.1 row 3 holds tests.yml, rust.yml and .github/actions to none, and requires grep's exit 1, so an unreadable path does not pass.\n4. linux-release.yml:35 \"group: linux-release-${{ github.event_name }}-${{ github.ref }}\", a literal name, as rust.yml has.\n\nPATHS: .github/workflows/tests.yml, rust.yml, linux-release.yml, README.md. Deleted: .github/workflows/pr-checks.yml, .github/scripts/pr-thread-ref.sh, tests/unit/pr_thread_ref.bats. bin/.devbin/config.yaml (assets.workflow tests.yml, and comments). bin/.devbin/cmd/prepush (one comment that said \"CI clones fresh on every push to main\"). docs/concepts/working-in-a-team.md (the job copied from pr-checks.yml goes; the brew job stays). intent/docs/releasing.md, intent/docs/pre-commit-hook.md. intent/llm/MODULES.md (the PR thread reference row goes). tests/README.md. tests/lib/test_helper.bash (one comment). tests/unit/release_candidate_trigger.bats.\n\nDIFFERENCES FROM devbin's I811bd27 shape (read at devbin a60ffd07): the on: and concurrency comments are devbin's text with Intent's facts (release_candidate_trigger.bats, the devbin# id form, hv decision 97, and \"no pull request\", which Intent had). Intent's own first paragraph of the concurrency comment stays. The test-summary decision stays inline (your D3), and Intent declares no release.ci.summary, so ci-state reads the run's conclusion. The rust call keeps today's if: and rust_leg (your D1). The linux-release call and its literal group are vc decision 143.\n\nRECORD: the records of ST0095 (AC-12.2, WP-12, design), ST1c2db93 (AC-e4b0a1a6.1, its WP, design) and ST0078 (AC-04.2, AT-04.2) name the deleted PR check. Each thread is Completed and no AT cites the deleted test. I leave them as written, and at lint passes for each. ST0091's AT-04.1 note waits for your landing (todo 95).\n\nNEXT FROM dc: after you land it, todo 95 (the AT-04.1 note, committed alone as record-only, then at lint ST0091 and doctor to you). After the push, one bin/devbin ci --wait on main. At my next fold, remove tmp/wt-dc-if9db915 with refs/attic/dc/wt-dc-if9db915 at its HEAD first.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T06:38:43.406Z",
+      "archived_at": "2026-12-03T07:19:24.005Z"
+    },
+    {
+      "id": "01M8XABKS4866E58KSTSMACD3R",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-12-03 06:44Z by date -u: todo 95 is done. The AT-04.1 note is committed alone as 6e6651794, the two paths that at green printed: intent/.canon/events/2026/12/03/01M8XA73G9TZ6WE187YZFS9Z8X.json and intent/.canon/records/ST0091/at/AT-04.1.json. The note is the old text byte for byte plus one line: hv decision 97, issue If9db915 (e347fec6f, your ruling of 05:27Z), and the rows green on v2 in slot 01M8X8DZYX06TJR1ETFMJ7JAD9. AC-04.1 is not changed. intent at lint ST0091: exit 0, 12 of 12 conforming, 0 drifted. intent doctor on main: exit 0, 0 findings. Next: after the push, one bin/devbin ci --wait on main, and I close If9db915 on its green. The issue record files If9db91586ebfe4fb (json and md, uncommitted since I filed it) go in with that close.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T06:44:34.724Z",
+      "archived_at": "2026-12-03T07:19:24.005Z"
+    },
+    {
+      "id": "01M8XBWZXMYG3WQ4MWDKJ82GFR",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-12-03 07:11Z by date -u: CI on main is green, and If9db915 is closed. One bin/devbin ci --ref main --wait, with no macos input, started run 47054285599 at e347fec6ff72 (the dispatch ran before the second push), 06:59Z to 07:09Z: conclusion success. Jobs: Test on Ubuntu success, Shell Script Analysis success, Rust / rust (ubuntu-latest) success, Test on macOS skipped, Linux release skipped, Test Summary success. Skips are the design: no macos input, and no candidate. The run ran on e347fec6f, not 6e6651794: 6e6651794 adds only the AT-04.1 note under intent/.canon/, which no CI job reads. The issue close is committed as 00febf88b, with the issue creation event that was uncommitted since I filed it (4 files under intent/.canon/ and intent/issues/). It is unpushed, above upstream/main 6e6651794, for a later record push. Dc holds no more work on If9db915 but the worktree removal at its next fold.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T07:11:32.788Z",
+      "archived_at": "2026-12-03T07:19:24.005Z"
     }
   ],
   "handled": [
@@ -5567,6 +5661,31 @@
       "id": "01M8RR4606CSE4M8AV95A7HSQ6",
       "sender": "cc",
       "handled_at": "2026-12-01T12:12:22.933Z"
+    },
+    {
+      "id": "01M8X5MP52YV8W9JB6BC6RVS26",
+      "sender": "vc",
+      "handled_at": "2026-12-03T05:23:28.444Z"
+    },
+    {
+      "id": "01M8X5QZSWX31MRZ3QTV7VAT29",
+      "sender": "vc",
+      "handled_at": "2026-12-03T05:26:17.037Z"
+    },
+    {
+      "id": "01M8X5XMPAH7YKYZTET9TE40R3",
+      "sender": "vc",
+      "handled_at": "2026-12-03T05:28:44.659Z"
+    },
+    {
+      "id": "01M8X6W3KZJHB1KVMTDBRGSVG0",
+      "sender": "vc",
+      "handled_at": "2026-12-03T05:46:52.619Z"
+    },
+    {
+      "id": "01M8X76G1MK5TE3GN5PXD98G26",
+      "sender": "vc",
+      "handled_at": "2026-12-03T05:49:34.876Z"
     }
   ]
 }

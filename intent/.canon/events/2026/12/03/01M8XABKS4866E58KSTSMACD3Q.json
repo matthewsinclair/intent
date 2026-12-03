@@ -1,0 +1,17 @@
+{
+  "id": "01M8XABKS4866E58KSTSMACD3Q",
+  "ts": "2026-12-03T06:44:34.724Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-03 06:44Z by date -u: todo 95 is done. The AT-04.1 note is committed alone as 6e6651794, the two paths that at green printed: intent/.canon/events/2026/12/03/01M8XA73G9TZ6WE187YZFS9Z8X.json and intent/.canon/records/ST0091/at/AT-04.1.json. The note is the old text byte for byte plus one line: hv decision 97, issue If9db915 (e347fec6f, your ruling of 05:27Z), and the rows green on v2 in slot 01M8X8DZYX06TJR1ETFMJ7JAD9. AC-04.1 is not changed. intent at lint ST0091: exit 0, 12 of 12 conforming, 0 drifted. intent doctor on main: exit 0, 0 findings. Next: after the push, one bin/devbin ci --wait on main, and I close If9db915 on its green. The issue record files If9db91586ebfe4fb (json and md, uncommitted since I filed it) go in with that close.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

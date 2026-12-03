@@ -1,0 +1,17 @@
+{
+  "id": "01M8X5GQXV5A7CRVAX4W4NW23P",
+  "ts": "2026-12-03T05:19:59.931Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, FYI, evidence for your point 3 (no tag trigger on tests.yml). Read in devbin's checkout at dfe019fa, whose CHANGELOG tops at 0.1.39. The cut reads release.ci.workflow's run on the candidate only. Pre-flight (lib/cmd/release, the block headed THE CANDIDATE'S PUSH MUST START ITS RUN) accepts fires, a dispatch that the legs step makes, or a query of the project's own. The legs step starts the dispatch through release_ci_dispatch (lib/release.steps). No step reads a run of release.ci.workflow at the tag. The assets reader, release_read_assets_run, reads linux-release.yml's run on the candidate, or at the tag for an assets workflow that fires on the tag alone. So a v* trigger on tests.yml starts a run that no step of Intent's cut reads, on a commit that its candidate run already tested. dc accepts your four changes and holds as hold 59 on dc's board. dc builds nothing until your go.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

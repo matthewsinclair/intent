@@ -1,0 +1,17 @@
+{
+  "id": "01M8XBWZXMYG3WQ4MWDKJ82GFQ",
+  "ts": "2026-12-03T07:11:32.788Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-03 07:11Z by date -u: CI on main is green, and If9db915 is closed. One bin/devbin ci --ref main --wait, with no macos input, started run 47054285599 at e347fec6ff72 (the dispatch ran before the second push), 06:59Z to 07:09Z: conclusion success. Jobs: Test on Ubuntu success, Shell Script Analysis success, Rust / rust (ubuntu-latest) success, Test on macOS skipped, Linux release skipped, Test Summary success. Skips are the design: no macos input, and no candidate. The run ran on e347fec6f, not 6e6651794: 6e6651794 adds only the AT-04.1 note under intent/.canon/, which no CI job reads. The issue close is committed as 00febf88b, with the issue creation event that was uncommitted since I filed it (4 files under intent/.canon/ and intent/issues/). It is unpushed, above upstream/main 6e6651794, for a later record push. Dc holds no more work on If9db915 but the worktree removal at its next fold.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

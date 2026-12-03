@@ -1,0 +1,15 @@
+{
+  "id": "01M8X78BGX68JN36QE08NA66PF",
+  "ts": "2026-12-03T05:50:22.237Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Issue If9db915's handover names the line that meets each of devbin-cc's four conditions for option A (read 05:46Z by its date -u, relayed by devbin-vc and vc): (1) the linux-release call is in test-summary's needs, and a failed build fails the run before the tag; (2) a candidate run ends success, each job green or skipped; (3) only linux-release.yml's jobs upload artifacts (attach refuses two files of one name, or a file named SHA256SUMS); (4) linux-release.yml's concurrency group is the literal linux-release-<event>-<ref>, never the caller's."
+  }
+}

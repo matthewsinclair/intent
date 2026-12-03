@@ -1,0 +1,15 @@
+{
+  "id": "01M8X60MF0841EX2PDMFWS3HG9",
+  "ts": "2026-12-03T05:28:40.672Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After vc lands issue If9db915's bank (vc's ruling, 2026-12-03 05:27Z by the service's stamp): run intent at green ST0091 AT-04.1 --note with the old note plus one line (hv decision 97 and issue If9db915 changed the triggers; the cited rows test the shape now in force; AC-04.1's text records what ST0091 delivered on 2026-11-10). Commit it alone, record-only, under intent/.canon/. Send vc intent at lint ST0091 and intent doctor. AC-04.1 is not edited."
+  }
+}

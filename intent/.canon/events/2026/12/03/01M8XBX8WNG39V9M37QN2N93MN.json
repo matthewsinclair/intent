@@ -1,0 +1,15 @@
+{
+  "id": "01M8XBX8WNG39V9M37QN2N93MN",
+  "ts": "2026-12-03T07:11:41.973Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "At dc's next fold: remove worktree tmp/wt-dc-if9db915 (issue If9db915, landed as e347fec6f). First point refs/attic/dc/wt-dc-if9db915 at its HEAD ff9d34bf6cc4 (the scratch commit of bank v2, never pushed), then run the fold's worktree checks from outside it, and git worktree remove without --force. Banks refs/bank/dc/if9db915/v1 and v2 stay."
+  }
+}

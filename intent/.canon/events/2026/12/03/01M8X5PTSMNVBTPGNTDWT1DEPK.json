@@ -1,0 +1,15 @@
+{
+  "id": "01M8X5PTSMNVBTPGNTDWT1DEPK",
+  "ts": "2026-12-03T05:23:20.778Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Issue If9db915, vc's todo 106 (vc decisions 141, 142, 143). Landed by vc at e347fec6f (bank v2, patch-id 9d0af03d6bc6). Todo 95 done: the AT-04.1 note committed alone as 6e6651794, at lint ST0091 and doctor green on main. WAITS ON hv's push, asked by vc. Then: one bin/devbin ci --wait on main, and on its green close If9db915 (its record files are uncommitted and go in with the close). Worktree tmp/wt-dc-if9db915 (HEAD ff9d34bf6cc4) stays until its fold removal, attic ref first."
+  }
+}
