@@ -1,0 +1,16 @@
+{
+  "id": "01M8Y8V3FP9EEPDDBRXP2HNR21",
+  "ts": "2026-12-03T15:37:19.607Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 76,
+    "text": "THE NEXT BATCH AND ITS RELEASE, for a session that knows nothing. Two banks by cc, stacked, proved by one whole-suite booking of dc's, then landed together on vc's word; then v3.6.2 (hv's aim of 2026-12-03, vc decision 147). (1) I6a03b0f (medium): ACCEPTED by vc on 2026-12-03, read against the ruling and not run again: refs/bank/cc/i6a03b0f/v1.diff, patch-id db0af8747c2d, base dced39404, with its red and green logs beside it. (2) Ic29ed93 (medium): ACCEPTED by vc on 2026-12-03, by reading the whole diff, the prose emitter, the mutation region and the proof log, and not run again: refs/bank/cc/ic29ed93/v1.diff, patch-id 011d11b57635, on (1), with its red and green logs beside it (slot 01M8Y8GQYN6RQTAVQPEGJZEY9J). cc todos 75 to 78 hold the rulings and what each close must say. dc's restack script is fixed for banks that share paths (refs/bank/dc/batch2/, dc todo 98). NEXT, in order: dc books the stack (todo 98; the Desk wants its own heavy ask), vc lands both on its green, cc closes both issues. THEN: dc's bin/devbin build all at the landing (the pair), ic's release prep (the CHANGELOG section is drafted in ic's scratchpad, then the known-defects re-drive whole on that pair and the explorer screenshots), dc's reference halves, bin/devbin release v3.6.2 --dry-run, then READY to hv with the tip. hv fires the cut in hv's own terminal (hv decision 3), and nothing before that needs hv but a word on the tip. Main stays still from dc's START to END (watchout 39). devbin-vc keeps the 0.1.40 sweep off Intent's main until v3.6.2 is tagged and vc gives the word. THE RECORD COMMITS: the 15 from dced3940 to eb1d7c3c are scanned clean (dlscan exit 0, 2026-12-03). vc's permission check refused the push, so it waits for hv's settings word, and the cut's push carries them in any case. Scan each later record commit before a push. Never ask another seat to push for vc. If any Intent project reports a fault in its commit gate, take 1c79c6b14's hook change out at once and tell the Desk (promised)."
+  }
+}

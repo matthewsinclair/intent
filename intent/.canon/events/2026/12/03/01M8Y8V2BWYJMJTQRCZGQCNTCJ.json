@@ -1,0 +1,15 @@
+{
+  "id": "01M8Y8V2BWYJMJTQRCZGQCNTCJ",
+  "ts": "2026-12-03T15:37:18.460Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-03, in gladstone-desk's window, read by 15:32Z on gladstone-desk's date -u; relayed to vc by direct message, not heard first-hand by vc; hv's words: \"Aim to get as much done for release, and then released, as possible.\" The rest of hv's line names projects that hv puts aside for now, and Intent is not one of them.) THE AIM IS A RELEASE: v3.6.2 (hv sets the number). The Desk reads it as the aim, and not as hv's go for a given push, cut or deploy. Each such act waits for hv's word on its named tip, except what a decision that vc holds covers. vc's plan, not hv's words: the batch (doing 76), then dc's pair at the landing, ic's release prep and dc's reference halves, then a green dry run, then READY to hv with the exact tip. No push of code before the cut, because the cut pushes main and the tag. vc asked the Desk and devbin-vc to sweep Intent's main to devbin 0.1.40 only after v3.6.2's tag."
+  }
+}
