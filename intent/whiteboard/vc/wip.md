@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: f5e96520-14d2-42a6-82ba-78ad2cab7b01
-heartbeat_at: 2026-12-03 10:33Z
+heartbeat_at: 2026-12-03 10:49Z
 status: active
-focus: "2026-12-03 10:33Z by date -u: FOLD ORDER 37 localfold, quick. Every seat is folded. Open: I3301c05 (doing 75, two questions for vc after the bounce) and If6a6873 (hold 13), both for the next batch's one whole-suite run. Nothing waits for hv. Start nothing until the Desk's bounce."
+focus: "2026-12-03 10:49Z by date -u: the Desk's hold is released. cc builds I3301c05 to vc's smaller design (doing 75) and asks for one light slot; ic rebanks its critics.md change. Then one whole-suite run lands both with If6a6873 (hold 13). The record commits to 257c9ad05 are pushed. Nothing waits for hv yet; the batch's code push will."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- I3301c05 (low, devbin-vc's finding): the pre-commit gate counts a language with no armed rule as enforced. cc confirmed and filed it; nothing is built; the plan is refs/bank/cc/i3301c05/plan-v2 (cc doing 136). AFTER THE BOUNCE, vc rules on: (1) cc's plan for a language that arms no rule and has one undeclared or unrunnable: exit 2 and the hook's UNENFORCED line, which changes one ratified unit row; (2) ic's two more sentences in critics.md (the four words are a closed set; read total before the words) and the exit 2 line that cc's bank would change, because both banks touch critics.md. Then cc files critic.rs:1523 (low, XS), builds and proves in one light slot, and ic rebanks refs/bank/ic/critics-json/v2. One whole-suite run lands them with If6a6873 (hold 13); pushing code needs hv's word. Tell devbin-vc to read total before the words. No cut and no push. (edited)
+- I3301c05 (low, devbin-vc's finding): the pre-commit gate counts a language with no armed rule as enforced. vc ruled the design: at exit 0 the hook reads the critic's own line (0 armed in total) and names the language apart; --languages and every exit code stay, because devbin reads both. cc builds it with the contract pin and critic.rs:1523 in one light slot, and banks it. ic rebanks refs/bank/ic/critics-json as v3 (two more sentences). Then one whole-suite run lands them with If6a6873 (hold 13). The hook changes for every Intent project at landing: watchout 37, and tell the Desk first. Pushing code needs hv's word. No cut. (edited)
 
 ## TODO
 

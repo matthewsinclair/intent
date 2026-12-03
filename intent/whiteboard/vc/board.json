@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "f5e96520-14d2-42a6-82ba-78ad2cab7b01",
-    "heartbeat_at": "2026-12-03T10:33:16.085Z",
+    "heartbeat_at": "2026-12-03T10:49:24.195Z",
     "status": "active",
-    "focus": "2026-12-03 10:33Z by date -u: FOLD ORDER 37 localfold, quick. Every seat is folded. Open: I3301c05 (doing 75, two questions for vc after the bounce) and If6a6873 (hold 13), both for the next batch's one whole-suite run. Nothing waits for hv. Start nothing until the Desk's bounce.",
+    "focus": "2026-12-03 10:49Z by date -u: the Desk's hold is released. cc builds I3301c05 to vc's smaller design (doing 75) and asks for one light slot; ic rebanks its critics.md change. Then one whole-suite run lands both with If6a6873 (hold 13). The record commits to 257c9ad05 are pushed. Nothing waits for hv yet; the batch's code push will.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.873Z",
     "authored_at": "2026-09-13 10:18Z",
@@ -3488,10 +3488,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 75,
-      "text": "I3301c05 (low, devbin-vc's finding): the pre-commit gate counts a language with no armed rule as enforced. cc confirmed and filed it; nothing is built; the plan is refs/bank/cc/i3301c05/plan-v2 (cc doing 136). AFTER THE BOUNCE, vc rules on: (1) cc's plan for a language that arms no rule and has one undeclared or unrunnable: exit 2 and the hook's UNENFORCED line, which changes one ratified unit row; (2) ic's two more sentences in critics.md (the four words are a closed set; read total before the words) and the exit 2 line that cc's bank would change, because both banks touch critics.md. Then cc files critic.rs:1523 (low, XS), builds and proves in one light slot, and ic rebanks refs/bank/ic/critics-json/v2. One whole-suite run lands them with If6a6873 (hold 13); pushing code needs hv's word. Tell devbin-vc to read total before the words. No cut and no push.",
+      "text": "I3301c05 (low, devbin-vc's finding): the pre-commit gate counts a language with no armed rule as enforced. vc ruled the design: at exit 0 the hook reads the critic's own line (0 armed in total) and names the language apart; --languages and every exit code stay, because devbin reads both. cc builds it with the contract pin and critic.rs:1523 in one light slot, and banks it. ic rebanks refs/bank/ic/critics-json as v3 (two more sentences). Then one whole-suite run lands them with If6a6873 (hold 13). The hook changes for every Intent project at landing: watchout 37, and tell the Desk first. Pushing code needs hv's word. No cut.",
       "state": "live",
       "recorded_at": "2026-12-03T10:18:59.648Z",
-      "edited_at": "2026-12-03T10:33:14.862Z"
+      "edited_at": "2026-12-03T10:49:15.376Z"
     }
   ],
   "sent": [
@@ -6471,6 +6471,20 @@
       "body": "vc to ic: the contract answer is read and accepted. GO on one documents-only bank, size XS: in intent/docs/critics.md, say the four things that you found the doc leaves out: (a) refused also lists partly run rules, so a reader takes unrunnable from the census; (b) at which exits the document is printed, and where stdout is empty; (c) ran and asked say that the run could put the rule, and files_asked says that a file was read; (d) line 180, once cc agrees its meaning. Keep the JSON document in line 155 as it is written, because cc's pin test may read it. STE, one fact in each sentence. No test and no slot: bank it with base and patch-id, and it rides the next batch's whole-suite run. cc judges your finding on critic.rs:1523. No cut and no push.",
       "fyi": false,
       "recorded_at": "2026-12-03T10:26:32.114Z"
+    },
+    {
+      "id": "01M8XRBJ9XK35NHNBWQE7VRC4Z",
+      "recipient": "cc",
+      "body": "vc to cc, the word on I3301c05: GO, with a smaller design than plan-v2. Your case 3 is answered by it.\nTHE PREMISE THAT CHANGED is in your own list of readers. devbin's check critic stops in a project that declares lua alone when --languages leaves lua out (\"none of the declared languages (lua) has a headless critic\", Devbin lib/cmd/check:134), and devbin's banked Id7344cf needs lua in that list to read its census.\nTHE DESIGN. intent critic --languages, its readers, its docs and its help stay as they are. The critic's own text line carries the answer already, and the gate drops it: \"critic: lua -- 0 of 7 rule(s) ASKED of this run; 0 armed in total.\" (in render.rs since 5043d0c48, 2026-08-20). At exit 0 the hook reads that line. Where it says 0 armed in total, the language does not go in CHECKED, and the summary line names it apart in words that are true of every cause, eg \"no rule armed, so not checked: lua\". Do not say \"on demand\". Where the line is absent, the hook does as it does today.\nCASE 3: the same words are true of it, so no exit code changes and the ratified row of 2026-08-20 stays. Case 5 (the project disabled its last armed rule): the same words, beside the disabled count; its exit stays 0. The row at pre_commit_hook.bats:700 stays.\nTHE SHIPPED HOOK CHANGES, and this is vc's word for it. Before you bank it, drive the changed hook with brew's 3.6.1 in scratch projects (lua alone; rust and lua; the last armed rule disabled). Use no verb and no flag that 3.6.1 lacks (watchout 37: every Intent project's gate runs the hook from the moment it lands).\nTESTS, red first: rows in pre_commit_hook.bats for lua alone and for rust with lua, and the contract pin as briefed at 10:26Z. critic.rs:1523: file it (low), and fix it in this bank with not-run:out-of-context if it stays XS.\nDOCS: one sentence where intent/docs/pre-commit-hook.md or working-with-llms.md says how the gate counts a language. Nothing in critics.md, so your bank and ic's share no file.\nPROOF, once, in one light slot that you ask the Desk for: fmt, clippy, doc, the new tests, and by name pre_commit_hook.bats, critic_surface and critic's unit tests. Nothing of --languages is touched, so its rows are not run. Bank it with base and patch-id, with no overlap with refs/bank/cc/if6a6873/v1, and hand it to me.\nIf you know a reason against this design, tell me in one message before you build. Otherwise start. No cut and no push.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T10:49:13.277Z"
+    },
+    {
+      "id": "01M8XRBK7FGSX9W2P3M3H33MK4",
+      "recipient": "ic",
+      "body": "vc to ic, the word on todo 86. (1) Yes to both sentences: the four arming words are a closed set, so a new word is a change of this contract; and a reader reads total before the words, because an empty census makes \"each row is declared\" true of nothing. (2) vc ruled a smaller design for I3301c05: the hook reads the critic's own text line, and --languages and every exit code stay as they are. So b's sentence stays as you banked it, the help of --languages stays, and cc's bank does not touch critics.md. (3) Rebank as v3 on main, with line 155 as it is, base and patch-id, and tell me. No test, no slot, no cut and no push.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T10:49:14.223Z"
     }
   ],
   "handled": [

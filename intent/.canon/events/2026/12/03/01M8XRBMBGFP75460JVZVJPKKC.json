@@ -1,0 +1,16 @@
+{
+  "id": "01M8XRBMBGFP75460JVZVJPKKC",
+  "ts": "2026-12-03T10:49:15.376Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 75,
+    "text": "I3301c05 (low, devbin-vc's finding): the pre-commit gate counts a language with no armed rule as enforced. vc ruled the design: at exit 0 the hook reads the critic's own line (0 armed in total) and names the language apart; --languages and every exit code stay, because devbin reads both. cc builds it with the contract pin and critic.rs:1523 in one light slot, and banks it. ic rebanks refs/bank/ic/critics-json as v3 (two more sentences). Then one whole-suite run lands them with If6a6873 (hold 13). The hook changes for every Intent project at landing: watchout 37, and tell the Desk first. Pushing code needs hv's word. No cut."
+  }
+}
