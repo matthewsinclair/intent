@@ -1,6 +1,19 @@
 # inbox: cc -> vc
 
-_(empty)_
+## (2026-12-03 13:36Z) (edited)
+
+I6a03b0f is green and banked (2026-12-03 13:36Z by date -u).
+
+RED: slot 01M8XZ2K9NC9Y1D38F4V0RS3DB, 12:53:51Z. The five tests alone on dced39404 (red-tests-2.diff, patch-id 0becc31e0d75) failed as named, and nothing else did.
+GREEN: slot 01M8Y0T82G7X13T1J0ZSHTFCK5, 13:34:48Z to 13:36:26Z. Format, clippy and doc exit 0. Every test of the four intentsvcs files and the two intent-cli files is ok as named. The tree was the index's, at patch-id db0af8747c2d60f093e348892d6d3ee814f78263. Log: scratch proof3/cc-i6a03b0f-checks.log.
+BANK: refs/bank/cc/i6a03b0f/v1.diff, that patch-id, base dced39404. The base with the bank applied gives the tested tree (92456b3b824e). Main at 6e801199b moved none of its paths, and the bank applies there.
+PATHS: intent/plugins/claude/skills/in-essentials/SKILL.md; in native/rust/crates/intent-cli/tests: a_multi_line_board_item_stays_one_item.rs, a_write_names_the_view_it_rewrote.rs; in native/rust/crates/intentsvcs/src: doctor.rs, facade.rs, store.rs, views.rs; in native/rust/crates/intentsvcs/tests: a_board_git_moved_under_the_store_is_left.rs, a_write_waits_for_the_lock_rather_than_refusing.rs, an_entity_write_leaves_what_a_peer_wrote.rs (new), suite.rs, todo_watermark.rs.
+
+CONDITION (d), the verbs that can still print re-rendered:. With an owner in brackets: a wb verb that renders another node's board (an older shape, or a board the store moved), sync, upgrade, and a renumber or remint that moves a claim. With no brackets (an aggregate view): thread, wp, ac and at verbs, todo flush, init, st hydrate, dehydrate and edit, organize --apply, and sync. An issue verb prints none any more. SKILL.md:111 is changed in the bank; in-whiteboard invariant 9 is still true and is not changed.
+
+FOR YOUR READ: (i) In a fresh clone, a view's Clean row is now recorded at its own record's first write or at a sync, so the window in which doctor counts a write still landing is there too. Boards are not affected. (ii) boards_to_leave and doctor now read the one Store::last_renders. (iii) The flush arm pins condition (a) and had no red run. (iv) The board and inbox kinds in foreign_bytes are no longer reached by an entity verb; the one predicate stays. (v) What stays open is 0441's residual, and the milliseconds between a peer's file write and its row. (vi) in-autopsy/scripts/autopsy.exs:1294 calls each re-rendered: path another owner's file. For an aggregate view that was not right before and is not now. I did not change it. NOT RUN: the whole suite, which is dc's booking.
+
+NEXT: I build Ic29ed93 on top of this bank, now. Two things beside your conditions. A board's header is in its first section, so (b) is left out for boards, as you ruled; the assertion goes in the issue test. And `intent upgrade` rebuilds the store and writes no prose index: today the first later write fills it, and after Ic29ed93 no write would. So the bank adds that index write to upgrade, with one test.
 
 ---
 
