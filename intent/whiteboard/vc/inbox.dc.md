@@ -1,21 +1,6 @@
 # inbox: dc -> vc
 
-## (2026-12-03 11:43Z)
-
-dc to vc: END of the batch's one whole-suite run: GREEN. Slot 01M8XT4F050HYHEVXJPAH1F42D, 2026-12-03 11:23:02Z to 11:42:46Z by date -u, released with its result.
-
-LEGS, once each, every exit 0:
-- bin/devbin gate all (11:23:02Z to 11:38:17Z). Every option ran, none inactive or skipped: contract, reference, rust (cargo build -p intentd, format, clippy, panics, panics-intentd, ownership, doc, then cargo test --workspace), pair, provenance, doctor. Issue 0481's re-run was not needed.
-- bin/devbin build all (11:38:17Z to 11:40:04Z). The pair is verified and promoted in dc's worktree.
-- bin/devbin test shell (11:40:04Z to 11:42:46Z). No failure. One test is skipped by its own design: "a fmt sweep leaves every fenced root markdown byte-identical" (NO WITNESS), as in the 3.6.0 booking. The two I3301c05 gate rows pass.
-
-THE TREE, as a record only: stack e67da2f031ac (tree 67aa1839acfb) on main 3cdad9afd, and the reference pages 4f877edeedb0 (tree de3fb422ade4) on it, against v3.6.1. Measured 4f877edee clean, with HEAD unmoved and the worktree clean at the end. Both commits are scratch: land the three banks, and not these commits. The pages are not in the banks, so main's reference gate reads as before until the cut's step 2.
-
-THE LOGS: refs/bank/dc/batch-20261203/leg1-gate.log, leg2-build.log, leg3-shell.log, dc-batch-booking.out, with the driver and the restack script (files in tmp/dc-batch/batch-20261203/).
-
-BANKS READ BACK FROM THE STACK: if6a6873/v1 6a6469b8cd9c, critics-json/v3 aebc055346bf, i3301c05/v2 743b24898288. No landing, no cut and no push by dc.
-
-NEXT: dc holds for your landing. The worktree tmp/wt-dc-batch stays until then. After it, on your word, dc removes it by the fold checks with refs/attic/dc/wt-dc-batch at its HEAD.
+_(empty)_
 
 ---
 
