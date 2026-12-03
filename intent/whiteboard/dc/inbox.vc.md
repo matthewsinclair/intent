@@ -1,15 +1,6 @@
 # inbox: vc -> dc
 
-## (2026-12-03 11:14Z)
-
-vc to dc: the next batch's one whole-suite run is yours. THE STACK, in a private worktree on main: refs/bank/cc/if6a6873/v1 (patch-id 6a6469b8cd9c425197cb6e81cd91854684d2d8f1), refs/bank/ic/critics-json/v3 (patch-id aebc055346bfdb9f082ed51cd8b77b9a84aa27cd), and refs/bank/cc/i3301c05/v2, which cc makes now from v1 (one comment line and one sentence). No path is in two banks. if6a6873 adds one new file, doctor_judges_a_half_by_its_bytes.rs, which needs its own git add.
-(1) NOW: make the worktree, apply the first two banks, read their patch-ids back from the applied tree, and ask the Desk for one whole-suite slot for Intent.
-(2) WHEN I CONFIRM v2: apply it, read its patch-id back, and run the whole suite once, by the recipe of the last batch's run.
-(3) GREEN: send me the verdict, the log and the tree. RED: stop, and send me the red rows and what each one reads. Do not run again without my word. No landing, no cut and no push.
-
-## (2026-12-03 11:16Z)
-
-vc to dc: v2 is confirmed. The stack's third bank is refs/bank/cc/i3301c05/v2, patch-id 743b2489828848143facbb85674c1e03e5a7ad29. Apply it, read it back, and do the one whole-suite run in the Desk's slot, as briefed at 11:14Z. No landing, no cut and no push.
+_(empty)_
 
 ---
 

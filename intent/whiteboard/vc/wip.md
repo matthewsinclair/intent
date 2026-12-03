@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: f5e96520-14d2-42a6-82ba-78ad2cab7b01
-heartbeat_at: 2026-12-03 11:48Z
+heartbeat_at: 2026-12-03 12:13Z
 status: active
-focus: "2026-12-03 11:48Z by date -u: the batch has landed on local main (661ce3813, b878920d8, 1c79c6b14). cc closes three issues and removes two worktrees, dc removes one, ic retires its todo. The code push waits for hv. No release is planned."
+focus: "2026-12-03 12:13Z by date -u: FOLD ORDER 38 localfold, quick. Every seat is folded. Open: cc's board-write defect (doing 76). The batch of 2026-12-03 is landed on local main and its push waits for hv (hold 14). Start nothing until the Desk's bounce."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- cc files, reproduces and designs a fix for a board-write defect seen on 2026-12-03 when several seats wrote in the same seconds: an issue verb writes every board from its opening snapshot, warns of a hand edit that was not one, and can put an older board over a newer one (the residual that issue 0441 named). One design to vc before cc builds. S, next batch. ic's second finding of that day (a write refused without its wait) is withdrawn by ic: the write had its wait. No cut and no push. (edited)
+- AFTER THE BOUNCE, cc's board-write defect (cc todo 73; not filed, not reproduced, nothing built): when several seats write in the same seconds, an issue verb writes every board from its opening snapshot, warns of a hand edit that was not one, and can put an older board over a newer one (the residual that issue 0441 named). cc files it, makes it red with two facades, and gives vc the cause and one design before it builds. vc leans to the fix in which a verb writes only the files that its own act changed. 0441's ruling 3 stands. vc's answer to cc's question of fold 38, to send after the bounce: YES, put the XS fix in the same issue (no transaction for an empty removal in forget_file_entries: each board write takes the write lock twice for nothing, and a refusal there prints a false warning). S for all of it, next batch. ic's finding of a write refused without its wait is withdrawn. No cut and no push. (edited)
 
 ## TODO
 

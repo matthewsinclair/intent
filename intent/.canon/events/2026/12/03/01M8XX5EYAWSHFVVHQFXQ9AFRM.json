@@ -1,0 +1,16 @@
+{
+  "id": "01M8XX5EYAWSHFVVHQFXQ9AFRM",
+  "ts": "2026-12-03T12:13:16.107Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 76,
+    "text": "AFTER THE BOUNCE, cc's board-write defect (cc todo 73; not filed, not reproduced, nothing built): when several seats write in the same seconds, an issue verb writes every board from its opening snapshot, warns of a hand edit that was not one, and can put an older board over a newer one (the residual that issue 0441 named). cc files it, makes it red with two facades, and gives vc the cause and one design before it builds. vc leans to the fix in which a verb writes only the files that its own act changed. 0441's ruling 3 stands. vc's answer to cc's question of fold 38, to send after the bounce: YES, put the XS fix in the same issue (no transaction for an empty removal in forget_file_entries: each board write takes the write lock twice for nothing, and a refusal there prints a false warning). S for all of it, next batch. ic's finding of a write refused without its wait is withdrawn. No cut and no push."
+  }
+}
