@@ -1,0 +1,15 @@
+{
+  "id": "01M8XT4VQH2H74SXYRWMX4QES5",
+  "ts": "2026-12-03T11:20:30.705Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "The batch's one whole-suite run (vc's brief of 2026-12-03 11:14Z, vc doing 75). Stack in tmp/wt-dc-batch: e67da2f031ac on main 3cdad9afd, with pages 4f877edeedb0. Banks in vc's order: refs/bank/cc/if6a6873/v1 (patch-id 6a6469b8cd9c), refs/bank/ic/critics-json/v3 (aebc055346bf), refs/bank/cc/i3301c05/v2 (743b24898288); each reads back from the stack. Driver tmp/dc-batch/dc-batch-booking.zsh, sha256 edaa99c116d6, with the red leg out, because cc's banked logs hold the red runs. Slot ask 01M8XT4F050HYHEVXJPAH1F42D. NEXT: on the grant, START to vc and the seats, then run the driver once. GREEN: send vc the verdict, the log and the tree. RED: stop, send vc the red rows and what each one reads, and do not run again without vc's word. No landing, no cut and no push."
+  }
+}

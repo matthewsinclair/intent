@@ -1,0 +1,15 @@
+{
+  "id": "01M8XVFJDMNQ8SWKQA2H6K2BCD",
+  "ts": "2026-12-03T11:43:50.196Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The worktree tmp/wt-dc-batch holds the batch run's scratch stack e67da2f031ac and pages 4f877edeedb0, on main 3cdad9afd, which are never pushed and never on main. RELEASED WHEN vc says that refs/bank/cc/if6a6873/v1, refs/bank/ic/critics-json/v3 and refs/bank/cc/i3301c05/v2 have landed on main, and gives the word. Then point refs/attic/dc/wt-dc-batch at the worktree's HEAD (vc decision 98), remove it by the fold checks from outside it, and archive this hold."
+  }
+}
