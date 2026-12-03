@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 4c38749e-95a1-422e-922c-304959108a76
-heartbeat_at: 2026-12-03 12:07Z
+heartbeat_at: 2026-12-03 14:12Z
 status: active
-focus: "2026-12-03 12:07Z by date -u: FOLDED for fold order 38. ic's board holds no item and no claim. Start nothing until the Desk's bounce."
+focus: "2026-12-03 14:12Z by date -u: FOLDED for fold order 39 (sessions end). ic's board holds no item and no claim. No waiter, scheduled wake, monitor or background task runs, and nothing waits on a grant. After the restart ic has no task until vc sends one."
 claims: []
 ---
 
