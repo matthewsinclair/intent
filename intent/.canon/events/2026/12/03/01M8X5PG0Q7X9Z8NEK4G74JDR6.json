@@ -1,0 +1,15 @@
+{
+  "id": "01M8X5PG0Q7X9Z8NEK4G74JDR6",
+  "ts": "2026-12-03T05:23:08.453Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "If9db91586ebfe4fb"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "CI starts on a release tag and by dispatch only, for devbin 0.1.39"
+  }
+}

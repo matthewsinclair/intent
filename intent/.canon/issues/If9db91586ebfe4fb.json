@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "If9db91586ebfe4fb",
+  "origin": "01M8X5PG0Q7X9Z8NEK4G74JDR6",
+  "slug": "ci-starts-on-a-release-tag-and-by-dispatch-only",
+  "title": "CI starts on a release tag and by dispatch only, for devbin 0.1.39",
+  "status": "closed",
+  "severity": "medium",
+  "created": "2026-12-03",
+  "closed": "2026-12-03",
+  "reporter": "Matthew Sinclair",
+  "body": "Intent's CI moves to the estate's one shape, on hv's word relayed by the Desk at 05:20:34Z on 2026-12-03 (vc decision 141).\n\n## What changes\n\n- `tests.yml`, the workflow that `release.ci.workflow` names, starts on a push of a `v*` tag and on `workflow_dispatch` with a boolean `macos` input. Its tag filter is `release.tag` with `{version}` as `*`.\n- A push to `main` or to `candidate/**`, and a pull request, start no run of `tests.yml`. Its `paths-ignore` lists go with those triggers.\n- The macOS job runs only on a dispatch that asks for it.\n- `rust.yml` keeps `workflow_call` and `workflow_dispatch` only.\n- `linux-release.yml` and `pr-checks.yml` do not change.\n- The words that describe the old triggers change with them: `.github/workflows/README.md`, `intent/docs/releasing.md`, the comment in `bin/.devbin/config.yaml`, and the comments in `tests.yml` and `rust.yml`.\n- The four AT-04.1 rows in `tests/unit/release_candidate_trigger.bats` test the new design. ST0091's AC-04.1 and AT-04.1 stay true forward, with no rewrite of what ST0091 delivered.\n\n## Why\n\ndevbin 0.1.39 starts a cut's candidate run by dispatch where `ci-state --fires` answers `dispatch`. The estate takes one CI shape.\n\n## Depends on\n\ndevbin-vc's fleet sweep commit, which brings devbin 0.1.39 into Intent's main. devbin 0.1.37 has no `dispatch` answer, so with the new triggers its pre-flight would refuse a cut.\n\n## Who\n\ndc builds and banks the change. vc judges it and lands it.\n\nResolution: Landed on main by vc as e347fec6f (bank refs/bank/dc/if9db915/v2, patch-id 9d0af03d6bc6) and pushed by hv; ST0091's AT-04.1 note is 6e6651794. CI on main at e347fec6f, started by bin/devbin ci with no macos input (run 47054285599, 2026-12-03 06:59Z to 07:09Z by date -u), concluded success: Test on Ubuntu, Shell Script Analysis, Rust (ubuntu-latest) and Test Summary succeeded, and Test on macOS and Linux release were skipped, as they are when no run asks for macOS and no candidate is built."
+}
