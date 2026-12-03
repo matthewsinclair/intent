@@ -1,0 +1,15 @@
+{
+  "id": "01M8XZ9B3HWECDCRVBGACHMWY8",
+  "ts": "2026-12-03T12:50:20.401Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I6a03b0f (2026-12-03 12:50Z by date -u): an entity verb writes boards and views its own act did not change. vc's GO of 12:24Z, step 2 open since the push. FILED at 962852ea4 (medium, size S; the XS part, an empty forget_file_entries, is in it). SENT to vc at 12:50Z: the cause and ONE design, with a question on its points 2 and 3. DESIGN: an entity verb writes the changed records' canon, every view they own, each index view its act changed (rendered from the store's threads after the commit), project.json as today and its events; no board, no declaration, no other record's view, no lock (0441's ruling 3). The overwrite check excuses a view whose bytes are the store's own last render on record (0630's row). NEXT: the red, five tests by name, slot asked; then build ONLY on vc's answer and the red; one light slot of proof; bank; hand to vc. No cut, no push. WORKTREE: scratch wt-cc-boards at dced39404, tests only. BANKS: refs/bank/cc/i6a03b0f/red-tests-2.diff (patch-id 0becc31e) and cc-i6a03b0f-red-2.sh. RE-POINT in the build: two arms of a_write_names_the_view_it_rewrote.rs, one of a_multi_line_board_item_stays_one_item.rs. Asked vc beside it: whether to file the prose index's same shape (doc_sections replaced from the opening snapshot), low."
+  }
+}
