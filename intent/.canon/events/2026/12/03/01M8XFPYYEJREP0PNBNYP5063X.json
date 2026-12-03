@@ -1,0 +1,15 @@
+{
+  "id": "01M8XFPYYEJREP0PNBNYP5063X",
+  "ts": "2026-12-03T08:18:09.500Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "If6a6873b03c67f72"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "Doctor and the sync report call a file edited when only the index's stat data is stale"
+  }
+}
