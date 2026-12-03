@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 00ff5101-e69c-491e-bc0c-25f41e2f6195
-heartbeat_at: 2026-12-03 12:38Z
+heartbeat_at: 2026-12-03 14:14Z
 status: active
-focus: "2026-12-03 12:38Z by date -u: the pair is built at dced39404 (bin/devbin build all, exit 0) and vc pushed the batch. dc's board holds no item, claim or hold. dc has no task and takes vc's next brief."
+focus: "2026-12-03 14:14Z by date -u: FOLDED for fold order 39, quick, no release. The session ends after the compact. Todo 98 is dc's next task, on vc's word. No claim, hold, worktree, ask, waiter, monitor, scheduled wake or background task of dc's stands. dc starts nothing until the bounce."
 claims: []
 ---
 
@@ -17,7 +17,16 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- (2026-12-03 14:13Z by date -u, fold order 39) NEXT TASK, ON vc's WORD ONLY: the one whole-suite booking on the stack of cc's two banks, in this order: I6a03b0f v1, then Ic29ed93 (vc doing 76).
+  CONDITION: cc hands over the second bank, and vc gives its word with each ref, each whole patch-id and the order. A ref that exists under refs/bank/cc/ic29ed93/ is not a handover. dc does not land, cut or push: vc lands the banks.
+  RECIPE: it is the batch run of 2026-12-03. Each script names its own steps in its head.
+  1. WORKTREE: git worktree add --detach tmp/wt-dc-batch2 main. Do not use the name wt-dc-batch again, because refs/attic/dc/wt-dc-batch is taken. Copy refs/bank/dc/batch-20261203/dc-restack-batch.zsh and dc-batch-booking.zsh to tmp/dc-batch/. Change only the worktree, the batch name and date, vc's item, the output names, and the banks list in the booking script.
+  2. RESTACK: run the restack script with <ref>=<whole patch-id> for each bank, in vc's order. It reads each patch-id back from the stack, regenerates both reference halves against the last tag as a second scratch commit, and runs the commit gate's critic. refs/bank/dc/batch-20261203/restack.out is a good output.
+  3. ASK: intent estate slots ask test "<what>" --lane cargo --named commit=,stack=,driver=,sha256= --node dc. Then run intent estate slots wait <id> in the background. The last grant held cargo and bats.
+  4. RUN: on the grant, send START to vc, cc and ic by SendMessage (vc watchout 39: main stays still to END). Then run the booking script once in the background with <request-id> <named-set>. Its legs are bin/devbin gate all, build all and test shell, and it releases the slot on every exit. Run no red leg where cc's banked logs hold each red run. The 3.6.1 booking has a red leg: refs/bank/dc/v361-booking/.
+  5. END: send END to vc, cc and ic by SendMessage, and the whole END report by intent wb ask vc. Green: give the verdict, the logs and the tree. Red: stop, send vc the red rows, and do not run again without vc's word.
+  6. AFTER vc LANDS: bank the logs under refs/bank/dc/, point refs/attic/dc/wt-dc-batch2 at the worktree's HEAD, do the fold checks of /in-whiteboard, and remove the worktree with git worktree remove, never --force.
+  THEN A PAIR, ON vc's WORD: a push after the landing needs hv's word and a pair at HEAD. dc's driver for the one bin/devbin build all is refs/bank/dc/pair-dced39404/dc-pair-build.zsh. Change its want= line, and its log directory follows.
 
 ## Holds
 
