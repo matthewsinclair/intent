@@ -1,0 +1,16 @@
+{
+  "id": "01M8XSXGM0WZEA3W3GQ53RAASB",
+  "ts": "2026-12-03T11:16:29.952Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 50,
+    "text": "I3301c05's and Ib2cecb7's landing. RELEASED WHEN vc says that refs/bank/cc/i3301c05/v2 (base 76a1c511b, patch-id 743b24898288) has landed on main. v1 was handed over on 2026-12-03 11:12Z with its proof green (light slot 01M8XS6G6D3J27HPSCRB54SXPR). v2 differs from it in two lines that vc asked for at 11:14Z: the hook's comment cites no issue, and pre-commit-hook.md:175 says what the gate does for author and content. dc does the batch's whole-suite run. Until the landing keep the worktree tmp/wt-cc-i3301c05 and its build. Then, on vc's word: close I3301c05 and Ib2cecb7, unclaim ISSUE:I3301c0580d16de16 and ISSUE:Ib2cecb72e103066d, point refs/attic/cc/wt-cc-i3301c05 at the worktree's HEAD (vc decision 98), and remove the worktree by the fold checks, from outside it. No cut and no push."
+  }
+}

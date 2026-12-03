@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c44d9c2a-1434-40d3-adb1-9beedd62f801
-heartbeat_at: 2026-12-03 11:12Z
+heartbeat_at: 2026-12-03 11:16Z
 status: active
-focus: "2026-12-03: I3301c05 and Ib2cecb7 are banked at refs/bank/cc/i3301c05/v1 (patch-id f4e692ded767) with the proof green, and If6a6873 at refs/bank/cc/if6a6873/v1. Both wait for vc's landing. cc is free for work."
+focus: "2026-12-03: I3301c05 and Ib2cecb7 are banked at refs/bank/cc/i3301c05/v2 (patch-id 743b24898288), and If6a6873 at refs/bank/cc/if6a6873/v1. Both wait for the batch's whole-suite run (dc) and vc's landing. cc is free for work."
 claims: [ISSUE:If6a6873b03c67f72, ISSUE:I3301c0580d16de16, ISSUE:Ib2cecb72e103066d]
 ---
 
@@ -22,7 +22,7 @@ _(none)_
 ## Holds
 
 - If6a6873's landing. RELEASED WHEN vc says that refs/bank/cc/if6a6873/v1 (base 6e40022fb, patch-id 6a6469b8cd9c) has landed on main with the next batch's whole-suite run (vc's message of 2026-12-03 08:41Z). Until then keep the worktree tmp/wt-cc-if6a6873 and its build. Then, on vc's word: close If6a6873, unclaim ISSUE:If6a6873b03c67f72, point refs/attic/cc/wt-cc-if6a6873 at the worktree's HEAD (vc decision 98), and remove the worktree by the fold checks, from outside it. No cut and no push.
-- I3301c05's and Ib2cecb7's landing. RELEASED WHEN vc says that refs/bank/cc/i3301c05/v1 (base 76a1c511b, patch-id f4e692ded767) has landed on main. It was handed over on 2026-12-03 11:12Z with its proof green (light slot 01M8XS6G6D3J27HPSCRB54SXPR). Until then keep the worktree tmp/wt-cc-i3301c05 and its build. Then, on vc's word: close I3301c05 and Ib2cecb7, unclaim ISSUE:I3301c0580d16de16 and ISSUE:Ib2cecb72e103066d, point refs/attic/cc/wt-cc-i3301c05 at the worktree's HEAD (vc decision 98), and remove the worktree by the fold checks, from outside it. vc may also ask for pre-commit-hook.md's stale sentence (Language detection: a prose discipline 'returns a clean no-op here', false since Ic5f63aa). No cut and no push.
+- I3301c05's and Ib2cecb7's landing. RELEASED WHEN vc says that refs/bank/cc/i3301c05/v2 (base 76a1c511b, patch-id 743b24898288) has landed on main. v1 was handed over on 2026-12-03 11:12Z with its proof green (light slot 01M8XS6G6D3J27HPSCRB54SXPR). v2 differs from it in two lines that vc asked for at 11:14Z: the hook's comment cites no issue, and pre-commit-hook.md:175 says what the gate does for author and content. dc does the batch's whole-suite run. Until the landing keep the worktree tmp/wt-cc-i3301c05 and its build. Then, on vc's word: close I3301c05 and Ib2cecb7, unclaim ISSUE:I3301c0580d16de16 and ISSUE:Ib2cecb72e103066d, point refs/attic/cc/wt-cc-i3301c05 at the worktree's HEAD (vc decision 98), and remove the worktree by the fold checks, from outside it. No cut and no push. (edited)
 
 ## Watch-outs
 

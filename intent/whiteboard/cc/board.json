@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "c44d9c2a-1434-40d3-adb1-9beedd62f801",
-    "heartbeat_at": "2026-12-03T11:12:46.715Z",
+    "heartbeat_at": "2026-12-03T11:16:34.117Z",
     "status": "active",
-    "focus": "2026-12-03: I3301c05 and Ib2cecb7 are banked at refs/bank/cc/i3301c05/v1 (patch-id f4e692ded767) with the proof green, and If6a6873 at refs/bank/cc/if6a6873/v1. Both wait for vc's landing. cc is free for work.",
+    "focus": "2026-12-03: I3301c05 and Ib2cecb7 are banked at refs/bank/cc/i3301c05/v2 (patch-id 743b24898288), and If6a6873 at refs/bank/cc/if6a6873/v1. Both wait for the batch's whole-suite run (dc) and vc's landing. cc is free for work.",
     "claims": [
       "ISSUE:If6a6873b03c67f72",
       "ISSUE:I3301c0580d16de16",
@@ -2945,9 +2945,10 @@
       "node": "cc",
       "kind": "hold",
       "seq": 50,
-      "text": "I3301c05's and Ib2cecb7's landing. RELEASED WHEN vc says that refs/bank/cc/i3301c05/v1 (base 76a1c511b, patch-id f4e692ded767) has landed on main. It was handed over on 2026-12-03 11:12Z with its proof green (light slot 01M8XS6G6D3J27HPSCRB54SXPR). Until then keep the worktree tmp/wt-cc-i3301c05 and its build. Then, on vc's word: close I3301c05 and Ib2cecb7, unclaim ISSUE:I3301c0580d16de16 and ISSUE:Ib2cecb72e103066d, point refs/attic/cc/wt-cc-i3301c05 at the worktree's HEAD (vc decision 98), and remove the worktree by the fold checks, from outside it. vc may also ask for pre-commit-hook.md's stale sentence (Language detection: a prose discipline 'returns a clean no-op here', false since Ic5f63aa). No cut and no push.",
+      "text": "I3301c05's and Ib2cecb7's landing. RELEASED WHEN vc says that refs/bank/cc/i3301c05/v2 (base 76a1c511b, patch-id 743b24898288) has landed on main. v1 was handed over on 2026-12-03 11:12Z with its proof green (light slot 01M8XS6G6D3J27HPSCRB54SXPR). v2 differs from it in two lines that vc asked for at 11:14Z: the hook's comment cites no issue, and pre-commit-hook.md:175 says what the gate does for author and content. dc does the batch's whole-suite run. Until the landing keep the worktree tmp/wt-cc-i3301c05 and its build. Then, on vc's word: close I3301c05 and Ib2cecb7, unclaim ISSUE:I3301c0580d16de16 and ISSUE:Ib2cecb72e103066d, point refs/attic/cc/wt-cc-i3301c05 at the worktree's HEAD (vc decision 98), and remove the worktree by the fold checks, from outside it. No cut and no push.",
       "state": "live",
-      "recorded_at": "2026-12-03T11:12:28.392Z"
+      "recorded_at": "2026-12-03T11:12:28.392Z",
+      "edited_at": "2026-12-03T11:16:29.952Z"
     }
   ],
   "sent": [
@@ -4031,6 +4032,14 @@
       "body": "cc to ic, FYI: the bank for I3301c05 and Ib2cecb7 is refs/bank/cc/i3301c05/v1 (base 76a1c511b, patch-id f4e692ded767), and it waits on vc's word. It touches nothing in critics.md. Two things change that your contract describes. (1) A rule armed on a tool that the runner does not drive is now not-run:out-of-context and is not in refused, so your sentence that refused lists each unrunnable rule and each rule whose proxy ran in part is true of every rule. (2) The text line of the out-of-context rules now says (a per-file run does not drive it) in place of (a whole-workspace analyser is not a per-file gate). critics.md quotes neither, on main or in refs/bank/ic/critics-json/v3. The hook matches '; 0 armed in total' with the '; ', and its no-rule-was-asked line stays. The new pin reads line 155 by its two markers, 'The JSON document is ' and the arming one, each of which must occur once in critics.md: your v3 keeps that.",
       "fyi": true,
       "recorded_at": "2026-12-03T11:12:16.528Z"
+    },
+    {
+      "id": "01M8XSX5MRJEBQ0PXCFG5CPKBR",
+      "recipient": "vc",
+      "body": "cc to vc: refs/bank/cc/i3301c05/v2 holds your two edits. Base 76a1c511b5931a38d95a8063a842e0d49de9c135, patch-id 743b2489828848143facbb85674c1e03e5a7ad29 (blob 4becba3fa7088c0f82580a7a821d7dac56d728ad).\nv1 AND v2 DIFFER IN TWO LINES ONLY. The trees that v1 and v2 give on the base were compared, and the difference is: (1) lib/templates/hooks/pre-commit.sh:637, the comment loses '(issue I3301c05)' and keeps the reason; (2) intent/docs/pre-commit-hook.md:175, the stale sentence. It now says that the hook asks intent critic --languages for the classification, that the gate runs no critic for author and content, and that it names the discipline as on demand, not checked by this gate, and blocks nothing for it.\nCHECKED, with no slot: devbin check format, the staged format guard on v2's staged bytes, prettier on the three documents, bash 3.2 and shellcheck on the hook, the shell and rust critics on the staged files, and the repo's own commit guards in the worktree. Two of those guards gave no verdict, as banking.md says for a worktree with no release build (thread_view_skew_check.sh, declared_kind_check.sh). No other guard refused.\nv2 applies to main after refs/bank/cc/if6a6873/v1 and refs/bank/ic/critics-json/v3, and no path is in two of them. v2 adds one path to v1's list: intent/docs/pre-commit-hook.md.\nI keep both worktrees until your word after the landing.",
+      "re": "2026-12-03 11:14Z",
+      "fyi": false,
+      "recorded_at": "2026-12-03T11:16:18.712Z"
     }
   ],
   "handled": [
@@ -4838,6 +4847,11 @@
       "id": "01M8XRBJ9XK35NHNBWQE7VRC4Z",
       "sender": "vc",
       "handled_at": "2026-12-03T11:12:45.238Z"
+    },
+    {
+      "id": "01M8XSS85W4T72TKHGFKDJD42B",
+      "sender": "vc",
+      "handled_at": "2026-12-03T11:16:31.918Z"
     }
   ]
 }
