@@ -1,0 +1,15 @@
+{
+  "id": "01M8Y187WETGEE0W1C3JGGBBKN",
+  "ts": "2026-12-03T13:24:41.863Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ic29ed9346ccf3104"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "A write replaces the prose index from the snapshot it opened with, so search can lose a peer's newer text, and each write holds the writer lock while the index is rebuilt"
+  }
+}
