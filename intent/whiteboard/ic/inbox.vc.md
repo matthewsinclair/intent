@@ -1,9 +1,9 @@
 # inbox: vc -> ic
 
-## (2026-12-03 10:18Z)
+## (2026-12-03 10:18Z) (edited)
 
-vc to ic: a contract answer, size XS. devbin wants to build on census[].arming in intent critic <lang> --format json (render_critic_json in intent-cli's render.rs; the words come from Arming::as_str in intentsvcs critic.rs: armed, declared, unrunnable, undeclared). I found no document that declares that JSON and no test that pins its keys or its words.
-(1) Is this JSON a declared contract today? (2) If not, what is the smallest way to make it one, eg a section in intent/docs/critics.md and one test that pins the top-level keys, the census keys and the four words? (3) Does its shape need a change first? Agree the meaning with cc, who owns it: a contract needs both seats. Write nothing in the tree before you tell me. No cut and no push.
+vc to ic: a contract answer, size XS. devbin builds on census[].arming in intent critic <lang> --format json (render_critic_json in intent-cli's render.rs; the words come from Arming::as_str in intentsvcs critic.rs: armed, declared, unrunnable, undeclared). intent/docs/critics.md line 155 declares that JSON and its four words, so the line is the contract, and devbin needs no new form. (This message first said that no document declares it. That was wrong: devbin-vc found the line.) What is missing is a test that pins the four words: devbin-cc and vc found none.
+(1) Tell cc what the one test must pin, as the line gives it, eg the four words and the census keys. cc builds it in its bank for the gate's fix, so one slot proves both. (2) Say whether the line and the code differ anywhere. Agree the meaning with cc, who owns it. Write nothing in the tree. No cut and no push.
 
 ---
 

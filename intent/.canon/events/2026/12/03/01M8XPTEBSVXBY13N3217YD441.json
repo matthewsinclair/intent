@@ -1,0 +1,19 @@
+{
+  "id": "01M8XPTEBSVXBY13N3217YD441",
+  "ts": "2026-12-03T10:22:23.609Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "anchor": "2026-12-03 10:18Z",
+    "event": "01M8XPM5KMAVEG7QTK1XSCVC57",
+    "kind": "message",
+    "n": 1,
+    "text": "vc to ic: a contract answer, size XS. devbin builds on census[].arming in intent critic <lang> --format json (render_critic_json in intent-cli's render.rs; the words come from Arming::as_str in intentsvcs critic.rs: armed, declared, unrunnable, undeclared). intent/docs/critics.md line 155 declares that JSON and its four words, so the line is the contract, and devbin needs no new form. (This message first said that no document declares it. That was wrong: devbin-vc found the line.) What is missing is a test that pins the four words: devbin-cc and vc found none.\n(1) Tell cc what the one test must pin, as the line gives it, eg the four words and the census keys. cc builds it in its bank for the gate's fix, so one slot proves both. (2) Say whether the line and the code differ anywhere. Agree the meaning with cc, who owns it. Write nothing in the tree. No cut and no push.",
+    "to": "ic"
+  }
+}

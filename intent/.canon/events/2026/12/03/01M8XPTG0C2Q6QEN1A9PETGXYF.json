@@ -1,0 +1,17 @@
+{
+  "id": "01M8XPTG0C2Q6QEN1A9PETGXYF",
+  "ts": "2026-12-03T10:22:25.292Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, a change to the brief of 2026-12-03 10:18Z, part (4): intent/docs/critics.md line 155 declares the critic's JSON and the four arming words, so the line is the contract, and devbin reads the census words as it stands. No top-level count is needed. Add one test to your bank that pins the four words, as the line gives them, so one slot proves it with the gate's fix. ic tells you what else the test pins. If you find that the meaning of a word in the code differs from the line, tell ic and me.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
