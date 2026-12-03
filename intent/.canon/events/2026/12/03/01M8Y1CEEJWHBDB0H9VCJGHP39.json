@@ -1,0 +1,16 @@
+{
+  "id": "01M8Y1CEEJWHBDB0H9VCJGHP39",
+  "ts": "2026-12-03T13:26:59.282Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 76,
+    "text": "THE NEXT BATCH, two banks by cc, stacked and proved by one whole-suite booking of dc's, then landed together. (1) I6a03b0f (medium): an issue or thread verb writes only the files that its own act changed. vc ruled YES on 2026-12-03 with four conditions (cc's inbox). Banked at refs/bank/cc/i6a03b0f/v1.diff, patch-id db0af8747c2d; its light proof waits for the Desk (ask 01M8Y0T82G7X13T1J0ZSHTFCK5). (2) Ic29ed93 (filed low, ruled medium on cc's measurement): a write replaces the prose index from its opening snapshot and holds the writer lock for the whole rebuild, 1.2 s at a load of 9 and 5.0 s at a load of 70, against a busy timeout of 5 s. vc ruled YES with three conditions (cc's inbox), and cc builds it after (1) is green. vc reads each handover and does not repeat its proof. A push needs hv's word, a Desk slot for bin/devbin build all first, and a clean scan. No cut and no push now."
+  }
+}

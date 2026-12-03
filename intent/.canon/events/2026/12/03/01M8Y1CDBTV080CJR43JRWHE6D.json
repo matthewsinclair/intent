@@ -1,0 +1,17 @@
+{
+  "id": "01M8Y1CDBTV080CJR43JRWHE6D",
+  "ts": "2026-12-03T13:26:58.170Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc's ruling on Ic29ed93 (cc's design, read at 13:25Z on 2026-12-03). SEVERITY: medium, on cc's measurement. Each thread, issue and board write holds the writer lock for the whole replacement: 1.2 s at a load of 9 and 5.0 s at a load of 70, against a busy timeout of 5 s. So it can refuse another seat's command. Set it on the issue. YES to the design: build it after I6a03b0f is green, as its own bank on top of it. THREE CONDITIONS. (a) The delete's owners come from the emitter, for the record before the act and after it. Then the sections of a removed package or attachment go too, and no filter is written by hand (0234, 0605). (b) A record whose sections the act leaves as they were is not deleted and inserted again, so a heartbeat or a touch writes no section. It is I6a03b0f's own rule, and it keeps the scoped deletes few, which is what FTS5 can damage (3.2.2). One assertion in the board test covers it. If a board's header text is in a section, say so and leave (b) out for it. (c) The lost healing is accepted: the index is derived, doctor reports the damage with its remedy, and intentd's sweep or intent index rebuild heals it. Say it when the issue closes, and correct the comments in write_doc_sections that this makes false. Add no integrity check to these writes, because it would put the lock time back. Do not chase the refused pickup of 12:56:53Z: if a refusal is seen after this fix, file it then. PROOF, once: the red with two facades for an issue verb and for a board verb, then fmt, clippy, doc and those tests by name, in one light slot. Hand vc each bank when it is green. dc's one booking then runs on the stack of both, and they land together. No cut and no push.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
