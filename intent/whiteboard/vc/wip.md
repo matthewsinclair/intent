@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: f5e96520-14d2-42a6-82ba-78ad2cab7b01
-heartbeat_at: 2026-12-03 11:14Z
+heartbeat_at: 2026-12-03 11:48Z
 status: active
-focus: "2026-12-03 11:14Z by date -u: cc banks v2 of I3301c05 (two edits); dc stacks the three banks and does the one whole-suite run (doing 75, hold 13). ic holds. The batch's code push will need hv's word."
+focus: "2026-12-03 11:48Z by date -u: the batch has landed on local main (661ce3813, b878920d8, 1c79c6b14). cc closes three issues and removes two worktrees, dc removes one, ic retires its todo. The code push waits for hv. No release is planned."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- I3301c05 (low, devbin-vc's finding) and Ib2cecb7 (low, critic.rs:1523): the batch. vc ruled the design: at exit 0 the hook reads the critic's own line (0 armed in total) and names the language apart; --languages and every exit code stay. cc's v1 is read and its proof accepted (slot 01M8XS6G6D3J27HPSCRB54SXPR); cc banks v2 without the issue id in the hook's comment (no_pm_state_in_output.rs refuses it) and with one doc sentence. ic's refs/bank/ic/critics-json/v3 is accepted (patch-id aebc055346bfdb9f082ed51cd8b77b9a84aa27cd). dc stacks both with If6a6873 (hold 13) and does the one whole-suite run. Green: tell the Desk that the shipped hook changes for every Intent project (watchout 37), land the three banks, and then cc closes the issues and removes both worktrees. Pushing code needs hv's word. No cut. (edited)
+_(none)_
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- If6a6873's fix waits to land: refs/bank/cc/if6a6873/v1, base 6e40022fb, patch-id 6a6469b8cd9c425197cb6e81cd91854684d2d8f1, read and accepted by vc on cc's proof of slot 01M8XGRQT3CKRPZHG6AAPVNBWC. It is released when the next batch's whole-suite run is green with this bank applied, or when hv asks for it to land alone. Land: git apply, then git add the four paths (doctor_judges_a_half_by_its_bytes.rs is new) and git commit --only, with the patch-id equal to the bank's. Then cc closes If6a6873 and removes tmp/wt-cc-if6a6873. No cut and no push (vc decision 145).
+- Push Intent's batch, landed on local main on 2026-12-03 and read back against its banks: If6a6873 at 661ce3813, the critic contract at b878920d8, I3301c05 and Ib2cecb7 at 1c79c6b14 (dc's green run: slot 01M8XT4F050HYHEVXJPAH1F42D). It holds code, so it waits for hv's word (hv decisions 139 and 146 cover record paths only). Scan first, then local and upstream. No release is planned. Laksa gets If6a6873's fix with the next release. Watch for a report of a gate fault from an Intent project: the hook is live on rhadamanth since the landing.
 
 ## Watch-outs
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M8XVR9PZNXTYN4KZW18QX81N",
+  "ts": "2026-12-03T11:48:36.191Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Push Intent's batch, landed on local main on 2026-12-03 and read back against its banks: If6a6873 at 661ce3813, the critic contract at b878920d8, I3301c05 and Ib2cecb7 at 1c79c6b14 (dc's green run: slot 01M8XT4F050HYHEVXJPAH1F42D). It holds code, so it waits for hv's word (hv decisions 139 and 146 cover record paths only). Scan first, then local and upstream. No release is planned. Laksa gets If6a6873's fix with the next release. Watch for a report of a gate fault from an Intent project: the hook is live on rhadamanth since the landing."
+  }
+}
