@@ -1,0 +1,15 @@
+{
+  "id": "01M8XCA339ETWYTQQF3D2W2FRD",
+  "ts": "2026-12-03T07:18:42.025Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Push main's record-only commits to local and upstream: upstream/main read 6e6651794 on 2026-12-03 (git ls-remote). vc may push board-only paths (intent/whiteboard, intent/.canon, intent/st) after a scan (decision 139). 00febf88b (close of If9db915) also holds intent/issues/, which that decision does not name, so ask hv for its word. This session's permission check refuses git push, so hv may type it."
+  }
+}
