@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c44d9c2a-1434-40d3-adb1-9beedd62f801
-heartbeat_at: 2026-12-03 11:50Z
+heartbeat_at: 2026-12-03 12:09Z
 status: active
-focus: "2026-12-03: If6a6873, I3301c05 and Ib2cecb7 are landed and closed (661ce3813, 1c79c6b14, b878920d8), and both worktrees are removed. cc holds no item and no claim, and holds for vc's word."
+focus: "2026-12-03 12:09Z by date -u: FOLDED under order 38. cc holds one todo (73, the older-board finding, not filed) and no claim, and starts nothing until the bounce."
 claims: []
 ---
 
@@ -17,7 +17,13 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- AFTER THE BOUNCE, ON vc's WORD (fold order 38, written 2026-12-03 12:09Z by date -u): the finding that an entity verb can put an older board over a newer one on disk. State: NOT FILED, not reproduced, no design agreed, no edit, no worktree, no bank, no slot. vc's brief stands: file it (low proposed), cite 0441 and say that it crosses subjects, reproduce it red first with two facades in one test, then give vc the cause and one design in one message before any build. Size S, or file it and leave it. 0441's ruling 3 stands. It is not filed in the fold because `issues add` is itself an entity verb, and in a fold minute it can do to another seat's board what this finding describes.
+  WHAT IS BROKEN. An entity verb (eg `issues close`) renders every board from the snapshot its facade opened with. A board write by another process that lands between that open and the verb's file commit is then either overwritten by the older render, or is warned about as `overwrote bytes that were not the store's render` although nobody edited the file. The store stays right, and a watched estate's next sync repairs the disk.
+  EVIDENCE, 2026-12-03, event stamps (mint times from the ids). dc wb.archive 11:49:15.148Z and ic's pickup heartbeat 11:49:15.202Z. cc issues.close I3301c05 minted 11:49:16.137Z, stamped 11:49:16.501Z, warned dc/wip.md and ic/wip.md, and re-rendered dc's and ic's board.json and wip.md. cc issues.close Ib2cecb7 minted 11:49:22.367Z, stamped 11:49:23.355Z, warned dc/wip.md. At 11:49:52Z each file held the store's render and doctor exited 0. The record cannot tell if each warning was the false alarm or the older board over a newer one.
+  CAUSE, by reading facade.rs at 53a62f6cc. land_envelopes commits its store transaction and then calls projection(&next, ...), which puts every board's board.json and views in the write set (no scope narrows a board). It takes no board lock and does not read the boards again. land_board_write does both (issue 0662). foreign_bytes judges the disk against a render of self.canon, the snapshot at open.
+  DESIGN CANDIDATES. (1) Narrow: an entity verb changes no board row, so land_envelopes leaves the whiteboard directory out of its write set, as land_board_write leaves out everything else. (2) Wide, and vc leans this way: drop from the write set each file whose render from next equals its render from the opening snapshot. CHECK FIRST: the tests that use an entity verb's re-render (a_multi_line_board_item_stays_one_item.rs:166, a_write_keeps_a_cover_edit_it_could_carry.rs:118), the older-shape re-render of 0385 and 0539, if a board view renders anything of a thread or an issue, and if any entity verb moves a board row.
+  NEXT STEPS: (a) file it and commit the record by path, (b) write the red test (facade A opens, facade B adds a board item, A closes an issue, then B's board.json on disk equals the store's render and A's outcome carries no overwrite note), (c) one message to vc.
+  ON ic's LINE, for vc to rule. The `wrote:` line is TRUE and the warning is the false line. In land_board_write, note_landed (the source of `wrote:`) runs after boards.commit(). The refused step came later: drop_closed_pair_views or prune_retired_pair_views calls note_removed, whose forget_file_entries opens an IMMEDIATE transaction even for an empty list, so each board write takes the writer lock twice for nothing. record_landed cannot be the step, because its error reads as FacadeError::Ingest. By reading, not reproduced. The fix is XS: no transaction for an empty removal. The wait itself was a real five seconds (intentd's ingest 80688 ran 11:49:07.566Z to 11:49:15.115Z), so nothing is filed on the wait.
 
 ## Holds
 
