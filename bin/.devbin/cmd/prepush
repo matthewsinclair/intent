@@ -20,7 +20,8 @@
 # cuts Intent, and runs Intent's declared gates on kovacs as a leg of the cut
 # (`release.legs`) on the release commit, which is the build and the Linux run
 # those two existed for, at the one moment they decide anything. CI clones
-# fresh on every push to main and every candidate. The failure the clone was
+# fresh on every release tag and on the run a cut starts on its candidate
+# (issue If9db915). The failure the clone was
 # for, a half-committed move of native code that builds in the working tree and
 # not in the repository (2026-08-15), is a failure of the repository, and CI and
 # the cut's legs both build the repository.

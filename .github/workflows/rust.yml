@@ -1,53 +1,28 @@
 name: rust
 
-# AN ALLOW-LIST, DELIBERATELY, AND THE FILE NEXT DOOR ARGUES AGAINST ONE (issue
-# 0508, ruled by hv 2026-09-22). `tests.yml:6-10` makes the case for
-# `paths-ignore` over `paths:` at length, and names `paths:` as "the false-green
-# class this project keeps closing": forget an entry and the workflow stops
-# running while reporting nothing, which is indistinguishable from a workflow
-# that ran and passed. That argument is sound and this file uses the form it
-# argues against, so the two workflows hold opposite positions on one question.
-#
-# IT STAYS, FOR A COST REASON AND A COVERAGE ONE, AND THE COVERAGE ONE IS WHY
-# THE COST REASON IS ALLOWED TO WIN. This is the expensive workflow -- a full
-# Rust build on two platforms -- and converting it to `paths-ignore` would run
-# it on every push including documentation-only ones. That alone would not
-# settle it, because a cost argument never outranks a silent gap. What settles
-# it is that the gap is covered elsewhere: `tests.yml` uses `paths-ignore`, so
-# it runs on everything except `intent/whiteboard/**` and `intent/.canon/**`,
-# and it BUILDS THE PAIR. The one class this allow-list plausibly omits is
-# build tooling outside `native/rust/` -- a change under `bin/.devbin/` that
-# breaks the Rust build -- and such a change reaches `tests.yml`, which builds.
-#
-# SO THE EXPOSURE IS SHAPE RATHER THAN SUBSTANCE, and it is recorded here
-# rather than fixed because the next person to notice the contradiction should
-# find the reasoning instead of re-deriving it. If `tests.yml` ever narrows its
-# own triggers, this reasoning expires with it and the conversion is owed.
+# CALLED BY tests.yml, OR STARTED BY HAND (issue If9db915, on hv's word through
+# the Desk on 2026-12-03; devbin#I811bd27). No push and no pull request starts
+# this workflow, so the path allow-list that issue 0508 kept for those
+# triggers is gone with them.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "native/rust/**"
-      - "schema/**"
-      - "surface/**"
-      - ".github/workflows/rust.yml"
-      # A move of the fleet's Rust moves fmt and clippy, so it runs this.
-      - ".github/actions/fleet-rust/**"
-  pull_request:
-    paths:
-      - "native/rust/**"
-      - "schema/**"
-      - "surface/**"
-      - ".github/workflows/rust.yml"
-      # A move of the fleet's Rust moves fmt and clippy, so it runs this.
-      - ".github/actions/fleet-rust/**"
   # A RELEASE RUNS THIS FROM tests.yml (ST0091 WP-04), whose run on the cut's
   # candidate is the one verdict the cut reads, so this job's verdict is part of
-  # it. Called, it runs whatever the push touched: the caller's trigger decides,
-  # and the path filters above are not read. No tag starts it, since the
-  # candidate carries the release commit before any tag exists.
+  # it. tests.yml also calls this on every run of tests.yml by hand. Called, the
+  # `github` context is the caller's, so `github.event_name` is tests.yml's
+  # event, and this input carries tests.yml's macOS key to the matrix below.
   workflow_call:
+    inputs:
+      macos:
+        description: Run the macOS matrix entry (tests.yml passes its own macOS key)
+        type: boolean
+        default: false
+  # ON DEMAND: a dispatch of this workflow alone, with macos for its macOS entry.
   workflow_dispatch:
+    inputs:
+      macos:
+        description: Run the macOS matrix entry
+        type: boolean
+        default: false
 
 # SUPERSEDED RUNS ARE CANCELLED (hv's ruling of 2026-09-21, devbin#0108: every
 # repository cancels superseded runs on push). This file carried no concurrency
@@ -71,13 +46,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # macOS RUNS ONLY BY HAND. A push to main or a pull request runs Linux
-        # alone (hv, fleet decision 30, restated 2026-09-25). A release's
-        # candidate, which tests.yml calls this for (ST0091 WP-04), runs Linux
-        # alone too (hv decision 97): the cut's local macos leg on rhadamanth is
-        # its macOS proof. Called, the `github` context is the caller's, so a
-        # dispatch of tests.yml reaches this as it is.
-        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["macos-latest", "ubuntu-latest"]' || '["ubuntu-latest"]') }}
+        # macOS RUNS ONLY WHEN A RUN BY HAND ASKS FOR IT: a dispatch whose
+        # macos input is true (hv, fleet decision 30). A release's candidate,
+        # which tests.yml calls this for (ST0091 WP-04), runs Linux alone (hv
+        # decision 97): the cut's local macos leg on rhadamanth is its macOS
+        # proof, and the cut's dispatch sends no input. Called, the event is
+        # tests.yml's, and `inputs.macos` is the key that tests.yml passes.
+        os: ${{ fromJSON((github.event_name == 'workflow_dispatch' && inputs.macos == true) && '["ubuntu-latest","macos-latest"]' || '["ubuntu-latest"]') }}
     runs-on: ${{ matrix.os }}
     # The suite points HOME at fixture directories, and Intent resolves its
     # per-user paths from the XDG_* variables before HOME. GitHub's Linux

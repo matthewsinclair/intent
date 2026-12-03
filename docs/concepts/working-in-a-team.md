@@ -599,31 +599,9 @@ Alice pulls it, and the hook's `took` line names the board it carried:
 
 ## Check the merge in CI
 
-The commit gate runs on the author's machine and judges the author's tree. **The merge the forge makes is a tree nobody's gate judged**, so run `intent doctor` on it in CI. On `pull_request`, `actions/checkout` checks out the merge result. Intent's own repository builds Intent for this job, because it is Intent; this is that job, from `.github/workflows/pr-checks.yml` without its comments:
+The commit gate runs on the author's machine and judges the author's tree. **The merge the forge makes is a tree nobody's gate judged**, so run `intent doctor` on it in CI. On `pull_request`, `actions/checkout` checks out the merge result.
 
-```yaml
-doctor-on-the-merge-result:
-  name: Intent doctor on the merge result
-  runs-on: ubuntu-latest
-  env:
-    XDG_CONFIG_HOME: ""
-    XDG_DATA_HOME: ""
-    XDG_STATE_HOME: ""
-    XDG_RUNTIME_DIR: ""
-
-  steps:
-    - uses: actions/checkout@v7
-    - uses: ./.github/actions/fleet-rust
-    - uses: Swatinem/rust-cache@v2
-      with:
-        workspaces: native/rust
-    - name: Build intent
-      run: cargo build --release --manifest-path native/rust/Cargo.toml -p intent-cli
-    - name: intent doctor
-      run: native/rust/target/release/intent doctor
-```
-
-A project that uses Intent installs the release instead of building it. Intent is published through its Homebrew tap for macOS on Apple silicon and for [Linux](../install.md#linux), and the job below runs on an Apple silicon macOS runner. This job was not driven for this page, because it runs on GitHub, which the drive cannot reach:
+A project that uses Intent installs the release for this job. Intent is published through its Homebrew tap for macOS on Apple silicon and for [Linux](../install.md#linux), and the job below runs on an Apple silicon macOS runner. This job was not driven for this page, because it runs on GitHub, which the drive cannot reach:
 
 ```yaml
 intent-doctor:

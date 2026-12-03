@@ -98,9 +98,8 @@ Each file under `unit/` names its subject in its header comment; read that rathe
 
 Tests run automatically via GitHub Actions on:
 
-- Every push to `main`
-- Every pull request targeting `main`
-- Every push of a release candidate (`candidate/**`), whose run adds `rust.yml`'s job to the Ubuntu leg
-- A run by hand (`workflow_dispatch`), which adds the macOS leg and `rust.yml`'s job
+- Every push of a release tag (`v*`), whose run is the Ubuntu leg alone
+- A release candidate's run, which the cut starts by `workflow_dispatch` on `candidate/vX.Y.Z`, and which adds `rust.yml`'s job and the Linux packages (`linux-release.yml`) to the Ubuntu leg
+- A run by hand (`bin/devbin ci --ref <ref>`, a `workflow_dispatch`), which adds `rust.yml`'s job, and the macOS leg when `--macos` asks for it
 
-A push or pull request whose changed paths all fall under `intent/whiteboard/**` or `intent/.canon/**` does not trigger the suite. A newer push to the same ref cancels the run it supersedes. Each leg builds the release binaries before running `tests/run_tests.sh`. See `.github/workflows/tests.yml` for the CI configuration.
+A push to a branch and a pull request start no run (issue If9db915). A newer run for the same event and ref cancels the run it supersedes. Each leg builds the release binaries before running `tests/run_tests.sh`. See `.github/workflows/tests.yml` for the CI configuration.

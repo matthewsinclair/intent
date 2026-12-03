@@ -87,7 +87,7 @@ teardown_fake_home() {
 # It writes intent/.config/config.json and nothing else. The binary knows a
 # project by that file alone (`intentsvcs::project::Project::open`). A fixture
 # that needs a project's tree makes it with `intent init` under a sandboxed
-# HOME, as pr_thread_ref.bats does.
+# HOME, as gated_id_door.bats does.
 #
 # The config declares INTENT_FIXTURE_VERSION, which tests/run_tests.sh exports
 # from VERSION, or VERSION itself when that is not set, so a direct single-file

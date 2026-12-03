@@ -186,7 +186,7 @@ At a commit, doctor also judges what the commit holds (issue I841398a). It knows
 - Exit `1` prints doctor's findings, then `intent doctor: the estate disagrees with the store -- commit refused.` Each group of findings prints one `remedy:` line, which names what clears them. Regenerating a view discards a hand edit, so copy out anything you meant to keep first.
 - Any other exit prints `intent doctor did not check (exit N) -- estate health is UNENFORCED in this commit.` and lets the commit through. This includes `4`, an estate doctor could not judge, and an older binary without the verb.
 
-There is no flag that skips this arm; `git commit --no-verify` bypasses it along with every other arm. The critic arm and the doctor arm both report before either one refuses, so a commit carrying both kinds of defect shows both. The guards are different: a guard refusal ends the gate at once, so neither the critic nor the doctor arm runs in that attempt, and no `--no-verify` reminder is printed. The merge result of a pull request is checked by the same verb in CI: see `doctor-on-the-merge-result` in `.github/workflows/pr-checks.yml`.
+There is no flag that skips this arm; `git commit --no-verify` bypasses it along with every other arm. The critic arm and the doctor arm both report before either one refuses, so a commit carrying both kinds of defect shows both. The guards are different: a guard refusal ends the gate at once, so neither the critic nor the doctor arm runs in that attempt, and no `--no-verify` reminder is printed. To check the merge result of a pull request with the same verb in CI, see "Check the merge in CI" in `docs/concepts/working-in-a-team.md`.
 
 ## CI integration
 

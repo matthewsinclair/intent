@@ -502,8 +502,9 @@ commands:
 # confirm, and hv fires a cut in hv's own terminal (vc decision 3). The defaults
 # stand where they fit: `tag: "v{version}"`, `branch: main`, `notes.kind:
 # changelog` (CHANGELOG.md), `object: local`, `ci.workflow: tests.yml`, and the
-# candidate at `candidate/{tag}`, whose push starts tests.yml and
-# linux-release.yml (WP-04).
+# candidate at `candidate/{tag}`. The candidate's push starts no workflow, so
+# the core starts tests.yml there by dispatch, and that run calls rust.yml and
+# linux-release.yml (WP-04; issue If9db915).
 #
 # `remotes` IS DECLARED, so a cut pushes to `local` and `upstream` and to no
 # other remote this checkout lists; undeclared, it is every remote git lists.
@@ -541,11 +542,13 @@ commands:
 # `derived` IS THE STAMP, in the order its steps run: bin/.devbin/cut/stamp says
 # what each writes, and why the lock comes before the schema.
 #
-# THE ASSETS ARE linux-release.yml's: its run on the release's candidate builds
-# the two Linux packages, and `attach` uploads them and then writes SHA256SUMS
-# over every asset on the object. The bound is read off the tag runs, measured
-# with `gh run list` on 2026-10-27: v3.2.4's took 4m25s and v3.2.5's 4m26s,
-# created to completed, so 15m leaves room for a runner queue.
+# THE ASSETS ARE IN tests.yml's RUN ON THE CANDIDATE (vc decision 143; issue
+# If9db915). That run calls linux-release.yml, which builds the two Linux
+# packages. `attach` uploads every file of every artifact of that run, then
+# writes SHA256SUMS over every asset on the object, so no other job of that run
+# uploads an artifact (tests/unit/release_candidate_trigger.bats holds it).
+# `wait` stays 15m: the legs step reads that same run to its end before the
+# tag.
 release:
   repo: matthewsinclair/intent
   verbs:
@@ -589,7 +592,7 @@ release:
     - bin/devbin stamp upgrade
     - bin/devbin stamp views
   assets:
-    workflow: linux-release.yml
+    workflow: tests.yml
     wait: 15m
 
 # THE FORMULA AND THE CASK (ST0091 WP-03). devbin's built-in `formula` renders
