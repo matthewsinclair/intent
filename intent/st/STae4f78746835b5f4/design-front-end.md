@@ -85,7 +85,7 @@ DOING  3                                TODO  14
 DONE   Intent 18   Laksa 9   Molt 25   Cybri 4   Devbin 5   Conflab 0
        (each project's count since its cutoff; intent todo there lists them)
 
-NOT READ  Zeop  /Users/.../zeop  the store needs a migration
+NOT READ  Acme  /Users/.../acme  the store needs a migration
           remedy: run `intent upgrade` in that project
 
 Read again every 5s while this page is open. The Desk writes this view
