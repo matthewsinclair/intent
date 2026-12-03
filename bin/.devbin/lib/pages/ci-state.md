@@ -36,14 +36,18 @@ A `failed` verdict names the deciding run's failed jobs inside its parenthesis, 
 
 Prints the ids of `release.ci.workflow`'s runs at `<sha>` on the ref `DEVBIN_RELEASE_TAG` names, one a line, nothing for none, and exits 0. A cut asks it once, before its candidate push, and passes those runs over in every later read. It exits 1, saying why, with no ref named, a repository it cannot name, no `gh`, or runs it cannot read whole, since a list cut short would pass over too few.
 
-## Whether a push starts the workflow
+## Whether a push starts the workflow, or a dispatch must
 
     bin/devbin ci-state --fires <ref> <sha> [<path>...]
 
-Answers whether a push of the branch `<ref>` starts `release.ci.workflow`, read as committed at `<sha>`, never the working tree's copy: one line, `<word><TAB><reason>`, exit 0 whenever it answered. `<path>...` are the files the pushed commit changes, which the push trigger's `paths` and `paths-ignore` filters are read against. A release asks it about the candidate branch a cut will push, with the files the release commit changes, before anything moves.
+Answers whether a push of the branch `<ref>` starts `release.ci.workflow`, read as committed at `<sha>`, never the working tree's copy: one line, `<word><TAB><reason>`, exit 0 whenever it answered. `<path>...` are the files the pushed commit changes, which the push trigger's `paths` and `paths-ignore` filters are read against. A release asks it about the candidate branch a cut will push, with the files the release commit changes, before anything moves. On `fires` the cut pushes the candidate and reads the run its push starts. On `dispatch` it pushes the candidate and then starts the run on it by `workflow_dispatch` itself, as `bin/devbin ci` does (issue I811bd27). On any other answer it refuses.
 
     fires     a push of <ref> starts the workflow
-    quiet     it does not: no push trigger, a branches list nothing of which
+    dispatch  a push of <ref> does not, and the workflow's on: declares
+              workflow_dispatch, so the run is started by dispatch; the
+              reason says why the push starts none
+    quiet     it does neither, since the workflow declares no
+              workflow_dispatch either: no push trigger, a branches list nothing of which
               matches <ref> or whose `!` entry excludes it, a branches-ignore entry matching it, a push trigger
               filtering tags alone, or, with <path>... given, a paths list
               matching none of them or a paths-ignore leaving none of them out
@@ -53,7 +57,7 @@ Answers whether a push of the branch `<ref>` starts `release.ci.workflow`, read 
               release.ci.query that is not this built-in, `-` among them, a <sha> this repository does not hold,
               more than 300 <path>s beside a paths or paths-ignore filter, or a git that cannot answer
 
-Patterns are matched as GitHub matches them: `*` within a path segment, `**` across them, `**/` as any number of directories, none included, `?` and `+` after the character they repeat, a `[]` of letters, digits and ascending ranges of them, and the entries in order, a `!` entry excluding what an entry before it matched. A trigger written with YAML's anchors, aliases, tags, explicit keys or escapes is `unknown`, never read as something else. With no `<path>` given, a `paths-ignore` of whole directories (`<dir>/**`) leaves the answer to the branch filter, and a `fires` answer names the premise it rests on, that the release commit's files sit outside the ignored trees; any other entry, or a list written inline, is `unknown`. The reason names the file. Where the push branches list is empty or matches nothing for `<ref>`, or the push trigger filters tags alone, the reason also names the branches entry to add. It asks `gh` nothing.
+Patterns are matched as GitHub matches them: `*` within a path segment, `**` across them, `**/` as any number of directories, none included, `?` and `+` after the character they repeat, a `[]` of letters, digits and ascending ranges of them, and the entries in order, a `!` entry excluding what an entry before it matched. A trigger written with YAML's anchors, aliases, tags, explicit keys or escapes is `unknown`, never read as something else. With no `<path>` given, a `paths-ignore` of whole directories (`<dir>/**`) leaves the answer to the branch filter, and a `fires` answer names the premise it rests on, that the release commit's files sit outside the ignored trees; any other entry, or a list written inline, is `unknown`. The reason names the file. Where the push branches list is empty or matches nothing for `<ref>`, or the push trigger filters tags alone, the reason also names the branches entry to add, except on `dispatch`, where no entry is needed. It asks `gh` nothing.
 
 ## The declaration
 

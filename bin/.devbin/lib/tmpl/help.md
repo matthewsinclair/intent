@@ -1,7 +1,5 @@
 # {{DEVBIN}} {{NAME}}
 
-{{SUMMARY}}
-
 ## Usage
 
 ```

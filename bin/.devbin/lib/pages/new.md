@@ -21,7 +21,7 @@ The test stub goes beside the first `.bats` file found under the project root, i
 
 ## It exits 3 until you write it
 
-The scaffolded handler prints "not implemented yet", names its own path, and returns 3 -- "resolves, but is not built yet". Returning 0 from a command that does nothing is the false green devbin's gates exist to prevent, and a scaffold that did it would teach the habit at exactly the moment somebody is learning the tool.
+The scaffolded handler refuses through `not_yet`, the refusal every unbuilt verb gives: it says the command "is not built yet", names its own path, and exits 3 -- "resolves, but is not built yet". Returning 0 from a command that does nothing is the false green devbin's gates exist to prevent, and a scaffold that did it would teach the habit at exactly the moment somebody is learning the tool.
 
 ## The header is the registration
 

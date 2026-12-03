@@ -2,10 +2,9 @@
 #
 # The built-in `howto`: instructions written for an LLM, one topic a folder.
 #
-#   howto                 list every topic: its name, its source and its summary
-#   howto <topic>         print the topic, under a first line naming its source
-#   howto <glob>          list the topics whose name, summary or a keyword match
-#   ... --core            read devbin's own topics alone
+# ITS FORMS AND EXIT CODES ARE ON ITS PAGE, lib/pages/howto.md, and nowhere
+# else (issue Ie1666ab): this header and usage() each listed them too, and the
+# three disagreed on -h until one was corrected by hand.
 #
 # TWO SOURCES. Core topics ship with devbin, at howto/<topic>/index.md under
 # the library this runs from, so every project vendors them with the rest of
@@ -43,20 +42,9 @@ usage() {
   cat <<USAGE
 usage: $ME [<topic>|<glob>] [--core]
 
-  (none)     List every topic: its name, its source and its summary.
-  <topic>    Print the topic named, under a first line naming its source:
-             core, with the devbin version, or project, with its path.
-  <glob>     A word holding *, ? or [: list the topics whose name, summary or
-             a keyword match it, in any case. A list never prints a topic.
-  --core     Read devbin's own topics alone, so a project topic that overrides
-             one is passed over.
-
-  Project topics live at bin/.devbin/howto/<topic>/index.md, the project's
-  own, and override a core topic of the same name. forllms is core-only.
-  Exit 0 when the topic was printed or the list read, 1 for a word that names
-  no topic (the nearest names are listed), a glob that matches none, or a
-  header that is not the shape a topic needs.
-  See ${DEVBIN_INVOKE:-bin/devbin} help howto.
+  Lists, searches and prints instructions written for LLMs. Each form, where
+  topics live and the exit codes are on its page:
+  ${DEVBIN_INVOKE:-bin/devbin} help howto
 USAGE
 }
 
@@ -184,16 +172,8 @@ howto_nearest() {
   return 0
 }
 
-# howto_rel <path> -- the path relative to the project root, where it is under it.
-howto_rel() {
-  case "$1" in
-    "$ROOT"/*) printf '%s\n' "${1#"$ROOT"/}" ;;
-    *) printf '%s\n' "$1" ;;
-  esac
-}
-
 # --- the sources ----------------------------------------------------------
-ROOT="${PROJECT_ROOT:?}"
+: "${PROJECT_ROOT:?}"
 CORE_ROOT="$DEVBIN_LIB/howto"
 PROJECT_HOWTO="${DEVBIN_DIR:?}/howto"
 [ -d "$CORE_ROOT" ] || die "howto: devbin's own topics are not at $CORE_ROOT -- this devbin install is missing part of its library; bin/devbin doctor says what else is"
@@ -244,7 +224,7 @@ _howto_list() {
   local -a rows=() names=() stands=() kws=()
   for i in "${!T_NAME[@]}"; do
     if ! hdr="$(howto_header "${T_FILE[i]}")"; then
-      warn "howto: $(howto_rel "${T_FILE[i]}"): $hdr"
+      warn "howto: $(path_shown "${T_FILE[i]}"): $hdr"
       rc=1
       continue
     fi
@@ -307,7 +287,7 @@ if [ -z "$pick" ]; then
   near=()
   for i in "${!T_NAME[@]}"; do
     [ "${T_STAND[i]}" = ignored ] && continue
-    case " ${near[*]} " in *" ${T_NAME[i]} "*) continue ;; esac
+    in_list "${T_NAME[i]}" ${near[@]+"${near[@]}"} && continue
     near+=("${T_NAME[i]}")
   done
   [ "${#near[@]}" -gt 0 ] || die "howto: no topic named '$WORD', and there are no topics at all"
@@ -315,11 +295,11 @@ if [ -z "$pick" ]; then
   die "howto: no topic named '$WORD'. The nearest: $nearest (try: $ME, to list them all)"
 fi
 file="${T_FILE[pick]}"
-hdr="$(howto_header "$file")" || die "howto: $(howto_rel "$file"): $hdr"
+hdr="$(howto_header "$file")" || die "howto: $(path_shown "$file"): $hdr"
 if [ "${T_SRC[pick]}" = core ]; then
-  printf 'howto %s: core, devbin %s (%s)\n' "$WORD" "$(devbin_runtime_version)" "$(howto_rel "$file")"
+  printf 'howto %s: core, devbin %s (%s)\n' "$WORD" "$(devbin_runtime_version)" "$(path_shown "$file")"
 else
-  printf 'howto %s: project (%s)\n' "$WORD" "$(howto_rel "$file")"
+  printf 'howto %s: project (%s)\n' "$WORD" "$(path_shown "$file")"
 fi
 printf '\n'
 howto_body "$file"

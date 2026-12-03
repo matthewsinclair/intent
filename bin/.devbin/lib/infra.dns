@@ -131,7 +131,7 @@ infra_dns_have_tool() { command -v dig >/dev/null 2>&1; }
 # all, and then the last line printed is `dig exit <n>: <its first non-empty
 # stderr line>`, tabs made spaces since init keeps it in a tab-separated row.
 # It starts on a line of its own, so a reply that ended without a newline
-# cannot run into it. Only the authority read reports it; the record read's
+# cannot run into it. The authority read and the interception probe report it; the record read's
 # callers name the facet that could not be read and drop the why. Exit 9 is
 # no reply after the budget, which says all there is to say; on 0 the stderr
 # is dig's chatter and is dropped.
@@ -326,13 +326,10 @@ infra_dns_read() {
   st="$(_idns_status "$raw")"
   [ -n "$st" ] || return 1
   flags="$(_idns_flags "$raw")"
-  case " $flags " in
-    *" aa "*) ;;
-    *)
-      printf '%s: %s, flags %s\n' "$_DEVBIN_INFRA_DNS_NOAA" "$st" "${flags:-none}"
-      return 1
-      ;;
-  esac
+  if ! _word_in aa "$flags"; then
+    printf '%s: %s, flags %s\n' "$_DEVBIN_INFRA_DNS_NOAA" "$st" "${flags:-none}"
+    return 1
+  fi
   case "$st" in
     NOERROR | NXDOMAIN) ;;
     *) return 1 ;;
@@ -502,9 +499,30 @@ infra_dmarc_tag() {
   printf '%s\n' "${v%%$'\n'*}"
 }
 
-# infra_mx_form <records> -- an MX set as one comparable string: rdata only,
-# sorted, space-joined. Two domains carry the same form exactly when these
-# strings are equal. Pure.
+# infra_rdata_set <type> <records> -- an RRset's rdata as a SET: one record per
+# line, sorted, each name in it in the form DNS compares names, lower case
+# without its root dot: a CNAME's target, and an MX record's host after its
+# preference. <records> are `<ttl><TAB><rdata>` lines, as the readers print
+# them; a declared value goes in as `-<TAB><value>`, so the two sides of every
+# comparison are made by this one function. Pure.
+#
+# ONE NORMALISER FOR EVERY RRSET COMPARED (issues 0143 and Id4d1667): check
+# compares a record declared by value, a DKIM record's or a wildcard's, and
+# check and init compare MX forms across the estate. The MX form kept a host
+# as printed, so two domains whose MX records differ only in case read as two
+# forms: check reported drift, and init's census showed two values. No stage
+# fails on an empty set, so a failure here is a fault for the caller to name,
+# never an absence.
+infra_rdata_set() {
+  printf '%s\n' "$2" | cut -f2- | awk -v t="$1" 'NF {
+    if (t == "CNAME") { $0 = tolower($0); sub(/\.$/, "") }
+    if (t == "MX") { $NF = tolower($NF); sub(/\.$/, "", $NF) }
+    print }' | LC_ALL=C sort
+}
+
+# infra_mx_form <records> -- an MX set as one comparable string: the set
+# infra_rdata_set makes, space-joined. Two domains carry the same form exactly
+# when these strings are equal. Pure.
 infra_mx_form() {
-  printf '%s\n' "$1" | cut -f2- | LC_ALL=C sort | tr '\n' ' ' | sed 's/ *$//'
+  infra_rdata_set MX "$1" | tr '\n' ' ' | sed 's/ *$//'
 }

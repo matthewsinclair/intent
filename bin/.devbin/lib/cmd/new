@@ -96,9 +96,9 @@ render() {
 # help heading entry, and the intersection of what is safe in all of them is
 # roughly this.
 #
-# `all` is refused here even though the dispatcher intercepts it first -- it is
-# synthesised for every multi-option command, so `devbin new all` is
-# answered by run_all before this function is reached. The case stays because
+# `all` is refused here. `new` ships no options, so the dispatcher hands `all`
+# to this handler as a plain word (arg_route); where a project declares options
+# for `new`, run_all takes `all` first. The case stays because
 # this is a predicate about NAMES, and a name validator that is complete only
 # for the paths that happen to reach it is the wrong shape to leave lying around.
 valid_name() {
@@ -158,9 +158,9 @@ test_dir() {
   sorted="$(printf '%s\n' "$listing" | LC_ALL=C sort)"
   while IFS= read -r f; do
     [ -n "$f" ] || continue
-    rel="${f#"$PROJECT_ROOT"/}"
+    rel="$(path_shown "$f")"
     case "/$rel" in
-      */bin/.devbin/lib/*) continue ;;
+      */"$DEVBIN_LIB_REL"/*) continue ;;
     esac
     if [ "${rel%/*}" != "$rel" ] && git_marker_above "${f%/*}" "$PROJECT_ROOT"; then
       continue
@@ -238,10 +238,10 @@ main() {
   if tests_dir="$(test_dir)"; then
     test_file="$tests_dir/$NEW_NAME.bats"
     if [ -e "$test_file" ]; then
-      printf '  kept   %s (already written)\n' "${test_file#"$PROJECT_ROOT"/}"
+      printf '  kept   %s (already written)\n' "$(path_shown "$test_file")"
     else
       render "$tmpl/test.bats" >"$test_file"
-      printf '  wrote  %s\n' "${test_file#"$PROJECT_ROOT"/}"
+      printf '  wrote  %s\n' "$(path_shown "$test_file")"
     fi
   else
     printf '  (no bats suite found -- skipped the test stub)\n'

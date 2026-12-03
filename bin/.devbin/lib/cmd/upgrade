@@ -148,69 +148,13 @@ main() {
     return 1
   fi
 
-  is_devbin_installed "$dstroot" || {
-    # Two un-installed shapes, and only one of them wants an install. The devbin
-    # source checkout runs its own lib/ in place, so there is nothing vendored
-    # to bring forward -- and advising `install --into` here pointed at the
-    # exact command install refuses (a vendored copy would shadow lib/): a
-    # remediation string leading to a dead end.
-    if is_devbin_source "$dstroot"; then
-      warn "this is the devbin source checkout -- it runs lib/ in place, so there is nothing vendored to upgrade"
-      warn "  the checkout moves with git; a project installed from it picks that up with ITS bin/devbin upgrade"
-    else
-      warn "devbin is not installed here -- there is no vendored runtime at $dstroot/bin/.devbin/lib"
-      warn "  to install it:  <path-to-devbin>/bin/devbin install --into $dstroot"
-    fi
-    return 1
-  }
+  # NOT INSTALLED, A MANIFEST IT CANNOT READ, ONE MISSING OR EMPTY WITHOUT
+  # --force, AND A SOURCE THAT IS NO DEVBIN: vendored_source_root's refusals,
+  # which vendor makes too (lib/install; issue I0602041). With --force the
+  # missing manifest is accepted, and the loss is said below.
+  srcroot="$(vendored_source_root upgrade "$from" "$force")" || return 1
+  unvouched="$(manifest_unvouched "$dstroot")" || unvouched=""
 
-  # A MANIFEST IT CANNOT READ REFUSES THE RUN, FIRST (issue 0144). It read as
-  # none: every file's state was `new`, so an edit was overwritten unrefused,
-  # and with no --from the recorded source read as unrecorded.
-  manifest_readable "$dstroot" ||
-    die "cannot read $DEVBIN_MANIFEST_REL (named above), so what it records -- the source, and which files were edited -- is unknown; nothing was written. Make it readable, eg chmod u+r $DEVBIN_MANIFEST_REL"
-
-  # AND ONE THAT IS NOT THERE REFUSES IT TOO, UNLESS --force ACCEPTS THE LOSS
-  # (issue 0146). With no manifest every file read as new, so an edit here was
-  # overwritten at exit 0 and a fresh manifest written over it, and doctor
-  # passed the next run. --force is the flag that already means "replace an
-  # edit": with no record of which files were edited, it replaces every one,
-  # and says so. Asked before the source is looked for, so a run with no
-  # --from does not say its source cannot be placed and send it to --from.
-  if unvouched="$(manifest_unvouched "$dstroot")"; then
-    if [ -z "$force" ]; then
-      # A manifest that records no files is refused as a missing one is (issue
-      # 0159): over it, every vendored file read as new and an edit was
-      # overwritten at exit 0.
-      warn "$(manifest_unvouched_said "$unvouched"), so which vendored files were edited here cannot be told; nothing was written"
-      warn "  an upgrade would replace every vendored file unchecked, an edit included"
-      warn "  to accept that:  $DEVBIN_INVOKE upgrade --from <dir> --force"
-      warn "  or re-install:   <path-to-devbin>/bin/devbin install --into $dstroot --force"
-      return 1
-    fi
-  fi
-
-  if [ -n "$from" ]; then
-    # Read by logical_dir, from the current directory alone (issue 0267): a
-    # bare cd found a relative name through CDPATH and read `-` as $OLDPWD,
-    # and its printed line went into the source.
-    logical_dir "$from" srcroot 2>/dev/null || die "no such directory: $from"
-  else
-    srcroot="$(manifest_source "$dstroot" 2>/dev/null || true)"
-    [ -n "$srcroot" ] ||
-      die "$(source_unplaced_why "$dstroot") -- $(source_unplaced_fix "$dstroot" "$PROJECT_ROOT")"
-  fi
-
-  # Validated BEFORE anything is written (AC-09.9). Half a runtime is a project
-  # that will not start at all, which is strictly worse than the stale runtime
-  # this was going to replace -- so the only safe place to fail is here.
-  is_devbin_source "$srcroot" || {
-    warn "not a devbin source: $srcroot"
-    warn "  (looked for bin/devbin and a lib/ beside it)"
-    source_override_note "$dstroot" "$from"
-    warn "  name a different one with:  $DEVBIN_INVOKE upgrade --from <dir>"
-    return 1
-  }
   # And what KIND of tree it is, which the manifest records (issue 0153): a tree
   # that cannot say was refused only at the manifest's write, after every copy,
   # and left new bytes under the old manifest, which doctor reads as edits. A
@@ -483,9 +427,10 @@ EOF
   # will read it.
   # shellcheck source=lib/config
   . "$DEVBIN_LIB/config"
-  if ! cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null 2>&1; then
-    warn "the runtime is upgraded, but $DEVBIN_DIR/config.yaml cannot be read, so the tool's facts file was not checked: $DEVBIN_INVOKE doctor says why"
-  elif [ "$(use_target "$dstroot")" = tool ]; then
+  # It goes on after a failed load, which it names: the runtime is already
+  # upgraded.
+  if cfg_load_project upgrade "the runtime is upgraded, but the tool's facts file was not checked" &&
+    [ "$(use_target "$dstroot")" = tool ]; then
     # shellcheck source=lib/tool
     . "$DEVBIN_LIB/tool"
     tool_facts_sync || die "the runtime is upgraded, but $DEVBIN_TOOL_FACTS could not be written from the install: block (above)"

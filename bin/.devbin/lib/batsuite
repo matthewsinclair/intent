@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+#
+# lib/batsuite -- the command that runs a bats suite, for `test shell` (lib/cmd/
+# test) and devbin's own `test bats` (bin/.devbin/cmd/test). THE ONE HOME
+# (issue I70f93a5): each wrote it, and they differed in where a targeted run's
+# paths went.
+#
+# Sourced. Needs DEVBIN_LIB and PROJECT_ROOT, which the dispatcher exports.
+
+[ -n "${_DEVBIN_BATSUITE_LOADED:-}" ] && return 0
+_DEVBIN_BATSUITE_LOADED=1
+
+# bats_suite_cmd <array-var> <suite dir> [<args>...] -- into <array-var>, the
+# command that runs the bats suite in <suite dir>, a path from the project
+# root, with <args>: the split args, a gate's wrapper flags already taken off
+# (gate_split_args).
+#
+# HANDED NOTHING, THE WHOLE SUITE RUNS IN TWO LANES (issues 0190, 0339): the
+# core's lanes runner, lib/bats-lanes, runs the tests not tagged serial under
+# bats --jobs where GNU parallel is installed, then the serial ones one at a
+# time, and says on its first line which it did and why. It reads a relative
+# directory from wherever it is called, so it is handed the suite's absolute
+# path.
+#
+# HANDED PATHS OR FLAGS, IT IS A TARGETED RUN, and bats gets them as given
+# (issue 0092): <suite dir> is added after them only when none is a path, so
+# `test bats tests/unit/help.bats` runs that file alone. A flag's VALUE is never
+# read as a path: `--filter tests` names a pattern, not the directory. The list
+# of value-taking flags is a copy of bats's vocabulary, so testhandler.bats
+# holds it against the installed bats's own --help, which once caught a missing
+# --negative-filter.
+bats_suite_cmd() {
+  local -n _bsc_out="$1"
+  local suite="$2" arg have_path=0 skip_next=0
+  shift 2
+  if [ "$#" -eq 0 ]; then
+    _bsc_out=("$DEVBIN_LIB/bats-lanes" "$PROJECT_ROOT/$suite")
+    return 0
+  fi
+  for arg in "$@"; do
+    if [ "$skip_next" = 1 ]; then
+      skip_next=0
+      continue
+    fi
+    case "$arg" in
+      -f | --filter | --negative-filter | -j | --jobs | -F | --formatter | -o | --output | \
+        --filter-status | --filter-tags | --report-formatter | \
+        --setup-suite-file | --gather-test-outputs-in | \
+        --code-quote-style | --line-reference-format | --parallel-binary-name)
+        skip_next=1
+        ;;
+      -*) ;;
+      *) have_path=1 ;;
+    esac
+  done
+  _bsc_out=(bats "$@")
+  [ "$have_path" = 1 ] || _bsc_out+=("$suite")
+}

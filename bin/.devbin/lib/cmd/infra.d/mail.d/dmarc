@@ -27,8 +27,9 @@
 # present-but-empty is `[{...}]` with empty strings inside. No sentinel string
 # can be mistaken for data, and a multi-signature message needs no special case.
 #
-# PURE BY CONTRACT: no profile, no network, no config. `report` and `check` are
-# tested against this output with no profile in existence, so a reach for one
+# PURE BY CONTRACT: no profile, no network, no config. `report` is tested
+# against this output with no profile in existence, and the planned `check` is
+# to read it too, so a reach for one
 # here would coerce a pure stage into an impure one and take their tests with
 # it.
 #
@@ -86,6 +87,20 @@ _dmarc_cleanup() {
 
 
 
+# _dmarc_container <path> -- the container a report file is in, by its first
+# two bytes: zip (`PK`, 504b) or gzip (1f8b); status 1, printing nothing,
+# for any other file. THE ONE LIST of container magic (issue Ie20bc4c): the
+# unpacker and _dmarc_is_report each held it, so a format added to the
+# unpacker alone would have a directory walk pass over its files as no
+# report.
+_dmarc_container() {
+  case "$(od -An -tx1 -N2 "$1" 2>/dev/null | tr -d ' \n')" in
+    504b) printf 'zip\n' ;;
+    1f8b) printf 'gzip\n' ;;
+    *) return 1 ;;
+  esac
+}
+
 # EVERY REAL REPORT IS A CONTAINER, and that was MEASURED rather than assumed.
 # Across a collection of 17 aggregate reports
 # from three reporters: Google and Outlook ship `.zip`,
@@ -108,16 +123,11 @@ _dmarc_cleanup() {
 # prevent. That is issue 0060, filed from this repository, so reproducing it
 # here would be inexcusable.
 _dmarc_unpack() {
-  local src="$1" magic n
-  magic="$(od -An -tx1 -N2 "$src" 2>/dev/null | tr -d ' \n')"
-  case "$magic" in
-    504b | 1f8b) ;;
-    *)
-      # Not a container. SRC stands as given, and a genuinely malformed XML
-      # still meets `xmllint --noout` below, which is where it belongs.
-      return 0
-      ;;
-  esac
+  local src="$1" kind n
+  # Not a container (_dmarc_container): SRC stands as given, and a genuinely
+  # malformed XML still meets `xmllint --noout` below, which is where it
+  # belongs.
+  kind="$(_dmarc_container "$src")" || return 0
 
   # RELEASE THE PREVIOUS UNPACK BEFORE CLAIMING A NEW ONE. A directory walk
   # calls this once per file in ONE process, so keeping only the EXIT trap
@@ -127,7 +137,7 @@ _dmarc_unpack() {
   if [ -n "${_DMARC_TMP:-}" ]; then rm -f "$_DMARC_TMP"; fi
   _DMARC_TMP="$(mktemp "${TMPDIR:-/tmp}/devbin-dmarc-xml.XXXXXX")"
 
-  if [ "$magic" = 504b ]; then
+  if [ "$kind" = zip ]; then
     require_tool unzip "A DMARC aggregate report from Google or Outlook is a zip. Install unzip, or unpack the report yourself and pass the .xml."
     # A ZIP CARRYING ANYTHING BUT EXACTLY ONE MEMBER IS REFUSED, naming the
     # count. RFC 7489 sends one report per message, so zero members and two
@@ -504,13 +514,11 @@ report() {
 
 # _dmarc_is_report <path> -- is this file even a candidate?
 #
-# By MAGIC, like the unpacker: `PK` for zip, gzip's `1f8b`, or something whose
-# first non-space byte opens a tag. Everything else is not a report and is
+# By its container, as the unpacker reads it (_dmarc_container), or by a
+# first non-space byte that opens a tag. Everything else is not a report and is
 # NAMED as such rather than being quietly stepped over.
 _dmarc_is_report() {
-  case "$(od -An -tx1 -N2 "$1" 2>/dev/null | tr -d ' \n')" in
-    504b | 1f8b) return 0 ;;
-  esac
+  _dmarc_container "$1" >/dev/null && return 0
   # NULLS ARE STRIPPED FIRST, and this is not cosmetic. A binary file reaching
   # the command substitution makes bash emit `warning: command substitution:
   # ignored null byte in input` -- onto STDERR, which is the channel this verb

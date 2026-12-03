@@ -1,6 +1,6 @@
     bin/devbin upgrade [--from <dir>] [--force]
 
-Re-syncs a project's vendored runtime from a devbin source. It changes only devbin's half -- bin/devbin, bin/.devbin/lib/ and the manifest -- and devbin's line-ending block in .gitattributes, and never touches config.yaml, cmd/, help/ or howto/. It names its source (`Upgrading from <dir>`) before it writes.
+Re-syncs a project's vendored runtime from a devbin source. It changes only devbin's half -- bin/devbin, bin/.devbin/lib/ and the manifest -- and devbin's line-ending block in .gitattributes, and, in a project that declares its own tool, its .devbin-tool where that differs from the install: block. It never touches config.yaml, cmd/, help/ or howto/. It names its source (`Upgrading from <dir>`) before it writes.
 
     --from <dir>   the devbin to upgrade from (default: the tree this machine's
                    switch names -- see The source)

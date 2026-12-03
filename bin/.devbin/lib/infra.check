@@ -251,22 +251,7 @@ _ic_mx_form() {
 "
 }
 
-# _ic_rdata_set <type> <records> -- an RRset's rdata as a SET: one record per
-# line, sorted, a CNAME target in lower case without its root dot, since DNS
-# compares a name that way. <records> are `<ttl><TAB><rdata>` lines, as the
-# readers print them; a declared value goes in as `-<TAB><value>`, so the two
-# sides of every comparison are made by this one function. Pure.
-#
-# ONE COMPARISON FOR EVERY RECORD DECLARED BY VALUE (issue 0143): a DKIM
-# record's value and a wildcard's. No stage fails on an empty set, so a failure
-# here is a fault for the caller to name, never an absence.
-_ic_rdata_set() {
-  printf '%s\n' "$2" | cut -f2- | awk -v t="$1" 'NF {
-    if (t == "CNAME") { $0 = tolower($0); sub(/\.$/, "") }
-    print }' | LC_ALL=C sort
-}
-
-# _ic_rdata_shown <separator> <set> -- a set from _ic_rdata_set on one line,
+# _ic_rdata_shown <separator> <set> -- a set from infra_rdata_set on one line,
 # its records split by <separator>, for a report row. Pure.
 _ic_rdata_shown() {
   printf '%s\n' "$2" | awk -v sep="$1" 'NR > 1 { printf "%s", sep } { printf "%s", $0 }'
@@ -335,8 +320,8 @@ _ic_sender_pair() {
     # Both sides, and the line that would show the live one, are made before
     # any verdict: a comparison that could not be made is a fault in the
     # instrument, never drift in the estate.
-    if ! live="$(_ic_rdata_set "${typ:-CNAME}" "$got")" ||
-      ! wset="$(_ic_rdata_set "${typ:-CNAME}" "-	$want")" ||
+    if ! live="$(infra_rdata_set "${typ:-CNAME}" "$got")" ||
+      ! wset="$(infra_rdata_set "${typ:-CNAME}" "-	$want")" ||
       ! shown="$(_ic_rdata_shown ' | ' "$live")"; then
       _ic_error "$fqdn" "dkim:$sender" "$sel.$fqdn was read and could not be compared"
       continue
@@ -466,8 +451,8 @@ _ic_wildcard() {
     # split with ` | ` since its records hold spaces of their own.
     sep=' '
     [ "$T" != TXT ] || sep=' | '
-    if ! live="$(_ic_rdata_set "$T" "$got")" ||
-      ! wset="$(_ic_rdata_set "$T" "-	$want")" ||
+    if ! live="$(infra_rdata_set "$T" "$got")" ||
+      ! wset="$(infra_rdata_set "$T" "-	$want")" ||
       ! shown="$(_ic_rdata_shown "$sep" "$live")"; then
       _ic_error "$fqdn" "wildcard.$t" "*.$fqdn $T was read and could not be compared"
       continue

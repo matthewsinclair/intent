@@ -24,8 +24,8 @@
 # explicit rule. A constraint the format was carrying is the kind that
 # disappears in a mechanical fix precisely because nobody ever had to state it.
 #
-# EVERY KEY IS ONE SOMETHING READS (issue 0143). `_INFRA_PROFILE_KEYS`, at the
-# foot of this file, is the one statement of the keys a profile may carry, and a
+# EVERY KEY IS ONE SOMETHING READS (issue 0143). `_INFRA_PROFILE_KEYS`, in the
+# profile's keys section below, is the one statement of the keys a profile may carry, and a
 # key it has no row for is refused before anything is checked. Until 0143 no
 # such list existed, so a key the schema had no field for parsed, validated and
 # was never read: a profile declaring a DMARC sp=, a sender's second
@@ -46,13 +46,32 @@ infra_machine_profile() {
   printf '%s/devbin/infra.yaml\n' "${d%/}"
 }
 
-# infra_profile_paths -- the search order, one per line, most specific first.
-# Printed rather than returned so a failure can name EVERY path it tried: an
-# error naming only the last place looked sends the reader to the wrong file.
+# infra_profile_candidates -- the files the search looks at when no profile
+# is named, most specific first, one a line as `<path><TAB><as shown>`:
+# <project root>/infra.yaml, then this machine's profile. A machine profile
+# with no home to place it is a line with no path, shown with why it was not
+# looked for. THE ONE ORDER (issue Ic794f81): infra_resolve_profile walks the
+# paths, and infra_profile_paths prints what a miss tried.
+infra_profile_candidates() {
+  local machine
+  printf '%s\t%s\n' "${PROJECT_ROOT:-.}/infra.yaml" "${PROJECT_ROOT:-.}/infra.yaml"
+  if machine="$(infra_machine_profile)"; then
+    printf '%s\t%s\n' "$machine" "$machine"
+  else
+    printf '\t%s\n' "\$XDG_CONFIG_HOME/devbin/infra.yaml (not looked for: neither XDG_CONFIG_HOME nor HOME is an absolute path)"
+  fi
+}
+
+# infra_profile_paths -- the search order, one per line, most specific first:
+# DEVBIN_INFRA_PROFILE, then each candidate as shown. Printed rather than
+# returned so a failure can name EVERY path it tried: an error naming only the
+# last place looked sends the reader to the wrong file.
 infra_profile_paths() {
+  local line
   printf '%s\n' "\$DEVBIN_INFRA_PROFILE${DEVBIN_INFRA_PROFILE:+ ($DEVBIN_INFRA_PROFILE)}"
-  printf '%s\n' "${PROJECT_ROOT:-.}/infra.yaml"
-  infra_machine_profile || printf '%s\n' "\$XDG_CONFIG_HOME/devbin/infra.yaml (not looked for: neither XDG_CONFIG_HOME nor HOME is an absolute path)"
+  while IFS= read -r line; do
+    [ -z "$line" ] || printf '%s\n' "${line#*$'\t'}"
+  done <<<"$(infra_profile_candidates)"
 }
 
 # infra_resolve_profile [<explicit>] -- echo the profile path, or die naming
@@ -65,7 +84,7 @@ infra_profile_paths() {
 # so a typo in the variable checked a DIFFERENT profile and nothing said so,
 # while the same intent spelled as --profile was refused by name.
 infra_resolve_profile() {
-  local explicit="${1:-}" p machine=""
+  local explicit="${1:-}" p line
   if [ -n "$explicit" ]; then
     [ -f "$explicit" ] || die "infra: no profile at $explicit (named with --profile)"
     printf '%s\n' "$explicit"
@@ -76,10 +95,13 @@ infra_resolve_profile() {
     printf '%s\n' "$DEVBIN_INFRA_PROFILE"
     return 0
   fi
-  machine="$(infra_machine_profile)" || machine=""
-  for p in "${PROJECT_ROOT:-.}/infra.yaml" ${machine:+"$machine"}; do
-    [ -f "$p" ] && { printf '%s\n' "$p"; return 0; }
-  done
+  while IFS= read -r line; do
+    p="${line%%$'\t'*}"
+    if [ -n "$p" ] && [ -f "$p" ]; then
+      printf '%s\n' "$p"
+      return 0
+    fi
+  done <<<"$(infra_profile_candidates)"
   {
     printf 'infra: no profile found. Tried, in order:\n'
     infra_profile_paths | sed 's/^/  /'
@@ -182,6 +204,28 @@ infra_assert_written_keys_visible() {
   return 1
 }
 
+# infra_profile_name -- the loaded profile's name:, as `show` and `check` print
+# it, or `(unnamed)` where it has none (issue I7f15948).
+infra_profile_name() {
+  cfg_get name '(unnamed)'
+}
+
+# infra_load_profile <file> -- load the infra profile at <file> into the config
+# cache and validate it (infra_validate_profile). Status 0; 2 when it does not
+# load, cfg_load's words on stderr; 1 when it loads and does not validate, the
+# validator's words on stderr. THE ONE LOAD (issue Id9803f7): `infra`, `infra
+# profiles` and `infra init` each loaded, set _DEVBIN_INFRA_FILE by hand and
+# validated, and until issue 0121 profiles did not validate.
+#
+# _DEVBIN_INFRA_FILE is read from cfg_load's own record of the file, for the
+# one question the cache cannot answer: was a key WRITTEN? A valueless key
+# makes no cache row, and reads as one nobody typed.
+infra_load_profile() {
+  cfg_load "$1" >/dev/null || return 2
+  _DEVBIN_INFRA_FILE="$_DEVBIN_CFG_FILE"
+  infra_validate_profile
+}
+
 # infra_validate_profile -- PARSE-TIME rules only. Errors accumulate so one run
 # reports every fault rather than the first; a validator that stops at fault one
 # turns a five-minute fix into five runs.
@@ -203,6 +247,39 @@ infra_domain_pairs() {
   for h in $(cfg_list domains); do
     n="$(cfg_get "domains.$h.name" 2>/dev/null || true)"
     printf '%s\t%s\n' "$h" "$n"
+  done
+  return 0
+}
+
+# infra_fqdn_key <fqdn> -- the form two FQDNs are compared in: lower case, as
+# DNS compares names, with one trailing dot dropped. Pure.
+infra_fqdn_key() {
+  local f="${1,,}"
+  printf '%s\n' "${f%.}"
+}
+
+# infra_fqdn_dupes -- THE ONE CHECK THAT EACH FQDN HAS ONE ENTRY (issue
+# I1f00713). Reads `<fqdn><TAB><claim>` lines on stdin. For each FQDN that
+# more than one line names, compared by infra_fqdn_key, it prints one
+# `<key><TAB><claim>` line for each line that names it: the FQDNs in the
+# order first named, and the lines of one FQDN together. Nothing when each is
+# named once. The validator, `infra profiles` and `infra init` each asked
+# this themselves, and only init folded case, so `Example.com` and
+# `example.com` under two handles passed validation, and `check` read both
+# against the same records.
+infra_fqdn_dupes() {
+  local fqdn claim key
+  local -a order=()
+  local -A n=() claims=()
+  while IFS=$'\t' read -r fqdn claim; do
+    [ -n "$fqdn" ] || continue
+    key="$(infra_fqdn_key "$fqdn")"
+    [ -n "${n[$key]:-}" ] || order+=("$key")
+    n[$key]=$((${n[$key]:-0} + 1))
+    claims[$key]+="$key"$'\t'"$claim"$'\n'
+  done
+  for key in ${order[@]+"${order[@]}"}; do
+    [ "${n[$key]}" -lt 2 ] || printf '%s' "${claims[$key]}"
   done
   return 0
 }
@@ -276,7 +353,7 @@ infra_sender_pair_complete() {
 # pushed since before they landed.
 # shellcheck disable=SC2016
 infra_validate_profile() {
-  local rc=0 handle fqdn other sender seen="" warn_out=""
+  local rc=0 handle fqdn sender seen="" warn_out="" dupes
   # Visibility BEFORE content: a key that never reached the cache cannot be
   # validated by any rule below, and the rules below would report it as absent.
   infra_assert_written_keys_visible "$_DEVBIN_INFRA_FILE" || rc=1
@@ -288,28 +365,15 @@ infra_validate_profile() {
   for sender in $(cfg_list senders 2>/dev/null || true); do
     infra_sender_dkim_shape "$sender" || rc=1
   done
-  for handle in $(cfg_list domains); do
-    fqdn="$(cfg_get "domains.$handle.name" 2>/dev/null || true)"
+  # The domains as infra_domain_pairs spells them (issue Iaacd0f6), a handle
+  # with no name: among them, with an empty fqdn.
+  while IFS=$'\t' read -r handle fqdn; do
+    [ -n "$handle" ] || continue
     if [ -z "$fqdn" ]; then
       printf 'infra: domain `%s` has no `name:` field -- the FQDN is a field, not the key.\n' "$handle" >&2
       rc=1; continue
     fi
-    # UNIQUENESS. The guarantee the format used to give for free. Two handles on
-    # one FQDN can carry contradictory expectations that `check` would evaluate
-    # against the same live records, so one goes green and one goes red on the
-    # same domain and ordering decides which the operator reads. A profile that
-    # cannot be self-consistent is worse than one that fails to parse.
-    # A lookup that fails refuses too: this runs under `||`, so errexit is off,
-    # and an empty answer from a lookup that never ran would pass the domain.
-    if ! other="$(awk -v f="$fqdn" -F'\t' '$2==f {print $1; exit}' <<<"$seen")"; then
-      printf 'infra: could not check whether `%s` is named by a second handle.\n' "$fqdn" >&2
-      rc=1
-    elif [ -n "$other" ]; then
-      printf 'infra: `%s` is named by two handles, `%s` and `%s`. One entry per domain.\n' \
-        "$fqdn" "$other" "$handle" >&2
-      rc=1
-    fi
-    seen="$seen$handle	$fqdn
+    seen="$seen$fqdn	$handle
 "
     infra_handle_matches_name "$handle" "$fqdn" || \
       warn_out="$warn_out  handle \`$handle\` does not look derived from \`$fqdn\`
@@ -342,7 +406,27 @@ infra_validate_profile() {
       fi
       infra_sender_pair_complete "$sender" || rc=1
     done
-  done
+  done <<<"$(infra_domain_pairs)"
+  # UNIQUENESS, by infra_fqdn_dupes, which compares names as DNS does. The
+  # guarantee the format used to give for free. Two handles on one FQDN can
+  # carry contradictory expectations that `check` would evaluate against the
+  # same live records, so one goes green and one goes red on the same domain
+  # and ordering decides which the operator reads. A profile that cannot be
+  # self-consistent is worse than one that fails to parse.
+  dupes="$(infra_fqdn_dupes <<<"$seen")"
+  if [ -n "$dupes" ]; then
+    awk -F'\t' '
+      function say(   i, l) {
+        if (n == 0) return
+        if (n == 2) { print "infra: `" k "` is named by two handles, `" h[1] "` and `" h[2] "`. One entry per domain."; return }
+        l = "`" h[1] "`"; for (i = 2; i <= n; i++) l = l ", `" h[i] "`"
+        print "infra: `" k "` is named by " n " handles: " l ". One entry per domain."
+      }
+      $1 != k { say(); k = $1; n = 0 }
+      { h[++n] = $2 }
+      END { say() }' <<<"$dupes" >&2
+    rc=1
+  fi
   [ -n "$warn_out" ] && printf 'infra: handles worth a second look (not an error):\n%s' "$warn_out" >&2
   return $rc
 }
@@ -387,14 +471,10 @@ infra_effective() {
 
 # infra_domain_senders <handle> -- the sender handles a domain declares.
 #
-# Sequences flatten to `.0`, `.1`, so the list is the child keys of the
-# sequence. Silence is the normal case: `senders: []` is never written, only
-# the non-empty case.
+# Sequences flatten to `.0`, `.1`, and cfg_items reads the items. Silence is
+# the normal case: `senders: []` is never written, only the non-empty case.
 infra_domain_senders() {
-  local handle="$1" i
-  for i in $(cfg_list "domains.$handle.senders" 2>/dev/null || true); do
-    cfg_get "domains.$handle.senders.$i" 2>/dev/null || true
-  done
+  cfg_items "domains.$1.senders" 2>/dev/null || true
 }
 
 # infra_manual_keys <handle> -- every `manual:` entry in force for a domain,
@@ -413,7 +493,7 @@ infra_manual_keys() {
     seen="$seen $k "
   done
   for k in $(cfg_list defaults.manual 2>/dev/null || true); do
-    case "$seen" in *" $k "*) continue ;; esac
+    _word_in "$k" "$seen" && continue
     v="$(cfg_get "defaults.manual.$k" 2>/dev/null || true)"
     printf '%s\t%s\n' "$k" "$v"
   done
@@ -425,7 +505,8 @@ infra_manual_keys() {
 # cannot be evaluated against: without the selector there is no DKIM name to
 # look up, so the half-pair check -- the one that finds a domain whose own
 # legitimate mail is indistinguishable from a forgery of it -- silently covers
-# nothing. Reported by `check` as an unmeasurable rather than passed over.
+# nothing. infra_validate_profile refuses it, before any record is read, as an
+# incomplete target.
 infra_sender_defined() {
   local name="$1" senders
   senders="$(cfg_list senders 2>/dev/null)" || return 1
@@ -696,12 +777,10 @@ infra_sender_dkim_shape() {
       unnamed="$unnamed $p.name"
       continue
     fi
-    case "$names" in
-      *" $n "*)
-        printf 'infra: sender `%s` declares the selector `%s` twice. One record per selector.\n' "$s" "$n" >&2
-        rc=1
-        ;;
-    esac
+    if _word_in "$n" "$names"; then
+      printf 'infra: sender `%s` declares the selector `%s` twice. One record per selector.\n' "$s" "$n" >&2
+      rc=1
+    fi
     names="$names$n "
   done
   if [ -n "$unnamed" ]; then

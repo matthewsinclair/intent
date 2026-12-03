@@ -10,7 +10,7 @@
 #
 # THIS FILE HAS NO DEPENDENCIES, and that is a load-bearing rule rather than a
 # happy accident. Command handlers are separate processes that source this file
-# ALONE (see bin/.devbin/cmd/check). The moment a primitive here needs config,
+# ALONE (see lib/tmpl/handler, the scaffold of a project's handler). The moment a primitive here needs config,
 # every handler in every project has to load the config reader to print a
 # warning. So the rule is: needs config, belongs in lib/resolve; needs nothing,
 # belongs here. `is_command` and `parse_common_opts` live in lib/resolve for
@@ -374,6 +374,24 @@ strip_ansi() {
   log_awk -v esc="$(printf '\033')" '{ gsub(esc "\\[[0-9;?]*[A-Za-z]", ""); print }'
 }
 
+# shown_text <var> <text> -- <var> set to <text> with each byte that is not
+# printable ASCII, read in the C locale, written as `?`. For text from outside
+# that devbin prints in a sentence of its own, such as an error line that
+# quotes bytes of a log: a control sequence in it cannot reach a terminal, and
+# a format character cannot make it read as other text (issue I16254bb). Pure.
+shown_text() {
+  local LC_ALL=C
+  printf -v "$1" '%s' "${2//[![:print:]]/?}"
+}
+
+# is_count <word> -- true when <word> is a count as a seal line carries it: 0,
+# or a whole number with no leading zero, of at most 15 digits, so it is exact
+# in every JSON reader. The seal line's counts (_seal_json_count) and
+# run_gate's promotion each ask here (issue I62ff8a7). Pure.
+is_count() {
+  [[ "$1" =~ ^(0|[1-9][0-9]{0,14})$ ]]
+}
+
 # upper_snake <string> -- the environment-variable spelling of a name.
 #
 # `demo` -> DEMO, `my-proj` -> MY_PROJ. Devbin derives variable names
@@ -415,11 +433,23 @@ _DEVBIN_NO_DEFAULT="-"
 # 0065 again, in any project handler that sources lib/helpers under strict mode.
 # The case statements this replaced never read IFS.
 _word_in() {
-  local w IFS=' '
+  local IFS=' '
   local -a words
   read -r -a words <<<"$2"
-  for w in "${words[@]}"; do
-    [ "$1" = "$w" ] && return 0
+  in_list "$1" ${words[@]+"${words[@]}"}
+}
+
+# in_list <value> <element>... -- <value> is exactly one of the elements, the
+# test _word_in makes once it has split its list. For an array, which needs no
+# split: `in_list "$x" ${arr[@]+"${arr[@]}"}`. A list padded with spaces and
+# matched as a substring, `case " $list " in *" $x "*)`, is no such test: a
+# value holding two adjacent words of the list matches it, and onehome.bats
+# refuses the form (issue I7f56020).
+in_list() {
+  local _il_v="$1" _il_e
+  shift
+  for _il_e in "$@"; do
+    [ "$_il_v" = "$_il_e" ] && return 0
   done
   return 1
 }
@@ -427,6 +457,73 @@ _word_in() {
 is_true_word() { _word_in "$1" "$_DEVBIN_TRUE_WORDS"; }
 is_false_word() { _word_in "$1" "$_DEVBIN_FALSE_WORDS"; }
 is_no_default() { _word_in "$1" "$_DEVBIN_NO_DEFAULT"; }
+
+# notes_kind_why <kind> -- rc 0 when <kind> is a kind of release notes devbin
+# makes: changelog, releases or command. Otherwise it prints why on stdout, with
+# no prefix, and the rc is 1. notes_run_why <kind> <declared> -- rc 0 when
+# notes.run's presence fits <kind>, <declared> being yes when notes.run is
+# declared: command needs it, and the other kinds do not read it. Otherwise it
+# prints why, and the rc is 1. THE ONE RULE for release.notes.kind and
+# notes.run: lib/config's validator and lib/release.notes's notes_select each
+# ask here and put their own prefix on the sentence (issue I23456ca).
+notes_kind_why() {
+  case "$1" in
+    changelog | releases | command) return 0 ;;
+  esac
+  printf 'must be changelog, releases or command\n'
+  return 1
+}
+
+notes_run_why() {
+  if [ "$1" = command ]; then
+    [ "$2" = yes ] && return 0
+    printf 'release.notes.run is required under notes.kind: command -- it is what does the work\n'
+    return 1
+  fi
+  [ "$2" = yes ] || return 0
+  printf 'release.notes.run is read only under notes.kind: command, and kind is %s\n' "$1"
+  return 1
+}
+
+# The forms of a declared wait and a declared size, in the words every message
+# about them prints (issue Ice78f11). release_seconds and release_kib below are
+# the one test of each form; lib/config's validator and lib/cmd/release ask
+# them.
+_DEVBIN_DURATION_FORM='a whole number of s, m or h'
+_DEVBIN_SIZE_FORM='a whole number of M or G above 0'
+
+# release_seconds <duration> -- a declared wait (`ci.wait`, `object_wait`,
+# `assets.wait`) in seconds, or a refusal on stderr that names <duration>, and
+# rc 1, when it is not a whole number of s, m or h.
+release_seconds() {
+  local n
+  if [[ ! "$1" =~ ^([0-9]+)([smh])$ ]]; then
+    printf 'release: "%s" is not a duration (%s)\n' "$1" "$_DEVBIN_DURATION_FORM" >&2
+    return 1
+  fi
+  n=$((10#${BASH_REMATCH[1]}))
+  case "${BASH_REMATCH[2]}" in
+    s) printf '%s\n' "$n" ;;
+    m) printf '%s\n' "$((n * 60))" ;;
+    h) printf '%s\n' "$((n * 3600))" ;;
+  esac
+}
+
+# release_kib <size> -- a declared size (`gate_cache.max`) in KiB, or a refusal
+# on stderr that names <size>, and rc 1, when it is not a whole number of M or G
+# above 0.
+release_kib() {
+  local n
+  if [[ ! "$1" =~ ^([1-9][0-9]*)([MG])$ ]]; then
+    printf 'release: "%s" is not a size (%s)\n' "$1" "$_DEVBIN_SIZE_FORM" >&2
+    return 1
+  fi
+  n="${BASH_REMATCH[1]}"
+  case "${BASH_REMATCH[2]}" in
+    M) printf '%s\n' "$((n * 1024))" ;;
+    G) printf '%s\n' "$((n * 1024 * 1024))" ;;
+  esac
+}
 
 # dash_to_empty <name>... -- each named variable holding `-`, the placeholder a
 # tab-separated line carries for an empty field, made empty. A tab is IFS
@@ -587,12 +684,17 @@ run_words() {
   fi
 }
 
-# warn_no_words <key> -- the ONE sentence devbin says when a declared command
-# line holds no words. run_words says it at the site, where the words are about
-# to be run; a caller that may not glob says it through has_words and this. Two
+# _DEVBIN_NO_WORDS -- the ONE sentence devbin says when a declared command line
+# holds no words, after the key that holds it. warn_no_words says it below, and
+# cfg_validate (lib/config) in its own refusal's frame.
+_DEVBIN_NO_WORDS="holds no words, so there is no command to run"
+
+# warn_no_words <key> -- the sentence for a declared command line that holds
+# no words. run_words says it at the site, where the words are about to be
+# run; a caller that may not glob says it through has_words and this. Two
 # readers of a command line and one sentence, rather than the same sentence
 # written out wherever it happens to be needed (issue 0082).
-warn_no_words() { warn "$1 holds no words, so there is no command to run"; }
+warn_no_words() { warn "$1 $_DEVBIN_NO_WORDS"; }
 
 # link_step <link> -- print the path <link> names, one step: its content, and a
 # relative content joined to the link's directory as written. Returns 1 when
@@ -999,7 +1101,7 @@ stage_beside() {
 # passed while `bin/devbin test all` from a human's terminal stopped dead at
 # `replace_file replaces a read-only file` and stayed quiet for eight hours.
 # A false green that is green for everyone who can see it.
-# lib/install:379 already wrote `mv -f` for its own rename; this one had not.
+# lib/install's copy_vendored already wrote `mv -f` for its own rename; this one had not.
 rename_staged() {
   local file="${1%.??????}"
   if ! mv -f "$1" "$file"; then
@@ -1149,6 +1251,36 @@ abs_path() {
     /*) printf '%s' "$1" ;;
     *) printf '%s/%s' "${PROJECT_ROOT:-.}" "$1" ;;
   esac
+}
+
+# dir_kib <path> -- the size of <path> as `du -sk` reads it, in KiB, which
+# every host's du takes. THE ONE READ of a size from du (issue Ia243bed): the
+# cache's gc, clean, worktrees and a gate cache's bound (here and on a leg's
+# host, sent in RELEASE_LEG_REMOTE_SHARED) ask it, and each formats the answer.
+# du's error is held, never printed, so the caller says what it costs. One
+# line, its first field the answer:
+#   whole<TAB><kib>               du read all of it
+#   partial<TAB><kib><TAB><err>   du gave a figure and failed, so the figure
+#                                 is short of what it could not read
+#   unread<TAB>?<TAB><err>        du gave no figure
+# <err> is du's first line of error.
+dir_kib() {
+  local out rc=0 line kib="" err=""
+  out="$(du -sk -- "$1" 2>&1)" || rc=$?
+  while IFS= read -r line; do
+    if [ -z "$kib" ] && [[ "$line" =~ ^([0-9]+)[[:space:]] ]]; then
+      kib="${BASH_REMATCH[1]}"
+    elif [ -z "$err" ] && [ -n "$line" ]; then
+      err="$line"
+    fi
+  done <<<"$out"
+  if [ -z "$kib" ]; then
+    printf 'unread\t?\t%s\n' "${err:-du gave no size (exit $rc)}"
+  elif [ "$rc" -ne 0 ]; then
+    printf 'partial\t%s\t%s\n' "$kib" "${err:-du failed (exit $rc)}"
+  else
+    printf 'whole\t%s\n' "$kib"
+  fi
 }
 
 # dir_unreadable <dir> -- true when <dir> is not a directory this user can list
@@ -1345,6 +1477,16 @@ depth > 0 { depth += brackets($0); if (depth < 0) depth = 0; next }
   printf '%s\n' "$line"
 }
 
+# DEVBIN_VERSION_FILE_DEFAULT -- the version file where project.version_from is
+# not declared: THE ONE PLACE the default is written (issue Ia5e185f), which
+# cfg_version_from (lib/config) and project_version_file read.
+DEVBIN_VERSION_FILE_DEFAULT=VERSION
+
+# project_version_file -- the project's version file: DEVBIN_VERSION_FILE, which
+# the dispatcher exports from cfg_version_from, or the default outside the
+# dispatcher. The one accessor every reader of the exported file asks.
+project_version_file() { printf '%s\n' "${DEVBIN_VERSION_FILE:-$DEVBIN_VERSION_FILE_DEFAULT}"; }
+
 # read_version [file] [role] -- the project version, or `unknown`.
 #
 # THE DRIFT: most projects read a VERSION file; one reads the version out of
@@ -1372,7 +1514,7 @@ depth > 0 { depth += brackets($0); if (depth < 0) depth = 0; next }
 # Callers that pass a <file> are reading a SIDECAR; both forms are real and
 # in-file analysis cannot see the sidecar callers, which live in lib/cmd/version.
 read_version() {
-  local file="${1:-${DEVBIN_VERSION_FILE:-VERSION}}" role path v="" pb
+  local file="${1:-$(project_version_file)}" role path v="" pb
   if [ $# -ge 1 ]; then role="${2:-sidecar}"; else role=version-file; fi
   path="$(version_path "$file")"
   if [ -f "$path" ]; then
@@ -1487,7 +1629,7 @@ plistbuddy_path() {
 # one state has one wording wherever it is reported. A failed read is never an
 # empty file: noread is asked first.
 version_file_state() {
-  local file="${1:-${DEVBIN_VERSION_FILE:-VERSION}}" role="${2:-version-file}" path dir
+  local file="${1:-$(project_version_file)}" role="${2:-version-file}" path dir
   path="$(version_path "$file")"
   if [ -L "$path" ] && [ ! -e "$path" ]; then
     printf 'dangling\n'
@@ -1531,7 +1673,7 @@ version_file_state() {
 # asks replace_problem's question: a read-only one is still rewritten and keeps
 # its mode, and one whose directory takes no new file is not.
 version_unwritten() {
-  local file="${2:-${DEVBIN_VERSION_FILE:-VERSION}}" path said
+  local file="${2:-$(project_version_file)}" path said
   path="$(version_path "$file")"
   [ -e "$path" ] || return 1
   case "$(version_kind "$file")" in
@@ -1571,7 +1713,7 @@ version_unwritten() {
 # answer, so that remedy is never moot. A file set starts or fills is no
 # refusal of its own there.
 version_unread() {
-  local file="${2:-${DEVBIN_VERSION_FILE:-VERSION}}" role="${3:-version-file}"
+  local file="${2:-$(project_version_file)}" role="${3:-version-file}"
   local state ask=no set_it why fix dir elsewhere noun
   if [ "$role" = sidecar ]; then
     elsewhere="drop it from project.version_sidecars"
@@ -1682,7 +1824,7 @@ version_unread() {
 # EXTRACTED BECAUSE A SECOND COPY HAD ALREADY DIVERGED. A copy of the
 # digest elsewhere called `shasum -a 256` directly, and `shasum` is the name
 # that does NOT exist on a minimal Linux image -- the exact case the comment
-# below was written to cover. The knowledge was documented in one place and
+# above was written to cover. The knowledge was documented in one place and
 # re-implemented in another: the Highlander failure in its ordinary form, not
 # two algorithms but two copies of one DECISION, only one carrying the fix.
 #
@@ -1711,6 +1853,32 @@ SHA256_SH='if command -v shasum >/dev/null 2>&1; then h="shasum -a 256"; else h=
 sha256_files() {
   [ $# -gt 0 ] || return 0
   sha256_run "$@"
+}
+
+# sums_lines <names-var> <shas-var> <bad-var> <text> -- the one parser of a
+# `<sha256>  <name>` line, as sha256_run writes it and a sha256 check reads it
+# (issues I819eb96 and I77680a5). Each line of <text> that is not empty gives
+# its name and sha, appended to the arrays <names-var> and <shas-var> in step.
+# Each fault is appended to <bad-var> in the words every reader prints: a line
+# in another form, and a name given twice, since which sum is the file's is not
+# knowable. A release's SHA256SUMS (release_sums_agree, formula's sums_problem
+# and sums_of), a cache entry's (cache_entry_verifies) and install's manifest
+# rows (_two_space_to_tab) are read here. Pure.
+sums_lines() {
+  local -n _sl_names="$1" _sl_shas="$2" _sl_bad="$3"
+  local _sl_line _sl_n
+  while IFS= read -r _sl_line; do
+    [ -n "$_sl_line" ] || continue
+    if [[ ! "$_sl_line" =~ ^([0-9a-f]{64})\ \ (.+)$ ]]; then
+      _sl_bad+=("a line of it is not '<sha256>  <name>': $_sl_line")
+      continue
+    fi
+    for _sl_n in ${_sl_names[@]+"${_sl_names[@]}"}; do
+      [ "$_sl_n" != "${BASH_REMATCH[2]}" ] || _sl_bad+=("it names ${BASH_REMATCH[2]} twice")
+    done
+    _sl_names+=("${BASH_REMATCH[2]}")
+    _sl_shas+=("${BASH_REMATCH[1]}")
+  done <<<"$4"
 }
 
 # sha256_stdin -- SHA256 of stdin, bare hex, no trailing path field.
@@ -1749,8 +1917,8 @@ _clean_shown() {
 }
 
 # _clean_marked_without_read <dir> -- does <dir> carry a cargo marker that needs
-# no read: a .rustc_info.json that is a regular file and no link, as find's
-# -type f takes it, or a .fingerprint directory under debug/ or release/?
+# no read: a .rustc_info.json that is a regular file and no link
+# (cargo_target_root), or a .fingerprint directory under debug/ or release/?
 #
 # ONE HOME FOR THE QUESTION (issue 0131). The walk and the classification each
 # decided it, and disagreed: the walk skipped a tag only beside .rustc_info.json
@@ -1760,7 +1928,7 @@ _clean_shown() {
 # tag beside a symlinked .rustc_info.json was skipped for a candidate no other
 # line would add.
 _clean_marked_without_read() {
-  { [ -f "$1/.rustc_info.json" ] && [ ! -L "$1/.rustc_info.json" ]; } ||
+  cargo_target_root "$1" ||
     [ -d "$1/debug/.fingerprint" ] || [ -d "$1/release/.fingerprint" ]
 }
 
@@ -1897,10 +2065,12 @@ _clean_peer_dirs() {
 
 # cargo_target_root <dir> -- true when <dir> is a cargo target dir's root by
 # the file cargo writes there and nowhere else, .rustc_info.json (issue 0131,
-# measured on cargo 1.98.1). The one test that tells a per-node target dir
-# inside a tree (_clean_peer_dirs) from a target triple's (build_triple_dirs).
+# measured on cargo 1.98.1), a regular file and no link, as find's -type f
+# takes it. The one test of that file: it tells a per-node target dir inside a
+# tree (_clean_peer_dirs) from a target triple's (build_triple_dirs), and it is
+# the clean's first marker that needs no read (_clean_marked_without_read).
 cargo_target_root() {
-  [ -f "$1/.rustc_info.json" ]
+  [ -f "$1/.rustc_info.json" ] && [ ! -L "$1/.rustc_info.json" ]
 }
 
 # build_triple_dirs <dir> <out-var> -- the target-triple directories inside a
@@ -1962,7 +2132,7 @@ cargo_target_dir_why() {
 # THE VALUE IS JUDGED FIRST, BY cargo_target_dir_why, so one value has one
 # verdict wherever it is asked (issue 0166). This held a guard of its own that
 # knew only "not absolute", and tidied `/` to an empty string, which
-# cargo_place answered with a 3 that nothing here read: the filesystem root,
+# path_place answered with a 3 that nothing here read: the filesystem root,
 # under any number of slashes, came out "outside the project". No caller met
 # it, since each asks cargo_target_dir_why first; a direct question did.
 #
@@ -1985,13 +2155,13 @@ cargo_target_dir_why() {
 # build, so its longest existing ancestor is resolved by physical_dir and the
 # rest appended; a link inside the project to a directory outside it is not
 # followed by the clean's find, so a tree beneath one is outside. Containment
-# is asked with -ef up the resolved ancestor, not by comparing text: /var and
+# is asked of path_at_or_below, by identity, not by comparing text: /var and
 # /private/var name one directory on macOS, and APFS ignores case, so a value
 # spelled either way was refused though it is the project's. The rest may hold
 # no `.` or `..`, since where those land beneath a directory that does not
 # exist yet cannot be read. <root> itself is no tree the clean removes either.
 cargo_tree_outside_why() {
-  local t="$1" root="$2" pa x shown why rc=0
+  local t="$1" root="$2" pa shown why rc=0
   # THE VALUE FIRST, in cargo_target_dir_why's words: empty, holding a newline,
   # the root, or relative, which the walk up below never ends on (a relative
   # value spun it for 11 minutes). What passes is absolute and below the root.
@@ -2000,13 +2170,12 @@ cargo_tree_outside_why() {
     printf '%s\n' "$why"
     return 0
   fi
-  while [[ "$t" == *//* ]]; do t="${t//\/\//\/}"; done
-  t="${t%/}"
-  cargo_place "$t" pa || rc=$?
+  path_tidy t
+  path_place "$t" pa || rc=$?
   # ONLY 0 GOES ON TO THE WALK (issue 0166): a status read by no branch here
   # walked an empty path to "outside", as the root's 3 did. A 3, a path that is
   # not absolute, cannot follow the value check above; it, and any status
-  # cargo_place may come to return, is named by its number and never walked.
+  # path_place may come to return, is named by its number and never walked.
   case "$rc" in
     0) ;;
     2)
@@ -2020,7 +2189,7 @@ cargo_tree_outside_why() {
       ;;
     *)
       printf -v shown '%q' "$t"
-      printf '%s\n' "cannot be placed: cargo_place answered $rc for $shown, a status this does not read"
+      printf '%s\n' "cannot be placed: path_place answered $rc for $shown, a status this does not read"
       return 0
       ;;
   esac
@@ -2028,11 +2197,7 @@ cargo_tree_outside_why() {
     printf '%s\n' "is the project root, which the clean does not remove, and the release artefacts left there would read as this cycle's"
     return 0
   fi
-  x="$pa"
-  while :; do
-    [ "$x" -ef "$root" ] && return 0
-    _path_parent x || break
-  done
+  path_at_or_below "$pa" "$root" && return 0
   if [ "$pa" = "$t" ]; then
     printf '%s\n' "is outside the project, which the clean does not reach, and the release artefacts left there would read as this cycle's"
   else
@@ -2041,52 +2206,55 @@ cargo_tree_outside_why() {
   fi
 }
 
-# cargo_place <path> <out-var> -- <path>, absolute, placed as it resolves, into
+# path_place <path> <out-var> -- <path>, absolute, placed as it resolves, into
 # <out-var>: its longest existing ancestor resolved by physical_dir, the rest
-# appended as written (issue 0150; cargo_tree_outside_why's until then). The
-# one statement of where a tree devbin did not make lands: the path need not
-# exist, as a build tree before its build does not. 1 when the ancestor cannot
-# be entered, <out-var> then holding it; 3, at once, when <path> is not
-# absolute; 2 when the rest names . or ..,
-# since where those land beneath a directory that does not exist yet cannot be
-# read. A `..` in the existing part is the kernel's, and is resolved with it,
-# so cargo's `native/cli/../../target` is placed at the project's target.
+# appended as written (issue 0150; cargo_tree_outside_why's until then, and
+# cargo_place until issue Ib2e39e1 gave it a name that is no one caller's). THE
+# ONE STATEMENT of where a path that need not exist lands, as a build tree
+# before its build does not: the gate's out dir (_gate_out_ignore_file) and a
+# dark link's target (fullcycle) are placed here too. The walk up stops at the
+# first entry there at all, a file or a link to nothing among them, and takes
+# _path_parent as its step. 1 when that entry cannot be entered, <out-var> then
+# holding it; 3, at once, when <path> is not absolute; 2 when the rest names .
+# or .., since where those land beneath a directory that does not exist yet
+# cannot be read. A `..` in the existing part is the kernel's, and is resolved
+# with it, so cargo's `native/cli/../../target` is placed at the project's
+# target.
 #
 # GETCWD, an optional third argument, places the existing part as the
 # filesystem spells it (physical_dir's getcwd), not as it was typed: on a
 # case-insensitive volume the two differ, and a caller comparing against a path
 # another tool recorded, as macos does against Launch Services' records (issue
 # 0243), needs the filesystem's.
-cargo_place() {
-  local _cp_t="$1" _cp_a _cp_rest="" _cp_pa
-  local -n _cp_out="$2"
+path_place() {
+  local _pl_t="$1" _pl_a _pl_rest="" _pl_pa
+  local -n _pl_out="$2"
   # An absolute path only, returning 3 at once for any other: the walk up
   # below never ends on one with no leading /.
-  case "$_cp_t" in
+  case "$_pl_t" in
     /*) ;;
     *)
-      _cp_out="$_cp_t"
+      _pl_out="$_pl_t"
       return 3
       ;;
   esac
-  _cp_a="$_cp_t"
-  while [ -n "$_cp_a" ] && [ ! -e "$_cp_a" ] && [ ! -L "$_cp_a" ]; do
-    _cp_rest="${_cp_a##*/}${_cp_rest:+/$_cp_rest}"
-    _cp_a="${_cp_a%/*}"
+  _pl_a="$_pl_t"
+  while [ ! -e "$_pl_a" ] && [ ! -L "$_pl_a" ]; do
+    _pl_rest="${_pl_a##*/}${_pl_rest:+/$_pl_rest}"
+    _path_parent _pl_a || break
   done
-  [ -n "$_cp_a" ] || _cp_a=/
-  case "/$_cp_rest/" in
+  case "/$_pl_rest/" in
     */./* | */../*)
-      _cp_out="$_cp_t"
+      _pl_out="$_pl_t"
       return 2
       ;;
   esac
-  if ! physical_dir "$_cp_a" _cp_pa "${3-}"; then
-    _cp_out="$_cp_a"
+  if ! physical_dir "$_pl_a" _pl_pa "${3-}"; then
+    _pl_out="$_pl_a"
     return 1
   fi
-  _cp_out="${_cp_pa%/}${_cp_rest:+/$_cp_rest}"
-  [ -n "$_cp_out" ] || _cp_out=/
+  _pl_out="${_pl_pa%/}${_pl_rest:+/$_pl_rest}"
+  [ -n "$_pl_out" ] || _pl_out=/
 }
 
 # _path_parent <var> -- the directory above the absolute path in <var>, into
@@ -2096,6 +2264,32 @@ _path_parent() {
   [ "$_pp_p" != / ] || return 1
   _pp_p="${_pp_p%/*}"
   [ -n "$_pp_p" ] || _pp_p=/
+}
+
+# path_at_or_below <path> <dir> -- true when <path> is <dir> or lies beneath
+# it: <path> and each directory above it are asked by identity (-ef) against
+# <dir>, never by comparing text. /var and /private/var name one directory on
+# macOS, APFS ignores case, and a leading // or a `..` after a link spells a
+# directory another way. <path> is absolute, placed as it resolves
+# (path_place) or resolved (physical_dir); a part of it that does not exist
+# yet is no directory, and the walk passes it by. 2, at once, for a path that
+# is not absolute, which the walk up never ends on. THE ONE ANSWER to whether
+# a path is at or below another (issue I5771f89): a build tree
+# (cargo_tree_outside_why), a release snapshot and a scratch directory
+# (scratch_outside) are asked here, and so are the working directory against
+# the project (bin/devbin's wrong-tree guard) and a scratch against each
+# worktree (worktrees), whose compares of text missed a spelling in other
+# letters (issue Iec6abb0).
+path_at_or_below() {
+  local x="$1"
+  case "$x" in
+    /*) ;;
+    *) return 2 ;;
+  esac
+  while :; do
+    [ "$x" -ef "$2" ] && return 0
+    _path_parent x || return 1
+  done
 }
 
 # build_tree_rebuildable <tree> <manifest> -- 0 when <manifest> sits beside
@@ -2111,7 +2305,7 @@ build_tree_rebuildable() {
 }
 
 # cargo_tree_same <a> <b> -- true when two build trees are one: the same text,
-# or the same directory where both exist. Compare trees as cargo_place placed
+# or the same directory where both exist. Compare trees as path_place placed
 # them, since cargo does not tidy a `..`. check targetdir's until issue 0164,
 # which put fullcycle's question about the machine's config to it too.
 cargo_tree_same() {
@@ -2144,6 +2338,18 @@ cargo_home_dir() {
   printf '%s\n' "${h%/}"
 }
 
+# cargo_config_names <array-var> -- the names a cargo config file takes in a
+# config directory, a .cargo or CARGO_HOME, into <array-var>, in the order
+# cargo takes them: `config`, then `config.toml`. The last is the name cargo's
+# own docs give, and the one devbin names where there is none. THE ONE
+# STATEMENT OF THE TWO NAMES (issue Ie86d576): which of them cargo reads is
+# cargo_config_file's to say, and a walk that looks for any config looks for
+# each name here.
+cargo_config_names() {
+  local -n _ccn_out="$1"
+  _ccn_out=(config config.toml)
+}
+
 # cargo_config_file <dir> -- the config file cargo reads in the config
 # directory <dir>, a .cargo or CARGO_HOME, or nothing when it reads none:
 # `config` where it can be opened, else `config.toml` where it is there at all.
@@ -2152,12 +2358,15 @@ cargo_home_dir() {
 # `config` it cannot open, or a dangling link, it passes over in silence; and a
 # config.toml it cannot read, it fails on. The one statement of which file
 # that is (issue 0164): check targetdir read config.toml first, so it named,
-# and took the value of, a file cargo ignores.
+# and took the value of, a file cargo ignores. The names, in that order, are
+# cargo_config_names'.
 cargo_config_file() {
-  if [ -r "${1%/}/config" ]; then
-    printf '%s\n' "${1%/}/config"
-  elif [ -e "${1%/}/config.toml" ]; then
-    printf '%s\n' "${1%/}/config.toml"
+  local -a n
+  cargo_config_names n
+  if [ -r "${1%/}/${n[0]}" ]; then
+    printf '%s\n' "${1%/}/${n[0]}"
+  elif [ -e "${1%/}/${n[1]}" ]; then
+    printf '%s\n' "${1%/}/${n[1]}"
   fi
   return 0
 }
@@ -2194,7 +2403,7 @@ cargo_project_tree() {
   [ -n "$_cpt_x" ] || return 0
   _cpt_f="$_cpt_c" _cpt_v="$_cpt_x"
   case "$_cpt_v" in /*) _cpt_p="${_cpt_v%/}" ;; *) _cpt_p="$PROJECT_ROOT/${_cpt_v%/}" ;; esac
-  cargo_place "$_cpt_p" _cpt_t || _cpt_t="$_cpt_p"
+  path_place "$_cpt_p" _cpt_t || _cpt_t="$_cpt_p"
 }
 
 # cargo_env_carrier -- the name of the environment variable that decides
@@ -2209,21 +2418,42 @@ cargo_env_carrier() {
   fi
 }
 
+# _DEVBIN_CARGO_PRUNES -- the directories every cargo walk prunes: somebody
+# else's crates and trees, never this project's. cargo_walk prunes them, and
+# check autotests prints them as the frame it looked at (issue Icd9f502).
+_DEVBIN_CARGO_PRUNES=".git node_modules .direnv deps _build .venv"
+
+# prune_clause <array> <name>... -- <array> set to find's words that prune each
+# directory named <name>: `( -name <a> -o -name <b> ... ) -prune -o`. Pure.
+prune_clause() {
+  local -n _pc_out="$1"
+  local _pc_n
+  shift
+  _pc_out=('(')
+  for _pc_n in "$@"; do
+    [ "${#_pc_out[@]}" -eq 1 ] || _pc_out+=(-o)
+    _pc_out+=(-name "$_pc_n")
+  done
+  _pc_out+=(')' -prune -o)
+}
+
 # cargo_walk <find expression> -- find_walk over this project with the prunes
 # every cargo walk shares: somebody else's crates and trees, never this
 # project's (issue 0150; cargo_target_dirs' walk until then). find_walk's
 # status.
 cargo_walk() {
+  local -a _cw_names _cw_prune
+  read -r -a _cw_names <<<"$_DEVBIN_CARGO_PRUNES"
+  prune_clause _cw_prune "${_cw_names[@]}"
   # find-status: returned to the caller, and each caller reads it.
-  find_walk "${PROJECT_ROOT:-.}" -ignore_readdir_race \
-    \( -name .git -o -name node_modules -o -name .direnv \
-       -o -name deps -o -name _build -o -name .venv \) -prune -o "$@"
+  find_walk "${PROJECT_ROOT:-.}" -ignore_readdir_race "${_cw_prune[@]}" "$@"
 }
 
 # cargo_carrier_present <dir> -- 0 when a cargo config that could move the
 # build tree of the crate in <dir> is present: a .cargo/config.toml or
-# .cargo/config naming target-dir in <dir> or any directory above it, or a
-# config.toml or config naming it in CARGO_HOME (issue 0150).
+# .cargo/config naming target-dir in <dir> or any directory above it, or the
+# config cargo reads in CARGO_HOME (cargo_config_file) naming it (issues 0150,
+# 0164).
 #
 # PRESENCE ONLY: it asks whether a file names the key, never what the key
 # sets, so cargo stays the one resolver (cargo_build_dir): it decides WHETHER
@@ -2251,13 +2481,18 @@ cargo_carrier_present() {
 # with TMPDIR under $HOME the probe gave up, and a machine-wide fork failed). A
 # directory that cannot be placed is 0, failing open.
 cargo_config_above() {
-  local d f h
+  local d f h n hn
+  local -a names
   physical_dir "$1" d || return 0
   h="$(cargo_home_dir)"
+  cargo_config_names names
   while :; do
-    for f in "${d%/}/.cargo/config.toml" "${d%/}/.cargo/config"; do
-      if [ "${2:-}" = --not-home ] && { [ "$f" -ef "$h/config.toml" ] || [ "$f" -ef "$h/config" ]; }; then
-        continue
+    for n in "${names[@]}"; do
+      f="${d%/}/.cargo/$n"
+      if [ "${2:-}" = --not-home ]; then
+        for hn in "${names[@]}"; do
+          [ "$f" -ef "$h/$hn" ] && continue 2
+        done
       fi
       _cargo_names_target_dir "$f" && return 0
     done
@@ -2372,14 +2607,21 @@ cargo_build_dirs() {
   local -a _cbds_noroots=()
   local -n _cbds_c="$1" _cbds_t="$2" _cbds_r="${3:-_cbds_noroots}"
   local _cbds_m _cbds_d _cbds_tree _cbds_root _cbds_rc=0 _cbds_cfgname="${4:-}" _cbds_hname="${5:-}" _cbds_hf=""
-  local -a _cbds_list=() _cbds_met=()
+  local -a _cbds_list=() _cbds_met=() _cbds_names=() _cbds_cfgx=()
+  local _cbds_n
   _cbds_c=() _cbds_t=() _cbds_r=()
   # NUL-separated, read whole with its status by nul_read (issue 0150: read a
   # line at a time, a crate directory whose name ends in a newline split, its
   # config unseen, and the cycle read INCONCLUSIVE at rc 0).
   # A config is one directly in a .cargo directory, never one beneath it, as a
-  # project-local CARGO_HOME's .cargo/git/db/<repo>/config is not; a manifest or
-  # a config may be a link, which cargo follows.
+  # project-local CARGO_HOME's .cargo/git/db/<repo>/config is not, under each
+  # name cargo takes (cargo_config_names); a manifest or a config may be a
+  # link, which cargo follows.
+  cargo_config_names _cbds_names
+  for _cbds_n in "${_cbds_names[@]}"; do
+    [ "${#_cbds_cfgx[@]}" -eq 0 ] || _cbds_cfgx+=(-o)
+    _cbds_cfgx+=(-path "*/.cargo/$_cbds_n")
+  done
   if [ -n "$_cbds_hname" ]; then
     # mktemp names its own failure; with no file the holes cannot be read
     # back, and the empty entry below counts one beneath every config.
@@ -2387,7 +2629,7 @@ cargo_build_dirs() {
   fi
   if ! FIND_WALK_HOLES="$_cbds_hf" nul_read _cbds_list cargo_walk -name target \( -type d -o -type l \) -prune -o \
     \( -name Cargo.toml \( -type f -o -type l \) -print0 \) -o \
-    \( \( -path '*/.cargo/config.toml' -o -path '*/.cargo/config' \) \( -type f -o -type l \) -print0 \); then
+    \( \( "${_cbds_cfgx[@]}" \) \( -type f -o -type l \) -print0 \); then
     warn "could not read the whole project for its crates (the error above names it), so a crate beneath what it could not read was not asked about"
     _cbds_rc=2
   fi
@@ -2404,8 +2646,11 @@ cargo_build_dirs() {
   fi
   for _cbds_m in ${_cbds_list[@]+"${_cbds_list[@]}"}; do
     [ -n "$_cbds_m" ] || continue
+    # The walk prints manifests and configs alone, so what is not a manifest is
+    # a config.
     case "$_cbds_m" in
-      */.cargo/config.toml | */.cargo/config)
+      */Cargo.toml) ;;
+      *)
         ! _cargo_names_target_dir "$_cbds_m" || _cbds_met+=("$_cbds_m")
         continue
         ;;
@@ -2429,7 +2674,7 @@ cargo_build_dirs() {
 }
 
 # cargo_probe_build_dir <tree-var> [<from-dir>] -- where cargo sends a crate's
-# build tree from <from-dir>, placed (cargo_place), into <tree-var>; empty when
+# build tree from <from-dir>, placed (path_place), into <tree-var>; empty when
 # nothing moves it from the crate's own target. A throwaway crate in a scratch
 # directory is asked of cargo run in <from-dir> (cargo_build_dir), which reads
 # the configs found from there, so the answer is what a config there or above
@@ -2439,7 +2684,7 @@ cargo_build_dirs() {
 # reading, cargo_home_build_dir. Statuses as below.
 #
 # cargo_home_build_dir <tree-var> -- where the machine's cargo config alone
-# sends a crate's build tree, placed as it resolves (cargo_place), into
+# sends a crate's build tree, placed as it resolves (path_place), into
 # <tree-var>; empty when it moves nothing (issue 0150). The one reading of the
 # machine's config: check targetdir attributes a fork to it, and fullcycle names
 # its file, by this answer, compared with cargo_tree_same (issue 0164). Asked of
@@ -2495,7 +2740,7 @@ cargo_probe_build_dir() {
   fi
   if [ "$_chb_rc" -eq 0 ] && [ "$_chb_tree" != "$_chb_p/target" ] &&
     [ "$_chb_tree" != "$_chb_root/target" ]; then
-    cargo_place "$_chb_tree" _chb_out || _chb_out="$_chb_tree"
+    path_place "$_chb_tree" _chb_out || _chb_out="$_chb_tree"
   fi
   rm -rf "$_chb_s"
   return "$_chb_rc"
@@ -2698,7 +2943,8 @@ unset FIND_WALK_HOLES FIND_WALK_QUIET
 #   suppresses find's implicit -print; otherwise status 2, naming it.
 #
 # find_list is built on this: find_walk, sorted, read into an array. The locals
-# carry their own prefix, as find_list's do.
+# carry their own prefix, _fw_, since _find_walk_find reads them through bash's
+# dynamic scope.
 find_walk() {
   local -a _fw_pre=() _fw_paths=() _fw_glob=() _fw_expr=() _fw_marks=() _fw_prune=() _fw_sel=() _fw_args=("$@")
   local _fw_rc _fw_d _fw_p _fw_rel _fw_max="" _fw_fd _fw_efd _fw_act=0 _fw_a _fw_in _fw_dn _fw_pn _fw_prog
@@ -2810,7 +3056,7 @@ find_walk() {
     _fw_d="${_fw_marks[_fw_k]}" _fw_kind="${_fw_marks[_fw_k + 1]}"
     # Named once, however many start paths or spellings reached it.
     _fw_dn="$_fw_d"
-    _find_walk_tidy _fw_dn
+    path_tidy _fw_dn
     [ -z "${_fw_said[$_fw_dn]:-}" ] || continue
     if [ -n "$_fw_max" ]; then
       # A HOLE WHEN ANY START PATH IT LIES UNDER WOULD HAVE ENTERED IT: under
@@ -2824,7 +3070,7 @@ find_walk() {
       _fw_in=0
       for _fw_p in "${_fw_paths[@]}"; do
         _fw_pn="$_fw_p"
-        _find_walk_tidy _fw_pn
+        path_tidy _fw_pn
         if [ "$_fw_dn" = "$_fw_pn" ]; then
           _fw_rel=""
         else
@@ -2879,19 +3125,56 @@ _find_walk_find() {
     \( "${_fw_expr[@]}" \) 3>&1 >&"$_fw_fd" 2>&"$_fw_efd"
 }
 
-# _find_walk_tidy <var> -- the path in <var> with every run of / as one and a
-# trailing / dropped, / itself kept: how find_walk reads a depth, and the one
-# place its paths are tidied. It is spelling only, by design: real_path and
-# physical_dir resolve a path through the filesystem, need it to exist and
-# follow its links, which a depth count must not; and link_step keeps a link's
-# text untidied on purpose, since the kernel reads a `..` after the name
-# before it.
-_find_walk_tidy() {
-  local -n _fwt_p="$1"
-  while [[ "$_fwt_p" == *//* ]]; do
-    _fwt_p="${_fwt_p//\/\//\/}"
+# path_shown <path> -- <path> as a reader should see it: relative to the
+# project root, where every remedy is typed from, `.` for the root itself, and
+# as given anywhere else. THE ONE PLACE a path is made relative to the root
+# (issue I4cb7845): help, resolve, howto, check, new, fullcycle, release and
+# lib_rel each stripped "$PROJECT_ROOT"/ inline. Relative only where the path
+# really sits under a PROJECT_ROOT that is set: stripping an empty root would
+# take the leading slash alone and print a path that names nothing, so
+# anywhere else the path as given is the honest answer. Pure.
+path_shown() {
+  if [ -n "${PROJECT_ROOT:-}" ] && [ "$1" = "$PROJECT_ROOT" ]; then
+    printf '.\n'
+    return 0
+  fi
+  case "$1" in
+    "${PROJECT_ROOT:-/nonexistent/}"/*) printf '%s\n' "${1#"$PROJECT_ROOT"/}" ;;
+    *) printf '%s\n' "$1" ;;
+  esac
+}
+
+# config_path -- this project's config file, <DEVBIN_DIR>/config.yaml: THE ONE
+# PLACE its path is written (issue Id7232c1), for the dispatcher and every
+# handler that reads or names it. Returns 1, printing nothing, where DEVBIN_DIR
+# is not set, so a caller says what that means for it. Pure.
+config_path() {
+  [ -n "${DEVBIN_DIR:-}" ] || return 1
+  printf '%s\n' "$DEVBIN_DIR/config.yaml"
+}
+
+# config_shown -- config_path as a message names it, through path_shown:
+# bin/.devbin/config.yaml in a project. Returns 1, printing nothing, where
+# config_path does. Pure.
+config_shown() {
+  local p
+  p="$(config_path)" || return 1
+  path_shown "$p"
+}
+
+# path_tidy <var> -- the path in <var> with every run of / as one and a
+# trailing / dropped, / itself kept: how find_walk reads a depth and
+# cargo_tree_outside_why reads a target, and the one place a path's slashes
+# are tidied. It is spelling only, by design: real_path and physical_dir
+# resolve a path through the filesystem, need it to exist and follow its
+# links, which a depth count must not; and link_step keeps a link's text
+# untidied on purpose, since the kernel reads a `..` after the name before it.
+path_tidy() {
+  local -n _pt_p="$1"
+  while [[ "$_pt_p" == *//* ]]; do
+    _pt_p="${_pt_p//\/\//\/}"
   done
-  [ "$_fwt_p" = / ] || _fwt_p="${_fwt_p%/}"
+  [ "$_pt_p" = / ] || _pt_p="${_pt_p%/}"
 }
 
 # nul_read <array> <command> [<arg>...] -- the NUL-terminated records <command>
@@ -2957,6 +3240,31 @@ nul_read() {
   fi
   _nr_out=("${_nr_out[@]:0:_nr_n-1}")
   return "$_nr_rc"
+}
+
+# status_paths <command> [<arg>...] -- every path that <command>'s `git status
+# --porcelain=v1 -z` names, one per line, and <command>'s own status, read
+# whole by nul_read. A rename or a copy is both of its paths, its new path and
+# then its source, which git writes as the next record. EITHER COLUMN SAYS SO
+# (issue Ifc7c3e3): X, the index's, for a staged rename, and Y, the work
+# tree's, for one git finds there, eg after `git add -N`. Read from X alone, a
+# work-tree rename lost its pair and its source read as a dirty path of its
+# own. The one reader of status records here: a caller that names dirty paths
+# asks this, and never splits a record itself.
+status_paths() {
+  local _sp_rec _sp_source=no _sp_rc=0
+  local -a _sp_recs=()
+  nul_read _sp_recs "$@" || _sp_rc=$?
+  for _sp_rec in ${_sp_recs[@]+"${_sp_recs[@]}"}; do
+    if [ "$_sp_source" = yes ]; then
+      printf '%s\n' "$_sp_rec"
+      _sp_source=no
+      continue
+    fi
+    printf '%s\n' "${_sp_rec:3}"
+    case "${_sp_rec:0:2}" in [RC]? | ?[RC]) _sp_source=yes ;; esac
+  done
+  return "$_sp_rc"
 }
 
 # find_list <array> <find operands and expression> -- find_walk, sorted, read
@@ -3080,8 +3388,11 @@ mtime_epoch() {
 # reports. The check is made BEFORE anything is created, on physical paths, so
 # a symlinked $TMPDIR cannot hide inside, through physical_dir, the one turn of
 # a directory into one: a copy of its own kept a leading //, so a root spelled
-# that way walked past the check (issue 0162). `release` and `worktrees` both
-# make their scratch here (issue 0245).
+# that way walked past the check (issue 0162). Inside is asked of
+# path_at_or_below, by identity: a compare of the two paths' text missed a
+# TMPDIR typed in another case than the project's directory, on a disk that
+# folds case, since physical_dir keeps the case typed (issue I5771f89).
+# `release` and `worktrees` both make their scratch here (issue 0245).
 scratch_outside() {
   local who="$1" root base dir
   if ! physical_dir "$2" root; then
@@ -3092,12 +3403,10 @@ scratch_outside() {
     warn "$who: TMPDIR (${TMPDIR:-/tmp}) is not a directory, so there is nowhere to make a scratch directory"
     return 1
   fi
-  case "$base/" in
-    "$root"/*)
-      warn "$who: TMPDIR ($base) is inside the project ($root), and a scratch made there is dirt this run would then report -- point TMPDIR outside the project"
-      return 1
-      ;;
-  esac
+  if path_at_or_below "$base" "$root"; then
+    warn "$who: TMPDIR ($base) is inside the project ($root), and a scratch made there is dirt this run would then report -- point TMPDIR outside the project"
+    return 1
+  fi
   if ! dir="$(mktemp -d "$base/$3.XXXXXX")"; then
     warn "$who: cannot make a scratch directory under $base"
     return 1
@@ -3413,9 +3722,11 @@ git_remote() {
   fi
 }
 
-# url_host_path <url> -- a remote url read as HOST<TAB>OWNER/NAME, a trailing
-# `/` and `.git` dropped, for a project's own command that needs whose a remote
-# is; release_repo reads its remote through it. The userinfo is dropped to its
+# url_host_path <url> -- a remote url read as HOST<TAB>OWNER/NAME, the `/`s its
+# path opens with and a trailing `/` and `.git` dropped, for a project's own
+# command that needs whose a remote is; release_repo reads its remote through
+# it. git's scp form `host:/owner/name` and a doubled slash after a url's host
+# each open the path with a `/` (issue Iaf9c996). The userinfo is dropped to its
 # FIRST @, as git reads one. A url with a scheme has its host in its authority,
 # after `://` and before the first `/`, its userinfo and port dropped, so an @
 # in the path is the path's. One with no scheme is git's scp-like form whenever no
@@ -3454,6 +3765,7 @@ url_host_path() {
     "") return 2 ;;
     *@*) return 3 ;;
   esac
+  path="${path#"${path%%[!/]*}"}"
   path="${path%/}"
   path="${path%.git}"
   [[ "$path" =~ ^[^/[:space:]]+/[^/[:space:]]+$ ]] || return 4
@@ -3840,13 +4152,12 @@ platform_arch() {
 # one: such a command would answer that handler's get with nothing pulled.
 CORE_VERBS=(cache)
 
-# is_core_verb <word> -- true when <word> is one of CORE_VERBS. Pure.
+# is_core_verb <word> -- true when <word> is one of CORE_VERBS, matched whole
+# (_word_in). The local IFS joins the list on a space, whatever the caller's
+# IFS is. Pure.
 is_core_verb() {
-  local v
-  for v in "${CORE_VERBS[@]}"; do
-    [ "$v" != "$1" ] || return 0
-  done
-  return 1
+  local IFS=' '
+  _word_in "$1" "${CORE_VERBS[*]}"
 }
 
 # core_verb <verb> <arg>... -- the built-in <verb>, one of CORE_VERBS, run by
@@ -3865,8 +4176,9 @@ core_verb() {
 # was named: `<root><TAB>declared` from DEVBIN_CACHE_HOME, or the XDG cache
 # directory's devbin, `<root><TAB>default`, when that is unset or empty. When the
 # default is asked for and the XDG cache directory cannot be named, it prints
-# why instead, at status 1. The cache command and doctor both ask it, so the two
-# name one root, and say one thing when there is none.
+# why instead, at status 1. cache_place, below, is its one reader, so the cache
+# command, doctor and the release's gates name one root, and say one thing when
+# there is none.
 cache_root_resolved() {
   local base
   if [ -n "${DEVBIN_CACHE_HOME:-}" ]; then
@@ -3908,8 +4220,7 @@ cache_root_problem() {
     return 1
   fi
   until [ -e "$d" ] || [ -L "$d" ]; do
-    d="${d%/*}"
-    [ -n "$d" ] || d=/
+    _path_parent d || break
   done
   if [ ! -e "$d" ]; then
     printf 'cannot be made: %s is a link to nothing' "$d"
@@ -3924,6 +4235,51 @@ cache_root_problem() {
     return 0
   fi
   return 1
+}
+
+# cache_name_problem <name> -- why <name>, a project's name, cannot name that
+# project's directory under the cache root, or nothing, at status 1, when it
+# can. THE ONE RULE for the name (issue I72a8056): one directory name, so not
+# empty, `.` or `..`, and with no `/`, since gc removes under the directory it
+# names. Pure.
+cache_name_problem() {
+  case "$1" in
+    '' | . | .. | */*)
+      printf "project.name '%s' is not one directory name, so the registry has no place for this project" "$1"
+      return 0
+      ;;
+  esac
+  return 1
+}
+
+# cache_place [<name>] -- the cache root checked (cache_root_resolved and
+# cache_root_problem), and given <name>, the directory under it of the project
+# of that name, held to cache_name_problem. The one reader of
+# cache_root_resolved's line (issue I72a8056), for the cache command, doctor
+# and the release's gates. One line, its first field the answer:
+#   ok<TAB><root><TAB><how><TAB><dir>   <dir> is empty when no name was given
+#   none<TAB><why>                      no root can be named
+#   unusable<TAB><root><TAB><how><TAB><why>
+#   badname<TAB><why>
+# <how> is declared or default. The name is asked first, so a bad name is said
+# whatever the root.
+cache_place() {
+  local line root how why
+  if [ "$#" -gt 0 ] && why="$(cache_name_problem "$1")"; then
+    printf 'badname\t%s\n' "$why"
+    return 0
+  fi
+  if ! line="$(cache_root_resolved)"; then
+    printf 'none\t%s\n' "$line"
+    return 0
+  fi
+  root="${line%%$'\t'*}"
+  how="${line#*$'\t'}"
+  if why="$(cache_root_problem "$root")"; then
+    printf 'unusable\t%s\t%s\t%s\n' "$root" "$how" "$why"
+    return 0
+  fi
+  printf 'ok\t%s\t%s\t%s\n' "$root" "$how" "${1:+$root/$1}"
 }
 
 # cache_path_problem <path> -- why <path> cannot be one of a build: block's
@@ -3941,11 +4297,17 @@ cache_path_problem() { relative_path_problem "$1" "the project root"; }
 # relative_path_problem <path> <root> -- why <path> cannot be a path below the
 # directory <root> names, in cache_path_problem's terms, or nothing, at status
 # 1, when it can (issue 0326: a tool's file in the dev tree is below the
-# project root, and its place in opt and brew below the tool's tree root).
+# project root, and its place in opt and brew below the tool's tree root). A
+# path is one line, as git names it. THE ONE RULE FOR A PATH BELOW A ROOT
+# (issue I3886dc4): notes.run's paths and ci-state --fires's paths ask it too.
 relative_path_problem() {
   case "${1,,}" in
     '')
       printf 'is empty -- name a path relative to %s' "$2"
+      return 0
+      ;;
+    *$'\n'*)
+      printf 'holds a newline -- name a path on one line, relative to %s' "$2"
       return 0
       ;;
     /*)
@@ -3995,14 +4357,10 @@ is_artefact_name() {
 # project writes a version anywhere.
 _DEVBIN_CACHE_TOOLS="cargo elixir swift xcodebuild"
 
-# is_cache_tool <word> -- true when <word> is a row of the toolchain table.
-is_cache_tool() {
-  [ -n "$1" ] || return 1
-  case " $_DEVBIN_CACHE_TOOLS " in
-    *" $1 "*) return 0 ;;
-    *) return 1 ;;
-  esac
-}
+# is_cache_tool <word> -- true when <word> is a row of the toolchain table,
+# matched whole as the yes and no words are (_word_in), so a value holding two
+# rows, `cargo elixir`, is no row.
+is_cache_tool() { _word_in "$1" "$_DEVBIN_CACHE_TOOLS"; }
 
 # cache_tool_version <tool> -- the key's toolchain line for <tool>, asked of the
 # tool where its build runs: cargo in cargo_root, since rustup reads a
@@ -4216,6 +4574,156 @@ version_identity() {
 # each reads its tree whole. Empty, every read below is byte for byte the one
 # it was without it.
 unset RELEASE_UNREAD
+
+# paths_at_commit <repo> <commit> <path>... -- for each <path>, one line: the
+# path, a tab, and the object <commit> holds at it, or nothing after the tab
+# where <commit> holds none. THE ONE READ of whether an input path has an object
+# at a commit (issue I234e19f), which decides whether a cache key exists: the
+# key reads the objects (cache_key), and doctor names the paths with none
+# (check_cache_inputs). git's own words for a fault other than a missing path
+# reach stderr. The caller checks first that <commit> can be read.
+paths_at_commit() {
+  local repo="$1" commit="$2" p oid
+  shift 2
+  for p in "$@"; do
+    oid="$(git_readonly -C "$repo" rev-parse -q --verify "$commit:$p")" || oid=""
+    printf '%s\t%s\n' "$p" "$oid"
+  done
+}
+
+# paths_status <repo> [<path>...] -- git's porcelain lines for the <path>s in
+# <repo> that differ from HEAD, changed, staged or untracked, and nothing when
+# none; with no <path>, the whole tree. rc 1 when git cannot say. THE ONE PLAIN
+# STATUS RULE (issue Ibdb44a3) for devbin's dev line (devbin_tree_line), the
+# publish gate (tree_dirty_paths), a tool's build (tool_build_state) and a
+# cache key at HEAD (cache_key):
+#   - each path is a LITERAL pathspec, so a path holding `*`, `?` or `[` names
+#     itself and matches no other path, as a key that reads the literal path
+#     needs;
+#   - untracked files are listed whatever the repository says
+#     (`--untracked-files=all`), since `status.showUntrackedFiles=no` would
+#     read a new file under a path as clean.
+# Whether a set of bytes is exactly the committed bytes, an ignored file or a
+# mark git was told to keep included, is seam_git_state's question, below.
+paths_status() {
+  local repo="$1" p
+  local -a spec=()
+  shift
+  for p in "$@"; do spec+=(":(literal)$p"); done
+  git_readonly -C "$repo" status --porcelain=v1 --untracked-files=all -- ${spec[@]+"${spec[@]}"} 2>/dev/null
+}
+
+# seam_git_verdict <status-porcelain> <ls-files-v> -- the state those two outputs
+# describe: committed, DIRTY, not watched or not tracked. Pure, so every line
+# shape is tested on strings rather than on a repository built to produce it.
+#
+# THE ORDER IS THE STRONGEST THING GIT CAN SAY FIRST. A changed, added, deleted
+# or untracked path is a fact about the bytes: DIRTY. A path marked
+# assume-unchanged (a lowercase tag) or skip-worktree (`S`) is one git was told
+# not to read, so its silence certifies nothing: not watched. An ignored path
+# (`!!`) is runtime bytes a clone does not get: not tracked. Only when none of
+# these appears is it committed. DIRTY was once checked LAST, so one ignored
+# `.DS_Store` beside a real edit hid the edit.
+#
+# EVERY LINE IS READ, NOT ONLY THE FIRST. A test built with one offending file
+# puts it first by construction; the arms carry it on a later line as well.
+seam_git_verdict() {
+  local _sgv_status="$1" tags="$2" line dirty="" ignored="" blind=""
+  while IFS= read -r line; do
+    case "$line" in
+      '') ;;
+      '!! '*) ignored=yes ;;
+      *) dirty=yes ;;
+    esac
+  done <<LINES
+$_sgv_status
+LINES
+  while IFS= read -r line; do
+    case "$line" in
+      [a-z]' '* | 'S '*) blind=yes ;;
+    esac
+  done <<LINES
+$tags
+LINES
+  if [ -n "$dirty" ]; then
+    printf 'DIRTY\n'
+  elif [ -n "$blind" ]; then
+    printf 'not watched\n'
+  elif [ -n "$ignored" ]; then
+    printf 'not tracked\n'
+  else
+    printf 'committed\n'
+  fi
+}
+
+# seam_git_state <repo> [--may-be-gone <path>]... <path>... -- is devbin's half,
+# at these paths (absolute, or relative to <repo>), committed in <repo>? One of
+# committed, DIRTY, not watched, not tracked, UNREADABLE.
+#
+# THE ONE ANSWER TO THAT QUESTION (issue 0056). `install` stamps a vendor's
+# provenance with it (source_commit_of), and a caller that reports on many trees
+# reads each one with it. They were two implementations, and they already
+# disagreed: the report had been hardened and the stamp had not, so `install`
+# could record a clean sha over bytes the report called DIRTY.
+#
+# AN EMPTY `git status` MEANS COMMITTED ONLY WHEN GIT WAS LOOKING, so:
+#   - untracked files are listed whatever the repository says
+#     (`--untracked-files=all`), and ignored ones too (`--ignored=matching`);
+#   - a submodule's own `ignore` setting is overridden (`--ignore-submodules=none`);
+#   - assume-unchanged and skip-worktree marks are read (`ls-files -v`);
+#   - a SYMLINK anywhere in the paths is not tracked, because git records the
+#     link's text and never the bytes behind it, which are what a digest reads
+#     and what runs;
+#   - a path that does not exist is UNREADABLE: the caller named the half, and a
+#     half that is not there cannot be committed;
+#   - EXCEPT ONE THE CALLER NAMES WITH --may-be-gone (issue 0154). Where something
+#     is there it is read like every other path; where nothing is, git is still
+#     asked about it, so a deletion git has not been told of is DIRTY and one it
+#     has changes nothing. An install that has lost its manifest is the case: its
+#     seam is the launcher and the lib, and a census that called the absent
+#     manifest UNREADABLE failed on a question git could answer.
+#
+# The paths are DIRECTORY pathspecs where they are directories, so a vendored
+# file deleted and not committed still shows (see vendored_scope).
+seam_git_state() {
+  local repo="$1" p links out tags
+  local -a _sgs_paths=() _sgs_gone=()
+  shift
+  while [ "$#" -gt 0 ]; do
+    if [ "$1" = --may-be-gone ]; then
+      [ "$#" -ge 2 ] || { printf 'UNREADABLE\n'; return 0; }
+      case "$2" in /*) p="$2" ;; *) p="$repo/$2" ;; esac
+      if [ -e "$p" ] || [ -L "$p" ]; then _sgs_paths+=("$2"); else _sgs_gone+=("$2"); fi
+      shift 2
+    else
+      _sgs_paths+=("$1")
+      shift
+    fi
+  done
+  [ "${#_sgs_paths[@]}" -gt 0 ] || { printf 'UNREADABLE\n'; return 0; }
+  for p in "${_sgs_paths[@]}"; do
+    # A relative path is a pathspec from <repo>, which is where git reads it.
+    case "$p" in /*) ;; *) p="$repo/$p" ;; esac
+    if [ -L "$p" ]; then
+      printf 'not tracked\n'
+      return 0
+    fi
+    [ -e "$p" ] || { printf 'UNREADABLE\n'; return 0; }
+    if [ -d "$p" ]; then
+      # find's status is read and its text hidden (issue 0139): UNREADABLE is
+      # the seam's own answer for a cell it cannot vouch for, and says so.
+      # find-status: read -- UNREADABLE names the cell, so find's text is hidden.
+      links="$(find_walk "$p" -type l -print 2>/dev/null)" || { printf 'UNREADABLE\n'; return 0; }
+      [ -z "$links" ] || { printf 'not tracked\n'; return 0; }
+    fi
+  done
+  out="$(git_readonly -C "$repo" status --porcelain --untracked-files=all \
+    --ignored=matching --ignore-submodules=none -- "${_sgs_paths[@]}" ${_sgs_gone[@]+"${_sgs_gone[@]}"} 2>/dev/null)" ||
+    { printf 'UNREADABLE\n'; return 0; }
+  tags="$(git_readonly -C "$repo" ls-files -v -- "${_sgs_paths[@]}" ${_sgs_gone[@]+"${_sgs_gone[@]}"} 2>/dev/null)" ||
+    { printf 'UNREADABLE\n'; return 0; }
+  seam_git_verdict "$out" "$tags"
+}
 
 # unread_pathspec <array> <in|out> -- git pathspec arguments for RELEASE_UNREAD,
 # into the caller's array, THE ONE RULE for whether a path lies under the list:
@@ -4512,6 +5020,29 @@ rlwrap_exec() {
 # GENERATED DOCUMENTATION, AND THE REFUSALS THAT MAKE IT SAFE
 # ============================================================================
 #
+# md_table -- TSV on stdin (first line the header) -> a column-aligned
+# Markdown table. The one renderer: the house standard asks for aligned
+# columns, and a table padded by hand drifts once a value grows. Every
+# table devbin prints in Markdown asks here (issue I59564bc).
+md_table() {
+  awk -F'\t' '
+    { for (i = 1; i <= NF; i++) { r[NR, i] = $i; if (length($i) > w[i]) w[i] = length($i) }
+      if (NF > nf) nf = NF; rows = NR }
+    END {
+      for (n = 1; n <= rows; n++) {
+        line = "|"
+        for (i = 1; i <= nf; i++) line = line " " sprintf("%-*s", w[i], r[n, i]) " |"
+        print line
+        if (n == 1) {
+          sep = "|"
+          for (i = 1; i <= nf; i++) { d = ""; for (k = 0; k < w[i] + 2; k++) d = d "-"; sep = sep d "|" }
+          print sep
+        }
+      }
+    }
+  '
+}
+
 # generated_doc_write --target FILE --begin MARKER --end MARKER \
 #   [--deny-env VAR]... [--expect-lines N] [--expect-contains STR]... \
 #   -- <producer> [args...]
@@ -4706,8 +5237,8 @@ _generated_doc_assemble() {
 # here.
 devbin_lib_dir() {
   local root="$1"
-  if [ -d "$root/bin/.devbin/lib" ]; then
-    printf '%s\n' "$root/bin/.devbin/lib"
+  if [ -d "$root/$DEVBIN_LIB_REL" ]; then
+    printf '%s\n' "$root/$DEVBIN_LIB_REL"
     return 0
   fi
   if [ -d "$root/lib" ]; then
@@ -4737,7 +5268,7 @@ is_devbin_source() {
 # too, via the source-checkout fallback, and calling the source tree "installed"
 # would have `upgrade` try to re-vendor Devbin into itself.
 is_devbin_installed() {
-  [ -d "$1/bin/.devbin/lib" ]
+  [ -d "$1/$DEVBIN_LIB_REL" ]
 }
 
 # is_devbin_dev_tree <root> -- true when <root> is devbin's own SOURCE checkout.
@@ -4761,6 +5292,11 @@ is_devbin_dev_tree() {
 # and calls them unchanged.
 DEVBIN_MANIFEST_REL="bin/.devbin/manifest.sha256"
 
+# DEVBIN_LIB_REL -- where an install keeps devbin's vendored runtime, from its
+# root. devbin_lib_dir, the install and upgrade code, doctor, new and the
+# install census each build the path from it (issues I7ebd0a6 and Id576a62).
+DEVBIN_LIB_REL="bin/.devbin/lib"
+
 # DEVBIN_SELF -- devbin's own name, as one of the tools the dev/opt/brew code
 # serves (docs/dev-opt-brew.md; issue 0326): its formula's name, its one link
 # and the tool its install manifest names. devbin's opt and brew trees carry no
@@ -4774,6 +5310,24 @@ manifest_path() { printf '%s\n' "$1/$DEVBIN_MANIFEST_REL"; }
 # manifest_field <root> <field> -- read one `# <field>: <value>` header line of
 # devbin's own manifest (tool_manifest_field, with devbin's path).
 manifest_field() { tool_manifest_field "$1" "$DEVBIN_MANIFEST_REL" "$2"; }
+
+# manifest_header_line <key> <value> -- one header line of a manifest,
+# `# <key>: <value>`, as tool_manifest_field below reads it: THE ONE WRITER of
+# the form (issue I4dbfe53), for devbin's manifest (manifest_write, lib/install),
+# a tool's (_tool_publish_manifest, lib/tool) and the keg's the formula writes
+# (assets_ruby, lib/cmd/formula). Pure.
+manifest_header_line() { printf '# %s: %s\n' "$1" "$2"; }
+
+# tool_manifest_header <tool> <version> <source_commit> <managed_by> <line> --
+# T3's five keys, in T3's order, through manifest_header_line: the header of
+# every tool's install manifest, devbin's own install among them. Pure.
+tool_manifest_header() {
+  manifest_header_line tool "$1"
+  manifest_header_line version "$2"
+  manifest_header_line source_commit "$3"
+  manifest_header_line managed_by "$4"
+  manifest_header_line line "$5"
+}
 
 # tool_manifest_field <root> <manifest> <field> -- read one `# <field>: <value>`
 # header line of the manifest at <root>/<manifest>, a tool's own path from its
@@ -4919,6 +5473,36 @@ publish_prefix_refusal() {
   return 0
 }
 
+# tool_managed_refusal <prefix> <tool> <manifest> [<managed>] -- warn, naming
+# <prefix>, and rc 1 where <prefix> is Homebrew's keg of <tool>: its manifest
+# says `managed_by: brew`, or it has no manifest and is Homebrew's opt link for
+# <tool> (tool_unmanifested_keg), a keg from before kegs carried one. Under
+# <managed> `brew`, the formula's own publish into the keg Homebrew builds
+# fresh, a keg with no manifest passes. rc 0 otherwise. THE ONE KEG REFUSAL
+# (issue I1d15819), for devbin's writers (install_managed_refusal, lib/install)
+# and a tool's publish (_tool_publish_target, lib/tool), and it names
+# `brew upgrade <tool>` as T2 asks.
+tool_managed_refusal() {
+  if [ "$(tool_manifest_field "$1" "$3" managed_by 2>/dev/null || true)" != brew ]; then
+    if [ "${4:-}" = brew ] || ! tool_unmanifested_keg "$1" "$2" "$3"; then
+      return 0
+    fi
+  fi
+  warn "$1 is the $2 Homebrew installed, and Homebrew replaces it whole at each version, so devbin will not write into it"
+  warn "  to update it:  brew upgrade $2"
+  return 1
+}
+
+# tool_installed_refusal <prefix> <tool> -- warn that <tool> is installed at
+# <prefix> already, with the one remedy, and rc 1: an install is replaced only
+# with --force (T2). The one wording (issue I1d15819) for devbin's publish
+# (lib/cmd/install) and a tool's (_tool_publish_target, lib/tool).
+tool_installed_refusal() {
+  warn "$2 is already installed at $1"
+  warn "  to replace it:  ${DEVBIN_INVOKE:-bin/devbin} install --force"
+  return 1
+}
+
 # devbin_tree_line <root> -- the one line that says which devbin is running:
 # `devbin <version> (<tree>, <sha12>[+dirty])` (T4). In brew and opt the
 # version and the commit are the manifest's; in dev they are the checkout's
@@ -4932,18 +5516,21 @@ publish_prefix_refusal() {
 # In brew and opt it is install_line's, from the manifest's version and stamp,
 # so it is the `line` that the manifest records (T3).
 devbin_tree_line() {
-  local root="$1" tree ver sha dirty="" state
+  local root="$1" tree ver sha dirty=""
   tree="$(devbin_tree "$root")"
   case "$tree" in
     dev)
       ver="$(read_version "$root/VERSION" 2>/dev/null || true)"
       sha="$(git_head_sha "$root" full)"
       if [ "$sha" != unknown ]; then
-        if ! state="$(git_readonly -C "$root" status --porcelain -- bin/devbin lib 2>/dev/null)"; then
-          sha=unknown
-        elif [ -n "$state" ]; then
-          dirty=+dirty
-        fi
+        # The seam's question, as the stamp asks it (seam_state_of): an ignored
+        # file or a mark git was told to keep makes the runtime set differ
+        # from its commit too (issue Ibdb44a3).
+        case "$(seam_git_state "$root" bin/devbin lib)" in
+          committed) ;;
+          UNREADABLE) sha=unknown ;;
+          *) dirty=+dirty ;;
+        esac
       fi
       ;;
     *)
@@ -5002,6 +5589,18 @@ tool_line_parse() {
   head="$(tree_line_head "$1")"
   [[ "$head" =~ ^([^ ]+)\ ([^ ]+)\ \(([a-z]+),\ ([0-9a-f]{12}|unknown)(\+dirty)?\)$ ]] || return 1
   printf '%s\t%s\t%s\t%s\t%s\n' "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}" "${BASH_REMATCH[3]}" "${BASH_REMATCH[4]}" "${BASH_REMATCH[5]}"
+}
+
+# tool_line_unknown_dev <line> -- rc 0 when <line>, a version line in T4's
+# shape, is a dev tree's and names no commit: git could not read the checkout.
+# Read through tool_line_parse, the one reader of the line's fields (issue
+# If2b6e1b), for doctor's tree row and a tool's dev row. rc 1 for any other
+# line, one not in T4's shape among them. Pure.
+tool_line_unknown_dev() {
+  local parts tree sha
+  parts="$(tool_line_parse "$1")" || return 1
+  IFS=$'\t' read -r _ _ tree sha _ <<<"$parts"
+  [ "$tree" = dev ] && [ "$sha" = unknown ]
 }
 
 # tool_link_line <line> <name> -- <line>, a tool's version line, as the binary
@@ -5142,7 +5741,7 @@ install_remedies() {
 # needs it, and a second copy of a one-line derivation is how the first defect
 # comes back.
 lib_rel() {
-  printf '%s' "${DEVBIN_LIB#"$PROJECT_ROOT"/}"
+  printf '%s' "$(path_shown "$DEVBIN_LIB")"
 }
 
 # home_relative <path> -- <path> with a leading $HOME written as `~`.
@@ -5160,7 +5759,9 @@ lib_rel() {
 # followed by the whole absolute path, and the reader would expand `~/opt` to
 # `/opt`, a real directory that is not the one meant -- and a publish would
 # write into it. Verbatim is refused downstream BY NAME; a wrong absolute path
-# is not. A HOME of `/` trims to empty and is treated the same way. That example
+# is not. A HOME of `/` trims to empty and is treated the same way, and so is a
+# relative HOME, which would start a path from wherever a command runs: each
+# asks home_dir, the one rule for when HOME can start a path. That example
 # is described rather than written out: a consumer's guard refuses any tracked
 # file carrying a home-shaped path, and no pattern can tell prose from a path
 # (issue 0109).
@@ -5176,10 +5777,26 @@ lib_rel() {
 # there does not merely fail to suppress -- it makes the whole expression
 # unparseable, so every later check in the file is silently skipped. Measured,
 # not assumed (moved here from `install_prefix_configured` with the code).
+#
+# home_dir <var> -- <var> set to HOME with a trailing / trimmed, when that is an
+# absolute path below /: THE ONE RULE for when HOME can start a path. An empty
+# or relative HOME, or a HOME of / (which trims to empty), locates no home
+# directory, so <var> is set empty and the rc is 1. home_relative, home_expand,
+# xdg_dir, path_expand, devbin_home_pointer and tool_link_path each ask here.
+home_dir() {
+  local -n _hd_out="$1"
+  _hd_out="${HOME:-}"
+  _hd_out="${_hd_out%/}"
+  case "$_hd_out" in
+    /*) return 0 ;;
+  esac
+  _hd_out=""
+  return 1
+}
+
 home_relative() {
-  local path="$1" home="${HOME:-}"
-  home="${home%/}"
-  if [ -n "$home" ]; then
+  local path="$1" home
+  if home_dir home; then
     case "$path" in
       "$home")
         printf '%s\n' '~'
@@ -5196,9 +5813,8 @@ home_relative() {
 }
 
 home_expand() {
-  local v="$1" home="${HOME:-}"
-  home="${home%/}"
-  if [ -n "$home" ]; then
+  local v="$1" home
+  if home_dir home; then
     # shellcheck disable=SC2088
     case "$v" in
       '~') v="$home" ;;
@@ -5218,7 +5834,7 @@ home_expand() {
 # own reading of XDG_DATA_HOME, retired with it (issue 0213). lib/infra reads
 # its machine profile's directory here too (issue 0272).
 xdg_dir() {
-  local v d home="${HOME:-}"
+  local v d home
   case "$1" in
     state) v="${XDG_STATE_HOME:-}" d=.local/state ;;
     data) v="${XDG_DATA_HOME:-}" d=.local/share ;;
@@ -5233,11 +5849,8 @@ xdg_dir() {
       return 0
       ;;
   esac
-  home="${home%/}"
-  case "$home" in
-    /*) printf '%s/%s\n' "$home" "$d" ;;
-    *) return 1 ;;
-  esac
+  home_dir home || return 1
+  printf '%s/%s\n' "$home" "$d"
 }
 
 # path_expand <path> -- <path> with a leading `~` or `~/` (home_expand), `$HOME`
@@ -5255,17 +5868,15 @@ xdg_dir() {
 # rather than read as a path in the project. Pure but for the environment it
 # reads.
 path_expand() {
-  local p="$1" name rest base head tail home="${HOME:-}"
-  home="${home%/}"
+  local p="$1" name rest base head tail home
+  home_dir home || :
   # shellcheck disable=SC2088
   case "$p" in
     '~' | '~/'*)
-      case "$home" in
-        /*)
-          home_expand "$p"
-          return 0
-          ;;
-      esac
+      if [ -n "$home" ]; then
+        home_expand "$p"
+        return 0
+      fi
       printf 'HOME\n'
       return 1
       ;;
@@ -5309,10 +5920,7 @@ path_expand() {
     return 2
   fi
   case "$name" in
-    HOME)
-      base="$home"
-      case "$base" in /*) ;; *) base="" ;; esac
-      ;;
+    HOME) base="$home" ;;
     XDG_STATE_HOME) base="$(xdg_dir state)" || base="" ;;
     XDG_DATA_HOME) base="$(xdg_dir data)" || base="" ;;
     XDG_CONFIG_HOME) base="$(xdg_dir config)" || base="" ;;
@@ -5331,19 +5939,18 @@ path_expand() {
 
 # devbin_home_pointer -- where the machine pointer was kept: one line, an
 # install's absolute root (issue 0153), in the XDG data directory, where
-# XDG_DATA_HOME counts only when it is absolute; otherwise ~/.local/share. An
-# empty HOME locates nothing.
+# XDG_DATA_HOME counts only when it is absolute; otherwise ~/.local/share. A
+# HOME that home_dir does not take locates nothing.
 #
 # RETIRED (issue 0213). The link `devbin use` writes is the one record of which
 # install this machine reads (devbin_link_path), and nothing reads this file.
 # Doctor asks where it is only to name one still on a machine, with its remedy.
 devbin_home_pointer() {
-  local d="${XDG_DATA_HOME:-}" home="${HOME:-}"
+  local d="${XDG_DATA_HOME:-}" home
   case "$d" in
     /*) ;;
     *)
-      home="${home%/}"
-      [ -n "$home" ] || return 1
+      home_dir home || return 1
       d="$home/.local/share"
       ;;
   esac
@@ -5488,7 +6095,7 @@ tool_is_install_launcher() {
   [ -f "$want" ] && [ "$got" = "$want" ] && return 0
   physical_dir "$2" root getcwd || return 1
   tool_brew_keg_prefix "$root" "$3" >/dev/null || return 1
-  real_path "${root%/libexec}/bin/$4" want getcwd
+  real_path "$(brew_keg_root "$root")/bin/$4" want getcwd
   [ -f "$want" ] && [ "$got" = "$want" ]
 }
 
@@ -5739,6 +6346,20 @@ devbin_docs_place() {
   return 1
 }
 
+# devbin_guide <root> <guide> -- one of devbin's guides as a message names it,
+# <guide> a file in docs/, an anchor such as #release allowed: its path where
+# devbin_docs_place finds the guides for the tree at <root>, else the guide and
+# why the guides are not here. THE ONE WORDING of a guide in a message (issue
+# Idef09ce), so no message names docs/ under the reader's directory.
+devbin_guide() {
+  local docs
+  if docs="$(devbin_docs_place "$1")"; then
+    printf '%s/%s\n' "$docs" "$2"
+  else
+    printf "%s among devbin's guides, which are not here: %s\n" "$2" "$docs"
+  fi
+}
+
 # _brew_unplaced_cause -- which of brew_unplaced_why's causes holds, one word:
 # unset (HOMEBREW_PREFIX empty or not set), relative (not an absolute path) or
 # empty (absolute, with no devbin under it). The one branch, so the reason
@@ -5802,14 +6423,13 @@ devbin_checkout_clause() {
 
 # devbin_link_path -- the link that records which devbin install this machine
 # reads: $HOME/.local/bin/devbin, the one link `devbin use` writes and removes
-# (docs/dev-opt-brew.md, T5). Every reader asks here for its place. An empty
-# HOME locates nothing. tool_link_path <link> is the same place for any of a
-# tool's links, $HOME/.local/bin/<link>.
+# (docs/dev-opt-brew.md, T5). Every reader asks here for its place. A HOME that
+# home_dir does not take locates nothing. tool_link_path <link> is the same
+# place for any of a tool's links, $HOME/.local/bin/<link>.
 devbin_link_path() { tool_link_path "$DEVBIN_SELF"; }
 tool_link_path() {
-  local home="${HOME:-}"
-  home="${home%/}"
-  [ -n "$home" ] || return 1
+  local home
+  home_dir home || return 1
   printf '%s\n' "$home/.local/bin/$1"
 }
 
@@ -5866,6 +6486,83 @@ use_rehash_note() {
     printf 'use: an open bash that already ran %s still looks for it at the removed link, until hash -r is run there; zsh looks again by itself\n' "$(_use_or_list "${_urn_gone[@]}")"
   fi
   return 0
+}
+
+# THE SWITCH'S COMMAND LAYER, ONCE (issue I4126128). devbin's switch
+# (lib/cmd/use) and a tool's (tool_use, lib/tool) point, report, refuse a
+# shadow and refuse `use brew` through the functions below, so the two say one
+# thing in one way. Each takes what differs, a link's path, a tree's line or a
+# tool's name, and names the verb as DEVBIN_INVOKE does.
+
+# use_link_place <path> -- refuse a file standing at the link's place <path>:
+# it is no choice the switch made, and replacing it would delete what someone
+# put there.
+use_link_place() {
+  if [ -e "$1" ] && [ ! -L "$1" ]; then
+    die "$1 is not a link, so it is no choice ${DEVBIN_INVOKE:-bin/devbin} use made -- move it aside, then run this again"
+  fi
+  return 0
+}
+
+# use_link_point <path> <target> -- point the link at <path> to <target>. An
+# existing link is removed and made anew, never written through: `ln -sf` onto
+# a link that names a directory would make the link inside that directory.
+use_link_point() {
+  use_link_place "$1"
+  mkdir -p "${1%/*}" || die "cannot create ${1%/*} for the link"
+  if [ -L "$1" ]; then rm -f "$1" || die "cannot remove the link $1"; fi
+  ln -s "$2" "$1" || die "cannot write the link $1"
+}
+
+# use_report_link <path> <line> [<tree words>] -- the report for a link: the
+# tree it names, `the dev tree` where it leads into a checkout, then that
+# tree's line.
+use_report_link() {
+  printf 'use: the link %s names%s\n  %s\n' "$1" "${3:+ $3}" "$2"
+}
+
+# use_report_brew <name> <line> -- the report for no link where Homebrew's copy
+# answers. <name> is the link's, or empty where the switch has one link.
+use_report_brew() {
+  printf 'use: no link%s, so brew\n  %s\n' "${1:+ for $1}" "$2"
+}
+
+# use_report_no_brew <name> <why> <fix> -- the report for no link where no
+# Homebrew copy answers: why, then its remedy.
+use_report_no_brew() {
+  printf 'use: no link%s, so brew, and %s\n  %s\n' "${1:+ for $1}" "$2" "$3"
+}
+
+# use_shadow_refusal <word> <path> <why> -- warn that the link at <path> is
+# not what a login shell runs. With <word>, the tree just chosen, it says the
+# link was pointed and stays so, and how to go on (issue 0275).
+use_shadow_refusal() {
+  if [ -n "$1" ]; then
+    warn "use $1 pointed the link $2, and it stays pointed, but a login shell does not run it
+       $3
+       fix PATH as that says, or run ${DEVBIN_INVOKE:-bin/devbin} use brew"
+  else
+    warn "$3"
+  fi
+}
+
+# use_brew_leaves <path> <why> -- refuse `use brew` for what stands at a link's
+# place that it will not remove: a file (<why> empty), or a link into no tree of
+# the tool, <why> the state's words and the tool's tree named.
+use_brew_leaves() {
+  if [ -z "$2" ]; then
+    die "$1 is not a link, so it is no choice ${DEVBIN_INVOKE:-bin/devbin} use made -- use brew leaves it: remove it by hand"
+  fi
+  die "$2, so use brew leaves it: remove it by hand"
+}
+
+# use_no_brew_refusal <name> <whys> <served> <fixes> -- refuse `use brew`,
+# removing nothing, when no Homebrew <name> would answer once the links are
+# gone (T5): why, each link and the tree it serves, and the remedies.
+use_no_brew_refusal() {
+  die "use brew removes nothing: no Homebrew $1 would answer once the link is gone
+       $2$3
+       $4, then run ${DEVBIN_INVOKE:-bin/devbin} use brew again, or stay on dev or opt"
 }
 
 # _use_or_list <name>... -- the names as prose: `a`, `a or b`, `a, b or c`.
@@ -6006,9 +6703,12 @@ tool_link_state() {
 # link (link_chain_reaches), eg a ~/bin/devbin made by hand to
 # ../.local/bin/devbin, runs the link's tree, so it passes, as a hit in a
 # directory that resolves to the link's does; doctor failed the switch on it.
-# The search reads the entries path_hit reads (path_absolute_entries): an empty
-# or relative entry answers from wherever a command is typed, so a ./bin
-# holding a devbin was a shadow from one directory and not from another.
+# The search is path_hit's: it reads only absolute entries
+# (path_absolute_entries), since an empty or relative entry answers from
+# wherever a command is typed, so a ./bin holding a devbin was a shadow from
+# one directory and not from another; and a hit counts only when it would run
+# (issue 0249). With no hit that would run, a link whose directory is on PATH
+# leads to no executable file, and a link whose directory is not is not reached.
 #
 # NO LINK MEANS BREW, AND BREW IS CHECKED TOO (issue 0273). T5 reports brew
 # when no link is left and the first devbin on PATH resolves into the keg, so
@@ -6050,10 +6750,14 @@ tool_link_shadow() {
   fi
   first=""
   if [ "${#entries[@]}" -gt 0 ]; then
-    first="$(PATH="$(IFS=:; printf '%s' "${entries[*]}")" type -P "$2" 2>/dev/null || true)"
+    first="$(path_hit "$2")" || first=""
   fi
   if [ -z "$first" ]; then
-    printf '%s is not on PATH, so a login shell runs no %s through the link -- put it on PATH ahead of Homebrew'"'"'s bin\n' "${p%/*}" "$2"
+    if path_searches "${p%/*}"; then
+      printf 'the link %s is on PATH, but no %s on PATH would run: what the link leads to is not an executable file -- make it executable, or choose the install again with use\n' "$p" "$2"
+    else
+      printf '%s is not on PATH, so a login shell runs no %s through the link -- put it on PATH ahead of Homebrew'"'"'s bin\n' "${p%/*}" "$2"
+    fi
     return 0
   fi
   physical_dir "${p%/*}" ld getcwd || ld="${p%/*}"
@@ -6165,7 +6869,8 @@ tool_brew_answer_state() {
 # links, the keg's own being <root>/bin/<link>.
 brew_launcher_inert() { tool_brew_launcher_inert "$1" "$2" "$DEVBIN_SELF"; }
 tool_brew_launcher_inert() {
-  local hop inert kb="${2%/libexec}/bin/$3"
+  local hop inert kb
+  kb="$(brew_keg_root "$2")/bin/$3"
   local -a _tbli_hops=("$1")
   if [ -f "$kb" ] && [ ! -L "$kb" ]; then
     _tbli_hops+=("$2/bin/$3")
@@ -6444,7 +7149,9 @@ _devbin_source_head() {
   if is_install_tree "$src"; then
     sha="$(manifest_field "$src" source_commit 2>/dev/null || true)"
   else
-    sha="$(git -C "$src" rev-parse HEAD 2>/dev/null)" || return 2
+    # Through git_head_sha, which reads through git_readonly, so an inherited
+    # GIT_DIR cannot answer for <src> (issue I57530a2); its `unknown` is no sha.
+    sha="$(git_head_sha "$src" full)"
   fi
 
   # Same normalisation as the recorded side, and for the same reason: the field
@@ -6628,22 +7335,26 @@ is_commit_sha() {
 # `unknown` FOR A CHECKOUT GIT CANNOT READ, whether no repository or one git will
 # not read: no direction can be read either way, so this does not ask
 # git_repo_absent which (issue 0185).
+#
+# EVERY READ THROUGH git_readonly (issue I57530a2): an inherited GIT_DIR
+# outranks `-C`, so a plain `git -C` read the repository it names, and no
+# caller has to clear git's variables first.
 commit_direction() {
   local srcroot="$1" rec="$2" head
-  git -C "$srcroot" rev-parse --git-dir >/dev/null 2>&1 ||
+  git_readonly -C "$srcroot" rev-parse --git-dir >/dev/null 2>&1 ||
     { printf 'unknown\n'; return 0; }
-  head="$(git -C "$srcroot" rev-parse -q --verify "${3:-HEAD}^{commit}" 2>/dev/null)" || head=""
+  head="$(git_readonly -C "$srcroot" rev-parse -q --verify "${3:-HEAD}^{commit}" 2>/dev/null)" || head=""
   [ -n "$head" ] || { printf 'unknown\n'; return 0; }
   # ASKED BEFORE THE ANCESTRY TESTS, because `merge-base --is-ancestor` returns
   # 1 both for "not an ancestor" and for a commit this repository has never
   # heard of, and those are `unrelated` and `unknown` respectively.
-  git -C "$srcroot" cat-file -e "$rec^{commit}" 2>/dev/null ||
+  git_readonly -C "$srcroot" cat-file -e "$rec^{commit}" 2>/dev/null ||
     { printf 'unknown\n'; return 0; }
 
   case "$head" in "$rec"*) printf 'same\n'; return 0 ;; esac
-  if git -C "$srcroot" merge-base --is-ancestor "$rec" "$head" 2>/dev/null; then
+  if git_readonly -C "$srcroot" merge-base --is-ancestor "$rec" "$head" 2>/dev/null; then
     printf 'forward\n'
-  elif git -C "$srcroot" merge-base --is-ancestor "$head" "$rec" 2>/dev/null; then
+  elif git_readonly -C "$srcroot" merge-base --is-ancestor "$head" "$rec" 2>/dev/null; then
     printf 'backward\n'
   else
     printf 'unrelated\n'
@@ -6659,10 +7370,10 @@ commit_direction() {
 # places a whole history this way, where asking per commit would run git three
 # times for each of them. Nothing for a checkout git cannot read, as
 # commit_direction answers `unknown` there, and nothing for a shallow one that
-# holds HEAD alone.
+# holds HEAD alone. Through git_readonly, as commit_direction reads.
 commit_ancestors() {
   local all
-  all="$(git -C "$1" rev-list HEAD 2>/dev/null)" || return 0
+  all="$(git_readonly -C "$1" rev-list HEAD 2>/dev/null)" || return 0
   printf '%s\n' "$all" | awk 'NR > 1'
 }
 

@@ -8,6 +8,7 @@
 #   release <--patch|--minor|--major|vX.Y.Z> [--dry-run] [--yes]   cut a release
 #   release status <vX.Y.Z>                                         the resume map
 #   release notes                                                   regenerate the notes views
+#   release notes --body <vX.Y.Z>                                   that version's notes body, byte for byte (issue Ief0fb1f)
 #   release check                                                   the declaration, the writers, the notes views
 #   release attach <vX.Y.Z>                                         CI-built assets onto the release object
 #   release attach <vX.Y.Z> --from <dir>                            the files in <dir> onto it (issue 0226)
@@ -58,7 +59,7 @@ set -euo pipefail
 
 # usage -- the forms of the verbs this project offers, and only those.
 usage() {
-  local me="${DEVBIN_INVOKE:-bin/devbin} release" lead="usage:" v docs
+  local me="${DEVBIN_INVOKE:-bin/devbin} release" lead="usage:" v
   while IFS= read -r v; do
     if [ -z "$v" ] || ! offered "$v"; then continue; fi
     case "$v" in
@@ -67,6 +68,7 @@ usage() {
       attach) printf '%s %s %s <vX.Y.Z> [--from <dir>]\n' "$lead" "$me" "$v" ;;
       snapshot) printf '%s %s %s <vX.Y.Z | --commit <rev>> <new-dir> [--no-parent]\n' "$lead" "$me" "$v" ;;
       gates) printf '%s %s %s [--rerun] [--keep-going] [--only <gate>]... [--leg <host> [--undeclared] [--at <sha>]]\n' "$lead" "$me" "$v" ;;
+      notes) printf '%s %s %s [--body <vX.Y.Z>]\n' "$lead" "$me" "$v" ;;
       target) printf '%s %s %s [--ref <ref>]\n' "$lead" "$me" "$v" ;;
       *) printf '%s %s %s\n' "$lead" "$me" "$v" ;;
     esac
@@ -84,6 +86,11 @@ usage() {
     printf '  Under release.publish.url the candidate is the release commit'"'"'s snapshot,\n'
     printf '  pushed to that repository for its CI, and the push makes the snapshot\n'
     printf '  public there: its branch fast-forwarded and the tag at it. Nothing is forced.\n'
+  fi
+  if offered notes; then
+    printf '  notes: regenerate the generated views. --body <vX.Y.Z> writes nothing and\n'
+    printf '  prints that version'"'"'s notes body, byte for byte, the text a release\n'
+    printf '  object carries; a body with nothing but white space is refused.\n'
   fi
   if offered attach; then
     printf '  attach: the assets release.assets.workflow'"'"'s run at the release commit\n'
@@ -120,12 +127,9 @@ usage() {
   fi
   # THE GUIDE BY ITS PLACE IN THIS MACHINE'S INSTALL (issue 0254): a bare
   # docs/configuration.md named a file in a checkout a brew user has not got.
+  # devbin_guide words it, as it words every guide a message names.
   printf '  Declared in the release: block of bin/.devbin/config.yaml; see\n'
-  if docs="$(devbin_docs_place "$PROJECT_ROOT")"; then
-    printf '  %s/configuration.md.\n' "$docs"
-  else
-    printf "  configuration.md among devbin's guides, which are not here: %s.\n" "$docs"
-  fi
+  printf '  %s.\n' "$(devbin_guide "$PROJECT_ROOT" configuration.md)"
 }
 
 # refuse <message> -- a usage refusal: usage on stderr, the reason, exit 1.
@@ -143,7 +147,7 @@ refuse() {
 # as "declared nothing" -- every key at its default, in a project that declared
 # otherwise. So a config that does not load stops the command.
 cd "${PROJECT_ROOT:?}" || die "cannot enter $PROJECT_ROOT"
-cfg_load "${DEVBIN_DIR:?}/config.yaml" || die "release: cannot read $DEVBIN_DIR/config.yaml"
+cfg_load_project release || exit 1
 ALL_VERBS="$(cfg_release_verbs)" || die "release: the release: schema names no verbs"
 OFFERED="$(cfg_release_list verbs)" || die "release: cannot read release.verbs"
 
@@ -186,6 +190,8 @@ keep_going=0
 only_gates=()
 undeclared=0
 at_sha=""
+# release notes --body <version> (issue Ief0fb1f): that version's body, printed.
+body_version=""
 
 # Every verb but the cut has a word, read from the one list (cfg_release_verbs).
 if [ "$1" != cut ] && grep -qxF -- "$1" <<<"$ALL_VERBS"; then
@@ -210,14 +216,18 @@ while IFS= read -r v; do
 done <<<"$OFFERED"
 if [ -n "$verbs_bad" ] || { cfg_release_declared verbs && [ -z "$OFFERED" ]; }; then
   cfg_validate || true
-  die "release: release.verbs in $DEVBIN_DIR/config.yaml does not validate (above), so which verbs this project offers cannot be read"
+  die "release: release.verbs in $(config_shown) does not validate (above), so which verbs this project offers cannot be read"
 fi
 
 # A VERB THIS PROJECT SWITCHED OFF IS REFUSED HERE, before its arguments are
 # read and before anything else is: no validation, no git, no gh (ST0008 WP-08).
+# In not_available_here's words (lib/resolve; issue Ie8e7bed), as the dispatcher
+# refuses a command. The cut has no word, so it is named in the reason alone.
 if ! offered "$verb"; then
   offers="${OFFERED//$'\n'/, }"
-  warn "release: $verb is not available here: release.verbs offers ${offers:-no verb} ($DEVBIN_DIR/config.yaml)"
+  inv="${DEVBIN_INVOKE:-bin/devbin} release"
+  [ "$verb" = cut ] || inv+=" $verb"
+  warn "$(not_available_here "$inv" "release.verbs does not offer $verb: it offers ${offers:-no verb} ($(config_shown))")"
   # code-2: a verb release.verbs leaves out is not available here, which is
   # what 2 means from the dispatcher for a command.
   exit 2
@@ -292,6 +302,14 @@ while [ $# -gt 0 ]; do
       at_sha="$2"
       shift
       ;;
+    --body)
+      [ "$verb" = notes ] || refuse "--body applies to release notes, not to release $verb"
+      [ -z "$body_version" ] || refuse "--body once only, got $body_version and ${2:-nothing}"
+      [ $# -ge 2 ] && [ -n "$2" ] || refuse "--body needs a version"
+      is_semver "${2#v}" || refuse "not a version: $2 (want vX.Y.Z or X.Y.Z)"
+      body_version="${2#v}"
+      shift
+      ;;
     --ref)
       [ "$verb" = target ] || refuse "--ref applies to release target, not to release $verb"
       [ -z "$ref" ] || refuse "--ref once only, got $ref and ${2:-nothing}"
@@ -351,9 +369,9 @@ check_declaration() {
   local key shape value from IFS=$' \t\n' i kw vw
   local -a keys=() values=() froms=()
   if ! cfg_validate; then
-    die "release check: $DEVBIN_DIR/config.yaml does not validate (above)"
+    die "release check: $(config_shown) does not validate (above)"
   fi
-  printf 'release: declaration (%s)\n' "$DEVBIN_DIR/config.yaml"
+  printf 'release: declaration (%s)\n' "$(config_shown)"
   while read -r shape key _; do
     [ -n "$shape" ] || continue
     if cfg_release_declared "$key"; then from=declared; else from=default; fi
@@ -559,6 +577,7 @@ check_trigger() {
   line="$(release_fires_read "$ref" "$sha" "${paths[@]}")" || rc=$?
   case "$rc" in
     0) printf 'release: a push of %s at %s starts release.ci.workflow%s: %s\n' "$ref" "${sha:0:12}" "$premise" "$line" ;;
+    4) printf 'release: the cut pushes %s and starts release.ci.workflow on it by dispatch%s: %s\n' "$ref" "$premise" "$line" ;;
     3) printf 'release: trigger not asked: %s\n' "$line" ;;
     *)
       warn "release check: $line"
@@ -566,6 +585,16 @@ check_trigger() {
       ;;
   esac
   return 0
+}
+
+# print_notes_body <version> -- `release notes --body`: the version's notes
+# body on stdout, byte for byte, and nothing else there, writing nothing. THE ONE
+# READER OF A BODY FOR A WORKFLOW (issue Ief0fb1f): .github/workflows/release.yml
+# publishes this output, so the text a cut tags and the text the release object
+# carries come from notes_body alone. A body with nothing but white space is
+# refused, by notes_body, as a missing note.
+print_notes_body() {
+  notes_body "$PROJECT_ROOT" "$1" || die "release notes --body: no notes body for $1 (above)"
 }
 
 # write_notes -- `release notes`: regenerate the generated views.
@@ -621,7 +650,7 @@ run_exit() {
   trap '' PIPE
   legs_local_stop
   # The macOS stage's run too, before the scratch holding its group's id goes.
-  if release_macos_stop "$RELEASE_POLL_SECONDS"; then macos=yes; fi
+  if release_track_stop macos "$RELEASE_POLL_SECONDS"; then macos=yes; fi
   rm -rf "$1"
   [ "$stopped" = yes ] || [ "$LEG_LOCAL_STOPPED" = no ] ||
     release_say 'release: legs: the local gates were stopped as the run ended, their whole process group'
@@ -649,20 +678,15 @@ materialise() {
 # git_head_identity's, which clears it for itself, as the seal's commit lines
 # read it. An inherited GIT_DIR, from a hook or a linked worktree's, would
 # otherwise have a seal name one repository's commit while the cut committed
-# into another. Through git_local_env_clear_named, which names a variable that
-# was set, with the repository used instead, so a run never changes
+# into another. Through lib/helpers' require_git_local_env_cleared, the one
+# clear and its two refusals (issue Id584cc6), which names a variable that was
+# set, with the repository used instead, so a run never changes
 # repositories in silence; a git that cannot list them stops the verb, and so
 # does a clear whose naming line could not be written, each saying which.
 # lib/cmd/macos clears them through the same helper before it reads the
 # release commit (read_release_commit).
 release_one_repository() {
-  local rc=0
-  git_local_env_clear_named "$1" "$PROJECT_ROOT" || rc=$?
-  case "$rc" in
-    0) ;;
-    2) die "$1: git's local variables were cleared and the line naming them could not be written, so the run would change repositories in silence" ;;
-    *) die "$1: git cannot list its local variables (git rev-parse --local-env-vars), so one inherited here could point a read or a write at another repository" ;;
-  esac
+  require_git_local_env_cleared "$1" "$PROJECT_ROOT"
 }
 
 # gates_cache_dir -- the gates' own directory, handed them as DEVBIN_GATE_CACHE
@@ -670,12 +694,13 @@ release_one_repository() {
 # gate can keep a build there, eg a private worktree's CARGO_TARGET_DIR; what
 # goes in it is the project's. The one DEVBIN_GATE_CACHE
 # already names, as a remote leg's host names work/<project>-leg.cache for its
-# run (lib/release.legs), else this machine's: .gate-cache in the project's
-# directory under the artefact cache's root (cache_root_resolved), named as a
-# remote host's bare repository is (legs_project_name), a name no artefact can
-# take, so the cache's verbs never read it. Made when missing. Prints the path;
-# status 1, printing why instead, when it cannot be named or made, since a gate
-# handed none could point a build at the filesystem's root.
+# run (lib/release.legs), held to cache_root_problem as the root is, else this
+# machine's: .gate-cache in the project's directory under the artefact cache's
+# root, as cache_place (lib/helpers) gives it by the cache's one rule for the
+# name, a name no artefact can take, so the cache's verbs never read it. Made
+# when missing. Prints the path; status 1, printing why instead, when it
+# cannot be named or made, since a gate handed none could point a build at the
+# filesystem's root.
 #
 # THIS MACHINE'S IS HELD TO release.gate_cache.max (issue 0361), as each leg's
 # host holds its own (lib/release.legs), by the one rule, gate_cache_bound,
@@ -689,11 +714,27 @@ release_one_repository() {
 # whether another run is reading the cache: two runs of one project's gates
 # at once here are not a thing a cut or `release gates` makes.
 gates_cache_dir() {
-  local line d err kib
+  local line d err kib tag root how dir why
   if [ -n "${DEVBIN_GATE_CACHE:-}" ]; then
     d="$DEVBIN_GATE_CACHE"
-  elif line="$(cache_root_resolved)"; then
-    d="${line%%$'\t'*}/$(legs_project_name)/.gate-cache"
+    if why="$(cache_root_problem "$d")"; then
+      printf '%s %s\n' "$d" "$why"
+      return 1
+    fi
+  else
+    IFS=$'\t' read -r tag root how dir <<<"$(cache_place "$(cfg_get project.name)")"
+    case "$tag" in
+      ok) ;;
+      unusable)
+        printf 'the cache root %s %s (%s)\n' "$root" "$dir" "$how"
+        return 1
+        ;;
+      *)
+        printf '%s\n' "$root"
+        return 1
+        ;;
+    esac
+    d="$dir/.gate-cache"
     if ! kib="$(gates_cache_bound_kib)"; then
       printf '%s\n' "$kib"
       return 1
@@ -703,17 +744,7 @@ gates_cache_dir() {
       emptied) printf 'release: gates: %s\n' "${line#*$'\t'}" >&2 ;;
       refused) warn "release: gates: ${line#*$'\t'}" ;;
     esac
-  else
-    printf '%s\n' "$line"
-    return 1
   fi
-  case "$d" in
-    /*) ;;
-    *)
-      printf '%s is not an absolute path\n' "$d"
-      return 1
-      ;;
-  esac
   if ! err="$(mkdir -p "$d" 2>&1)"; then
     printf '%s could not be made: %s\n' "$d" "${err%%$'\n'*}"
     return 1
@@ -732,7 +763,7 @@ gates_cache_bound_kib() {
     return 1
   fi
   if ! release_kib "$v" 2>/dev/null; then
-    printf 'release.gate_cache.max is not a size (a whole number of M or G above 0): %s\n' "$v"
+    printf 'release.gate_cache.max is not a size (%s): %s\n' "$_DEVBIN_SIZE_FORM" "$v"
     return 1
   fi
 }
@@ -1081,7 +1112,7 @@ gates_leg_verb() {
   base="$(release_previous_tag "$tpl" "")" ||
     die "release gates --leg: the tags cannot be read, so the newest release's tag cannot be sent to $host"
   secs="$(release_seconds "$(cfg_release_get ci.wait)")" ||
-    die "release gates --leg: release.ci.wait is not a duration (a whole number of s, m or h), so the run has no deadline to wait to"
+    die "release gates --leg: release.ci.wait is not a duration ($_DEVBIN_DURATION_FORM), so the run has no deadline to wait to"
   kib="$(gates_cache_bound_kib)" || die "release gates --leg: $kib"
   dir="$(release_leg_dir "$PROJECT_ROOT" "$host")"
   # A green record of every gate stands for any part of them, and for a run
@@ -1147,7 +1178,7 @@ gates_leg_verb() {
 # which leg_config_lines and release_list_at each load in a subshell of their
 # own, so this run's config stays as it is.
 config_text_at() {
-  git -C "$PROJECT_ROOT" show "$1:${DEVBIN_DIR#"$PROJECT_ROOT"/}/config.yaml" 2>/dev/null
+  git -C "$PROJECT_ROOT" show "$1:$(config_shown)" 2>/dev/null
 }
 
 # release_list_at <commit> <key> -- the release list <key>, legs or gates, as
@@ -1214,7 +1245,7 @@ legs_rehearsal_problem() {
   fi
   while IFS= read -r stem; do
     [ -n "$stem" ] || continue
-    commit="$(awk '/^devbin\|   commit: [0-9a-f]+$/ { print $3; exit }' "$stem.out" 2>/dev/null)" || commit=""
+    commit="$(seal_commit "$stem.out")" || commit=""
     [ -n "$commit" ] && [ -z "${seen[$commit]:-}" ] || continue
     seen[$commit]=1
     # At the tag's commit or after it, by the one reader of which way a
@@ -1385,7 +1416,7 @@ _leg_at_start() {
 # (release_group_start): stopped, the run still reads as running, and the cut
 # waits until it is interrupted. Such a gate runs under `release gates`, which
 # runs the gates in its own process, in the terminal's foreground.
-LEG_LOCAL_PID="" LEG_LOCAL_OUT="" LEG_LOCAL_GROUP="" LEG_LOCAL_STATE="" LEG_LOCAL_RC="" LEG_LOCAL_STOPPED=no
+LEG_LOCAL_STOPPED=no
 _leg_local_start() {
   local v
   v="$(_leg_at_start local)"
@@ -1393,9 +1424,7 @@ _leg_local_start() {
     printf '%s\n' "$v"
     return 0
   fi
-  LEG_LOCAL_OUT="$SCRATCH/leg.local.out" LEG_LOCAL_GROUP="$SCRATCH/leg.local.group"
-  release_group_start "$LEG_LOCAL_OUT" "" "$LEG_LOCAL_GROUP" _leg_local_run
-  LEG_LOCAL_PID=$! LEG_LOCAL_STATE=running
+  release_track_start local "the local gates" "$SCRATCH" _leg_local_run
   printf 'pending\trelease.gates (%s) run in place at %s, their output shown once they end\n' \
     "$(printf '%s, ' "${gl[@]}" | sed 's/, $//')" "${LEG_SHA:0:12}"
 }
@@ -1410,13 +1439,14 @@ _leg_local_run() {
 }
 
 # The leg's read, in a command substitution, from what the cut's shell knows
-# of the run: pending while it runs; once it has ended (legs_local_reap), its
-# status, with the record's detail and the gates' own refusal. With no run of
-# this cut's, a start that started none, the leg is a stop, named, never a
-# wait that nothing would end.
+# of the run (the leg tracker, lib/release.steps): pending while it runs; once
+# it has ended (release_track_reap), its status (release_track_ended), with the
+# record's detail and the gates' own refusal. With no run of this cut's, a
+# start that started none, the leg is a stop, named, never a wait that nothing
+# would end.
 _leg_local_read() {
-  local v why=""
-  case "$LEG_LOCAL_STATE" in
+  local why=""
+  case "${RELEASE_TRACK_STATE[local]:-}" in
     running)
       printf 'pending\trelease.gates are running at %s\n' "${LEG_SHA:0:12}"
       return 0
@@ -1427,68 +1457,26 @@ _leg_local_read() {
       return 0
       ;;
   esac
-  v="$(release_gates_verdict "$LEG_SHA")"
   # The gates' own refusal (a gate that changed the tree or committed, a pass
   # that does not read back), as gates_sealed and release_gates_run write it.
   [ ! -s "$SCRATCH/gates.why" ] || why=" -- $(one_line "$(cat "$SCRATCH/gates.why")")"
-  # A run that failed before its record's commit: line leaves the record an
-  # earlier run wrote the newest, so its exit is named and the record is only
-  # "the newest record", whichever run wrote it.
-  if [ "$LEG_LOCAL_RC" != 0 ]; then
-    printf 'failed\trelease.gates ended (exit %s) at %s, and the newest record of it reads %s: %s%s\n' \
-      "$LEG_LOCAL_RC" "${LEG_SHA:0:12}" "${v%%$'\t'*}" "${v#*$'\t'}" "$why"
-  elif [ "${v%%$'\t'*}" = green ]; then
-    printf '%s\n' "$v"
-  else
-    printf 'failed\trelease.gates passed, and the record a cut reads for %s does not read green: %s, %s\n' "${LEG_SHA:0:12}" "${v%%$'\t'*}" "${v#*$'\t'}"
-  fi
-}
-
-# legs_local_running -- 0 while the local run is a running job of this shell,
-# 1 when it is not, 3 when the job table could not be written to be read,
-# said once (release_job_running, the one read of it).
-legs_local_running() {
-  release_job_running "$LEG_LOCAL_PID" "$SCRATCH/leg.jobs" "the local gates"
-}
-
-# legs_local_reap -- the local run, once it no longer runs, reaped in this
-# shell (_legs_local_wait). Nothing while it runs, or when there is none. The
-# loop reaps it before it reads the leg, since leg_read runs in a command
-# substitution, which cannot wait for a job of the cut's.
-legs_local_reap() {
-  if [ "$LEG_LOCAL_STATE" = running ] && ! legs_local_running; then
-    _legs_local_wait
-  fi
-}
-
-# _legs_local_wait -- wait for the local run and keep its status:
-# LEG_LOCAL_RC, LEG_LOCAL_STATE ended, and its pid let go, so nothing later
-# asks after a number another process may hold by then.
-_legs_local_wait() {
-  LEG_LOCAL_RC=0
-  wait "$LEG_LOCAL_PID" || LEG_LOCAL_RC=$?
-  LEG_LOCAL_PID="" LEG_LOCAL_STATE=ended
+  release_track_ended local release.gates "$LEG_SHA" "$(release_gates_verdict "$LEG_SHA")" "$why"
 }
 
 # legs_local_stop -- the local run stopped, if it still runs, then reaped. A
 # kill of its own process reached none of its children, so the gate and its
 # tee ran on in the tree once the cut had gone, holding every descriptor they
-# inherited: release_run_stop sends its whole group TERM, gives it one poll,
+# inherited: release_track_stop sends its whole group TERM, gives it one poll,
 # RELEASE_POLL_SECONDS, to end, and sends KILL if it still runs.
 # LEG_LOCAL_STOPPED reads yes only where that stop signalled the run's group
 # and the run's reaped status is the TERM's or the KILL's: a run that ended on
 # its own between the read and the kill keeps its own status, read as the loop
 # reads it (legs_stop). Nothing to do when no run runs.
 legs_local_stop() {
-  local rc=0
-  [ "$LEG_LOCAL_STATE" = running ] || return 0
-  release_run_stop legs_local_running "$LEG_LOCAL_PID" "$LEG_LOCAL_GROUP" "$RELEASE_POLL_SECONDS" \
-    "release: legs: the local gates' process group was never written to $LEG_LOCAL_GROUP, so the stop signals their wrapper's own process alone, and a process their run started may run on" ||
-    rc=$?
-  _legs_local_wait
-  if [ "$rc" = 0 ] && release_stopped_status "$LEG_LOCAL_RC"; then
+  if release_track_stop local "$RELEASE_POLL_SECONDS"; then
     LEG_LOCAL_STOPPED=yes
   fi
+  return 0
 }
 
 # legs_show_local -- the local gates' own output, printed into the cut's once
@@ -1497,10 +1485,12 @@ legs_local_stop() {
 # it ran.
 LEG_LOCAL_SHOWN=no
 legs_show_local() {
-  [ -n "$LEG_LOCAL_OUT" ] && [ -f "$LEG_LOCAL_OUT" ] && [ "$LEG_LOCAL_SHOWN" = no ] || return 0
+  local out
+  out="$(release_track_out local)"
+  [ -n "$out" ] && [ -f "$out" ] && [ "$LEG_LOCAL_SHOWN" = no ] || return 0
   LEG_LOCAL_SHOWN=yes
   printf '\nrelease: legs: the local gates said:\n'
-  cat "$LEG_LOCAL_OUT"
+  cat "$out"
 }
 
 # THE CANDIDATE LEG: the matrix on LEG_REF, read by ci.query for LEG_CAND_SHA
@@ -1553,9 +1543,20 @@ _leg_candidate_verdict() {
 # before this push are read first (_leg_candidate_earlier), and every later
 # read passes them over, naming them. A query of the project's own is handed
 # none, and LEG_CAND_BEFORE above is what it has.
-LEG_CAND_BEFORE="" LEG_CAND_PASSED="" LEGS_CAND_PUSHED=no
+#
+# AND WHERE THE PUSH STARTS NO RUN, THE CUT STARTS IT (issue I811bd27). The
+# trigger read before anything was pushed (release_fires_read, at pre-flight or,
+# in the publish shape, once the snapshot is made) answered dispatch: a push of
+# the candidate's branch starts nothing, and the workflow declares
+# workflow_dispatch. So once the candidate is pushed and read back, its run is
+# started on that ref through release_ci_dispatch, the code `bin/devbin ci`
+# runs, with no input, so a workflow's on-demand legs (devbin's macOS) stay off.
+# The run is then read by the ref as a push's run is. A dispatch that fails is
+# the leg's failed, and one that does not answer its unknown: no tag without a
+# verdict on the candidate.
+LEG_CAND_BEFORE="" LEG_CAND_PASSED="" LEGS_CAND_PUSHED=no CUT_CAND_DISPATCH=""
 _leg_candidate_start() {
-  local v rc=0 held
+  local v rc=0 held how_rc=0
   v="$(_leg_at_start candidate)"
   if [ "${v%%$'\t'*}" = green ]; then
     printf '%s\n' "$v"
@@ -1568,6 +1569,13 @@ _leg_candidate_start() {
     fi
   fi
   _leg_candidate_earlier
+  # A resumed cut asks no trigger at pre-flight, the tree rule's paths being a
+  # new cut's: its legs step asks here, at the release commit, with no paths.
+  if [ -z "$CUT_CAND_DISPATCH" ]; then
+    CUT_CAND_DISPATCH=no
+    release_fires_read "$LEG_REF" "$LEG_SHA" >/dev/null || how_rc=$?
+    [ "$how_rc" -ne 4 ] || CUT_CAND_DISPATCH=yes
+  fi
   LEGS_CAND_PUSHED=trying
   cut_call_rc --reads "git ls-remote $LEG_CAND_SHOWN refs/heads/$LEG_REF reads it" "the candidate push to $LEG_CAND_SHOWN" \
     _leg_cand_git push -q -- "$LEG_CAND_SHA:refs/heads/$LEG_REF" >&2 || rc=$?
@@ -1596,7 +1604,45 @@ _leg_candidate_start() {
     printf 'unknown\tthe candidate was pushed to %s and %s reads back %s, not %s\n' "$LEG_CAND_SHOWN" "$LEG_REF" "${held:-nothing}" "${LEG_CAND_SHA:0:12}"
     return 0
   fi
+  if [ "$CUT_CAND_DISPATCH" = yes ]; then
+    _leg_candidate_dispatch || return 0
+    printf 'pending\t%s pushed to %s on %s, and its run started by dispatch; that run is read by that ref\n' "${LEG_CAND_SHA:0:12}" "$LEG_REF" "$LEG_CAND_SHOWN"
+    return 0
+  fi
   printf 'pending\t%s pushed to %s on %s; its run is read by that ref\n' "${LEG_CAND_SHA:0:12}" "$LEG_REF" "$LEG_CAND_SHOWN"
+}
+
+# _leg_candidate_dispatch -- the candidate's run started on LEG_REF by
+# release_ci_dispatch, on the repository and workflow the built-in query reads
+# its runs from (release_repo_declared, release.ci.workflow), as one bounded
+# call (cut_call_rc). 0, naming it in CUT_OUTWARD, when gh started it; else 1,
+# printing the leg's answer: failed for a dispatch refused or a setting that
+# cannot be read, unknown for one that did not answer, whose run the reads
+# after it may still find.
+_leg_candidate_dispatch() {
+  local repo wf rc=0
+  if ! repo="$(release_repo_declared)"; then
+    printf 'failed\tthe candidate was pushed, and its run cannot be started by dispatch: %s\n' "$repo"
+    return 1
+  fi
+  if ! wf="$(cfg_release_get ci.workflow)"; then
+    printf 'failed\tthe candidate was pushed, and its run cannot be started by dispatch: release.ci.workflow cannot be read\n'
+    return 1
+  fi
+  cut_call_rc --reads "gh run list --workflow $wf --branch $LEG_REF reads it" "the dispatch of $wf on $LEG_REF" \
+    release_ci_dispatch "$repo" "$wf" "$LEG_REF" >&2 || rc=$?
+  case "$rc" in
+    0)
+      CUT_OUTWARD+=", started $wf on $LEG_REF by dispatch"
+      return 0
+      ;;
+    124)
+      CUT_OUTWARD+=", tried to start $wf on $LEG_REF by dispatch, which did not answer"
+      printf 'unknown\t%s\n' "$(one_line "$CUT_CALL_WHY")"
+      ;;
+    *) printf 'failed\t%s\n' "$(one_line "$CUT_CALL_WHY")" ;;
+  esac
+  return 1
 }
 
 # _leg_candidate_earlier -- with the built-in query, the ids of the runs already
@@ -1728,7 +1774,7 @@ legs_stop() {
   # the same way, and its line says what became of a run the loop last read as
   # running: stopped by this stop, or ended on its own, its status deciding.
   local macos_stopped=no
-  if release_macos_stop "$RELEASE_POLL_SECONDS"; then
+  if release_track_stop macos "$RELEASE_POLL_SECONDS"; then
     macos_stopped=yes
     printf 'release: legs: the macOS stage was stopped, its whole process group; its log, if its run opened one, is the newest MACOS pair under %s\n' "$(gate_out_dir release)"
   fi
@@ -1750,7 +1796,7 @@ legs_stop() {
         leg_word="${LEG_LAST[$leg]:-none}"
         case "${leg_word%%$'\t'*}" in
           pending)
-            printf 'release: legs: %s is left to finish on its host; its seal lands in %s when read\n' "$leg" "$(gate_out_dir release)/legs/${leg#legs.}/"
+            printf 'release: legs: %s is left to finish on its host; its seal lands in %s when read\n' "$leg" "$(release_leg_dir "$LEG_ROOT" "${leg#legs.}")/"
             ;;
           held)
             printf 'release: legs: %s was not started, since %s did not read green, so nothing was sent to %s\n' "$leg" "${LEG_AFTER[$leg]}" "${leg#legs.}"
@@ -1932,8 +1978,9 @@ legs_lines() {
 
 # legs_cache_lines -- once every leg is green, the RELEASE seal's
 # `cache<TAB><artefact><TAB><key>` line for each artefact the build: block
-# declares, through note_line, and one line of the cut's output naming it
-# (ST0011 WP-06; every artefact, issue 0338): the lines cache gc reads to keep
+# declares, through lib/runlog's note_cache_key (issue Ie1a6b38), and one
+# line of the cut's output naming it (ST0011 WP-06; every artefact, issue
+# 0338): the lines cache gc reads, by seal_cache_keys, to keep
 # every key a release names, the macOS stage's app's and every other build's
 # alike. Each key at R is the cache's own answer (cache key --commit), the one
 # derivation of a key, asked by its path (core_verb), and one that cannot be
@@ -1961,7 +2008,7 @@ legs_cache_lines() {
   for art in $(cfg_list build.artefacts); do
     # The verb holds a key to its form before it prints one (lib/cmd/cache).
     if key="$(core_verb cache key "$art" --commit "$LEG_SHA" 2>"$err")" && [ -n "$key" ]; then
-      note_line "cache"$'\t'"$art"$'\t'"$key"
+      note_cache_key "$art" "$key"
       if [ "$art" = "$mac" ]; then
         printf 'release: cache: %s %s, the macOS stage'"'"'s app at %s\n' "$art" "$key" "${LEG_SHA:0:12}"
       else
@@ -2083,7 +2130,7 @@ legs_pause() {
     fi
   done
   while [ "$SECONDS" -lt "$until" ]; do
-    if [ "$LEG_LOCAL_STATE" = running ] && ! legs_local_running; then
+    if [ "${RELEASE_TRACK_STATE[local]:-}" = running ] && ! release_track_running local; then
       return 0
     fi
     sleep 1
@@ -2247,7 +2294,7 @@ legs_step() {
   # ci.wait bounds every leg but the local gates, which run to their end.
   if [ "${LEGS[*]}" != local ]; then
     ci_secs="$(release_seconds "$(cfg_release_get ci.wait)")" ||
-      cut_fail legs "release.ci.wait is not a duration (a whole number of s, m or h), so the loop has no deadline to wait to"
+      cut_fail legs "release.ci.wait is not a duration ($_DEVBIN_DURATION_FORM), so the loop has no deadline to wait to"
   fi
   if [ "$dry_run" = 1 ]; then
     # Read as a cut reads them at their start (_leg_at_start), each answer
@@ -2288,8 +2335,8 @@ legs_step() {
   while :; do
     for leg in "${LEGS[@]}"; do
       case "${LEG_LAST[$leg]%%$'\t'*}" in green | held) continue ;; esac
-      [ "$leg" != local ] || legs_local_reap
-      [ "$leg" != macos ] || release_macos_reap
+      # The legs the tracker runs in this shell (lib/release.steps).
+      case "$leg" in local | macos) release_track_reap "$leg" ;; esac
       line="$(leg_read "$leg")" || legs_stop "reading the $leg leg failed (exit $?)"
       if [ "${line%%$'\t'*}" != "${LEG_LAST[$leg]%%$'\t'*}" ]; then
         legs_say "$leg" "$line"
@@ -2518,6 +2565,16 @@ cut_remotes() {
   fi
 }
 
+# cut_remote_problem <entry> -- why an entry cut_remotes gave names no remote,
+# printed, at status 0; status 1, printing nothing, when it names one. The one
+# check of an entry, which a cut's pre-flight refuses on and release status
+# reads as UNREADABLE (issue Id1224d8). Named through release_url_shown: an
+# entry can be a url, and a url can carry a token (issue 0189).
+cut_remote_problem() {
+  ! git remote get-url "$1" >/dev/null 2>&1 || return 1
+  printf 'remote %s is declared and does not exist\n' "$(release_url_shown "$1")"
+}
+
 # cut_read_remotes <mode> <step> -- every remote the cut pushes to, read for the
 # push step in <mode>: `push`, or `push-new` while the commit step has still to
 # make the release commit on HEAD (release_read_remote). CUT_PLAN is left
@@ -2593,15 +2650,18 @@ cut_candidate_ref() {
   return 1
 }
 
-# The three ways out of a candidate whose push would start no run the cut
-# could read, which every refusal of one names (ST0011 WP-02c).
-_RELEASE_FIRES_EXITS="fix the workflow's push trigger so a push of the candidate's branch starts it, declare release.ci.query: - to cut with no candidate, or declare a query of your own, which reads its own trigger"
+# The ways out of a candidate whose push would start no run the cut could
+# read, which every refusal of one names (ST0011 WP-02c), the first the fix
+# (issue I811bd27).
+_RELEASE_FIRES_EXITS="add workflow_dispatch to the workflow's on: (the cut then starts the candidate's run itself, as bin/devbin ci does), or a push trigger that a push of the candidate's branch starts; or declare release.ci.query: - to cut with no candidate, or a query of your own, which reads its own trigger"
 
 # release_fires_read <ref> <sha> [<path>...] -- whether a push of the branch
 # <ref> starts release.ci.workflow, as committed at <sha>, given the files the
 # push's commit changes (ST0011 WP-02c), asked of the built-in query's own
 # reader, `ci-state --fires`, as one line and a status: 0 when it fires, the
-# reader's reason; 1 when it does not, or the reader could not say, which
+# reader's reason; 4 when the push starts no run and the workflow declares
+# workflow_dispatch, the reader's reason, so the cut starts the run itself
+# by dispatch (issue I811bd27); 1 when it does neither, or the reader could not say, which
 # never reads as fires, with the reader's word and reason and the three ways
 # out; 3 when the query is not the built-in, which reads its own trigger and is
 # not asked, saying so. THE ONE ASK OF THE TRIGGER: a cut's pre-flight, a
@@ -2632,6 +2692,10 @@ release_fires_read() {
   if [ "${line%%$'\t'*}" = fires ]; then
     printf '%s\n' "${line#*$'\t'}"
     return 0
+  fi
+  if [ "${line%%$'\t'*}" = dispatch ]; then
+    printf '%s\n' "${line#*$'\t'}"
+    return 4
   fi
   printf 'a push of %s at %s starts no run the cut could read: ci-state --fires answers %s, %s -- %s\n' \
     "$ref" "${sha:0:12}" "${line%%$'\t'*}" "${line#*$'\t'}" "$_RELEASE_FIRES_EXITS"
@@ -2672,10 +2736,11 @@ cut_snapshot_trigger() {
   fi
   mapfile -t -d '' paths <"$listing"
   fires_line="$(release_fires_read "$cand_ref" "$commit" "${paths[@]}")" || fires_rc=$?
-  # Fires, or a query of the project's own: anything else is no run the cut
-  # could read, which is never read as fires.
+  # Fires, a dispatch the legs step makes, or a query of the project's own:
+  # anything else is no run the cut could read, which is never read as fires.
   case "$fires_rc" in
-    0 | 3) ;;
+    0 | 3) CUT_CAND_DISPATCH=no ;;
+    4) CUT_CAND_DISPATCH=yes ;;
     *) cut_fail legs "the snapshot's push, read at the release commit ${commit:0:12} with the files ${snap:0:12} changes: $fires_line -- nothing pushed" ;;
   esac
 }
@@ -2689,14 +2754,6 @@ cut_snapshot_trigger() {
 # pushed. THE ONE PREDICATE, which a cut's confirm step and release status ask.
 cut_public_left() {
   [ -z "$1" ] || [ "$2" != yes ]
-}
-
-# declared_remote -- the first declared `remotes` entry, or nothing when none is
-# declared: release_repo's second argument. lib/config's one reader of it
-# (cfg_release_first_remote), which the built-in ci-state reads too, so a cut
-# and the CI it reads name one repository.
-declared_remote() {
-  cfg_release_first_remote
 }
 
 # object_title <tag> <version> -- the release object's title: `title:`, with
@@ -2739,8 +2796,8 @@ cut_gh_signed_in() {
     printf 'gh is not installed, and object: %s needs it' "$1"
     return 1
   fi
-  if ! repo="$(release_repo "$(cfg_release_get repo)" "$(declared_remote)" 2>&1)"; then
-    one_line "$repo"
+  if ! repo="$(release_repo_declared)"; then
+    printf '%s' "$repo"
     return 1
   fi
   host="$(release_repo_host "$repo")"
@@ -2854,7 +2911,7 @@ cut_run() {
   # of a call, would reach every gate as an environment variable.
   unset RELEASE_GATES_WHY
   release_one_repository release
-  cfg_validate || die "release: $DEVBIN_DIR/config.yaml does not validate (above)"
+  cfg_validate || die "release: $(config_shown) does not validate (above)"
   select_notes
   # Each read with its status, as every read below is (issue 0304): a cut runs
   # with errexit off, so a read that fails unchecked would go on empty.
@@ -2866,7 +2923,7 @@ cut_run() {
   # a Cargo.toml with a Cargo.lock beside it, the stamp step syncs the lock
   # (cut_lock_sync), and names it as a written path, as a derived: command's
   # is. Nothing is declared; a Cargo.toml with no lock beside it has none.
-  lock="$(release_cargo_lock "${DEVBIN_VERSION_FILE:-VERSION}")"
+  lock="$(release_cargo_lock "$(project_version_file)")"
   case "$lock" in
     '') ;;
     /*) [ -f "$lock" ] || lock="" ;;
@@ -2971,6 +3028,7 @@ cut_run() {
   # runs: found by the purge, it ended a cut whose gates had passed with no row
   # and no summary.
   local keep_why
+  local remote_why
   if [ "${#gl[@]}" -gt 0 ] && [ "$source" = HEAD ] && keep_why="$(runlog_keep_runs_problem)"; then
     refusals+=("$keep_why, and the gates' run purges its older runs by it")
   fi
@@ -2984,10 +3042,8 @@ cut_run() {
   while IFS= read -r remote <&3; do
     [ -n "$remote" ] || continue
     nremote=$((nremote + 1))
-    if ! git remote get-url "$remote" >/dev/null 2>&1; then
-      # Named through release_url_shown: an entry can be a url, and a url can
-      # carry a token (issue 0189).
-      refusals+=("remote $(release_url_shown "$remote") is declared and does not exist")
+    if remote_why="$(cut_remote_problem "$remote")"; then
+      refusals+=("$remote_why")
       continue
     fi
     # A PUBLISHING CUT NEVER PUSHES THE WORKROOM TO THE PUBLIC REPOSITORY
@@ -3064,7 +3120,7 @@ cut_run() {
     # the lock in step, a cargo that is not here is refused before anything is
     # stamped, never found at the stamp step or passed over.
     if [ -n "$lock" ] && [ "$head_is_release" = no ] && ! command -v cargo >/dev/null 2>&1; then
-      refusals+=("project.version_from is ${DEVBIN_VERSION_FILE:-VERSION}, with $lock beside it, so the stamp step brings the lock in step through cargo metadata, and cargo is not on PATH -- put cargo on PATH")
+      refusals+=("project.version_from is $(project_version_file), with $lock beside it, so the stamp step brings the lock in step through cargo metadata, and cargo is not on PATH -- put cargo on PATH")
     fi
     # A CUT RESUMED ONTO ITS OWN RELEASE COMMIT IS CHECKED AGAINST THAT
     # COMMIT'S DATE, never today's (issue 0372): HEAD already carries the stamp
@@ -3183,8 +3239,8 @@ cut_run() {
     if [ -n "$publish_url" ]; then
       cand_remote="$publish_url"
       cand_shown="$(release_url_shown "$publish_url")"
-    elif ! cand_repo="$(release_repo "$(cfg_release_get repo)" "$(declared_remote)" 2>&1)"; then
-      refusals+=("the repository the candidate runs in cannot be named: $(one_line "$cand_repo")")
+    elif ! cand_repo="$(release_repo_declared)"; then
+      refusals+=("the repository the candidate runs in cannot be named: $cand_repo")
     else
       cand_remote="$(release_candidate_remote "$cand_repo" "$remotes")" || crc=$?
       case "$crc" in
@@ -3370,22 +3426,12 @@ cut_run() {
   # a cut elsewhere is refused above, with the stage, and a re-run past the tag
   # here. A name that cannot be made is refused before anything is stamped.
   if [ "$object" = local ] && cfg_macos_declared && [ -n "$(cfg_macos_binaries)" ]; then
-    local bins_word bins_why bins_root
+    local bins_word
     bins_word="$(platform_word)" || bins_word=""
     if [ "$bins_word" = macos ]; then
-      if ! bins_archive="$(release_bin_archive "$(cfg_get project.name)" "$v" "$(cfg_macos_pack_name)")"; then
-        refusals+=("the binaries' archive cannot be named for the object step's macos bin-publish: project.name is not declared, or rustc -vV names no host triple")
-      elif bins_why="$(release_bin_name_problem "$bins_archive")"; then
-        refusals+=("macos.pack.name makes the binaries' archive's name $bins_archive, which $bins_why -- the object step's macos bin-publish would refuse it past the tag")
-      fi
-      bins_root="$(cfg_macos_pack_root)"
-      if [ -n "$bins_root" ]; then
-        if ! bins_root="$(release_bin_fill "$bins_root" "$(cfg_get project.name)" "$v")"; then
-          refusals+=("macos.pack.root cannot be filled: project.name is not declared, or rustc -vV names no host triple")
-        elif bins_why="$(release_bin_root_problem "$bins_root")"; then
-          refusals+=("macos.pack.root makes the binaries' archive's top-level directory $bins_root, which $bins_why -- the object step's macos bin-publish would refuse it past the tag")
-        fi
-      fi
+      release_bin_plan "$(cfg_get project.name)" "$v" "$(cfg_macos_pack_name)" "$(cfg_macos_pack_root)" ||
+        refusals+=("$RELEASE_BIN_WHY -- the object step's macos bin-publish would refuse it past the tag")
+      bins_archive="$RELEASE_BIN_ARCHIVE"
     elif [ "$source" = tag ]; then
       refusals+=("macos.binaries is declared under object: local, so the object step packs the binaries' archive through macos bin-publish, whose name carries a macOS host's triple, and this host is ${bins_word:-one devbin has no platform word for} -- run the cut again on a macOS host")
     fi
@@ -3464,10 +3510,11 @@ cut_run() {
       mapfile -t fires_paths <<<"$owned"
     fi
     fires_line="$(release_fires_read "$cand_ref" "$commit" "${fires_paths[@]}")" || fires_rc=$?
-    # Fires, or a query of the project's own: anything else is no run the cut
-    # could read, which is never read as fires.
+    # Fires, a dispatch the legs step makes, or a query of the project's own:
+    # anything else is no run the cut could read, which is never read as fires.
     case "$fires_rc" in
-      0 | 3) ;;
+      0 | 3) CUT_CAND_DISPATCH=no ;;
+      4) CUT_CAND_DISPATCH=yes ;;
       *) refusals+=("$fires_line") ;;
     esac
   fi
@@ -3540,7 +3587,7 @@ cut_run() {
   local object_work="" object_detail="" title repo="" declared_repo drem
   local attach_work=no assets_detail="" bins_work=no bins_detail="" app_work=no app_detail="" heading plan_words
   declared_repo="$(cfg_release_get repo)" || cut_fail confirm "release.repo cannot be read"
-  drem="$(declared_remote)" || cut_fail confirm "the first declared remote cannot be read"
+  drem="$(cfg_release_first_remote)" || cut_fail confirm "the first declared remote cannot be read"
   cut_read_remotes "$push_mode" confirm
   push_plan=("${CUT_PLAN[@]}")
   local plan
@@ -3629,7 +3676,7 @@ cut_run() {
       # THE LOCK IN STEP WITH THE STAMP (issue 0323), before any derived:
       # command runs, and named as a path the stamp wrote.
       if [ -n "$lock" ]; then
-        out="$(cut_lock_sync "${DEVBIN_VERSION_FILE:-VERSION}" "$lock")" || cut_fail stamp "$out"
+        out="$(cut_lock_sync "$(project_version_file)" "$lock")" || cut_fail stamp "$out"
         written+="$lock"$'\n'
       fi
       local d
@@ -3650,7 +3697,7 @@ cut_run() {
       # The owned set is now whole: what was known, plus what derived: wrote.
       local w norm=""
       while IFS= read -r w; do
-        [ -z "$w" ] || norm+="${w#"$PROJECT_ROOT"/}"$'\n'
+        [ -z "$w" ] || norm+="$(path_shown "$w")"$'\n'
       done <<<"$written"
       written="$norm"
       if ! dirt="$(release_dirt out 2>&1)"; then
@@ -3823,15 +3870,15 @@ cut_run() {
   else
     for plan in "${push_plan[@]}"; do
       r="${plan%% *}"
-      halves=" ${plan#* } "
-      if [[ "$halves" == *" commit "* ]]; then
+      halves="${plan#* }"
+      if _word_in commit "$halves"; then
         # The release commit, never HEAD: the same declaration as the tag step's. No
         # --force (above).
         cut_call push "pushing the release commit to $r's $branch" \
           release_git_remote push -q "$r" "$commit:refs/heads/$branch"
         CUT_OUTWARD+=", pushed $branch to $r"
       fi
-      if [[ "$halves" == *" tag "* ]]; then
+      if _word_in tag "$halves"; then
         # No --force (above): a tag the remote already has differently is not
         # this run's to replace (a tag is never moved).
         cut_call push "pushing $tag to $r" \
@@ -3970,7 +4017,7 @@ cut_push_public() {
 # from HEAD, whose tree the tag step must never take its message from.
 cut_object_left() {
   local answer
-  repo="$(release_repo "$declared_repo" "$drem" 2>&1)" || cut_fail confirm "$(one_line "$repo")"
+  repo="$(release_repo_reason "$declared_repo" "$drem")" || cut_fail confirm "$repo"
   answer="$(release_read_object local "$tag" "$declared_repo" "$drem")" ||
     cut_fail confirm "reading the release object for $tag failed (exit $?)"
   case "${answer%%$'\t'*}" in
@@ -4032,22 +4079,7 @@ cut_object_left() {
   # and a cut stop where bin-publish would. An object still to be made carries
   # none yet; one to be set is read as it stands.
   if [ -n "${bins_archive:-}" ]; then
-    if [ "$object_work" = create ]; then
-      bins_work=yes
-      left+=("pack and attach the binaries' archive $bins_archive through macos bin-publish, and SHA256SUMS")
-    else
-      answer="$(release_wait 0 "" UNREADABLE release_bins_read "$repo" "$tag" "$bins_archive")" ||
-        cut_fail confirm "reading whether $tag carries $bins_archive failed (exit $?)"
-      case "${answer%%$'\t'*}" in
-        already) bins_detail="$bins_archive attached, ${answer#*$'\t'}" ;;
-        absent)
-          bins_work=yes
-          left+=("pack and attach the binaries' archive $bins_archive through macos bin-publish, and SHA256SUMS: ${answer#*$'\t'}")
-          ;;
-        pending) cut_fail confirm "$(release_bins_pending "$tag" "$bins_archive" "${answer#*$'\t'}")" ;;
-        *) cut_fail confirm "${answer#*$'\t'}" ;;
-      esac
-    fi
+    _cut_asset_left "$bins_archive" "pack and attach the binaries' archive $bins_archive through macos bin-publish" bins_work bins_detail
   fi
   # THE APP'S ZIP (issue 0329), named at pre-flight where the object step runs
   # macos publish, is work left on the same terms, read by the same read
@@ -4055,22 +4087,81 @@ cut_object_left() {
   # naming it, and refused where SHA256SUMS disagrees, since publish never zips
   # over an asset the release carries.
   if [ -n "${app_asset:-}" ]; then
-    if [ "$object_work" = create ]; then
-      app_work=yes
-      left+=("zip and attach the app $app_asset through macos publish, and SHA256SUMS")
-    else
-      answer="$(release_wait 0 "" UNREADABLE release_bins_read "$repo" "$tag" "$app_asset")" ||
-        cut_fail confirm "reading whether $tag carries $app_asset failed (exit $?)"
-      case "${answer%%$'\t'*}" in
-        already) app_detail="$app_asset attached, ${answer#*$'\t'}" ;;
-        absent)
-          app_work=yes
-          left+=("zip and attach the app $app_asset through macos publish, and SHA256SUMS: ${answer#*$'\t'}")
-          ;;
-        pending) cut_fail confirm "$(release_bins_pending "$tag" "$app_asset" "${answer#*$'\t'}")" ;;
-        *) cut_fail confirm "${answer#*$'\t'}" ;;
-      esac
-    fi
+    _cut_asset_left "$app_asset" "zip and attach the app $app_asset through macos publish" app_work app_detail
+  fi
+}
+
+# _cut_asset_left <asset> <what> <work-var> <detail-var> -- the confirm step's
+# reading of one asset a macos verb attaches in the object step, the binaries'
+# archive or the app's zip: work left, appended to the caller's left as <what>,
+# and <work-var> set to yes, while the object is still to be made or the
+# release does not carry <asset>; <detail-var> set where it carries it with
+# SHA256SUMS naming it; and the cut stopped where SHA256SUMS disagrees
+# (release_bins_pending), since neither verb attaches over an asset the
+# release carries. Read through the verbs' own read (release_bins_read), so the
+# question, the object step and the verb cannot disagree. Reads the caller's
+# object_work, repo and tag. The one flow for both assets (issue Icd8ca2e).
+_cut_asset_left() {
+  local asset="$1" what="$2" answer
+  local -n _cal_work="$3" _cal_detail="$4"
+  if [ "$object_work" = create ]; then
+    _cal_work=yes
+    left+=("$what, and SHA256SUMS")
+    return 0
+  fi
+  answer="$(release_wait 0 "" UNREADABLE release_bins_read "$repo" "$tag" "$asset")" ||
+    cut_fail confirm "reading whether $tag carries $asset failed (exit $?)"
+  case "${answer%%$'\t'*}" in
+    already) _cal_detail="$asset attached, ${answer#*$'\t'}" ;;
+    absent)
+      _cal_work=yes
+      left+=("$what, and SHA256SUMS: ${answer#*$'\t'}")
+      ;;
+    pending) cut_fail confirm "$(release_bins_pending "$tag" "$asset" "${answer#*$'\t'}")" ;;
+    *) cut_fail confirm "${answer#*$'\t'}" ;;
+  esac
+}
+
+# _cut_asset_attach <asset> <verb> <what> <noun> <unreached> -- the object
+# step's attach of one asset through `macos <verb>`, run through the caller's
+# launcher where the confirm step named it as work left: <what> is the work in
+# the confirm's words, <noun> names the asset in the run's own line, and
+# <unreached> is the dry run's note. A dry run says what it would do. A real
+# run prints the verb's output, adds the attach to CUT_OUTWARD where the verb
+# says published (release_published_in), and reads the release back by the
+# verb's own read (release_bins_read): the row is done where the verb said
+# published, and names the asset as attached where it found it there. A
+# failure stops the cut, the object made and standing. Sets the caller's
+# row_state and row_detail, and reads its dry_run, confirmed, launcher, repo
+# and tag. The one flow for both assets (issue Icd8ca2e).
+_cut_asset_attach() {
+  local asset="$1" verb="$2" what="$3" noun="$4" unreached="$5"
+  local out="$SCRATCH/$verb.out" rc=0 last answer
+  if [ "$dry_run" = 1 ]; then
+    row_state=would
+    row_detail+="; then $what, and SHA256SUMS"
+    CUT_UNREACHED+=("$unreached")
+    return 0
+  fi
+  # NO ARM REACHES IT: the asset is work left, so the confirm step has
+  # confirmed it or stopped the run. Kept so the object step never attaches on
+  # its own say-so.
+  [ "$confirmed" = yes ] || cut_fail object "$noun has work left and nobody confirmed attaching it"
+  printf '\nrelease: %s: %s macos %s, %s %s\n' "$verb" "${DEVBIN_INVOKE:-bin/devbin}" "$verb" "$noun" "$asset"
+  gate_exec "$launcher" macos "$verb" >"$out" 2>&1 || rc=$?
+  cat "$out"
+  if release_published_in "$out"; then CUT_OUTWARD+=", attached $asset to the release object for $tag"; fi
+  last="$(awk 'NF { l = $0 } END { print l }' "$out")"
+  [ "$rc" -eq 0 ] ||
+    cut_fail object "$row_detail; macos $verb did not attach $asset (exit $rc): ${last:-it said nothing}"
+  answer="$(release_wait 0 "" UNREADABLE release_bins_read "$repo" "$tag" "$asset")" ||
+    cut_fail object "reading back whether $tag carries $asset failed (exit $?)"
+  [ "${answer%%$'\t'*}" = already ] ||
+    cut_fail object "macos $verb finished, and $tag does not read back as carrying $asset: ${answer#*$'\t'}"
+  if release_published_in "$out"; then
+    row_state="done" row_detail+="; attached $asset through macos $verb, ${answer#*$'\t'}"
+  else
+    row_detail+="; $asset attached, ${answer#*$'\t'}"
   fi
 }
 
@@ -4317,31 +4408,9 @@ cut_tail() {
       # HERE, the object made and standing, and the formula step unrun.
       if [ "$bins_work" != yes ]; then
         row_detail+="${bins_detail:+; $bins_detail}"
-      elif [ "$dry_run" = 1 ]; then
-        row_state=would
-        row_detail+="; then pack and attach the binaries' archive $bins_archive through macos bin-publish, and SHA256SUMS"
-        CUT_UNREACHED+=("the object step's bin-publish: a dry run packs and attaches nothing")
       else
-        # NO ARM REACHES IT: the archive is work left, so the confirm step has confirmed
-        # it or stopped the run. Kept so the object step never packs on its own say-so.
-        [ "$confirmed" = yes ] || cut_fail object "the binaries' archive has work left and nobody confirmed attaching it"
-        local bins_out="$SCRATCH/bin-publish.out" bins_rc=0 bins_last
-        printf '\nrelease: bin-publish: %s macos bin-publish, the binaries'"'"' archive %s\n' "${DEVBIN_INVOKE:-bin/devbin}" "$bins_archive"
-        gate_exec "$launcher" macos bin-publish >"$bins_out" 2>&1 || bins_rc=$?
-        cat "$bins_out"
-        if grep -q '^published: ' "$bins_out"; then CUT_OUTWARD+=", attached $bins_archive to the release object for $tag"; fi
-        bins_last="$(awk 'NF { l = $0 } END { print l }' "$bins_out")"
-        [ "$bins_rc" -eq 0 ] ||
-          cut_fail object "$row_detail; macos bin-publish did not attach $bins_archive (exit $bins_rc): ${bins_last:-it said nothing}"
-        answer="$(release_wait 0 "" UNREADABLE release_bins_read "$repo" "$tag" "$bins_archive")" ||
-          cut_fail object "reading back whether $tag carries $bins_archive failed (exit $?)"
-        [ "${answer%%$'\t'*}" = already ] ||
-          cut_fail object "macos bin-publish finished, and $tag does not read back as carrying $bins_archive: ${answer#*$'\t'}"
-        if grep -q '^published: ' "$bins_out"; then
-          row_state="done" row_detail+="; attached $bins_archive through macos bin-publish, ${answer#*$'\t'}"
-        else
-          row_detail+="; $bins_archive attached, ${answer#*$'\t'}"
-        fi
+        _cut_asset_attach "$bins_archive" bin-publish "pack and attach the binaries' archive $bins_archive through macos bin-publish" \
+          "the binaries' archive" "the object step's bin-publish: a dry run packs and attaches nothing"
       fi
       # THE APP'S ZIP (issue 0329), on the binaries' archive's terms: macos
       # publish through the launcher, where the confirm step named the zip as
@@ -4350,27 +4419,9 @@ cut_tail() {
       # THE CUT HERE, the object made and standing, and the formula step unrun.
       if [ "$app_work" != yes ]; then
         row_detail+="${app_detail:+; $app_detail}"
-      elif [ "$dry_run" = 1 ]; then
-        row_state=would
-        row_detail+="; then zip and attach the app $app_asset through macos publish, and SHA256SUMS"
-        CUT_UNREACHED+=("the object step's publish of the app: a dry run zips and attaches nothing")
       else
-        # NO ARM REACHES IT: the zip is work left, so the confirm step has confirmed
-        # it or stopped the run. Kept so the object step never zips on its own say-so.
-        [ "$confirmed" = yes ] || cut_fail object "the app's zip has work left and nobody confirmed attaching it"
-        local app_out="$SCRATCH/app-publish.out" app_rc=0 app_last
-        printf '\nrelease: publish: %s macos publish, the app %s\n' "${DEVBIN_INVOKE:-bin/devbin}" "$app_asset"
-        gate_exec "$launcher" macos publish >"$app_out" 2>&1 || app_rc=$?
-        cat "$app_out"
-        if grep -q '^published: ' "$app_out"; then CUT_OUTWARD+=", attached $app_asset to the release object for $tag"; fi
-        app_last="$(awk 'NF { l = $0 } END { print l }' "$app_out")"
-        [ "$app_rc" -eq 0 ] ||
-          cut_fail object "$row_detail; macos publish did not attach $app_asset (exit $app_rc): ${app_last:-it said nothing}"
-        answer="$(release_wait 0 "" UNREADABLE release_bins_read "$repo" "$tag" "$app_asset")" ||
-          cut_fail object "reading back whether $tag carries $app_asset failed (exit $?)"
-        [ "${answer%%$'\t'*}" = already ] ||
-          cut_fail object "macos publish finished, and $tag does not read back as carrying $app_asset: ${answer#*$'\t'}"
-        row_state="done" row_detail+="; attached $app_asset through macos publish, ${answer#*$'\t'}"
+        _cut_asset_attach "$app_asset" publish "zip and attach the app $app_asset through macos publish" \
+          "the app" "the object step's publish of the app: a dry run zips and attaches nothing"
       fi
       cut_row object "$row_state" "$row_detail"
       ;;
@@ -5066,8 +5117,7 @@ attach_verb() {
       esac
     fi
   fi
-  repo="$(release_repo "$(cfg_release_get repo)" "$(declared_remote)" 2>&1)" ||
-    die "release attach: $(one_line "${repo#*release: }")"
+  repo="$(release_repo_declared)" || die "release attach: $repo"
   open_scratch "release attach"
   if [ -n "$from" ]; then
     printf 'release: attach %s: the files under %s, onto %s'"'"'s release object for %s (%s)\n' \
@@ -5249,19 +5299,32 @@ _snapshot_select() {
 # pre-flight and by release attach: the assets' run is on the snapshot, which
 # holds only what the list selects. 3, never 2, for what cannot be read: 2 is
 # the dispatcher's word under lib/cmd.
+# _snapshot_list_specs <array-var> <repo> <commit> <list> -- <array-var> set to
+# the paths <list>, the release.snapshot.list file in <commit>'s tree in
+# <repo>, names (pathlist_specs). Status 1, with SNAPSHOT_WHY, when <list> is no
+# file there; status 3, with SNAPSHOT_WHY and <array-var> empty, when it names
+# no path. The one reading of a commit's list, which snapshot_selects,
+# snapshot_build and _snapshot_history ask (issue Ibda348f).
+_snapshot_list_specs() {
+  local -n _sls_out="$1"
+  local text
+  _sls_out=()
+  if ! text="$(_snapshot_git -C "$2" cat-file blob "$3:$4" 2>/dev/null)"; then
+    SNAPSHOT_WHY="release.snapshot.list is $4, and ${3:0:12} holds no such file to read"
+    return 1
+  fi
+  mapfile -t _sls_out < <(pathlist_specs "$text")
+  if [ "${#_sls_out[@]}" -eq 0 ]; then
+    SNAPSHOT_WHY="the list $4 at ${3:0:12} names no path"
+    return 3
+  fi
+}
+
 snapshot_selects() {
-  local commit="$1" list="$2" want="$3" work="$4" text rec
+  local commit="$1" list="$2" want="$3" work="$4" rec
   local -a specs=()
   SNAPSHOT_WHY=""
-  if ! text="$(_snapshot_git -C "$PROJECT_ROOT" cat-file blob "$commit:$list" 2>/dev/null)"; then
-    SNAPSHOT_WHY="release.snapshot.list is $list, and ${commit:0:12} holds no such file to read"
-    return 3
-  fi
-  mapfile -t specs < <(pathlist_specs "$text")
-  if [ "${#specs[@]}" -eq 0 ]; then
-    SNAPSHOT_WHY="the list $list at ${commit:0:12} names no path"
-    return 3
-  fi
+  _snapshot_list_specs specs "$PROJECT_ROOT" "$commit" "$list" || return 3
   _snapshot_select "$PROJECT_ROOT" "$commit" "$work/selects.index" "$work/selects.out" "${specs[@]}" || return 3
   while IFS= read -r -d '' rec; do
     [ "${rec#*$'\t'}" != "$want" ] || return 0
@@ -5309,7 +5372,7 @@ _snapshot_abort() {
 # carries none). rc 1 with SNAPSHOT_WHY naming the first commit that is not,
 # and who made it. Its scratch is under <work>.
 _snapshot_history() {
-  local repo="$1" tip="$2" list="$3" author="$4" work="$5" line c text who byline extra err
+  local repo="$1" tip="$2" list="$3" author="$4" work="$5" line c who byline extra err lrc
   shift 5
   local -a given=("$@") walk=() own=()
   SNAPSHOT_WHY=""
@@ -5333,10 +5396,13 @@ _snapshot_history() {
       SNAPSHOT_WHY="the publish branch's history holds ${c:0:12}, $byline, not by release.snapshot.author ($author), so it is no snapshot"
       return 1
     fi
-    if text="$(_snapshot_git -C "$repo" cat-file blob "$c:$list" 2>/dev/null)"; then
-      mapfile -t own < <(pathlist_specs "$text")
-    else
+    # A commit whose tree holds no list carries the paths given; one whose list
+    # names none is refused below.
+    lrc=0
+    _snapshot_list_specs own "$repo" "$c" "$list" || lrc=$?
+    if [ "$lrc" = 1 ]; then
       own=("${given[@]}")
+      SNAPSHOT_WHY=""
     fi
     if [ "${#own[@]}" -eq 0 ]; then
       SNAPSHOT_WHY="the publish branch's history holds ${c:0:12}, $byline, whose list $list names no path, so it is no snapshot"
@@ -5376,8 +5442,8 @@ _snapshot_history() {
 # `$(...)`, because it opens the run's scratch and its trap (open_scratch).
 snapshot_build() {
   local commit="$1" dir="$2" no_parent="$3"
-  local list author name email template url branch up root placed x work vfile ver pname message
-  local text spec rec mode rest fmt own rc heads sha ref tip="" got err date made=no
+  local list author name email template url branch up root placed work vfile ver pname message
+  local spec rec mode rest fmt own rc heads sha ref tip="" got err date made=no
   local parent="" tparent ttree trial
   local -a specs=() blobs=()
   SNAPSHOT_WHY="" SNAPSHOT_DIR="" SNAPSHOT_COMMIT="" SNAPSHOT_TREE="" SNAPSHOT_PARENT=""
@@ -5390,7 +5456,7 @@ snapshot_build() {
   # THE KEYS, every one the sha depends on but the commit's own tree.
   list="$(cfg_release_get snapshot.list)"
   if [ -z "$list" ]; then
-    SNAPSHOT_WHY="release.snapshot.list is not declared, so nothing says what ships -- declare it in $DEVBIN_DIR/config.yaml (docs/configuration.md#release); nothing written"
+    SNAPSHOT_WHY="release.snapshot.list is not declared, so nothing says what ships -- declare it in $(config_shown) ($(devbin_guide "$PROJECT_ROOT" configuration.md#release)); nothing written"
     return 1
   fi
   author="$(cfg_release_get snapshot.author)"
@@ -5424,26 +5490,22 @@ snapshot_build() {
   fi
   # A REPOSITORY INSIDE THE WORKROOM is one `git add -A` away from an embedded
   # repository in it, so the snapshot is made outside the project. Placed as it
-  # resolves (cargo_place) and asked by identity up its ancestors, as
-  # cargo_tree_outside_why asks, never by comparing text: APFS ignores case, and
-  # a leading // or a `..` after a link spells the project's directory another
+  # resolves (path_place) and asked by identity up its ancestors
+  # (path_at_or_below), never by comparing text: APFS ignores case, and a
+  # leading // or a `..` after a link spells the project's directory another
   # way. What is made from here is the placed path.
   if ! physical_dir "$PROJECT_ROOT" root; then
     SNAPSHOT_WHY="cannot resolve the project root $PROJECT_ROOT -- nothing written"
     return 1
   fi
-  if ! cargo_place "$dir" placed; then
+  if ! path_place "$dir" placed; then
     SNAPSHOT_WHY="$dir cannot be placed where it resolves, so whether it is inside the project cannot be known -- nothing written"
     return 1
   fi
-  x="$placed"
-  while :; do
-    if [ "$x" -ef "$root" ]; then
-      SNAPSHOT_WHY="$dir is inside the project $root, where a snapshot would be a repository inside the workroom -- make it outside; nothing written"
-      return 1
-    fi
-    _path_parent x || break
-  done
+  if path_at_or_below "$placed" "$root"; then
+    SNAPSHOT_WHY="$dir is inside the project $root, where a snapshot would be a repository inside the workroom -- make it outside; nothing written"
+    return 1
+  fi
 
   # THE MESSAGE, filled from the commit's own tree: {version} is the version
   # its file project.version_from names declares, read through the one reader,
@@ -5456,7 +5518,7 @@ snapshot_build() {
     SNAPSHOT_WHY="cannot make a directory under the run's scratch $SCRATCH -- nothing written"
     return 1
   fi
-  vfile="${DEVBIN_VERSION_FILE:-VERSION}"
+  vfile="$(project_version_file)"
   ver=""
   if mkdir -- "$work/version" &&
     _snapshot_git -C "$PROJECT_ROOT" cat-file blob "$commit:$vfile" >"$work/version/${vfile##*/}" 2>/dev/null; then
@@ -5471,13 +5533,8 @@ snapshot_build() {
   message="${message//\{version\}/"$ver"}"
 
   # THE LIST, read from the commit's own tree, and what it selects.
-  if ! text="$(_snapshot_git -C "$PROJECT_ROOT" cat-file blob "$commit:$list" 2>/dev/null)"; then
-    SNAPSHOT_WHY="release.snapshot.list is $list, and ${commit:0:12} holds no such file to read -- nothing written"
-    return 1
-  fi
-  mapfile -t specs < <(pathlist_specs "$text")
-  if [ "${#specs[@]}" -eq 0 ]; then
-    SNAPSHOT_WHY="the list $list at ${commit:0:12} names no path -- nothing written"
+  if ! _snapshot_list_specs specs "$PROJECT_ROOT" "$commit" "$list"; then
+    SNAPSHOT_WHY+=" -- nothing written"
     return 1
   fi
   if ! _snapshot_select "$PROJECT_ROOT" "$commit" "$work/index" "$work/sel" "${specs[@]}"; then
@@ -5533,10 +5590,7 @@ snapshot_build() {
   # with git's local variables cleared, so the remotes are this project's.
   if [ "$no_parent" != 1 ] && [ -n "$url" ]; then
     rc=0
-    own="$(
-      git_local_env_clear || exit 3
-      release_remote_naming "$url"
-    )" || rc=$?
+    own="$(publish_url_naming "$url")" || rc=$?
     case "$rc" in
       0)
         SNAPSHOT_WHY="release.publish.url names ${own#*$'\t'}, the repository this project's remote ${own%%$'\t'*} names, so its history is this project's own and a snapshot made on it would publish that history -- a first snapshot is made with --no-parent; nothing written"
@@ -5709,18 +5763,28 @@ snapshot_verb() {
 # workroom's copy, and a push or a fetch through such a remote carries the
 # workroom's whole history there. Exit 1, printing nothing, when no remote
 # names it. THE ONE TEST, which a cut's pre-flight and release status ask
-# before either reads the url.
+# before either reads the url; the snapshot asks publish_url_naming beneath it.
 publish_url_named() {
   local own nrc=0
-  own="$(
-    git_local_env_clear || exit 3
-    release_remote_naming "$1"
-  )" || nrc=$?
+  own="$(publish_url_naming "$1")" || nrc=$?
   case "$nrc" in
     0) printf "this project's remote %s names %s, the repository release.publish.url names, so a push or a fetch through it would carry this workroom's whole history there -- remove that remote, or point it at another repository, then cut the release\n" "${own%%$'\t'*}" "${own#*$'\t'}" ;;
     1) return 1 ;;
     *) printf "whether one of this project's remotes names the repository release.publish.url names cannot be told: %s\n" "$own" ;;
   esac
+}
+
+# publish_url_naming <url> -- release_remote_naming's answer for <url>, asked
+# with git's local variables cleared, so the remotes it reads are this
+# project's: its `<remote><TAB><repository>` line at status 0 when one names
+# the repository <url> names, status 1 when none does, and any other status,
+# with the reason, when it cannot be told. The one ask, which publish_url_named
+# and snapshot_build word for their readers (issue I1e137db).
+publish_url_naming() {
+  (
+    git_local_env_clear || exit 3
+    release_remote_naming "$1"
+  )
 }
 
 # publish_first_read <url> <branch> <candidate> <tag> -- the public refs read
@@ -5844,8 +5908,8 @@ status_object_content() {
     printf 'UNREADABLE\ta release object exists for %s, and the notes body could not be read: %s\n' "$tag" "$(one_line "$(cat "$body_file.err")")"
     return 0
   fi
-  if ! repo="$(release_repo "$(cfg_release_get repo)" "$(declared_remote)" 2>&1)"; then
-    printf 'UNREADABLE\t%s\n' "$(one_line "${repo#release: }")"
+  if ! repo="$(release_repo_declared)"; then
+    printf 'UNREADABLE\t%s\n' "$repo"
     return 0
   fi
   release_read_object_content "$repo" "$tag" "$(object_title "$tag" "$v")" "$body_file"
@@ -5859,8 +5923,8 @@ status_object_content() {
 # left. An answer that is neither is UNREADABLE, never passed on as a state.
 status_assets() {
   local tag="$1" detail="$2" repo answer
-  if ! repo="$(release_repo "$(cfg_release_get repo)" "$(declared_remote)" 2>&1)"; then
-    printf 'UNREADABLE\t%s\n' "$(one_line "${repo#*release: }")"
+  if ! repo="$(release_repo_declared)"; then
+    printf 'UNREADABLE\t%s\n' "$repo"
     return 0
   fi
   answer="$(release_wait 0 "" UNREADABLE release_read_assets "$repo" "$tag")"
@@ -5910,25 +5974,21 @@ status_report() {
 
   local remotes remote r_state r_detail branch
   branch="$(cfg_release_get branch)"
-  if cfg_release_declared remotes; then
-    remotes="$(cfg_release_list remotes)"
-  else
-    remotes="$(git remote)" || die "release status: cannot list this repository's remotes"
-  fi
+  remotes="$(cut_remotes)" || die "release status: cannot list this repository's remotes"
   push_state=already push_detail=""
   if [ -z "$remotes" ]; then
     push_state=UNREADABLE push_detail="this repository has no remote to push to"
   fi
   while IFS= read -r remote; do
     [ -n "$remote" ] || continue
-    local answer
+    local answer r_why
     # AN ENTRY THAT NAMES NO REMOTE IS NOT READ, as pre-flight refuses it (issue
     # 0189): it can be a url, whose userinfo would reach this row in devbin's
     # words and in git's.
-    if git remote get-url "$remote" >/dev/null 2>&1; then
-      answer="$(release_read_remote "$remote" "$branch" "$tag" "$commit")"
+    if r_why="$(cut_remote_problem "$remote")"; then
+      answer="UNREADABLE"$'\t'"$r_why"
     else
-      answer="UNREADABLE"$'\t'"remote $(release_url_shown "$remote") is declared and does not exist"
+      answer="$(release_read_remote "$remote" "$branch" "$tag" "$commit")"
     fi
     r_state="${answer%%$'\t'*}"
     r_detail="${answer#*$'\t'}"
@@ -5981,7 +6041,7 @@ status_report() {
   if [ "$object" = none ]; then
     object_row=$'skipped\tobject: none'
   else
-    object_row="$(release_read_object "$object" "$tag" "$(cfg_release_get repo)" "$(declared_remote)")"
+    object_row="$(release_read_object "$object" "$tag" "$(cfg_release_get repo)" "$(cfg_release_first_remote)")"
   fi
   # UNDER object: local AN OBJECT THAT EXISTS IS READ WHOLE, as a cut's confirm step
   # reads it and through the same reader: `already` only when it
@@ -6146,27 +6206,31 @@ case "$verb" in
   notes)
     # Validated first, as `check` is: a malformed release: block must never be
     # read as its defaults and regenerate views from the wrong provider.
-    cfg_validate || die "release notes: $DEVBIN_DIR/config.yaml does not validate (above)"
+    cfg_validate || die "release notes: $(config_shown) does not validate (above)"
     select_notes
-    write_notes
+    if [ -n "$body_version" ]; then
+      print_notes_body "$body_version"
+    else
+      write_notes
+    fi
     ;;
   status)
     # Validated first, as `check` and `notes` are: a malformed release: block
     # read as its defaults would report a different project's release.
-    cfg_validate || die "release status: $DEVBIN_DIR/config.yaml does not validate (above)"
+    cfg_validate || die "release status: $(config_shown) does not validate (above)"
     select_notes
     status_report "$version" || exit 1
     ;;
   attach)
     # Validated first, as every verb is: the assets keys are refused outside
     # object: local, and a malformed block would name another run.
-    cfg_validate || die "release attach: $DEVBIN_DIR/config.yaml does not validate (above)"
+    cfg_validate || die "release attach: $(config_shown) does not validate (above)"
     attach_verb "$version" "$from" || exit 1
     ;;
   snapshot)
     # Validated first, as every verb is: a key the snapshot reads beside one it
     # needs is refused, and a malformed block would name another list.
-    cfg_validate || die "release snapshot: $DEVBIN_DIR/config.yaml does not validate (above)"
+    cfg_validate || die "release snapshot: $(config_shown) does not validate (above)"
     snapshot_verb
     ;;
   cut)
@@ -6203,7 +6267,7 @@ case "$verb" in
   gates)
     # Validated first, as every verb is: a malformed block would name another
     # list of gates.
-    cfg_validate || die "release gates: $DEVBIN_DIR/config.yaml does not validate (above)"
+    cfg_validate || die "release gates: $(config_shown) does not validate (above)"
     if [ -n "$leg_host" ]; then
       gates_leg_verb "$leg_host" || exit 1
     else
@@ -6215,7 +6279,7 @@ case "$verb" in
   target)
     # Validated first, as every verb is: a malformed block would name another
     # tag or candidate.
-    cfg_validate || die "release target: $DEVBIN_DIR/config.yaml does not validate (above)"
+    cfg_validate || die "release target: $(config_shown) does not validate (above)"
     target_verb
     ;;
 esac

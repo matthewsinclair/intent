@@ -34,4 +34,4 @@ The header holds `summary` and `keywords`, each once, and nothing else. A keywor
 
 ## Exit codes and output
 
-Exit 0 when the topic was printed or the list read, 1 otherwise. A second word, or an option other than `--core`, is refused at exit 1. howto writes nothing and prints no colour, on a terminal or off one.
+Exit 0 when the topic was printed, the list read or the usage asked for with `-h` or `--help`, 1 otherwise. A second word, or an option other than `--core`, `-h` or `--help`, is refused at exit 1. howto writes nothing and prints no colour, on a terminal or off one.

@@ -198,7 +198,7 @@ fi
 # a config that does not load stops the command.
 ROOT="${PROJECT_ROOT:?}"
 cd "$ROOT" || die "cannot enter $ROOT"
-cfg_load "${DEVBIN_DIR:?}/config.yaml" || die "macos: cannot read $DEVBIN_DIR/config.yaml"
+cfg_load_project macos || exit 1
 # The release core's readers, for the tag a version is released under and the
 # names an asset may take, sourced as lib/cmd/release sources them.
 # shellcheck source=lib/runlog
@@ -213,7 +213,7 @@ cfg_load "${DEVBIN_DIR:?}/config.yaml" || die "macos: cannot read $DEVBIN_DIR/co
 . "$DEVBIN_LIB/release.macos"
 # Validated whole, as the release core validates it, so a pair rule such as
 # macos.kind_value's holds here too and not only in doctor.
-cfg_validate || die "macos: $DEVBIN_DIR/config.yaml does not validate (above)"
+cfg_validate || die "macos: $(config_shown) does not validate (above)"
 # release.unread, read once at this entry as a cut reads it (issue 0355): the
 # clean-tree reads below (read_head_state, through git_head_identity) leave
 # its paths out, which nothing a release builds or checks reads, so a peer's
@@ -224,28 +224,45 @@ release_unread_load || die "macos: cannot read release.unread"
 # macos_key <key> -- a macos: value, or the command stops naming the read.
 macos_key() { cfg_macos_get "$1" || die "macos: cannot read macos.$1"; }
 
-# macos_path <key> -- macos.<key> as a path, read by lib/config's
-# cfg_macos_path_of, the one reading of a macos path: a leading `~`, `$HOME` or
-# XDG base-directory variable expanded, then a relative path read from the
-# project root; empty stays empty. A value that opens with a `~` or a `$` that
-# cannot be expanded stops the command, naming the key and what it opens with,
-# so it is never read as a path in the project.
+# macos_path <key> -- macos.<key> as a path, read by lib/config's cfg_macos_path,
+# the one reader of a macos path key, which the cut's pre-flight asks too
+# (issue Ic30218e): a leading `~`, `$HOME` or XDG base-directory variable
+# expanded, then a relative path read from the project root; empty stays
+# empty. A key that cannot be read stops the command, as macos_key does. A
+# value that opens with a `~` or a `$` that cannot be expanded stops it too,
+# naming the key and what it opens with (macos_path_stop), so it is never read
+# as a path in the project.
 macos_path() {
-  local v
-  v="$(macos_key "$1")"
-  macos_path_value "macos.$1" "$v"
+  local p rc=0
+  p="$(cfg_macos_path "$1" "$ROOT")" || rc=$?
+  case "$rc" in
+    0) printf '%s' "$p" ;;
+    1) die "macos: cannot read macos.$1" ;;
+    *) macos_path_stop "macos.$1" "$(macos_key "$1")" "$rc" "$p" ;;
+  esac
 }
 
 # macos_path_value <key's name> <value> -- <value>, the value of the key named,
-# as a path, by macos_path's one reading: the stop for a scalar key and for a
-# binary's field (issue 0323) alike.
+# as a path, by cfg_macos_path_of, the one reading of a macos path: for a
+# value that is no key of its own, a binary's field (issue 0323) or a list
+# entry's path. It stops as macos_path stops.
 macos_path_value() {
-  local v="$2" p rc=0
-  p="$(cfg_macos_path_of "$v" "$ROOT")" || rc=$?
+  local p rc=0
+  p="$(cfg_macos_path_of "$2" "$ROOT")" || rc=$?
   case "$rc" in
     0) printf '%s' "$p" ;;
-    2) die "macos: $1 is $v, and HOME (${HOME:-unset}) is not an absolute path below /, so it cannot be expanded" ;;
-    *) die "macos: $1 is $v, which opens with $p, and only ~, \$HOME, \$XDG_STATE_HOME, \$XDG_DATA_HOME, \$XDG_CONFIG_HOME and \$XDG_CACHE_HOME are expanded, each written alone as \$NAME or \${NAME}: an XDG variable that is unset falls back to its XDG default" ;;
+    *) macos_path_stop "$1" "$2" "$rc" "$p" ;;
+  esac
+}
+
+# macos_path_stop <key's name> <value> <rc> <answer> -- the stop for a macos
+# path value cfg_macos_path_of could not expand, from its <rc> and <answer>:
+# 2, HOME is no absolute path; any other, what the value opens with. The one
+# wording, for a scalar key and a binary's field alike.
+macos_path_stop() {
+  case "$3" in
+    2) die "macos: $1 is $2, and HOME (${HOME:-unset}) is not an absolute path below /, so it cannot be expanded" ;;
+    *) die "macos: $1 is $2, which opens with $4, and only ~, \$HOME, \$XDG_STATE_HOME, \$XDG_DATA_HOME, \$XDG_CONFIG_HOME and \$XDG_CACHE_HOME are expanded, each written alone as \$NAME or \${NAME}: an XDG variable that is unset falls back to its XDG default" ;;
   esac
 }
 
@@ -332,7 +349,7 @@ require_declared() {
   local missing=""
   [ -n "$APP_SRC" ] || missing+=", macos.app (the .app bundle the build leaves)"
   [ -n "$APP_BUNDLE_ID" ] || missing+=", macos.bundle_id (the bundle id it is signed as)"
-  [ -z "$missing" ] || die "macos: $DEVBIN_DIR/config.yaml declares no ${missing#, } -- see ${DEVBIN_INVOKE:-bin/devbin} help macos"
+  [ -z "$missing" ] || die "macos: $(config_shown) declares no ${missing#, } -- see ${DEVBIN_INVOKE:-bin/devbin} help macos"
   case "$APP_NAME" in
     *.app) ;;
     *) die "macos: macos.app is $APP_SRC, which is not a .app bundle's path" ;;
@@ -593,7 +610,7 @@ build_root_why() {
   fi
   for p in "$home" /Applications "${home:+$home/Applications}" /System/Applications /System/Library/CoreServices; do
     [ -n "$p" ] || continue
-    cargo_place "$p" at getcwd || at="$p"
+    path_place "$p" at getcwd || at="$p"
     case "$at/" in
       "$1"/*)
         printf 'holds %s, so the drop would sweep the records of the apps installed there' "$at"
@@ -613,7 +630,7 @@ build_root_why() {
 # (build_root_why), which drops nothing.
 ls_drop_under() {
   local dir found path said why rc=0
-  if [ -z "$1" ] || ! cargo_place "$1" dir getcwd; then
+  if [ -z "$1" ] || ! path_place "$1" dir getcwd; then
     printf 'could not resolve %s as Launch Services lists it, so the records under it were not read\n' "${1:-an empty build root}"
     return 1
   fi
@@ -701,17 +718,46 @@ drop_on_exit() {
 
 # arm_drops <left> -- drop_on_exit on EXIT, and an interrupt made the command's
 # own failure, exit 1, so the drops run on every path out. The staged copy is
-# placed as Launch Services lists it now (cargo_place), so the trap has nothing
+# placed as Launch Services lists it now (path_place), so the trap has nothing
 # to resolve before it holds the signals; when it cannot be, the command stops,
 # saying <left>. Armed before any copy is made. drop_on_exit runs with
 # _DROPPING set for its call, and the interrupt handler does nothing while it
 # is set, so a signal already pending as the trap starts cannot end the shell
 # before its first line holds the signals, with no copy dropped.
 arm_drops() {
-  cargo_place "$(app_dist)" _DIST_TO_DROP getcwd ||
+  path_place "$(app_dist)" _DIST_TO_DROP getcwd ||
     die "macos: the staged copy's path $(app_dist) cannot be resolved as Launch Services lists it, so its record could not be checked$1"
   trap '_DROPPING=yes drop_on_exit' EXIT
   trap '[ "${_DROPPING:-}" = yes ] || exit 1' INT TERM HUP
+}
+
+# devid_sign <file> [<entitlements>] [<identifier>] -- <file> signed with the
+# Developer ID identity, the hardened runtime and a secure timestamp, which
+# notarisation needs of an app and a binary alike, with its entitlements and
+# its identifier where given. The one signer (issue I3088b56): the app's
+# nested code and its bundle, each binary, and doctor's test-sign call it, so
+# the test-sign proves the flags a release signs with.
+devid_sign() {
+  local -a extra=()
+  [ -z "${3:-}" ] || extra+=(--identifier "$3")
+  [ -z "${2:-}" ] || extra+=(--entitlements "$2")
+  codesign --force --options runtime --timestamp ${extra[@]+"${extra[@]}"} --sign "$IDENTITY" "$1"
+}
+
+# devid_flags <description> -- the flags codesign -d --verbose=2's <description>
+# of a signature gives, its first flags= line.
+devid_flags() {
+  sed -n 's/.*flags=\([^ ]*\).*/\1/p' <<<"$1" | sed -n 1p
+}
+
+# devid_runtime_check <what> <flags> -- dies unless <flags> carry the hardened
+# runtime, naming <what>, since notarisation refuses code without it. The one
+# check (issue I3088b56), which the app's read-back and each binary's ask.
+devid_runtime_check() {
+  case "$2" in
+    *runtime*) ;;
+    *) die "macos: $1 carries no hardened runtime (flags=${2:-<unreadable>}) -- notarisation would refuse it" ;;
+  esac
 }
 
 # app_sign_nested <bundle> -- every Mach-O inside the bundle except its main
@@ -722,8 +768,7 @@ arm_drops() {
 # refusing the bundle.
 app_sign_nested() {
   local bundle="$1" main f ftype signed=0
-  local -a found=() files=() ent=()
-  [ -z "$APP_ENTITLEMENTS" ] || ent=(--entitlements "$APP_ENTITLEMENTS")
+  local -a found=() files=()
   main="$(app_executable "$bundle")"
   # Read whole, so a walk that could not read everything is never a short list
   # signed as if it were all.
@@ -738,11 +783,11 @@ app_sign_nested() {
     case "$ftype" in
       *Mach-O*executable*)
         # An entry point: entitlements are not inherited across exec().
-        codesign --force --options runtime --timestamp ${ent[@]+"${ent[@]}"} --sign "$IDENTITY" "$f"
+        devid_sign "$f" "$APP_ENTITLEMENTS"
         signed=$((signed + 1))
         ;;
       *Mach-O*)
-        codesign --force --options runtime --timestamp --sign "$IDENTITY" "$f"
+        devid_sign "$f"
         signed=$((signed + 1))
         ;;
       *)
@@ -767,7 +812,7 @@ app_signature_readback() {
   codesign --verify --strict --deep "$bundle" >/dev/null 2>&1 ||
     die "macos: $bundle does not verify -- its signature is broken or incomplete"
   desc="$(codesign -d --verbose=2 "$bundle" 2>&1)" || true
-  flags="$(sed -n 's/.*flags=\([^ ]*\).*/\1/p' <<<"$desc" | sed -n 1p)"
+  flags="$(devid_flags "$desc")"
   team="$(sed -n 's/^TeamIdentifier=//p' <<<"$desc")"
   ident="$(sed -n 's/^Identifier=//p' <<<"$desc")"
   want_team="$(identity_team)"
@@ -778,10 +823,7 @@ app_signature_readback() {
     die "macos: the bundle is signed as '${ident:-<none>}', not $APP_BUNDLE_ID -- it still carries the build's signature, not a Developer ID one"
   [ "$team" = "$want_team" ] ||
     die "macos: the bundle's team is '${team:-<none>}', not $want_team -- it is not signed with the Developer ID identity"
-  case "$flags" in
-    *runtime*) ;;
-    *) die "macos: the hardened runtime is not set on the bundle (flags=${flags:-<unreadable>}) -- notarisation would refuse it" ;;
-  esac
+  devid_runtime_check "the bundle" "$flags"
 }
 
 # app_verify_notarised <bundle> <left> -- the ticket, checked the way a download
@@ -799,7 +841,7 @@ app_verify_notarised() {
     printf '  %-21s %s\n' "stapled ticket" "NONE (run: $ME app-notarize)"
     rc=1
   fi
-  if ! t="$(mktemp -d "${TMPDIR:-/tmp}/devbin-macos-check.XXXXXX")" || ! cargo_place "$t" t getcwd; then
+  if ! t="$(mktemp -d "${TMPDIR:-/tmp}/devbin-macos-check.XXXXXX")" || ! path_place "$t" t getcwd; then
     die "macos: could not make a dir to check $bundle in$2"
   fi
   _CHECK_DIR="$t"
@@ -881,7 +923,7 @@ release_names() {
   # the app does not version apart.
   vf="$(cfg_macos_version_file)" || die "macos: the app's version file cannot be read (macos.version_from, else project.version_from)"
   APP_VERSION_FILE="$(macos_path_value macos.version_from "$vf")"
-  ! [ "$APP_VERSION_FILE" -ef "$(version_path "${DEVBIN_VERSION_FILE:-VERSION}")" ] || return 0
+  ! [ "$APP_VERSION_FILE" -ef "$(version_path "$(project_version_file)")" ] || return 0
   APP_APART=yes
   APP_VERSION="$(read_version "$APP_VERSION_FILE" version-file)"
   [ -n "$APP_VERSION" ] && [ "$APP_VERSION" != unknown ] ||
@@ -903,7 +945,7 @@ require_freshness() {
 # (build_root_why), since the drop unregisters every record under it.
 require_build_root() {
   local dir why
-  if [ -z "$APP_BUILD_ROOT" ] || ! cargo_place "$APP_BUILD_ROOT" dir getcwd; then
+  if [ -z "$APP_BUILD_ROOT" ] || ! path_place "$APP_BUILD_ROOT" dir getcwd; then
     die "macos: publish's last Launch Services drop has no root it can resolve (${APP_BUILD_ROOT:-empty}, from macos.build_root, else the directory holding macos.app) -- declare macos.build_root as the directory the build writes its products under; $1"
   fi
   why="$(build_root_why "$dir")" || return 0
@@ -1127,11 +1169,11 @@ say_unread_dirt() {
 # the product's directory: a copy in the build tree is what the stage exists
 # not to be. Asked before the stage is made, so a refusal writes nothing.
 #
-# PLACED BY cargo_place, THE ONE STATEMENT OF WHERE A TREE DEVBIN DID NOT MAKE
+# PLACED BY path_place, THE ONE STATEMENT OF WHERE A TREE DEVBIN DID NOT MAKE
 # LANDS (issue 0267). A copy of its walk here, `resolved`, appended the part
 # that does not exist yet as written, `.` and `..` included, so a stage spelled
 # <state>/nope/../<root> passed as outside and was made inside the project. So
-# the stage is refused for what cargo_place refuses, and the root and the
+# the stage is refused for what path_place refuses, and the root and the
 # products are asked of physical_dir, where each was a `cd && pwd -P` of its
 # own. All three are spelled as the filesystem spells them (getcwd), as
 # macos's other placings are: on a volume that folds case, a stage typed
@@ -1144,7 +1186,7 @@ require_stage_outside() {
     /*) ;;
     *) die "macos: the stage $want is not an absolute path -- XDG_STATE_HOME must be one" ;;
   esac
-  cargo_place "$want" stage getcwd || rc=$?
+  path_place "$want" stage getcwd || rc=$?
   case "$rc" in
     0) ;;
     2) die "macos: the stage $want names . or .. beneath a directory that does not exist yet, so where it lands, in the build tree or outside it, cannot be known -- point XDG_STATE_HOME elsewhere" ;;
@@ -1152,7 +1194,7 @@ require_stage_outside() {
       printf -v shown '%q' "$stage"
       die "macos: the stage $want cannot be placed: $shown cannot be entered, so where it lands cannot be known -- point XDG_STATE_HOME elsewhere"
       ;;
-    *) die "macos: the stage $want cannot be placed: cargo_place answered $rc, a status this does not read" ;;
+    *) die "macos: the stage $want cannot be placed: path_place answered $rc, a status this does not read" ;;
   esac
   physical_dir "$ROOT" root getcwd || die "macos: the project root $ROOT cannot be entered"
   physical_dir "$products" product getcwd || product="$products"
@@ -1239,8 +1281,8 @@ require_binaries() {
     ent="$(bin_entitlements "$label")"
     [ -z "$ent" ] || [ -f "$ent" ] || wrong+=$'\n'"  macos.binaries.$label.entitlements is $ent, and there is no such file"
   done <<<"$(bin_labels)"
-  [ "$n" -gt 0 ] || die "macos: $DEVBIN_DIR/config.yaml declares no macos.binaries -- see ${DEVBIN_INVOKE:-bin/devbin} help macos"
-  [ -z "$missing" ] || die "macos: $DEVBIN_DIR/config.yaml declares no ${missing#, } -- see ${DEVBIN_INVOKE:-bin/devbin} help macos"
+  [ "$n" -gt 0 ] || die "macos: $(config_shown) declares no macos.binaries -- see ${DEVBIN_INVOKE:-bin/devbin} help macos"
+  [ -z "$missing" ] || die "macos: $(config_shown) declares no ${missing#, } -- see ${DEVBIN_INVOKE:-bin/devbin} help macos"
   [ -z "$wrong" ] || die "macos: the binaries cannot be released:$wrong"
 }
 
@@ -1257,11 +1299,8 @@ bin_check() {
   # file holding it.
   codesign --verify --strict -R "=$req" "$f" >/dev/null 2>&1 ||
     die "macos: $name does not meet its designated requirement: $req"
-  flags="$({ codesign -d --verbose=2 "$f" 2>&1 || true; } | sed -n 's/.*flags=\([^ ]*\).*/\1/p' | sed -n 1p)"
-  case "$flags" in
-    *runtime*) ;;
-    *) die "macos: $name carries no hardened runtime (flags=${flags:-<unreadable>}) -- notarisation would refuse it" ;;
-  esac
+  flags="$(devid_flags "$({ codesign -d --verbose=2 "$f" 2>&1 || true; })")"
+  devid_runtime_check "$name" "$flags"
   ent="$(bin_entitlements "$label")"
   if [ -n "$ent" ]; then
     keys="$(sed -n 's:.*<key>\(.*\)</key>.*:\1:p' "$ent")" || die "macos: could not read $ent"
@@ -1297,7 +1336,7 @@ cmd_doctor() {
   local ok=1 t bins
   bins="$(bin_labels)"
   printf 'platform: %s\n' "$platform"
-  printf '\ndeclaration (macos: in %s):\n' "$DEVBIN_DIR/config.yaml"
+  printf '\ndeclaration (macos: in %s):\n' "$(config_shown)"
   if [ -n "$APP_SRC" ]; then
     printf '  %-21s %s (%s)\n' "app" "$APP_SRC" "$([ -d "$APP_SRC" ] && printf present || printf 'not built yet')"
   elif [ -n "$bins" ]; then
@@ -1351,7 +1390,7 @@ cmd_doctor() {
   local root why
   if [ -z "$APP_BUILD_ROOT" ]; then
     printf '  %-21s %s\n' "build root" "<none until macos.app or macos.build_root is declared>"
-  elif cargo_place "$APP_BUILD_ROOT" root getcwd; then
+  elif path_place "$APP_BUILD_ROOT" root getcwd; then
     if why="$(build_root_why "$root")"; then
       printf '  %-21s REFUSED (%s %s; declare macos.build_root)\n' "build root" "$root" "$why"
       ok=0
@@ -1387,7 +1426,7 @@ cmd_doctor() {
     local tmp
     tmp="$(mktemp -d)"
     if cp /bin/echo "$tmp/probe" 2>/dev/null &&
-      codesign --force --options runtime --timestamp --sign "$IDENTITY" "$tmp/probe" >/dev/null 2>&1 &&
+      devid_sign "$tmp/probe" >/dev/null 2>&1 &&
       codesign --verify --strict "$tmp/probe" >/dev/null 2>&1; then
       printf '  %-21s signs and verifies\n' "test-sign"
     else
@@ -1497,9 +1536,7 @@ cmd_app_sign() {
   refuse_blockers "macos: the staged $APP_NAME cannot ship with release $APP_TAG -- nothing signed" "$(app_ship_blockers "$dist" "$APP_RELEASE_COMMIT" "$APP_RELEASE_STATE")" "$APP_STAGE_DIR"
   step "signing $APP_NAME inside-out (nested code, then the bundle), team $(identity_team)"
   app_sign_nested "$dist"
-  local -a ent=()
-  [ -z "$APP_ENTITLEMENTS" ] || ent=(--entitlements "$APP_ENTITLEMENTS")
-  codesign --force --options runtime --timestamp ${ent[@]+"${ent[@]}"} --sign "$IDENTITY" "$dist" ||
+  devid_sign "$dist" "$APP_ENTITLEMENTS" ||
     die "macos: codesign could not sign $dist"
   step "reading the signature back off the bundle"
   app_signature_readback "$dist"
@@ -1581,7 +1618,7 @@ cmd_publish() {
   refuse_blockers "macos: $APP_NAME cannot ship with release $APP_TAG -- nothing uploaded" "$(app_ship_blockers "$dist" "$APP_RELEASE_COMMIT" tagged)"
   launcher="$ROOT/bin/devbin"
   [ -x "$launcher" ] || die "macos: no launcher at $launcher -- publish attaches through this project's release command"
-  if ! staging="$(mktemp -d)" || [ -z "$staging" ] || ! cargo_place "$staging" staging getcwd; then
+  if ! staging="$(mktemp -d)" || [ -z "$staging" ] || ! path_place "$staging" staging getcwd; then
     die "macos: could not make a staging dir -- nothing uploaded"
   fi
   _PUBLISH_STAGING="$staging"
@@ -1600,7 +1637,7 @@ cmd_publish() {
   "$launcher" release attach "$REL_VERSION" --from "$staging/asset" ||
     die "macos: release attach did not finish (above) -- run publish again once what it names is fixed: the attach reads what is already done first"
   _PUBLISHED=yes
-  printf '\npublished: %s on release %s\n' "$APP_ASSET" "$APP_TAG"
+  release_published_line "$APP_ASSET" "$APP_TAG"
   # THE LAST DROP (issue 0243): every record at or under the build root, so the
   # bundle id resolves to the installed app alone. A build can register its
   # product again after any drop, so one left is a warning and the exit stands.
@@ -1617,7 +1654,6 @@ cmd_publish() {
 # nothing, unless HEAD, in a clean tree, is the release's commit, as app-sign.
 cmd_bin_sign() {
   local label src staged id ent name names=""
-  local -a with_ent
   require_binaries
   load_identity
   require_identity
@@ -1645,12 +1681,10 @@ cmd_bin_sign() {
     name="$(bin_field "$label" path)"
     id="$(bin_field "$label" identifier)"
     ent="$(bin_entitlements "$label")"
-    with_ent=()
-    [ -z "$ent" ] || with_ent=(--entitlements "$ent")
     step "signing $name as $id, team $(identity_team)"
     # --force replaces the ad hoc signature the linker puts on every arm64
     # binary; a .app is signed whole, as the projects signed theirs.
-    codesign --force --options runtime --timestamp --identifier "$id" ${with_ent[@]+"${with_ent[@]}"} --sign "$IDENTITY" "$staged" ||
+    devid_sign "$staged" "$ent" "$id" ||
       die "macos: codesign could not sign $staged"
     names+=", $name"
   done <<<"$(bin_labels)"
@@ -1760,24 +1794,13 @@ cmd_bin_publish() {
   [ "$APP_RELEASE_STATE" = tagged ] ||
     die "macos: there is no tag $APP_TAG here, the tag the project's version $REL_VERSION is released under -- nothing uploaded; cut the release first (or fetch its tag), then bin-publish"
   project="$(cfg_get project.name)"
-  [ -n "$project" ] || die "macos: project.name is not declared, so the archive cannot be named -- nothing uploaded"
-  archive="$(release_bin_archive "$project" "$REL_VERSION" "$(cfg_macos_pack_name)")" ||
-    die "macos: rustc -vV names no host triple, so the archive cannot be named -- nothing uploaded"
-  if why="$(release_bin_name_problem "$archive")"; then
-    die "macos: macos.pack.name makes the archive's name $archive, which $why -- nothing uploaded"
-  fi
-  root="$(cfg_macos_pack_root)"
-  if [ -n "$root" ]; then
-    root="$(release_bin_fill "$root" "$project" "$REL_VERSION")" ||
-      die "macos: rustc -vV names no host triple, so macos.pack.root cannot be filled -- nothing uploaded"
-    if why="$(release_bin_root_problem "$root")"; then
-      die "macos: macos.pack.root makes the archive's top-level directory $root, which $why -- nothing uploaded"
-    fi
-  fi
+  release_bin_plan "$project" "$REL_VERSION" "$(cfg_macos_pack_name)" "$(cfg_macos_pack_root)" ||
+    die "macos: $RELEASE_BIN_WHY -- nothing uploaded"
+  archive="$RELEASE_BIN_ARCHIVE" root="$RELEASE_BIN_ROOT"
   # Read before any binary is checked, since the checks ask Apple: a finished
   # release, the cut's re-run's included, asks nothing.
-  repo="$(release_repo "$(cfg_release_get repo)" "$(cfg_release_first_remote)" 2>&1)" ||
-    die "macos: the release's repository cannot be read: ${repo//$'\n'/ } -- nothing uploaded"
+  repo="$(release_repo_declared)" ||
+    die "macos: the release's repository cannot be read: $repo -- nothing uploaded"
   answer="$(release_wait 0 "" UNREADABLE release_bins_read "$repo" "$APP_TAG" "$archive")" ||
     die "macos: whether release $APP_TAG carries $archive could not be read (exit $?) -- nothing uploaded"
   case "${answer%%$'\t'*}" in
@@ -1847,7 +1870,7 @@ cmd_bin_publish() {
   "$launcher" release attach "$REL_VERSION" --from "$out" ||
     die "macos: release attach did not finish (above) -- nothing more is uploaded"
   rm -rf "$staging"
-  printf '\npublished: %s on release %s\n' "$archive" "$APP_TAG"
+  release_published_line "$archive" "$APP_TAG"
 }
 
 # leg: what a cut's macOS stage runs, before the tag, for what the project
@@ -1867,7 +1890,7 @@ cmd_leg() {
   [ -z "$APP_SRC" ] || app=yes
   if [ -n "$(bin_labels)" ] && [ "$(cfg_release_get object)" = local ]; then bins=yes; fi
   [ "$app" = yes ] || [ "$bins" = yes ] ||
-    die "macos: $DEVBIN_DIR/config.yaml declares no macos.app, and no macos.binaries under release.object local -- the macOS stage has nothing to sign"
+    die "macos: $(config_shown) declares no macos.app, and no macos.binaries under release.object local -- the macOS stage has nothing to sign"
   if [ "$app" = yes ]; then "$launcher" macos app-sign || exit; fi
   if [ "$bins" = yes ]; then "$launcher" macos bin-sign || exit; fi
   out="$(mktemp -d)" || die "macos: could not make a dir for the notarisations' output -- nothing submitted"

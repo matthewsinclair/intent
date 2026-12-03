@@ -114,16 +114,30 @@ run_identity() {
   printf '%s' "${DEVBIN_RUN_ID:-pid-$$}"
 }
 
-# run_id_mint -- a fresh run id, in bin/devbin's format: eight hex of the pid
-# and the clock. bin/devbin mints its own, because it runs before lib/ can be
-# found and must parse under bash 3.2; this is the library's one copy, for a
-# witness run started inside a process rather than as a child devbin, which
-# crosses the boundary bin/devbin marks without passing through it (issue
-# 0135). $BASHPID, not $$, so two legs of one process get two ids. The pair is
-# held to one format by contract.bats's mint-pair arm.
+# run_id_mint -- a fresh run id: eight hex of the pid and the clock. THE ONE
+# MINT (issue I5489492): bin/devbin calls it for each invocation, and a witness
+# run started inside a process rather than as a child devbin calls it too,
+# since it crosses the boundary bin/devbin marks without passing through it
+# (issue 0135). $BASHPID, not $$, so two legs of one process get two ids.
+#
+# NO HASH AND NO EXTERNAL TOOL. The pid is unique among live processes and the
+# clock separates reuses of it, so eight hex of the two is an identifier
+# without a dependency.
 run_id_mint() {
-  # shellcheck disable=SC2004 # $BASHPID written as bin/devbin writes $$, so the mint-pair arm holds the two lines to one form
+  # shellcheck disable=SC2004 # $BASHPID in an arithmetic expansion, as written since issue 0135
   printf '%04x%04x' "$(($BASHPID & 0xffff))" "$(($(date +%s) & 0xffff))"
+}
+
+# run_stamp_mint -- the run's stamp, the minute in UTC as YYYYMMDD-HHMM, which
+# starts every kept log's name. THE ONE MINT (issue I5489492): bin/devbin calls
+# it for each invocation, and open_run_log calls it for a gate driven without
+# the dispatcher. UTC, read with `date -u` (issue 0055): this stamp is read
+# side by side with stamps rendered in UTC with a trailing `Z`, and an unmarked
+# local stamp compared with one of those is wrong by the local offset for half
+# the year. Retention and ordering go through mtime, so the zone cannot disturb
+# them.
+run_stamp_mint() {
+  date -u +%Y%m%d-%H%M
 }
 
 # inflight_marker -- the single line `open_run_log` seeds a fresh `.errors` with.
@@ -264,7 +278,7 @@ open_run_log() {
     # prefixes. The ladder below still runs for the FIRST gate, because two
     # invocations really can start in the same minute; once a prefix is
     # resolved, the rest of this run takes it.
-    stamp="${DEVBIN_RUN_STAMP:-$(date -u +%Y%m%d-%H%M)}"
+    stamp="${DEVBIN_RUN_STAMP:-$(run_stamp_mint)}"
     # Collision ladder: minute, then second, then a bounded counter -- each name
     # created ATOMICALLY.
     #
@@ -559,6 +573,54 @@ note_line() {
   printf '%s%s\n' "$_DEVBIN_INVOKE_TAG" "$1"
 }
 
+# THE RELEASE SEAL'S CACHE LINE (issue Ie1a6b38): `cache<TAB><artefact><TAB><key>`
+# behind the tag, one for each key a cut's build: artefacts name at the release
+# commit, which cache gc keeps. Written by note_cache_key and read by
+# seal_cache_keys, side by side here, so the reader takes the line the writer
+# makes, the tag included, and no other line that happens to end a field in
+# "cache". _DEVBIN_SEAL_CACHE_WORD is the word that opens it.
+_DEVBIN_SEAL_CACHE_WORD=cache
+
+# note_cache_key <artefact> <key> -- the line, on stdout, through note_line.
+note_cache_key() {
+  note_line "$_DEVBIN_SEAL_CACHE_WORD"$'\t'"$1"$'\t'"$2"
+}
+
+# seal_cache_keys <out> -- each key the run record <out> names on a line
+# note_cache_key writes, one a line; nothing where it names none. Status
+# non-zero, awk's words on stderr, when <out> cannot be read.
+seal_cache_keys() {
+  log_awk -F '\t' -v head="$_DEVBIN_INVOKE_TAG$_DEVBIN_SEAL_CACHE_WORD" 'NF == 3 && $1 == head { print $3 }' "$1"
+}
+
+# _DEVBIN_SEAL_FIELDS_AWK -- the awk program that reads a run record's fields,
+# run with -v t="$_DEVBIN_INVOKE_TAG" and -v us=<separator>: the commit the
+# run opened on and its platform, read inside the first invocation block
+# alone, then the commit at close and whether the record has one, on one line,
+# separated by us. The one reading of those lines, which seal_verdict and
+# seal_commit run (issue If9b70cd).
+# shellcheck disable=SC2016 # an awk program: its $0 is awk's, never the shell's
+_DEVBIN_SEAL_FIELDS_AWK='
+  !seen && $0 == t "invocation, one argument per line:" { inb = 1; next }
+  inb && $0 == t { inb = 0; seen = 1; next }
+  inb && index($0, t "  platform: ") == 1 { pl = substr($0, length(t "  platform: ") + 1) }
+  inb && index($0, t "  commit: ") == 1 { opened = substr($0, length(t "  commit: ") + 1) }
+  index($0, t "commit at close: ") == 1 { closed = substr($0, length(t "commit at close: ") + 1); has = 1 }
+  END { printf "%s%s%s%s%s%s%s\n", opened, us, pl, us, closed, us, (has ? "yes" : "no") }
+'
+
+# seal_commit <out> -- the whole commit sha the run record <out> opened on,
+# read by _DEVBIN_SEAL_FIELDS_AWK, as seal_verdict reads it; nothing, at status
+# 1, when <out> cannot be read or names no whole sha there, such as a run
+# outside a git checkout.
+seal_commit() {
+  local us=$'\x1f' fields
+  fields="$(log_awk -v t="$_DEVBIN_INVOKE_TAG" -v us="$us" "$_DEVBIN_SEAL_FIELDS_AWK" "$1" 2>/dev/null)" || return 1
+  fields="${fields%%"$us"*}"
+  is_commit_sha "$fields" full || return 1
+  printf '%s\n' "$fields"
+}
+
 # seal_verdict <dir> <suffix> <sha> <platform> -- what the kept runs of one
 # gate under <dir> say about <sha> on <platform>: one word, a TAB, and a detail
 # that names the seal (ST0011). The words are ci-state's, verbatim, so the
@@ -614,17 +676,9 @@ seal_verdict() {
   local dir="$1" suffix="$2" sha="$3" platform="${4?seal_verdict: <platform> is required, empty to read the newest record on its own platform}" named=yes stem out errors fields
   local open plat close hasclose state word="" seal="" prev="" why
   [ -n "$platform" ] || named=no
-  # The one pass's awk program, held once since a failed pass runs again for
-  # its error (below).
-  # shellcheck disable=SC2016 # an awk program: its $0 is awk's, never the shell's
-  local us=$'\x1f' prog='
-    !seen && $0 == t "invocation, one argument per line:" { inb = 1; next }
-    inb && $0 == t { inb = 0; seen = 1; next }
-    inb && index($0, t "  platform: ") == 1 { pl = substr($0, length(t "  platform: ") + 1) }
-    inb && index($0, t "  commit: ") == 1 { opened = substr($0, length(t "  commit: ") + 1) }
-    index($0, t "commit at close: ") == 1 { closed = substr($0, length(t "commit at close: ") + 1); has = 1 }
-    END { printf "%s%s%s%s%s%s%s\n", opened, us, pl, us, closed, us, (has ? "yes" : "no") }
-  '
+  # The one pass's awk program (_DEVBIN_SEAL_FIELDS_AWK), held once since a
+  # failed pass runs again for its error (below).
+  local us=$'\x1f' prog="$_DEVBIN_SEAL_FIELDS_AWK"
   if ! is_commit_sha "$sha" full; then
     printf 'unknown\t%s is not a whole commit sha, so no run can be read as standing on it\n' "${sha:-an empty sha}"
     return 0
@@ -1002,6 +1056,28 @@ _DEVBIN_GRAMMAR_GENERIC='
 /^not ok /                                       { print; next }
 '
 
+# THE GRAMMAR NAMES, one list (issue Id6e9c2d): grammar_names prints it, and
+# grammar_for and count_for answer to these names alone, after grammar_canon
+# has read an alias. runlog.bats holds each reader's case to this list.
+_DEVBIN_GRAMMAR_NAMES='mix credo cargo xcodebuild lua shell critic generic'
+
+# The other words a gate may name a grammar by, each <alias>=<name>.
+_DEVBIN_GRAMMAR_ALIASES='rust=cargo swift=xcodebuild bats=shell'
+
+# grammar_canon <name> -- <name>, or the grammar an alias of it names
+# (_DEVBIN_GRAMMAR_ALIASES). A name that is no alias is printed as given, so
+# grammar_for can warn about it.
+grammar_canon() {
+  local pair
+  for pair in $_DEVBIN_GRAMMAR_ALIASES; do
+    if [ "${pair%%=*}" = "$1" ]; then
+      printf '%s' "${pair#*=}"
+      return 0
+    fi
+  done
+  printf '%s' "$1"
+}
+
 # grammar_for <name> -- the named-grammar reader.
 #
 # A case rather than an associative array: bash 3.2 was a hard target (since
@@ -1010,13 +1086,13 @@ _DEVBIN_GRAMMAR_GENERIC='
 # than sealing with an empty extraction, because an empty grammar makes
 # every red run seal its log tail and look identical.
 grammar_for() {
-  case "$1" in
+  case "$(grammar_canon "$1")" in
     mix) printf '%s' "$_DEVBIN_GRAMMAR_MIX" ;;
     credo) printf '%s' "$_DEVBIN_GRAMMAR_CREDO" ;;
-    cargo | rust) printf '%s' "$_DEVBIN_GRAMMAR_CARGO" ;;
-    xcodebuild | swift) printf '%s' "$_DEVBIN_GRAMMAR_XCODEBUILD" ;;
+    cargo) printf '%s' "$_DEVBIN_GRAMMAR_CARGO" ;;
+    xcodebuild) printf '%s' "$_DEVBIN_GRAMMAR_XCODEBUILD" ;;
     lua) printf '%s' "$_DEVBIN_GRAMMAR_LUA" ;;
-    shell | bats) printf '%s' "$_DEVBIN_GRAMMAR_SHELL" ;;
+    shell) printf '%s' "$_DEVBIN_GRAMMAR_SHELL" ;;
     # `critic` differs from `generic` ONLY in having a counter. Its findings are
     # already rendered as blocks the generic extractor reads, so a second
     # extraction grammar would be two implementations of one thing.
@@ -1289,12 +1365,12 @@ END {
 # no generic way to count a test run. An unknown grammar gets no counting, and
 # grammar_for has already warned about the name by the time this is reached.
 count_for() {
-  case "$1" in
+  case "$(grammar_canon "$1")" in
     mix) printf '%s' "$_DEVBIN_COUNT_MIX" ;;
-    cargo | rust) printf '%s' "$_DEVBIN_COUNT_CARGO" ;;
-    xcodebuild | swift) printf '%s' "$_DEVBIN_COUNT_XCODEBUILD" ;;
+    cargo) printf '%s' "$_DEVBIN_COUNT_CARGO" ;;
+    xcodebuild) printf '%s' "$_DEVBIN_COUNT_XCODEBUILD" ;;
     credo) printf '%s' "$_DEVBIN_COUNT_CREDO" ;;
-    shell | bats) printf '%s' "$_DEVBIN_COUNT_SHELL" ;;
+    shell) printf '%s' "$_DEVBIN_COUNT_SHELL" ;;
     critic) printf '%s' "$_DEVBIN_COUNT_CRITIC" ;;
     *) printf '' ;;
   esac
@@ -1311,9 +1387,13 @@ count_examines() {
   esac
 }
 
-# grammar_names -- every grammar devbin ships, for help and doctor.
+# grammar_names -- every grammar devbin ships, one a line
+# (_DEVBIN_GRAMMAR_NAMES).
 grammar_names() {
-  printf '%s\n' mix credo cargo xcodebuild lua shell critic generic
+  local g
+  for g in $_DEVBIN_GRAMMAR_NAMES; do
+    printf '%s\n' "$g"
+  done
 }
 
 # ============================================================================
@@ -1661,7 +1741,9 @@ note_referent() {
 #   3. **It assumes wall ~= summed + overhead, which holds only while test
 #      binaries run SEQUENTIALLY.** Parallelise them and wall drops BELOW summed,
 #      and a ratio under 1 does not mean a quiet apparatus -- it means the model
-#      stopped applying. So sub-1 reports UNDEFINED, never a comfortable number.
+#      stopped applying. So sub-1 reports UNDEFINED, never a comfortable number:
+#      a wall more than 1 s below the summed time, since the wall is whole
+#      seconds and a sequential run can read up to 1 s short (issue Ia69fc7f).
 #      That gives the meter a free self-check: it detects its own obsolescence,
 #      and it announces it to the one person who will never read a note about a
 #      ratio -- whoever changed the runner underneath it.
@@ -1722,10 +1804,14 @@ print_run_overhead() {
   awk -v w="$wall" -v s="$summed" -v suites="$suites" '
     BEGIN {
       if (s <= 0) exit 0
-      if (w < s) {
+      if (w + 1 < s) {
         printf "overhead: UNDEFINED -- wall %ds is BELOW the %ss the runner reports for %s, so the binaries are not running sequentially and this meter'"'"'s model does not hold.\n", w, s, suites
       } else {
-        printf "overhead: %.2fx -- %ds of GATE wall against %ss of reported test time across %s. The wall covers everything this gate ran, tests or not.\n", w / s, w, s, suites
+        # The wall is whole seconds, so the true wall is in [w, w + 1): a wall
+        # less than 1 s below s holds a ratio of 1, and reads as 1.00x.
+        r = w / s
+        if (r < 1) r = 1
+        printf "overhead: %.2fx -- %ds of GATE wall against %ss of reported test time across %s. The wall covers everything this gate ran, tests or not.\n", r, w, s, suites
       }
     }'
 }
@@ -1929,11 +2015,10 @@ _seal_json_text() {
 # digits, with no sign and no leading zero; null when it is empty or `null`, a
 # field its counter cannot read; null with a warning when it is anything else.
 _seal_json_count() {
-  local count='^(0|[1-9][0-9]{0,14})$'
   case "$2" in
     "" | null) printf 'null' ;;
     *)
-      if [[ $2 =~ $count ]]; then
+      if is_count "$2"; then
         printf '%s' "$2"
       else
         warn "the seal line gives $1 as null: '$2' is not a count of at most 15 digits"
@@ -2222,8 +2307,10 @@ gate_out_ignored() {
 
 # _gate_out_ignore_file <dir> -- the .gitignore gate_out_ignore would write for
 # <dir>, on stdout, rc 0; rc 1, having printed nothing, when it writes none.
-# <dir> may not exist yet: the part that does is resolved, and the rest is
-# appended as named, so a dry run gets the answer the run would.
+# <dir> may not exist yet: it is placed as path_place places a path that need
+# not exist, so a dry run gets the answer the run would. One path_place cannot
+# place, behind a file or a link to nothing, gets none, since no run can make
+# it there (issue Ib2e39e1: a walk of its own here climbed past both).
 #
 # ONLY A DIRECTORY STRICTLY INSIDE <root>/tmp/, RESOLVED PHYSICALLY: never tmp/
 # itself, which a project may use for its own files, never at or above the root,
@@ -2232,28 +2319,14 @@ gate_out_ignored() {
 # would hide its next file. And never where a .gitignore is already, which the
 # project made.
 _gate_out_ignore_file() {
-  local dir="${1%/}" root="" up rest="" abs="" tracked="" why
+  local dir="${1%/}" root="" abs="" tracked="" why
   [ -n "${PROJECT_ROOT:-}" ] || return 1
   physical_dir "$PROJECT_ROOT" root || return 1
   case "$dir" in
     /*) ;;
     *) dir="$PROJECT_ROOT/$dir" ;;
   esac
-  up="$dir"
-  while [ ! -d "$up" ]; do
-    case "$up" in
-      */*) ;;
-      *) return 1 ;;
-    esac
-    rest="/${up##*/}$rest"
-    up="${up%/*}"
-    [ -n "$up" ] || return 1
-  done
-  case "$rest" in
-    */. | */./* | */.. | */../*) return 1 ;;
-  esac
-  physical_dir "$up" abs || return 1
-  abs="$abs$rest"
+  path_place "$dir" abs || return 1
   case "$abs" in
     "$root"/tmp/?*) ;;
     *) return 1 ;;
@@ -2436,6 +2509,14 @@ option_seal_from() {
 #   --purge            after the run, delete prior runs of this suffix
 #   --purge-only       purge without running anything; exits 0
 #   --no-color         disable colour (NO_COLOR is honoured regardless)
+#   --allow-empty      a run that counted zero tests is intended, so not promoted
+#   --require-count    a zero-exit run with no count is promoted too: one whose
+#                      grammar has no counter, and one whose counter found no
+#                      count, unless --allow-empty (issue I4676b67)
+#   --empty-reason <text>
+#                      the reason a run that counted zero, or under
+#                      --require-count counted nothing, is promoted with, in
+#                      the caller's words (default: devbin's own)
 #
 # This is what lets a gate be fully DECLARED: `check compile` needs a
 # command line, a grammar and a log suffix, and nothing else. The corpus wrote
@@ -2671,12 +2752,50 @@ gate_signal_close() {
   printf '%s\t%s\n' "$rc" "ENDED BY SIG$1 ($2): a signal stopped the run before its command finished, so its verdict is red (exit $rc)"
 }
 
-run_gate() {
+# THE GATED RUN IN THREE STEPS (issue Id403b7e): run_gate_open, the command's
+# own pipeline, and run_gate_seal. run_gate runs all three. A project's runner
+# that declines run_gate runs its own pipeline between the same two steps, and
+# so keeps no copy of the open or the seal: the log and the invocation record,
+# errexit saved and held off, the signals armed (gate_signals_arm), SIGPIPE
+# ignored to the close, the counts, the seal line, the errors file,
+# run_gate_report's order, the caller's handlers put back, and a caught signal
+# sent on. Its shape is run_gate's own:
+#
+#   local -A gate=()
+#   local -a rcs=()
+#   local s=0
+#   run_gate_open gate --suffix <suffix> [<option>...] -- <command>...
+#   [ "${gate[done]:-}" != 1 ] || return 0  # --purge-only: nothing runs
+#   shift "${gate[shift]}"                  # the options and the --
+#   { trap - PIPE; <command>; } 2>&1 | { trap - PIPE; tee -a "${gate[run_log]}"; }
+#   rcs=("${PIPESTATUS[@]}")
+#   run_gate_seal gate "${rcs[0]}" "${rcs[1]:-0}" || s=$?
+#   return "$s"
+#
+# THE STATE IS THE CALLER'S OWN ASSOCIATIVE ARRAY, named by each step's first
+# argument, never a global: a signal's note runs in whichever function is
+# running when the signal comes, and reaches the array there by its name, so
+# the caller declares it local, and never as _rg_state, the steps' own name
+# for it. Its keys are the steps' own, but for three the caller reads: shift,
+# how many arguments were options; done, set where --purge-only left nothing
+# to run; and caught, empty, or the name of the signal (INT, TERM or HUP) that
+# came while the run was open, which run_gate_open writes and the signal's
+# note sets. A caller reads caught to skip its own work between the pipeline
+# and the seal on a run a signal ended: the seal seals that run red with the
+# signal named, whatever exit the caller gives it, and sends the signal on.
+# The seal's status is the run's, read with || as above, since a failing
+# seal under the caller's errexit would end the caller there.
+
+# run_gate_open <state> [<option>...] -- <command>... -- the open of a gated
+# run, run_gate's options and all: the log opened, the invocation recorded,
+# errexit held off, the signals armed and SIGPIPE ignored, ready for the
+# command's pipeline and run_gate_seal. <command> is what the record names.
+run_gate_open() {
+  local -n _rg_state="$1"
+  shift
+  local n_args=$#
   local label="" suffix="" grammar=generic out_dir="tmp/gate" source=""
-  local keep_log=1 purge=0 purge_only=0 want_color=auto allow_empty=0
-  local rc=0 counter="" executed=0 count_rc=0 count_why=""
-  local code="" split="" seal="" seal_log="" verdict="" refused=0
-  local -a rcs=() seal_v=()
+  local keep_log=1 purge=0 purge_only=0 want_color=auto allow_empty=0 empty_reason="" require_count=0
 
   while [ $# -gt 0 ]; do
     case "$1" in
@@ -2717,6 +2836,27 @@ run_gate() {
       # An empty run is normally a false green (issue 0006). This says it was
       # intended -- a suite genuinely filtered to nothing, on purpose.
       --allow-empty) allow_empty=1 ;;
+      # A RUN WITH NO COUNT IS RED, on the caller's word (issue I4676b67). By
+      # default a zero-exit run that devbin cannot count is green: a grammar
+      # with no counter, or a counter that found no count, is how a compile or
+      # a lint that counts nothing looks, and failing it failed every clean
+      # compile. A runner that only ever runs tests or examines files says so
+      # with this option, and such a run is then promoted to red.
+      --require-count) require_count=1 ;;
+      # The reason a zero count, or under --require-count no count, is promoted
+      # with (issue I4676b67). devbin's own says "tests" and names `grammar:
+      # generic`, which is wrong for a gate that counts what it examined, and
+      # for a runner that gives --grammar itself. The caller's words, said
+      # once, replace the whole reason.
+      --empty-reason)
+        shift
+        empty_reason="${1:-}"
+        [ -n "$empty_reason" ] || die "run_gate: --empty-reason needs text"
+        ;;
+      --empty-reason=*)
+        empty_reason="${1#*=}"
+        [ -n "$empty_reason" ] || die "run_gate: --empty-reason needs text"
+        ;;
       --)
         shift
         break
@@ -2743,10 +2883,12 @@ run_gate() {
 
   if [ "$purge_only" = 1 ]; then
     purge_only_run_logs "$out_dir" "$suffix"
+    _rg_state["done"]=1
     return 0
   fi
 
   [ $# -gt 0 ] || die "run_gate: no command given (put it after --)"
+  _rg_state["shift"]=$((n_args - $#))
 
   open_run_log "$keep_log" "$out_dir" "$suffix"
   step "$label"
@@ -2793,8 +2935,8 @@ run_gate() {
   # Ctrl-C, where a gate that returned 130 would have let it run the next one.
   # THE COST: a signal sent to this process alone is acted on only once the
   # gated command ends.
-  local caught="" traps_were="" said="" closed
-  gate_signals_arm caught traps_were
+  _rg_state["caught"]=""
+  gate_signals_arm "${!_rg_state}[caught]" "${!_rg_state}[traps_were]"
   # THE COMMAND'S PROGRESS FILE (the heartbeat's header): made empty here,
   # read by the beat, removed once the beat has stopped. A run where it cannot
   # be made runs without one, as before.
@@ -2808,6 +2950,33 @@ run_gate() {
   progress="$(gate_progress_file "$log")"
   : 2>/dev/null >"$progress" || progress=""
   gate_heartbeat_start "$log" "$label" "$progress"
+  _rg_state["label"]="$label" _rg_state["suffix"]="$suffix" _rg_state["grammar"]="$grammar"
+  _rg_state["out_dir"]="$out_dir" _rg_state["keep_log"]="$keep_log" _rg_state["purge"]="$purge"
+  _rg_state["allow_empty"]="$allow_empty" _rg_state["progress"]="$progress" _rg_state["empty_reason"]="$empty_reason"
+  _rg_state["require_count"]="$require_count"
+  _rg_state["errexit_was_on"]="$errexit_was_on" _rg_state["run_log"]="$log" _rg_state["errors"]="$errors"
+  # SIGPIPE IS IGNORED IN THIS SHELL FROM HERE TO THE CLOSE (issue 0360), and
+  # each element of the pipeline puts it back at the default for itself, so
+  # the gated command and the tee keep it as they always had it, and so does
+  # every process they start. A signal to the whole group can end the reader
+  # of the pipe this shell's output goes to, as it does where the caller sends
+  # both streams into one, and bash writes the ended job's notice to that
+  # stderr while it waits for the pipeline, before any note runs: under the
+  # default this shell died there of SIGPIPE, 141, with no seal, no ledger row
+  # and the progress file left. Ignored, the write fails and the run goes on to
+  # the close. The caller's own SIGPIPE is put back with the rest
+  # (traps_restore, below).
+  #
+  trap '' PIPE
+}
+
+run_gate() {
+  local -A gate=()
+  local -a rcs=()
+  local s=0
+  run_gate_open gate "$@"
+  [ "${gate[done]:-}" != 1 ] || return 0
+  shift "${gate[shift]}"
   # A GATED TOOL GETS NO INPUT (issue 0088, row 2, as amended twice). It
   # inherited the caller's stdin, so a tool run from a
   # terminal was handed the person's keyboard: a tool that asks (`Shall I
@@ -2836,18 +3005,6 @@ run_gate() {
   # catches the signal and seals only once the command has ended, so such a
   # line is in the log before the seal reads it.
   #
-  # SIGPIPE IS IGNORED IN THIS SHELL FROM HERE TO THE CLOSE (issue 0360), and
-  # each element of the pipeline puts it back at the default for itself, so
-  # the gated command and the tee keep it as they always had it, and so does
-  # every process they start. A signal to the whole group can end the reader
-  # of the pipe this shell's output goes to, as it does where the caller sends
-  # both streams into one, and bash writes the ended job's notice to that
-  # stderr while it waits for the pipeline, before any note runs: under the
-  # default this shell died there of SIGPIPE, 141, with no seal, no ledger row
-  # and the progress file left. Ignored, the write fails and the run goes on to
-  # the close. The caller's own SIGPIPE is put back with the rest
-  # (traps_restore, below).
-  #
   # A GATE INSIDE THIS ONE KNOWS IT IS, as DEVBIN_GATE_PARENT (this gate's
   # label), for this command alone, as DEVBIN_GATE_LOG is: a nested gate keeps
   # its seal line in its own .out and prints none, so this log, which takes the
@@ -2857,12 +3014,32 @@ run_gate() {
   # and this marker must reach a devbin that the command starts. It reaches
   # every process below the command, so a program that runs devbin to read
   # its seal line starts devbin without it (lib/pages/test.md).
-  trap '' PIPE
-  { trap - PIPE; DEVBIN_GATE_LOG="$log" DEVBIN_GATE_PROGRESS="$progress" DEVBIN_GATE_PARENT="$label" gate_exec "$@"; } 2>&1 | { trap - PIPE; tee -a "$log"; }
+  { trap - PIPE; DEVBIN_GATE_LOG="${gate[run_log]}" DEVBIN_GATE_PROGRESS="${gate[progress]}" DEVBIN_GATE_PARENT="${gate[label]}" gate_exec "$@"; } 2>&1 | { trap - PIPE; tee -a "${gate[run_log]}"; }
   # PIPESTATUS IS READ BEFORE THE BEAT IS STOPPED, and the order is load-bearing:
   # `kill` and `wait` both set $?, and PIPESTATUS is clobbered by the next
   # command to run. Stopping first would hand the gate the heartbeat's verdict.
   rcs=("${PIPESTATUS[@]}")
+  run_gate_seal gate "${rcs[0]}" "${rcs[1]:-0}" || s=$?
+  return "$s"
+}
+
+# run_gate_seal <state> <command's exit> <tee's exit> -- the close of a gated
+# run that run_gate_open opened: the counts read, the run sealed and reported,
+# the caller's handlers put back, its errexit restored, and a signal the run
+# caught sent on. Its status is the run's. A signal that comes while it runs is
+# read from <state> as it comes, so it is sent on too.
+run_gate_seal() {
+  # shellcheck disable=SC2178 # a nameref to the caller's state array, as in run_gate_open
+  local -n _rg_state="$1"
+  local label="${_rg_state[label]}" suffix="${_rg_state[suffix]}" grammar="${_rg_state[grammar]}"
+  local out_dir="${_rg_state[out_dir]}" keep_log="${_rg_state[keep_log]}" purge="${_rg_state[purge]}"
+  local allow_empty="${_rg_state[allow_empty]}" progress="${_rg_state[progress]}" empty_reason="${_rg_state[empty_reason]}"
+  local require_count="${_rg_state[require_count]:-0}"
+  local errexit_was_on="${_rg_state[errexit_was_on]}" log="${_rg_state[run_log]}" errors="${_rg_state[errors]}"
+  local rc=0 counter="" executed=0 count_rc=0 count_why="" shown_count=""
+  local code="" split="" seal="" seal_log="" verdict="" refused=0
+  local said="" closed
+  local -a rcs=("$2" "${3:-0}") seal_v=()
   gate_heartbeat_stop
   [ -z "$progress" ] || rm -f "$progress"
   rc="${rcs[0]}"
@@ -2878,8 +3055,8 @@ run_gate() {
   # verdict line's, ended the run there, with no ledger row, the caller's
   # handlers not put back and the signal not sent on. The caller's errexit
   # comes back as the run returns.
-  if [ -n "$caught" ]; then
-    closed="$(gate_signal_close "$caught" "${label:-$suffix}")"
+  if [ -n "${_rg_state[caught]}" ]; then
+    closed="$(gate_signal_close "${_rg_state[caught]}" "${label:-$suffix}")"
     rc="${closed%%$'\t'*}"
     said="${closed#*$'\t'}"
     code=""
@@ -2925,10 +3102,25 @@ run_gate() {
     if [ "$count_rc" -ne 0 ]; then
       count_why="$(log_awk "$counter" want=split "$log" 2>&1 >/dev/null)" || true
       count_why="${count_why%%$'\n'*}"
+      # awk's line can quote bytes of the log, so it is shown scrubbed (issue
+      # I16254bb).
+      shown_text count_why "$count_why"
       note_promotion "$log" "${label:-$suffix}" \
         "the executed-test count could not be read (awk exited $count_rc on $log${count_why:+: $count_why}), so nothing says a test ran"
       rc=1
-    elif [ -n "$executed" ] && [ "$executed" -eq 0 ] 2>/dev/null; then
+    elif [ -n "$executed" ] && ! is_count "$executed"; then
+      # A COUNT THAT IS NOT A COUNT IS NO READING (issue I62ff8a7). `-eq 0` failed
+      # with no message on a word that is not a whole number, such as 1e+19, and
+      # on one past bash's integers, and the run sealed green unpromoted. A
+      # leading zero, 007, or more digits than a JSON reader holds exactly, is no
+      # count a counter here prints either. So the run is unverified, as when the
+      # counter fails, and the seal line's counts are null.
+      shown_text shown_count "$executed"
+      note_promotion "$log" "${label:-$suffix}" \
+        "the executed-test count read from $log is not a count ($shown_count), so nothing says a test ran"
+      split='null null null null'
+      rc=1
+    elif [ -n "$executed" ] && [ "$executed" -eq 0 ]; then
       if [ "$allow_empty" = 1 ]; then
         printf '%sno tests ran (--allow-empty)%s\n' "${dim:-}" "${reset:-}"
       else
@@ -2937,11 +3129,34 @@ run_gate() {
         # from any gate's command line -- before that split existed, advising
         # it sent users to their own tool's unknown-argument error);
         # `grammar: generic` says this gate is never a counted run at all.
-        note_promotion "$log" "${label:-$suffix}" \
-          "0 tests executed -- check the filter (if intended: pass --allow-empty, or declare 'grammar: generic' on this option in config)"
+        # A caller that gave --empty-reason gives the whole reason instead.
+        [ -n "$empty_reason" ] ||
+          empty_reason="0 tests executed -- check the filter (if intended: pass --allow-empty, or declare 'grammar: generic' on this option in config)"
+        note_promotion "$log" "${label:-$suffix}" "$empty_reason"
+        rc=1
+      fi
+    elif [ -z "$executed" ] && [ "$require_count" = 1 ]; then
+      # NO COUNT UNDER --require-count (issue I4676b67): the counter found no
+      # trailer, so nothing says the run counted anything. --allow-empty
+      # passes it, as it passes a count of zero.
+      if [ "$allow_empty" = 1 ]; then
+        printf '%snothing was counted (--allow-empty)%s\n' "${dim:-}" "${reset:-}"
+      else
+        [ -n "$empty_reason" ] ||
+          empty_reason="the run exited 0 and its output has no count for the $grammar grammar, so nothing says it ran anything -- check the filter (if intended: pass --allow-empty)"
+        note_promotion "$log" "${label:-$suffix}" "$empty_reason"
         rc=1
       fi
     fi
+  elif [ "$rc" -eq 0 ] && [ "$require_count" = 1 ]; then
+    # NO COUNTER UNDER --require-count (issue I4676b67): devbin cannot count
+    # this grammar, so nothing says the run did anything, and the caller has
+    # said a run with no count is red. --allow-empty does not pass it: it
+    # accepts a count of nothing, and here there is no count to accept.
+    [ -n "$empty_reason" ] ||
+      empty_reason="devbin has no counter for the $grammar grammar, and this gate requires a count, so nothing says the run did anything"
+    note_promotion "$log" "${label:-$suffix}" "$empty_reason"
+    rc=1
   elif [ "$count_rc" -ne 0 ]; then
     # A red run's counter that failed: the promotion, which names the failure
     # on a run its tool called green, does not run here, so this says why the
@@ -2996,7 +3211,7 @@ run_gate() {
   # is back, so the caller died of it, 141, after a run that had closed. In a
   # subshell the failed writes and their bytes end with it, SIGPIPE ignored
   # there as here. Nothing the report does is read back by this shell.
-  if [ -n "$caught" ]; then
+  if [ -n "${_rg_state[caught]}" ]; then
     (run_gate_report "$purge" "$out_dir" "$suffix" "$log" "$rc" "$keep_log" "$errors" "$label" "$seal")
   else
     run_gate_report "$purge" "$out_dir" "$suffix" "$log" "$rc" "$keep_log" "$errors" "$label" "$seal"
@@ -3005,7 +3220,7 @@ run_gate() {
   # signal the caller handled takes its handler back, and only one it did not
   # goes back to the default. Then the signal this run caught is sent to this
   # process again (above).
-  traps_restore "$traps_were" INT TERM HUP PIPE
+  traps_restore "${_rg_state[traps_were]}" INT TERM HUP PIPE
   # A VERDICT DEVBIN REFUSES IS NO PASS (issue I23f3790). Its return code was
   # the tool's 0, and a reader of the exit alone, eg CI or
   # `bin/devbin test x && deploy`, took the run as green although devbin
@@ -3017,6 +3232,6 @@ run_gate() {
   # never refused.
   [ "$refused" = 0 ] || seal_ledger_owned || rc=1
   [ "$errexit_was_on" = 0 ] || set -e
-  [ -z "$caught" ] || kill -s "$caught" "$BASHPID"
+  [ -z "${_rg_state[caught]}" ] || kill -s "${_rg_state[caught]}" "$BASHPID"
   return "$rc"
 }

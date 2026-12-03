@@ -8,7 +8,7 @@
 # synthesised `all`, and `version all` -- show, then set, then bump, then
 # sync -- is nonsense at best. These are sub-commands of a tier-1 handler.
 #
-#   (bare)     print "<name> <version>"
+#   (bare)     print the identity line (version_identity, lib/helpers)
 #   show       print the bare number, for scripting
 #   set <v>    write <v> to the version file and every sidecar
 #   bump <p>   advance major|minor|patch and write
@@ -39,7 +39,7 @@ set -euo pipefail
 
 cd "${PROJECT_ROOT:?}" || die "cannot enter $PROJECT_ROOT"
 
-version_file="${DEVBIN_VERSION_FILE:-VERSION}"
+version_file="$(project_version_file)"
 
 usage() {
   printf 'usage: %s version [show|set <version>|bump <major|minor|patch>|sync|check]\n' \

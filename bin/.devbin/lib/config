@@ -7,8 +7,8 @@
 #
 # ONE reader, no yq. The parse is a single awk pass that flattens
 # the document into `path<TAB>value` lines; every subsequent lookup is pure bash
-# over that cached text. A whole dispatch therefore costs one fork, not one per
-# key -- which matters for a launcher that sits in front of every command a
+# over that cached text. cfg_load runs that pass twice, to refuse a torn read,
+# so a load costs two awk runs, not one per key, and a lookup runs no program -- which matters for a launcher that sits in front of every command a
 # developer runs all day.
 #
 # The accepted grammar is a RESTRICTED SUBSET of YAML, and input outside it is
@@ -21,7 +21,7 @@
 #                        scalar sequences (`- item`), `#` comments,
 #                        single/double quoted scalars, blank lines, `---`
 #   Rejected             tabs, odd or jumped indent, duplicate keys,
-#                        anchors/aliases (& *), block scalars (| >),
+#                        anchors and aliases (& *), block scalars (| >),
 #                        flow collections ({ [), sequences of maps,
 #                        a key nested under a key that has a value
 #
@@ -40,7 +40,7 @@
 #   cfg_formula_list <key>   a formula: list, one item per line
 #   cfg_formula_name         the formula's name: formula.name, else project.name
 #   cfg_ident <v> [<n> <e>]  `Name <email>` as git writes an identity, split (issue 0239)
-#   cfg_dump                 the flattened form (debugging, doctor)
+#   cfg_dump                 the flattened form (debugging)
 #
 [ -n "${_DEVBIN_CONFIG_LOADED:-}" ] && return 0
 _DEVBIN_CONFIG_LOADED=1
@@ -60,8 +60,8 @@ _DEVBIN_CFG_FILE=""
 # the dispatcher rather than producing a config that is quietly half-read
 # (IN-AG-NO-SILENT-001).
 # Held in a variable rather than produced by a function: a `cat <<EOF` helper
-# would fork once per load, and the whole point of the single-pass design is
-# that a dispatch costs one fork total.
+# would fork once per load, and the point of the design is that a load costs
+# its two awk runs and no more.
 IFS='' read -r -d '' _DEVBIN_CFG_AWK <<'AWK' || true
 function err(msg) {
   printf("config: %s:%d: %s\n", FILENAME, NR, msg) > "/dev/stderr"
@@ -274,8 +274,37 @@ cfg_load() {
   return 0
 }
 
-# cfg_load_string -- parse from stdin. Used by the tests and by `doctor --check`
-# so a config can be validated without being installed anywhere.
+# cfg_load_project <who> [<cost>] -- load this project's config,
+# $DEVBIN_DIR/config.yaml, into the cache. THE ONE LOAD of it that devbin's
+# dispatcher and each handler make (issue I8bff6c2), with one stated way to
+# fail. Status 0; 1 when there is no such file, or it does not load, with one
+# refusal on stderr that names <who> and the file, and <cost> after it where
+# the caller gives one. cfg_load's own words, for a file that does not load,
+# come first.
+#
+# A HANDLER IS A SEPARATE PROCESS, so the dispatcher's cache does not cross
+# into it, and every accessor over an empty cache answers with its default:
+# the dangerous shape, since a project that declared otherwise reads as one
+# that declared nothing. So a handler loads the config itself, through this.
+# The handlers did it at 19 sites, each failing its own way: some died, some
+# refused, one discarded the failure and read the empty cache on. A caller
+# that must go on after a failure, as doctor must, says so where it calls
+# this.
+cfg_load_project() {
+  local cfg cost="${2:+ -- $2}"
+  cfg="$(config_path)" || die "$1: DEVBIN_DIR is not set (run me through bin/devbin)"
+  if [ ! -f "$cfg" ]; then
+    warn "$1: no config at $(config_shown) (try: ${DEVBIN_INVOKE:-bin/devbin} install)$cost"
+    return 1
+  fi
+  cfg_load "$cfg" >/dev/null && return 0
+  warn "$1: could not load $(config_shown) (the error above says why)$cost"
+  return 1
+}
+
+# cfg_load_string -- parse from stdin. Used by the tests, and by release_list_at
+# and leg_config_lines (lib/cmd/release), which read a commit's own config.yaml
+# from git, not from the tree.
 #
 # FEED IT BY REDIRECTION, NEVER BY PIPE:
 #
@@ -344,9 +373,7 @@ cfg_list() {
     fi
     child="${rest%%.*}"
     [ -n "$child" ] || continue
-    case " $seen_list " in
-      *" $child "*) continue ;;
-    esac
+    _word_in "$child" "$seen_list" && continue
     seen_list="$seen_list $child"
     printf '%s\n' "$child"
   done <<EOF
@@ -355,8 +382,19 @@ EOF
   return 0
 }
 
-# cfg_dump -- the flattened form, for doctor and for debugging a config that is
-# not behaving. Seeing the parse is usually enough to explain it.
+# cfg_items <path> -- the items of the sequence at <path>, one a line, in
+# document order: the value at <path>.<N> for each index cfg_list gives;
+# nothing when <path> holds no item. THE ONE READER of a sequence's items
+# (issue I6a89b39), so no caller loops over the indices for itself. IFS is
+# pinned, issue 0066's fix, so a caller's IFS cannot join the indices into one.
+cfg_items() {
+  local i IFS=$' \t\n'
+  for i in $(cfg_list "$1"); do
+    cfg_get "$1.$i"
+  done
+}
+
+# cfg_dump -- the flattened form, for debugging a config that is not behaving. Seeing the parse is usually enough to explain it.
 cfg_dump() {
   printf '%s\n' "$_DEVBIN_CFG"
 }
@@ -367,7 +405,7 @@ cfg_dump() {
 # no config, and doctor asks it of the config it loaded itself, so a verdict on
 # the version is never about a key nobody read.
 cfg_version_from() {
-  cfg_get project.version_from VERSION
+  cfg_get project.version_from "$DEVBIN_VERSION_FILE_DEFAULT"
 }
 
 # --- schema ----------------------------------------------------------------
@@ -393,7 +431,7 @@ _cfg_is_index() {
 
 # _cfg_path_known <path> -- true when the dotted path is a legal schema path.
 _cfg_path_known() {
-  local path="$1" n frow
+  local path="$1" n
   local -a p
   IFS='.' read -ra p <<<"$path"
   n="${#p[@]}"
@@ -418,15 +456,15 @@ _cfg_path_known() {
         # config as an unknown key. **A gate that rejects the configuration its
         # own runtime honours is worse than no gate**, because the failure names
         # the project's file and the defect is here. Same shape as the
-        # `log`/`grammar` omission recorded above it: the feature landed, the
+        # `log`/`grammar` omission recorded below, in the `commands` branch: the feature landed, the
         # allowlist did not follow. `cargo_root`: issue 0225's key, added in
         # the same change as its reader, cargo_root (lib/helpers).
         case "${p[1]}" in name | alias | cli_task | root_var | version_from | referent | cargo_root) return 0 ;; esac
         return 1
       fi
       # project.languages.<N> -- drives which built-ins are active by default
-      # (the activation rule). Same axis as Intent's own config.json languages
-      # array.
+      # (the activation rule). Gate scope: by design a different fact from
+      # Intent's own config.json languages array, which is project composition.
       [ "$n" -eq 3 ] && [ "${p[1]}" = languages ] && _cfg_is_index "${p[2]}" && return 0
       # project.version_sidecars.<N> -- files that mirror the version (WP-17).
       [ "$n" -eq 3 ] && [ "${p[1]}" = version_sidecars ] && _cfg_is_index "${p[2]}" && return 0
@@ -495,32 +533,28 @@ _cfg_path_known() {
       # ST0007's release: block. Its keys, shapes and defaults are ONE table,
       # _DEVBIN_RELEASE_SCHEMA below, and this branch reads it rather than
       # listing the keys a second time.
-      [ "$n" -ge 2 ] && _cfg_release_known "${path#release.}" && return 0
+      [ "$n" -ge 2 ] && _cfg_table_known release "${path#release.}" && return 0
       return 1
       ;;
     macos)
       # Issue 0226's macos: block, the built-in macos's settings. Its keys and
-      # defaults are ONE table, _DEVBIN_MACOS_SCHEMA below, which this branch
-      # reads rather than listing the keys a second time. Beside it, issue
-      # 0323's binaries: one map a label, `binaries.<label>.<field>`, its fields
-      # the one list _DEVBIN_MACOS_BINARY_FIELDS holds.
-      [ "$n" -eq 2 ] && _cfg_macos_row "${p[1]}" >/dev/null && return 0
+      # defaults are ONE table, _DEVBIN_MACOS_SCHEMA below, issue 0329's pack:
+      # keys among them, which this branch reads rather than listing the keys a
+      # second time. Beside it, issue 0323's binaries: one map a label,
+      # `binaries.<label>.<field>`, its fields the one list
+      # _DEVBIN_MACOS_BINARY_FIELDS holds.
+      [ "$n" -ge 2 ] && _cfg_table_known macos "${path#macos.}" && return 0
       [ "$n" -eq 4 ] && [ "${p[1]}" = binaries ] && _cfg_macos_binary_field "${p[3]}" && return 0
-      [ "$n" -eq 4 ] && [ "${p[1]}.${p[2]}" = pack.files ] && _cfg_is_index "${p[3]}" && return 0
-      # Issue 0329's archive name and its one top-level directory.
-      [ "$n" -eq 3 ] && [ "${p[1]}" = pack ] && case "${p[2]}" in name | root) return 0 ;; esac
       return 1
       ;;
     formula)
       # Issue 0227's formula: block, the built-in formula's settings, ONE
       # table, _DEVBIN_FORMULA_SCHEMA below: a scalar at formula.<key>, a list
       # item at formula.<key>.<N>. A path of one segment, a scalar `formula:`,
-      # names no key, and is refused before p[1] is read: under set -u, that
-      # read was bash's own error beside the refusal (issue I222cdcb).
-      [ "$n" -ge 2 ] || return 1
-      frow="$(_cfg_formula_row "${p[1]}")" || return 1
-      [ "$n" -eq 2 ] && [ "${frow%%$'\t'*}" = scalar ] && return 0
-      [ "$n" -eq 3 ] && [ "${frow%%$'\t'*}" = list ] && _cfg_is_index "${p[2]}" && return 0
+      # names no key, and is refused before the table is read: under set -u, a
+      # read of p[1] there was bash's own error beside the refusal (issue
+      # I222cdcb).
+      [ "$n" -ge 2 ] && _cfg_table_known formula "${path#formula.}" && return 0
       return 1
       ;;
     worktrees)
@@ -533,7 +567,9 @@ _cfg_path_known() {
       return 1
       ;;
     build)
-      # ST0011 WP-16's build: block, read by lib/cmd/cache alone:
+      # ST0011 WP-16's build: block, read by lib/cmd/cache, and through
+      # cfg_build_input_paths and cfg_macos_artefact by validation, doctor,
+      # lib/tool's dev line, the macOS stage and a cut:
       # `inputs.<N>`, the input paths every artefact's key reads, and
       # `artefacts.<name>` with its `tool` (a row of the toolchain table, held
       # to it by cfg_validate), its `path` and its own `inputs.<N>`. Added in
@@ -612,8 +648,8 @@ _cfg_path_known() {
 # EXPLICITLY EMPTY as the single item `-` (devbin's no-default sentinel): the
 # grammar has no `[]`, and without it `gates` could not be overridden to none.
 # An undeclared `remotes` means every remote `git remote` lists, in that order,
-# which only the release command can read -- so `remotes` is the one list that
-# cannot be declared `-`: a reader who learned `gates: -` means no gates would
+# which only the release command can read -- so `remotes` cannot be declared
+# `-` (nor can `verbs`, for its own reason): a reader who learned `gates: -` means no gates would
 # take `remotes: -` to mean no remotes, and the release would push everywhere.
 #
 # A SCALAR DECLARED `-` READS AS `-`, which only a reader that asks for it
@@ -663,54 +699,70 @@ scalar publish.branch  cut,status,snapshot
 scalar publish.candidate cut,status,target            candidate/{tag}
 "
 
-# _cfg_release_row <key> -- `<shape><TAB><default>` for a release key, or
-# non-zero when the schema has no such key.
-_cfg_release_row() {
-  local want="$1" shape key def IFS=$' \t\n'
-  while read -r shape key _ def; do
+# _cfg_table_row <table> <key> -- `<shape><TAB><default>` for <key> in the
+# schema table that <table> names: release (the table above), macos
+# (_DEVBIN_MACOS_SCHEMA) or formula (_DEVBIN_FORMULA_SCHEMA); non-zero when the
+# table has no such key. THE ONE READER of a schema row by its key (issue
+# Ifa79c59). A release row names the verbs that read its key between the key
+# and the default, and the reader steps over them; a macos or formula row names
+# none.
+_cfg_table_row() {
+  local table="$1" want="$2" rows shape key def IFS=$' \t\n'
+  case "$table" in
+    release) rows="$_DEVBIN_RELEASE_SCHEMA" ;;
+    macos) rows="$_DEVBIN_MACOS_SCHEMA" ;;
+    formula) rows="$_DEVBIN_FORMULA_SCHEMA" ;;
+    *)
+      printf 'config: no schema table is named %s\n' "$table" >&2
+      return 2
+      ;;
+  esac
+  while read -r shape key def; do
     [ -n "$shape" ] || continue
-    if [ "$key" = "$want" ]; then
-      printf '%s\t%s\n' "$shape" "$def"
-      return 0
-    fi
-  done <<<"$_DEVBIN_RELEASE_SCHEMA"
+    [ "$key" = "$want" ] || continue
+    [ "$table" != release ] || read -r _ def <<<"$def"
+    printf '%s\t%s\n' "$shape" "$def"
+    return 0
+  done <<<"$rows"
   return 1
 }
 
-# _cfg_release_known <sub> -- true when `release.<sub>` is a legal path: a
-# scalar key exactly, or a list key followed by an index.
-_cfg_release_known() {
-  local sub="$1" row
-  if row="$(_cfg_release_row "$sub")"; then
+# _cfg_table_default <table> <key> <shape> -- the default of <key> in the
+# schema table that <table> names (_cfg_table_row), a list's items joined by
+# `|`. THE ONE SHAPE CHECK of a schema key (issue Ifa79c59): it refuses, naming
+# the key, a key the table lacks or one of another shape than <shape>. A reader
+# asking for `bump` would otherwise get an empty default and read it as
+# "declared nothing". A <table> that names no table gets the refusal and the
+# status 2 of _cfg_table_row alone.
+_cfg_table_default() {
+  local row rc=0
+  row="$(_cfg_table_row "$1" "$2")" || rc=$?
+  if [ "$rc" -eq 1 ]; then
+    printf 'config: the %s: schema has no key: %s\n' "$1" "$2" >&2
+    return 1
+  fi
+  [ "$rc" -eq 0 ] || return "$rc"
+  if [ "${row%%$'\t'*}" != "$3" ]; then
+    printf 'config: %s.%s is a %s, not a %s\n' "$1" "$2" "${row%%$'\t'*}" "$3" >&2
+    return 1
+  fi
+  printf '%s\n' "${row#*$'\t'}"
+}
+
+# _cfg_table_known <table> <sub> -- true when `<table>.<sub>` is a legal path
+# in the schema table that <table> names (_cfg_table_row): a scalar key
+# exactly, or a list key followed by an index. The one path check of the
+# release, macos and formula blocks.
+_cfg_table_known() {
+  local table="$1" sub="$2" row
+  if row="$(_cfg_table_row "$table" "$sub")"; then
     [ "${row%%$'\t'*}" = scalar ]
     return
   fi
   case "$sub" in *.*) ;; *) return 1 ;; esac
   _cfg_is_index "${sub##*.}" || return 1
-  row="$(_cfg_release_row "${sub%.*}")" || return 1
+  row="$(_cfg_table_row "$table" "${sub%.*}")" || return 1
   [ "${row%%$'\t'*}" = list ]
-}
-
-# _cfg_release_default <key> -- the default, a list's items joined by `|`.
-_cfg_release_default() {
-  local row
-  row="$(_cfg_release_row "$1")" || return 1
-  printf '%s\n' "${row#*$'\t'}"
-}
-
-# _cfg_release_shape_is <key> <shape> -- refuse, naming the key, a key the
-# schema lacks or one read in the wrong shape. A reader asking for `bump`
-# would otherwise get an empty default and read it as "declared nothing".
-_cfg_release_shape_is() {
-  local row
-  if ! row="$(_cfg_release_row "$1")"; then
-    printf 'config: the release: schema has no key: %s\n' "$1" >&2
-    return 1
-  fi
-  if [ "${row%%$'\t'*}" != "$2" ]; then
-    printf 'config: release.%s is a %s, not a %s\n' "$1" "${row%%$'\t'*}" "$2" >&2
-    return 1
-  fi
 }
 
 # cfg_release_declared <key> -- true when the project declared `release.<key>`:
@@ -719,7 +771,7 @@ _cfg_release_shape_is() {
 # default": both readers below and `release check` ask it.
 cfg_release_declared() {
   local row
-  row="$(_cfg_release_row "$1")" || return 1
+  row="$(_cfg_table_row release "$1")" || return 1
   case "${row%%$'\t'*}" in
     scalar) cfg_has "release.$1" ;;
     list) [ -n "$(cfg_list "release.$1")" ] ;;
@@ -729,32 +781,26 @@ cfg_release_declared() {
 
 # cfg_release_get <key> -- the declared value of a release scalar, or its default.
 cfg_release_get() {
-  _cfg_release_shape_is "$1" scalar || return 1
+  local def
+  def="$(_cfg_table_default release "$1" scalar)" || return 1
   if cfg_release_declared "$1"; then
     cfg_get "release.$1"
   else
-    _cfg_release_default "$1"
+    printf '%s\n' "$def"
   fi
 }
 
 # cfg_release_list <key> -- a release list's items, one per line: the declared
-# items, nothing when declared as `-`, or the default items.
-#
-# IFS IS PINNED, because the item indices are split from cfg_list's lines, and
-# under a caller's `IFS=` the whole list would arrive as one index -- the hole
-# _word_in in lib/helpers had until issue 0066's review pinned it there.
+# items (cfg_items, which pins IFS against a caller's), nothing when declared
+# as `-`, or the default items.
 cfg_release_list() {
-  local key="$1" i items="" def IFS=$' \t\n'
-  _cfg_release_shape_is "$key" list || return 1
-  for i in $(cfg_list "release.$key"); do
-    items="${items:+$items
-}$(cfg_get "release.$key.$i")"
-  done
+  local key="$1" items def
+  def="$(_cfg_table_default release "$key" list)" || return 1
+  items="$(cfg_items "release.$key")"
   if cfg_release_declared "$key"; then
     is_no_default "$items" || printf '%s\n' "$items"
     return 0
   fi
-  def="$(_cfg_release_default "$key")"
   [ -z "$def" ] || printf '%s\n' "${def//|/$'\n'}"
   return 0
 }
@@ -852,20 +898,24 @@ cfg_ci_skip_marker() {
 # column's arm and the handler's argument loop and usage read them here.
 cfg_release_verbs() {
   local def
-  def="$(_cfg_release_default verbs)" || return 1
+  def="$(_cfg_table_default release verbs list)" || return 1
   printf '%s\n' "${def//|/$'\n'}"
 }
 
 # --- the macos: block (issue 0226) ------------------------------------------
 #
 # THE ONE STATEMENT OF THE MACOS KEYS, the built-in macos's settings: shape
-# (every one a scalar), the key under `macos.`, and its default. The schema
-# branch above and cfg_macos_get both read it. A key with no default here has
+# (a scalar, or a list whose items are at <key>.<N>), the key under `macos.`,
+# and its default. The schema branch above and cfg_macos_get both read it, and
+# every default a reader takes comes from it. The binaries: map is the one
+# block of keys outside it, since its labels are the project's
+# (_DEVBIN_MACOS_BINARY_FIELDS below). A key with no default here has
 # no sound one: the app and its bundle id are the project's, and the built-in
 # refuses to sign without them. The asset's default, the app's own name with
-# `.zip`, is derived by lib/cmd/macos from `app`, so it is empty here, as are
-# the defaults of version_from (project.version_from) and build_root (the
-# directory holding `app`), each derived there from another key (issue 0243).
+# `.zip`, and version_from's (project.version_from) are derived by
+# cfg_macos_app_asset and cfg_macos_version_file below, so both are empty here,
+# as is build_root's, the directory holding `app`, which lib/cmd/macos derives
+# (issue 0243).
 # A path may open with `~`, `$HOME` or an XDG base-directory variable
 # (path_expand, lib/helpers).
 #
@@ -877,11 +927,17 @@ cfg_release_verbs() {
 #   notary_profile  the notarytool keychain profile every notarisation submits under
 #   asset         the release asset's name
 #   version_from  the file the app's version is read from, when it versions apart
-#   commit_stamp  the Info.plist key the build writes its commit into; none: not checked
+#   commit_stamp  the Info.plist key the build writes its commit into; none: not checked, and refused where macos.version_from names a file other than the project's
 #   kind_stamp    the Info.plist key the build writes its kind into; none: not checked
 #   kind_value    the value kind_stamp must carry; read only with kind_stamp
 #   build_root    where publish's last Launch Services drop looks
 #   bin_dir       where the build leaves macos.binaries, from the root (issue 0323)
+#   pack.name     the name bin-publish packs the binaries' archive under, a
+#                 template (issue 0329); its default is the name archives
+#                 were packed under before it could be declared
+#   pack.root     the archive's one top-level directory, a template; none: its
+#                 entries at its root
+#   pack.files    what bin-publish packs beside the binaries, from the root
 _DEVBIN_MACOS_SCHEMA="
 scalar app
 scalar build
@@ -896,31 +952,17 @@ scalar kind_stamp
 scalar kind_value   release
 scalar build_root
 scalar bin_dir      target/release
+scalar pack.name    {project}-{version}-{triple}.tar.gz
+scalar pack.root
+list   pack.files
 "
 
-# _cfg_macos_row <key> -- the default of a macos key (empty when it has none),
-# or non-zero when the schema has no such key.
-_cfg_macos_row() {
-  local want="$1" shape key def IFS=$' \t\n'
-  while read -r shape key def; do
-    [ -n "$shape" ] || continue
-    if [ "$key" = "$want" ]; then
-      printf '%s\n' "$def"
-      return 0
-    fi
-  done <<<"$_DEVBIN_MACOS_SCHEMA"
-  return 1
-}
-
 # cfg_macos_get <key> -- the declared value of a macos key, or its default.
-# Refuses, naming the key, one the schema lacks, so a misspelt read is never
-# taken for a key left at its default.
+# Refuses, naming the key, one the schema lacks (_cfg_table_default), so a
+# misspelt read is never taken for a key left at its default.
 cfg_macos_get() {
   local def
-  if ! def="$(_cfg_macos_row "$1")"; then
-    printf 'config: the macos: schema has no key: %s\n' "$1" >&2
-    return 1
-  fi
+  def="$(_cfg_table_default macos "$1" scalar)" || return 1
   cfg_get "macos.$1" "$def"
 }
 
@@ -957,9 +999,10 @@ cfg_macos_path_of() {
 
 # cfg_macos_path <key> <root> -- macos.<key> as a path, its value read by
 # cfg_macos_get and placed by cfg_macos_path_of, whose answers it gives; rc 1
-# when the key cannot be read, cfg_macos_get's words on stderr. Asked by macos
-# for every path key it reads and by the cut's pre-flight, which refuses a
-# macOS stage whose paths git does not ignore.
+# when the key cannot be read, cfg_macos_get's words on stderr. THE ONE READER
+# OF A macos PATH KEY (issue Ic30218e): macos_path asks it for every path key
+# macos reads, and the cut's pre-flight asks it to refuse a macOS stage whose
+# paths git does not ignore.
 cfg_macos_path() {
   local v
   v="$(cfg_macos_get "$1")" || return 1
@@ -978,11 +1021,9 @@ cfg_macos_path() {
 #                 and macos.team
 _DEVBIN_MACOS_BINARY_FIELDS="path identifier entitlements requirement"
 
-# _cfg_macos_binary_field <field> -- true when <field> is a binary's field.
-_cfg_macos_binary_field() {
-  case " $_DEVBIN_MACOS_BINARY_FIELDS " in *" $1 "*) return 0 ;; esac
-  return 1
-}
+# _cfg_macos_binary_field <field> -- true when <field> is a binary's field,
+# matched whole (_word_in).
+_cfg_macos_binary_field() { _word_in "$1" "$_DEVBIN_MACOS_BINARY_FIELDS"; }
 
 # cfg_macos_binaries -- each declared binary's label, one a line, in document
 # order; nothing when the project declares none.
@@ -1002,26 +1043,24 @@ cfg_macos_binary() {
 # cfg_macos_pack_files -- macos.pack.files, what bin-publish packs beside the
 # binaries, a file at the archive's root and a directory's tracked files at
 # their paths (issue 0329), each from the project root, one a line in the order
-# declared; nothing when none is. IFS is pinned, as cfg_release_list
-# pins it, so a caller's IFS cannot join the indices into one.
+# declared; nothing when none is. A list of the macos table
+# (_cfg_table_default), read by cfg_items.
 cfg_macos_pack_files() {
-  local i IFS=$' \t\n'
-  for i in $(cfg_list macos.pack.files); do
-    cfg_get "macos.pack.files.$i"
-  done
+  _cfg_table_default macos pack.files list >/dev/null || return 1
+  cfg_items macos.pack.files
 }
 
 # cfg_macos_pack_name -- macos.pack.name, the name bin-publish packs the
 # binaries' archive under, as a template whose {project}, {version} and
-# {triple} release_bin_fill fills (issue 0329); where it is not declared,
-# {project}-{version}-{triple}.tar.gz, the name archives were packed under
-# before it could be. THE ONE DEFAULT of the name.
-cfg_macos_pack_name() { cfg_get macos.pack.name '{project}-{version}-{triple}.tar.gz'; }
+# {triple} release_bin_fill fills (issue 0329); where it is not declared, its
+# default in the macos table, the name archives were packed under before it
+# could be declared.
+cfg_macos_pack_name() { cfg_macos_get pack.name; }
 
 # cfg_macos_pack_root -- macos.pack.root, the archive's one top-level directory,
 # a template filled as the name is, or nothing where it is not declared, and
 # the archive's entries are then at its root.
-cfg_macos_pack_root() { cfg_get macos.pack.root ""; }
+cfg_macos_pack_root() { cfg_macos_get pack.root; }
 
 # cfg_macos_app_asset -- the name the app's zip is attached to the release
 # under: macos.asset, or the app's own name with .zip where it is not
@@ -1143,8 +1182,9 @@ cfg_macos_artefact() {
 #
 # THE ONE STATEMENT OF THE FORMULA KEYS, the built-in formula's settings: shape,
 # the key under `formula.`, and its default. The schema branch above and the two
-# readers below read it. A key with no default here has one lib/cmd/formula
-# derives (name, template, tap, repo), or none that is sound (assets, cask:
+# readers below read it. A key with no default here has one derived elsewhere,
+# name's by cfg_formula_name below and template's, tap's and repo's by
+# lib/cmd/formula, or none that is sound (assets, cask:
 # the project's own). The keg's manifest is the tool's own,
 # install.manifest (cfg_tool_manifest, issue 0326), and so are its
 # executables, the tool's link set, install.links (cfg_tool_links).
@@ -1179,44 +1219,35 @@ list   assets
 scalar bash      false
 "
 
-# _cfg_formula_row <key> -- the shape of a formula key, then a tab and its
-# default, or non-zero when the schema has no such key.
-_cfg_formula_row() {
-  local want="$1" shape key def IFS=$' \t\n'
-  while read -r shape key def; do
-    [ -n "$shape" ] || continue
-    if [ "$key" = "$want" ]; then
-      printf '%s\t%s\n' "$shape" "$def"
-      return 0
-    fi
-  done <<<"$_DEVBIN_FORMULA_SCHEMA"
-  return 1
+# _DEVBIN_FORMULA_MODES -- the values of the schema's mode row, the default
+# (source) first. THE ONE LIST (issue Ibcc0870): validation refuses any other
+# value by formula_mode_problem, and the built-in formula refuses by it too.
+_DEVBIN_FORMULA_MODES="source assets"
+
+# formula_mode_problem <value> -- why <value> is no formula.mode, printed, at
+# status 0; status 1, printing nothing, when it is one of _DEVBIN_FORMULA_MODES.
+# Pure.
+formula_mode_problem() {
+  ! _word_in "$1" "$_DEVBIN_FORMULA_MODES" || return 1
+  printf 'is not a formula mode -- use %s\n' "${_DEVBIN_FORMULA_MODES// / or }"
 }
 
 # cfg_formula_get <key> -- the declared value of a formula scalar, or its
-# default. Refuses, naming the key, one the schema lacks or a list, so a
-# misspelt read is never taken for a key left at its default.
+# default. Refuses, naming the key, one the schema lacks or a list
+# (_cfg_table_default), so a misspelt read is never taken for a key left at its
+# default.
 cfg_formula_get() {
-  local row
-  if ! row="$(_cfg_formula_row "$1")" || [ "${row%%$'\t'*}" != scalar ]; then
-    printf 'config: the formula: schema has no scalar key: %s\n' "$1" >&2
-    return 1
-  fi
-  cfg_get "formula.$1" "${row#*$'\t'}"
+  local def
+  def="$(_cfg_table_default formula "$1" scalar)" || return 1
+  cfg_get "formula.$1" "$def"
 }
 
-# cfg_formula_list <key> -- a formula list's items, one per line, nothing when
-# it is not declared. Refuses a key the schema has no list for.
+# cfg_formula_list <key> -- a formula list's items, one per line (cfg_items),
+# nothing when it is not declared. Refuses, naming the key, one the schema
+# lacks or a scalar (_cfg_table_default).
 cfg_formula_list() {
-  local row i
-  if ! row="$(_cfg_formula_row "$1")" || [ "${row%%$'\t'*}" != list ]; then
-    printf 'config: the formula: schema has no list key: %s\n' "$1" >&2
-    return 1
-  fi
-  cfg_list "formula.$1" | while IFS= read -r i; do
-    [ -n "$i" ] && cfg_get "formula.$1.$i"
-  done
-  return 0
+  _cfg_table_default formula "$1" list >/dev/null || return 1
+  cfg_items "formula.$1"
 }
 
 # cfg_formula_name -- the formula's name: formula.name, or project.name where
@@ -1341,16 +1372,16 @@ cfg_tool_verb() {
 # in the dev tree>`, in the order the block declares them, the dev file
 # defaulting to the path. A file that names no platforms ships on every one.
 cfg_tool_files() {
-  local want="${1:-}" l p f i on IFS=$' \t\n'
+  local want="${1:-}" l p f w on IFS=$' \t\n'
   if [ -z "$want" ]; then
     want="$(platform_word)" || return 1
   fi
   for l in $(cfg_list install.files); do
     if [ -n "$(cfg_list "install.files.$l.platforms")" ]; then
       on=""
-      for i in $(cfg_list "install.files.$l.platforms"); do
-        [ "$(cfg_get "install.files.$l.platforms.$i")" != "$want" ] || on=yes
-      done
+      while IFS= read -r w; do
+        [ "$w" != "$want" ] || on=yes
+      done < <(cfg_items "install.files.$l.platforms")
       [ -n "$on" ] || continue
     fi
     p="$(cfg_get "install.files.$l.path" "")"
@@ -1362,12 +1393,9 @@ cfg_tool_files() {
 # cfg_tool_file_excludes <label> -- the globs install.files.<label>.excludes
 # lists, one a line, in the order it declares them, each relative to the
 # file's `from`, a directory git tracks files below (issue I2bae9ce); nothing
-# where it lists none.
+# where it lists none (cfg_items).
 cfg_tool_file_excludes() {
-  local i IFS=$' \t\n'
-  for i in $(cfg_list "install.files.$1.excludes"); do
-    cfg_get "install.files.$1.excludes.$i"
-  done
+  cfg_items "install.files.$1.excludes"
 }
 
 # cfg_ident <value> [<name-var> <email-var>] -- rc 0 when <value> is
@@ -1453,44 +1481,41 @@ _cfg_release_value_problem() {
       printf 'filled, is not a name git takes for a tag, so no cut could make it -- and a skip marker such as [skip ci] in it would reach the release commit'"'"'s message'
       ;;
     notes.kind)
-      case "$v" in changelog | releases | command) return 1 ;; esac
-      printf 'must be changelog, releases or command'
+      # The kinds are lib/helpers' notes_kind_why's (issue I23456ca).
+      local kind_why
+      kind_why="$(notes_kind_why "$v")" && return 1
+      printf '%s' "$kind_why"
       ;;
     object)
       case "$v" in local | ci | none) return 1 ;; esac
       printf 'must be local, ci or none'
       ;;
-    formula)
-      # A yes or a no, in the words every boolean of devbin's takes: another
-      # word, read as a no, would switch the cut's formula step off in silence.
-      if is_true_word "$v" || is_false_word "$v"; then return 1; fi
-      printf 'must be true or false'
-      ;;
     ci.wait | object_wait | assets.wait)
-      [[ "$v" =~ ^[0-9]+[smh]$ ]] && return 1
-      printf 'must be a whole number of s, m or h, eg 20m'
+      release_seconds "$v" >/dev/null 2>&1 && return 1
+      printf 'must be %s, eg 20m' "$_DEVBIN_DURATION_FORM"
       ;;
     gate_cache.max)
       # The size the gates' cache is held to before each run (issue 0361), on
       # this machine and on each leg's host: a size of none would empty it at
       # every run, so it is refused.
-      [[ "$v" =~ ^[1-9][0-9]*[MG]$ ]] && return 1
-      printf 'must be a whole number of M or G above 0, eg 12G'
+      release_kib "$v" >/dev/null 2>&1 && return 1
+      printf 'must be %s, eg 12G' "$_DEVBIN_SIZE_FORM"
       ;;
     preflight.*)
       # A PRE-FLIGHT COMMAND NEVER RUNS release (issue 0327): a cut runs each one
       # inside its own pre-flight, a dry run's included, so one whose first word
       # is release would start a cut there, which would run it again, without
-      # end. `-` declares none, as leaving the key out does.
+      # end. `-` declares none, as leaving the key out does. Every other value
+      # goes on to the checks below (;;&), as a gate does: an empty one is
+      # refused as every empty release value is, and a blank one by
+      # cfg_validate's command-line check, since release.preflight is a
+      # command-line key (_cfg_path_command_line, issue Ib61203f).
       is_no_default "$v" && return 1
-      if ! has_words "$v"; then
-        printf 'is empty -- leave the key out to run no pre-flight command'
-      elif _cfg_line_runs_release "$v"; then
+      if _cfg_line_runs_release "$v"; then
         printf 'runs release, which would start a cut inside the cut'"'"'s own pre-flight, again without end -- name the check itself'
-      else
-        return 1
+        return 0
       fi
-      ;;
+      ;;&
     gates.*)
       # A GATE NEVER RUNS release (issue 0364), as a pre-flight command never
       # does: a cut runs each gate through the launcher, in place and under
@@ -1601,14 +1626,15 @@ _cfg_release_value_problem() {
 # default) mode never reads. A key nothing reads is silently ignored config,
 # the class issue 0080 closed for booleans.
 _cfg_release_problems() {
-  local rc=0 shape key readers i n sentinel kind object offered why legs_named IFS=$' \t\n'
+  local rc=0 shape key readers item n sentinel kind object offered why legs_named IFS=$' \t\n'
   # NO PIPELINE, AND NOT FOR STYLE. The items were read through
   # `... | grep -qx -- -`, and under pipefail, which every handler sets, a grep
   # that matches on the first line exits before the writer has finished: the
   # writer takes SIGPIPE, the pipeline fails, and the refusal was skipped. A `-`
-  # beside an item larger than the pipe buffer was accepted every time. A loop
-  # has no second process to lose, and it asks is_no_default, the one spelling
-  # of the sentinel test (issue 0066).
+  # beside an item larger than the pipe buffer was accepted every time. The
+  # loop reads every item that cfg_items gives, so no reader stops before its
+  # writer, and it asks is_no_default, the one spelling of the sentinel test
+  # (issue 0066).
   #
   # THE LIST KEYS ARE READ FROM THE TABLE, not typed here: a typed list was a
   # second statement of which keys are lists, and a list row added to the table
@@ -1617,10 +1643,10 @@ _cfg_release_problems() {
     [ "$shape" = list ] || continue
     n=0
     sentinel=0
-    for i in $(cfg_list "release.$key"); do
+    while IFS= read -r item; do
       n=$((n + 1))
-      if is_no_default "$(cfg_get "release.$key.$i")"; then sentinel=1; fi
-    done
+      if is_no_default "$item"; then sentinel=1; fi
+    done < <(cfg_items "release.$key")
     if [ "$n" -gt 1 ] && [ "$sentinel" -eq 1 ]; then
       printf 'config: %s: release.%s: "-" declares the list empty, so it must be the only item\n' "$_DEVBIN_CFG_FILE" "$key" >&2
       rc=1
@@ -1642,12 +1668,11 @@ _cfg_release_problems() {
   fi
   kind="$(cfg_release_get notes.kind)"
   object="$(cfg_release_get object)"
-  if [ "$kind" = command ] && ! cfg_has release.notes.run; then
-    printf 'config: %s: release.notes.run is required under notes.kind: command -- it is what does the work\n' "$_DEVBIN_CFG_FILE" >&2
-    rc=1
-  fi
-  if [ "$kind" != command ] && cfg_has release.notes.run; then
-    printf 'config: %s: release.notes.run is read only under notes.kind: command, and kind is %s\n' "$_DEVBIN_CFG_FILE" "$kind" >&2
+  # notes.run beside notes.kind takes lib/helpers' notes_run_why (issue I23456ca).
+  local run_declared="" run_why
+  cfg_has release.notes.run && run_declared=yes
+  if ! run_why="$(notes_run_why "$kind" "$run_declared")"; then
+    printf 'config: %s: %s\n' "$_DEVBIN_CFG_FILE" "$run_why" >&2
     rc=1
   fi
   # THE KEYS A QUERY READS, READ FROM THE TABLE (ST0011 WP-03, WP-02c), as the
@@ -1842,14 +1867,10 @@ _cfg_path_platform() {
 }
 
 # cfg_option_platforms <command> <option> -- the option's platforms: list, one
-# word a line, in document order; nothing when it declares none (ST0011 WP-17).
-# IFS is pinned, as cfg_release_list pins it, since the item indices are split
-# from cfg_list's lines.
+# word a line, in document order (cfg_items); nothing when it declares none
+# (ST0011 WP-17).
 cfg_option_platforms() {
-  local i IFS=$' \t\n'
-  for i in $(cfg_list "commands.$1.options.$2.platforms"); do
-    printf '%s\n' "$(cfg_get "commands.$1.options.$2.platforms.$i")"
-  done
+  cfg_items "commands.$1.options.$2.platforms"
 }
 
 # _cfg_path_boolean <path> -- true when devbin reads the path's value as a yes
@@ -1872,6 +1893,9 @@ _cfg_path_boolean() {
     5:commands) [ "${p[2]}" = options ] && case "${p[4]}" in enabled | in_all | takes_args) return 0 ;; *) return 1 ;; esac ;;
     3:options) [ "${p[2]}" = flag ] ;;
     2:formula) [ "${p[1]}" = bash ] ;;
+    # The cut's formula step (issue 0323), which release reads once into a
+    # variable; config.bats finds such a reader too (issue Ib61203f).
+    2:release) [ "${p[1]}" = formula ] ;;
     *) return 1 ;;
   esac
 }
@@ -1884,7 +1908,7 @@ _cfg_path_boolean() {
 # told why, not left to look it up.
 _cfg_retired_why() {
   case "$1" in
-    macos.keychain) printf ' -- retired: every notarisation submits under one notarytool keychain profile, macos.notary_profile (default devbin), stored once with bin/devbin macos store-creds; leave it out' ;;
+    macos.keychain) printf ' -- retired: every notarisation submits under one notarytool keychain profile, macos.notary_profile (default %s), stored once with bin/devbin macos store-creds; leave it out' "$(_cfg_table_default macos notary_profile scalar)" ;;
     release.ci.tag) printf ' -- retired: a cut reads CI before the tag, on its candidate ref, so no query is asked about the tag; leave it out' ;;
     release.ci.base) printf ' -- retired: a cut reads CI on its release commit, through its candidate, before the tag, never on the commit it is cut from; leave it out' ;;
     formula.manifest) printf " -- retired: the manifest is the tool's own, install.manifest, read by install and the formula alike; declare it there, or leave it out for .<name>-install" ;;
@@ -1917,11 +1941,12 @@ _cfg_path_command_line() {
     # The macos built-in's build line (issue 0226), run at the root before app-sign.
     2:macos) [ "${p[1]}" = build ] ;;
     # The release core's command lines (issue 0104): notes.run, ci.query, and
-    # every derived:, after: and gates: item, which are read as `<key>.<n>`.
+    # every derived:, after:, gates: and preflight: item, which are read as
+    # `<key>.<n>` (preflight's since issue Ib61203f: run_words splits each).
     3:release)
       case "${p[1]}.${p[2]}" in
         notes.run | ci.query) return 0 ;;
-        derived.* | after.* | gates.*) [[ "${p[2]}" =~ ^[0-9]+$ ]] ;;
+        derived.* | after.* | gates.* | preflight.*) [[ "${p[2]}" =~ ^[0-9]+$ ]] ;;
         *) return 1 ;;
       esac
       ;;
@@ -1944,24 +1969,18 @@ _cfg_path_command_line() {
 # declares, for validation and doctor; the cache passes its artefact from
 # lib/cmd/cache, which in-file analysis cannot see.
 cfg_build_input_paths() {
-  local a i p IFS=$' \t\n'
+  local a p IFS=$' \t\n'
   local -a _bip_paths=()
   local -A _bip_seen=()
   if [ -n "${1:-}" ]; then
-    for i in $(cfg_list "build.artefacts.$1.inputs"); do
-      _bip_paths+=("$(cfg_get "build.artefacts.$1.inputs.$i")")
-    done
+    mapfile -t -O "${#_bip_paths[@]}" _bip_paths < <(cfg_items "build.artefacts.$1.inputs")
   fi
   if [ -z "${1:-}" ] || [ "${#_bip_paths[@]}" -eq 0 ]; then
-    for i in $(cfg_list build.inputs); do
-      _bip_paths+=("$(cfg_get "build.inputs.$i")")
-    done
+    mapfile -t -O "${#_bip_paths[@]}" _bip_paths < <(cfg_items build.inputs)
   fi
   if [ -z "${1:-}" ]; then
     for a in $(cfg_list build.artefacts); do
-      for i in $(cfg_list "build.artefacts.$a.inputs"); do
-        _bip_paths+=("$(cfg_get "build.artefacts.$a.inputs.$i")")
-      done
+      mapfile -t -O "${#_bip_paths[@]}" _bip_paths < <(cfg_items "build.artefacts.$a.inputs")
     done
   fi
   for p in "${_bip_paths[@]}"; do
@@ -2076,16 +2095,21 @@ _cfg_install_problems() {
 #
 # REFUSES WITHOUT lib/helpers rather than failing each check. `! is_true_word`
 # on a missing function is true, so every boolean value would be reported as
-# wrong, naming the project's file for a defect in the loader.
+# wrong, naming the project's file for a defect in the loader. The functions it
+# calls from lib/helpers are one list, which the check reads and the refusal
+# names, each one that is not defined.
 cfg_validate() {
-  local k v why rc=0
-  if ! declare -F is_true_word >/dev/null || ! declare -F is_false_word >/dev/null ||
-    ! declare -F has_words >/dev/null || ! declare -F cargo_root_problem >/dev/null ||
-    ! declare -F is_cache_tool >/dev/null || ! declare -F cache_path_problem >/dev/null ||
-    ! declare -F cache_paths_overlap >/dev/null || ! declare -F is_artefact_name >/dev/null ||
-    ! declare -F is_platform_word >/dev/null || ! declare -F is_host_alias >/dev/null ||
-    ! declare -F relative_path_problem >/dev/null || ! declare -F is_core_verb >/dev/null; then
-    printf 'config: cfg_validate needs lib/helpers sourced first -- it reads the boolean words, the platform words, the toolchain table, has_words, cargo_root_problem, cache_path_problem, relative_path_problem, cache_paths_overlap, is_artefact_name, is_host_alias and is_core_verb there\n' >&2
+  local k v why _cv_f _cv_list rc=0
+  local -a _cv_needs=(is_true_word is_false_word is_platform_word is_cache_tool has_words
+    cargo_root_problem cache_path_problem relative_path_problem cache_paths_overlap
+    is_artefact_name is_host_alias is_core_verb notes_kind_why notes_run_why
+    release_seconds release_kib) _cv_missing=()
+  for _cv_f in "${_cv_needs[@]}"; do
+    declare -F "$_cv_f" >/dev/null || _cv_missing+=("$_cv_f")
+  done
+  if [ "${#_cv_missing[@]}" -gt 0 ]; then
+    printf -v _cv_list '%s, ' "${_cv_missing[@]}"
+    printf 'config: cfg_validate needs lib/helpers sourced first -- these functions it calls from there are not defined: %s\n' "${_cv_list%, }" >&2
     return 1
   fi
   if ! cfg_has project.name; then
@@ -2134,8 +2158,8 @@ cfg_validate() {
       printf 'config: %s: %s: "%s" is not a platform word -- use one of: %s\n' \
         "$_DEVBIN_CFG_FILE" "$k" "$v" "$_DEVBIN_PLATFORM_WORDS" >&2
       rc=1
-    elif [ "$k" = formula.mode ] && [ "$v" != source ] && [ "$v" != assets ]; then
-      printf 'config: %s: %s: "%s" is not a formula mode -- use source or assets\n' "$_DEVBIN_CFG_FILE" "$k" "$v" >&2
+    elif [ "$k" = formula.mode ] && why="$(formula_mode_problem "$v")"; then
+      printf 'config: %s: %s: "%s" %s\n' "$_DEVBIN_CFG_FILE" "$k" "$v" "$why" >&2
       rc=1
     elif [ "${k%%.*}" = release ] && why="$(_cfg_release_value_problem "$k" "$v")"; then
       printf 'config: %s: %s: "%s" %s\n' "$_DEVBIN_CFG_FILE" "$k" "$v" "$why" >&2
@@ -2148,8 +2172,7 @@ cfg_validate() {
       printf 'config: %s: %s: "%s" %s\n' "$_DEVBIN_CFG_FILE" "$k" "$v" "$why" >&2
       rc=1
     elif _cfg_path_command_line "$k" && ! has_words "$v"; then
-      printf 'config: %s: %s: "%s" holds no words, so there is no command to run\n' \
-        "$_DEVBIN_CFG_FILE" "$k" "$v" >&2
+      printf 'config: %s: %s: "%s" %s\n' "$_DEVBIN_CFG_FILE" "$k" "$v" "$_DEVBIN_NO_WORDS" >&2
       rc=1
     fi
   done <<EOF
@@ -2172,7 +2195,7 @@ EOF
     rc=1
   fi
   if cfg_has macos.kind_value && [ -z "$(cfg_get macos.kind_value)" ]; then
-    printf 'config: %s: macos.kind_value is empty, so a bundle with no kind stamp would pass -- leave the key out to take its default, release\n' "$_DEVBIN_CFG_FILE" >&2
+    printf 'config: %s: macos.kind_value is empty, so a bundle with no kind stamp would pass -- leave the key out to take its default, %s\n' "$_DEVBIN_CFG_FILE" "$(_cfg_table_default macos kind_value scalar)" >&2
     rc=1
   fi
   return "$rc"

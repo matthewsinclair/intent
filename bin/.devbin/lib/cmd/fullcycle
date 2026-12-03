@@ -36,8 +36,11 @@ set -euo pipefail
 # rather than a loud one: the restore phase would read "nothing declared" in a
 # project that had declared one, and silently decline to put back what it
 # deleted.
-[ -z "${DEVBIN_DIR:-}" ] || [ ! -f "$DEVBIN_DIR/config.yaml" ] ||
-  cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null 2>&1 || true
+# A config that is there and does not load stops the cycle (issue I8bff6c2):
+# this discarded the failure and read the empty cache on, the shape above.
+if config_path >/dev/null && [ -f "$(config_path)" ]; then
+  cfg_load_project fullcycle "nothing was run" || exit 1
+fi
 
 _fullcycle_usage() {
   printf 'usage: %s fullcycle [--dry-run] [--force]\n\n' "${DEVBIN_INVOKE:-bin/devbin}"
@@ -66,7 +69,8 @@ _fullcycle_usage() {
 # binary every commit guard on the machine resolves through and not put it
 # back -- an outage, reproduced by the command written to prevent its cause.
 #
-# So `build all` is a phase again, and it is UNCONDITIONAL. It used to be
+# So `build all` became a phase again, UNCONDITIONAL until issue 0134 (below)
+# made it what build runs here. It used to be
 # emitted only when `_fullcycle_can_rebuild` passed, and that guard is gone from
 # here for a reason worth the paragraph (issue 0051).
 #
@@ -92,7 +96,8 @@ _fullcycle_usage() {
 # So the list is a list. The guard is a guard, it lives in `cmd_fullcycle`, and
 # there is exactly one of it.
 #
-# THE TEST PHASE IS `test all` (issue 0083). It was `test rust`, so a project's
+# THE TEST PHASE BECAME `test all` (issue 0083), and since issue 0134 (below) it
+# is what test runs here. It was `test rust`, so a project's
 # other declared test options never ran in a full cycle, and nothing a project
 # declared could change that short of editing this vendored file. One project
 # found it with tests that need a real toolchain, run by a second declared
@@ -299,8 +304,9 @@ _fullcycle_no_phase_why() {
   return 0
 }
 
-# _fullcycle_path_links -- PATH symlinks that CURRENTLY RESOLVE into this tree,
-# as `<link><TAB>` lines. The before-half of a two-sided control.
+# _fullcycle_path_links [live|dead] -- the PATH symlinks into this tree that
+# resolve now (live, the default) or do not (dead), one path a line; rc 1 when
+# a PATH directory cannot be read. The before-half of a two-sided control.
 #
 # WHY MEASURED AND NOT PREDICTED. Every attempt to decide in advance whether a
 # cycle will restore what it deletes is a proxy for the thing that matters, and
@@ -401,16 +407,25 @@ _fullcycle_path_links() {
 # <root>, the project's physical path. A link that resolves is read through
 # real_path, the one home for where a path resolves (clean's scan asks it
 # too). A dangling link is followed as far as its links go, each step through
-# link_step, and the deepest directory on the way that exists is read
-# physically, so a link already dark before the run is placed by where it
-# would resolve, as a live one is.
+# link_step, and where that lands is placed by path_place, the one home for
+# where a path that need not exist lands, so a link already dark before the
+# run is placed by where it would resolve, as a live one is. A landing that is
+# not absolute, from a PATH entry written relative, is placed from the
+# directory devbin runs in, as that PATH entry is.
+#
+# A LANDING path_place CANNOT PLACE IS NOT WATCHED. One behind a file or a link
+# to nothing: a walk of its own here climbed past both and read the landing as
+# in the tree by its text (issue Ib2e39e1). And one with a . or .. beneath a
+# name that is not there: the kernel reads a .. after that name, which may be a
+# link (0134: t/../../x read as in the tree, and outside it once t existed).
+# Only the report of links already dark before the run reads this.
 #
 # NOT CASE-FOLDED. On a disk that folds case, a link spelled with other
 # letters than the project's directory resolves into it and is not watched:
 # find's -lname matches case, and the physical path keeps the case typed.
 # clean's scan shares it.
 _fullcycle_link_in_tree() {
-  local l="$1" root="$2" e d rest="" pd n=0
+  local l="$1" root="$2" e n=0
   if [ -e "$l" ]; then
     real_path "$l" e
   else
@@ -422,32 +437,8 @@ _fullcycle_link_in_tree() {
         return 1
       fi
     done
-    d="$e"
-    while [ ! -d "$d" ]; do
-      # A `..` BENEATH A NAME THAT IS NOT THERE CANNOT BE READ AS TEXT: the
-      # kernel reads it after the name, which may be a link, so the path is
-      # not placed at all (0134: t/../../x read as in the
-      # tree, and outside it once t existed). Only the report of links already
-      # dark before the run reads this branch.
-      [ "${d##*/}" != .. ] || return 1
-      case "$d" in
-        */*)
-          rest="/${d##*/}$rest"
-          d="${d%/*}"
-          [ -n "$d" ] || d=/
-          ;;
-        *)
-          # A GUARD, NOT A PATH: every path this walk takes keeps the PATH
-          # entry it was found in, an existing directory, as its prefix, so
-          # it stops there first. Without this arm a path with no `/` would
-          # loop for ever, since ${d%/*} would not change it.
-          rest="/$d$rest"
-          d=.
-          ;;
-      esac
-    done
-    physical_dir "$d" pd || return 1
-    if [ "$pd" = / ]; then e="$rest"; else e="$pd$rest"; fi
+    case "$e" in /*) ;; *) e="$PWD/$e" ;; esac
+    path_place "$e" e || return 1
   fi
   case "$e/" in "$root"/*) return 0 ;; esac
   return 1
@@ -524,10 +515,6 @@ _fullcycle_header() {
   done <<<"$dead"
 }
 
-# _fullcycle_run <force> -- the real cycle. Wrapped by run_gate, so its output
-# is sealed and the heartbeat covers its silences -- which is the whole reason
-# this is not a plain handler: the clean is the longest silent operation devbin
-# has, and a silent 35 minutes is indistinguishable from a hang.
 # _fullcycle_rebuild_remedy -- the ONE rebuild remedy line. Every branch that
 # prints it (the loop's failed-build warning and the link check after a failed
 # clean) calls this, and
@@ -546,7 +533,7 @@ _fullcycle_launcher() {
   printf '%s' "$l"
 }
 
-# _fullcycle_clean_flags <force> -- the flags this verb hands `clean`, and the
+# _fullcycle_clean_flags -- the flags this verb hands `clean`, and the
 # ONE place that decision is made (issue 0054).
 #
 # TWO HOMES IS HOW THE DRY RUN STARTED LYING. The real invocation built its
@@ -889,8 +876,9 @@ _fullcycle_refuse_tree() {
 # does not account for the tree, as check targetdir asks it only for a fork.
 _fullcycle_refuse_config_tree() {
   local subject placed pcfg pval ptree htree="" hcfg hrc=0 unread=""
+  local -a cfgnames=()
   subject="cargo builds $(printf '%q' "$1") into $(printf '%q' "$2")"
-  cargo_place "$2" placed || placed="$2"
+  path_place "$2" placed || placed="$2"
   cargo_project_tree pcfg pval ptree
   if [ -z "$ptree" ] || ! cargo_tree_same "$placed" "$ptree"; then
     cargo_home_build_dir htree || hrc=$?
@@ -900,13 +888,16 @@ _fullcycle_refuse_config_tree() {
   [ "$hrc" -ne 2 ] || unread=", and where the machine's config sends a build could not be measured: a cargo config at or above ${TMPDIR:-/tmp} may apply too"
   case "$(cargo_tree_cause "$placed" "$ptree" "$htree")" in
     project)
-      _fullcycle_refuse_tree "$subject, as the project's cargo config $(printf '%q' "${pcfg#"$PROJECT_ROOT"/}") sets build.target-dir = $(printf '%q' "$pval"), which" "$3" \
+      _fullcycle_refuse_tree "$subject, as the project's cargo config $(printf '%q' "$(path_shown "$pcfg")") sets build.target-dir = $(printf '%q' "$pval"), which" "$3" \
         "Point that file's build.target-dir at $(_fullcycle_inside_tree), or remove it"
       ;;
     machine)
+      # The workspace's own file is named by cargo_config_names' order, the
+      # order cargo takes them in, as cargo_config_file reads it.
+      cargo_config_names cfgnames
       hcfg="$(cargo_config_file "$(cargo_home_dir)")"
       _fullcycle_refuse_tree "$subject, as the machine's cargo config $(printf '%q' "$hcfg") sends every crate on this machine, which" "$3" \
-        "Set build.target-dir = \"target\" in the workspace's own cargo config, its .cargo/config beside its root Cargo.toml if it has one, else .cargo/config.toml there: cargo puts it before the machine's config, so the workspace builds into its own target, which clean rust removes" \
+        "Set build.target-dir = \"target\" in the workspace's own cargo config, its .cargo/${cfgnames[0]} beside its root Cargo.toml if it has one, else .cargo/${cfgnames[-1]} there: cargo puts it before the machine's config, so the workspace builds into its own target, which clean rust removes" \
         "check targetdir reports a machine-wide config, and does not fail it."
       ;;
     *)
@@ -916,6 +907,11 @@ _fullcycle_refuse_config_tree() {
   esac
 }
 
+# _fullcycle_run <force> <waited> [<cargo tree>...] -- the real cycle. Wrapped
+# by run_gate, so its output is sealed and the heartbeat covers its silences --
+# which is the whole reason this is not a plain handler: the clean is the
+# longest silent operation devbin has, and a silent 35 minutes is
+# indistinguishable from a hang.
 _fullcycle_run() {
   local force="$1" waited="${2:-0}" launcher phase rc=0 prc start elapsed cleaned=0 rebuilt="" link broken=0 restore_cmd
   local -a kept=() cargo_trees=("${@:3}")
@@ -1056,9 +1052,9 @@ _fullcycle_run() {
       else
         # A FAILED CLEAN IS NOT AN UNTOUCHED TREE (issue 0072). `clean` removes
         # trees one at a time and dies on the first it cannot remove, so this
-        # failure can follow deletions -- and it just as often follows none: its
-        # no-tty refusal dies before any removal, and that is the refusal a cycle
-        # without --force meets. So this names no damage and no
+        # failure can follow deletions -- and it just as often follows none:
+        # under --refuse-partial a scan that could not read everything refuses
+        # before any removal (issue 0131). So this names no damage and no
         # remedy, which would be 0068's false alarm on the commonest failed clean.
         # It points at the evidence instead: clean prints a `removed` line for
         # each tree it finished BEFORE it can die on the next, and `rm -rf` can
@@ -1312,8 +1308,10 @@ _fullcycle_run() {
     if [ "$looked" -gt 0 ]; then
       printf '\n    artefact check: %d cargo build tree(s) examined\n' "$looked"
       printf '      %s\n' "${seen[@]}"
-      printf '    Dependency trees are not examined -- deps/, _build/, node_modules/,\n'
-      printf '    .venv/ are somebody else'"'"'s crates and this cycle did not build them.\n'
+      # The trees every cargo walk prunes, read from its one list
+      # (_DEVBIN_CARGO_PRUNES, lib/helpers; issue Ic64d464).
+      printf '    Not examined: %s, the trees every cargo walk prunes. They are somebody\n' "${_DEVBIN_CARGO_PRUNES// //, }/"
+      printf '    else'"'"'s, and this cycle did not build them.\n'
       [ "$found" -eq "$looked" ] ||
         printf '    %d more not examined, each named above.\n' "$((found - looked))"
     elif [ "$found" -gt 0 ]; then

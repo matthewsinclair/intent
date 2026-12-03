@@ -48,11 +48,11 @@ _HELP_COL=24
 #   2. the HANDLER's own `# devbin: <field> = ` header
 #   3. the CATALOGUE row, for a command devbin ships
 #
-# The handler's header and the catalogue row never both answer, and that is the point of the one-source rule
-# rather than an accident: a command devbin ships is declared by its catalogue
-# row, a command a project ships is declared by its handler file, and the two
-# sets are disjoint. So there is no precedence question between them to get
-# wrong later.
+# A command devbin ships is declared by its catalogue row, and a command a
+# project ships by its handler file. The two sets overlap only where a project
+# handler shadows a built-in: there the handler's header answers first, field
+# by field, and the catalogue row answers summary and group where the header
+# is silent (cmd_meta).
 #
 # It was not always so. Every lib/cmd handler carried a `# devbin: summary =`
 # header AND had a catalogue row carrying the same sentence, with nothing
@@ -126,7 +126,7 @@ opt_meta() {
 
 # --- groups ------------------------------------------------------------------
 
-# _group_label <entry> -- the heading printed for a declared group entry.
+# _group_label <name>  -- the heading printed for group <name> (below).
 # _group_name <entry>  -- the name commands match against.
 #
 # They differ so an annotation survives. The corpus heads its test section
@@ -140,12 +140,10 @@ _group_name() {
   printf '%s\n' "${1%% (*}"
 }
 
-# _declared_groups -- help.groups in declared order, one entry per line.
+# _declared_groups -- help.groups in declared order, one entry per line
+# (cfg_items).
 _declared_groups() {
-  local i
-  for i in $(cfg_list help.groups); do
-    cfg_get "help.groups.$i"
-  done
+  cfg_items help.groups
   return 0
 }
 
@@ -211,7 +209,7 @@ _group_order() {
   while IFS= read -r entry; do
     [ -n "$entry" ] || continue
     name="$(_group_name "$entry")"
-    case "$seen" in *" $name "*) continue ;; esac
+    _word_in "$name" "$seen" && continue
     case "$(printf '%s' "$table")" in
       "$name	"* | *"
 $name	"*)
@@ -226,7 +224,7 @@ EOF
     [ -n "$line" ] || continue
     g="${line%%	*}"
     [ -n "$g" ] || continue
-    case "$seen" in *" $g "*) continue ;; esac
+    _word_in "$g" "$seen" && continue
     seen="$seen$g "
     printf '%s\n' "$g"
   done <<EOF
@@ -260,19 +258,33 @@ EOF
 
 # --- provenance (--why) ------------------------------------------------------
 
+# _handler_origin <handler> [mapped] -- the origin line for a project handler:
+# its path as path_shown gives it, and `(mapped)` where a config mapping names
+# it. THE ONE WORDING (issue I4cb7845) for a command's line and each of its
+# options' lines: a mapped `ls` read as `myls (mapped)` on one and as
+# bin/.devbin/cmd/myls on the others.
+_handler_origin() {
+  printf 'project handler %s%s\n' "$(path_shown "$1")" "${2:+ (mapped)}"
+}
+
 # command_origin <command> -- where this command resolved from, in the words of
 # the resolution order. The whole value of `--why`: most of these answers
 # are invisible from the listing alone, and the resolution order has been got
 # wrong three times in this codebase precisely because nothing displayed it.
 command_origin() {
-  local cmd="$1" tier
+  local cmd="$1" tier handler
   # THE ORDER IS command_tier's (issue 0128): this function spelled the
   # project's tiers and devbin's out by hand, in the same order as
   # run_command, and nothing kept the copies in step. It labels the answer now.
   tier="$(command_tier "$cmd")" || die "devbin defect: command_tier gave no answer for '$cmd'"
   case "$tier" in
-    handler) printf 'project handler %s\n' "$(devbin_dir_shown)/cmd/$cmd" ;;
-    mapped) printf 'project handler %s (mapped)\n' "$(cfg_get "commands.$cmd.handler")" ;;
+    handler) _handler_origin "$DEVBIN_DIR/cmd/$cmd" ;;
+    mapped)
+      # The path resolve_handler maps it to, or the mapping as written where
+      # that path is no handler: resolve_handler refuses one.
+      handler="$(resolve_handler "$cmd" 2>/dev/null)" || handler="$(cfg_get "commands.$cmd.handler")"
+      _handler_origin "$handler" mapped
+      ;;
     run) printf 'config commands.%s.run\n' "$cmd" ;;
     devbin) printf 'devbin lib/cmd/%s\n' "$cmd" ;;
     catalogue) printf 'devbin catalogue\n' ;;
@@ -314,9 +326,12 @@ option_origin() {
       # rather than `help --why`.
       handler="$(resolve_handler "$cmd" 2>/dev/null)" || handler=""
       if [ "$leaf" = sub-handler ]; then
-        printf 'project sub-handler %s\n' "${handler#"$PROJECT_ROOT"/}.d/$opt"
+        printf 'project sub-handler %s\n' "$(path_shown "$handler.d/$opt")"
+      elif [ "$(project_handler_tier "$cmd")" = mapped ]; then
+        # Mapped is the command's fact, whichever leaf an option reaches.
+        _handler_origin "$handler" mapped
       else
-        printf 'project handler %s\n' "${handler#"$PROJECT_ROOT"/}"
+        _handler_origin "$handler"
       fi
       ;;
     option-run) printf 'config commands.%s.options.%s.run\n' "$cmd" "$opt" ;;
@@ -370,15 +385,27 @@ _print_command_row() {
 
 # _print_command <command> <why> -- one command and its active options.
 _print_command() {
-  local cmd="$1" why="$2" opt args count=0
+  local cmd="$1" why="$2"
   _print_command_row "$cmd"
   [ -n "$why" ] && _print_row '  ' '' "from: $(command_origin "$cmd")"
+  _print_options "$cmd" '    ' "$why" ''
+}
+
+# _print_options <command> <indent> <why> <heading> -- each active option of
+# <command>, with its arguments and summary, then its `all` row: the one place
+# help renders them, for the listing and for a topic with no page (issue
+# I0a1b656). With <why> set, each option's origin follows it. <heading> is
+# printed once, before the first option, and nothing is printed for a command
+# with no option.
+_print_options() {
+  local cmd="$1" indent="$2" why="$3" heading="$4" opt args count=0
   while IFS= read -r opt; do
     [ -n "$opt" ] || continue
+    [ "$count" -eq 0 ] && printf '%s' "$heading"
     count=$((count + 1))
     args="$(opt_meta "$cmd" "$opt" args)"
-    _print_row '    ' "$opt${args:+ $args}" "$(opt_meta "$cmd" "$opt" summary)"
-    [ -n "$why" ] && _print_row '    ' '' "from: $(option_origin "$cmd" "$opt")"
+    _print_row "$indent" "$opt${args:+ $args}" "$(opt_meta "$cmd" "$opt" summary)"
+    [ -n "$why" ] && _print_row "$indent" '' "from: $(option_origin "$cmd" "$opt")"
   done <<EOF
 $(command_options "$cmd")
 EOF
@@ -386,7 +413,7 @@ EOF
   # declares it. Listed whenever the command has options, including when it
   # has exactly one: `all` works either way, and a working command that help
   # does not mention is worse than one redundant line.
-  [ "$count" -ge 1 ] && _print_row '    ' 'all' 'every option above, one pass'
+  [ "$count" -ge 1 ] && _print_row "$indent" 'all' 'every option above, one pass'
   return 0
 }
 
@@ -397,14 +424,13 @@ EOF
 # option that works and is documented nowhere is the same discoverability
 # failure as a command that works and is not listed.
 _print_shared_options() {
-  local name shown="" left values i v summary
+  local name shown="" left values v summary
   for name in $(cfg_list options); do
     [ -n "$name" ] || continue
     values=""
-    for i in $(cfg_list "options.$name.values"); do
-      v="$(cfg_get "options.$name.values.$i")"
+    while IFS= read -r v; do
       values="${values:+$values|}$v"
-    done
+    done < <(cfg_items "options.$name.values")
     if _shared_option_is_flag "$name"; then
       left="--$name"
     else
@@ -453,7 +479,7 @@ _print_unavailable() {
   while IFS= read -r cmd; do
     [ -n "$cmd" ] || continue
     [ -z "$only" ] || [ "$cmd" = "$only" ] || continue
-    case "$seen" in *" $cmd "*) continue ;; esac
+    _word_in "$cmd" "$seen" && continue
     seen="$seen$cmd "
     # `use` outside devbin's own trees is no project command at all, so it is
     # left out here as it is from the listing (devbin_tree_refusal, lib/resolve):
@@ -525,7 +551,7 @@ EOF
 
 # print_help [--why] -- the generated global listing.
 print_help() {
-  local why="" cmds table preamble tagline
+  local why="" cmds table preamble tagline shown summary
   [ "${1:-}" = --why ] && why=yes
 
   tagline="$(cfg_get help.tagline 'dev launcher')"
@@ -545,7 +571,7 @@ print_help() {
   if [ -z "$cmds" ]; then
     printf '\nNo commands are active in this project.\n'
     printf 'Declare one in %s, or drop a handler into %s/cmd/.\n' \
-      "$(devbin_dir_shown)/config.yaml" "$(devbin_dir_shown)"
+      "$(config_shown)" "$(devbin_dir_shown)"
     return 0
   fi
 
@@ -553,9 +579,12 @@ print_help() {
   _print_grouped "$table" _print_command "$why"
 
   printf '\nGlobal:\n'
-  _print_row '  ' 'help [command]' 'This help, or detail for one command'
-  _print_row '  ' 'help --why' 'The listing, plus what is not here and why'
-  _print_row '  ' '-v, --version' 'Print the project version, its commit and the runtime digest'
+  # The dispatcher's own words, from the table it reads (dispatcher_words).
+  while IFS=$'\t' read -r _ _ shown summary; do
+    _print_row '  ' "$shown" "$summary"
+  done <<EOF
+$(dispatcher_words)
+EOF
 
   _print_shared_options
 
@@ -573,20 +602,20 @@ print_help() {
 
 # --- authored detail ---------------------------------------------------------
 
+# _help_page_at <path> -- true when a help page sits at <path>.md: the leaf test
+# _help_walk gives descend_words.
+_help_page_at() { [ -f "$1.md" ]; }
+
 # _help_walk <root> <command> [sub...] -- the page for a topic under ONE root,
 # or nothing.
 #
-# Descends `<root>/<cmd>.d/<sub>.md` by the SAME rule exec_handler descends
-# `cmd/<cmd>.d/<sub>`, so `help test mix` finds authored prose for a
-# sub-topic exactly where `test mix` finds its handler. A word with no file
-# behind it stops the descent, and the nearest enclosing topic answers.
+# Descends `<root>/<cmd>.d/<sub>.md` through descend_words, the descent
+# exec_handler makes into `cmd/<cmd>.d/<sub>`, so `help test mix` finds authored
+# prose for a sub-topic exactly where `test mix` finds its handler. A word with
+# no file behind it stops the descent, and the nearest enclosing topic answers.
 _help_walk() {
-  local base="$1/$2"
-  shift 2
-  while [ $# -gt 0 ] && [ -f "$base.d/$1.md" ]; do
-    base="$base.d/$1"
-    shift
-  done
+  local base
+  IFS=$'\t' read -r _ base <<<"$(descend_words _help_page_at "$1/$2" "${@:3}")"
   [ -f "$base.md" ] || return 1
   printf '%s\n' "$base.md"
   return 0
@@ -655,7 +684,7 @@ unoffered_page() {
 
 # print_topic <command> [sub...] -- authored long-form, or a generated answer.
 print_topic() {
-  local cmd="$1" file reason opt count=0 args why=0
+  local cmd="$1" file reason args why=0
   if ! is_command "$cmd"; then
     # Inactive is not unknown, and saying so is language scoping's whole point
     # one more time. `devbin help iex` in a shell project should explain
@@ -672,7 +701,7 @@ print_topic() {
         cat -- "${file#*$'\t'}" || return
         return 0
       fi
-      warn "'$DEVBIN_INVOKE $cmd' is not available here: $reason"
+      warn "$(not_available_here "$DEVBIN_INVOKE $cmd" "$reason")"
     else
       warn "unknown command: $cmd (try: $DEVBIN_INVOKE help)"
     fi
@@ -706,16 +735,7 @@ print_topic() {
   printf '%s %s%s\n' "$DEVBIN_INVOKE" "$cmd" "${args:+ $args}"
   printf '\n%s\n' "$(cmd_meta "$cmd" summary)"
   printf '\nResolves from: %s\n' "$(command_origin "$cmd")"
-  while IFS= read -r opt; do
-    [ -n "$opt" ] || continue
-    [ "$count" -eq 0 ] && printf '\nOptions:\n'
-    count=$((count + 1))
-    args="$(opt_meta "$cmd" "$opt" args)"
-    _print_row '  ' "$opt${args:+ $args}" "$(opt_meta "$cmd" "$opt" summary)"
-  done <<EOF
-$(command_options "$cmd")
-EOF
-  [ "$count" -ge 1 ] && _print_row '  ' 'all' 'every option above, one pass'
+  _print_options "$cmd" '  ' '' $'\nOptions:\n'
   # A BUILT-IN DEVBIN RUNS AND SHIPS NO PAGE FOR is not the project's to
   # document, and until 0113 this line told every project to write devbin's page
   # for it. Devbin's pages for those are issue 0115. A command the project owns,
@@ -728,6 +748,74 @@ EOF
     printf '\nNo authored detail yet. Write it at %s/help/%s.md\n' \
       "$(devbin_dir_shown)" "$cmd"
   fi
+  return 0
+}
+
+# help_args <tree_kind> <launcher> [args...] -- help's own arguments, parsed in one
+# place for a project's help and an install's (issue If0fdff9). Sets HELP_WHY
+# to yes or empty, and HELP_TOPIC to the words that name the topic. <tree_kind> is
+# project or install. An install has no project, so it declares no shared
+# option and has no command called why. 2, after a warning that names
+# <launcher>, for a flag help does not take.
+#
+# A declared shared option is DISCARDED here rather than applied, with its
+# value when it takes one, while an undeclared flag is refused. Both halves
+# matter: silently accepting `--wyh` would print the listing and leave the
+# reader believing they had asked for something.
+#
+# The loop shape resembles parse_common_opts and the knowledge does not: what
+# counts as a shared option is still answered by _shared_option_declared, in one
+# place. This one throws them away, that one applies them.
+help_args() {
+  local tree_kind="$1" launcher="$2" name
+  shift 2
+  HELP_WHY=""
+  HELP_TOPIC=()
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --why)
+        HELP_WHY=yes
+        shift
+        ;;
+      why)
+        # `--why` is always the flag. Bare `why` is the flag too, UNLESS the
+        # project ships a command called `why` -- then its topic wins, because a
+        # command help cannot describe is worse than a flag with one spelling.
+        if [ "$tree_kind" = project ] && is_command why; then
+          HELP_TOPIC+=("$1")
+        else
+          HELP_WHY=yes
+        fi
+        shift
+        ;;
+      -h | --help)
+        # Help answering its own -h with "unknown help option" is the one answer
+        # it must never give: this is what somebody types when they are already
+        # lost.
+        shift
+        ;;
+      --*=* | --* | -?*)
+        name="${1%%=*}"
+        name="${name#--}"
+        if [ "$tree_kind" != project ] || ! _shared_option_declared "$name"; then
+          warn "unknown help option: $1 (try: $launcher help)"
+          return 2
+        fi
+        if [ "$name" != "${1#--}" ] || _shared_option_is_flag "$name"; then
+          shift
+        else
+          # Consume its value too, when there is one. A trailing `--env` with
+          # nothing after it is not an error here: help is not applying it.
+          [ $# -ge 2 ] && shift
+          shift
+        fi
+        ;;
+      *)
+        HELP_TOPIC+=("$1")
+        shift
+        ;;
+    esac
+  done
   return 0
 }
 
@@ -747,21 +835,10 @@ EOF
 # help refuses one it has not declared.
 install_help() {
   local launcher page="" cmds table
-  local -a topic=()
   launcher="$(launcher_shown "$PROJECT_ROOT")"
-  while [ $# -gt 0 ]; do
-    case "$1" in
-      -h | --help | --why | why) ;;
-      -*)
-        warn "unknown help option: $1 (try: $launcher help)"
-        return 2
-        ;;
-      *) topic+=("$1") ;;
-    esac
-    shift
-  done
-  if [ "${#topic[@]}" -gt 0 ] && ! page="$(_help_walk "$DEVBIN_LIB/pages" "${topic[@]}")"; then
-    warn "devbin ships no page for '${topic[*]}' (try: $launcher help)"
+  help_args install "$launcher" "$@" || return
+  if [ "${#HELP_TOPIC[@]}" -gt 0 ] && ! page="$(_help_walk "$DEVBIN_LIB/pages" "${HELP_TOPIC[@]}")"; then
+    warn "devbin ships no page for '${HELP_TOPIC[*]}' (try: $launcher help)"
     return 2
   fi
   printf '%s -- a machine install, not a project.\n' "$(devbin_tree_line "$PROJECT_ROOT")"
@@ -788,78 +865,15 @@ install_help() {
 # purpose: asking for help must not be able to FAIL on a bad shared-option
 # value, because help is the thing a person reaches for when they got the value
 # wrong. `devbin help --env nope` prints help; it does not report that `nope` is
-# not a valid environment.
-#
-# So a declared shared option is DISCARDED here rather than applied -- with its
-# value, when it takes one -- while an undeclared flag is refused. Both halves
-# matter: silently accepting `--wyh` would print the listing and leave the
-# reader believing they had asked for something.
-#
-# The loop shape resembles parse_common_opts and the knowledge does not: what
-# counts as a shared option is still answered by _shared_option_declared, in one
-# place. This one throws them away, that one applies them.
+# not a valid environment. help_args parses them, as it does an install's.
 help_main() {
-  local why="" name
-  local -a topic=()
-  while [ $# -gt 0 ]; do
-    case "$1" in
-      --why)
-        why=yes
-        shift
-        ;;
-      why)
-        # `--why` is always the flag. Bare `why` is the flag too, UNLESS the
-        # project ships a command called `why` -- then its topic wins, because a
-        # command help cannot describe is worse than a flag with one spelling.
-        if is_command why; then
-          topic+=("$1")
-        else
-          why=yes
-        fi
-        shift
-        ;;
-      -h | --help)
-        # Help answering its own -h with "unknown help option" is the one answer
-        # it must never give: this is what somebody types when they are already
-        # lost.
-        shift
-        ;;
-      --*=*)
-        name="${1%%=*}"
-        name="${name#--}"
-        _shared_option_declared "$name" || {
-          warn "unknown help option: $1 (try: $DEVBIN_INVOKE help)"
-          return 2
-        }
-        shift
-        ;;
-      --* | -?*)
-        name="${1#--}"
-        _shared_option_declared "$name" || {
-          warn "unknown help option: $1 (try: $DEVBIN_INVOKE help)"
-          return 2
-        }
-        if _shared_option_is_flag "$name"; then
-          shift
-        else
-          # Consume its value too, when there is one. A trailing `--env` with
-          # nothing after it is not an error here: help is not applying it.
-          [ $# -ge 2 ] && shift
-          shift
-        fi
-        ;;
-      *)
-        topic+=("$1")
-        shift
-        ;;
-    esac
-  done
+  help_args project "$DEVBIN_INVOKE" "$@" || return
 
   # Guarded expansion: an empty array under `set -u` aborts on bash 3.2, the
   # /bin/bash on every Mac (a floor issue 0022 has since dropped; idiom kept).
-  set -- "${topic[@]+"${topic[@]}"}"
+  set -- "${HELP_TOPIC[@]+"${HELP_TOPIC[@]}"}"
   if [ $# -eq 0 ]; then
-    if [ -n "$why" ]; then
+    if [ -n "$HELP_WHY" ]; then
       print_help --why
     else
       print_help

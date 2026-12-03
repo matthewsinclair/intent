@@ -78,6 +78,11 @@ listing="$(find_walk "$dir" -maxdepth 3 -name 'infra.yaml' -type f -print)" ||
 # two profiles in one shell risks the second inheriting keys from the first --
 # and a domain leaking between profiles is precisely the fault being looked for,
 # which would make the instrument manufacture its own positives.
+# What validation says goes to a scratch file, not a command substitution:
+# the load's config cache must outlive it, for infra_domain_pairs below.
+said_file="$(mktemp "${TMPDIR:-/tmp}/devbin-infra-profiles.XXXXXX")" ||
+  die "infra profiles: cannot make a scratch file for what validation says"
+trap 'rm -f "$said_file"' EXIT
 pairs=""
 count=0
 while IFS= read -r f; do
@@ -92,11 +97,13 @@ while IFS= read -r f; do
   # well as an error, since a directory of profiles otherwise gets advice naming
   # a handle and no file.
   out="$(
-    cfg_load "$f" >/dev/null ||
-      die "infra profiles: $f does not load (above) -- fix it before comparing it to anything"
-    _DEVBIN_INFRA_FILE="$f"
     vrc=0
-    said="$(infra_validate_profile 2>&1)" || vrc=$?
+    infra_load_profile "$f" 2>"$said_file" || vrc=$?
+    said="$(cat -- "$said_file")"
+    if [ "$vrc" -eq 2 ]; then
+      [ -z "$said" ] || printf '%s\n' "$said" >&2
+      die "infra profiles: $f does not load (above) -- fix it before comparing it to anything"
+    fi
     [ -z "$said" ] || printf '%s:\n%s\n' "$f" "$said" >&2
     [ "$vrc" -eq 0 ] ||
       die "infra profiles: $f does not validate (above) -- fix it before comparing it to anything"
@@ -118,7 +125,9 @@ EOF
 # THE INPUT IS SORTED, NOT THE OUTPUT. Sorting awk's output re-orders LINES,
 # and each record here is several lines -- which put the "claimed by 2 profiles"
 # header BELOW the profiles it introduces. Caught on the first red drive.
-dupes="$(printf '%s' "$pairs" | LC_ALL=C sort | awk -F'\t' '
+# infra_fqdn_dupes keeps the FQDNs more than one profile names, compared as
+# DNS compares them (issue I1f00713): Example.com and example.com are one.
+dupes="$(printf '%s' "$pairs" | LC_ALL=C sort | infra_fqdn_dupes | awk -F'\t' '
   NF >= 3 { seen[$1] = seen[$1] "\n    " $2 " (as " $3 ")"; if (!($1 in n)) order[++k] = $1; n[$1]++ }
   END { for (i = 1; i <= k; i++) { d = order[i]; if (n[d] > 1) printf "  %s claimed by %d profiles:%s\n", d, n[d], seen[d] } }
 ')"

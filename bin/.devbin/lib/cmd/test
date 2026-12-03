@@ -13,22 +13,19 @@ set -euo pipefail
 
 # shellcheck source=lib/gatecmd
 . "${DEVBIN_LIB:?run me through bin/devbin}/gatecmd"
+# shellcheck source=lib/batsuite
+. "$DEVBIN_LIB/batsuite"
 
-# builtin_test_shell [args...] -- the shell option (issue 0339). Handed
-# nothing, which is what `all` hands it, it runs the project's tests/ in two
-# lanes through the core's lanes runner, lib/bats-lanes: the tests not tagged
-# serial N at a time under bats --jobs where GNU parallel is installed, then
-# the serial ones one at a time, and the runner's first line says which it did
-# and why. The runner reads a relative directory from wherever it is called, so
-# it is handed tests/'s absolute path. Handed paths or bats flags, this is a
-# targeted run, and bats gets them after tests/, as the catalogue's line
-# `bats tests` gave them before.
+# builtin_test_shell [args...] -- the shell option (issue 0339): the project's
+# tests/ through bats_suite_cmd (lib/batsuite), the one command for a bats
+# suite, devbin's own `test bats` too (issue I70f93a5). Handed nothing, which is
+# what `all` hands it, the whole suite runs in two lanes; handed paths or bats
+# flags, it is a targeted run, and tests/ is added only when no argument is a
+# path.
 builtin_test_shell() {
-  if [ "$#" -eq 0 ]; then
-    "$DEVBIN_LIB/bats-lanes" "$PROJECT_ROOT/tests"
-  else
-    bats tests "$@"
-  fi
+  local -a cmd
+  bats_suite_cmd cmd tests "$@"
+  "${cmd[@]}"
 }
 
 run_builtin_gate test "$@"

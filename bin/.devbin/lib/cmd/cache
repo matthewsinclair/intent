@@ -162,18 +162,17 @@ is_cache_key() {
   [[ "$1" =~ ^[0-9a-f]{64}$ ]]
 }
 
-# cache_root -- the registry's root (cache_root_resolved, lib/helpers). Refuses,
-# naming the root and why, when there is none or it cannot be used
-# (cache_root_problem).
+# cache_root -- the registry's root (cache_place, lib/helpers). Refuses, naming
+# the root and why, when there is none or it cannot be used.
 cache_root() {
-  local line root how why
-  line="$(cache_root_resolved)" || refuse "no cache root: $line"
-  root="${line%%$'\t'*}"
-  how="${line#*$'\t'}"
-  if why="$(cache_root_problem "$root")"; then
-    refuse "the cache root $root $why ($how), so the registry cannot be used here"
-  fi
-  printf '%s\n' "$root"
+  local tag root how why
+  # shellcheck disable=SC2119  # no name: the root alone is asked
+  IFS=$'\t' read -r tag root how why <<<"$(cache_place)"
+  case "$tag" in
+    ok) printf '%s\n' "$root" ;;
+    none) refuse "no cache root: $root" ;;
+    *) refuse "the cache root $root $why ($how), so the registry cannot be used here" ;;
+  esac
 }
 
 # cache_project -- what every verb does first: read and validate the config,
@@ -181,14 +180,13 @@ cache_root() {
 # that is this project's, so it must be one directory name. The dispatcher
 # already refuses a declared name it cannot make its root variable of, so an
 # empty one is what reaches here; the rest is held too, since gc removes under
-# the directory this names.
+# the directory this names. The rule is cache_name_problem's (lib/helpers).
 cache_project() {
-  cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null || refuse "cannot read the config at $DEVBIN_DIR/config.yaml (above)"
-  cfg_validate || refuse "$DEVBIN_DIR/config.yaml does not validate (above)"
+  local why
+  cfg_load_project cache || exit 7
+  cfg_validate || refuse "$(config_shown) does not validate (above)"
   CS_PROJECT="$(cfg_get project.name)"
-  case "$CS_PROJECT" in
-    '' | . | .. | */*) refuse "project.name '$CS_PROJECT' is not one directory name, so the registry has no place for this project" ;;
-  esac
+  if why="$(cache_name_problem "$CS_PROJECT")"; then refuse "$why"; fi
 }
 
 # cache_artefact_name <name> -- refuse <name> unless it has the form of an
@@ -230,7 +228,7 @@ cache_settings() {
 # it is the sha256 of, one a line. Refuses when any line, or the sha256 of them,
 # cannot be had, so no caller is handed a key that is not one.
 cache_key() {
-  local art="$1" commit="$2" head="$3" p oid lines="" inputs dirty tool word arch key
+  local art="$1" commit="$2" head="$3" p oid lines="" inputs dirty tool word arch key held
   local -a paths=()
   inputs="$(cfg_build_input_paths "$art")"
   [ -n "$inputs" ] || refuse "build.artefacts.$art reads no input path: declare build.inputs or its own inputs"
@@ -241,13 +239,16 @@ cache_key() {
     refuse "the commit ${commit:0:12} cannot be read in this repository (git's own words above, where it had any), so no input can be read at it"
   while IFS= read -r p; do
     [ -n "$p" ] || continue
-    oid="$(git_readonly -C "$PROJECT_ROOT" rev-parse -q --verify "$commit:$p")" ||
-      refuse "the commit ${commit:0:12} holds no input path '$p' (git's own words above, where it had any)"
-    lines+="$p"$'\t'"$oid"$'\n'
     paths+=("$p")
   done <<<"$inputs"
+  held="$(paths_at_commit "$PROJECT_ROOT" "$commit" "${paths[@]}")"
+  while IFS=$'\t' read -r p oid; do
+    [ -n "$oid" ] ||
+      refuse "the commit ${commit:0:12} holds no input path '$p' (git's own words above, where it had any)"
+    lines+="$p"$'\t'"$oid"$'\n'
+  done <<<"$held"
   if [ "$head" = yes ]; then
-    dirty="$(git_readonly -C "$PROJECT_ROOT" status --porcelain=v1 --untracked-files=all -- "${paths[@]}" 2>/dev/null)" ||
+    dirty="$(paths_status "$PROJECT_ROOT" "${paths[@]}")" ||
       refuse "git could not say whether the input paths are clean"
     [ -z "$dirty" ] || refuse "an input path has uncommitted changes, so it is no commit's object and has no key: ${dirty%%$'\n'*}"
   fi
@@ -270,15 +271,17 @@ cache_entry() {
 
 # cache_entry_verifies <entry> <key> <name> -- true when the entry's SHA256SUMS
 # lists <name>, the artefact get will write, then manifest.yaml, as put writes
-# it, both check against it, and the manifest names <key>.
+# it, both check against it, and the manifest names <key>. Its lines are read
+# by sums_lines (lib/helpers), so a line in another form fails the entry.
 cache_entry_verifies() {
-  local line listed="" re='^[0-9a-f]{64} [ *](.+)$'
+  local sums
+  # shellcheck disable=SC2034 # sums_lines fills shas beside names; the sums are checked by sha256_run -c below
+  local -a names=() shas=() bad=()
   [ -f "$1/SHA256SUMS" ] && [ -f "$1/manifest.yaml" ] && [ -f "$1/$3" ] || return 1
-  while IFS= read -r line; do
-    [[ "$line" =~ $re ]] || return 1
-    listed+="${BASH_REMATCH[1]}"$'\n'
-  done <"$1/SHA256SUMS"
-  [ "$listed" = "$3"$'\n'"manifest.yaml"$'\n' ] || return 1
+  sums="$(cat -- "$1/SHA256SUMS")" || return 1
+  sums_lines names shas bad "$sums"
+  [ "${#bad[@]}" -eq 0 ] || return 1
+  [ "$(printf '%s\n' ${names[@]+"${names[@]}"})" = "$3"$'\n'"manifest.yaml" ] || return 1
   (cd "$1" && sha256_run -c SHA256SUMS >/dev/null 2>&1) || return 1
   grep -qxF "key: $2" "$1/manifest.yaml"
 }
@@ -481,9 +484,10 @@ cmd_rm() {
 }
 
 # cache_seal_keys -- set CS_SEALED to every key the newest release seal names,
-# one a line, from its `cache<TAB><artefact><TAB><key>` lines (the line a cut
-# writes for each artefact it used, through note_line, so it may carry the log's
-# tag before it). The newest is the one newest_run_stems names, by its time, as
+# one a line, from its `cache<TAB><artefact><TAB><key>` lines, read by lib/runlog's
+# seal_cache_keys beside note_cache_key, which a cut writes each with, one for
+# each artefact the build: block declares (issue Ie1a6b38). The newest is the
+# one newest_run_stems names, by its time, as
 # every reader of a kept run reads it. Status 1, CS_SEALED empty, when no seal
 # names a key, nothing at all at the directory the release's runs are kept in
 # among them; refuses when the newest seal cannot be read, or that directory
@@ -501,7 +505,7 @@ cache_seal_keys() {
   fi
   stem="$(newest_run_stems "$dir" RELEASE 1)"
   [ -n "$stem" ] || return 1
-  named="$(awk -F '\t' 'NF >= 3 && $(NF - 2) ~ /cache$/ { print $NF }' "$stem.out")" ||
+  named="$(seal_cache_keys "$stem.out")" ||
     refuse "the newest release seal $stem.out cannot be read (above), so gc cannot say which keys it keeps, and removes nothing"
   while IFS= read -r k; do
     if is_cache_key "$k"; then CS_SEALED+="$k"$'\n'; fi
@@ -530,7 +534,7 @@ cache_keys_newest_first() {
 }
 
 cmd_gc() {
-  local keep="$1" root a an e i t size freed=0
+  local keep="$1" root a an e i t size state err freed=0
   cache_project
   root="$(cache_root)"
   # Every directory gc reads is listable before anything is removed
@@ -554,8 +558,8 @@ cmd_gc() {
       if [ -n "$CS_SEALED" ] && grep -qxF "$e" <<<"$CS_SEALED"; then
         continue
       fi
-      size="$(du -sk "$a$e")" || refuse "the size of the entry $a$e could not be read (above)"
-      size="${size%%[!0-9]*}"
+      IFS=$'\t' read -r state size err <<<"$(dir_kib "$a$e")"
+      [ "$state" = whole ] || refuse "the size of the entry $a$e could not be read: $err"
       rm -rf -- "$a$e" || refuse "the entry $a$e could not be removed (above)"
       freed=$((freed + size * 1024))
       printf 'removed %s %s\n' "$an" "$e"

@@ -10,6 +10,8 @@ set -euo pipefail
 
 # shellcheck source=lib/gatecmd
 . "${DEVBIN_LIB:?run me through bin/devbin}/gatecmd"
+# shellcheck source=lib/critic
+. "$DEVBIN_LIB/critic"
 
 # builtin_check_critic -- run the Intent critic for every declared language that
 # actually has a headless critic.
@@ -151,8 +153,14 @@ $lang
     fi
   fi
 
+  # ARMED BEFORE PASSED, for each language (lib/critic, issue I5a59d09): a
+  # language whose rules armed nothing has abstained, and fails the gate.
   for lang in $langs; do
     printf '    %s\n' "$lang"
+    if ! critic_require_armed "$lang" "$@"; then
+      rc=1
+      continue
+    fi
     intent critic "$lang" "$@" || rc=1
   done
   return "$rc"
@@ -329,7 +337,7 @@ builtin_check_format() {
 _check_format_swift() {
   local n
   command -v swift-format >/dev/null 2>&1 ||
-    die "swift-format not found, so Swift formatting cannot be verified (brew install swift-format; on Linux it ships with the Swift toolchain, swift.org/install)
+    die "swift-format not found, so Swift formatting cannot be verified ($_DEVBIN_SWIFT_FORMAT_HINT)
        'fmt swift' skips a missing formatter because it claims no verdict; a gate cannot."
 
   # READ WHOLE, WITH ITS STATUS, AND A PARTIAL LIST FAILS THE GATE (issue
@@ -343,11 +351,10 @@ _check_format_swift() {
   # an entry that vanished between listing and reading failed the walk: `check
   # format` went red in 2 of 20 runs with a writer in .build/ (measured).
   # -ignore_readdir_race covers the rest of the tree, as it does in clean. The
-  # file set is the same, and fmt's twin below keeps it.
-  local -a files=()
-  if ! find_list files . -ignore_readdir_race \
-    \( -type d \( -name build -o -name .build -o -name Carthage \) \) -prune -o \
-    -name '*.swift' -print0; then
+  # file set is swift_corpus_args', fmt swift's too.
+  local -a files=() corpus
+  swift_corpus_args corpus
+  if ! find_list files "${corpus[@]}"; then
     die "check format swift: could not list every Swift file (the error above names it) -- a gate over part of them is not a pass"
   fi
 
@@ -591,7 +598,8 @@ _autotests_targets() {
 builtin_check_autotests() {
   local rc=0 crates=0 breaches=0 manifest dir n rel walk walkrc=0
   local -a targets=()
-  local pruned="target .git .worktrees deps node_modules"
+  local pruned
+  local -a own=(target .worktrees) prune=()
   [ $# -eq 0 ] ||
     die "check autotests takes no arguments (got: $*)
        It reads every crate in the project, whole-project."
@@ -612,9 +620,13 @@ builtin_check_autotests() {
   # COMPLIANT PROJECT. So find's status is checked rather than discarded: this
   # is the one failure this gate could have that would look like success, and
   # `2>/dev/null` on the walk is what would have hidden it.
-  walk="$(find_walk "$PROJECT_ROOT" \
-    \( -name target -o -name .git -o -name .worktrees -o -name deps -o -name node_modules \) -prune -o \
-    -name Cargo.toml -type f -print)" || walkrc=$?
+  #
+  # The walk is cargo_walk, with every cargo walk's prunes (lib/helpers'
+  # _DEVBIN_CARGO_PRUNES), and target/ and .worktrees/ for the reasons above
+  # (issue Icd9f502). The frame printed is built from the same two lists.
+  pruned="${own[*]} $_DEVBIN_CARGO_PRUNES"
+  prune_clause prune "${own[@]}"
+  walk="$(cargo_walk "${prune[@]}" -name Cargo.toml -type f -print)" || walkrc=$?
   [ "$walkrc" -eq 0 ] ||
     die "check autotests: the crate walk FAILED (exit $walkrc; the error above names it).
        Refusing to report a verdict: a walk that errored finds no crates, and
@@ -641,8 +653,7 @@ EOF
     dir="$(dirname "$manifest")"
     [ -d "$dir/tests" ] || continue
     crates=$((crates + 1))
-    rel="${dir#"$PROJECT_ROOT"/}"
-    [ "$rel" = "$dir" ] && rel="."
+    rel="$(path_shown "$dir")"
     # `autotests` is a bare TOML key, so whitespace around the `=` is the only
     # variation there is to allow for.
     if grep -Eq '^[[:space:]]*autotests[[:space:]]*=[[:space:]]*false' "$manifest"; then
@@ -754,7 +765,7 @@ builtin_check_targetdir() {
   local cloud="a cargo config at or above ${TMPDIR:-/tmp} may apply too"
   local -a froms=()
   local -A asked_from=()
-  local -a crates=() trees=() roots=() cfgs=() forks=() holes=()
+  local -a crates=() trees=() roots=() cfgs=() forks=() holes=() cfgnames=()
   [ $# -eq 0 ] ||
     die "check targetdir takes no arguments (got: $*)
        It reads the environment and the cargo config, whole-project."
@@ -825,12 +836,14 @@ builtin_check_targetdir() {
   # (cargo_home_build_dir), is reported, not failed, since it is not this
   # project's to fix; and one neither accounts for, from a config nearer the
   # crate, fails with its cause unknown to this check rather than guessed.
-  # Trees are compared as they are placed (cargo_place), since cargo does not
+  # Trees are compared as they are placed (path_place), since cargo does not
   # tidy a `..`. The machine's config is the file cargo reads in CARGO_HOME
-  # (cargo_config_file).
+  # (cargo_config_file). Where there is none, each line names the last of
+  # cargo_config_names, the name cargo's docs give.
   cargo_project_tree pcfg pval ptree
+  cargo_config_names cfgnames
   home_cfg="$(cargo_config_file "$(cargo_home_dir)")"
-  [ -n "$home_cfg" ] || home_cfg="$(cargo_home_dir)/config.toml (none there)"
+  [ -n "$home_cfg" ] || home_cfg="$(cargo_home_dir)/${cfgnames[-1]} (none there)"
   st=0
   cargo_build_dirs crates trees roots cfgs holes || st=$?
   case "$st" in
@@ -846,8 +859,8 @@ builtin_check_targetdir() {
     crate="${crates[i]#"$PROJECT_ROOT"}"
     crate="${crate#/}"
     crate="${crate:-.}"
-    cargo_place "${trees[i]}" tree || tree="${trees[i]}"
-    cargo_place "${roots[i]}/target" root || root="${roots[i]}/target"
+    path_place "${trees[i]}" tree || tree="${trees[i]}"
+    path_place "${roots[i]}/target" root || root="${roots[i]}/target"
     seen=1
     forks[i]=0
     if [ "$tree" = "$root" ]; then
@@ -861,7 +874,7 @@ builtin_check_targetdir() {
         project)
           reach=""
           [ "$shared" = 1 ] || ! cargo_tree_same "$tree" "$want" || reach=" With no Cargo.toml beside it, $want is no tree clean removes."
-          warn "${pcfg#"$PROJECT_ROOT"/} sets build.target-dir = $pval, and cargo builds $crate into $tree -- this forks the cache for every session in this project, not just yours.$reach"
+          warn "$(path_shown "$pcfg") sets build.target-dir = $pval, and cargo builds $crate into $tree -- this forks the cache for every session in this project, not just yours.$reach"
           rc=1
           ;;
         machine)
@@ -1002,7 +1015,7 @@ builtin_check_targetdir() {
   # asked and named no crate.
   if [ "$asked" = 1 ] && [ "${#trees[@]}" -eq 0 ] && [ -n "$pval" ]; then
     seen=1
-    printf '    config   %s sets build.target-dir = %s, and no crate here builds with it -- not failed\n' "${pcfg#"$PROJECT_ROOT"/}" "$pval"
+    printf '    config   %s sets build.target-dir = %s, and no crate here builds with it -- not failed\n' "$(path_shown "$pcfg")" "$pval"
   fi
   # THE MACHINE'S CONFIG IS REPORTED AS CARGO READS IT (issue 0164), over a
   # hole too, since it is never in play there, as of the crates the walk
@@ -1034,13 +1047,13 @@ builtin_check_targetdir() {
   # there is none: it named that one whatever it read (issue 0176).
   if [ "$seen" = 0 ]; then
     pcfg="$(cargo_config_file "$PROJECT_ROOT/.cargo")"
-    pcfg="${pcfg#"$PROJECT_ROOT"/}"
+    pcfg="$(path_shown "$pcfg")"
     if [ "$shared" = 1 ]; then
       printf '    no target-dir override in the environment, %s or %s -- cargo builds into the shared tree\n' \
-        "${pcfg:-.cargo/config.toml}" "$home_cfg"
+        "${pcfg:-.cargo/${cfgnames[-1]}}" "$home_cfg"
     else
       printf '    no target-dir override in the environment, %s or %s -- cargo builds each crate into its own workspace target\n' \
-        "${pcfg:-.cargo/config.toml}" "$home_cfg"
+        "${pcfg:-.cargo/${cfgnames[-1]}}" "$home_cfg"
     fi
   fi
   return "$rc"

@@ -32,7 +32,21 @@ name="${DEVBIN_NAME:?}"
 # code, which is the line config must never cross.
 history_var="$(upper_snake "$name")_REPL_HISTORY"
 history="${!history_var:-}"
-[ -n "$history" ] || history="$HOME/.${name}_repl_history"
+# With no override, the history goes under the home directory that home_dir
+# finds. HOME empty, relative or / finds none: a history file there would land
+# at / or under the project. The REPL then starts as it does with no rlwrap,
+# with no history and a warning that names the variable to set, because a lost
+# history is an inconvenience and a REPL that does not start is an outage
+# (issue I5fcd4a2).
+if [ -z "$history" ]; then
+  if home_dir home; then
+    history="$home/.${name}_repl_history"
+  else
+    warn "no home directory (HOME is empty, relative or /), so the REPL keeps no history: set $history_var to keep one"
+    exec mix "${DEVBIN_CLI_TASK:?}" repl "$@"
+    die "could not run mix"
+  fi
+fi
 
 # rlwrap_exec skips -f until the word list exists, so naming a file that has not
 # been generated yet is harmless rather than fatal.

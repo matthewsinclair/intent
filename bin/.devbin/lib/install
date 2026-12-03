@@ -7,8 +7,9 @@
 # on a project that is not necessarily the one whose config is loaded, so a
 # function here reads no config for the tree it is handed. Everything it needs
 # about a tree is passed in or read off that tree. The one `cfg_get` here,
-# `install_prefix_configured`, reads devbin's OWN config, which its caller has
-# loaded, for the publish prefix -- never a target's.
+# `install_prefix_configured`, reads the config its caller has loaded, for the
+# publish prefix: devbin's own in devbin's checkout, or a tool project's for
+# its tool's opt prefix. It never reads a vendoring target's.
 #
 # THE SEAM, which is the whole vendoring design in one sentence: everything under
 # `bin/.devbin/lib/` plus `bin/devbin` is DEVBIN's and is replaced wholesale;
@@ -47,9 +48,11 @@ _DEVBIN_INSTALL_LOADED=1
 # `is_devbin_source`, `vendored_paths`, `copy_vendored`, `manifest_write` and
 # `upgrade --from` all apply UNCHANGED. What makes it an install rather than a
 # project is the ABSENCE of the project half -- no config.yaml, no cmd/, no
-# help/ -- and `bin/devbin` refuses to run without a config.yaml, so "an install
-# is never a cwd" is delivered by construction rather than by a check anyone can
-# disable.
+# help/, no howto/. In such a tree `bin/devbin` runs only install, shell-init,
+# use, the version forms, help and `devbin bash`, and refuses every other verb
+# with exit 5, so
+# "an install is never a cwd" is delivered by construction rather than by a
+# check anyone can disable.
 
 
 # manifest_source_token <srcroot> -- what a manifest records as its source: the
@@ -154,11 +157,12 @@ install_prefix_configured() {
   return 0
 }
 
-# die_install_prefix_unset [flag] -- the ONE refusal for a prefix that is not
-# configured. Never returns.
+# die_install_prefix_unset [flag] [tool] -- the ONE refusal for a prefix that
+# is not configured, for devbin's own install or, with [tool], for a project's
+# tool. Never returns.
 #
-# ONE MESSAGE FOR EVERY CALLER. `install` publishes to the prefix, `upgrade`
-# replaces what is there, and a tool that distributes FROM it reads it too --
+# ONE MESSAGE FOR EVERY CALLER. `install` publishes to the prefix, `install
+# --force` replaces what is there, and `use opt` points its link at it --
 # verbs reading the same key out of the same file and failing for the same
 # reason. A spelling of the fix-it instruction per caller is that many things to
 # keep in step, and the one that drifts is the one nobody was reading
@@ -173,8 +177,13 @@ install_prefix_configured() {
 # The flag is a PARAMETER because `--prefix` belongs to install and upgrade, and
 # another caller may have no such option. Naming a flag that does not exist is
 # worse than naming none.
+#
+# The tool is a PARAMETER too (issue I560f6d5): a tool's publish and its `use
+# opt` read the same key from the project's own config, and each wrote its own
+# refusal because this one named devbin's. With [tool] the message names the
+# tool and the project's config.
 die_install_prefix_unset() {
-  local flag="${1:-}" extra=""
+  local flag="${1:-}" tool="${2:-}" extra="" whose="" where="devbin's own" what=devbin
   # An `if`, not `[ -n "$flag" ] && extra=...`: that AND-list is the final
   # command of its own statement, so an empty flag would return 1 and take the
   # whole handler down under `set -e` before the message was ever composed.
@@ -182,18 +191,24 @@ die_install_prefix_unset() {
     extra="
        or pass $flag for a single run"
   fi
-  die "no install prefix is configured, and there is no default
-       set install.prefix in devbin's own bin/.devbin/config.yaml:
+  if [ -n "$tool" ]; then
+    whose=" for $tool"
+    where="this project's"
+    what="$tool"
+  fi
+  die "no install prefix is configured$whose, and there is no default
+       set install.prefix in $where bin/.devbin/config.yaml:
 
          install:
-           prefix: ~/where/devbin/should/live$extra"
+           prefix: ~/where/$what/should/live$extra"
 }
 
 # publish_gate <srcroot> -- the dirty gate: refuse, by die, to publish an
 # install from <srcroot> unless git says devbin's half, the runtime set the
 # install ships, is exactly its commit (tree_dirty_paths).
-# install and upgrade both publish through it, so their refusals cannot drift
-# apart; each had a copy of the whole gate until issue 0185.
+# A new publish and install --force's replace (publish_replace) both pass
+# through it, so their refusals cannot drift apart; each had a copy of the
+# whole gate until issue 0185.
 #
 # A TREE GIT CANNOT SAY ANYTHING OF IS NAMED FOR WHAT IT IS (issue 0185): no
 # repository there, or one git cannot read, asked of git_repo_absent, with
@@ -252,7 +267,7 @@ tree_dirty_paths() {
       [ -n "$p" ] && scope+=("$p")
     done <<<"$scope_lines"
   fi
-  out="$(git_readonly -C "$root" status --porcelain -- ${scope[@]+"${scope[@]}"} 2>/dev/null)" || return 2
+  out="$(paths_status "$root" ${scope[@]+"${scope[@]}"})" || return 2
   state="$(seam_state_of "$root")"
   if [ "$state" != committed ]; then
     out="${out:+$out
@@ -262,10 +277,21 @@ tree_dirty_paths() {
   return 0
 }
 
-# publish_install <srcroot> <dstroot> <version> -- write an install tree.
+# publish_install <srcroot> <dstroot> <version> [<managed>] [<kind>] -- write
+# devbin's runtime into an install tree, or with <kind> `project` into a
+# project's bin/.devbin/, as install --into vendors it.
 #
-# ONE COPY, called by BOTH `install` (publishing a new one) and `upgrade`
-# (replacing an existing one). Those two differ only in their PRECONDITION --
+# ONE WRITER FOR BOTH (issue Ia20e856). install's VENDOR mode copied with a
+# loop of its own, on the ground that it writes a project half an install
+# never gets; but that half is written after the copy, so the two loops
+# differed in two facts only, which <kind> carries: what a re-run may remove,
+# and the manifest's kind. A project offers for removal only what its previous
+# manifest recorded, read before anything is written: a file no manifest ever
+# listed may be the project's own (issue 0129).
+#
+# ONE COPY, called by BOTH `install` (publishing a new one) and
+# `publish_replace` (`install --force`, replacing an existing one). Those two
+# differ only in their PRECONDITION --
 # must not exist / must exist -- and never in what they write, so a second copy
 # of the write would be two answers to one question waiting to disagree
 # (IN-AG-HIGHLANDER-001).
@@ -302,17 +328,33 @@ tree_dirty_paths() {
 # publish_copied and publish_removed below): a function that both writes files
 # and formats a report is two jobs (IN-AG-THIN-COORD-001).
 publish_install() {
-  local srcroot="$1" dstroot="$2" version="$3" managed="${4:-}" rel src count=0 paths have removed
-  paths="$(vendored_paths "$srcroot")" || return 1
+  local srcroot="$1" dstroot="$2" version="$3" managed="${4:-}" kind="${5:-install}" rel src count=0 paths have="" removed left
+  # What a refusal below leaves, in each kind's words: a project's install
+  # wrote nothing yet, and an install tree is left as it was.
+  if [ "$kind" = project ]; then
+    left="nothing was installed into $dstroot"
+  else
+    left="the install at $dstroot is left as it was"
+  fi
+  # Every caller runs this in a command substitution, so a die ends that
+  # alone, as a return 1 would.
+  paths="$(vendored_paths "$srcroot")" ||
+    die "cannot list what devbin ships from $srcroot (the error above names it), so $left"
   if ! source_readable "$srcroot" "$paths"; then
-    warn "cannot read the file(s) named above in $srcroot, so the install at $dstroot is left as it was"
+    warn "cannot read the file(s) named above in $srcroot, so $left"
     return 1
   fi
   # And the manifest it will rewrite, for the same reason: manifest_write
   # refuses one it cannot read, and that comes after the copies.
   if ! manifest_readable "$dstroot"; then
-    warn "cannot read the manifest at $dstroot (named above), so the install there is left as it was"
+    warn "cannot read the manifest at $(manifest_path "$dstroot") (named above), so $left"
     return 1
+  fi
+  # A project's candidates are what its previous manifest recorded, read
+  # BEFORE anything below rewrites it. Absent on a first install, which has
+  # nothing to retire.
+  if [ "$kind" = project ] && [ -f "$(manifest_path "$dstroot")" ]; then
+    have="$(manifest_entries "$dstroot" | cut -f2)" || return 1
   fi
   while IFS= read -r rel; do
     [ -n "$rel" ] || continue
@@ -321,12 +363,20 @@ publish_install() {
     count=$((count + 1))
   done <<<"$paths"
   printf 'copied\t%s\n' "$count"
-  have="$(vendored_dir_files "$dstroot")" || return 1
+  # An install's candidates are every file on disk under its lib/: it has no
+  # author, so nothing there can be anyone else's (issue 0123).
+  if [ "$kind" = install ]; then
+    have="$(vendored_dir_files "$dstroot")" || return 1
+  fi
   removed="$(remove_unshipped "$dstroot" "$paths" "$have")" || return 1
   while IFS= read -r rel; do
     [ -z "$rel" ] || printf 'removed\t%s\n' "$rel"
   done <<<"$removed"
-  manifest_write "$dstroot" "$srcroot" "$version" "" install "$managed" || return 1
+  if [ "$kind" = install ]; then
+    manifest_write "$dstroot" "$srcroot" "$version" "" install "$managed" || return 1
+  else
+    manifest_write "$dstroot" "$srcroot" "$version" || return 1
+  fi
   return 0
 }
 
@@ -338,13 +388,15 @@ publish_install() {
 # A KEG IS HOMEBREW'S TO REPLACE. brew writes one whole at each version and
 # deletes the last, so bytes devbin wrote into one would be lost at the next
 # upgrade, and until then would sit under a version brew believes it installed.
-# So install and upgrade refuse to write into it, and name the verb that owns
-# it, as another tool's --managed-by brew does for its own keg.
+# So install refuses to write into it, and names the verb that owns it, as
+# another tool's --managed-by brew does for its own keg. upgrade never reaches
+# a keg: the dispatcher refuses every project verb in an install tree.
 #
 # IT DECIDES ONLY ON A MARK IT CAN READ. A manifest that is there and cannot be
 # read is not passed over as "not Homebrew's": every writer this guards refuses
 # one before it writes, in its own words -- publish (lib/install's
-# publish_install), publish-upgrade and install --into (issue 0144) -- so the
+# publish_install), publish_replace (install --force) and install --into (issue
+# 0144) -- so the
 # refusal is theirs, once, and localinstall.bats holds a keg unchanged under it.
 # So the guard fails closed through the writers rather than in this check.
 #
@@ -356,56 +408,53 @@ publish_install() {
 # manifest until that publish writes one, and `brew reinstall` builds the new
 # keg at the place its opt link leads to.
 install_managed_refusal() {
-  if [ "$(manifest_field "$1" managed_by 2>/dev/null || true)" != brew ]; then
-    if [ "${2:-}" = brew ] || ! _devbin_unmanifested_keg "$1"; then
-      return 0
-    fi
-  fi
-  warn "$1 is the devbin Homebrew installed, and Homebrew replaces it whole at each version, so devbin will not write into it"
-  warn "  to update it:  brew upgrade devbin"
-  return 1
+  tool_managed_refusal "$1" "$DEVBIN_SELF" "$DEVBIN_MANIFEST_REL" "${2:-}"
 }
 
-# remove_unshipped <dstroot> <shipped> <candidates> -- remove each candidate
-# file that <shipped> does not name, and each directory that leaves empty;
-# print every path removed, one per line. Paths are project-relative.
+# remove_unshipped <dstroot> <shipped> <candidates> [<scope>] -- remove each
+# candidate file that <shipped> does not name, and each directory that leaves
+# empty; print every path removed, one per line. Paths are relative to
+# <dstroot>.
 #
-# ONE REMOVAL FOR ITS CALLERS, which differ only in their CANDIDATES (issues 0123
-# and 0129). Publish offers every file on disk under an install's lib/, since
-# an install has no author. `install --force` into a project offers only what
-# the previous manifest recorded: a file no manifest ever listed may be the
-# project's own, which doctor names as unowned and nothing deletes.
+# ONE REMOVAL FOR ITS CALLERS, which differ only in their CANDIDATES and their
+# SCOPE (issues 0123, 0129 and Iac42b66). Publish offers every file on disk
+# under an install's lib/, since an install has no author. `install --force`
+# into a project offers only what the previous manifest recorded: a file no
+# manifest ever listed may be the project's own, which doctor names as unowned
+# and nothing deletes. A tool's publish (lib/tool) offers what its old manifest
+# listed.
 #
-# ONLY bin/.devbin/lib/ IS EVER TOUCHED. A candidate anywhere else, or one
-# carrying `..`, is skipped rather than trusted: the candidate list is read
-# from disk or from a manifest, and neither may point a removal at the
-# project's own half.
+# ONLY <scope> IS EVER TOUCHED: bin/.devbin/lib/ by default, and for a tool's
+# tree, which is the tool's own whole, an empty <scope> takes all of
+# <dstroot>. A candidate outside it, an absolute one, or one carrying `..`, is
+# skipped rather than trusted: the candidate list is read from disk or from a
+# manifest, and neither may point a removal at the project's own half.
 #
-# A directory goes only when a removal here emptied it. Nothing ships a
-# directory, so one that held only retired files is left over by definition,
-# while an empty directory that was already there is not this function's.
+# A directory goes only when a removal here emptied it, and <scope> itself
+# never does. Nothing ships a directory, so one that held only retired files is
+# left over by definition, while an empty directory that was already there is
+# not this function's.
 #
 # AND A CANDIDATE THAT IS A SHIPPED FILE UNDER ANOTHER CASE IS KEPT, renamed to
 # the shipped spelling (keep_case_twin): on a case-insensitive disk it is the
 # file just shipped, and removing it emptied the install or the project of it.
 remove_unshipped() {
-  local dstroot="$1" shipped="$2" candidates="$3" rel dir
+  local dstroot="$1" shipped="$2" candidates="$3" rm_scope="${4-$DEVBIN_LIB_REL}" rel dir
   while IFS= read -r rel; do
     [ -n "$rel" ] || continue
-    case "$rel" in
-      */../* | */..) continue ;;
-      bin/.devbin/lib/?*) ;;
-      *) continue ;;
-    esac
+    case "/$rel/" in */../* | //*) continue ;; esac
+    if [ -n "$rm_scope" ]; then
+      case "$rel" in "$rm_scope"/?*) ;; *) continue ;; esac
+    fi
     list_contains "$shipped" "$rel" && continue
-    [ -f "$dstroot/$rel" ] || continue
+    [ -f "$dstroot/$rel" ] || [ -L "$dstroot/$rel" ] || continue
     keep_case_twin "$shipped" "$dstroot" "$rel" && continue
     rm -f -- "$dstroot/$rel" || return 1
     printf '%s\n' "$rel"
     dir="${rel%/*}"
-    while [ "$dir" != bin/.devbin/lib ] && [ -d "$dstroot/$dir" ] && [ -z "$(ls -A -- "$dstroot/$dir")" ]; do
+    while [ "$dir" != "$rel" ] && [ "$dir" != "$rm_scope" ] && [ -d "$dstroot/$dir" ] && [ -z "$(ls -A -- "$dstroot/$dir")" ]; do
       rmdir -- "$dstroot/$dir" || return 1
-      dir="${dir%/*}"
+      case "$dir" in */*) dir="${dir%/*}" ;; *) break ;; esac
     done
   done <<<"$candidates"
   return 0
@@ -416,6 +465,16 @@ remove_unshipped() {
 # file removed, one per line.
 publish_copied() { awk -F'\t' '$1 == "copied" { print $2 }' <<<"$1"; }
 publish_removed() { awk -F'\t' '$1 == "removed" { print $2 }' <<<"$1"; }
+
+# publish_removed_said <record> -- the line install prints for each file the
+# record says was removed: THE ONE WORDING of it, for a publish, its replace
+# and a project's install (issue Ia20e856).
+publish_removed_said() {
+  local rel
+  while IFS= read -r rel; do
+    [ -z "$rel" ] || printf '  removed    %s (devbin no longer ships it)\n' "$rel"
+  done <<<"$(publish_removed "$1")"
+}
 
 # publish_replace <srcroot> <dstroot> -- replace the opt install at <dstroot>
 # with this checkout's runtime: `install --force` in devbin's own tree, the one
@@ -494,9 +553,7 @@ publish_replace() {
   printf '  replaced   %d files (bin/devbin, bin/.devbin/lib/)\n' "$(publish_copied "$record")"
   # What the source stopped shipping leaves the install here, or every project
   # vendoring from it would keep receiving it as devbin's (issue 0123).
-  while IFS= read -r rel; do
-    [ -z "$rel" ] || printf '  removed    %s (devbin no longer ships it)\n' "$rel"
-  done <<<"$(publish_removed "$record")"
+  publish_removed_said "$record"
   printf '  recorded   %s\n' "$(manifest_field "$dstroot" source_commit 2>/dev/null || printf 'unrecorded')"
   return 0
 }
@@ -520,7 +577,7 @@ _vendored_find() {
   files="$(find_walk "$lib" -type f -print)" || return 1
   [ -n "$files" ] || return 0
   printf '%s\n' "$files" | LC_ALL=C sort | while IFS= read -r f; do
-    printf 'bin/.devbin/lib/%s\n' "${f#"$lib"/}"
+    printf '%s/%s\n' "$DEVBIN_LIB_REL" "${f#"$lib"/}"
   done
   return 0
 }
@@ -549,7 +606,7 @@ vendored_paths() {
 # The same find as vendored_paths', through the same helper, so an install
 # whose lib/ cannot be read fails here rather than reading as a smaller one.
 vendored_dir_files() {
-  local lib="$1/bin/.devbin/lib"
+  local lib="$1/$DEVBIN_LIB_REL"
   [ -d "$lib" ] || return 0
   _vendored_find "$lib"
 }
@@ -566,9 +623,9 @@ vendor_source_path() {
       printf '%s\n' "$srcroot/bin/devbin"
       return 0
       ;;
-    bin/.devbin/lib/*)
+    "$DEVBIN_LIB_REL"/*)
       lib="$(devbin_lib_dir "$srcroot")" || return 1
-      printf '%s\n' "$lib/${rel#bin/.devbin/lib/}"
+      printf '%s\n' "$lib/${rel#"$DEVBIN_LIB_REL"/}"
       return 0
       ;;
   esac
@@ -833,123 +890,13 @@ cr_files() {
 # lets `devbin upgrade` be typed with no arguments from inside the installed
 # project.
 
-# The manifest readers live in lib/helpers -- see the note there. lib/install
-# remains their only heavy caller; the dispatcher needs only header lines.
+# The manifest's header readers live in lib/helpers (see the note there), and
+# its body readers are below. The dispatcher reads header lines, and sources
+# this file only to ask manifest_readable in a tree with no config.
 
-# seam_git_verdict <status-porcelain> <ls-files-v> -- the state those two outputs
-# describe: committed, DIRTY, not watched or not tracked. Pure, so every line
-# shape is tested on strings rather than on a repository built to produce it.
-#
-# THE ORDER IS THE STRONGEST THING GIT CAN SAY FIRST. A changed, added, deleted
-# or untracked path is a fact about the bytes: DIRTY. A path marked
-# assume-unchanged (a lowercase tag) or skip-worktree (`S`) is one git was told
-# not to read, so its silence certifies nothing: not watched. An ignored path
-# (`!!`) is runtime bytes a clone does not get: not tracked. Only when none of
-# these appears is it committed. DIRTY was once checked LAST, so one ignored
-# `.DS_Store` beside a real edit hid the edit.
-#
-# EVERY LINE IS READ, NOT ONLY THE FIRST. A test built with one offending file
-# puts it first by construction; the arms carry it on a later line as well.
-seam_git_verdict() {
-  local status="$1" tags="$2" line dirty="" ignored="" blind=""
-  while IFS= read -r line; do
-    case "$line" in
-      '') ;;
-      '!! '*) ignored=yes ;;
-      *) dirty=yes ;;
-    esac
-  done <<LINES
-$status
-LINES
-  while IFS= read -r line; do
-    case "$line" in
-      [a-z]' '* | 'S '*) blind=yes ;;
-    esac
-  done <<LINES
-$tags
-LINES
-  if [ -n "$dirty" ]; then
-    printf 'DIRTY\n'
-  elif [ -n "$blind" ]; then
-    printf 'not watched\n'
-  elif [ -n "$ignored" ]; then
-    printf 'not tracked\n'
-  else
-    printf 'committed\n'
-  fi
-}
-
-# seam_git_state <repo> [--may-be-gone <path>]... <path>... -- is devbin's half,
-# at these paths (absolute, or relative to <repo>), committed in <repo>? One of
-# committed, DIRTY, not watched, not tracked, UNREADABLE.
-#
-# THE ONE ANSWER TO THAT QUESTION (issue 0056). `install` stamps a vendor's
-# provenance with it (source_commit_of), and a caller that reports on many trees
-# reads each one with it. They were two implementations, and they already
-# disagreed: the report had been hardened and the stamp had not, so `install`
-# could record a clean sha over bytes the report called DIRTY.
-#
-# AN EMPTY `git status` MEANS COMMITTED ONLY WHEN GIT WAS LOOKING, so:
-#   - untracked files are listed whatever the repository says
-#     (`--untracked-files=all`), and ignored ones too (`--ignored=matching`);
-#   - a submodule's own `ignore` setting is overridden (`--ignore-submodules=none`);
-#   - assume-unchanged and skip-worktree marks are read (`ls-files -v`);
-#   - a SYMLINK anywhere in the paths is not tracked, because git records the
-#     link's text and never the bytes behind it, which are what a digest reads
-#     and what runs;
-#   - a path that does not exist is UNREADABLE: the caller named the half, and a
-#     half that is not there cannot be committed;
-#   - EXCEPT ONE THE CALLER NAMES WITH --may-be-gone (issue 0154). Where something
-#     is there it is read like every other path; where nothing is, git is still
-#     asked about it, so a deletion git has not been told of is DIRTY and one it
-#     has changes nothing. An install that has lost its manifest is the case: its
-#     seam is the launcher and the lib, and a census that called the absent
-#     manifest UNREADABLE failed on a question git could answer.
-#
-# The paths are DIRECTORY pathspecs where they are directories, so a vendored
-# file deleted and not committed still shows (see vendored_scope).
-seam_git_state() {
-  local repo="$1" p links out tags
-  local -a paths=() gone=()
-  shift
-  while [ "$#" -gt 0 ]; do
-    if [ "$1" = --may-be-gone ]; then
-      [ "$#" -ge 2 ] || { printf 'UNREADABLE\n'; return 0; }
-      case "$2" in /*) p="$2" ;; *) p="$repo/$2" ;; esac
-      if [ -e "$p" ] || [ -L "$p" ]; then paths+=("$2"); else gone+=("$2"); fi
-      shift 2
-    else
-      paths+=("$1")
-      shift
-    fi
-  done
-  [ "${#paths[@]}" -gt 0 ] || { printf 'UNREADABLE\n'; return 0; }
-  for p in "${paths[@]}"; do
-    # A relative path is a pathspec from <repo>, which is where git reads it.
-    case "$p" in /*) ;; *) p="$repo/$p" ;; esac
-    if [ -L "$p" ]; then
-      printf 'not tracked\n'
-      return 0
-    fi
-    [ -e "$p" ] || { printf 'UNREADABLE\n'; return 0; }
-    if [ -d "$p" ]; then
-      # find's status is read and its text hidden (issue 0139): UNREADABLE is
-      # the seam's own answer for a cell it cannot vouch for, and says so.
-      # find-status: read -- UNREADABLE names the cell, so find's text is hidden.
-      links="$(find_walk "$p" -type l -print 2>/dev/null)" || { printf 'UNREADABLE\n'; return 0; }
-      [ -z "$links" ] || { printf 'not tracked\n'; return 0; }
-    fi
-  done
-  out="$(git_readonly -C "$repo" status --porcelain --untracked-files=all \
-    --ignored=matching --ignore-submodules=none -- "${paths[@]}" ${gone[@]+"${gone[@]}"} 2>/dev/null)" ||
-    { printf 'UNREADABLE\n'; return 0; }
-  tags="$(git_readonly -C "$repo" ls-files -v -- "${paths[@]}" ${gone[@]+"${gone[@]}"} 2>/dev/null)" ||
-    { printf 'UNREADABLE\n'; return 0; }
-  seam_git_verdict "$out" "$tags"
-}
-
-# seam_state_of <srcroot> -- seam_git_state over devbin's half of a SOURCE, as
-# vendored_scope locates it: the whole tree when the half cannot be located.
+# seam_state_of <srcroot> -- seam_git_state (lib/helpers) over devbin's half of
+# a SOURCE, as vendored_scope locates it: the whole tree when the half cannot
+# be located.
 #
 # THE ONE QUESTION BEHIND BOTH THE PUBLISH GATE AND THE STAMP (issue 0056). The
 # stamp was hardened and the gate was not, so a checkout holding an ignored
@@ -1166,14 +1113,107 @@ manifest_unvouched_said() {
   esac
 }
 
+# vendored_source_root <verb> <from> <force> -- the devbin source a project's
+# vendored runtime is read against, for upgrade and vendor alike: <from> when
+# given, or the source its manifest records. Prints the source's root, or
+# refuses on stderr and fails, at the first of four shapes (issue I0602041):
+# devbin is not installed here, its manifest cannot be read, its manifest is
+# missing or records no files (refused unless <force>), or the source is not
+# a devbin source. <verb> names the command in each remedy, and says what the
+# refusal costs: upgrade wrote nothing, and vendor cannot compare the tree.
+#
+# Both verbs wrote these four refusals out in full, and they had drifted:
+# upgrade kept a branch for devbin's own checkout that could not run, since
+# upgrade refuses that tree before it asks.
+vendored_source_root() {
+  local verb="$1" from="$2" force="$3" dstroot="${PROJECT_ROOT:?}" cost srcroot unvouched
+  case "$verb" in
+    upgrade) cost="; nothing was written" ;;
+    *) cost=", and this tree cannot be compared" ;;
+  esac
+  is_devbin_installed "$dstroot" || {
+    # The devbin source checkout runs its own lib/ in place, so there is no
+    # vendored copy, and pointing it at `install --into` would name the
+    # command install refuses.
+    if is_devbin_source "$dstroot"; then
+      warn "devbin is not installed here -- this is the devbin source checkout, which runs lib/ in place"
+      warn "  there is nothing vendored to $verb; a project installed from it runs its own $DEVBIN_INVOKE $verb"
+    else
+      warn "devbin is not installed here -- there is no vendored runtime at $dstroot/$DEVBIN_LIB_REL"
+      warn "  to install it:  <path-to-devbin>/bin/devbin install --into $dstroot"
+    fi
+    return 1
+  }
+  # A MANIFEST IT CANNOT READ IS REFUSED, FIRST (issue 0144). It read as none:
+  # every file's state was `new`, and with no --from the recorded source read
+  # as unrecorded.
+  if ! manifest_readable "$dstroot"; then
+    warn "cannot read $DEVBIN_MANIFEST_REL (named above), so what it records -- the source, and which files were edited -- is unknown$cost. Make it readable, eg chmod u+r $DEVBIN_MANIFEST_REL"
+    return 1
+  fi
+  # AND ONE THAT IS NOT THERE, OR RECORDS NO FILES, IS REFUSED TOO, unless
+  # --force accepts the loss (issues 0146 and 0159). Every file read as new, so
+  # an edit was overwritten at exit 0, or compared as behind. Asked before the
+  # source is looked for, so a run with no --from does not say its source
+  # cannot be placed and send it to --from.
+  if unvouched="$(manifest_unvouched "$dstroot")" && [ -z "$force" ]; then
+    warn "$(manifest_unvouched_said "$unvouched"), so which vendored files were edited here cannot be told$cost"
+    warn "  an upgrade would replace every vendored file unchecked, an edit included"
+    warn "  to accept that:  $DEVBIN_INVOKE upgrade --from <dir> --force"
+    warn "  or re-install:   <path-to-devbin>/bin/devbin install --into $dstroot --force"
+    return 1
+  fi
+  if [ -n "$from" ]; then
+    # Read by logical_dir, from the current directory alone (issue 0267): a
+    # bare cd found a relative name through CDPATH and read `-` as $OLDPWD,
+    # and its printed line went into the source.
+    if ! logical_dir "$from" srcroot 2>/dev/null; then
+      warn "no such directory: $from"
+      return 1
+    fi
+  else
+    srcroot="$(manifest_source "$dstroot" 2>/dev/null || true)"
+    if [ -z "$srcroot" ]; then
+      warn "$(source_unplaced_why "$dstroot") -- $(source_unplaced_fix "$dstroot" "$PROJECT_ROOT")"
+      return 1
+    fi
+  fi
+  # Validated BEFORE anything is written or compared (AC-09.9). Half a runtime
+  # is a project that will not start at all.
+  is_devbin_source "$srcroot" || {
+    warn "not a devbin source: $srcroot"
+    warn "  (looked for bin/devbin and a lib/ beside it)"
+    source_override_note "$dstroot" "$from"
+    warn "  name a different one with:  $DEVBIN_INVOKE $verb --from <dir>"
+    return 1
+  }
+  printf '%s\n' "$srcroot"
+}
+
 # _two_space_to_tab -- filter: `<sum>  <path>` lines to `<sum><TAB><path>`,
 # comments dropped.
 #
-# One implementation, because both the manifest FILE and the raw output of
-# sha256_files carry the same shape and both get read the same way. A path
-# containing spaces is rejoined rather than truncated at the first one.
+# One filter, because both the manifest FILE and the raw output of
+# sha256_files carry the same shape and both get read the same way. The lines
+# are read by sums_lines (lib/helpers), the one parser of that shape (issue
+# I77680a5), so the path is every byte after the first two spaces, as written
+# (issue Ied21981), and lib/tool reads it through tool_manifest_entries. rc 1
+# when the read fails, and rc 1 naming each fault on stderr when a line is in
+# another form or a path is given twice: such a manifest cannot say which sum
+# is the file's.
 _two_space_to_tab() {
-  awk '/^#/ { next } NF >= 2 { p = $2; for (i = 3; i <= NF; i++) p = p " " $i; printf "%s\t%s\n", $1, p }'
+  local text line rows="" i fault
+  local -a names=() shas=() faults=()
+  text="$(cat)" || return 1
+  while IFS= read -r line; do
+    [[ "$line" == "#"* ]] || rows+="$line"$'\n'
+  done <<<"$text"
+  sums_lines names shas faults "$rows"
+  for fault in ${faults[@]+"${faults[@]}"}; do warn "the checksum rows: $fault"; done
+  [ "${#faults[@]}" -eq 0 ] || return 1
+  for i in "${!names[@]}"; do
+    printf '%s\t%s\n' "${shas[$i]}" "${names[$i]}"
+  done
 }
 
 # manifest_write <dstroot> <srcroot> <version> [preserve] [kind] -- checksum every
@@ -1240,7 +1280,7 @@ manifest_write() {
     printf '# devbin manifest -- written by: devbin install. Read by: devbin upgrade, devbin doctor.\n'
     printf '# Every line below is a file devbin owns. An edit to one is DETECTED, not overwritten.\n'
     printf '# Files not listed here -- config.yaml, cmd/, help/, howto/ -- belong to the project.\n'
-    printf '# devbin_version: %s\n' "$version"
+    manifest_header_line devbin_version "$version"
     # `kind` is written ONLY for an install tree, and its absence is what marks a
     # project. An install is otherwise distinguished from a project by which
     # files are MISSING -- no config.yaml, no cmd/ -- and a reader who has to infer
@@ -1252,7 +1292,7 @@ manifest_write() {
     # it, since a non-final command in an AND-list is exempt. The note stays
     # because a comment claiming a break that does not happen is the defect this
     # project catalogues.
-    if [ -n "$kind" ]; then printf '# kind: %s\n' "$kind"; fi
+    if [ -n "$kind" ]; then manifest_header_line kind "$kind"; fi
     # An install also carries the keys every tool's install manifest carries,
     # under the names docs/dev-opt-brew.md fixes (T3, issue 0213): `tool` and
     # `version` beside devbin's own, and `managed_by` always, `devbin` for an
@@ -1261,20 +1301,21 @@ manifest_write() {
     # `managed_by` to tell opt from brew. And `line`, the version line the
     # install prints (T4), from the same rules and the same stamp as
     # devbin_tree_line reads it with (tree_word_of, install_line).
+    # `source_commit` is among T3's keys for an install, and on its own for a
+    # project.
     if [ "$kind" = install ]; then
-      printf '# tool: devbin\n'
-      printf '# version: %s\n' "$version"
-      printf '# managed_by: %s\n' "${managed:-devbin}"
-      printf '# line: %s\n' "$(install_line "$DEVBIN_SELF" "$version" "$(tree_word_of "${managed:-devbin}" devbin "$DEVBIN_SELF")" "$stamp")"
+      tool_manifest_header "$DEVBIN_SELF" "$version" "$stamp" "${managed:-devbin}" \
+        "$(install_line "$DEVBIN_SELF" "$version" "$(tree_word_of "${managed:-devbin}" devbin "$DEVBIN_SELF")" "$stamp")"
+    else
+      manifest_header_line source_commit "$stamp"
     fi
     # The KIND of source, never its place -- see manifest_source (issue 0153).
-    printf '# source: %s\n' "$token"
-    printf '# source_commit: %s\n' "$stamp"
+    manifest_header_line source "$token"
     # An install only: see install_ancestry. A consumer never writes one, because
     # a consumer has no history to vouch for -- it received a commit, it did not
     # publish one.
     while IFS= read -r line; do
-      [ -n "$line" ] && printf '# ancestry: %s\n' "$line"
+      [ -n "$line" ] && manifest_header_line ancestry "$line"
     done <<EOF
 $ancestry
 EOF
@@ -1807,7 +1848,7 @@ EOF
 # means nobody can say whether one does -- and so, closed (issue 0144).
 #
 # Costs two checksum passes over the vendored set. Called only where the answer
-# changes what is printed: the backward and unrelated arms of upgrade's notice,
+# changes what is printed: the backward, unrelated and unknown arms of upgrade's notice,
 # and every difference of commits in devbin_source_state (lib/helpers), where
 # one that changes no vendored byte is `moved` or `matches`, never an update
 # or a note (issues 0224, 0319).

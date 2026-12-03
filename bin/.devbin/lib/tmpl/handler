@@ -36,8 +36,6 @@ set -euo pipefail
 usage() {
   cat <<EOF
 usage: $DEVBIN_INVOKE {{NAME}} [args]
-
-{{SUMMARY}}
 EOF
 }
 
@@ -51,13 +49,13 @@ main() {
 
   # Your command goes here. `die` prints to stderr and exits 1; `warn` prints
   # and returns. Nothing rescues and swallows (IN-AG-NO-SILENT-001).
-  printf '%s {{NAME}}: not implemented yet\n' "$DEVBIN_NAME"
-  printf '  edit: %s\n' "${BASH_SOURCE[0]}"
-
-  # Exit 3 means "resolves but is not built yet", which is what this is until
-  # you replace the lines above. Returning 0 from an unbuilt command is the
-  # false green devbin's whole gate design exists to prevent.
-  return 3
+  #
+  # Until you replace the line below, the command refuses through not_yet
+  # (lib/helpers), the refusal every unbuilt verb gives: it names what is not
+  # built and this file, and exits 3, "resolves but is not built yet".
+  # Returning 0 from an unbuilt command is the false green devbin's whole gate
+  # design exists to prevent.
+  not_yet "{{NAME}}" "an implementation in ${BASH_SOURCE[0]}"
 }
 
 main "$@"

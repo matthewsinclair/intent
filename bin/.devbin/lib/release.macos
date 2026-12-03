@@ -8,11 +8,10 @@
 #
 #   release_macos_verdict <root> <sha>          the stage's sealed runs' word on <sha> on this platform
 #   release_macos_start <root> <sha> <scratch> <version> <tag>  the stage started at <sha>, handed the release's target, or its green answered
-#   release_macos_reap                          the started run, once it has ended, reaped
 #   release_macos_read <root> <sha>             the stage's word on <sha>
-#   release_macos_stop <seconds>                the started run stopped, its whole group, and reaped
 #   release_macos_unignored <root> <what> <path>  a path the stage writes, refused where git does not ignore it in <root>'s tree
 #   release_bin_archive <project> <version> <template>  the binaries' archive's name, macos.pack.name filled (issues 0323, 0329)
+#   release_bin_plan <project> <version> <name> <root>  the archive's name and root, filled and checked, or why not
 #   release_bin_fill <template> <project> <version>  {project}, {version} and {triple}, rustc's host, filled
 #   release_bin_name_problem <name>             why a filled name cannot name the archive
 #   release_bin_root_problem <root>             why a filled root cannot be its one top-level directory
@@ -28,18 +27,12 @@
 # launcher, under run_gate's seal with the suffix MACOS beside the release's
 # other runs, so a green at R is the next cut's `already` and is not run again.
 #
-# THE RUN IS TRACKED AS THE LOCAL GATES' RUN IS (lib/cmd/release): started in a
-# process group of its own (release_group_start), a job of the cut's shell, so
-# start, reap and stop run in that shell, never in a command substitution.
-# While the job runs the stage is pending, whatever the record says; once it
-# has ended and been reaped, its own status decides and the record gives the
-# detail, so neither the record an earlier run left nor a seal that stands for
-# no commit can be read as this run's verdict. Whether it runs is asked of the
-# job table (release_job_running), never of its pid or group, which another
-# process can hold once the job has ended, so a stop after its end signals
-# nothing. A stop (release_run_stop) sends its whole group TERM, gives it
-# <seconds> to end, and sends KILL if it has not. A notarisation already
-# submitted goes on at Apple; only the wait for it stops.
+# THE RUN IS TRACKED BY THE LEG TRACKER, as the local gates' run is
+# (lib/release.steps, release_track_start, issue I8a36ebc), as the leg `macos`:
+# the cut reaps it with release_track_reap and stops it with release_track_stop. So
+# neither the record an earlier run left nor a seal that stands for no commit
+# can be read as this run's verdict. A notarisation already submitted goes on
+# at Apple; only the wait for it stops.
 #
 # THE LIBRARY NEVER READS CONFIG, as lib/release.legs does not: the cut reads
 # whether the stage is declared, and passes the root, R, its scratch and the
@@ -47,19 +40,30 @@
 
 [ -n "${_DEVBIN_RELEASE_MACOS_LOADED:-}" ] && return 0
 # seal_verdict stands for the whole of lib/runlog, run_gate included.
-if ! declare -F seal_verdict >/dev/null || ! declare -F release_group_start >/dev/null ||
-  ! declare -F release_run_stop >/dev/null || ! declare -F release_target_run >/dev/null; then
-  printf 'lib/release.macos: source lib/helpers, lib/runlog and lib/release.steps first -- it reads seal_verdict, run_gate, release_group_start, release_run_stop and release_target_run\n' >&2
+if ! declare -F seal_verdict >/dev/null || ! declare -F release_track_start >/dev/null ||
+  ! declare -F release_track_ended >/dev/null || ! declare -F release_target_run >/dev/null; then
+  printf 'lib/release.macos: source lib/helpers, lib/runlog and lib/release.steps first -- it reads seal_verdict, run_gate, release_track_start, release_track_ended, release_track_last_line and release_target_run\n' >&2
   return 1
 fi
 _DEVBIN_RELEASE_MACOS_LOADED=1
 
-# What release_macos_start started: its job's pid, the file its group's id is
-# written to, the file its output goes to, the file the job table is written
-# to, and its state, running and then ended with its status. Empty until a
-# start starts a run; the pid is let go once the run is reaped.
-RELEASE_MACOS_PID="" RELEASE_MACOS_GROUP="" RELEASE_MACOS_OUT="" RELEASE_MACOS_TABLE=""
-RELEASE_MACOS_STATE="" RELEASE_MACOS_RC=""
+# RELEASE_PUBLISHED_WORD -- the word that opens the line macos prints once it
+# has attached an asset, `published: <asset> on release <tag>`, which tells a
+# cut the attach happened. The one word (issue Ibdea0b1): macos prints it
+# (release_published_line), the cut reads it (release_published_in), and the
+# tests' stand-ins for macos say it as the built-in does.
+RELEASE_PUBLISHED_WORD="published:"
+
+# release_published_line <asset> <tag> -- the line, a blank line before it.
+release_published_line() {
+  printf '\n%s %s on release %s\n' "$RELEASE_PUBLISHED_WORD" "$1" "$2"
+}
+
+# release_published_in <file> -- true when <file>, a macos verb's output, says
+# it attached an asset.
+release_published_in() {
+  grep -q "^$RELEASE_PUBLISHED_WORD " "$1"
+}
 
 # The file release_macos_unignored names inside a path the stage writes, to ask
 # git whether what the build puts there is ignored: a name no build writes, so
@@ -87,10 +91,7 @@ release_macos_start() {
     printf '%s\n' "$v"
     return 0
   fi
-  RELEASE_MACOS_OUT="$scratch/leg.macos.out" RELEASE_MACOS_GROUP="$scratch/leg.macos.group"
-  RELEASE_MACOS_TABLE="$scratch/leg.macos.jobs"
-  release_group_start "$RELEASE_MACOS_OUT" "" "$RELEASE_MACOS_GROUP" _release_macos_run "$root" "$sha" "$version" "$tag"
-  RELEASE_MACOS_PID=$! RELEASE_MACOS_STATE=running
+  release_track_start macos "the macOS stage" "$scratch" _release_macos_run "$root" "$sha" "$version" "$tag"
   printf 'pending\tthe macOS stage (macos leg: the app and the binaries the project declares, signed and notarised) runs at %s under a seal of its own\n' "${sha:0:12}"
 }
 
@@ -123,43 +124,14 @@ _release_macos_steps() {
   "$1" macos leg
 }
 
-# release_macos_running -- 0 while the stage's run is a running job of this
-# shell, 1 when it is not or none was started, 3 when the job table could not
-# be written to be read, said once (release_job_running, the one read of it).
-release_macos_running() {
-  release_job_running "$RELEASE_MACOS_PID" "$RELEASE_MACOS_TABLE" "the macOS stage"
-}
-
-# release_macos_reap -- the stage's run, once it no longer runs, reaped in this
-# shell (_release_macos_wait). Nothing while it runs, or when none was started.
-# The cut's loop reaps it before it reads the leg, since the read runs in a
-# command substitution, which cannot wait for a job of the cut's.
-release_macos_reap() {
-  if [ "$RELEASE_MACOS_STATE" = running ] && ! release_macos_running; then
-    _release_macos_wait
-  fi
-}
-
-# _release_macos_wait -- wait for the stage's run and keep its status:
-# RELEASE_MACOS_RC, RELEASE_MACOS_STATE ended, and its pid let go, so nothing
-# later asks after or signals a number another process may hold by then.
-_release_macos_wait() {
-  RELEASE_MACOS_RC=0
-  wait "$RELEASE_MACOS_PID" || RELEASE_MACOS_RC=$?
-  RELEASE_MACOS_PID="" RELEASE_MACOS_STATE=ended
-}
-
 # release_macos_read <root> <sha> -- the stage's word on <sha>, from what the
-# cut's shell knows of its run. With no run of this cut's, the record as it
-# stands: a dry run's question, or a start that found green. While the run
-# runs, pending. Once it has ended (release_macos_reap), its status decides:
-# a run that failed is failed, named with its exit, the newest record's word
-# and detail, and its output's last line; one that passed is the record's
-# green, or failed naming the record's own word and detail when the record a
-# cut reads does not read green, a seal that stands for no commit among them.
+# cut's shell knows of its run (the leg tracker, lib/release.steps). With no
+# run of this cut's, the record as it stands: a dry run's question, or a start
+# that found green. While the run runs, pending. Once it has ended
+# (release_track_reap), its status decides (release_track_ended), a failed run
+# named with its output's last line.
 release_macos_read() {
-  local v
-  case "$RELEASE_MACOS_STATE" in
+  case "${RELEASE_TRACK_STATE[macos]:-}" in
     running)
       printf 'pending\tthe macOS stage is running at %s\n' "${2:0:12}"
       return 0
@@ -170,41 +142,8 @@ release_macos_read() {
       return 0
       ;;
   esac
-  v="$(release_macos_verdict "$1" "$2")"
-  if [ "$RELEASE_MACOS_RC" != 0 ]; then
-    printf 'failed\tthe macOS stage ended (exit %s) at %s, and the newest record of it reads %s: %s -- its last line: %s\n' \
-      "$RELEASE_MACOS_RC" "${2:0:12}" "${v%%$'\t'*}" "${v#*$'\t'}" "$(_release_macos_last_line)"
-  elif [ "${v%%$'\t'*}" = green ]; then
-    printf '%s\n' "$v"
-  else
-    printf 'failed\tthe macOS stage passed, and the record a cut reads for %s does not read green: %s, %s\n' \
-      "${2:0:12}" "${v%%$'\t'*}" "${v#*$'\t'}"
-  fi
-}
-
-# _release_macos_last_line -- the last line of the started run's output that
-# holds anything, or what stands in for it.
-_release_macos_last_line() {
-  local l
-  l="$(awk 'NF { l = $0 } END { print l }' "$RELEASE_MACOS_OUT" 2>/dev/null)" || l=""
-  printf '%s\n' "${l:-its output, $RELEASE_MACOS_OUT, holds no line}"
-}
-
-# release_macos_stop <seconds> -- the stage's run stopped, if it still runs
-# (release_run_stop: its whole group sent TERM, given <seconds> to end, then
-# sent KILL), then reaped. Status 0 when this stop ended it: its group
-# signalled, and its reaped status the TERM's or the KILL's. 1 when no run was
-# started, it had ended on its own, its status kept and read as the loop reads
-# it, or its group was never written, which release_run_stop names. It prints
-# nothing else, so the cut says it in its own way (release_say).
-release_macos_stop() {
-  local rc=0
-  [ "$RELEASE_MACOS_STATE" = running ] || return 1
-  release_run_stop release_macos_running "$RELEASE_MACOS_PID" "$RELEASE_MACOS_GROUP" "$1" \
-    "release: legs: the macOS stage's process group was never written to $RELEASE_MACOS_GROUP, so the stop signals its wrapper's own process alone, and a process its run started may run on" ||
-    rc=$?
-  _release_macos_wait
-  [ "$rc" = 0 ] && release_stopped_status "$RELEASE_MACOS_RC"
+  release_track_ended macos "the macOS stage" "$2" "$(release_macos_verdict "$1" "$2")" \
+    " -- its last line: $(release_track_last_line macos)"
 }
 
 # release_macos_unignored <root> <what> <path> -- one refusal line on stdout,
@@ -217,7 +156,7 @@ release_macos_stop() {
 # either leaves that git does not ignore fails the other's check, blamed on the
 # leg that read it. Asked of a file inside <path>, through git_readonly, as
 # gate_out_ignored asks of a run's log, so a directory-only pattern (`build/`,
-# `*.app/`) reads it before the build has made it; placed as cargo_place
+# `*.app/`) reads it before the build has made it; placed as path_place
 # places a path that need not exist yet, its longest existing part resolved
 # and the rest appended as written.
 release_macos_unignored() {
@@ -227,7 +166,7 @@ release_macos_unignored() {
     printf '%s, and the project root %s cannot be resolved, so whether git ignores it cannot be said\n' "$what" "$1"
     return 1
   fi
-  if ! cargo_place "$path" place; then
+  if ! path_place "$path" place; then
     printf '%s, which cannot be placed, so whether git ignores it cannot be said\n' "$what"
     return 1
   fi
@@ -272,6 +211,40 @@ release_macos_unignored() {
 release_bin_archive() {
   [ -n "${3:-}" ] || return 1
   release_bin_fill "$3" "${1:-}" "${2:-}"
+}
+
+# release_bin_plan <project> <version> <name-template> <root-template> -- the
+# binaries' archive's name and its one top-level directory, from macos.pack.name
+# and macos.pack.root (an empty <root-template> for none), each filled and
+# checked: RELEASE_BIN_ARCHIVE and RELEASE_BIN_ROOT set. Status 1, with
+# RELEASE_BIN_WHY, when either cannot be made, in the words bin-publish and the
+# cut's pre-flight both print. THE ONE CHAIN (issue Ic191d24): bin-publish packs
+# by it, and pre-flight refuses by it before anything is stamped.
+# shellcheck disable=SC2034 # RELEASE_BIN_* are read by the callers: macos bin-publish and the cut's pre-flight
+release_bin_plan() {
+  local why
+  RELEASE_BIN_ARCHIVE="" RELEASE_BIN_ROOT="" RELEASE_BIN_WHY=""
+  if [ -z "$1" ]; then
+    RELEASE_BIN_WHY="project.name is not declared, so the binaries' archive cannot be named"
+    return 1
+  fi
+  if ! RELEASE_BIN_ARCHIVE="$(release_bin_archive "$1" "$2" "$3")"; then
+    RELEASE_BIN_WHY="rustc -vV names no host triple, so the binaries' archive cannot be named"
+    return 1
+  fi
+  if why="$(release_bin_name_problem "$RELEASE_BIN_ARCHIVE")"; then
+    RELEASE_BIN_WHY="macos.pack.name makes the binaries' archive's name $RELEASE_BIN_ARCHIVE, which $why"
+    return 1
+  fi
+  [ -n "$4" ] || return 0
+  if ! RELEASE_BIN_ROOT="$(release_bin_fill "$4" "$1" "$2")"; then
+    RELEASE_BIN_WHY="rustc -vV names no host triple, so macos.pack.root cannot be filled"
+    return 1
+  fi
+  if why="$(release_bin_root_problem "$RELEASE_BIN_ROOT")"; then
+    RELEASE_BIN_WHY="macos.pack.root makes the binaries' archive's top-level directory $RELEASE_BIN_ROOT, which $why"
+    return 1
+  fi
 }
 
 # release_bin_fill <template> <project> <version> -- <template> with {project},

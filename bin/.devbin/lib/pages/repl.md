@@ -10,7 +10,7 @@ devbin replaces itself with rlwrap rather than running it beneath itself, so the
 
 ## History and completion
 
-`<history>` is `$HOME/.<name>_repl_history`, `<name>` being `project.name`. To keep it elsewhere, set `<NAME>_REPL_HISTORY` in the environment, `<NAME>` being the name upper-cased with each `-` as `_`: a project named `my-app` reads `MY_APP_REPL_HISTORY`.
+`<history>` is `$HOME/.<name>_repl_history`, `<name>` being `project.name`. To keep it elsewhere, set `<NAME>_REPL_HISTORY` in the environment, `<NAME>` being the name upper-cased with each `-` as `_`: a project named `my-app` reads `MY_APP_REPL_HISTORY`. With that variable unset and no home directory (HOME empty, relative or `/`), the REPL starts as plain `mix <task> repl`, with no history, line editing or completion, after a warning on stderr that names the variable.
 
 When `bin/completions/repl.txt` exists under the project root, devbin hands it to rlwrap as its completion word list, `-f <file>`, ahead of the other flags. devbin never writes that file; it is the project's to provide.
 

@@ -56,16 +56,15 @@ _use_report() {
   state="$(machine_link_state)"
   case "$state" in
     "at "*)
-      printf 'use: the link %s names\n  %s\n' "$(devbin_link_path)" "$(devbin_tree_line "${state#at }")"
+      use_report_link "$(devbin_link_path)" "$(devbin_tree_line "${state#at }")"
       ;;
     none)
       if root="$(devbin_brew_root)"; then
-        printf 'use: no link, so brew\n  %s\n' "$(devbin_tree_line "$root")"
+        use_report_brew "" "$(devbin_tree_line "$root")"
       else
         # The remedy for the cause, from one place (brew_unplaced_fix, 0250),
         # with dev or opt only when this devbin is the maintainer's.
-        printf 'use: no link, so brew, and %s\n' "$(brew_none_why)"
-        printf '  %s\n' "$(brew_unplaced_fix "$PROJECT_ROOT")"
+        use_report_no_brew "" "$(brew_none_why)" "$(brew_unplaced_fix "$PROJECT_ROOT")"
         return 1
       fi
       ;;
@@ -89,13 +88,7 @@ _use_shadowed() {
   local why
   why="$(devbin_link_shadow)"
   [ -n "$why" ] || return 0
-  if [ -n "${1:-}" ]; then
-    warn "use $1 pointed the link $(devbin_link_path), and it stays pointed, but a login shell does not run it
-       $why
-       fix PATH as that says, or run $DEVBIN_INVOKE use brew"
-    return 1
-  fi
-  warn "$why"
+  use_shadow_refusal "${1:-}" "$(devbin_link_path)" "$why"
   return 1
 }
 
@@ -108,12 +101,7 @@ _use_shadowed() {
 _use_point() {
   local root="$1" p
   p="$(devbin_link_path)" || die "there is no home directory to keep the link in"
-  if [ -e "$p" ] && [ ! -L "$p" ]; then
-    die "$p is not a link, so it is no choice devbin use made -- move it aside, then run this again"
-  fi
-  mkdir -p "${p%/*}" || die "cannot create ${p%/*} for the link"
-  if [ -L "$p" ]; then rm -f "$p" || die "cannot remove the link $p"; fi
-  ln -s "$root/bin/devbin" "$p" || die "cannot write the link $p"
+  use_link_point "$p" "$root/bin/devbin"
 }
 
 # _use_in_checkout <word> -- refuse `use dev` or `use opt` outside the dev tree.
@@ -144,10 +132,7 @@ _use_no_brew() {
       why="${why%%$'\n'*}"
       ;;
   esac
-  die "use brew removes nothing: no Homebrew devbin would answer once the link is gone
-       $why
-       the link $p stays, serving $(devbin_tree_line "$root")
-       $fix, then run $DEVBIN_INVOKE use brew again, or stay on dev or opt"
+  use_no_brew_refusal "$DEVBIN_SELF" "$why" $'\n'"       the link $p stays, serving $(devbin_tree_line "$root")" "$fix"
 }
 
 # usage_tool <tool> [<own>] -- the switch's usage in a project whose tool it
@@ -178,7 +163,9 @@ main() {
   # answer is use_target's, the dispatcher's too, read once the config is
   # loaded; devbin's opt and brew trees carry no config, and are devbin's by
   # their tree alone.
-  if cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null 2>&1 && [ "$(use_target "$PROJECT_ROOT")" = tool ]; then
+  # A PROBE, which goes on after a failed load: devbin's opt and brew trees
+  # carry no config, and use opt below loads it again where it needs it.
+  if cfg_load_project use 2>/dev/null && [ "$(use_target "$PROJECT_ROOT")" = tool ]; then
     # A TOOL THAT KEEPS ITS OWN SWITCH (install.switch; issue 0332) has its
     # links pointed by that command alone, so use refuses here, bare or with a
     # tree, pointing nothing and reporting nothing, and names it. Doctor still
@@ -213,8 +200,7 @@ main() {
       ;;
     opt)
       _use_in_checkout opt
-      cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null 2>&1 ||
-        die "cannot read devbin's own config at $DEVBIN_DIR/config.yaml"
+      cfg_load_project use || exit 1
       root="$(install_prefix_configured)" || die_install_prefix_unset
       if [ "$(devbin_tree "$root")" != opt ]; then
         if devbin_install_old "$root"; then
@@ -235,8 +221,8 @@ main() {
         state="$(machine_link_state)"
         case "$state" in
           "at "*) ;;
-          *) die "${state#bad }
-       it is not a link into a devbin tree, so use brew leaves it: remove it by hand" ;;
+          *) use_brew_leaves "$p" "${state#bad }
+       it is not a link into a devbin tree" ;;
         esac
         # And only when a Homebrew devbin would answer in its place (T5;
         # issue 0235): removing it otherwise leaves no devbin on PATH, and
@@ -248,7 +234,7 @@ main() {
         esac
         rm -f "$p" || die "cannot remove the link $p"
       elif [ -e "$p" ]; then
-        die "$p is not a link, so it is no choice devbin use made -- use brew leaves it: remove it by hand"
+        use_brew_leaves "$p" ""
       fi
       _use_report || return 1
       # AN OPEN SHELL KEEPS THE PATH IT FOUND (issue 0354): said once the switch

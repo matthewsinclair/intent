@@ -75,7 +75,8 @@ Below its header, the template holds exactly one `@@TAG@@` and one `@@REVISION@@
 - a tag this checkout does not have;
 - a lightweight tag, since every release tag is annotated;
 - a template without exactly one tag placeholder and one revision placeholder: with two, which one is the pin is not knowable, and with none there is nothing to fill;
-- a tag holding a character a release tag never does, since it is written into a Ruby string that brew evaluates.
+- a tag holding a character a release tag never does, since it is written into a Ruby string that brew evaluates;
+- a `url` that names another repository than the one the revision is read from: `release.publish.url`'s where it is declared, else the release repository. Only a mismatch is refused: a url, or a side, that names no repository as HOST/OWNER/NAME has nothing to compare.
 
 ## Assets mode
 

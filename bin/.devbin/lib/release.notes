@@ -51,8 +51,10 @@
 [ -n "${_DEVBIN_RELEASE_NOTES_LOADED:-}" ] && return 0
 if ! declare -F warn >/dev/null || ! declare -F is_semver >/dev/null ||
   ! declare -F run_words >/dev/null || ! declare -F has_words >/dev/null ||
-  ! declare -F warn_no_words >/dev/null; then
-  printf 'lib/release.notes: source lib/helpers first -- it reads warn, is_semver, run_words, has_words and warn_no_words there\n' >&2
+  ! declare -F warn_no_words >/dev/null || ! declare -F md_table >/dev/null ||
+  ! declare -F notes_kind_why >/dev/null || ! declare -F notes_run_why >/dev/null ||
+  ! declare -F relative_path_problem >/dev/null; then
+  printf 'lib/release.notes: source lib/helpers first -- it reads warn, is_semver, run_words, has_words, warn_no_words, md_table, notes_kind_why, notes_run_why and relative_path_problem there\n' >&2
   return 1
 fi
 _DEVBIN_RELEASE_NOTES_LOADED=1
@@ -84,50 +86,46 @@ notes_select() {
     warn "notes_select: want <kind> <run> <project>, got $# argument(s)"
     return 1
   fi
-  case "$1" in
-    releases | changelog)
-      if [ -n "$2" ]; then
-        warn "release notes: notes.run is read only under notes.kind: command, and kind is $1"
-        return 1
-      fi
-      ;;
-    command)
-      # Undeclared and declared-with-no-words are different mistakes and read as
-      # different sentences. A notes.run of nothing but space splits into no
-      # words at all, and the verb would then run as the command, so the words
-      # are asked for HERE as well as at the run itself (issue 0082).
-      #
-      # THROUGH has_words, NOT run_words, AND THE REASON IS THIS FILE'S OWN
-      # CONTRACT: every verb here takes the root it reads or writes and depends
-      # on nothing else, and notes_select takes no root. run_words globs, so
-      # asking it here would make this verb READ THE FILESYSTEM to answer a
-      # question about a string -- which is the thing the header forbids, and
-      # which lib/helpers says in capitals about validation. An earlier cut
-      # called run_words here.
-      #
-      # IT WAS HARMLESS AS WRITTEN, AND FOR A SHARPER REASON THAN THE ONE FIRST
-      # WRITTEN HERE. The two readers can disagree only if a value
-      # has_words accepts globs to ZERO words, and measured on bash 5.3 exactly
-      # one thing does that: `nullglob`. A word matching nothing passes through
-      # as written (count 1), and GLOBIGNORE filtering away every match returns
-      # the PATTERN (count 1), so no filter can empty the array. run_words unsets
-      # nullglob for the split, so the equivalence is a CONSEQUENCE OF THAT PIN,
-      # provable rather than merely unobserved -- and it would stop being true
-      # the day nullglob were pinned on, at which point an arm becomes writable.
-      # The caller's directory was never part of it: it changes which files
-      # match, never whether the array is non-empty. So this is a fix for the
-      # behaviour -- a verb that reads no filesystem -- and not for the verdict.
-      if [ -z "$2" ]; then
-        warn "release notes: notes.kind: command needs notes.run -- it is what does the work"
-        return 1
-      fi
-      has_words "$2" || { warn_no_words release.notes.run; return 1; }
-      ;;
-    *)
-      warn "release notes: unknown notes.kind: ${1:-(empty)} -- want releases, changelog or command"
-      return 1
-      ;;
-  esac
+  # The kinds, and notes.run beside them, are lib/helpers' rule, which the
+  # config validator asks too (issue I23456ca).
+  local why run_declared=""
+  if ! why="$(notes_kind_why "$1")"; then
+    warn "release notes: release.notes.kind: \"$1\" $why"
+    return 1
+  fi
+  [ -z "$2" ] || run_declared=yes
+  if ! why="$(notes_run_why "$1" "$run_declared")"; then
+    warn "release notes: $why"
+    return 1
+  fi
+  if [ "$1" = command ]; then
+    # Undeclared and declared-with-no-words are different mistakes and read as
+    # different sentences. A notes.run of nothing but space splits into no
+    # words at all, and the verb would then run as the command, so the words
+    # are asked for HERE as well as at the run itself (issue 0082).
+    #
+    # THROUGH has_words, NOT run_words, AND THE REASON IS THIS FILE'S OWN
+    # CONTRACT: every verb here takes the root it reads or writes and depends
+    # on nothing else, and notes_select takes no root. run_words globs, so
+    # asking it here would make this verb READ THE FILESYSTEM to answer a
+    # question about a string -- which is the thing the header forbids, and
+    # which lib/helpers says in capitals about validation. An earlier cut
+    # called run_words here.
+    #
+    # IT WAS HARMLESS AS WRITTEN, AND FOR A SHARPER REASON THAN THE ONE FIRST
+    # WRITTEN HERE. The two readers can disagree only if a value
+    # has_words accepts globs to ZERO words, and measured on bash 5.3 exactly
+    # one thing does that: `nullglob`. A word matching nothing passes through
+    # as written (count 1), and GLOBIGNORE filtering away every match returns
+    # the PATTERN (count 1), so no filter can empty the array. run_words unsets
+    # nullglob for the split, so the equivalence is a CONSEQUENCE OF THAT PIN,
+    # provable rather than merely unobserved -- and it would stop being true
+    # the day nullglob were pinned on, at which point an arm becomes writable.
+    # The caller's directory was never part of it: it changes which files
+    # match, never whether the array is non-empty. So this is a fix for the
+    # behaviour -- a verb that reads no filesystem -- and not for the verdict.
+    has_words "$2" || { warn_no_words release.notes.run; return 1; }
+  fi
   if [ -z "$3" ]; then
     warn "release notes: no project name given -- the generated changelog names its project"
     return 1
@@ -602,7 +600,7 @@ _notes_releases_changelog() {
   versions="$(_notes_releases_versions "$root")" || return 1
   printf '# Changelog\n\n'
   printf 'All notable changes to %s are recorded here.\n\n' "$_notes_project"
-  printf '**GENERATED from `RELEASES/*.md`. Do not hand-edit** -- regenerate with `bin/devbin release notes`. The per-release notes are the source; this file and `RELEASES.md` are views of them, so a release cannot appear in one and be missing from another.\n\n'
+  printf '**GENERATED from `%s/*.md`. Do not hand-edit** -- regenerate with `bin/devbin release notes`. The per-release notes are the source; this file and `%s` are views of them, so a release cannot appear in one and be missing from another.\n\n' "$_NOTES_RELEASES_DIR" "$_NOTES_INDEX"
   printf 'The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and %s aims at [Semantic Versioning](https://semver.org/spec/v2.0.0.html).\n\n' "$_notes_project"
   while IFS= read -r v; do
     [ -n "$v" ] || continue
@@ -627,7 +625,7 @@ _notes_releases_changelog() {
       fi
     done
     [ "$any" -eq 1 ] || printf '_No changelog sections in this release note._\n\n'
-    printf 'Full note: [RELEASES/%s.md](RELEASES/%s.md)\n\n' "$v" "$v"
+    printf 'Full note: [%s/%s.md](%s/%s.md)\n\n' "$_NOTES_RELEASES_DIR" "$v" "$_NOTES_RELEASES_DIR" "$v"
   done <<<"$versions"
 }
 
@@ -638,8 +636,8 @@ _notes_releases_index() {
   local root="$1" versions v state when headline rows="" table
   versions="$(_notes_releases_versions "$root")" || return 1
   printf '# Releases\n\n'
-  printf '**GENERATED from `RELEASES/*.md`. Do not hand-edit** -- regenerate with `bin/devbin release notes`.\n\n'
-  printf 'One file per release under `RELEASES/`, newest first. `CHANGELOG.md` is the terse chronological view of the same source; this is the index.\n\n'
+  printf '**GENERATED from `%s/*.md`. Do not hand-edit** -- regenerate with `bin/devbin release notes`.\n\n' "$_NOTES_RELEASES_DIR"
+  printf 'One file per release under `%s/`, newest first. `%s` is the terse chronological view of the same source; this is the index.\n\n' "$_NOTES_RELEASES_DIR" "$_NOTES_CHANGELOG"
   while IFS= read -r v; do
     [ -n "$v" ] || continue
     state="$(_notes_releases_header "$root" "$v")" || return 1
@@ -657,31 +655,10 @@ _notes_releases_index() {
       return 1
     fi
     headline="${headline//|/\\|}"
-    rows="${rows}[${v}](RELEASES/${v}.md)"$'\t'"${when}"$'\t'"${headline}"$'\n'
+    rows="${rows}[${v}](${_NOTES_RELEASES_DIR}/${v}.md)"$'\t'"${when}"$'\t'"${headline}"$'\n'
   done <<<"$versions"
-  table="$(printf 'Version\tDate\tHeadline\n%s' "$rows" | _notes_md_table)" || return 1
+  table="$(printf 'Version\tDate\tHeadline\n%s' "$rows" | md_table)" || return 1
   printf '%s\n\n' "$table"
-}
-
-# _notes_md_table -- TSV on stdin (first line the header) -> a column-aligned
-# Markdown table.
-_notes_md_table() {
-  awk -F'\t' '
-    { for (i = 1; i <= NF; i++) { r[NR, i] = $i; if (length($i) > w[i]) w[i] = length($i) }
-      if (NF > nf) nf = NF; rows = NR }
-    END {
-      for (n = 1; n <= rows; n++) {
-        line = "|"
-        for (i = 1; i <= nf; i++) line = line " " sprintf("%-*s", w[i], r[n, i]) " |"
-        print line
-        if (n == 1) {
-          sep = "|"
-          for (i = 1; i <= nf; i++) { d = ""; for (k = 0; k < w[i] + 2; k++) d = d "-"; sep = sep d "|" }
-          print sep
-        }
-      }
-    }
-  '
 }
 
 # _notes_releases_views <root> -- regenerate CHANGELOG.md and RELEASES.md.
@@ -778,10 +755,10 @@ _notes_releases_views_check() {
 
 # _notes_releases_body <root> <version> -- the note below its header block.
 #
-# BYTE FOR BYTE WHAT .github/workflows/release.yml PUBLISHES, because that
-# workflow makes devbin's release object from the same note: two readers of one
-# body that disagreed would tag one text and publish another. The arm holding
-# them equal runs the workflow's own awk rather than a copy of it.
+# WHAT .github/workflows/release.yml PUBLISHES, because that workflow makes
+# devbin's release object from `release notes --body`, which prints this
+# (issue Ief0fb1f): one reader of one body, so the text a cut tags and the text
+# it publishes are the same bytes.
 _notes_releases_body() {
   local rel="$_NOTES_RELEASES_DIR/$2.md" body
   if [ ! -f "$1/$rel" ]; then
@@ -1056,24 +1033,17 @@ _notes_command_out() {
   printf '%s' "${out%x}"
 }
 
-# _notes_command_paths_ok <verb> <text> -- every non-empty line a path relative
-# to the root: not absolute, no `..` segment, no surrounding space.
+# _notes_command_paths_ok <verb> <text> -- every non-empty line a path below
+# the root, by relative_path_problem's rule (issue I3886dc4), with no
+# surrounding space.
 _notes_command_paths_ok() {
-  local verb="$1" p
+  local verb="$1" p why
   while IFS= read -r p; do
     [ -n "$p" ] || continue
-    case "$p" in
-      /*)
-        warn "release notes: notes.run $verb printed an absolute path: $p -- paths are relative to the project root"
-        return 1
-        ;;
-    esac
-    case "/$p/" in
-      */../*)
-        warn "release notes: notes.run $verb printed a path that leaves the project root: $p"
-        return 1
-        ;;
-    esac
+    if why="$(relative_path_problem "$p" "the project root")"; then
+      warn "release notes: notes.run $verb printed $p, which $why"
+      return 1
+    fi
     if [[ "$p" =~ ^[[:space:]] || "$p" =~ [[:space:]]$ ]]; then
       warn "release notes: notes.run $verb printed a path with surrounding space: '$p'"
       return 1

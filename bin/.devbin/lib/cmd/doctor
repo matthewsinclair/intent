@@ -96,9 +96,14 @@ check_runtime() {
   return 0
 }
 
+# _DOCTOR_CFG -- `loaded` once check_config has loaded this project's config,
+# and empty until it has: the one record of that load the other checks read.
+_DOCTOR_CFG=""
+
 # check_config -- present, parses, and validates against the schema.
 check_config() {
-  local file="$DEVBIN_DIR/config.yaml" line errors
+  local file line errors
+  file="$(config_path)" || die "doctor: DEVBIN_DIR is not set (run me through bin/devbin)"
   if [ ! -f "$file" ]; then
     _fail "config: no config.yaml at $file"
     _detail "fix: devbin install --into $PROJECT_ROOT"
@@ -107,12 +112,15 @@ check_config() {
   # Already loaded by the dispatcher in ITS process, not this one. Loading here
   # is what proves it parses; the validate below is what proves it means
   # something. Both are silenced and reported rather than allowed to die,
-  # because doctor's job is to finish the list and tell you everything.
-  if ! cfg_load "$file" >/dev/null 2>&1; then
+  # because doctor's job is to finish the list and tell you everything. The
+  # load is RECORDED ONCE, in _DOCTOR_CFG (issue I8bff6c2): each check after
+  # this reads that, and does not load the file again.
+  if ! cfg_load_project doctor >/dev/null 2>&1; then
     _fail "config: $file does not parse"
     _detail "run: bin/devbin help    to see the parse error in full"
     return 0
   fi
+  _DOCTOR_CFG=loaded
   # CAPTURED IN AN if, NEVER PIPED (issue 0120). The report used to be
   # `cfg_validate 2>&1 >/dev/null | while ...`, and under pipefail that
   # pipeline took cfg_validate's status -- 1, on the very failure it was
@@ -141,7 +149,7 @@ check_config() {
 # runs first, already FAILS on it by name; a second report would say the same
 # thing about a file this check could not read.
 check_release() {
-  cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null 2>&1 || return 0
+  [ "$_DOCTOR_CFG" = loaded ] || return 0
   [ -n "$(cfg_list release)" ] || return 0
   command_active release && return 0
   _note "release: a release: block is declared and inert -- release is not enabled here"
@@ -172,7 +180,7 @@ check_release() {
 check_log_keys() {
   local cmd opt n=0 dead=0 why suffix
   local -a lines=()
-  cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null 2>&1 || return 0
+  [ "$_DOCTOR_CFG" = loaded ] || return 0
   for cmd in $(cfg_list commands); do
     if cfg_has "commands.$cmd.log"; then
       n=$((n + 1))
@@ -249,7 +257,7 @@ check_log_keys() {
 # or "could not read what it declares", and only the first may be said.
 check_languages() {
   local langs
-  if ! cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null 2>&1; then
+  if [ "$_DOCTOR_CFG" != loaded ]; then
     _note "languages: not checked -- the config did not load (see config above)"
     return 0
   fi
@@ -276,7 +284,7 @@ check_languages() {
 # the version it names.
 check_version() {
   local file why
-  if ! cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null 2>&1; then
+  if [ "$_DOCTOR_CFG" != loaded ]; then
     _note "version: not checked -- the config did not load (see config above)"
     return 0
   fi
@@ -303,7 +311,7 @@ check_version() {
 # that was reported rather than to the hazard that was found.
 check_devbin_version() {
   local want have unvouched
-  if ! cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null 2>&1; then
+  if [ "$_DOCTOR_CFG" != loaded ]; then
     _note "devbin_version: not checked -- the config did not load (see config above)"
     return 0
   fi
@@ -389,27 +397,19 @@ check_manifest() {
       modified)
         [ "$bad" -eq 0 ] && _fail "manifest: vendored files have been edited in place"
         bad=$((bad + 1))
-        # A FILE CHECKED OUT CRLF READS AS EDITED, so its cause is said beside
-        # it, and check_line_endings names it with the remedy (ST0008). A
-        # read error here goes unsaid: a file devbin cannot read is
-        # `unreadable`, not `modified`, failed below, and check_line_endings
-        # notes it as unchecked.
-        if [ -n "$(cr_files "$PROJECT_ROOT" "$rel" 2>/dev/null)" ]; then
-          _detail "edited:  $rel (it carries CR bytes: CRLF line endings, see line endings below)"
-        else
-          _detail "edited:  $rel"
-        fi
+        # check_line_endings names a CRLF file with its remedy (ST0008).
+        _detail "$(_manifest_state_said "$PROJECT_ROOT" "$state" "$rel" ", see line endings below")"
         ;;
       missing)
         [ "$bad" -eq 0 ] && _fail "manifest: vendored files are missing"
         bad=$((bad + 1))
-        _detail "missing: $rel"
+        _detail "$(_manifest_state_said "$PROJECT_ROOT" "$state" "$rel")"
         ;;
       unreadable)
         [ "$bad" -eq 0 ] && _fail "manifest: vendored files cannot be read"
         bad=$((bad + 1))
         unread=$((unread + 1))
-        _detail "unreadable: $rel"
+        _detail "$(_manifest_state_said "$PROJECT_ROOT" "$state" "$rel")"
         ;;
     esac
   done <<EOF
@@ -476,7 +476,7 @@ _check_unowned() {
   owned="$(printf '%s\n' "$states" | cut -f2)"
   while IFS= read -r f; do
     [ -n "$f" ] || continue
-    rel="bin/.devbin/lib/${f#"$DEVBIN_LIB"/}"
+    rel="$DEVBIN_LIB_REL/${f#"$DEVBIN_LIB"/}"
     list_contains "$owned" "$rel" && continue
     [ "$unowned" -eq 0 ] && _note "unowned files under bin/.devbin/lib -- devbin neither tracks nor replaces these"
     unowned=$((unowned + 1))
@@ -502,7 +502,7 @@ EOF
 # cause. A binary is passed over: a CR byte in one is data.
 check_line_endings() {
   local root="$PROJECT_ROOT" files="" f out line val n=0 cr
-  local -a rels=() readable=() unread=() loose=()
+  local -a rels=() readable=() unread=() loose_unread=() loose=()
   if [ -d "$root/bin/.devbin" ]; then
     if ! files="$(find_walk "$root/bin/.devbin" -type f -print)"; then
       _fail "line endings: could not list all of bin/.devbin (the error above names it), so its line endings are unchecked"
@@ -521,17 +521,35 @@ EOF
     return 0
   fi
 
-  # A FILE DEVBIN CANNOT READ IS THE MANIFEST'S TO FAIL, NOT THIS CHECK'S. The
-  # manifest check owns "cannot read" for a vendored file and names its remedy,
-  # and config's own check fails an unreadable config.yaml; a second failure
-  # here over the same file would count one fault twice. So the CR scan reads
-  # only what can be read, and what it passes over is said, as a note.
+  # A FILE DEVBIN CANNOT READ IS FAILED ONCE, BY THE ROW THAT OWNS IT. The
+  # manifest check owns "cannot read" for the manifest, for a vendored file,
+  # and for bin/devbin in an install, and names its remedy, and config's own
+  # check fails an unreadable config.yaml; a second failure here over the same
+  # file would count one fault twice, so the CR scan passes over those and says
+  # so, as a note. No other
+  # row reads the project's own files, its cmd/ handlers, help/ pages and
+  # howto/ topics among them, so this row fails one it cannot read (issue
+  # Ic2d363d): the note said the rows above failed them, and doctor exited 0.
   for f in "${rels[@]}"; do
-    if [ -r "$root/$f" ]; then readable+=("$f"); else unread+=("$f"); fi
+    if [ -r "$root/$f" ]; then
+      readable+=("$f")
+    else
+      case "$f" in
+        bin/.devbin/config.yaml | "$DEVBIN_MANIFEST_REL" | "$DEVBIN_LIB_REL"/*) unread+=("$f") ;;
+        bin/devbin) if is_devbin_installed "$root"; then unread+=("$f"); else loose_unread+=("$f"); fi ;;
+        *) loose_unread+=("$f") ;;
+      esac
+    fi
   done
   if [ "${#unread[@]}" -gt 0 ]; then
     _note "line endings: ${#unread[@]} file(s) cannot be read, so whether they carry CR bytes is unchecked (the rows above fail them)"
     for f in "${unread[@]}"; do
+      _detail "unread:  $f"
+    done
+  fi
+  if [ "${#loose_unread[@]}" -gt 0 ]; then
+    _fail "line endings: ${#loose_unread[@]} project file(s) cannot be read, and no other row reads them -- make each readable, eg chmod u+r <file>"
+    for f in "${loose_unread[@]}"; do
       _detail "unread:  $f"
     done
   fi
@@ -755,7 +773,7 @@ CMDS
 # or an option. False for a name-only built-in (tier 4) such as precommit.
 _ships_behind_name() {
   builtin_has_default_run "$1" && return 0
-  [ -x "$DEVBIN_LIB/cmd/$1" ] && return 0
+  is_handler "$DEVBIN_LIB/cmd/$1" && return 0
   [ -n "$(builtin_options_for "$1")" ]
 }
 
@@ -775,11 +793,11 @@ check_handlers() {
   for f in "$dir"/*; do
     [ -e "$f" ] || continue
     base="${f##*/}"
-    case "$base" in *.yaml | *.md) continue ;; esac
     if [ -d "$f" ]; then
+      # The project checks' directory is doctor's own (0093), named by
+      # project_checks_dir alone.
+      [ "$f" = "$(project_checks_dir)" ] && continue
       case "$base" in
-        # doctor.d is doctor's own: the project checks it runs (0093).
-        doctor.d) ;;
         *.d)
           if ! is_handler "$dir/${base%.d}"; then
             [ "$orphans" -eq 0 ] && _fail "handlers: unreachable files in cmd/"
@@ -790,10 +808,13 @@ check_handlers() {
       esac
       continue
     fi
-    if [ ! -x "$f" ]; then
+    # The file test project_handler_tier makes, with no name set apart: a file
+    # here that is no handler is no command, whatever its suffix (issue
+    # Iaa13da5).
+    if ! is_handler "$f"; then
       [ "$orphans" -eq 0 ] && _fail "handlers: unreachable files in cmd/"
       orphans=$((orphans + 1))
-      _detail "cmd/$base is not executable -- fix: chmod +x bin/.devbin/cmd/$base"
+      _detail "cmd/$base is not executable -- fix: chmod +x bin/.devbin/cmd/$base, or move it out of cmd/"
     fi
   done
   [ "$orphans" -eq 0 ] && _pass "handlers: every file in cmd/ is reachable"
@@ -821,12 +842,9 @@ check_handlers() {
 check_symlinks() {
   local pname palias path pointers other
 
-  if [ -x "$PROJECT_ROOT/bin/devbin" ]; then
-    _pass "launcher: bin/devbin"
-  else
-    _fail "launcher: bin/devbin is missing or not executable"
-    _detail "this is the dispatcher; reinstall with: devbin install --into $PROJECT_ROOT"
-  fi
+  # bin/devbin ITSELF IS check_dispatcher'S ROW (issue I7ebf017): this one
+  # asked again whether it was there and executable, so a bad launcher failed
+  # two rows with two remedies. This row reads the aliases alone.
 
   # THE TWO NAMES ARE DIFFERENT THINGS AND THIS LOOP USED TO CONFLATE THEM.
   # It iterated `project.name project.alias` together and called both retired,
@@ -985,10 +1003,11 @@ check_source_currency() {
 # one of devbin's trees: its own install is named under source.
 check_tree() {
   [ -n "$TREE_LINE" ] || return 0
-  case "$(tree_line_head "$TREE_LINE")" in
-    *"(dev, unknown)") _fail "tree: git cannot read this checkout, so the version line above names no commit" ;;
-    *) _pass "tree: the version line above names this checkout's commit" ;;
-  esac
+  if tool_line_unknown_dev "$TREE_LINE"; then
+    _fail "tree: git cannot read this checkout, so the version line above names no commit"
+  else
+    _pass "tree: the version line above names this checkout's commit"
+  fi
   return 0
 }
 
@@ -1120,7 +1139,7 @@ _left_off_brew() {
 # fails on it by name.
 check_tool() {
   local formula links
-  cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null 2>&1 || return 0
+  [ "$_DOCTOR_CFG" = loaded ] || return 0
   [ "$(use_target "$PROJECT_ROOT")" = tool ] || return 0
   # shellcheck source=lib/tool
   . "$DEVBIN_LIB/tool"
@@ -1171,12 +1190,10 @@ _check_tool_dev() {
     _fail "$formula dev: the line a build here carries cannot be worked out (above)"
     return 0
   fi
-  case "$want" in
-    *"(dev, unknown)")
-      _fail "$formula dev: git cannot read this checkout, so the line a build here carries names no commit: $want"
-      return 0
-      ;;
-  esac
+  if tool_line_unknown_dev "$want"; then
+    _fail "$formula dev: git cannot read this checkout, so the line a build here carries names no commit: $want"
+    return 0
+  fi
   while IFS=$'\t' read -r name from; do
     [ -n "$name" ] || continue
     if ! mine="$(tool_link_line "$want" "$name")"; then
@@ -1236,9 +1253,9 @@ _check_tool_dev_copy() {
       ;;
   esac
   # Which way HEAD has moved from the build is commit_direction's to say, the
-  # one place ancestry is asked, with git's local variables cleared first, so it
-  # reads this checkout's repository whatever a hook exported.
-  case "$(git_local_env_clear && commit_direction "$PROJECT_ROOT" "$sha")" in
+  # one place ancestry is asked, which reads through git_readonly, so it reads
+  # this checkout's repository whatever a hook exported.
+  case "$(commit_direction "$PROJECT_ROOT" "$sha")" in
     forward | same)
       _note "$formula dev: HEAD has moved past the build: $from prints $got, and a build now carries $want"
       _detail "build it again: bin/devbin build"
@@ -1367,6 +1384,28 @@ _check_tool_trees() {
   return 0
 }
 
+# _manifest_state_said <root> <state> <path> [<more>] -- the detail line for a
+# file of the tree at <root> whose manifest check gave <state>: edited,
+# missing or unreadable. THE ONE WORDING of those states (issue I864d4b7),
+# for the project's vendored runtime (check_manifest) and for an opt or brew
+# tree (_tree_body_row). An edited file that carries CR bytes says so, since
+# a file checked out CRLF reads as edited; <more> follows that note, where a
+# row has more to say of it. A read error goes unsaid: a file devbin cannot
+# read is `unreadable`, not `modified`.
+_manifest_state_said() {
+  case "$2" in
+    modified)
+      if [ -n "$(cr_files "$1" "$3" 2>/dev/null)" ]; then
+        printf 'edited:  %s (it carries CR bytes: CRLF line endings%s)\n' "$3" "${4:-}"
+      else
+        printf 'edited:  %s\n' "$3"
+      fi
+      ;;
+    missing) printf 'missing: %s\n' "$3" ;;
+    unreadable) printf 'unreadable: %s\n' "$3" ;;
+  esac
+}
+
 # _tree_body_row <label> <word> <root> <manifest> <states> <fix> -- the row for
 # the files of the <word> tree, opt or brew, at <root> against <manifest>, read
 # from <states>, the `<state><TAB><path>` lines its manifest check gave (T3):
@@ -1384,9 +1423,7 @@ _tree_body_row() {
   fi
   while IFS=$'\t' read -r state rel; do
     case "$state" in
-      modified) bad+=("edited:  $rel") ;;
-      missing) bad+=("missing: $rel") ;;
-      unreadable) bad+=("unreadable: $rel") ;;
+      modified | missing | unreadable) bad+=("$(_manifest_state_said "$root" "$state" "$rel")") ;;
     esac
   done <<<"$states"
   if [ "${#bad[@]}" -gt 0 ]; then
@@ -1508,30 +1545,44 @@ check_bash() {
   return 0
 }
 
-# check_cache -- for a project that declares a build: block, the artefact
-# registry's root the cache command resolves (cache_root_resolved), the default
-# marked, and whether it can be written (ST0011 WP-16), so a wrong value is read
-# before a cut rather than in one. A NOTE, NEVER A FAILURE, when it cannot: an
-# unusable registry costs a build and nothing else. Then the block's input
-# paths (check_cache_inputs). No row without a build: block, since nothing
-# reads the root then.
+# check_cache -- the artefact registry's root the cache command resolves
+# (cache_root_resolved), the default marked, and whether it can be written
+# (ST0011 WP-16), so a wrong value is read before a cut rather than in one.
+# TWO READERS NEED THE ROOT (issue I3f63962). A build: block's builds: where
+# the root cannot be used, every build runs and none is recorded, which costs
+# a build and nothing else, so a NOTE. And release gates, a cut's included,
+# since issue 0335: it keeps the gates' cache below the root (gates_cache_dir,
+# lib/cmd/release) with or without a build: block, and refuses the gates where
+# it cannot, so where release is enabled and DEVBIN_GATE_CACHE does not name
+# that cache itself, an unusable root is a FAILURE. No row where neither
+# reads the root. Then a build: block's input paths (check_cache_inputs).
 check_cache() {
-  local line root how why
-  [ -n "$(cfg_list build)" ] || return 0
-  if ! line="$(cache_root_resolved)"; then
-    _note "cache: no root -- $line, so every build runs and none is recorded"
-  else
-    root="${line%%$'\t'*}"
-    how="${line#*$'\t'}"
-    if why="$(cache_root_problem "$root")"; then
-      _note "cache: the root $root ($how) $why, so every build runs and none is recorded -- set DEVBIN_CACHE_HOME to an absolute directory this user can write"
-    elif [ -d "$root" ]; then
-      _pass "cache: root $root ($how), writable"
-    else
-      _pass "cache: root $root ($how), made at the first put"
-    fi
+  local tag root how problem why="" fix="" build=no gates=no
+  [ -z "$(cfg_list build)" ] || build=yes
+  if command_active release && [ -z "${DEVBIN_GATE_CACHE:-}" ]; then gates=yes; fi
+  [ "$build" = yes ] || [ "$gates" = yes ] || return 0
+  # shellcheck disable=SC2119  # no name: the root alone is asked
+  IFS=$'\t' read -r tag root how problem <<<"$(cache_place)"
+  case "$tag" in
+    none) why="no root -- $root" ;;
+    unusable)
+      why="the root $root ($how) $problem"
+      fix=" -- set DEVBIN_CACHE_HOME to an absolute directory this user can write"
+      ;;
+    *)
+      if [ -d "$root" ]; then
+        _pass "cache: root $root ($how), writable"
+      else
+        _pass "cache: root $root ($how), made at the first put"
+      fi
+      ;;
+  esac
+  if [ -n "$why" ] && [ "$gates" = yes ]; then
+    _fail "cache: $why, so release gates, and every cut, refuse: the gates keep their cache below it$fix"
+  elif [ -n "$why" ]; then
+    _note "cache: $why, so every build runs and none is recorded$fix"
   fi
-  check_cache_inputs
+  [ "$build" = no ] || check_cache_inputs
   return 0
 }
 
@@ -1563,7 +1614,7 @@ check_macos_cache() {
 # wrong; a note where there is no commit to read the paths at yet. An empty path
 # is config validation's to refuse, and is not asked here.
 check_cache_inputs() {
-  local p
+  local p oid
   local -a declared=() missing=()
   # shellcheck disable=SC2119  # the bare call IS the point: every declared path.
   while IFS= read -r p; do
@@ -1575,9 +1626,9 @@ check_cache_inputs() {
     _note "cache: no commit to read the input paths at, so no artefact has a key until there is one"
     return 0
   fi
-  for p in "${declared[@]}"; do
-    git_readonly -C "$PROJECT_ROOT" rev-parse -q --verify "HEAD:$p" >/dev/null 2>&1 || missing+=("$p")
-  done
+  while IFS=$'\t' read -r p oid; do
+    [ -n "$oid" ] || missing+=("$p")
+  done <<<"$(paths_at_commit "$PROJECT_ROOT" HEAD "${declared[@]}" 2>/dev/null)"
   if [ "${#missing[@]}" -eq 0 ]; then
     _pass "cache: every declared input path is held at HEAD"
     return 0

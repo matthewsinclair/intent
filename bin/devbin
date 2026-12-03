@@ -173,33 +173,34 @@ if [ "$_devbin_wrong_tree_check" = yes ] &&
 fi
 if [ "$_devbin_wrong_tree_check" = yes ]; then
   _devbin_cwd="$(pwd -P 2>/dev/null || pwd)"
-  case "$_devbin_cwd" in
-    "$PROJECT_ROOT" | "$PROJECT_ROOT"/*) ;;
-    *)
-      {
-        printf 'devbin: refusing to run -- this is not your current project.\n\n'
-        # THE ARGUMENT IS NAMED FIRST, AND IT IS NOT DECORATION (issue 0039).
-        # This guard runs BEFORE command resolution, so it cannot know whether
-        # what it was given is a command at all -- and it was telling callers
-        # their LOCATION was wrong when their VERB was. A user typed `init`, which
-        # devbin does not have, and got a refusal about paths. Echoing the word
-        # back lets the reader spot their own typo without this guard needing to
-        # resolve it, which is the whole reason it can run this early.
-        printf '  you asked for:          %s\n' "${1:-(no command)}"
-        printf '  you are standing in:    %s\n' "$_devbin_cwd"
-        printf '  this devbin belongs to: %s\n' "$PROJECT_ROOT"
-        printf '  it was reached as:      %s\n\n' "$0"
-        printf 'Every command would act on %s, not on where you are.\n' "$PROJECT_ROOT"
-        printf 'Run that project'"'"'s own bin/devbin, or cd into it first.\n'
-      } >&2
-      # 4, NOT 2. This dispatcher already exits 2 for an unknown command and 3
-      # elsewhere, and suite assertions turn on that 2 -- so a guard
-      # sharing it would let a test asserting a usage refusal be satisfied by a
-      # WRONG-TREE refusal instead. Different refusals need different codes or
-      # the green stops naming its own cause.
-      exit 4
-      ;;
-  esac
+  # INSIDE IS ASKED BY IDENTITY, of path_at_or_below (issue Iec6abb0). pwd -P
+  # and PROJECT_ROOT, made from the path this file was reached by, each keep
+  # the case they were typed in, so a compare of their text refused a project's
+  # own directory, reached in other letters, on a disk that folds case.
+  if ! path_at_or_below "$_devbin_cwd" "$PROJECT_ROOT"; then
+    {
+      printf 'devbin: refusing to run -- this is not your current project.\n\n'
+      # THE ARGUMENT IS NAMED FIRST, AND IT IS NOT DECORATION (issue 0039).
+      # This guard runs BEFORE command resolution, so it cannot know whether
+      # what it was given is a command at all -- and it was telling callers
+      # their LOCATION was wrong when their VERB was. A user typed `init`, which
+      # devbin does not have, and got a refusal about paths. Echoing the word
+      # back lets the reader spot their own typo without this guard needing to
+      # resolve it, which is the whole reason it can run this early.
+      printf '  you asked for:          %s\n' "${1:-(no command)}"
+      printf '  you are standing in:    %s\n' "$_devbin_cwd"
+      printf '  this devbin belongs to: %s\n' "$PROJECT_ROOT"
+      printf '  it was reached as:      %s\n\n' "$0"
+      printf 'Every command would act on %s, not on where you are.\n' "$PROJECT_ROOT"
+      printf 'Run that project'"'"'s own bin/devbin, or cd into it first.\n'
+    } >&2
+    # 4, NOT 2. This dispatcher already exits 2 for an unknown command and 3
+    # elsewhere, and suite assertions turn on that 2 -- so a guard
+    # sharing it would let a test asserting a usage refusal be satisfied by a
+    # WRONG-TREE refusal instead. Different refusals need different codes or
+    # the green stops naming its own cause.
+    exit 4
+  fi
   unset _devbin_cwd
 fi
 unset _devbin_wrong_tree_check
@@ -224,7 +225,7 @@ unset _devbin_wrong_tree_check
 # read rather than the absence being inferred, which is why that line exists,
 # and _devbin_install_tree carries the answer down to where DEVBIN_INVOKE is set.
 _devbin_install_tree=no
-if [ ! -f "$DEVBIN_DIR/config.yaml" ]; then
+if [ ! -f "$(config_path)" ]; then
   if is_install_tree "$PROJECT_ROOT"; then
     _devbin_install_tree=yes
     # `install` IS EXEMPT, because SEEDING A PROJECT IS WHAT AN INSTALL IS FOR.
@@ -270,13 +271,12 @@ if [ ! -f "$DEVBIN_DIR/config.yaml" ]; then
     # lands here: `-v`, `--version` and `version`, alone or behind `devbin`.
     _devbin_vq="${1:-}"
     if [ "$_devbin_vq" = devbin ]; then _devbin_vq="${2:-}"; fi
-    case "$_devbin_vq" in
-      -v | --version | version)
-        # The tree line, T4 of docs/dev-opt-brew.md (issue 0213).
-        devbin_tree_line "$PROJECT_ROOT"
-        exit 0
-        ;;
-    esac
+    # The dispatcher's own version words (dispatcher_words), and the verb.
+    if [ "$_devbin_vq" = version ] || [ "$(dispatcher_word "$_devbin_vq")" = version ]; then
+      # The tree line, T4 of docs/dev-opt-brew.md (issue 0213).
+      devbin_tree_line "$PROJECT_ROOT"
+      exit 0
+    fi
     unset _devbin_vq
 
     # HELP IS AN ANSWER ABOUT DEVBIN TOO, AND THE INSTALL'S OWN (issue 0251). A
@@ -286,13 +286,12 @@ if [ ! -f "$DEVBIN_DIR/config.yaml" ]; then
     # (lib/help) answers from devbin's own pages and catalogue, under a line
     # saying what this tree is, since an install has no project config for a
     # project's help to read.
-    case "${1:-}" in
-      "" | -h | --help | help)
-        [ "${1:-}" != help ] || shift
-        install_help "$@"
-        exit $?
-        ;;
-    esac
+    # A bare devbin, or the dispatcher's own help words (dispatcher_words).
+    if [ -z "${1:-}" ] || [ "$(dispatcher_word "$1")" = help ]; then
+      [ "${1:-}" != help ] || shift
+      install_help "$@"
+      exit $?
+    fi
 
     # `shell-init` is exempt for the same reason the wrong-tree guard exempts it:
     # it emits a shell function to stdout and writes nothing, and from an
@@ -342,10 +341,10 @@ if [ ! -f "$DEVBIN_DIR/config.yaml" ]; then
     if ! manifest_readable "$PROJECT_ROOT" 2>/dev/null; then
       die "cannot read the manifest $(manifest_path "$PROJECT_ROOT"), so devbin cannot tell whether this tree is an install or a project -- let devbin read it, or reinstall"
     fi
-    die "no config at $DEVBIN_DIR/config.yaml (try: devbin install)"
+    die "no config at $(config_shown) (try: devbin install)"
   fi
 else
-  cfg_load "$DEVBIN_DIR/config.yaml" || exit 1
+  cfg_load_project devbin || exit 1
 fi
 
 # THE REFERENT (issue 0049, consumer-filed). `project.referent` names a command
@@ -474,15 +473,10 @@ unset _devbin_referent_cmd
 # was quoted into issue 0055 as the blocker, and 0055 sat unfixed and escalated
 # on the strength of it. Two comments disagreeing about one function is benign
 # until somebody acts on the wrong one.
-# ONE FORMAT, TWO STATEMENTS, HELD BY A TEST: lib/runlog's run_id_mint mints
-# the same id for a witness run started inside a process (issue 0135), and it
-# cannot be sourced from here, which runs before lib/ is found and must parse
-# under bash 3.2. contract.bats's mint-pair arm holds the two lines to one
-# format, $$ here and $BASHPID there.
-# NO HASH AND NO EXTERNAL TOOL. The pid is unique among live processes and the
-# clock separates reuses of it, so eight hex of the two is an identifier without
-# a dependency -- and this runs before lib/helpers is in scope, where
-# `sha256_stdin` would not be.
+# MINTED BY lib/runlog, loaded above: run_id_mint for the id and
+# run_stamp_mint for the stamp, the one mint of each (issue I5489492). This
+# copied both while it was thought to run before lib/ is found, which it no
+# longer does.
 #
 # INHERITED BY A CHILD, EXCEPT ACROSS A WITNESS BOUNDARY. A
 # child devbin -- fullcycle's clean, build and test -- keeps its parent's id,
@@ -506,19 +500,15 @@ unset _devbin_referent_cmd
 # mint their ids by this rule through lib/runlog's run_id_mint.
 if [ -z "${DEVBIN_RUN_ID:-}" ] ||
   { [ "${RUNLOG_WITNESS_RUN:-}" = 1 ] && [ "${DEVBIN_RUN_WITNESS:-}" != 1 ]; }; then
-  DEVBIN_RUN_ID="$(printf '%04x%04x' "$(($$ & 0xffff))" "$(($(date +%s) & 0xffff))")"
+  DEVBIN_RUN_ID="$(run_id_mint)"
 fi
 if [ "${RUNLOG_WITNESS_RUN:-}" = 1 ]; then
   DEVBIN_RUN_WITNESS=1
 else
   DEVBIN_RUN_WITNESS=0
 fi
-# UTC, read with `date -u` (issue 0055). This stamp is read side by side with
-# stamps rendered in UTC with a trailing `Z`; an unmarked local stamp compared
-# against one of those is wrong by the local offset for half the year and
-# exactly right for the other half, which is the worst available shape. The zone
-# change cannot disturb retention or ordering -- both go through mtime.
-[ -n "${DEVBIN_RUN_STAMP:-}" ] || DEVBIN_RUN_STAMP="$(date -u +%Y%m%d-%H%M)"
+# The stamp, the minute in UTC (run_stamp_mint), inherited by a child devbin.
+[ -n "${DEVBIN_RUN_STAMP:-}" ] || DEVBIN_RUN_STAMP="$(run_stamp_mint)"
 export DEVBIN_RUN_ID DEVBIN_RUN_STAMP DEVBIN_RUN_WITNESS
 
 # Identity comes from config, never from $0. That is what lets a project keep a
@@ -551,7 +541,7 @@ if [ -z "$PROJECT_ROOT_VAR" ]; then
   assert_identifier "$PROJECT_ROOT_VAR" \
     "project.name gives the root variable '$PROJECT_ROOT_VAR', which"
 else
-  assert_identifier "$PROJECT_ROOT_VAR" "project.root_var in $DEVBIN_DIR/config.yaml"
+  assert_identifier "$PROJECT_ROOT_VAR" "project.root_var in $(config_shown)"
 fi
 # THE REMEDIATION MUST WORK FROM WHERE THE READER IS STANDING (ST0005).
 #
@@ -608,11 +598,7 @@ fi
 # read config. Config names the files; lib/cmd/version holds the recipe for
 # rewriting each kind, which is the name-not-recipe split `read_version`
 # already follows.
-DEVBIN_VERSION_SIDECARS="$(
-  cfg_list project.version_sidecars | while IFS= read -r i; do
-    [ -n "$i" ] && cfg_get "project.version_sidecars.$i"
-  done
-)"
+DEVBIN_VERSION_SIDECARS="$(cfg_items project.version_sidecars)"
 export DEVBIN_VERSION_SIDECARS
 
 # What the project IS, for handlers that must act per declared language. Same
@@ -665,12 +651,14 @@ shift
 # the value wrong. `devbin help --env nope` prints help.
 #
 # Its own flags and topics are help's to parse (lib/help), not the dispatcher's.
-case "$command" in
-  -h | --help | help)
+# The words that ask for help or the version are dispatcher_words' (lib/resolve),
+# the table help's Global block is printed from (issue Ifa9b1af).
+case "$(dispatcher_word "$command")" in
+  help)
     help_main "$@"
     exit $?
     ;;
-  -v | --version)
+  version)
     # The PROJECT's version, and the commit of the tree it is standing in.
     # A consumer answers `demo 1.2.3 (<demo's HEAD>)` here -- its own identity,
     # not devbin's. `<name> devbin --version` is the framework's answer and
@@ -738,7 +726,8 @@ set -- "${DEVBIN_ARGS[@]+"${DEVBIN_ARGS[@]}"}"
 # Adding `clean` is what made it worth measuring rather than assuming -- a
 # seventh row on a list that was already the most expensive thing in startup.
 if is_gate_command "$command"; then
-  printf -v _devbin_active_var 'DEVBIN_ACTIVE_%s' "$(upper_snake "$command")"
+  _devbin_active_var=""
+  active_options_var "$command" _devbin_active_var
   printf -v "$_devbin_active_var" '%s' "$(command_options "$command" | tr '\n' ' ')"
   export "${_devbin_active_var?}"
   unset _devbin_active_var
@@ -812,9 +801,9 @@ command_active "$command" || {
     # And where help prints its page, the refusal's one line says how to read it
     # (issue 0271): unoffered_page decides, as it does for help.
     if unoffered_page "$command" >/dev/null; then
-      warn "'$DEVBIN_INVOKE $command' is not available here: $reason (its page: $DEVBIN_INVOKE help $command)"
+      warn "$(not_available_here "$DEVBIN_INVOKE $command" "$reason") (its page: $DEVBIN_INVOKE help $command)"
     else
-      warn "'$DEVBIN_INVOKE $command' is not available here: $reason"
+      warn "$(not_available_here "$DEVBIN_INVOKE $command" "$reason")"
     fi
   elif cfg_has "commands.$command.enabled" || [ -n "$(cfg_list "commands.$command")" ]; then
     warn "command '$command' is not active in this project (see: $DEVBIN_INVOKE help)"
@@ -879,8 +868,10 @@ fi
 # usage line (issue 0356: `test mix --help` ran mix's tests with --help handed
 # to the tool), or a declared option's run: line of any other command, with
 # help <command> (issue 0370: a project's `gate rust --help` ran its whole
-# gate). What runs is asked of the route's word, or of the first argument
-# where the route names none, and a project's own handler or command-level
+# gate), or devbin's own run of a surface that gives its words to a tool, with
+# help <command> (issue I951f46a: `server --help` started mix). What runs is
+# asked of the route's word, or of the first argument where the route names
+# none, and a project's own handler or command-level
 # run: line reads its own flag (help_answered, lib/resolve).
 if help_answered "$command" "${word:-${1:-}}" "$@"; then
   if is_gate_command "$command"; then
@@ -903,7 +894,7 @@ case "$route" in
     # exited 2. The activation rule asks for deactivation to be visible, and
     # visible has to mean the same thing wherever the option came from.
     if reason="$(option_unavailable_reason "$command" "$word")"; then
-      warn "'$DEVBIN_INVOKE $command $word' is not available here: $reason"
+      warn "$(not_available_here "$DEVBIN_INVOKE $command $word" "$reason")"
     else
       warn "option '$command $word' is not active in this project"
     fi

@@ -6,7 +6,8 @@
 #
 #   worktrees [report] [--repo <dir>] [<path>...]
 #                       one block per linked worktree, or only the ones named:
-#                       its verdict, landed, held or unknown, and the evidence
+#                       its verdict, landed, held, unknown, unread or
+#                       prunable, and the evidence
 #                       for it; then the plain directories beside them
 #   worktrees remove-landed <path>...
 #                       remove each named worktree that reads landed, by the
@@ -24,12 +25,14 @@
 # process stands in it (and the check could tell), every own commit is on the
 # branch or has an equivalent there by patch-id, and a staged diff, when there
 # is one, is content the branch holds AND a change a branch commit or a bank
-# carries. held when a check fails over content the branch lacks. unknown, with
+# carries. held when a check fails over content the branch lacks, or when a
+# stash entry names the worktree. unknown, with
 # the evidence, where only the author can say: a staged diff a bank has and the
 # branch lacks (the bank may be live or superseded), one that matches nothing,
 # own commits that read not-on-the-branch though their content landed, landed
 # content left unstaged, untracked files, a process inside. Every reason found
-# is printed; the verdict is the strongest, held over unknown over landed.
+# is printed; the verdict is the strongest: unread (a read failed) over held
+# over unknown over landed. A worktree whose directory is gone is prunable.
 #
 # THE TWO LANDED TESTS ARE DIFFERENT QUESTIONS, and both are shown. The content
 # test asks whether the branch holds a diff: reverse-applied to an index of the
@@ -44,9 +47,11 @@
 # report shows the lock, and remove-landed refuses a locked worktree.
 #
 # READ-ONLY, BUT FOR remove-landed's WRITES. Every git read goes through
-# git_readonly, or git_readonly_index for the one scratch index (an index of the
-# branch's tree, under a scratch directory outside the project, removed by the
-# exit trap). remove-landed's only git writes are `git -C <path> reset --hard`,
+# git_readonly, or git_readonly_index for a scratch index: one of the branch's
+# tree, and a copy of each worktree's own index (_wt_eval), each under a scratch
+# directory outside every worktree and removed by the exit trap. The ancestry
+# reads of commit_direction run plain git, after git's local variables are
+# cleared from this shell. remove-landed's only git writes are `git -C <path> reset --hard`,
 # which drops a staged diff the branch has just been shown to hold, and a plain
 # `git worktree remove <path>`, never `--force`; its one other write is the
 # `rm --` of a linked build target's link, the link alone. A refusal by git is
@@ -69,7 +74,8 @@ usage: $ME [report] [--repo <dir>] [<path>...]
        $ME remove-landed <path>...
 
   report          One block per linked worktree of this repository, or only
-                  the ones named: landed, held or unknown, with the evidence --
+                  the ones named: landed, held, unknown, unread or prunable,
+                  with the evidence --
                   its HEAD and whether the branch holds it, its own commits by
                   patch-id (git cherry), its staged and unstaged diffs (their
                   patch-ids, whether a branch commit or a bank has them, and
@@ -183,7 +189,7 @@ _wt_diff() {
 }
 
 ROOT="${PROJECT_ROOT:?}"
-cfg_load "${DEVBIN_DIR:?}/config.yaml" || die "worktrees: cannot read $DEVBIN_DIR/config.yaml"
+cfg_load_project worktrees || exit 1
 GITC="$ROOT"
 [ "$REPO_GIVEN" = no ] || GITC="$REPO_ARG"
 # git's local variables are cleared from THIS shell before git is first asked,
@@ -212,12 +218,7 @@ BREF="refs/heads/$BRANCH"
 BSHA="$(git_readonly -C "$GITC" rev-parse -q --verify "$BREF^{commit}")" ||
   die "worktrees: $BRANCH (worktrees.branch, default main) is no branch of the repository at $GITC -- set worktrees.branch in bin/.devbin/config.yaml to the branch landed work reaches"
 
-BANK_PATTERNS=()
-while IFS= read -r _wt_i; do
-  [ -n "$_wt_i" ] || continue
-  BANK_PATTERNS+=("$(cfg_get "worktrees.banks.$_wt_i")")
-done <<<"$(cfg_list worktrees.banks)"
-unset _wt_i
+mapfile -t BANK_PATTERNS < <(cfg_items worktrees.banks)
 
 # --- the worktree list ----------------------------------------------------
 
@@ -927,17 +928,16 @@ _wt_print() {
   done
 }
 
-# _wt_size <dir> -- its size as du -sk gives it, in KiB, with `(partial)` when
-# du could not read all of it; du's own error names what it could not.
+# _wt_size <dir> -- its size in KiB, read by dir_kib (lib/helpers), with
+# `(partial: <du's error>)` when du could not read all of it, and `?` for
+# the size when it read none.
 _wt_size() {
-  local out rc=0
-  out="$(du -sk -- "$1")" || rc=$?
-  out="${out%%[[:space:]]*}"
-  if [ "$rc" -ne 0 ]; then
-    printf '%s KiB (partial: du could not read all of it, above)' "${out:-?}"
-  else
-    printf '%s KiB' "${out:-?}"
-  fi
+  local state kib err
+  IFS=$'\t' read -r state kib err <<<"$(dir_kib "$1")"
+  case "$state" in
+    whole) printf '%s KiB' "$kib" ;;
+    *) printf '%s KiB (partial: %s)' "$kib" "$err" ;;
+  esac
 }
 
 # _wt_plain_dirs -- every directory beside a linked worktree that git lists as
@@ -982,17 +982,19 @@ _wt_list_read || exit 1
 # AND OUTSIDE EVERY WORKTREE THE LIST NAMES. The check above knew only the
 # directory it was given, which for a linked worktree's project is not the main
 # worktree: a TMPDIR inside the main worktree, or inside another linked one,
-# passed it, and the scratch was then dirt in a tree this run reports.
+# passed it, and the scratch was then dirt in a tree this run reports. Inside
+# is asked of path_at_or_below, by identity (issue Iec6abb0): git keeps a linked
+# worktree's path in the case it was typed in at `worktree add`, so a compare
+# with the scratch's getcwd spelling missed one added in other letters, on a
+# disk that folds case.
 _wt_scratch_outside_all() {
   local n phys
   physical_dir "$SCRATCH" phys getcwd || return 1
   for ((n = 0; n < ${#WT_PATH[@]}; n++)); do
-    case "$phys/" in
-      "${WT_PATH[n]%/}"/*)
-        warn "worktrees: TMPDIR (${phys%/*}) is inside the worktree ${WT_PATH[n]}, and a scratch made there is dirt this run would then report -- point TMPDIR outside every worktree of the repository"
-        return 1
-        ;;
-    esac
+    if path_at_or_below "$phys" "${WT_PATH[n]}"; then
+      warn "worktrees: TMPDIR (${phys%/*}) is inside the worktree ${WT_PATH[n]}, and a scratch made there is dirt this run would then report -- point TMPDIR outside every worktree of the repository"
+      return 1
+    fi
   done
 }
 _wt_scratch_outside_all || die "worktrees: no scratch directory outside the repository's worktrees (above), so nothing was read"

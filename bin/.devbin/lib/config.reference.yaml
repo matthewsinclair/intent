@@ -10,8 +10,9 @@
 #
 #   yes   two-space indent, nested maps, `key: value`, scalar sequences
 #         (`- item`), `#` comments, quoted scalars, blank lines, `---`
-#   no    tabs, odd or jumped indent, duplicate keys, anchors/aliases (& *),
-#         block scalars (| >), flow collections ({ [), sequences of maps
+#   no    tabs, odd or jumped indent, duplicate keys, anchors and aliases
+#         (& *), block scalars (| >), flow collections ({ [), sequences of
+#         maps, a key nested under a key that has a value
 #
 # A file outside the subset is REFUSED rather than half-read. That is deliberate:
 # every project's config stays readable in the same shape.
@@ -19,8 +20,9 @@
 # An unknown key is an error, not a warning. A BOOLEAN key -- `enabled`,
 # `in_all`, `takes_args`, an option's `flag` -- takes `true`, `yes` or `1`,
 # or `false`, `no` or `0`, and nothing else: `enabled: off` is neither, and
-# only `devbin doctor` says so, because the command you run does not validate
-# the file (the `release` verbs aside). Run doctor after editing it.
+# only `devbin doctor` and the `release`, `macos`, `cache`, `ci-state` and `ci`
+# verbs say so, because no other command validates the file. Run doctor after
+# editing it.
 
 # --- project identity ------------------------------------------------------
 
@@ -166,8 +168,9 @@ project:
   #
   # One built-in reads INTENT's list rather than this one, deliberately:
   # `check critic` (lib/cmd/check), because a critic reviews SOURCE and the
-  # rules belong to the language the source is written in. That is also the only
-  # place devbin needs jq, and it requires it by name at the point of use.
+  # rules belong to the language the source is written in. devbin needs jq here,
+  # in check targetdir and fullcycle, to read cargo's metadata, and in infra's
+  # DMARC report; each place requires it by name at the point of use.
   #
   # (This comment previously claimed devbin never reads Intent's config at all,
   # while `check critic` had been reading it with jq for as long as it existed;
@@ -201,7 +204,7 @@ devbin_version: "^1.0.0"
 # declares the tool `bin/devbin install` publishes and `bin/devbin use`
 # switches, both run in the project's checkout; its name is the formula's
 # (formula.name, or project.name). `prefix` is its opt prefix (T1). devbin's
-# own checkout declares devbin's, which `upgrade` reads there too, and there
+# own checkout declares devbin's, which `use opt` reads there too, and there
 # alone `shell-init` writes it into `dvb` as the machine-install fallback.
 #
 # REQUIRED TO PUBLISH, AND THERE IS NO DEFAULT. `lib/install` once fell back to
@@ -209,7 +212,7 @@ devbin_version: "^1.0.0"
 # runtime every project vendors. A publish from any of them would have gone to a
 # path named after somebody else's home directory and would have SUCCEEDED,
 # because a publish to the wrong place is indistinguishable from a publish to
-# the right one. Unset, `install` and `upgrade` refuse by name.
+# the right one. Unset, `install` and `use opt` refuse by name.
 #
 # The point of the key is that the location is CONFIGURATION rather than a path
 # written into code -- and a default is not an exception to that, it just moves
@@ -458,7 +461,8 @@ commands:
     #   1. here, in config -- a project's own wording always wins
     #   2. the HANDLER's own header, `# devbin: summary = ...`, so a script
     #      dropped into cmd/ appears in help with no config edit at all
-    #   3. the built-in catalogue, for a command devbin ships
+    #   3. the built-in catalogue, for a command devbin ships (summary and
+    #      group; it holds no args)
     #
     # The handler's header and the catalogue never both answer: a command devbin ships is declared by its
     # catalogue row, one a project ships is declared by its handler file. So
@@ -488,7 +492,7 @@ commands:
       mix:
         summary: ExUnit
         run: mix test
-        grammar: mix        # named extractor: mix|credo|cargo|xcodebuild|lua|shell|bats|critic|generic
+        grammar: mix        # named extractor: mix|credo|cargo|xcodebuild|lua|shell|critic|generic, or an alias: rust|swift|bats
         #
         # The grammar reads failures out of the log AND decides whether an empty
         # run is refused. A tool that exits 0 having executed nothing -- a
@@ -587,14 +591,14 @@ commands:
   precommit:
     enabled: false
 
-  # An OPT-IN built-in, switched on. `which`, `macos`, `precommit`, `publish`,
-  # `content` and `release` are absent until a project asks for them -- they are
+  # An OPT-IN built-in, switched on. `which`, `macos`, `formula`, `precommit`,
+  # `publish`, `content` and `release` are absent until a project asks for them -- they are
   # language-agnostic, so the language scoping above cannot hide them, and most
   # projects should never see them. Asking is `enabled: true`, or a `run:` or
   # options declared here, or a handler of that name in cmd/.
   #
-  # devbin implements `release` and `macos` itself (see `release:` and `macos:`
-  # below). It ships no command line for the others: each is in only some of the
+  # devbin implements `release`, `macos` and `formula` itself (see `release:`,
+  # `macos:` and `formula:` below). It ships no command line for the others: each is in only some of the
   # source projects and encodes that project's shape. Enabling one means supplying what
   # it runs, here or as a handler in cmd/.
   #
@@ -658,7 +662,7 @@ release:
     max: 12G                 # the size the gates' DEVBIN_GATE_CACHE is held to, on this machine and on each host in legs: one holding more is emptied before the gates start, and so is one on a disk with less than this free, so that run builds cold; a whole number of M or G above 0
   ci:                        # the candidate's CI, which every cut reads before it tags: query: "-" opts out, and a cut has no candidate
     query: bin/devbin ci-state  # the built-in query (bin/devbin help ci-state), or any command run as `<query> <sha>` with DEVBIN_RELEASE_TAG set to the ref the run is read by, a cut's candidate branch (read it as ${DEVBIN_RELEASE_TAG:-}; unset, as when run by hand, every run on the sha): that ref's runs only, `none` until one exists; first line `<verdict>[TAB<detail>]`, verdict green, failed, pending, none or unknown
-    workflow: tests.yml    # the workflow file in .github/workflows whose runs bin/devbin ci-state reads
+    workflow: tests.yml    # the workflow file in .github/workflows whose runs bin/devbin ci-state reads, and which bin/devbin ci and a cut's dispatch start (where ci-state --fires answers dispatch)
     # summary: Test Summary # the job whose verdict is its run's, for bin/devbin ci-state; undeclared: the run's own conclusion
     wait: 60m              # each leg's deadline, from its own start, for every leg but the local gates, which run to their end
   object: local              # local | ci | none -- who makes the release object
@@ -671,12 +675,12 @@ release:
   verbs:                     # the verbs of release this project offers; one left out is refused, exit 2
     - cut                    # a cut: release <--patch|--minor|--major|vX.Y.Z>
     - status
-    - notes
+    - notes                  # release notes [--body <vX.Y.Z>]: regenerate the notes views, or print one version's notes body
     - check
     - attach
     - snapshot               # release snapshot <vX.Y.Z | --commit <rev>> <new-dir>
     - gates                  # release gates: release.gates in place under one seal, the record a cut's legs step reads
-    - target                 # release target [--ref <ref>]: the release's target as the tree declares it, for a workflow the candidate's push starts
+    - target                 # release target [--ref <ref>]: the release's target as the tree declares it, for a workflow run on the candidate, by its push or by a dispatch
   # assets:                  # object: local only -- what release attach, and a cut's object step, attach to the release object
   #   workflow: assets.yml   # the workflow in .github/workflows whose earliest successful run at the release commit, on the candidate's branch or at the tag, built them; declaring it turns the attach on
   #   wait: 30m              # how long the attach waits for that run to be listed and to finish
@@ -687,7 +691,7 @@ release:
   # publish:                 # where snapshots are published
   #   url: https://example.com/owner/name.git     # the public repository; declaring it makes a cut publish its release as a snapshot there, made on the tip of its publish branch, once every leg is green; no remote a cut pushes to may name it
   #   branch: main           # the public branch each release's snapshot follows; default: release.branch
-  #   candidate: candidate/{tag}                  # the branch a cut pushes its candidate to, and reads CI on, before anything is tagged: the release commit, or under publish.url its snapshot, there; read unless ci.query is -; release target --ref prints the target for it; must hold {tag}
+  #   candidate: candidate/{tag}                  # the branch a cut pushes its candidate to, starts its run on by dispatch where a push starts none, and reads CI on, before anything is tagged: the release commit, or under publish.url its snapshot, there; read unless ci.query is -; release target --ref prints the target for it; must hold {tag}
 
 # The built-in macos: a macOS app's release, on macOS only --
 # sign a staged copy with the Developer ID, notarise, staple, verify, and

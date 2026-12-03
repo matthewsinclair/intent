@@ -71,11 +71,7 @@ _dormancy_usage() {
 # Through the dispatcher neither is reached -- bin/devbin loads the same file
 # first and stops -- so this answers a direct invocation.
 _dormancy_load_config() {
-  local cfg="${DEVBIN_DIR:?run me through bin/devbin}/config.yaml"
-  [ -f "$cfg" ] ||
-    die "dormancy: no config at $(devbin_dir_shown)/config.yaml (try: ${DEVBIN_INVOKE:-bin/devbin} install) -- nothing was measured"
-  cfg_load "$cfg" >/dev/null ||
-    die "dormancy: could not load $(devbin_dir_shown)/config.yaml (the error above says why) -- nothing was measured"
+  cfg_load_project dormancy "nothing was measured" || exit 1
 }
 
 # _dormancy_declared <words-var> <source-var> -- the command line `test rust`
@@ -114,8 +110,8 @@ _dormancy_declared() {
       # switched off is named as test, not as its option.
       if ! command_active test; then
         why="$(command_unavailable_reason test)" ||
-          die "dormancy: 'test' is not available here, and devbin could not tell why"
-        die "dormancy: '${DEVBIN_INVOKE:-bin/devbin} test' is not available here: $why"
+          die "dormancy: $(not_available_here "${DEVBIN_INVOKE:-bin/devbin} test" "devbin could not tell why")"
+        die "dormancy: $(not_available_here "${DEVBIN_INVOKE:-bin/devbin} test" "$why")"
       fi
       why="$(option_unavailable_reason test rust)" ||
         die "dormancy: 'test rust' does not run here, and devbin could not tell why"
@@ -132,7 +128,7 @@ _dormancy_declared() {
     option-run)
       key="commands.test.options.rust.run"
       run="$(cfg_get "$key")"
-      _dd_src="$key in $(devbin_dir_shown)/config.yaml"
+      _dd_src="$key in $(config_shown)"
       ;;
     catalogue)
       key="the catalogue's command line for 'test rust'"
@@ -278,14 +274,12 @@ cmd_dormancy() {
   # its own path, as the clean suite demonstrates, and a verb that ran two cargo
   # builds in a project with no cargo would be a worse answer than a refusal.
   # ONE LANGUAGE A LINE: the dispatcher exports project_languages' output, so a
-  # project declaring rust and another language held `rust<LF>shell`, and this
-  # pattern, spaces round `rust`, refused it as not declaring rust (found by
-  # 0135's arms; older than 0135). The newlines are read as spaces.
+  # project declaring rust and another language held `rust<LF>shell`, and the
+  # test refused it as not declaring rust (found by 0135's arms; older than
+  # 0135). The newlines are read as spaces, since _word_in reads one line.
   local langs="${DEVBIN_LANGUAGES:-}"
-  case " ${langs//$'\n'/ } " in
-    *" rust "*) ;;
-    *) die "dormancy: this project does not declare rust, and --all-features is a cargo idea." ;;
-  esac
+  _word_in rust "${langs//$'\n'/ }" ||
+    die "dormancy: this project does not declare rust, and --all-features is a cargo idea."
 
   _dormancy_declared words src
   declared="${words[*]}"

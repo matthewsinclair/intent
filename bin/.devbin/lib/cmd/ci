@@ -1,0 +1,184 @@
+#!/usr/bin/env bash
+#
+# The built-in `ci` (issue I811bd27): start the project's CI workflow on a
+# branch or tag by workflow_dispatch, and with --wait read its verdict to an
+# end. CI starts no run on a branch push, so this is how a run is asked for
+# between releases, and a cut starts its candidate's run through the same
+# dispatch (lib/release.steps, release_ci_dispatch).
+#
+#   ci [--ref <ref>] [--macos] [--wait [<seconds>]]
+#
+# It reads the settings the built-in query reads: release.repo (or the remote a
+# release pushes to first), release.ci.workflow and release.ci.summary, and it
+# refuses under a release.ci.query of the project's own or `-`, whose runs come
+# from no workflow it knows. The run it started is the dispatch run on <ref>
+# that was not listed before the dispatch, and its verdict is ci-state's on that
+# run's commit and ref, the runs listed before passed over, so the words are the
+# release core's: green, failed, pending, none or unknown.
+#
+# EXIT: 0 when the run started (and, with --wait, ended green); 1 when it ended
+# failed; 3 when it was still going at the bound; 4 when it could not be
+# started, found or read, a usage error among them. Never 2, the dispatcher's
+# code for a command it does not know.
+set -euo pipefail
+
+: "${DEVBIN_LIB:?run me through the devbin dispatcher}"
+# shellcheck source=lib/helpers
+. "$DEVBIN_LIB/helpers"
+# shellcheck source=lib/config
+. "$DEVBIN_LIB/config"
+# shellcheck source=lib/release.notes
+. "$DEVBIN_LIB/release.notes"
+# shellcheck source=lib/release.steps
+. "$DEVBIN_LIB/release.steps"
+
+# How many dispatch runs on the ref are listed before and after the dispatch:
+# the new one is the newest, so the list need only reach past it.
+CI_LIST_LIMIT=20
+# How long the run the dispatch started is looked for, in seconds: GitHub lists
+# a dispatched run within moments.
+CI_FIND_SECONDS="$(release_bound DEVBIN_CI_FIND_SECONDS "${DEVBIN_CI_FIND_SECONDS:-120}")" || CI_FIND_SECONDS=120
+
+CI_REPO="" CI_WORKFLOW="" CI_REF="" CI_BEFORE="" CI_ID="" CI_SHA=""
+
+usage() {
+  cat <<EOF
+usage: $DEVBIN_INVOKE ci [--ref <ref>] [--macos] [--wait [<seconds>]]
+
+  Start release.ci.workflow (default tests.yml) on GitHub by workflow_dispatch,
+  and print the run it started.
+
+  --ref <ref>        the branch or tag to run on; default the current branch
+  --macos            pass the workflow's macos input as true, for its macOS leg
+  --wait [<secs>]    read the run's verdict until it ends, at most <secs>, or
+                     release.ci.wait when no number is given
+
+  Exit 0 started (with --wait, green), 1 failed, 3 still going at the bound,
+  4 could not start, find or read it.
+EOF
+}
+
+# ci_refuse <why> -- a refusal that is no verdict: exit 4.
+ci_refuse() {
+  printf '%s: ci: %s\n' "$DEVBIN_NAME" "$1" >&2
+  exit 4
+}
+
+# ci_ids <rows> -- the ids of release_dispatch_runs' rows, space-separated. Pure.
+ci_ids() {
+  local id _ out=""
+  while IFS=$'\t' read -r id _; do
+    [ -n "$id" ] || continue
+    out+="${out:+ }$id"
+  done <<<"$1"
+  printf '%s' "$out"
+}
+
+# ci_find -- one look for the run the dispatch started, as release_wait reads
+# an answer: `found<TAB><id> <sha>` for the newest run on the ref not listed
+# before it, `pending<TAB>...` while there is none, `unknown<TAB><why>` when
+# gh fails.
+# shellcheck disable=SC2329 # called through release_wait
+ci_find() {
+  local rows id sha rc=0
+  rows="$(release_dispatch_runs "$CI_REPO" "$CI_WORKFLOW" "$CI_REF" "$CI_LIST_LIMIT" 2>"${RELEASE_WAIT_DIR:-${TMPDIR:-/tmp}}/ci.err")" || rc=$?
+  if [ "$rc" -ne 0 ]; then
+    printf 'unknown\tgh run list failed: %s\n' "$(head -n 1 "${RELEASE_WAIT_DIR:-${TMPDIR:-/tmp}}/ci.err")"
+    return 0
+  fi
+  while IFS=$'\t' read -r id sha; do
+    [ -n "$id" ] || continue
+    _word_in "$id" " $CI_BEFORE " && continue
+    printf 'found\t%s %s\n' "$id" "$sha"
+    return 0
+  done <<<"$rows"
+  printf 'pending\tno dispatch run of %s on %s is listed yet\n' "$CI_WORKFLOW" "$CI_REF"
+}
+
+# ci_verdict -- ci-state's verdict on the run's commit and ref, the runs listed
+# before the dispatch passed over, as release_wait reads an answer.
+# shellcheck disable=SC2329 # called through release_wait
+ci_verdict() {
+  DEVBIN_RELEASE_TAG="$CI_REF" DEVBIN_RELEASE_PASSED_OVER="$CI_BEFORE" \
+    "$PROJECT_ROOT/bin/devbin" ci-state "$CI_SHA" </dev/null
+}
+
+main() {
+  local macos=no wait=no secs="" q why rows rc=0 answer word detail
+  local -a inputs=()
+  while [ "$#" -gt 0 ]; do
+    case "$1" in
+      -h | --help)
+        usage
+        exit 0
+        ;;
+      --ref)
+        [ "$#" -ge 2 ] && [ -n "$2" ] || { usage >&2; ci_refuse "--ref takes a branch or tag"; }
+        CI_REF="$2"
+        shift 2
+        ;;
+      --macos)
+        macos=yes
+        shift
+        ;;
+      --wait)
+        wait=yes
+        shift
+        if [ "$#" -gt 0 ] && [[ "$1" =~ ^[0-9]+$ ]]; then
+          secs="$((10#$1))"
+          shift
+        fi
+        ;;
+      *)
+        usage >&2
+        ci_refuse "'$1' is not an option of ci"
+        ;;
+    esac
+  done
+
+  cfg_load_project ci || exit 4
+  cfg_validate || ci_refuse "$(config_shown) does not validate (above)"
+  q="$(cfg_release_get ci.query)" || exit 4
+  if is_no_default "$q"; then
+    ci_refuse "release.ci.query is -, the opt-out, so this project reads no CI"
+  elif ! cfg_ci_query_is_builtin "$q"; then
+    ci_refuse "release.ci.query is '$q', not the built-in $_DEVBIN_CI_BUILTIN_QUERY, so the workflow its runs come from is not known here"
+  fi
+  CI_WORKFLOW="$(cfg_release_get ci.workflow)" || exit 4
+  CI_REPO="$(release_repo_declared)" || ci_refuse "$CI_REPO"
+  command -v gh >/dev/null 2>&1 || ci_refuse "gh is not installed, so no run can be started"
+  if [ -z "$CI_REF" ]; then
+    CI_REF="$(git -C "$PROJECT_ROOT" symbolic-ref --quiet --short HEAD)" ||
+      ci_refuse "HEAD is detached, so there is no current branch to run on -- pass --ref <ref>"
+  fi
+  if [ "$wait" = yes ] && [ -z "$secs" ]; then
+    secs="$(release_seconds "$(cfg_release_get ci.wait)")" || ci_refuse "release.ci.wait cannot be read as a duration (above)"
+  fi
+  [ "$macos" = no ] || inputs+=(macos=true)
+
+  rows="$(release_dispatch_runs "$CI_REPO" "$CI_WORKFLOW" "$CI_REF" "$CI_LIST_LIMIT")" ||
+    ci_refuse "the dispatch runs of $CI_WORKFLOW on $CI_REF could not be listed (gh, above), so the run a dispatch starts could not be told from them"
+  CI_BEFORE="$(ci_ids "$rows")"
+
+  release_ci_dispatch "$CI_REPO" "$CI_WORKFLOW" "$CI_REF" "${inputs[@]}" >&2 || rc=$?
+  [ "$rc" -eq 0 ] || ci_refuse "gh workflow run $CI_WORKFLOW --ref $CI_REF failed (exit $rc, above)"
+
+  answer="$(release_wait "$CI_FIND_SECONDS" pending unknown ci_find)"
+  word="${answer%%$'\t'*}" detail="${answer#*$'\t'}"
+  [ "$word" = found ] || ci_refuse "$CI_WORKFLOW was started on $CI_REF, and its run was not found within ${CI_FIND_SECONDS}s: $detail"
+  CI_ID="${detail%% *}" CI_SHA="${detail#* }"
+  printf 'ci: started %s on %s by dispatch: run %s at %s\n' "$CI_WORKFLOW" "$CI_REF" "$CI_ID" "${CI_SHA:0:12}"
+  [ "$wait" = yes ] || exit 0
+
+  answer="$(release_wait "$secs" "pending none" unknown ci_verdict)"
+  word="${answer%%$'\t'*}" detail="${answer#*$'\t'}"
+  printf 'ci: %s: %s\n' "$word" "$detail"
+  case "$word" in
+    green) exit 0 ;;
+    failed) exit 1 ;;
+    pending | none) exit 3 ;;
+    *) exit 4 ;;
+  esac
+}
+
+main "$@"

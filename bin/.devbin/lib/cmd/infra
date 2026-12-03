@@ -110,7 +110,7 @@ case "$verb" in
   ""|-h|--help) usage; exit 0 ;;
   show|check) ;;
   *)
-    # Sub-families (mail, dns, runtime) are routed by devbin's own `.d/`
+    # Sub-families (init, mail, profiles) are routed by devbin's own `.d/`
     # dispatch before ever reaching here, so an unknown verb at this point is
     # genuinely unknown rather than merely unrouted.
     die "infra: unknown verb \`$verb\` (try: ${DEVBIN_INVOKE:-bin/devbin} infra --help)"
@@ -118,21 +118,17 @@ case "$verb" in
 esac
 
 profile="$(infra_resolve_profile "$explicit")" || exit 1
-cfg_load "$profile"
-# The raw path, for the one question cfg_* structurally cannot answer: was a key
-# WRITTEN? A valueless key produces no cache row and is indistinguishable from
-# one nobody typed.
-_DEVBIN_INFRA_FILE="$profile"
-infra_validate_profile || die "infra: the PROFILE is malformed. Nothing was checked against the live estate -- fix the profile first."
+# Loaded and validated by infra_load_profile, the one load (lib/infra).
+infra_load_profile "$profile" || die "infra: the PROFILE is malformed. Nothing was checked against the live estate -- fix the profile first."
 
 case "$verb" in
   show)
     printf 'profile: %s\n' "$profile"
-    printf 'name:    %s\n' "$(cfg_get name '(unnamed)')"
+    printf 'name:    %s\n' "$(infra_profile_name)"
     printf 'domains:\n'
-    for h in $(cfg_list domains); do
-      printf '  %-16s %s\n' "$h" "$(cfg_get "domains.$h.name")"
-    done
+    while IFS=$'\t' read -r h fqdn; do
+      [ -z "$h" ] || printf '  %-16s %s\n' "$h" "$fqdn"
+    done <<<"$(infra_domain_pairs)"
     ;;
   check)
     # THE unreviewed GATE, and it REFUSES rather than warns. `init` emits
@@ -180,6 +176,6 @@ EOF
     infra_check_consistency
     # Once per run, after every domain: why any read met a reply without AA.
     infra_check_cause
-    infra_check_report "$profile" "$(cfg_get name '(unnamed)')"
+    infra_check_report "$profile" "$(infra_profile_name)"
     ;;
 esac

@@ -32,7 +32,7 @@ usage() {
   cat <<EOF
 usage: $DEVBIN_INVOKE vendor [--from <dir>] [--all]
 
-  --from <dir>   the devbin to compare against (default: the source the manifest records)
+  --from <dir>   the devbin to compare against (default: the tree this machine's switch names)
   --all          list every file, including the ones that are level
 
 Reports how the vendored runtime differs from the devbin it came from, and what
@@ -65,7 +65,7 @@ _explain() {
 
 main() {
   local from="" all="" dstroot srcroot states line state rel
-  local tracked=0 divergent=0 unlisted=0 unreadable=0 direction recorded unvouched
+  local tracked=0 divergent=0 unlisted=0 unreadable=0 direction recorded
 
   while [ $# -gt 0 ]; do
     case "$1" in
@@ -88,57 +88,12 @@ main() {
 
   dstroot="${PROJECT_ROOT:?}"
 
-  is_devbin_installed "$dstroot" || {
-    # The same shapes upgrade distinguishes, and for the same reason: the
-    # devbin source checkout runs its own lib/ in place, so there is no vendored
-    # copy to compare and pointing it at `install --into` would name the command
-    # install refuses.
-    if is_devbin_source "$dstroot"; then
-      warn "devbin is not installed here -- this is the devbin source checkout, which runs lib/ in place"
-      warn "  there is nothing vendored to compare; a project installed FROM it can ask its own $DEVBIN_INVOKE vendor"
-    else
-      warn "devbin is not installed here -- there is no vendored runtime at $dstroot/bin/.devbin/lib"
-      warn "  to install it:  <path-to-devbin>/bin/devbin install --into $dstroot"
-    fi
-    return 1
-  }
-
-  # A MANIFEST IT CANNOT READ IS REFUSED, FIRST (issue 0144): the rows compare
-  # this tree with the manifest, and it read as none -- every file new, and
-  # with no --from the recorded source as unrecorded.
-  manifest_readable "$dstroot" ||
-    die "cannot read $DEVBIN_MANIFEST_REL (named above), so this tree cannot be compared; make it readable, eg chmod u+r $DEVBIN_MANIFEST_REL"
-
-  # AND ONE THAT IS NOT THERE IS REFUSED THE SAME WAY (issue 0146). Every file
-  # read as new: one matching the source as level, so a tree with nothing
-  # recorded said "Level with", and an edit as behind, "upgrade would replace
-  # this". Which files were edited here is the half of the answer nobody has.
-  if unvouched="$(manifest_unvouched "$dstroot")"; then
-    warn "$(manifest_unvouched_said "$unvouched"), so which vendored files were edited here cannot be told, and this tree cannot be compared"
-    warn "  upgrade refuses it too; to replace every vendored file, an edit included:"
-    warn "    $DEVBIN_INVOKE upgrade --from <dir> --force"
-    warn "    <path-to-devbin>/bin/devbin install --into $dstroot --force"
-    return 1
-  fi
-
-  if [ -n "$from" ]; then
-    # Read by logical_dir, from the current directory alone (issue 0267): a
-    # bare cd found a relative name through CDPATH and read `-` as $OLDPWD,
-    # and its printed line went into the source.
-    logical_dir "$from" srcroot 2>/dev/null || die "no such directory: $from"
-  else
-    srcroot="$(manifest_source "$dstroot" 2>/dev/null || true)"
-    [ -n "$srcroot" ] ||
-      die "$(source_unplaced_why "$dstroot") -- $(source_unplaced_fix "$dstroot" "$PROJECT_ROOT")"
-  fi
-
-  is_devbin_source "$srcroot" || {
-    warn "not a devbin source: $srcroot"
-    warn "  (looked for bin/devbin and a lib/ beside it)"
-    source_override_note "$dstroot" "$from"
-    warn "  name a different one with:  $DEVBIN_INVOKE vendor --from <dir>"
-    return 1
-  }
+  # NOT INSTALLED, A MANIFEST IT CANNOT READ, ONE MISSING OR EMPTY, AND A
+  # SOURCE THAT IS NO DEVBIN: vendored_source_root's refusals, which upgrade
+  # makes too (lib/install; issue I0602041). Vendor has no --force, so a tree
+  # with nothing recorded is never compared: which files were edited here is
+  # the half of the answer nobody has.
+  srcroot="$(vendored_source_root vendor "$from" "")" || return 1
 
   init_colors auto
   printf 'devbin vendor -- %s\n\n' "$dstroot"

@@ -41,6 +41,8 @@
 #   release_text_shown <text> <url>...           text as a message may print it, each url's userinfo left out
 #   release_repo <declared-repo> <declared-remote>
 #                                                the repository gh is told about
+#   release_repo_reason <repo> <remote>          release_repo, its refusal bare
+#   release_repo_declared                        release_repo_reason over release.repo and the first remote
 #   release_repo_named <host-path>               a url's repository as one is written (pure)
 #   release_repo_folded <repo>                   a repository in the one form two of them compare in (pure)
 #   release_repo_split <repo>                    a repository as `<host><TAB><owner/name>`, no host for OWNER/NAME (pure)
@@ -50,6 +52,10 @@
 #   release_candidate_pick <repo> <lines>        that remote, of each remote's push urls (pure)
 #   release_candidate_ref <template> <tag>       the candidate's branch for a tag (pure)
 #   release_gh <repo> <group> <verb> [args...]   every gh call the release core makes
+#   release_ci_dispatch <repo> <workflow> <ref> [<input>=<value>...]
+#                                                a workflow_dispatch run of <workflow> started on <ref>
+#   release_dispatch_runs <repo> <workflow> <ref> <limit>
+#                                                the workflow_dispatch runs of <workflow> on <ref>, newest first
 #   release_read_object <object> <tag> <declared-repo> <declared-remote>
 #                                                the object step's postcondition
 #   release_read_object_content <repo> <tag> <title> <body-file>
@@ -69,7 +75,6 @@
 #   release_sums_agree <assets> <sums>           SHA256SUMS against the object's other assets and their digests
 #   release_read_assets <repo> <tag>             the object row's assets half: what the attach's last write says
 #   release_workflow_writers <file>              every release-writing step one workflow carries
-#   release_seconds <duration>                   a declared wait (ci.wait, object_wait, assets.wait), in seconds
 #   release_group_start <out> <err> <group> <cmd>...
 #                                                a run started in a process group of its own
 #   release_group_kill <group> [<signal>]        that run's whole group signalled
@@ -77,6 +82,15 @@
 #   release_run_stop <running> <pid> <group> <seconds> <unwritten>
 #                                                that run stopped, its whole group, for its caller to reap
 #   release_stopped_status <status>              whether a reaped status is a stop's TERM or KILL
+#   release_track_start <leg> <what> <scratch> <cmd>...
+#                                                a cut's background leg started, tracked by its name
+#   release_track_running <leg>                    whether that leg's run is a running job of this shell
+#   release_track_reap <leg>                       that leg's run reaped once it has ended
+#   release_track_ended <leg> <name> <sha> <verdict> [<tail>]
+#                                                that leg's line once its run has ended
+#   release_track_out <leg>                        the file that leg's run writes its output to
+#   release_track_last_line <leg>                  the last line of that leg's output
+#   release_track_stop <leg> <seconds>             that leg's run stopped, its whole group, and reaped
 #   release_run_bounded <seconds> <out> <err> <cmd>...
 #                                                a call killed at a deadline, 124 when it was
 #   release_bound <name> <value>                 a bound's override; the default unless a whole number
@@ -262,6 +276,17 @@ release_resolve() {
   printf '%s\t%s\tnew\n' "$v" "$tag"
 }
 
+# release_tag_annotated <tag> -- status 0 when refs/tags/<tag> names a tag
+# object, an annotated tag, as every tag the core makes is; 1 when it is
+# lightweight; 2 when git cannot say what it names. Read as release_commit
+# reads. The one test (issue I0a71175), which formula's tag_commit and
+# release_tag_reuse_note ask.
+release_tag_annotated() {
+  local kind
+  kind="$(git --no-optional-locks cat-file -t "refs/tags/$1" 2>/dev/null)" || return 2
+  [ "$kind" = tag ]
+}
+
 # release_commit <tag> -- `<sha><TAB>tag` when the tag exists (its commit), else
 # `<sha><TAB>HEAD`. The release commit is HEAD while no tag for the target
 # exists and the tag's commit once it does, so a finished release read after
@@ -445,7 +470,7 @@ release_read_stamp() {
     printf 'UNREADABLE\tthe generated views cannot be compared: %s\n' "${views//$'\n'/ }"
     return 0
   fi
-  [ "$have" = "$v" ] || missing+="; ${DEVBIN_VERSION_FILE:-VERSION} is $have"
+  [ "$have" = "$v" ] || missing+="; $(project_version_file) is $have"
   case "$state" in
     "dated "*) ;;
     *) missing+="; the note for $v is $state" ;;
@@ -460,7 +485,7 @@ release_read_stamp() {
     fi
   fi
   if [ -z "$missing" ]; then
-    printf 'already\t%s is %s and its note is %s%s\n' "${DEVBIN_VERSION_FILE:-VERSION}" "$v" "$state" "$aside"
+    printf 'already\t%s is %s and its note is %s%s\n' "$(project_version_file)" "$v" "$state" "$aside"
   else
     printf 'pending\t%s\n' "${missing#; }"
   fi
@@ -474,7 +499,7 @@ release_read_stamp() {
 # which only running those commands can tell; the cut adds them at the stamp step.
 release_owned() {
   local root="$1" v="$2" notes s
-  printf '%s\n' "${DEVBIN_VERSION_FILE:-VERSION}"
+  printf '%s\n' "$(project_version_file)"
   while IFS= read -r s; do
     [ -z "$s" ] || printf '%s\n' "$s"
   done <<<"${DEVBIN_VERSION_SIDECARS:-}"
@@ -524,7 +549,8 @@ release_lock_own_aside() {
 
 # release_dirt [all|out|in] -- every dirty path in the working tree, one per
 # line: staged, modified, deleted, and untracked but not ignored, which the
-# tree rule counts as dirt too. A rename or copy is both of its paths.
+# tree rule counts as dirt too. A rename or copy is both of its paths, in
+# either column of git's status (status_paths, issue Ifc7c3e3).
 #
 # THE SCOPE IS RELEASE_UNREAD'S (issue 0355), through unread_pathspec, the one
 # rule for a path under the list: `out` leaves the listed paths out, as each
@@ -536,7 +562,8 @@ release_lock_own_aside() {
 #
 # READ WITH -z, so a path holding a space or a quote is the path and not git's
 # quoting of it: the owned-set test compares these with notes_paths' spelling.
-# The status is git's, read with its records by nul_read (issue 0342).
+# The status is git's, read with its records by status_paths through nul_read
+# (issue 0342).
 #
 # WITHOUT THE OPTIONAL LOCK, AND NOTHING ELSE (issue 0094): `release check` is
 # read-only, and a plain `git status` rewrites a stale index under that lock. Not
@@ -548,8 +575,8 @@ release_lock_own_aside() {
 # and release_commit's all name the one repository at the project root
 # (ST0011).
 release_dirt() {
-  local scope="${1:-all}" entry second=no rc=0
-  local -a entries=() spec=()
+  local scope="${1:-all}"
+  local -a spec=()
   case "$scope" in
     all) ;;
     out) unread_pathspec spec out ;;
@@ -559,17 +586,7 @@ release_dirt() {
       ;;
     *) die "devbin defect: release_dirt was asked for the scope '$scope', not all, out or in" ;;
   esac
-  nul_read entries git --no-optional-locks status --porcelain=v1 -z --untracked-files=all ${spec[@]+"${spec[@]}"} || rc=$?
-  for entry in ${entries[@]+"${entries[@]}"}; do
-    if [ "$second" = yes ]; then
-      printf '%s\n' "$entry"
-      second=no
-      continue
-    fi
-    printf '%s\n' "${entry:3}"
-    case "${entry:0:1}" in R | C) second=yes ;; esac
-  done
-  return "$rc"
+  status_paths git --no-optional-locks status --porcelain=v1 -z --untracked-files=all ${spec[@]+"${spec[@]}"}
 }
 
 # release_outside <paths> <owned> -- the lines of <paths> that are not lines of
@@ -1081,9 +1098,8 @@ release_read_tag() {
 # answer is the one that passes, so no caller decides by matching
 # release_read_tag's prose.
 release_tag_reuse_note() {
-  local tag="$1" root="$2" v="$3" kind notes message
-  kind="$(git cat-file -t "refs/tags/$tag" 2>/dev/null)" || kind=unknown
-  if [ "$kind" != tag ]; then
+  local tag="$1" root="$2" v="$3" notes message
+  if ! release_tag_annotated "$tag"; then
     printf '; it is lightweight, and the core makes annotated tags -- reused as found, never rewritten'
   elif [ -z "$root" ]; then
     printf '; its message could not be compared with the notes body, because the release commit could not be materialised (above)'
@@ -1154,38 +1170,16 @@ release_remote_urls() {
   return 0
 }
 
-# _release_url_named <url> -- <url> read as HOST<TAB>OWNER/NAME through
-# url_host_path, and read again with the `/`s its path opens with dropped where
-# that finds no OWNER/NAME, since git's scp form (`host:/owner/name`) and a
-# doubled slash after the host both carry one. Fails, with nothing printed, at
-# url_host_path's status where it cannot be read so: 2 for a url naming no
-# host, 3 for a host still holding an @, 4 for a path that is not OWNER/NAME.
-# Pure. THE ONE READING of a url as a repository: _release_repo_key,
+# _release_url_named <url> -- <url> read as HOST<TAB>OWNER/NAME by
+# url_host_path, which drops the `/`s a path opens with, as git's scp form
+# (`host:/owner/name`) and a doubled slash after the host both carry one (issue
+# Iaf9c996). Fails, with nothing printed, at url_host_path's status: 2 for a
+# url naming no host, 3 for a host still holding an @, 4 for a path that is not
+# OWNER/NAME. Pure. THE ONE READING of a url as a repository: _release_repo_key,
 # release_repo and release_candidate_pick each ask it, so a url one of them
 # reads as naming a repository the others read the same.
 _release_url_named() {
-  local url="$1" hp rc=0 rest host path
-  hp="$(url_host_path "$url")" || rc=$?
-  if [ "$rc" -eq 4 ]; then
-    # The path, its leading slashes dropped, read again.
-    case "$url" in
-      *://*)
-        rest="${url#*://}"
-        host="${rest%%/*}"
-        path="${rest#"$host"}"
-        url="${url%%://*}://$host/${path#"${path%%[!/]*}"}"
-        ;;
-      *:*)
-        host="${url%%:*}"
-        path="${url#*:}"
-        url="$host:${path#"${path%%[!/]*}"}"
-        ;;
-    esac
-    rc=0
-    hp="$(url_host_path "$url")" || rc=$?
-  fi
-  [ "$rc" -eq 0 ] || return "$rc"
-  printf '%s\n' "$hp"
+  url_host_path "$1"
 }
 
 # _release_repo_key <url> -- the repository <url> names, as one line:
@@ -1410,7 +1404,7 @@ release_read_remote() {
     return 0
   elif [ "$rtag" != "$ltag" ]; then
     local shape="a different $tag"
-    if [ -z "$rpeel" ] && [ "$(git cat-file -t "$ltag" 2>/dev/null)" = tag ]; then
+    if [ -z "$rpeel" ] && release_tag_annotated "$tag"; then
       shape="a lightweight $tag where this checkout's is annotated"
     fi
     printf 'UNREADABLE\t%s carries %s (%s, here %s), so the push can neither be skipped nor made\n' \
@@ -1560,11 +1554,11 @@ release_repo() {
     warn "release: release.repo is not declared and remote $(release_url_shown "$remote") has no url -- declare release.repo: OWNER/NAME"
     return 1
   fi
-  # THE PARSE IS _release_url_named's, url_host_path's (lib/helpers) with git's
-  # leading-slash forms read again, each refusal named here. A host holding an
-  # @ is refused (issue 0188): read at the first @, the rest of a password
-  # became the host, and reached gh's arguments and pre-flight's message as
-  # one, while release_url_shown reads at the last.
+  # THE PARSE IS _release_url_named's, url_host_path's (lib/helpers), which
+  # reads git's leading-slash forms too, each refusal named here. A host
+  # holding an @ is refused (issue 0188): read at the first @, the rest of a
+  # password became the host, and reached gh's arguments and pre-flight's
+  # message as one, while release_url_shown reads at the last.
   hp="$(_release_url_named "$url")" || rc=$?
   case "$rc" in
     0) ;;
@@ -1582,6 +1576,40 @@ release_repo() {
       ;;
   esac
   release_repo_named "$hp"
+}
+
+# release_repo_reason <declared-repo> <declared-remote> -- release_repo's
+# answer, its refusal made bare: the repository on stdout at status 0; why it
+# cannot be named, on one line and without warn's `<name>: release: `, at
+# status 1. Every caller words the reason for its own reader, so none strips
+# the prefixes itself (issue Ibc8b16d).
+release_repo_reason() {
+  local out
+  if out="$(release_repo "$1" "$2" 2>&1)"; then
+    printf '%s\n' "$out"
+    return 0
+  fi
+  out="${out#"$DEVBIN_NAME: "}"
+  out="${out#release: }"
+  printf '%s\n' "${out//$'\n'/ }"
+  return 1
+}
+
+# release_repo_declared -- release_repo_reason over release.repo and the first
+# declared remote (cfg_release_first_remote), the two every verb that names
+# the release repository reads; a read of either that fails is a reason too.
+# The one reading of the pair (issue Ibc8b16d).
+release_repo_declared() {
+  local repo remote
+  repo="$(cfg_release_get repo)" || {
+    printf 'release.repo cannot be read\n'
+    return 1
+  }
+  remote="$(cfg_release_first_remote)" || {
+    printf 'the first declared remote cannot be read\n'
+    return 1
+  }
+  release_repo_reason "$repo" "$remote"
 }
 
 # release_repo_named <host-path> -- _release_url_named's HOST<TAB>OWNER/NAME as
@@ -1788,6 +1816,33 @@ release_gh() {
   fi
 }
 
+# release_ci_dispatch <repo> <workflow> <ref> [<input>=<value>...] -- a
+# workflow_dispatch run of the workflow file <workflow> started on the branch
+# or tag <ref> of <repo>, each <input>=<value> passed as one of its inputs
+# (issue I811bd27). THE ONE DISPATCH: `bin/devbin ci` and a cut whose
+# candidate push starts no run (release_fires_read answers dispatch) each start
+# their run here. gh says what it did, or why not, and its status is the
+# answer; the run it starts is found by its caller, by ref and commit, as every
+# other run is read.
+release_ci_dispatch() {
+  local repo="$1" wf="$2" ref="$3" kv
+  local -a fields=()
+  shift 3
+  for kv in "$@"; do fields+=(-f "$kv"); done
+  release_gh "$repo" workflow run "$wf" --ref "$ref" "${fields[@]}"
+}
+
+# release_dispatch_runs <repo> <workflow> <ref> <limit> -- the workflow_dispatch
+# runs of the workflow file <workflow> on the branch or tag <ref>, at most
+# <limit>, newest first, `<id><TAB><head-sha>` a line: the runs `bin/devbin ci`
+# reads before and after its dispatch, so the one it started is the id that
+# was not there before. Asked by ref and event, which release_runs_list, the
+# lister of one commit's runs, cannot be. gh's words on stderr, its status.
+release_dispatch_runs() {
+  release_gh "$1" run list --workflow "$2" --branch "$3" --event workflow_dispatch --limit "$4" \
+    --json databaseId,headSha --jq '.[] | [(.databaseId | tostring), .headSha] | @tsv'
+}
+
 # release_read_object <object> <tag> <declared-repo> <declared-remote> --
 # the object step's postcondition. <declared-repo> and <declared-remote> are
 # release_repo's. Under
@@ -1801,8 +1856,8 @@ release_read_object() {
     printf 'UNREADABLE\tgh is not installed, so whether %s has a release object cannot be read (object: %s)\n' "$tag" "$object"
     return 0
   fi
-  if ! repo="$(release_repo "$3" "$4" 2>&1)"; then
-    printf 'UNREADABLE\t%s\n' "${repo#release: }"
+  if ! repo="$(release_repo_reason "$3" "$4")"; then
+    printf 'UNREADABLE\t%s\n' "$repo"
     return 0
   fi
   out="$(release_gh "$repo" release view "$tag" 2>&1 >/dev/null)" || rc=$?
@@ -2100,21 +2155,11 @@ release_sums_text() {
 # with no GitHub digest to compare. An object with no other asset is pending
 # too, since the attach never leaves one so. Pure.
 release_sums_agree() {
-  local line name state digest i at bad="" n=0
-  local -a sn=() ss=() seen=()
-  while IFS= read -r line; do
-    [ -n "$line" ] || continue
-    if [[ ! "$line" =~ ^([0-9a-f]{64})\ \ (.+)$ ]]; then
-      bad+="; a line of it is not '<sha256>  <name>': $line"
-      continue
-    fi
-    for i in "${!sn[@]}"; do
-      [ "${sn[$i]}" != "${BASH_REMATCH[2]}" ] || bad+="; it names ${BASH_REMATCH[2]} twice"
-    done
-    sn+=("${BASH_REMATCH[2]}")
-    ss+=("${BASH_REMATCH[1]}")
-    seen+=(no)
-  done <<<"$2"
+  local name state digest i at bad="" n=0 fault
+  local -a sn=() ss=() seen=() faults=()
+  sums_lines sn ss faults "$2"
+  for fault in ${faults[@]+"${faults[@]}"}; do bad+="; $fault"; done
+  for i in "${!sn[@]}"; do seen+=(no); done
   while IFS=$'\t' read -r name state digest; do
     [ -n "$name" ] && [ "$name" != SHA256SUMS ] || continue
     n=$((n + 1))
@@ -2237,39 +2282,6 @@ release_workflow_writers() {
     }
     END { if (cont) check(buf, start) }
   ' "$1"
-}
-
-# release_seconds <duration> -- a declared wait (`ci.wait`, `object_wait`,
-# `assets.wait`) in seconds. The config validator admits a whole number of s, m or h and nothing
-# else, so anything else here is a caller's mistake, refused naming it.
-release_seconds() {
-  local n
-  if [[ ! "$1" =~ ^([0-9]+)([smh])$ ]]; then
-    printf 'release: "%s" is not a duration (a whole number of s, m or h)\n' "$1" >&2
-    return 1
-  fi
-  n=$((10#${BASH_REMATCH[1]}))
-  case "${BASH_REMATCH[2]}" in
-    s) printf '%s\n' "$n" ;;
-    m) printf '%s\n' "$((n * 60))" ;;
-    h) printf '%s\n' "$((n * 3600))" ;;
-  esac
-}
-
-# release_kib <size> -- a declared size (`gate_cache.max`) in KiB. The config
-# validator admits a whole number of M or G above 0 and nothing else, so
-# anything else here is a caller's mistake, refused naming it.
-release_kib() {
-  local n
-  if [[ ! "$1" =~ ^([1-9][0-9]*)([MG])$ ]]; then
-    printf 'release: "%s" is not a size (a whole number of M or G above 0)\n' "$1" >&2
-    return 1
-  fi
-  n="${BASH_REMATCH[1]}"
-  case "${BASH_REMATCH[2]}" in
-    M) printf '%s\n' "$((n * 1024))" ;;
-    G) printf '%s\n' "$((n * 1024 * 1024))" ;;
-  esac
 }
 
 # release_group_start <out> <err> <group> <cmd>... -- <cmd> started in the
@@ -2467,6 +2479,121 @@ release_stopped_status() {
   [ "$1" -eq $((128 + $(kill -l TERM))) ] || [ "$1" -eq $((128 + $(kill -l KILL))) ]
 }
 
+# THE LEG TRACKER (issue I8a36ebc): the one copy of a cut's background leg,
+# for the local gates and the macOS stage alike, keyed by the leg's name. A
+# start runs the leg's command in a process group of its own
+# (release_group_start), a job of the cut's shell, its output, its group's id
+# and the job table's file in the cut's scratch, so start, reap and stop run in
+# that shell, never in a command substitution. While the job runs the leg is
+# pending, whatever its record says; once it has ended and been reaped, its own
+# status decides and the record gives the detail (release_track_ended). Whether
+# it runs is asked of the job table (release_job_running), never of its pid or
+# group, which another process can hold once the job has ended, so a stop after
+# its end signals nothing.
+#
+# Per leg: its words in messages, its job's pid (let go once reaped), its
+# output, its group's id file, its job table, its state (running, then ended),
+# and its reaped status. Empty until a start starts a run.
+declare -gA RELEASE_TRACK_WHAT=() RELEASE_TRACK_PID=() RELEASE_TRACK_OUT=() RELEASE_TRACK_GROUP=()
+declare -gA RELEASE_TRACK_TABLE=() RELEASE_TRACK_STATE=() RELEASE_TRACK_RC=()
+
+# release_track_start <leg> <what> <scratch> <cmd>... -- <cmd> started as <leg>'s
+# run, <what> its words in messages, its files in <scratch>. Run in the cut's
+# own shell.
+release_track_start() {
+  local leg="$1"
+  RELEASE_TRACK_WHAT[$leg]="$2" RELEASE_TRACK_OUT[$leg]="$3/leg.$leg.out"
+  RELEASE_TRACK_GROUP[$leg]="$3/leg.$leg.group" RELEASE_TRACK_TABLE[$leg]="$3/leg.$leg.jobs"
+  shift 3
+  release_group_start "${RELEASE_TRACK_OUT[$leg]}" "" "${RELEASE_TRACK_GROUP[$leg]}" "$@"
+  RELEASE_TRACK_PID[$leg]=$! RELEASE_TRACK_STATE[$leg]=running
+}
+
+# release_track_running <leg> -- 0 while <leg>'s run is a running job of this
+# shell, 1 when it is not or none was started, 3 when the job table could not
+# be written to be read, said once (release_job_running).
+release_track_running() {
+  release_job_running "${RELEASE_TRACK_PID[$1]:-}" "${RELEASE_TRACK_TABLE[$1]:-}" "${RELEASE_TRACK_WHAT[$1]:-}"
+}
+
+# release_track_reap <leg> -- <leg>'s run, once it no longer runs, reaped in this
+# shell (_release_track_wait). Nothing while it runs, or when none was started.
+# The cut's loop reaps it before it reads the leg, since the read runs in a
+# command substitution, which cannot wait for a job of the cut's.
+release_track_reap() {
+  if [ "${RELEASE_TRACK_STATE[$1]:-}" = running ] && ! release_track_running "$1"; then
+    _release_track_wait "$1"
+  fi
+}
+
+# _release_track_wait <leg> -- wait for <leg>'s run and keep its status, its
+# state ended, and its pid let go, so nothing later asks after or signals a
+# number another process may hold by then.
+_release_track_wait() {
+  local rc=0
+  wait "${RELEASE_TRACK_PID[$1]}" || rc=$?
+  RELEASE_TRACK_RC[$1]="$rc" RELEASE_TRACK_PID[$1]="" RELEASE_TRACK_STATE[$1]=ended
+}
+
+# release_track_ended <leg> <name> <sha> <verdict> [<tail>] -- <leg>'s line once
+# its run has ended and been reaped, <verdict> the newest record's
+# `<word><TAB><detail>` for <sha>, <name> the leg as its line names it: a run
+# that failed is failed, named with its exit and the newest record's word and
+# detail, <tail> after; one that passed is the record's green, or failed
+# naming the record's own word and detail when the record a cut reads does not
+# read green, a seal that stands for no commit among them. A run that failed
+# before its record's commit: line leaves an earlier run's record the newest,
+# so it is only "the newest record", whichever run wrote it.
+release_track_ended() {
+  local rc="${RELEASE_TRACK_RC[$1]:-}" v="$4"
+  if [ "$rc" != 0 ]; then
+    printf 'failed\t%s ended (exit %s) at %s, and the newest record of it reads %s: %s%s\n' \
+      "$2" "$rc" "${3:0:12}" "${v%%$'\t'*}" "${v#*$'\t'}" "${5:-}"
+  elif [ "${v%%$'\t'*}" = green ]; then
+    printf '%s\n' "$v"
+  else
+    printf 'failed\t%s passed, and the record a cut reads for %s does not read green: %s, %s\n' \
+      "$2" "${3:0:12}" "${v%%$'\t'*}" "${v#*$'\t'}"
+  fi
+}
+
+# release_track_out <leg> -- the file <leg>'s run writes its output to, empty
+# when none was started.
+release_track_out() {
+  printf '%s\n' "${RELEASE_TRACK_OUT[$1]:-}"
+}
+
+# release_track_last_line <leg> -- the last line of <leg>'s output that holds
+# anything, or what stands in for it.
+release_track_last_line() {
+  local l out="${RELEASE_TRACK_OUT[$1]:-}"
+  l="$(awk 'NF { l = $0 } END { print l }' "$out" 2>/dev/null)" || l=""
+  printf '%s\n' "${l:-its output, $out, holds no line}"
+}
+
+# release_track_stop <leg> <seconds> -- <leg>'s run stopped, if it still runs
+# (release_run_stop: its whole group sent TERM, given <seconds> to end, then
+# sent KILL), then reaped. Status 0 when this stop ended it: its group
+# signalled, and its reaped status the TERM's or the KILL's. 1 when no run was
+# started, it had ended on its own, its status kept and read as the loop reads
+# it, or its group was never written, which release_run_stop names. It prints
+# nothing else, so the cut says it in its own way (release_say).
+release_track_stop() {
+  local _release_track_stopping="$1" rc=0
+  [ "${RELEASE_TRACK_STATE[$1]:-}" = running ] || return 1
+  release_run_stop _release_track_stopping_running "${RELEASE_TRACK_PID[$1]}" "${RELEASE_TRACK_GROUP[$1]}" "$2" \
+    "release: legs: the process group of ${RELEASE_TRACK_WHAT[$1]} was never written to ${RELEASE_TRACK_GROUP[$1]}, so the stop signals the wrapper's own process alone, and a process the run started may run on" ||
+    rc=$?
+  _release_track_wait "$1"
+  [ "$rc" = 0 ] && release_stopped_status "${RELEASE_TRACK_RC[$1]}"
+}
+
+# _release_track_stopping_running -- release_track_running for the leg
+# release_track_stop stops, the <running> release_run_stop asks with no words.
+_release_track_stopping_running() {
+  release_track_running "$_release_track_stopping"
+}
+
 # release_run_bounded <seconds> <out> <err> <cmd>... -- run <cmd> with its
 # stdout in <out>, its stderr in <err> and no stdin, and kill it at <seconds>.
 # Returns the command's own status, or 124 when the deadline killed it.
@@ -2629,7 +2756,7 @@ release_wait() {
     elif [ -z "$answer" ]; then
       answer="$(printf '%s\tanswered nothing (exit %s): %s' "$cutoff" "$rc" "$(head -n 1 "$dir/err")")"
     fi
-    case "$keep" in *" ${answer%%$'\t'*} "*) ;; *) break ;; esac
+    _word_in "${answer%%$'\t'*}" "$keep" || break
     left=$((deadline - SECONDS))
     [ "$left" -gt 0 ] || break
     sleep "$((left < RELEASE_POLL_SECONDS ? left : RELEASE_POLL_SECONDS))"

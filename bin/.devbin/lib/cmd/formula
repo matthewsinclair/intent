@@ -273,20 +273,22 @@ formula_revision() {
 # tag_commit <tag> -- the commit the annotated <tag> names in this checkout,
 # read from git. Dies on a tag that does not exist and on a lightweight one.
 tag_commit() {
-  local kind
-  # Asked first, so the rc 1 below means only that no such tag exists: a
-  # repository git refuses to read (safe.directory, issue 0179) would otherwise
-  # read as a missing tag (0195).
-  git_readonly -C "$PROJECT_ROOT" rev-parse --git-dir >/dev/null ||
-    die "cannot read the git repository at $PROJECT_ROOT (above)"
-  git_readonly -C "$PROJECT_ROOT" rev-parse -q --verify "refs/tags/$1" >/dev/null ||
-    die "no tag '$1' in $PROJECT_ROOT"
-  kind="$(git_readonly -C "$PROJECT_ROOT" cat-file -t "refs/tags/$1")" ||
-    die "cannot read what kind of tag '$1' is (above)"
-  [ "$kind" = tag ] ||
-    die "'$1' is a lightweight tag, and every release tag is annotated, so it is not a release"
-  git_readonly -C "$PROJECT_ROOT" rev-parse --verify "$1^{commit}" ||
-    die "cannot read the commit '$1' names (above)"
+  local line rc=0
+  # release_commit, the core's one reader of the commit a tag names (issue
+  # I0a71175), asked in this checkout with git's local variables cleared, as
+  # git_readonly asks: it reads the repository first, so a repository git
+  # refuses to read (safe.directory, issue 0179) is never read as a missing tag
+  # (0195), and it names HEAD where no tag exists, which is no release here.
+  line="$(cd "$PROJECT_ROOT" && git_local_env_clear && release_commit "$1")" ||
+    die "cannot read the commit the tag '$1' names (above)"
+  [ "${line#*$'\t'}" = tag ] || die "no tag '$1' in $PROJECT_ROOT"
+  (cd "$PROJECT_ROOT" && git_local_env_clear && release_tag_annotated "$1") || rc=$?
+  case "$rc" in
+    0) ;;
+    1) die "'$1' is a lightweight tag, and every release tag is annotated, so it is not a release" ;;
+    *) die "cannot read what kind of tag '$1' is" ;;
+  esac
+  printf '%s\n' "${line%%$'\t'*}"
 }
 
 # file_text <rel> -- the file at <rel> under the project root, byte for byte,
@@ -306,9 +308,11 @@ is_ruby_word() {
 # setting the mode does not read, so nothing declared is silently ignored.
 formula_settings() {
   local k v links name
-  cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null ||
-    die "cannot read the config at $DEVBIN_DIR/config.yaml (above)"
+  cfg_load_project formula || exit 1
   F_MODE="$(cfg_formula_get mode)" || exit 1
+  # lib/config's one list of the modes (issue Ibcc0870); the case below acts
+  # on each.
+  ! k="$(formula_mode_problem "$F_MODE")" || die "formula.mode '$F_MODE' $k"
   F_NAME="$(cfg_formula_name)" || exit 1
   is_ruby_word "$F_NAME" && [[ "$F_NAME" != */* ]] ||
     die "the formula's name '$F_NAME' holds a character a formula's name never does (formula.name, or project.name)"
@@ -362,7 +366,8 @@ formula_settings() {
         fi
       done
       ;;
-    *) die "formula.mode '$F_MODE' is not a mode: use source or assets" ;;
+    # A mode lib/config lists and no arm here acts on, never a word it refused.
+    *) die "formula.mode '$F_MODE' is a mode this formula has no step for" ;;
   esac
 }
 
@@ -379,9 +384,11 @@ tag_version() {
 # source_template <tag> -- read the source template into TPL_MAGIC and
 # TPL_BODY (template_split), and die, naming it, on a template render cannot
 # fill for <tag>: nothing after its header, a placeholder count, a tag no
-# release carries, or an install body (install_refusal). Runs in the caller's
-# shell, never in a substitution. Nothing here reads git: `formula check` runs
-# it with a stand-in tag before any tag exists (issue I3ce05fa).
+# release carries, an install body (install_refusal), or a url that names
+# another repository than the revision is read from (source_url_refusal). Runs
+# in the caller's shell, never in a substitution. Nothing here reads a tag:
+# `formula check` runs it with a stand-in tag before any tag exists (issue
+# I3ce05fa).
 source_template() {
   local text why
   text="$(file_text "$F_TEMPLATE")" || die "cannot read the formula template at $PROJECT_ROOT/$F_TEMPLATE"
@@ -394,6 +401,43 @@ source_template() {
   [ -z "$why" ] || die "$why"
   why="$(bash_build_refusal "$TPL_BODY" "$F_TEMPLATE")"
   [ -z "$why" ] || die "$why"
+  why="$(source_url_refusal "$TPL_BODY" "$F_TEMPLATE")"
+  [ -z "$why" ] || die "$why"
+}
+
+# source_url_refusal <text> <what> -- why the source template body <text>
+# (named <what>) has brew fetch another repository than the one render reads
+# the tag's commit from, or nothing (issue Ida1ed53): release.publish.url's,
+# where it is declared, since brew then fetches the public repository
+# (formula_revision), else the release repository (release_repo_declared).
+# Compared as repositories are (release_repo_folded), so the url's spelling and
+# its .git do not matter. A project that adds release.publish.url, or moves its
+# repository, and does not edit the template, would ship a revision brew cannot
+# match. Only a mismatch is refused: where the template names no url, or
+# either side names no repository as HOST/OWNER/NAME (a local path, or no
+# release repository to name), there is nothing to compare. Reads the config,
+# and the first remote's url where release.repo is not declared; never a tag.
+source_url_refusal() {
+  local url hp got want from publish
+  [[ "$1" =~ (^|$'\n')[[:blank:]]*url[[:blank:]]+\"([^\"]+)\" ]] || return 0
+  url="${BASH_REMATCH[2]}"
+  hp="$(_release_url_named "$url")" || return 0
+  got="$(release_repo_named "$hp")"
+  publish="$(cfg_release_get publish.url)" || {
+    printf 'release.publish.url cannot be read, so which repository brew must fetch is not known\n'
+    return 0
+  }
+  if [ -n "$publish" ]; then
+    from="release.publish.url"
+    hp="$(_release_url_named "$publish")" || return 0
+    want="$(release_repo_named "$hp")"
+  else
+    from="the release repository"
+    want="$(release_repo_declared)" || return 0
+  fi
+  [ "$(release_repo_folded "$got")" != "$(release_repo_folded "$want")" ] || return 0
+  printf '%s has brew fetch %s, and render reads the tag'"'"'s commit from %s, %s, so brew'"'"'s checkout would not match the revision -- point the url at %s\n' \
+    "$2" "$got" "$from" "$want" "$want"
 }
 
 # source_filled <tag> <commit> -- TPL_BODY filled for <tag> and <commit>, on
@@ -463,13 +507,24 @@ bash_build_ruby() {
 # sorts first among them. Each line is ended as that line is, so a CRLF
 # template gets CRLF lines (fill_block). Pure. Fails, printing nothing, where
 # <text> has no `def install` line.
+# install_def_indent <var> <line> -- true when <line> opens a formula
+# template's install, `def install`, with a comment after it or not, and
+# ended by a CR or not, since a CRLF template is read as an LF one (fill_block,
+# issue 0257); <var> is set to its indent. The one match of that line, which
+# bash_build_fill, post_install_fill and install_before ask (issue Ie35e206).
+# Pure.
+install_def_indent() {
+  local -n _idi_out="$1"
+  [[ "$2" =~ ^([[:blank:]]*)def\ install[[:blank:]]*(#.*)?$'\r'?$ ]] || return 1
+  _idi_out="${BASH_REMATCH[1]}"
+}
+
 bash_build_fill() {
   local text="$1" block="$2" indent="" i k=-1 eol l out="" add anchor
   local -a lines=()
   while IFS= read -r l || [ -n "$l" ]; do lines+=("$l"); done < <(printf '%s' "$text")
   for i in "${!lines[@]}"; do
-    if [[ "${lines[$i]}" =~ ^([[:blank:]]*)def\ install[[:blank:]]*(#.*)?$'\r'?$ ]]; then
-      indent="${BASH_REMATCH[1]}"
+    if install_def_indent indent "${lines[$i]}"; then
       break
     fi
   done
@@ -530,33 +585,24 @@ render_source() {
 # sums_problem <text> -- why the sums file's <text> cannot be read, or nothing.
 # Pure. Each line is `<sha256>  <name>`, the form a sha256 check reads, and a
 # name it gives twice is refused, since which sum is the asset's is not knowable.
+# The lines are read by sums_lines (lib/helpers), the one parser (issue I819eb96).
 sums_problem() {
-  local line names=$'\n'
-  while IFS= read -r line; do
-    [ -n "$line" ] || continue
-    if [[ ! "$line" =~ ^[0-9a-f]{64}\ \ (.+)$ ]]; then
-      printf "a line of it is not '<sha256>  <name>': %s\n" "$line"
-      return 0
-    fi
-    case "$names" in
-      *$'\n'"${BASH_REMATCH[1]}"$'\n'*)
-        printf 'it names %s twice\n' "${BASH_REMATCH[1]}"
-        return 0
-        ;;
-    esac
-    names+="${BASH_REMATCH[1]}"$'\n'
-  done <<<"$1"
+  local -a names=() shas=() bad=()
+  sums_lines names shas bad "$1"
+  [ "${#bad[@]}" -eq 0 ] || printf '%s\n' "${bad[0]}"
 }
 
 # sums_of <text> <name> -- the sha256 the sums file's <text> gives <name>,
 # matched by the exact name, or nothing. Pure.
 sums_of() {
-  local line
-  while IFS= read -r line; do
-    [ "${line#*  }" = "$2" ] || continue
-    printf '%s\n' "${line%%  *}"
+  local i
+  local -a names=() shas=() bad=()
+  sums_lines names shas bad "$1"
+  for i in "${!names[@]}"; do
+    [ "${names[$i]}" = "$2" ] || continue
+    printf '%s\n' "${shas[$i]}"
     return 0
-  done <<<"$1"
+  done
 }
 
 # install_ruby <source|assets> [<version> <commit>] -- the install body render
@@ -635,7 +681,7 @@ publish_ruby() {
 # refused every render. Each element has a line of its own, and the array ends
 # with the trailing comma Homebrew's style asks of a multi-line one.
 assets_ruby() {
-  local n
+  local n h
   printf '%s\n' 'if buildpath.basename.to_s == "bin"' '  (libexec/"bin").mkpath' \
     '  cp_r Dir["*"], libexec/"bin", preserve: true, dereference_root: false' 'else' \
     '  libexec.mkpath' '  cp_r Dir["*"], libexec, preserve: true' 'end'
@@ -646,11 +692,11 @@ assets_ruby() {
   printf '  (libexec/f).file? && !(libexec/f).symlink? && f != "%s"\n' "$F_MANIFEST"
   printf 'end\n'
   printf '%s\n' 'lines = ['
-  printf '  "# tool: %s",\n' "$F_NAME"
-  printf '  "# version: %s",\n' "$1"
-  printf '  "# source_commit: %s",\n' "$2"
-  printf '%s\n' '  "# managed_by: brew",'
-  printf '  "# line: %s",\n' "$(tool_line "$F_NAME" "$1" brew "$2")"
+  # T3's header, from its one writer (tool_manifest_header, lib/helpers), each
+  # line quoted as one element of the array.
+  while IFS= read -r h; do
+    printf '  "%s",\n' "$h"
+  done <<<"$(tool_manifest_header "$F_NAME" "$1" "$2" brew "$(tool_line "$F_NAME" "$1" brew "$2")")"
   printf '%s\n' ']'
   # Each sum is taken before the string is built: Homebrew's style refuses a
   # call inside an interpolation (its Homebrew/SimpleInterpolation).
@@ -783,8 +829,8 @@ post_install_fill() {
       line="$rest" nl="" rest=""
     fi
     out+="$line$nl"
-    if [ "$state" = 0 ] && [[ "$line" =~ ^([[:blank:]]*)def\ install[[:blank:]]*(#.*)?$'\r'?$ ]]; then
-      indent="${BASH_REMATCH[1]}" state=1
+    if [ "$state" = 0 ] && install_def_indent indent "$line"; then
+      state=1
     elif [ "$state" = 1 ] && [[ "$line" =~ ^([[:blank:]]*)end[[:blank:]]*$'\r'?$ ]] && [ "${BASH_REMATCH[1]}" = "$indent" ]; then
       eol=$'\n'
       [[ "$line" != *$'\r' ]] || eol=$'\r\n'
@@ -805,13 +851,23 @@ post_install_fill() {
 # install_before <text> -- the first line of the formula template body <text>'s
 # install, `def install`, that is neither blank nor a comment and comes before
 # the line holding @@INSTALL@@, trimmed; nothing where none does, or where the
-# body has no such install. Pure.
+# body has no such install. Each line is read without the CR a CRLF template
+# ends it with, so such a template's install is found and read as an LF one's.
+# Pure.
 install_before() {
-  awk '
-    !inside && /^[[:blank:]]*def install[[:blank:]]*(#.*)?$/ { inside = 1; next }
-    inside && /@@INSTALL@@/ { exit }
-    inside && !/^[[:blank:]]*(#.*)?$/ { sub(/^[[:blank:]]+/, ""); sub(/[[:blank:]]+$/, ""); print; exit }
-  ' <<<"$1"
+  local l indent inside=0
+  while IFS= read -r l || [ -n "$l" ]; do
+    l="${l%$'\r'}"
+    if [ "$inside" = 0 ]; then
+      if install_def_indent indent "$l"; then inside=1; fi
+      continue
+    fi
+    [[ "$l" != *@@INSTALL@@* ]] || return 0
+    [[ ! "$l" =~ ^[[:blank:]]*(#.*)?$ ]] || continue
+    l="${l#"${l%%[![:blank:]]*}"}"
+    printf '%s\n' "${l%"${l##*[![:blank:]]}"}"
+    return 0
+  done <<<"$1"
 }
 
 # install_refusal <text> <what> -- why the formula template body <text> (named
@@ -841,7 +897,7 @@ install_refusal() {
   fi
   before="$(install_before "$1")"
   if [ -n "$before" ]; then
-    printf '%s runs "%s" in its install before @@INSTALL@@, and no template lays its assets out by hand (docs/dev-opt-brew.md T8): the install body devbin generates lays out the stage it is given, and lines the template keeps go after @@INSTALL@@ -- pack each asset rooted at the install root\n' "$2" "$before"
+    printf '%s runs "%s" in its install before @@INSTALL@@, and no template lays its assets out by hand (T8 in %s): the install body devbin generates lays out the stage it is given, and lines the template keeps go after @@INSTALL@@ -- pack each asset rooted at the install root\n' "$2" "$before" "$(devbin_guide "$PROJECT_ROOT" dev-opt-brew.md)"
     return 0
   fi
   if [ -n "$F_BASH" ] && ! [[ $'\n'$1 =~ $'\n'[[:blank:]]*depends_on\ \"bash\" ]]; then
@@ -917,13 +973,10 @@ assets_check() {
     name="${BASH_REMATCH[1]}"
     ph="${BASH_REMATCH[0]}"
     rest="${rest#*"$ph"}"
-    case " ${F_ASSETS[*]} " in
-      *" $name "*) ;;
-      *)
-        ASSETS_WHY="$what holds $ph, and formula.assets names no asset $name"
-        return 0
-        ;;
-    esac
+    if ! in_list "$name" ${F_ASSETS[@]+"${F_ASSETS[@]}"}; then
+      ASSETS_WHY="$what holds $ph, and formula.assets names no asset $name"
+      return 0
+    fi
     ASSETS_SEEN+=("$name")
   done
 }
@@ -957,9 +1010,7 @@ release_sums() {
     why="$(release_pattern_problem "$F_SUMS")" && die "formula.sums '$F_SUMS': $why"
     repo="$(cfg_formula_get repo)" || exit 1
     if [ -z "$repo" ]; then
-      repo="$(cfg_release_get repo)" || exit 1
-      remote="$(cfg_release_first_remote)" || exit 1
-      repo="$(release_repo "$repo" "$remote")" || die "cannot name the repository whose release carries the assets (above)"
+      repo="$(release_repo_declared)" || die "cannot name the repository whose release carries the assets: $repo"
     fi
     release_gh "$repo" release download "$tag" --pattern "$F_SUMS" --dir "$dir" >/dev/null ||
       die "cannot download $F_SUMS from $repo's release $tag (above)"
@@ -1041,10 +1092,7 @@ source_cask() {
   while [[ "$rest" =~ @@SHA256:([^@[:space:]]+)@@ ]]; do
     name="${BASH_REMATCH[1]}"
     rest="${rest#*"${BASH_REMATCH[0]}"}"
-    case " ${F_ASSETS[*]-} " in
-      *" $name "*) ;;
-      *) F_ASSETS+=("$name") ;;
-    esac
+    in_list "$name" ${F_ASSETS[@]+"${F_ASSETS[@]}"} || F_ASSETS+=("$name")
   done
   [ "${#F_ASSETS[@]}" -gt 0 ] ||
     die "$F_CASK holds no @@SHA256:<name>@@, so nothing in it is pinned to the release's sums"
@@ -1155,23 +1203,22 @@ cmd_render() {
 }
 
 # newest_release_tag -- the tag of the newest release in this checkout, read as
-# the core reads it for --patch. Dies when no tag names one.
+# the core reads it for --patch: release_previous_tag with no tag of its own
+# (issue I4dae3c1). Dies when no tag names one.
 newest_release_tag() {
-  local versions
-  versions="$(release_versions "$F_TPL")" || die "cannot read which tags name a release (above)"
-  [ -n "$versions" ] || die "no tag matches the release tag template '$F_TPL', so there is no release to publish"
-  release_tag_name "$F_TPL" "${versions%%$'\n'*}"
+  local tag
+  tag="$(release_previous_tag "$F_TPL" "")" || die "cannot read which tags name a release (above)"
+  [ -n "$tag" ] || die "no tag matches the release tag template '$F_TPL', so there is no release to publish"
+  printf '%s\n' "$tag"
 }
 
 # default_tap -- the tap Homebrew finds as <owner>/<name>: homebrew-<name> under
 # the release repository's owner, over ssh, on the host that repository names.
 # The release repository is the cut's, as release_sums reads it (issue 0296).
 default_tap() {
-  local repo remote host owner
-  repo="$(cfg_release_get repo)" || exit 1
-  remote="$(cfg_release_first_remote)" || exit 1
-  repo="$(release_repo "$repo" "$remote")" ||
-    die "cannot name the tap: formula.tap is not declared, and the release repository cannot be read (above)"
+  local repo host owner
+  repo="$(release_repo_declared)" ||
+    die "cannot name the tap: formula.tap is not declared, and the release repository cannot be read: $repo"
   host="$(release_repo_host "$repo")"
   owner="$(release_repo_path "$repo")"
   owner="${owner%%/*}"

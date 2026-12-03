@@ -51,10 +51,10 @@ In this order:
                     cache, fails: a build handler reaches that verb through
                     bin/devbin, so it would reach the project's command
                     instead; give the project's command another name
-    launcher        bin/devbin is executable; a bin/<project.name> link to
-                    devbin is noted as a retired alias, and a
-                    project.alias shortcut chained through that link is
-                    noted with the command that repoints it
+    launcher        a bin/<project.name> link to devbin is noted as a
+                    retired alias, and a project.alias shortcut chained
+                    through that link is noted with the command that
+                    repoints it; bin/devbin itself is the dispatcher row
     source          whether the devbin this project was vendored from has
                     moved: level, behind, moved, ahead, differs, matches
                     or unknown, each said apart; only behind suggests an
@@ -93,6 +93,10 @@ In this order:
                     Homebrew devbin, a note says so, why, and what to do:
                     export HOMEBREW_PREFIX as brew shellenv does when it is
                     unset or relative, or install devbin with Homebrew
+    <tool> facts    in a project that declares its tool in an install: block:
+                    .devbin-tool against that block. One that is stale or
+                    missing fails, since the tool reads its manifest and
+                    runtime set from it
     <tool> dev      in a project that declares its tool in an install: block:
                     each link's copy in the checkout against the line a
                     build there carries. A copy not built yet, one built
@@ -112,6 +116,19 @@ In this order:
                     the manifest records. A keg with no manifest, or one
                     with no line, is a note naming brew upgrade
     bash            which bash is running, against the >= 5 floor
+    cache           with a build: block, or where release is enabled: the
+                    cache's root, declared or by default, and whether this
+                    user can write it. A root that cannot be used fails
+                    where release is enabled, since the gates keep their
+                    cache below it and a cut refuses, unless
+                    DEVBIN_GATE_CACHE names that cache; with a build: block
+                    alone it is a note, since every build then runs
+                    uncached. A declared input path that HEAD does not
+                    hold fails
+    macos           where the built-in macos is enabled: whether the stage
+                    pulls and puts its app through the cache, by a
+                    build.artefacts entry with macos.app's path, or a note
+                    that the stage builds its app uncached
     location        under WSL only: where the project sits. One on a
                     Windows drive (/mnt/<letter>) is a note naming the
                     drive, the cause and the fix, never a failure; one in
@@ -137,7 +154,7 @@ A config that does not parse is refused by `bin/devbin` itself, naming the line,
 
 A vendored file devbin cannot read, such as one at mode 000, fails the manifest check the same way: it is named as `unreadable`, never as edited, since nobody can tell whether it was, and the rest of the list still runs and is counted. So does the manifest itself when devbin cannot read it: it fails by name rather than reading as a manifest with nothing in it. Make each readable before anything else: `bin/devbin upgrade` refuses to run while one is not.
 
-An install with no manifest at all -- `bin/.devbin/lib/` present and `bin/.devbin/manifest.sha256` not -- fails the same check: no vendored file can be checked, so whether one was edited here cannot be told, and it is never read as clean. `devbin_version` fails beside it, running `unknown`, since the runtime's version is read from the manifest and never from the project's own VERSION. The fix replaces every vendored file, an edit included: `bin/devbin upgrade --from <dir> --force`, or a re-install with `install --into <project> --force`. A plain `upgrade` refuses it, so devbin_version's own fix points at the manifest's rather than at `upgrade`. A project devbin was never installed in has no `bin/.devbin/lib/` and is not this case: a first install writes the manifest. A manifest that records no files, cut to its header or to nothing, fails the same way: it vouches for no vendored file, upgrade refuses it as it refuses a missing one, and the runtime's version is the one its header names, or `unknown` when it names none, never the project's own VERSION.
+An install with no manifest at all -- `bin/.devbin/lib/` present and `bin/.devbin/manifest.sha256` not -- fails the same check: no vendored file can be checked, so whether one was edited here cannot be told, and it is never read as clean. `devbin_version`, where the project declares one, fails beside it, running `unknown`, since the runtime's version is read from the manifest and never from the project's own VERSION. The fix replaces every vendored file, an edit included: `bin/devbin upgrade --from <dir> --force`, or a re-install with `install --into <project> --force`. A plain `upgrade` refuses it, so devbin_version's own fix points at the manifest's rather than at `upgrade`. A project devbin was never installed in has no `bin/.devbin/lib/` and is not this case: a first install writes the manifest. A manifest that records no files, cut to its header or to nothing, fails the same way: it vouches for no vendored file, upgrade refuses it as it refuses a missing one, and the runtime's version is the one its header names, or `unknown` when it names none, never the project's own VERSION.
 
 ## Your project's own checks
 

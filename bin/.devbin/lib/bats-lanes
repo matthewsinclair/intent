@@ -561,10 +561,7 @@ lanes_write_weights() {
     log="${pair#*=}"
     [ "$sys" != "$pair" ] && [[ "$sys" =~ ^[A-Za-z0-9_-]+$ ]] && [ -n "$log" ] ||
       die "lanes: --weights: '$pair' is not <system>=<log>, the system being uname -s where the log's run was, eg Darwin=macos.log"
-    case " ${systems[*]-} " in
-      *" $sys "*) ;;
-      *) systems+=("$sys") ;;
-    esac
+    in_list "$sys" ${systems[@]+"${systems[@]}"} || systems+=("$sys")
     [ -r "$log" ] || die "lanes: --weights: cannot read $log"
     lanes_weights_from_log "$log" | LC_ALL=C awk -F '\t' -v s="$sys" '{ print s "\t" $0 }' >>"$work/rows" ||
       die "lanes: --weights: $log gives no times for $sys (above)"

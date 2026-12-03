@@ -7,7 +7,7 @@
 #
 # The rules that live here are the framework:
 #
-#   resolution order: project handler -> config mapping -> built-in -> fail
+#   resolution order: command_tier's, stated once below
 #   the synthesised `all`: built from the declared option list, never
 #       hand-written
 #   activation: a built-in is active when its language is declared, unless
@@ -44,9 +44,22 @@ fi
 # command-level `run:` shadows the same way since issue 0128 (builtin_options),
 # so the displacement asks project_owns_command, not this.
 has_project_handler() {
-  is_handler "$DEVBIN_DIR/cmd/$1" && return 0
-  [ -n "$(cfg_get "commands.$1.handler")" ] && return 0
-  return 1
+  [ "$(project_handler_tier "$1")" != none ]
+}
+
+# project_handler_tier <command> -- which project handler supplies <command>,
+# as one word: handler (a file at bin/.devbin/cmd/<command>), mapped (a
+# `commands.<command>.handler`), or none. THE ONE PLACE THE PROJECT'S HANDLERS
+# ARE TESTED, file before mapping (issue I09aeb97): has_project_handler,
+# project_tier and resolve_handler each ask it.
+project_handler_tier() {
+  if is_handler "$DEVBIN_DIR/cmd/$1"; then
+    printf 'handler\n'
+  elif [ -n "$(cfg_get "commands.$1.handler")" ]; then
+    printf 'mapped\n'
+  else
+    printf 'none\n'
+  fi
 }
 
 # command_env_refusal <command> -- print the refusal this environment earns the
@@ -111,13 +124,16 @@ devbin_tree_refusal() {
 # or none.
 #
 # THE TIERS ARE DECIDED ABOVE AND ONLY NAMED HERE (issue 0128). Whether the
-# project owns the command is project_owns_command's answer and whether a handler
-# supplies it is has_project_handler's, so a stricter handler test moves this
-# with it. Until 0128 help's command_origin spelled the same three tiers out by
-# hand, in the same order, and nothing kept the copies in step.
+# project owns the command is project_owns_command's answer and which handler
+# supplies it is project_handler_tier's, so a stricter handler test moves this,
+# and resolve_handler, with it. Until 0128 help's command_origin spelled the
+# same three tiers out by hand, in the same order, and nothing kept the copies
+# in step.
 project_tier() {
-  if has_project_handler "$1"; then
-    if is_handler "$DEVBIN_DIR/cmd/$1"; then printf 'handler\n'; else printf 'mapped\n'; fi
+  local t
+  t="$(project_handler_tier "$1")"
+  if [ "$t" != none ]; then
+    printf '%s\n' "$t"
   elif project_owns_command "$1"; then
     printf 'run\n'
   else
@@ -167,9 +183,7 @@ _builtin_lang() {
 # refinement the other does not, which is the Highlander breach in its quietest
 # form.
 project_languages() {
-  cfg_list project.languages | while IFS= read -r i; do
-    [ -n "$i" ] && cfg_get "project.languages.$i"
-  done
+  cfg_items project.languages
   return 0
 }
 
@@ -208,9 +222,23 @@ option_declared() {
   [ -n "$(cfg_list "commands.$1.options.$2")" ]
 }
 
+# option_switched_off <command> <option> -- true when config switches the
+# option off with `enabled: false`. The one place that key is read for an
+# option (issue Ide32a80).
+option_switched_off() {
+  is_false_word "$(cfg_get "commands.$1.options.$2.enabled" true)"
+}
+
+# command_switched_off <command> -- true when config switches the command off
+# with `enabled: false`. The one place that key is read for a command (issue
+# Ide32a80).
+command_switched_off() {
+  is_false_word "$(cfg_get "commands.$1.enabled" true)"
+}
+
 option_active() {
   local cmd="$1" opt="$2" lang
-  is_false_word "$(cfg_get "commands.$cmd.options.$opt.enabled" true)" && return 1
+  option_switched_off "$cmd" "$opt" && return 1
   # Declared for other platforms, it is inactive here, as an option whose
   # language the project does not declare is: never failed (ST0011 WP-17).
   # The word, where given, passes on as given, an empty one included.
@@ -388,8 +416,8 @@ option_unavailable_reason() {
   # false` is the project's own word about this option, and the refusal names
   # it the same way wherever the option came from (issue 0128; under a command
   # the project owned this said only that the option was not active).
-  if is_false_word "$(cfg_get "commands.$cmd.options.$opt.enabled" true)"; then
-    printf 'it is disabled in %s\n' "$(devbin_dir_shown)/config.yaml"
+  if option_switched_off "$cmd" "$opt"; then
+    printf 'it is disabled in %s\n' "$(config_shown)"
     return 0
   fi
   # The platforms config declares are the project's own word too, so they are
@@ -407,13 +435,43 @@ option_unavailable_reason() {
   if project_speaks "$lang"; then
     if needs="$(option_needs_unmet "$cmd" "$opt")"; then
       printf "this project has no %s/, which devbin's own %s %s needs -- declaring commands.%s.options.%s in %s runs it anyway\n" \
-        "$needs" "$cmd" "$opt" "$cmd" "$opt" "$(devbin_dir_shown)/config.yaml"
+        "$needs" "$cmd" "$opt" "$cmd" "$opt" "$(config_shown)"
       return 0
     fi
     printf "devbin defect: its '%s' language is declared and it is not disabled, yet option_active refused it\n" "$lang"
     return 0
   fi
   language_absence_reason "$lang"
+  return 0
+}
+
+# dispatcher_words -- THE ONE TABLE of the words bin/devbin answers itself,
+# before any command (issue Ifa9b1af). One row a form, as <action> TAB <words>
+# TAB <shown> TAB <summary>. <action> is help or version. <words> are the words
+# that ask for it, space-separated, or `-` for a form that help lists and no
+# word of its own asks for. dispatcher_word reads <words>, and help's Global
+# block prints <shown> and <summary>.
+dispatcher_words() {
+  printf '%s\t%s\t%s\t%s\n' \
+    help '-h --help help' 'help [command]' 'This help, or detail for one command' \
+    help - 'help --why' 'The listing, plus what is not here and why' \
+    version '-v --version' '-v, --version' 'Print the project version, its commit and the runtime digest'
+}
+
+# dispatcher_word <word> -- the action bin/devbin takes for <word> itself, help
+# or version, as dispatcher_words lists it; nothing when <word> is no such word.
+dispatcher_word() {
+  local action words _shown _summary
+  while IFS=$'\t' read -r action words _shown _summary; do
+    dash_to_empty words
+    [ -n "$words" ] || continue
+    if _word_in "$1" "$words"; then
+      printf '%s\n' "$action"
+      return 0
+    fi
+  done <<EOF
+$(dispatcher_words)
+EOF
   return 0
 }
 
@@ -427,14 +485,10 @@ option_unavailable_reason() {
 # shipped page, where `bin/.devbin/config.yaml` says the same in a fraction of
 # the width.
 #
-# Relative only where DEVBIN_DIR really sits under a PROJECT_ROOT that is set:
-# stripping an empty root would take the leading slash alone and print a path
-# that names nothing, so anywhere else the absolute path is the honest answer.
+# path_shown (lib/helpers) makes it relative, and keeps it absolute where
+# DEVBIN_DIR is not under a PROJECT_ROOT that is set.
 devbin_dir_shown() {
-  case "$DEVBIN_DIR" in
-    "${PROJECT_ROOT:-/nonexistent/}"/*) printf '%s\n' "${DEVBIN_DIR#"$PROJECT_ROOT"/}" ;;
-    *) printf '%s\n' "$DEVBIN_DIR" ;;
-  esac
+  path_shown "$DEVBIN_DIR"
 }
 
 # language_absence_reason <language> -- the ONE sentence for a command or option
@@ -448,7 +502,33 @@ devbin_dir_shown() {
 # levels print it from here, because two spellings of one refusal drift.
 language_absence_reason() {
   printf "this project does not declare the '%s' language in project.languages (%s)\n" \
-    "$1" "$(devbin_dir_shown)/config.yaml"
+    "$1" "$(config_shown)"
+}
+
+# not_available_here <invocation> <reason> -- THE ONE WORDING of the refusal
+# for a command, an option or a flag that devbin knows and this project does
+# not offer (issue Ie8e7bed): `'<invocation>' is not available here: <reason>`.
+# The dispatcher, help, dormancy and the framework option check each print it
+# from here, because a reader who has seen it once should not meet it again in
+# other words.
+not_available_here() {
+  printf "'%s' is not available here: %s\n" "$1" "$2"
+}
+
+# descend_words <test> <base> [word...] -- THE ONE DESCENT into
+# <base>.d/<word>, word by word, while <test> passes for the path one step
+# down (issue I3713f46). Prints <n> TAB <path>: how many words it took, and the
+# path it reached, which is <base> when it took none. exec_handler descends
+# with is_handler, and help's _help_walk with a test for a page.
+descend_words() {
+  local test="$1" base="$2" n=0
+  shift 2
+  while [ $# -gt 0 ] && "$test" "$base.d/$1"; do
+    base="$base.d/$1"
+    n=$((n + 1))
+    shift
+  done
+  printf '%s\t%s\n' "$n" "$base"
 }
 
 # exec_handler <handler> [args...] -- descend the sub-handler chain and exec.
@@ -464,12 +544,10 @@ language_absence_reason() {
 # ARGUMENT. That is what keeps `db sql "select 1"` working: `sql` descends if
 # there is a handler for it, and is passed through if there is not.
 exec_handler() {
-  local handler="$1"
+  local handler="$1" n
   shift
-  while [ $# -gt 0 ] && is_handler "$handler.d/$1"; do
-    handler="$handler.d/$1"
-    shift
-  done
+  IFS=$'\t' read -r n handler <<<"$(descend_words is_handler "$handler" "$@")"
+  shift "$n"
   exec "$handler" "$@"
   die "could not run $handler"
 }
@@ -481,7 +559,7 @@ _options_switched_off() {
   local cmd="$1" opt off=""
   while IFS= read -r opt; do
     [ -n "$opt" ] || continue
-    if is_false_word "$(cfg_get "commands.$cmd.options.$opt.enabled" true)"; then
+    if option_switched_off "$cmd" "$opt"; then
       off="$off $opt"
     fi
   done <<EOF
@@ -499,7 +577,7 @@ nonexec_handler_hint() {
   local f="$DEVBIN_DIR/cmd/$1"
   [ -f "$f" ] && [ ! -x "$f" ] || return 1
   printf '%s is there but not executable, so it is not a handler -- fix: chmod +x %s\n' \
-    "${f#"$PROJECT_ROOT"/}" "${f#"$PROJECT_ROOT"/}"
+    "$(path_shown "$f")" "$(path_shown "$f")"
 }
 
 # command_unavailable_reason <command> -- why a command is not available here,
@@ -513,8 +591,8 @@ command_unavailable_reason() {
   local cmd="$1" lang off n_off n_all hint needs said
   command_active "$cmd" && return 1
   devbin_tree_refusal "$cmd" && return 0
-  if is_false_word "$(cfg_get "commands.$cmd.enabled" true)"; then
-    printf 'it is disabled in %s\n' "$(devbin_dir_shown)/config.yaml"
+  if command_switched_off "$cmd"; then
+    printf 'it is disabled in %s\n' "$(config_shown)"
     return 0
   fi
   # WHERE platforms: HOLDS AN OPTION BACK, EACH OPTION IS NAMED WITH ITS OWN
@@ -544,7 +622,7 @@ command_unavailable_reason() {
     n_all="$(word_count "$(command_option_candidates "$cmd" | tr '\n' ' ')")"
     if [ "$n_off" -eq "$n_all" ]; then
       printf 'every option it offers is switched off (enabled: false in %s): %s\n' \
-        "$(devbin_dir_shown)/config.yaml" "${off// /, }"
+        "$(config_shown)" "${off// /, }"
     else
       # The rest are held back by a language, unless one of them lacks what it
       # needs in the tree (issue 0156): then each is named with what it needs,
@@ -552,7 +630,7 @@ command_unavailable_reason() {
       local o o_need rest="" any_need="" rest_why="the rest need a language this project does not declare"
       while IFS= read -r o; do
         [ -n "$o" ] || continue
-        case " $off " in *" $o "*) continue ;; esac
+        _word_in "$o" "$off" && continue
         if o_need="$(option_needs_unmet "$cmd" "$o")"; then
           rest="${rest:+$rest, }$o needs $o_need/"
           any_need=1
@@ -564,7 +642,7 @@ $(command_option_candidates "$cmd")
 EOF
       [ -z "$any_need" ] || rest_why="the rest are inactive: $rest"
       printf 'every option it offers is inactive here: %s switched off (enabled: false in %s), and %s\n' \
-        "${off// /, }" "$(devbin_dir_shown)/config.yaml" "$rest_why"
+        "${off// /, }" "$(config_shown)" "$rest_why"
     fi
     return 0
   fi
@@ -595,17 +673,17 @@ EOF
     # Found on a fresh install with `languages:` still commented out. Both
     # callers are fixed by this one branch, which is why it
     # belongs here and not in the help renderer.
-    if [ -n "$(builtin_options "$cmd")" ] || [ -n "$(cfg_list "commands.$cmd.options")" ]; then
+    if [ -n "$(command_option_candidates "$cmd")" ]; then
       # WHEN EVERY OPTION WANTS SOMETHING IN THE TREE, SAY THAT (issue 0156):
       # `docs` ships one option, `agents`, inactive without intent/, and the
       # languages remedy below was the wrong advice for it.
       if needs="$(_options_all_need "$cmd")"; then
         printf 'every option it offers needs what this project does not have, so it would run nothing: %s (declaring commands.%s.options.<option> in %s runs that option anyway)\n' \
-          "$needs" "$cmd" "$(devbin_dir_shown)/config.yaml"
+          "$needs" "$cmd" "$(config_shown)"
         return 0
       fi
       printf 'every option it offers is inactive here, so it would run nothing (declare project.languages in %s, or commands.%s.run)\n' \
-        "$(devbin_dir_shown)/config.yaml" "$cmd"
+        "$(config_shown)" "$cmd"
       return 0
     fi
     return 1
@@ -629,7 +707,7 @@ command_option_candidates() {
   # sequence its `all` runs in. Built-ins devbin ships follow.
   while IFS= read -r opt; do
     [ -n "$opt" ] || continue
-    case " $seen " in *" $opt "*) continue ;; esac
+    _word_in "$opt" "$seen" && continue
     seen="$seen $opt"
     printf '%s\n' "$opt"
   done <<EOF
@@ -734,7 +812,7 @@ all_excluded_why() {
 # zero gates, which is the false-green the sealed gates exist to prevent.
 command_active() {
   local cmd="$1" lang
-  is_false_word "$(cfg_get "commands.$cmd.enabled" true)" && return 1
+  command_switched_off "$cmd" && return 1
   # A command the project owns is always active: a handler's presence IS the
   # declaration, and so is a config-declared `run:`. The `run:` half sits AHEAD
   # of the option check below rather than after it. Behind it, the catalogue's
@@ -757,7 +835,7 @@ command_active() {
   # that exists but can run nothing would offer an empty `all` and report
   # success for having run zero gates -- the false green the sealed gates exist
   # to prevent.
-  if [ -n "$(cfg_list "commands.$cmd.options")" ] || [ -n "$(builtin_options "$cmd")" ]; then
+  if [ -n "$(command_option_candidates "$cmd")" ]; then
     [ -n "$(command_options "$cmd")" ] && return 0
     return 1
   fi
@@ -770,9 +848,9 @@ command_active() {
   # deactivation is visible; running the wrong toolchain is the opposite of
   # visible.
   #
-  # A command with no catalogue row stays active -- `which`, `macos` and the
-  # other shared-optional names are language-agnostic and gated on enablement
-  # instead, which is WP-18's second activation axis, built just below.
+  # Every command here has a catalogue row (is_builtin_command, above). `which`,
+  # `macos` and the other shared-optional names carry opt-in in it, which is
+  # WP-18's second activation axis, built just below.
   lang="$(builtin_command_lang "$cmd" 2>/dev/null)" || return 0
   # THE SECOND ACTIVATION AXIS (WP-18). The activation rule scopes a built-in by
   # LANGUAGE, which is the wrong test for `which`, `macos`, `precommit`,
@@ -793,26 +871,32 @@ command_active() {
 }
 
 # resolve_handler <command> -- print the executable path for a command, or
-# return non-zero when it does not resolve. Implements the resolution order.
+# return non-zero when it does not resolve: the file of command_tier's handler
+# tiers. A config run: sits between the mapping and lib/cmd, and this function
+# does not see it. Which project handler answers is project_handler_tier's
+# (issue I09aeb97); this function maps its word to a path.
 resolve_handler() {
   local cmd="$1" mapped
-  # 1. project handler, auto-discovered -- shadows a built-in of the same name
-  if is_handler "$DEVBIN_DIR/cmd/$cmd"; then
-    printf '%s\n' "$DEVBIN_DIR/cmd/$cmd"
-    return 0
-  fi
-  # 2. config mapping: a differently-named file serving this command
-  mapped="$(cfg_get "commands.$cmd.handler")"
-  if [ -n "$mapped" ]; then
-    case "$mapped" in
-      /*) ;;
-      *) mapped="$DEVBIN_DIR/cmd/$mapped" ;;
-    esac
-    is_handler "$mapped" || die "handler for '$cmd' is not executable: $mapped"
-    printf '%s\n' "$mapped"
-    return 0
-  fi
-  # 3. built-in library
+  case "$(project_handler_tier "$cmd")" in
+    handler)
+      # A project handler, auto-discovered: it shadows a built-in of the
+      # same name.
+      printf '%s\n' "$DEVBIN_DIR/cmd/$cmd"
+      return 0
+      ;;
+    mapped)
+      # A config mapping: a differently-named file serving this command.
+      mapped="$(cfg_get "commands.$cmd.handler")"
+      case "$mapped" in
+        /*) ;;
+        *) mapped="$DEVBIN_DIR/cmd/$mapped" ;;
+      esac
+      is_handler "$mapped" || die "handler for '$cmd' is not executable: $mapped"
+      printf '%s\n' "$mapped"
+      return 0
+      ;;
+  esac
+  # The built-in library.
   if is_handler "$DEVBIN_LIB/cmd/$cmd"; then
     printf '%s\n' "$DEVBIN_LIB/cmd/$cmd"
     return 0
@@ -842,10 +926,11 @@ $(cfg_list commands)
 EOF
   if [ -d "$DEVBIN_DIR/cmd" ]; then
     for cmd in "$DEVBIN_DIR"/cmd/*; do
-      is_handler "$cmd" || continue
       cmd="${cmd##*/}"
-      case "$cmd" in *.yaml) continue ;; esac
-      case " $seen " in *" $cmd "*) continue ;; esac
+      # The dispatcher's own test, so every file it runs is listed, and help
+      # never leaves out a name it would dispatch (issue Iaa13da5).
+      has_project_handler "$cmd" || continue
+      _word_in "$cmd" "$seen" && continue
       # A handler's presence declares the command, but `enabled: false` still
       # wins over it, as it does at dispatch: listing it here offered in help a
       # command the dispatcher refuses.
@@ -856,7 +941,7 @@ EOF
   fi
   while IFS= read -r cmd; do
     [ -n "$cmd" ] || continue
-    case " $seen " in *" $cmd "*) continue ;; esac
+    _word_in "$cmd" "$seen" && continue
     command_active "$cmd" || continue
     seen="$seen $cmd"
     printf '%s\n' "$cmd"
@@ -911,15 +996,13 @@ print_option_count() {
 option_partition_gap() {
   local whole=" $1 " parts="$2 $3 $4" opt missing="" extra="" twice="" seen=" "
   for opt in $1; do
-    case " $parts " in *" $opt "*) ;; *) missing="$missing $opt" ;; esac
+    _word_in "$opt" "$parts" || missing="$missing $opt"
   done
   for opt in $parts; do
-    case "$whole" in *" $opt "*) ;; *) extra="$extra $opt" ;; esac
-    case "$seen" in
-      *" $opt "*)
-        case " $twice " in *" $opt "*) ;; *) twice="$twice $opt" ;; esac
-        ;;
-    esac
+    _word_in "$opt" "$whole" || extra="$extra $opt"
+    if _word_in "$opt" "$seen" && ! _word_in "$opt" "$twice"; then
+      twice="$twice $opt"
+    fi
     seen="$seen$opt "
   done
   [ -z "$missing" ] || printf '  unaccounted for:%s\n' "$missing"
@@ -986,14 +1069,20 @@ route_word_at() {
 #                                      answers with gate_usage_line, as
 #                                      `<command> -h` has always answered
 #   any other command                  a declared option's run: line
-#                                      (option-run) alone, whose summary is
+#                                      (option-run), whose summary is
 #                                      devbin's and which cannot print one;
-#                                      bin/devbin answers with help <command>
+#                                      and devbin's own run of a surface that
+#                                      gives its words to a tool (devbin,
+#                                      catalogue or catalogue-line, for a
+#                                      command builtin_gives_words_to_tool
+#                                      names; issue I951f46a: `server --help`
+#                                      started mix); bin/devbin answers with
+#                                      help <command>
 #
 # Where what runs is the project's own, its handler (handler, mapped or a
 # sub-handler) or its command-level run: line (run), the flag is the
-# project's to read and is left to it, and so is every route of devbin's own
-# built-ins that are not gates, which parse their own. option_leaf is asked
+# project's to read and is left to it, and so is every other route of
+# devbin's own built-ins that are not gates, which parse their own. option_leaf is asked
 # only once a flag is seen, so no other dispatch pays for it.
 help_answered() {
   local cmd="$1" word="$2" a leaf asked=""
@@ -1014,7 +1103,11 @@ help_answered() {
     esac
     return 0
   fi
-  [ "$leaf" = option-run ]
+  case "$leaf" in
+    option-run) return 0 ;;
+    devbin | catalogue | catalogue-line) builtin_gives_words_to_tool "$cmd" ;;
+    *) return 1 ;;
+  esac
 }
 
 # `all` IS devbin's WHERE THERE ARE OPTIONS TO SWEEP, AND devbin REFUSES IT OVER
@@ -1295,7 +1388,7 @@ run_all() {
       # A LINE WITH NO WORDS RUNS NOTHING, BARE OR NOT (issue 0160): pointing at
       # the bare command sent the reader to a refusal. Said in its own words.
       if has_words "$(cfg_get "commands.$cmd.run" "")"; then
-        warn "'$DEVBIN_INVOKE $cmd all' has no options to run: commands.$cmd.run in $(devbin_dir_shown)/config.yaml owns $cmd here, and '$DEVBIN_INVOKE $cmd' runs it"
+        warn "'$DEVBIN_INVOKE $cmd all' has no options to run: commands.$cmd.run in $(config_shown) owns $cmd here, and '$DEVBIN_INVOKE $cmd' runs it"
       else
         warn_no_words "commands.$cmd.run"
       fi
@@ -1326,7 +1419,7 @@ run_all() {
     else
       warn "no option of '$cmd' that all runs takes arguments: run '$DEVBIN_INVOKE $cmd all' without them"
     fi
-    warn "commands.$cmd.options.<option>.takes_args in $(devbin_dir_shown)/config.yaml says whether an option takes arguments"
+    warn "commands.$cmd.options.<option>.takes_args in $(config_shown) says whether an option takes arguments"
     return 1
   fi
   # The seal ledger (lib/runlog): each gate appends its seal path when it fails,
@@ -1696,8 +1789,7 @@ run_command() {
       # the run resolution, which is what keeps a surface running: `server` has a
       # command line and no options, so it never lands here.
       opts="$(command_options "$cmd" | tr '\n' ' ')"
-      printf 'usage: %s %s <%s|all>\n' "$DEVBIN_INVOKE" "$cmd" \
-        "$(printf '%s' "$opts" | sed 's/ *$//; s/ /|/g')"
+      options_usage_line "$cmd" "$(printf '%s' "$opts" | sed 's/ *$//; s/ /|/g')"
       # ASKING for usage succeeded; being unable to run because no option was
       # named did not. Exit 1, the usage-error code in devbin's own contract.
       #
@@ -1938,11 +2030,11 @@ report_unrunnable() {
 # not targets.
 #
 # Every current member is a flag exporting `true`. A valued framework option
-# would turn this pair list into a wider table; make that change when there is
-# one.
+# would add a column to this table; make that change when there is one.
 #
 # EACH MEMBER CARRIES THE LANGUAGE WHOSE COMMANDS CONSUME IT AND THE BUILT-INS
-# THAT ACTUALLY READ IT (`<name>:<lang>:<cmd>[,<cmd>...]`). Framework options
+# THAT ACTUALLY READ IT, AND ITS SUMMARY, one row a member as
+# `<name> TAB <lang> TAB <cmd>[,<cmd>...] TAB <summary>`. Framework options
 # were always meant to exist exactly as built-in commands do, under the same
 # resolution order and activation rule; the analogy was simply never carried
 # into the code, so the option's activation was wired to nothing while its
@@ -1970,60 +2062,67 @@ report_unrunnable() {
 # reads DEVBIN_OPT_IEX and picks a different command line for it, which devbin
 # cannot know by looking. The catalogue's tier-4 discipline: ship the rig, let
 # the project name its target.
-_DEVBIN_FRAMEWORK_OPTIONS="iex:elixir:server"
+#
+# THE SUMMARY IS A COLUMN, as each catalogue row carries its own (issue
+# I685242a): a case in framework_option_summary named the members a second
+# time, so a member with no arm printed an empty summary and said nothing.
+# "The surface", singular and generic, is what made --iex read as a modifier
+# any surface would honour. It is the server's, and issue 0009 is what a
+# too-general summary costs when someone believes it.
+_DEVBIN_FRAMEWORK_OPTIONS=$'iex\telixir\tserver\tStart the server in IEx rather than plain'
+
+# _framework_option_field <name> <column> -- one column of this framework
+# option's row, counted from 1 for the name; 1 when devbin does not own the
+# name. The one reader of _DEVBIN_FRAMEWORK_OPTIONS.
+_framework_option_field() {
+  local row
+  local -a col
+  while IFS= read -r row; do
+    IFS=$'\t' read -r -a col <<<"$row"
+    [ "${col[0]}" = "$1" ] || continue
+    printf '%s\n' "${col[$(($2 - 1))]}"
+    return 0
+  done <<<"$_DEVBIN_FRAMEWORK_OPTIONS"
+  return 1
+}
 
 # _framework_option_lang <name> -- the language whose commands consume this
 # framework option, or return 1 when devbin does not own the name at all.
 _framework_option_lang() {
-  local pair rest
-  for pair in $_DEVBIN_FRAMEWORK_OPTIONS; do
-    case "$pair" in
-      "$1":*)
-        rest="${pair#*:}"
-        printf '%s\n' "${rest%%:*}"
-        return 0
-        ;;
-    esac
-  done
-  return 1
+  _framework_option_field "$1" 2
 }
 
 # framework_option_consumers <name> -- every command that reads this option
 # here, one per line: devbin's own from the table, plus whatever the project
-# declares for its own handlers. Empty output with status 0 is impossible --
-# devbin never ships an option with no consumer -- so callers may treat an
-# empty list as "devbin does not own this name".
+# declares for its own handlers. Empty output with status 0 means nothing here
+# reads the option: devbin does not own the name, or a command-level run:
+# displaces each consumer devbin ships (issue 0128). _framework_option_lang
+# says whether devbin owns the name.
 #
 # Public because both the dispatcher (to refuse) and help (to say what the flag
 # applies to) need the same answer, and two derivations of one fact drift.
 framework_option_consumers() {
-  local pair rest i v c tier
+  local cols v c tier
   local -a _consumers
-  for pair in $_DEVBIN_FRAMEWORK_OPTIONS; do
-    case "$pair" in
-      "$1":*)
-        rest="${pair#*:}"
-        IFS=, read -ra _consumers <<<"${rest#*:}"
-        for c in "${_consumers[@]}"; do
-          # DEVBIN'S OWN CONSUMER READS THE FLAG THROUGH devbin's
-          # IMPLEMENTATION, or through a project HANDLER, which may read the
-          # canonical export -- every corpus project runs `server` from
-          # one. A command-level `run:` is neither: it is a line devbin execs as
-          # written, so nothing devbin knows reads the flag there, and it counts
-          # only when the project names it below (issue 0128). Before 0128,
-          # `server --iex` over `commands.server.run: mix myserver` was
-          # accepted, exported, and ran the line unchanged at exit 0.
-          tier="$(project_tier "$c")" || return 1
-          [ "$tier" = run ] && continue
-          printf '%s\n' "$c"
-        done
-        ;;
-    esac
-  done
-  for i in $(cfg_list "options.$1.commands"); do
-    v="$(cfg_get "options.$1.commands.$i")"
+  if cols="$(_framework_option_field "$1" 3)"; then
+    IFS=, read -ra _consumers <<<"$cols"
+    for c in "${_consumers[@]}"; do
+      # DEVBIN'S OWN CONSUMER READS THE FLAG THROUGH devbin's
+      # IMPLEMENTATION, or through a project HANDLER, which may read the
+      # canonical export -- every corpus project runs `server` from
+      # one. A command-level `run:` is neither: it is a line devbin execs as
+      # written, so nothing devbin knows reads the flag there, and it counts
+      # only when the project names it below (issue 0128). Before 0128,
+      # `server --iex` over `commands.server.run: mix myserver` was
+      # accepted, exported, and ran the line unchanged at exit 0.
+      tier="$(project_tier "$c")" || return 1
+      [ "$tier" = run ] && continue
+      printf '%s\n' "$c"
+    done
+  fi
+  while IFS= read -r v; do
     [ -n "$v" ] && printf '%s\n' "$v"
-  done
+  done < <(cfg_items "options.$1.commands")
   return 0
 }
 
@@ -2085,24 +2184,19 @@ framework_option_takes() {
 # Scoped, like every other reader of the table: help lists what this project is
 # actually offered, which is the whole reason the listing is generated.
 framework_options() {
-  local pair name
-  for pair in $_DEVBIN_FRAMEWORK_OPTIONS; do
-    name="${pair%%:*}"
+  local row name
+  while IFS= read -r row; do
+    name="${row%%$'\t'*}"
     _framework_option "$name" || continue
     printf '%s\n' "$name"
-  done
+  done <<<"$_DEVBIN_FRAMEWORK_OPTIONS"
   return 0
 }
 
+# framework_option_summary <name> -- the summary column of this framework
+# option's row; 1 when devbin does not own the name.
 framework_option_summary() {
-  case "$1" in
-    # "the surface", singular and generic, is what made this flag read as a
-    # modifier any surface would honour. It is the server's, and issue 0009 is
-    # what a too-general summary costs when someone believes it.
-    iex) printf 'Start the server in IEx rather than plain\n' ;;
-    *) return 1 ;;
-  esac
-  return 0
+  _framework_option_field "$1" 4
 }
 
 # _framework_export_name <name> -- the canonical variable a built-in reads.
@@ -2158,7 +2252,7 @@ _shared_option_is_flag() {
 # expected, which is what the corpus's `die "unknown --env '$1' (expected
 # dev|test|prod)"` did. Declaring no `values:` means any value is accepted.
 apply_shared_option() {
-  local name="$1" value="$2" target i v allowed="" matched=1 canonical=""
+  local name="$1" value="$2" target v allowed="" matched=1 canonical=""
   # A framework option always gets devbin's own name, whether or not the
   # project declares one. That is the whole point: a shipped built-in reads the
   # canonical name and never has to ask config what the project called it.
@@ -2177,11 +2271,10 @@ apply_shared_option() {
     value="$(cfg_get "options.$name.value" true)"
   else
     [ -n "$value" ] || die "--$name needs a value"
-    for i in $(cfg_list "options.$name.values"); do
-      v="$(cfg_get "options.$name.values.$i")"
+    while IFS= read -r v; do
       allowed="$allowed $v"
       if [ "$v" = "$value" ]; then matched=0; fi
-    done
+    done < <(cfg_items "options.$name.values")
     if [ -n "$allowed" ] && [ "$matched" -ne 0 ]; then
       die "unknown --$name '$value' (expected:$allowed)"
     fi
@@ -2218,11 +2311,12 @@ apply_shared_option() {
 _assert_option_reaches_command() {
   local cmd="$1" name="$2" takers
   # No command in hand means nothing to scope against -- help's own flags are
-  # parsed before this point and a bare `devbin --iex` has no command at all.
+  # parsed before this point, and bin/devbin always passes a command: a bare
+  # `devbin --iex` takes --iex as its command and is refused as unknown, exit 2.
   [ -n "$cmd" ] || return 0
   framework_option_takes "$cmd" "$name" && return 0
   takers="$(framework_option_consumers "$name" | tr '\n' ' ')"
-  warn "'$DEVBIN_INVOKE $cmd --$name' is not available here: --$name applies to: ${takers% }"
+  warn "$(not_available_here "$DEVBIN_INVOKE $cmd --$name" "--$name applies to: ${takers% }")"
   exit 2
 }
 

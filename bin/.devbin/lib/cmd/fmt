@@ -45,22 +45,17 @@ builtin_fmt_swift() {
     die "fmt swift takes no arguments (got: $*)
        It formats every *.swift under the root. Format one file with
        swift-format itself, eg 'swift-format format --in-place <path>'."
-  _fmt_skip_without swift-format "brew install swift-format; on Linux it ships with the Swift toolchain, swift.org/install" || return 0
-  # Build directories hold generated and vendored sources; formatting those
-  # churns files nobody edits and can fight the build system.
-  #
+  _fmt_skip_without swift-format "$_DEVBIN_SWIFT_FORMAT_HINT" || return 0
+  local -a corpus
+  swift_corpus_args corpus
   # A PARTIAL LIST FAILS fmt, AND WHAT IT LISTED IS FORMATTED (issue 0139). The
   # pipeline's status is this function's, under pipefail, and find's error
   # names what it could not read: a verb that acts may act on what it found, as
   # clean does, where its twin in check is a gate and refuses.
   #
-  # The build directories are PRUNED, and the walk ignores an entry that
-  # vanishes mid-walk, exactly as check's twin does, so the pair keeps one file
-  # set (issue 0139: a writer in .build/ failed the walk).
+  # The file set is swift_corpus_args', check format's too.
   # find-status: this function's, under pipefail, with find's error shown.
-  find_walk . -ignore_readdir_race \
-    \( -type d \( -name build -o -name .build -o -name Carthage \) \) -prune -o \
-    -name '*.swift' -print0 | xargs -0 swift-format format --in-place
+  find_walk "${corpus[@]}" | xargs -0 swift-format format --in-place
 }
 
 # builtin_fmt_md -- prettier over Markdown.

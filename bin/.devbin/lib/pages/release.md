@@ -1,6 +1,6 @@
     bin/devbin release <vX.Y.Z|--patch|--minor|--major> [--dry-run] [--yes]
     bin/devbin release status <vX.Y.Z>
-    bin/devbin release notes
+    bin/devbin release notes [--body <vX.Y.Z>]
     bin/devbin release check
     bin/devbin release attach <vX.Y.Z> [--from <dir>]
     bin/devbin release snapshot <vX.Y.Z | --commit <rev>> <new-dir> [--no-parent]
@@ -19,8 +19,8 @@ Cut a release: confirm once, then stamp, commit, run every leg (the gates, here 
                  by git; unless ci.query is -, the candidate's ref a branch
                  name git takes, and without release.publish.url a remote
                  naming the project's repository for the candidate and, with the built-in query, a
-                 push of its branch that starts release.ci.workflow
-                 (ci-state --fires); no gate in all that its platforms:
+                 run of release.ci.workflow for its branch, started by its
+                 push or by a dispatch (ci-state --fires: fires or dispatch); no gate in all that its platforms:
                  hold back on every leg; each host release.legs names that pre-flight reaches, gone
                  green since the previous release with HEAD's leg config
                  (release gates --leg <host> rehearses one); under
@@ -57,8 +57,9 @@ Cut a release: confirm once, then stamp, commit, run every leg (the gates, here 
                  release commit pushed to candidate/<tag> on the
                  repository's remote, or under release.publish.url the
                  release commit's snapshot, made first, pushed to
-                 candidate/<tag> at the public repository, and its CI read
-                 by that ref; a red leg, or a leg other than the local
+                 candidate/<tag> at the public repository, its run started
+                 there by workflow_dispatch where ci-state --fires answers
+                 dispatch, and its CI read by that ref; a red leg, or a leg other than the local
                  gates not green within ci.wait of its own start, stops the
                  run with nothing tagged and the candidate deleted
     tag          once every leg is green: every remote read again, a
@@ -94,7 +95,7 @@ A project with a `formula` command, devbin's built-in enabled or its own handler
 
 ## CI green before the tag
 
-Unless `release.ci.query` is `-`, the opt-out, the legs step pushes the release commit to its candidate ref, `release.publish.candidate` with `{tag}` filled in (default `candidate/{tag}`), on the remote that pushes to the project's repository, `release.repo` or the repository read from the remote it falls back to, each remote judged by where a push to it goes, its push urls where it has any, else all its urls, as configured: of the remotes `release.remotes` declares, in its order, then every other remote, the first that pushes to it on its own host, whatever the case, else the first that pushes to its OWNER/NAME on any host, an ssh host alias included; pre-flight refuses a cut where no remote pushes to it, and one where remotes push to its OWNER/NAME on more than one host and none on its own, naming each remote with each host and the repository's own host to point a push url at, since a mirror would take the candidate's push where CI never runs. Under `release.publish.url` the candidate is the release commit's snapshot instead, pushed to that ref at the public repository (Publishing a snapshot, below). The push comes first: one refused, or one that does not answer, stops the run before anything else starts. The query is then asked about the candidate's commit with `DEVBIN_RELEASE_TAG` set to the candidate ref, every 15 seconds, while the local gates run beside it; the run prints a line with the clock each time a leg's word changes, and a leg read green is not read again. The local gates are pending while their run is alive, and once it has ended its own exit status decides, the record giving the detail. A gate that opens the terminal itself to ask, as ssh, gpg or sudo can, is stopped there, since the local gates' run is not the terminal's foreground group, and the cut waits until it is interrupted: run such a gate under `release gates`. A cut run again after a red candidate pushes it again, and a red read the same before and after that push is the earlier run's, pending until CI answers anything else; with the built-in query, the runs already at the release commit on the candidate's branch before that push, an earlier attempt's, are read first and passed over in every later read, each named, so a run an earlier attempt left cancelled never decides the leg; a candidate a killed run left holding the release commit, read red, is deleted first, so that push makes a run of its own. The tag is made and pushed only once every leg is green. The candidate ref is deleted once the tag is pushed, as at any stop, only while it holds the release commit; one that will not go is named with the command that deletes it, and the run ends at exit 1, the release standing. A red leg stops the run with nothing tagged, the local gates' whole process group stopped and the candidate ref deleted on the same terms as after the tag's push, and so does a candidate not green within `ci.wait` of its own start; the local gates alone are not bounded by `ci.wait` and run to their end. Fix what the run names and run the same target again: the stamp and the commit read `already`, and a leg whose record is green for the release commit is not run again. The project's workflow must therefore run on a push of the candidate branch. With the built-in query, pre-flight asks `bin/devbin ci-state --fires` whether it does, and refuses a cut whose push would start no run. A query of the project's own reads its own trigger.
+Unless `release.ci.query` is `-`, the opt-out, the legs step pushes the release commit to its candidate ref, `release.publish.candidate` with `{tag}` filled in (default `candidate/{tag}`), on the remote that pushes to the project's repository, `release.repo` or the repository read from the remote it falls back to, each remote judged by where a push to it goes, its push urls where it has any, else all its urls, as configured: of the remotes `release.remotes` declares, in its order, then every other remote, the first that pushes to it on its own host, whatever the case, else the first that pushes to its OWNER/NAME on any host, an ssh host alias included; pre-flight refuses a cut where no remote pushes to it, and one where remotes push to its OWNER/NAME on more than one host and none on its own, naming each remote with each host and the repository's own host to point a push url at, since a mirror would take the candidate's push where CI never runs. Under `release.publish.url` the candidate is the release commit's snapshot instead, pushed to that ref at the public repository (Publishing a snapshot, below). The push comes first: one refused, or one that does not answer, stops the run before anything else starts. Where `ci-state --fires` answers `dispatch`, the cut then starts the workflow on the candidate's ref by `workflow_dispatch`, with no input, through the code `bin/devbin ci` uses (issue I811bd27); a dispatch that fails, or does not answer, stops the run there, as a refused push does. The query is then asked about the candidate's commit with `DEVBIN_RELEASE_TAG` set to the candidate ref, every 15 seconds, while the local gates run beside it; the run prints a line with the clock each time a leg's word changes, and a leg read green is not read again. The local gates are pending while their run is alive, and once it has ended its own exit status decides, the record giving the detail. A gate that opens the terminal itself to ask, as ssh, gpg or sudo can, is stopped there, since the local gates' run is not the terminal's foreground group, and the cut waits until it is interrupted: run such a gate under `release gates`. A cut run again after a red candidate pushes it again, and a red read the same before and after that push is the earlier run's, pending until CI answers anything else; with the built-in query, the runs already at the release commit on the candidate's branch before that push, an earlier attempt's, are read first and passed over in every later read, each named, so a run an earlier attempt left cancelled never decides the leg; a candidate a killed run left holding the release commit, read red, is deleted first, so that push makes a run of its own. The tag is made and pushed only once every leg is green. The candidate ref is deleted once the tag is pushed, as at any stop, only while it holds the release commit; one that will not go is named with the command that deletes it, and the run ends at exit 1, the release standing. A red leg stops the run with nothing tagged, the local gates' whole process group stopped and the candidate ref deleted on the same terms as after the tag's push, and so does a candidate not green within `ci.wait` of its own start; the local gates alone are not bounded by `ci.wait` and run to their end. Fix what the run names and run the same target again: the stamp and the commit read `already`, and a leg whose record is green for the release commit is not run again. The candidate must therefore get a run: by its push, or by a dispatch where the workflow declares `workflow_dispatch`. With the built-in query, pre-flight asks `bin/devbin ci-state --fires` which, and refuses a cut whose candidate would get neither (`quiet`), naming the fix first: add `workflow_dispatch` to the workflow's `on:`. A cut run again after a stop asks no trigger at pre-flight, so it asks at the legs step, on the release commit, with no paths. A query of the project's own reads its own trigger.
 
 ## Publishing a snapshot
 
@@ -147,7 +148,7 @@ Every command of the project's own that a cut runs is handed the release's targe
 
 Neither is `DEVBIN_RELEASE_TAG`, which a cut hands `release.ci.query` alone: the ref the query reads its runs by, the candidate's branch, not the tag.
 
-A CI workflow the candidate's push starts is none of the cut's own commands, so it is handed neither variable. It asks with `release target`, which prints the pair as the tree declares it, the derivation `release gates` makes, as `DEVBIN_RELEASE_VERSION=<version>` and `DEVBIN_RELEASE_TARGET_TAG=<tag>`, the lines a CI environment file takes. On the release commit the candidate carries, that is the cut's own pair. `--ref <ref>`, the ref the run was started by, prints them only for this release's candidate, `release.publish.candidate` filled with the tree's tag, or for that tag. Any other ref prints nothing and exits 0, saying so on stderr, so a push of main builds as it would without the step. A candidate branch of another release's tag is refused, exit 1, naming both tags. `release target` writes nothing, and reads the tree and the config alone, no tag and no history, so it answers in a shallow checkout detached at a tag. In a GitHub workflow the step is one line:
+A CI workflow run on the candidate, started by its push or by the cut's dispatch, is none of the cut's own commands, so it is handed neither variable. It asks with `release target`, which prints the pair as the tree declares it, the derivation `release gates` makes, as `DEVBIN_RELEASE_VERSION=<version>` and `DEVBIN_RELEASE_TARGET_TAG=<tag>`, the lines a CI environment file takes. On the release commit the candidate carries, that is the cut's own pair. `--ref <ref>`, the ref the run was started by, prints them only for this release's candidate, `release.publish.candidate` filled with the tree's tag, or for that tag. Any other ref prints nothing and exits 0, saying so on stderr, so a push of main builds as it would without the step. A candidate branch of another release's tag is refused, exit 1, naming both tags. `release target` writes nothing, and reads the tree and the config alone, no tag and no history, so it answers in a shallow checkout detached at a tag. In a GitHub workflow the step is one line:
 
     bin/devbin release target --ref "$GITHUB_REF" >>"$GITHUB_ENV"
 
@@ -171,14 +172,18 @@ A commit is never left out. HEAD moving while the gates or a pre-flight command 
                  evidence -- changes nothing
     notes        regenerate the notes views release.notes.kind generates:
                  CHANGELOG.md and RELEASES.md for releases, none for
-                 changelog, and whatever notes.run writes for command
+                 changelog, and whatever notes.run writes for command;
+                 --body <v> writes nothing and prints that version's notes
+                 body, byte for byte, the text a release object carries, and
+                 refuses a body with nothing but white space
     check        print the release: declaration, each key marked declared or
                  default, name every workflow step that writes a release
                  object under object: local, then check that every generated
                  view is current, that the project's version has a note, that the note passes the lint, and,
                  where a cut has a candidate read by the built-in query, that
-                 a push of the next cut's candidate branch starts
-                 release.ci.workflow (ci-state --fires)
+                 the next cut's candidate branch gets a run of
+                 release.ci.workflow, by its push or by a dispatch
+                 (ci-state --fires)
     attach <v>   attach the files the earliest successful run of
                  release.assets.workflow at the release commit built, on
                  the candidate's branch or at the tag (under

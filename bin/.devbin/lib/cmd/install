@@ -46,13 +46,16 @@ Writes bin/devbin and bin/.devbin/lib/, scaffolds bin/.devbin/{cmd,help}, and
 writes a starter config.yaml IF THERE IS NONE. Your config, handlers and
 authored help are never overwritten, with or without --force.
 
-TWO MODES, chosen by the tree you are standing in:
+THREE MODES, chosen by the bin/devbin you ran and by --into:
 
-  PUBLISH   run inside devbin's own source tree with no --into. Publishes this
+  PUBLISH   in devbin's own source tree with no --into. Publishes this
             runtime to the install prefix, which is what every consumer then
-            vendors from. Refuses on a dirty tree, and replaces an existing
-            install only with --force.
-  VENDOR    everywhere else, and unchanged: install devbin into a project.
+            vendors from. Refuses while bin/devbin or lib/ has a change, and
+            replaces an existing install only with --force.
+  TOOL      in a project that declares its own tool, with no --into.
+            Publishes that tool to its opt prefix.
+  VENDOR    everywhere else, and always when --into is given: install devbin
+            into a project.
 
 The mode is printed before anything is written.
 EOF
@@ -134,7 +137,7 @@ target_refusal() {
 
 main() {
   local into="" name="" alias="" langs="" force="" prefix="" managed="" srcroot dstroot version
-  local rel src count=0 config mode vendor_only="" record paths recorded removed lf
+  local config mode vendor_only="" record lf
 
   while [ $# -gt 0 ]; do
     case "$1" in
@@ -224,7 +227,9 @@ main() {
   # publishes devbin. Anywhere else is VENDOR, as before.
   if [ -z "$into" ] && is_devbin_dev_tree "$srcroot"; then
     mode=publish
-  elif [ -z "$into" ] && cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null 2>&1 && cfg_is_tool; then
+  # A PROBE, which goes on after a failed load: VENDOR below loads the same
+  # file again, and refuses it there.
+  elif [ -z "$into" ] && cfg_load_project install 2>/dev/null && cfg_is_tool; then
     mode=tool
   else
     mode=vendor
@@ -266,8 +271,7 @@ main() {
     . "$DEVBIN_LIB/tool"
     if [ -z "$prefix" ]; then
       prefix="$(install_prefix_configured)" ||
-        die "no install prefix is configured for $(cfg_formula_name), and there is no default
-       set install.prefix in this project's bin/.devbin/config.yaml, or pass --prefix <dir> for a single run"
+        die_install_prefix_unset '--prefix <dir>' "$(cfg_formula_name)"
     fi
     printf "mode: PUBLISH -- %s is the checkout of %s, this project's tool\n" "$srcroot" "$(cfg_formula_name)"
     printf '  publishing to: %s\n\n' "$prefix"
@@ -284,11 +288,10 @@ main() {
 
   if [ "$mode" = publish ]; then
     # The devbin config the dispatcher loaded lives in ITS process; handlers are
-    # reached by `exec` (lib/resolve:173) so nothing survives into this one.
+    # reached by `exec` (exec_handler, lib/resolve) so nothing survives into this one.
     # Loaded HERE and read HERE, before the target's config is loaded further
     # down over the top of it.
-    cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null 2>&1 ||
-      die "cannot read devbin's own config at $DEVBIN_DIR/config.yaml"
+    cfg_load_project install || exit 1
     # `|| die_...` rather than a bare assignment, so the refusal happens HERE
     # rather than as an unexplained errexit death at the assignment. There is no
     # baked default any more: an unconfigured prefix is a configuration error,
@@ -318,6 +321,15 @@ main() {
     printf 'mode: VENDOR -- installing devbin INTO a project\n\n'
   fi
 
+  # A HOMEBREW KEG IS HOMEBREW'S TO REPLACE (issue 0195), and that comes first:
+  # neither `upgrade` nor `--force`, the remedies below, may write into one.
+  # The formula's own publish, --managed-by brew, writes the fresh keg Homebrew
+  # builds, which has no manifest until it does. FIRST MEANS BEFORE THE DIRTY
+  # GATE TOO (issue I80797cf), as publish_replace orders them and the page says:
+  # a dirty checkout publishing to a keg was told about its tree, which no
+  # cleaning would have let it write.
+  install_managed_refusal "$dstroot" "$managed" || return 1
+
   # --- the dirty gate ---------------------------------------------------------
   #
   # DEVBIN'S HALF, the runtime set the install ships (tree_dirty_paths). The
@@ -329,8 +341,8 @@ main() {
   # hop and gives them the LOOK of provenance, which is worse than today, since
   # today's manifest at least says THESE BYTES MATCH NO COMMIT out loud.
   #
-  # The gate itself is publish_gate in lib/install, which upgrade's publish
-  # passes through too.
+  # The gate itself is publish_gate in lib/install, which install --force's
+  # replace (publish_replace) passes through too.
   if [ "$mode" = publish ]; then
     publish_gate "$srcroot"
   fi
@@ -354,29 +366,19 @@ main() {
        taking effect, with the suite still green against the copy."
   fi
 
-  # A HOMEBREW KEG IS HOMEBREW'S TO REPLACE (issue 0195), and that comes first:
-  # neither `upgrade` nor `--force`, the remedies below, may write into one.
-  # The formula's own publish, --managed-by brew, writes the fresh keg Homebrew
-  # builds, which has no manifest until it does.
-  install_managed_refusal "$dstroot" "$managed" || return 1
-
   # AN EXISTING INSTALL IS REPLACED ONLY WITH --force, in both modes, and in
   # PUBLISH that is the one re-publish route (docs/dev-opt-brew.md, T2; issue
   # 0213): replacing what every project vendors from is always a flag you typed.
   # publish_replace refuses a tree devbin did not write.
   if is_devbin_installed "$dstroot" && [ "$mode" = publish ]; then
-    if [ -z "$force" ]; then
-      warn "devbin is already installed at $dstroot"
-      warn "  to replace it:  $DEVBIN_INVOKE install --force"
-      return 1
-    fi
+    [ -n "$force" ] || { tool_installed_refusal "$dstroot" "$DEVBIN_SELF"; return 1; }
     publish_replace "$srcroot" "$dstroot" || return 1
     printf '\nA project carries the OLD bytes until it upgrades from here:\n'
     vendor_from_hint "$dstroot"
     return 0
   fi
   if is_devbin_installed "$dstroot" && [ -z "$force" ]; then
-    warn "devbin is already installed at $dstroot/bin/.devbin/lib"
+    warn "devbin is already installed at $dstroot/$DEVBIN_LIB_REL"
     warn "  to re-vendor the runtime:   $DEVBIN_INVOKE install --into $dstroot --force"
     warn "  to update it in place:      cd $dstroot && bin/devbin upgrade"
     return 1
@@ -434,62 +436,29 @@ main() {
     printf 'Installing devbin %s into %s\n\n' "$version" "$dstroot"
   fi
 
-  # PUBLISH goes through `publish_install` -- the single writer shared with
-  # `upgrade`'s dev-tree mode -- so the two verbs cannot drift about what an
-  # install tree contains. VENDOR keeps its own loop because it writes a project
-  # half that an install never gets.
+  # BOTH MODES GO THROUGH `publish_install`, the one writer of devbin's
+  # runtime, shared with `publish_replace` (install --force), so no two of
+  # them can drift about what they copy, what they remove and what they
+  # record (issue Ia20e856). VENDOR passes `project`: a re-vendor retires only
+  # what the previous manifest recorded (issue 0129), and the project half
+  # below is written after it, as before.
   if [ "$mode" = publish ]; then
     record="$(publish_install "$srcroot" "$dstroot" "$version" "$managed")" ||
       die "failed to publish the install to $dstroot"
-    printf '  vendored   %d files (bin/devbin, bin/.devbin/lib/)\n' "$(publish_copied "$record")"
-    while IFS= read -r rel; do
-      [ -z "$rel" ] || printf '  removed    %s (devbin no longer ships it)\n' "$rel"
-    done <<<"$(publish_removed "$record")"
   else
-    # Read whole, with its status, before the loop: in the loop's heredoc a
-    # failed enumeration was a shorter vendor at rc 0 (issue 0127).
-    paths="$(vendored_paths "$srcroot")" ||
-      die "cannot list what devbin ships from $srcroot (the error above names it)"
-    # And every file on the list read, before one is copied (issue 0144). The
-    # loop below stops at the first file cp cannot read, and on --force that
-    # left each file before it replaced under the old manifest, which doctor
-    # then reads as edited in place.
-    source_readable "$srcroot" "$paths" ||
-      die "cannot read the file(s) named above in $srcroot, so nothing was installed into $dstroot"
-    # What the previous manifest recorded, read BEFORE anything below rewrites
-    # it: the only files a re-vendor may retire (issue 0129). Absent on a first
-    # install, which has nothing to retire.
-    recorded=""
-    if [ -f "$(manifest_path "$dstroot")" ]; then
-      recorded="$(manifest_entries "$dstroot" | cut -f2)" ||
-        die "cannot read the manifest at $(manifest_path "$dstroot")"
-    fi
-    while IFS= read -r rel; do
-      [ -n "$rel" ] || continue
-      src="$(vendor_source_path "$srcroot" "$rel")" ||
-        die "cannot locate '$rel' in the source at $srcroot"
-      copy_vendored "$src" "$dstroot/$rel" || die "failed to write $dstroot/$rel"
-      count=$((count + 1))
-    done <<<"$paths"
-    printf '  vendored   %d files (bin/devbin, bin/.devbin/lib/)\n' "$count"
-    # A RE-VENDOR RETIRES WHAT THE SOURCE STOPPED SHIPPING (issue 0129). It
-    # copied and deleted nothing, so a retired file stayed and dropped out of
-    # the manifest -- and a retired lib/cmd/<name> went on dispatching, where
-    # no later upgrade could reach it, since upgrade retires only what the
-    # manifest lists. Edited or not, as --force copies over edits too; upgrade
-    # is the verb that releases an edited one to the project instead.
-    removed="$(remove_unshipped "$dstroot" "$paths" "$recorded")" ||
-      die "failed to remove from $dstroot a file devbin no longer ships"
-    while IFS= read -r rel; do
-      [ -z "$rel" ] || printf '  removed    %s (devbin no longer ships it)\n' "$rel"
-    done <<<"$removed"
+    record="$(publish_install "$srcroot" "$dstroot" "$version" "" project)" ||
+      die "failed to install devbin into $dstroot (the error above names it)"
   fi
+  printf '  vendored   %d files (bin/devbin, bin/.devbin/lib/)\n' "$(publish_copied "$record")"
+  publish_removed_said "$record"
 
   # THE PROJECT HALF IS EXACTLY WHAT AN INSTALL DOES NOT GET.
   #
-  # No config.yaml, no cmd/, no help/ -- and that absence is not tidiness, it is
-  # the mechanism. `bin/devbin` dies without a config.yaml, so an install tree
-  # cannot be run FROM; it can only be vendored from. The rule "always a --from,
+  # No config.yaml, no cmd/, no help/, no howto/ -- and that absence is not
+  # tidiness, it is the mechanism. Without a config.yaml, `bin/devbin` runs only
+  # install, shell-init, use, the version forms, help and `devbin bash` in an
+  # install tree, and refuses every other verb, so an install tree cannot be run
+  # FROM; it can only be vendored from. The rule "always a --from,
   # never a cwd" therefore needs no check of its own and has no flag that turns
   # it off, which is the only kind of rule this project trusts.
   if [ "$mode" = publish ]; then
@@ -508,19 +477,10 @@ main() {
     fi
   fi
 
-  # In PUBLISH mode `publish_install` already wrote it, as part of being the one
-  # writer. Writing it a second time here would work and would mean the manifest
-  # has two authors again, which is the thing that function exists to prevent.
-  #
-  # IT REFUSES A COPY IT CANNOT READ (issue 0144), naming each, and keeps the
-  # manifest that was there. The source was read in full above, so what reaches
-  # this is a copy that came out unreadable -- a umask that strips the owner's
-  # read bit does it to every file -- and the files are then in place, under
-  # the old manifest or none. It exited 0 over a manifest of no rows.
-  if [ "$mode" != publish ]; then
-    manifest_write "$dstroot" "$srcroot" "$version" ||
-      die "failed to write the manifest"
-  fi
+  # `publish_install` wrote the manifest, in both modes, as the one writer: a
+  # second write here would give it two authors again. It refuses a copy it
+  # cannot read (issue 0144), naming each, and keeps the manifest that was
+  # there, so the install above fails before the project half is written.
   printf '  wrote      %s\n' "$DEVBIN_MANIFEST_REL"
 
   # DEVBIN'S LINE-ENDING BLOCK IN THE PROJECT'S .gitattributes (ST0008), so

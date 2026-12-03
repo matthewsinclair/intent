@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+#
+# lib/critic -- the armed census of a run of `intent critic` as a gate: whether a
+# run armed any rule, asked before whether it passed. THE ONE HOME (issue
+# I5a59d09): `check critic` (lib/cmd/check) asks it for every declared
+# language, and devbin's own critic gate (bin/.devbin/cmd/.lib/shell-gate) asks
+# it for its whole corpus. Only devbin's copy asked it once, so `check critic`
+# passed a run that armed nothing at every install.
+#
+# Sourced. Needs lib/helpers (die, warn, require_tool).
+
+[ -n "${_DEVBIN_CRITIC_LOADED:-}" ] && return 0
+_DEVBIN_CRITIC_LOADED=1
+
+# critic_require_armed <lang> [<critic args>...] -- 0 when `intent critic <lang>
+# <critic args> --format json` arms at least one rule; 1, saying so, when it
+# arms none; and the run dies when the runner gives no `armed` count.
+#
+# THE GATE ASKS WHETHER IT WAS ARMED BEFORE IT ASKS WHETHER IT PASSED. The move
+# to Intent 3 once took devbin's tree from `2 of 6 rule(s) ASKED; 2 armed in
+# total` to `0 of 0; 0 armed`, and the verdict line did not change by one
+# character: both printed `ok: no shell findings ... across 28 file(s)` and
+# both exited 0. Two commits landed through it. A run that armed nothing has
+# not passed, it has ABSTAINED, and the two must not share an exit code.
+#
+# The count is read from `--format json`'s `armed`, a documented field of a
+# machine format, never from the census line in the text output. Intent v2's
+# runner printed no such field; v2 is retired, and a runner that gives no
+# count is refused here, never guessed at.
+critic_require_armed() {
+  local lang="$1" census census_err armed census_rc=0 said ver vrc=0
+  shift
+  require_tool jq "brew install jq, or apt-get install jq"
+  census_err="$(mktemp)" || die "critic: could not make a file for the runner's stderr"
+  census="$(intent critic "$lang" "$@" --format json 2>"$census_err")" || census_rc=$?
+  armed="$(printf '%s' "$census" | jq -r 'if type == "object" then (.armed // empty) else empty end' 2>/dev/null || true)"
+  said="$(grep -m1 . "$census_err" || true)"
+  rm -f "$census_err"
+
+  # THE ABSENCES ARE KEPT APART, because they have different remedies and
+  # collapsing them is how a diagnosis comes to name the wrong cause.
+  if [ -z "$armed" ] && [ "$census_rc" -ne 0 ]; then
+    # The runner REFUSED the call rather than answering in an unknown shape
+    # (issue 0075): its own stderr names the argument it would not take.
+    die "critic: the runner refused the $lang census call (exited $census_rc), so no \`armed\` count was produced. It said: ${said:-(nothing on stderr)}"
+  fi
+  if [ -z "$armed" ]; then
+    # An answer in no shape this reads: a broken or unknown toolchain, NOT a
+    # clean corpus and NOT an empty library.
+    ver="$(intent --version 2>&1)" || vrc=$?
+    die "critic: no \`armed\` count in the runner's $lang census, so this gate cannot tell an armed run from a disarmed one. It is refusing rather than guessing. \`intent --version\` exits $vrc and says: ${ver%%$'\n'*}"
+  fi
+  case "$armed" in
+    *[!0-9]*) die "critic: the runner's $lang census gave \`armed\` as '$armed', not a count" ;;
+  esac
+  if [ "$armed" -eq 0 ]; then
+    warn "critic: 0 $lang rules armed -- the rule library answered EMPTY, so this run would examine its files against nothing"
+    printf 'critic: a gate that armed no rules has not passed, it has abstained; refusing rather than sealing ok over an empty denominator\n' >&2
+    return 1
+  fi
+  return 0
+}

@@ -1,5 +1,5 @@
 # The tool's facts, written by devbin from bin/.devbin/config.yaml's install:
-# block (docs/dev-opt-brew.md, T1 and T3). Do not edit it: in a checkout,
+# block (devbin's guide dev-opt-brew.md, T1 and T3). Do not edit it: in a checkout,
 # bin/devbin build and bin/devbin upgrade write it again.
 manifest: .intent-install
 input: :(literal)native/rust/Cargo.toml

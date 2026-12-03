@@ -64,12 +64,12 @@ _tool_build_from() {
 # record.
 tool_build_state() {
   local paths p
-  local -a spec=()
+  local -a list=()
   paths="$(tool_build_paths)" || return 1
   while IFS= read -r p; do
-    [ -n "$p" ] && spec+=(":(literal)$p")
+    [ -n "$p" ] && list+=("$p")
   done <<<"$paths"
-  git_readonly -C "$PROJECT_ROOT" status --porcelain --untracked-files=all -- ${spec[@]+"${spec[@]}"} 2>/dev/null
+  paths_status "$PROJECT_ROOT" ${list[@]+"${list[@]}"}
 }
 
 # tool_build_dirty -- whether the build's inputs differ from HEAD, one word:
@@ -141,25 +141,56 @@ tool_build() {
 # cfg_tool_files), the kind `tracked` for a file git tracks, which ships as
 # committed, and `product` for one a build makes. THE ONE LIST the publish reads.
 tool_runtime_set() {
+  local entries shape place from label
+  entries="$(_tool_set_entries)" || return 1
+  while IFS=$'\t' read -r shape place from label; do
+    [ -n "$shape" ] || continue
+    case "$shape" in
+      dir) _tool_set_dir "$label" "$place" "$from" || return 1 ;;
+      *) printf '%s\t%s\t%s\n' "$place" "$from" "$shape" ;;
+    esac
+  done <<<"$entries"
+}
+
+# _tool_set_entries -- THE ONE WALK of the install: block's runtime set (T1;
+# issue I20c47e1): each link at bin/<name>, then each file entry at its path,
+# one a line, as `<shape><TAB><place><TAB><from><TAB><label>`. <shape> is
+# `dir` for a file entry that is a directory git tracks files below, `tracked`
+# for a file git tracks and `product` for one a build makes. A link has no
+# label. Prints why and returns 1 for a file entry that lists excludes and is
+# no such directory. tool_runtime_set and tool_set_pathspecs each read it, so
+# the publish's list and .devbin-tool's pathspecs cannot disagree on an entry:
+# each read the declaration once, and a file entry with excludes was refused
+# by the publish and taken by the pathspecs.
+_tool_set_entries() {
   local links files name from label path
   links="$(cfg_tool_links)" || return 1
   files="$(cfg_tool_files)" || return 1
   while IFS=$'\t' read -r name from; do
     [ -n "$name" ] || continue
-    _tool_set_row "bin/$name" "$from"
+    printf '%s\tbin/%s\t%s\t\n' "$(_tool_file_shape "$from")" "$name" "$from"
   done <<<"$links"
   while IFS=$'\t' read -r label path from; do
     [ -n "$label" ] || continue
-    _tool_set_file "$label" "$path" "$from" || return 1
+    if _tool_is_dir_entry "$from"; then
+      printf 'dir\t%s\t%s\t%s\n' "$path" "$from" "$label"
+    else
+      _tool_no_excludes "$label" "$from" || return 1
+      printf '%s\t%s\t%s\t%s\n' "$(_tool_file_shape "$from")" "$path" "$from" "$label"
+    fi
   done <<<"$files"
 }
 
-# _tool_set_file <label> <path> <from> -- the rows of install.files.<label>: a
-# file, one row (_tool_set_row); a directory git tracks files below, one
-# `tracked` row for each of them, at its path below <path>, less those its
-# excludes match (issue I2bae9ce). Prints why and returns 1 for an exclude
-# that matches no file git tracks there, and for excludes on an entry that is
-# not such a directory.
+# _tool_file_shape <from> -- `tracked` for a file git tracks, which ships as
+# committed, and `product` for one a build makes.
+_tool_file_shape() {
+  if tool_tracked "$1"; then printf 'tracked'; else printf 'product'; fi
+}
+
+# _tool_set_dir <label> <path> <from> -- the rows of install.files.<label>, a
+# directory git tracks files below: one `tracked` row for each of them, at its
+# path below <path>, less those its excludes match (issue I2bae9ce). Prints
+# why and returns 1 for an exclude that matches no file git tracks there.
 #
 # A DIRECTORY SHIPS WHAT GIT TRACKS BELOW IT, as macos.pack.files packs one,
 # never a `cp -R` of whatever lies there: a dirty dev tree's untracked files,
@@ -168,14 +199,9 @@ tool_runtime_set() {
 # under opt/ but each utility's test/ could only be listed file by file.
 # Each exclude is a glob below <from>, read as git reads `:(exclude,glob)`
 # pathspecs: `*` stays within a directory and `**` crosses them.
-_tool_set_file() {
+_tool_set_dir() {
   local label="$1" path="$2" from="$3" f rel listed specs
   local -a spec=()
-  if ! _tool_is_dir_entry "$from"; then
-    _tool_no_excludes "$label" "$from" || return 1
-    _tool_set_row "$path" "$from"
-    return 0
-  fi
   specs="$(_tool_dir_specs "$label" "$from")" || return 1
   mapfile -t spec <<<"$specs"
   # One read whose status is checked, never a process substitution, which
@@ -229,14 +255,6 @@ _tool_dir_specs() {
   done <<<"$ex"
 }
 
-_tool_set_row() {
-  if tool_tracked "$2"; then
-    printf '%s\t%s\ttracked\n' "$1" "$2"
-  else
-    printf '%s\t%s\tproduct\n' "$1" "$2"
-  fi
-}
-
 # --- the tool facts: .devbin-tool (T1, T3; issue I6b3b75f) -------------------
 #
 # A TOOL'S OWN CODE NEEDS TWO FACTS ITS install: BLOCK DECLARES, and it can read
@@ -268,24 +286,18 @@ DEVBIN_TOOL_FACTS=.devbin-tool
 # tool_set_pathspecs -- the runtime set as git pathspecs, one a line, each
 # once: each link's and each file entry's `from` that git tracks, as itself,
 # and each directory entry as its pathspecs (_tool_dir_specs). A product is no
-# line. rc 1 when the declaration cannot be read.
+# line. rc 1, why on stderr, when the declaration cannot be read or an entry is
+# refused: the entries are _tool_set_entries', the walk the publish reads.
 tool_set_pathspecs() {
-  local links files name from label path
-  links="$(cfg_tool_links)" || return 1
-  files="$(cfg_tool_files)" || return 1
+  local entries shape place from label
+  entries="$(_tool_set_entries)" || return 1
   {
-    while IFS=$'\t' read -r name from; do
-      [ -n "$name" ] || continue
-      if tool_tracked "$from"; then printf '%s\n' ":(literal)$from"; fi
-    done <<<"$links"
-    while IFS=$'\t' read -r label path from; do
-      [ -n "$label" ] || continue
-      if _tool_is_dir_entry "$from"; then
-        _tool_dir_specs "$label" "$from" || return 1
-      elif tool_tracked "$from"; then
-        printf '%s\n' ":(literal)$from"
-      fi
-    done <<<"$files"
+    while IFS=$'\t' read -r shape place from label; do
+      case "$shape" in
+        dir) _tool_dir_specs "$label" "$from" || return 1 ;;
+        tracked) printf '%s\n' ":(literal)$from" ;;
+      esac
+    done <<<"$entries"
   } | awk '!seen[$0]++'
   [ "${PIPESTATUS[0]}" -eq 0 ]
 }
@@ -298,7 +310,7 @@ tool_facts_text() {
   specs="$(tool_set_pathspecs)" || return 1
   inputs="$(cfg_build_input_paths)" || return 1
   printf '%s\n' "# The tool's facts, written by devbin from bin/.devbin/config.yaml's install:" \
-    '# block (docs/dev-opt-brew.md, T1 and T3). Do not edit it: in a checkout,' \
+    "# block (devbin's guide dev-opt-brew.md, T1 and T3). Do not edit it: in a checkout," \
     '# bin/devbin build and bin/devbin upgrade write it again.'
   printf 'manifest: %s\n' "$m"
   while IFS= read -r p; do
@@ -372,7 +384,7 @@ tool_publish() {
   sha="$(git_head_sha "$PROJECT_ROOT" full)"
   [ "$sha" != unknown ] || die "cannot publish $name: git cannot name the commit of $PROJECT_ROOT, so the install would claim none"
   _tool_publish_clean "$name" "$sha"
-  _tool_publish_target "$prefix" "$name" "$m" "$force"
+  _tool_publish_target "$prefix" "$name" "$m" "$force" "$managed"
   if [ "$managed" != brew ]; then
     _tool_publish_facts "$name"
   fi
@@ -439,22 +451,19 @@ _tool_publish_facts() {
        write it, then commit it with the block:  $DEVBIN_INVOKE build"
 }
 
-# _tool_publish_target <prefix> <name> <manifest> <force> -- refuse a prefix the
-# publish may not write: a file, or a directory holding files and no manifest
-# of this tool's (publish_prefix_refusal), Homebrew's keg (its manifest says
-# `managed_by: brew`), another tool's install, or this tool's without --force
-# (T2).
+# _tool_publish_target <prefix> <name> <manifest> <force> <managed> -- refuse a
+# prefix the publish may not write: Homebrew's keg, with a manifest or from
+# before kegs carried one (tool_managed_refusal), a file, or a directory holding
+# files and no manifest of this tool's (publish_prefix_refusal), another tool's
+# install, or this tool's without --force (tool_installed_refusal) (T2).
 _tool_publish_target() {
-  local p="$1" name="$2" m="$3" force="$4" owner t
+  local p="$1" name="$2" m="$3" force="$4" managed="$5" t
+  tool_managed_refusal "$p" "$name" "$m" "$managed" || exit 1
   publish_prefix_refusal "$p" "$name" "$m"
   [ -f "$p/$m" ] || return 0
-  owner="$(tool_manifest_field "$p" "$m" managed_by 2>/dev/null || true)"
   t="$(tool_manifest_field "$p" "$m" tool 2>/dev/null || true)"
-  [ "$owner" != brew ] || die "$p is the $name Homebrew installed, and Homebrew replaces it whole at each version, so devbin will not write into it
-       to update it:  brew upgrade $name"
   [ "$t" = "$name" ] || die "$p holds an install whose manifest names ${t:-no tool}, not $name, so it is left as it is"
-  [ "$force" = yes ] || die "$name is already published at $p
-       to replace it:  $DEVBIN_INVOKE install --force"
+  [ "$force" = yes ] || { tool_installed_refusal "$p" "$name"; exit 1; }
   return 0
 }
 
@@ -465,11 +474,12 @@ _tool_publish_target() {
 # is written. A place is a path below the tree's root, as config validation
 # holds it, so nothing outside <prefix> is written or removed.
 _tool_publish_write() {
-  local p="$1" m="$2" set="$3" place from kind old rel dir now
-  local -A held=()
+  local p="$1" m="$2" set="$3" place from kind old now
   old=""
   if [ -f "$p/$m" ]; then
-    old="$(awk '/^#/ { next } { line = $0; sub(/^[^ ]+  /, "", line); print line }' "$p/$m")" || return 1
+    # The one parser of a manifest's body (issue Ied21981), which names a
+    # manifest it cannot read.
+    old="$(tool_manifest_entries "$p" "$m")" || return 1
   fi
   mkdir -p "$p" || return 1
   while IFS=$'\t' read -r place from kind; do
@@ -479,22 +489,10 @@ _tool_publish_write() {
     cp -R "$PROJECT_ROOT/$from" "$p/$place" || return 1
   done <<<"$set"
   now="$(_tool_tree_files "$p" "$set")" || return 1
-  while IFS= read -r rel; do
-    [ -n "$rel" ] && held[$rel]=1
-  done <<<"$now"
-  while IFS= read -r rel; do
-    [ -n "$rel" ] || continue
-    case "/$rel/" in */../* | //*) continue ;; esac
-    [ -z "${held[$rel]:-}" ] || continue
-    [ -e "$p/$rel" ] || [ -L "$p/$rel" ] || continue
-    rm -f -- "${p:?}/$rel" || return 1
-    printf '%s\n' "$rel"
-    dir="${rel%/*}"
-    while [ "$dir" != "$rel" ] && [ -d "$p/$dir" ] && [ -z "$(ls -A -- "$p/$dir")" ]; do
-      rmdir -- "$p/$dir" || return 1
-      case "$dir" in */*) dir="${dir%/*}" ;; *) break ;; esac
-    done
-  done <<<"$old"
+  # THE ONE REMOVAL (issue Iac42b66), over the tool's whole tree, and with its
+  # case-twin guard: on a disk that folds case, a case-only rename in the set
+  # read the file just copied as retired, and the publish removed it.
+  remove_unshipped "$p" "$now" "$(cut -f2- <<<"$old")" ''
 }
 
 # _tool_tree_files <prefix> <set> -- each file the places of <set> hold under
@@ -532,8 +530,8 @@ _tool_publish_manifest() {
   sums="$(_sha256_of_set "$p" "$8")" || return 1
   mkdir -p "$(dirname "$p/$m")" || return 1
   {
-    printf '# tool: %s\n# version: %s\n# source_commit: %s\n# managed_by: %s\n# line: %s\n' "$3" "$4" "$5" "$6" "$7"
-    [ -z "${9:-}" ] || printf '# source_tree: %s\n' "$9"
+    tool_manifest_header "$3" "$4" "$5" "$6" "$7"
+    [ -z "${9:-}" ] || manifest_header_line source_tree "$9"
     while IFS= read -r row; do
       [ -n "$row" ] && printf '%s  %s\n' "${row%%$'\t'*}" "${row#*$'\t'}"
     done <<<"$sums"
@@ -661,18 +659,17 @@ _tool_use_report() {
     p="$(tool_link_path "$name")" || p="$name"
     case "$state" in
       "dev "*)
-        printf 'use: the link %s names the dev tree\n  %s\n' "$p" "$(tool_copy_line "$PROJECT_ROOT/$from" || printf '%s prints no version line' "$from")"
+        use_report_link "$p" "$(tool_copy_line "$PROJECT_ROOT/$from" || printf '%s prints no version line' "$from")" "the dev tree"
         ;;
       "at "*)
         root="${state#at }"
-        printf 'use: the link %s names\n  %s\n' "$p" "$(_tool_link_tree_line "$root" "$name" || printf '%s, which records no version line' "$(_tool_state_words "$state")")"
+        use_report_link "$p" "$(_tool_link_tree_line "$root" "$name" || printf '%s, which records no version line' "$(_tool_state_words "$state")")"
         ;;
       none)
         if brew="$(tool_brew_root "$formula")"; then
-          printf 'use: no link for %s, so brew\n  %s\n' "$name" "$(_tool_link_tree_line "$brew" "$name" || printf 'brew at %s, which records no version line' "$brew")"
+          use_report_brew "$name" "$(_tool_link_tree_line "$brew" "$name" || printf 'brew at %s, which records no version line' "$brew")"
         else
-          printf 'use: no link for %s, so brew, and %s\n' "$name" "$(tool_brew_none_why "$formula")"
-          printf '  %s, or run bin/devbin use dev or opt in this checkout\n' "$(tool_brew_unplaced_fix "$formula")"
+          use_report_no_brew "$name" "$(tool_brew_none_why "$formula")" "$(tool_brew_unplaced_fix "$formula"), or run ${DEVBIN_INVOKE:-bin/devbin} use dev or opt in this checkout"
           rc=1
         fi
         ;;
@@ -761,13 +758,7 @@ _tool_use_shadowed() {
     [ -n "$name" ] || continue
     why="$(tool_link_shadow "$formula" "$name")"
     [ -n "$why" ] || continue
-    if [ -n "$2" ]; then
-      warn "use $2 pointed the link $(tool_link_path "$name"), and it stays pointed, but a login shell does not run it
-       $why
-       fix PATH as that says, or run bin/devbin use brew"
-    else
-      warn "$why"
-    fi
+    use_shadow_refusal "$2" "$(tool_link_path "$name")" "$why"
     rc=1
   done <<<"$1"
   return "$rc"
@@ -782,9 +773,7 @@ _tool_use_point_set() {
   local -a names=() targets=()
   formula="$(cfg_formula_name)" || return 1
   if [ "$word" = opt ]; then
-    prefix="$(install_prefix_configured)" ||
-      die "no install prefix is configured for $formula, so there is no opt tree to point at
-       set install.prefix in this project's bin/.devbin/config.yaml"
+    prefix="$(install_prefix_configured)" || die_install_prefix_unset '' "$formula"
     [ "$(tool_tree_word "$prefix")" = opt ] ||
       die "there is no opt install of $formula at $prefix
        publish one:  bin/devbin install"
@@ -800,6 +789,10 @@ _tool_use_point_set() {
       [ -e "$target" ] || die "the opt install at $prefix has no bin/$name
        republish it:  bin/devbin install --force"
     fi
+    # Each link's place too, before any link moves (issue I1007f17): checked
+    # only as each link was pointed, a file at a later link's place stopped
+    # the run after the earlier links had moved, and left the set split.
+    _tool_use_place "$name" >/dev/null
     names+=("$name")
     targets+=("$target")
   done <<<"$links"
@@ -809,19 +802,22 @@ _tool_use_point_set() {
   done
 }
 
-# _tool_use_point <name> <target> -- point the link <name> at <target>. A file
-# standing where the link belongs is refused, never replaced: it is no choice
-# the switch made. An existing link is removed and made anew, never written
-# through.
-_tool_use_point() {
+# _tool_use_place <name> -- the path of the link <name>. A file standing where
+# the link belongs is refused, never replaced: it is no choice the switch made.
+_tool_use_place() {
   local p
   p="$(tool_link_path "$1")" || die "there is no home directory to keep the link in"
-  if [ -e "$p" ] && [ ! -L "$p" ]; then
-    die "$p is not a link, so it is no choice bin/devbin use made -- move it aside, then run this again"
-  fi
-  mkdir -p "${p%/*}" || die "cannot create ${p%/*} for the link"
-  if [ -L "$p" ]; then rm -f "$p" || die "cannot remove the link $p"; fi
-  ln -s "$2" "$p" || die "cannot write the link $p"
+  use_link_place "$p"
+  printf '%s\n' "$p"
+}
+
+# _tool_use_point <name> <target> -- point the link <name> at <target>, at the
+# place _tool_use_place gives. An existing link is removed and made anew, never
+# written through.
+_tool_use_point() {
+  local p
+  p="$(_tool_use_place "$1")" || exit $?
+  use_link_point "$p" "$2"
 }
 
 # _tool_use_brew <links> -- remove the tool's whole link set, once each link
@@ -842,14 +838,14 @@ _tool_use_brew() {
     [ -n "$name" ] || continue
     p="$(tool_link_path "$name")" || die "there is no home directory to look for the link in"
     if [ -e "$p" ] && [ ! -L "$p" ]; then
-      die "$p is not a link, so it is no choice bin/devbin use made -- use brew leaves it: remove it by hand"
+      use_brew_leaves "$p" ""
     fi
     [ -L "$p" ] || continue
     state="$(tool_switch_state "$name" "$from")"
     case "$state" in
       "dev "* | "at "*) ;;
-      *) die "${state#bad }
-       it is not a link into a tree of $formula, so use brew leaves it: remove it by hand" ;;
+      *) use_brew_leaves "$p" "${state#bad }
+       it is not a link into a tree of $formula" ;;
     esac
     gone+=("$p")
     served+=$'\n'"       the link $p stays, serving $(_tool_state_words "$state")"
@@ -874,9 +870,7 @@ _tool_use_brew() {
   if [ -n "$first" ]; then
     printf -v whyl '%s\n       ' "${whys[@]}"
     printf -v fixl '%s; ' "${fixes[@]}"
-    die "use brew removes nothing: no Homebrew $first would answer once the link is gone
-       ${whyl%$'\n       '}$served
-       ${fixl%; }, then run bin/devbin use brew again, or stay on dev or opt"
+    use_no_brew_refusal "$first" "${whyl%$'\n       '}" "$served" "${fixl%; }"
   fi
   [ "${#gone[@]}" -eq 0 ] || rm -f -- "${gone[@]}" || die "cannot remove the links: ${gone[*]}"
 }

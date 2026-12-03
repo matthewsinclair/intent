@@ -101,6 +101,7 @@ release          opt-in  -           -          Ship      @builtin | Cut a relea
 publish          opt-in  -           -          Ship      - | Publish a release artifact
 macos            opt-in  -           -          Ship      @builtin | Sign, notarise and verify a macOS app, and attach it to the release at its tag
 formula          opt-in  -           -          Ship      @builtin | Render the Homebrew formula from a release, and publish it to the tap
+ci               any     -           -          Ship      @builtin | Start the CI workflow on a branch or tag by dispatch, and read its verdict
 ci-state         any     -           -          Ship      @builtin | Read CI's verdict on a commit: green, failed, pending, none or unknown
 which            opt-in  -           -          Install   - | Report which binary or build a name resolves to
 infra            any     -           -          Infra     @builtin | Profile and check this estate's DNS and mail configuration
@@ -153,8 +154,9 @@ deps.rust        rust    generic     DEPSRS     -         cargo fetch --locked |
 # means adding ONE row; forgetting the second edit is no longer possible.
 #
 # Computed once at source time into a plain string, so `is_builtin_command`
-# stays a fork-free `case` match. Deriving it on every call instead would put a
-# table scan on the hot path of a launcher that runs on every invocation.
+# stays a fork-free match of one word (_word_in). Deriving it on every call
+# instead would put a table scan on the hot path of a launcher that runs on
+# every invocation.
 _DEVBIN_BUILTIN_COMMANDS=""
 while read -r _bi_name _bi_rest; do
   case "$_bi_name" in '' | *.*) continue ;; esac
@@ -184,12 +186,24 @@ _DEVBIN_BUILTIN_NOT_IN_ALL="db.reset"
 # WHICH BUILT-IN OPTIONS TAKE NO ARGUMENTS (issue If738d64), one
 # `<command>.<option>` a word. `<command> all <args>` hands every option the
 # same arguments, so run_all asks this before any option runs, and refuses when
-# an option it would run is here: the four check gates refuse arguments
-# themselves, and `docs agents` and `fmt swift` would drop them unread. Every
+# an option it would run is here: all six refuse arguments themselves, so this
+# list lets `all` refuse before any option runs, not after some have run. Every
 # other option takes them, a catalogue line by appending them. Config's
 # `takes_args:` wins, and this is only the default its silence gets. Beside the
 # table for the reason _DEVBIN_BUILTIN_NOT_IN_ALL is.
 _DEVBIN_BUILTIN_TAKES_NO_ARGS="check.format check.toolchain check.autotests check.targetdir docs.agents fmt.swift"
+
+# THE SURFACES THAT GIVE THEIR WORDS TO A TOOL (issue I951f46a), one command a
+# word: what devbin runs for each (lib/cmd/server, lib/cmd/cli, lib/cmd/repl,
+# the catalogue's `iex -S mix`) hands every word after the command to mix or
+# iex, and reads none itself. So help_answered (lib/resolve) answers their -h
+# and --help, where `server --help` started mix. Beside the table for the
+# reason _DEVBIN_BUILTIN_NOT_IN_ALL is.
+_DEVBIN_BUILTIN_TOOL_SURFACES="server iex cli repl"
+
+# builtin_gives_words_to_tool <command> -- true when what devbin runs for
+# <command> hands its words to a tool (_DEVBIN_BUILTIN_TOOL_SURFACES).
+builtin_gives_words_to_tool() { _word_in "$1" "$_DEVBIN_BUILTIN_TOOL_SURFACES"; }
 
 # WHAT A BUILT-IN OPTION NEEDS IN THE PROJECT'S TREE (issue 0156), one
 # `<command>.<option> <path>` a line. Where <path> is not there the option is
@@ -368,15 +382,27 @@ EOF
   return 0
 }
 
-# is_gate_command <command> -- true for the six gate commands, whose handler is
-# run_builtin_gate (lib/gatecmd) and whose usage line is gate_usage_line: THE
-# LIST, stated once. The dispatcher exports each one's active set and answers
-# its -h and --help in any position (issue 0356) by asking here.
+# is_gate_command <command> -- true for a gate command: a command with an
+# option row in the catalogue (<command>.<option>). Each one's handler is
+# run_builtin_gate (lib/gatecmd), and its usage line is gate_usage_line. The
+# option rows are the one statement of the gate commands, so a command's first
+# option row makes it one, with no second list to edit. Each row of the
+# catalogue starts a line, and the match reads a row's name from its start.
+# The dispatcher exports each gate command's active set and answers its -h and
+# --help in any position (issue 0356) by asking here.
 is_gate_command() {
-  case "$1" in
-    check | clean | db | docs | fmt | test) return 0 ;;
-  esac
-  return 1
+  [[ "$1" =~ ^[a-z][a-z0-9-]*$ ]] || return 1
+  [[ "$_DEVBIN_BUILTIN_CATALOGUE" == *$'\n'"$1".* ]]
+}
+
+# active_options_var <command> <out-var> -- the name of the variable that
+# carries a gate command's active options, DEVBIN_ACTIVE_<COMMAND>, into
+# <out-var>: THE ONE STATEMENT of the name (issue I70003ef). The dispatcher
+# exports the variable under it, and usage_options_for reads it. A nameref, not
+# a subshell, since the dispatcher asks it on every gate command's start.
+active_options_var() {
+  local -n _aov_out="$2"
+  printf -v _aov_out 'DEVBIN_ACTIVE_%s' "$(upper_snake "$1")"
 }
 
 # usage_options_for <command> -- the usage line's option list, |-joined.
@@ -386,13 +412,13 @@ is_gate_command() {
 # arms that refuse, another's advertised four disabled ones and omitted the
 # only one that runs. The derivation (language axis + config enabled: + declared
 # options) lives dispatcher-side as command_options; re-deriving it here would
-# be a second copy, so this reads the export, DEVBIN_ACTIVE_<COMMAND>, named as
+# be a second copy, so this reads the export, named by active_options_var as
 # the dispatcher names it, and falls back to the raw catalogue only when a
 # handler drives gatecmd outside the dispatcher.
 usage_options_for() {
   local cmd="$1" var active=""
   if is_gate_command "$cmd"; then
-    printf -v var 'DEVBIN_ACTIVE_%s' "$(upper_snake "$cmd")"
+    active_options_var "$cmd" var
     active="${!var:-}"
   fi
   if [ -n "${active// /}" ]; then
@@ -402,21 +428,25 @@ usage_options_for() {
   fi
 }
 
-# gate_usage_line <command> -- a gate command's usage line, with the options
-# active here: THE ONE STATEMENT of it, which run_builtin_gate prints for a bare
-# command and for -h or --help in the option's place, and the dispatcher for
-# -h or --help anywhere on a route of devbin's own (issue 0356).
-gate_usage_line() {
-  printf 'usage: %s %s <%s|all>\n' "${DEVBIN_INVOKE:-bin/devbin}" "$1" "$(usage_options_for "$1")"
+# options_usage_line <command> <options> -- the usage line of a command that
+# takes an option, <options> |-joined: THE ONE STATEMENT of its form.
+# gate_usage_line prints it with a gate command's active options, and
+# run_command (lib/resolve) with the options of a command that has options and
+# no command line of its own, which is never a gate command, since each of
+# those has its handler.
+options_usage_line() {
+  printf 'usage: %s %s <%s|all>\n' "${DEVBIN_INVOKE:-bin/devbin}" "$1" "$2"
 }
 
-# is_builtin_command <name>
-is_builtin_command() {
-  case " $_DEVBIN_BUILTIN_COMMANDS " in
-    *" $1 "*) return 0 ;;
-  esac
-  return 1
-}
+# gate_usage_line <command> -- a gate command's usage line, with the options
+# active here, which run_builtin_gate prints for a bare command and for -h or
+# --help in the option's place, and the dispatcher for -h or --help anywhere
+# on a route of devbin's own (issue 0356).
+gate_usage_line() { options_usage_line "$1" "$(usage_options_for "$1")"; }
+
+# is_builtin_command <name> -- true when <name> is one of the catalogue's
+# commands, matched whole (_word_in), so a name holding two of them is none.
+is_builtin_command() { _word_in "$1" "$_DEVBIN_BUILTIN_COMMANDS"; }
 
 # builtin_commands -- every built-in command name, one per line.
 builtin_commands() {
@@ -461,19 +491,21 @@ builtin_has_default_run() {
 # builtin_option_in_all <command> <option> -- `true` or `false`: whether `all`
 # runs this option when config says nothing about it (issue 0132).
 builtin_option_in_all() {
-  case " $_DEVBIN_BUILTIN_NOT_IN_ALL " in
-    *" $1.$2 "*) printf 'false\n' ;;
-    *) printf 'true\n' ;;
-  esac
+  if _word_in "$1.$2" "$_DEVBIN_BUILTIN_NOT_IN_ALL"; then
+    printf 'false\n'
+  else
+    printf 'true\n'
+  fi
 }
 
 # builtin_option_takes_args <command> <option> -- `true` or `false`: whether
 # the option takes arguments when config says nothing about it (issue If738d64).
 builtin_option_takes_args() {
-  case " $_DEVBIN_BUILTIN_TAKES_NO_ARGS " in
-    *" $1.$2 "*) printf 'false\n' ;;
-    *) printf 'true\n' ;;
-  esac
+  if _word_in "$1.$2" "$_DEVBIN_BUILTIN_TAKES_NO_ARGS"; then
+    printf 'false\n'
+  else
+    printf 'true\n'
+  fi
 }
 
 # builtin_env_refusal <command> -- the command's refusal row as

@@ -26,6 +26,27 @@ _DEVBIN_GATECMD_LOADED=1
 # shellcheck source=lib/runlog
 . "$DEVBIN_LIB/runlog"
 
+# THE SWIFT CORPUS, ONE STATEMENT (issue I2043a15): `fmt swift` formats it and
+# `check format`'s swift half lints it, so the two must agree on the file set,
+# and they disagreed once (a newline split). Each walk takes these arguments.
+#
+# swift_corpus_args <array-var> -- find's arguments for every *.swift under the
+# directory it runs in, NUL-separated: build directories (build, .build,
+# Carthage) are PRUNED, not filtered, so the walk never enters a tree a build
+# writes beside it, and an entry that vanishes mid-walk is ignored (issue
+# 0139). Build directories hold generated and vendored sources, which nobody
+# formats by hand.
+swift_corpus_args() {
+  local -n _sca_out="$1"
+  _sca_out=(. -ignore_readdir_race
+    \( -type d \( -name build -o -name .build -o -name Carthage \) \) -prune -o
+    -name '*.swift' -print0)
+}
+
+# Where swift-format comes from, for `fmt swift`'s skip and `check format`'s
+# refusal alike.
+_DEVBIN_SWIFT_FORMAT_HINT='brew install swift-format; on Linux it ships with the Swift toolchain, swift.org/install'
+
 # run_builtin_gate <command> [option] [args...]
 #
 # The whole body of a built-in gate command. Resolution order for what to run,

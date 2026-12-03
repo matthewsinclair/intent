@@ -4,10 +4,13 @@
 Installs devbin into a project or, run from devbin's own source checkout, publishes a machine install for projects to vendor from. A user's install is the one Homebrew places (see An install Homebrew placed, below), and a project is seeded from it with `devbin install --into <project>`; publishing is for the maintainer of a dev checkout. The mode depends on which `bin/devbin` you ran and on whether --into was given, not on the directory you stand in, and it is printed before anything is written, so a misdetection lands in the output rather than in the filesystem.
 
     VENDOR    install devbin into a project. Always the mode when --into is
-              given, and the only mode outside devbin's own source checkout.
+              given, and the mode with no --into outside devbin's own source
+              checkout and outside a project that declares its own tool.
     PUBLISH   run from devbin's own source checkout with no --into: publish
               that checkout's runtime as its opt install, and with --force
               replace the one there, the one way to re-publish.
+    TOOL      run in a project that declares its own tool, with no --into:
+              publish that tool to its opt prefix.
 
     --into <dir>   the project to install into, a directory that is already
                    there: install makes none (default: the current directory)
@@ -98,7 +101,7 @@ devbin's Homebrew formula makes a machine install like any other: at the release
 
 A project finds it at `$HOMEBREW_PREFIX/opt/devbin/libexec` when no `DEVBIN_INSTALL_PREFIX` and no `~/.local/bin/devbin` link names another tree. Those two are read first, so a machine whose link names a checkout or its opt install keeps it, and installing the formula moves no project; `devbin use brew` removes the link, and from then on the keg answers. The path is `opt/devbin`, which Homebrew moves to each new keg, never the versioned keg under `Cellar/devbin/`, which `brew upgrade` deletes; `shell-init` run from the keg bakes the `opt` path into `dvb` for the same reason. `HOMEBREW_PREFIX` is what `brew shellenv` exports, and nothing else is read: no `brew` is run and none is looked for on PATH. A process started without the login profile -- cron, a hook a GUI app launched, a bare ssh command -- has no `HOMEBREW_PREFIX`, so there the default is off, and the message that says no install was found names the variable, and tells you to export it as `brew shellenv` does, in the profile that process reads; under a `HOMEBREW_PREFIX` that holds no devbin, it tells you to install devbin with Homebrew.
 
-Homebrew replaces a keg whole at each version and deletes the one before, so bytes devbin wrote into a keg would be lost at the next upgrade. An install whose manifest records `managed_by: brew` is therefore refused by `install` and `upgrade` alike, before anything is written, and the refusal names `brew upgrade devbin`.
+Homebrew replaces a keg whole at each version and deletes the one before, so bytes devbin wrote into a keg would be lost at the next upgrade. An install whose manifest records `managed_by: brew` is therefore refused by `install` before anything is written, and the refusal names `brew upgrade devbin`. `upgrade` does not reach a keg: an install tree refuses every project verb.
 
 ## PUBLISH: why an install is cut only from a clean tree
 

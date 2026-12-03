@@ -32,7 +32,8 @@
 # So it hands whatever was typed straight to that devbin and lets the guard
 # decide. `install`, `shell-init`, `use`, the version forms and `devbin bash`
 # run, and from the machine install its help too; everything else is refused,
-# with exit 4 naming the tree it would have acted on. THE FALLBACK MUST NOT
+# with exit 4 naming the tree it would have acted on, or from the machine
+# install with exit 5. THE FALLBACK MUST NOT
 # REIMPLEMENT THE EXEMPTION LIST: a second copy would drift the first time an
 # exemption changes, and the copy in the emitted function is the one nobody
 # would think to update.
@@ -44,7 +45,7 @@ set -euo pipefail
 # runs shellcheck from PROJECT_ROOT -- so it resolved outside the repository and
 # left `check lint` red on a clean tree.
 # shellcheck source=lib/helpers
-. "$DEVBIN_LIB/helpers"
+. "${DEVBIN_LIB:?run me through bin/devbin}/helpers"
 # shellcheck source=lib/config
 . "$DEVBIN_LIB/config"
 # shellcheck source=lib/install
@@ -232,12 +233,11 @@ _shell_init_prefix() {
     return 0
   fi
   is_devbin_dev_tree "$PROJECT_ROOT" || return 0
-  [ -f "${DEVBIN_DIR:-}/config.yaml" ] || return 0
-  if ! cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null; then
-    printf 'devbin shell-init: %s/config.yaml could not be read (above), so dvb has no machine-install fallback from it\n' \
-      "$DEVBIN_DIR" >&2
-    return 0
-  fi
+  local cfg
+  cfg="$(config_path)" || return 0
+  [ -f "$cfg" ] || return 0
+  # It goes on after a failed load: the shell function is still emitted.
+  cfg_load_project shell-init "dvb has no machine-install fallback from it" || return 0
   install_prefix_configured || return 0
 }
 
@@ -285,7 +285,7 @@ cmd_shell_init() {
     # so that $PWD, $@ and ${tried[@]} survive generation verbatim -- the exact
     # trap `lib/cmd/infra` fell into by unquoting one -- so the one value that
     # DOES need to come from config travels as a placeholder and is replaced
-    # here. `install_prefix_configured` stays its only source.
+    # here. `_shell_init_prefix` stays its only source.
     zsh)
       case "${2:-}" in
         --autoload)

@@ -270,8 +270,8 @@ _clean_live_binaries() {
 # -- the second, spelled by the subtree beneath it, a real build tree OUTSIDE
 # the project -- and a name ending in a TAB lost it, so the tree classified was
 # out<TAB> and the tree listed was the source directory out/. Both were listed
-# for removal (driven). find's status is read by `wait` on the process
-# substitution that carries its output, which bash has allowed since 4.4.
+# for removal (driven). find_walk's status comes back with its records, as the
+# last one, through nul_read (issue 0342); nothing waits on a substitution.
 #
 # NOTHING OUTSIDE PROJECT_ROOT IS EVER A CANDIDATE, AND THAT DOES NOT REST ON
 # PARSING ALONE (issue 0141). A path not strictly beneath PROJECT_ROOT, as find
@@ -525,13 +525,23 @@ _clean_mark() {
   return 0
 }
 
-# _clean_size <dir> -- human size, or `?` when du cannot answer.
+# _clean_size <dir> -- its size in K, M or G, whole units rounded up, read by
+# dir_kib (lib/helpers); or `?` when du could not read all of it, since a short
+# figure in a list of sizes reads as the size.
 _clean_size() {
-  local s
-  s="$(du -sh "$1" 2>/dev/null)" || s=""
-  s="$(awk '{print $1; exit}' <<<"$s")"
-  printf '%s\n' "${s:-?}"
-  return 0
+  local state kib unit
+  IFS=$'\t' read -r state kib _ <<<"$(dir_kib "$1")"
+  if [ "$state" != whole ]; then
+    printf '?\n'
+    return 0
+  fi
+  for unit in K M G; do
+    if [ "$kib" -lt 1024 ] || [ "$unit" = G ]; then
+      printf '%s%s\n' "$kib" "$unit"
+      return 0
+    fi
+    kib=$(((kib + 1023) / 1024))
+  done
 }
 
 # _clean_confirm <n> <what> -- ask on the TTY, or refuse. The question is asked

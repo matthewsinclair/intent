@@ -40,7 +40,7 @@ A stash records the branch it was made on, never the worktree: a worktree on a b
 
 ## The verdicts
 
-Every reason found is printed, and the verdict is the strongest of them: held, then unknown, then landed.
+Every reason found is printed, and the verdict is the strongest of them: unread (a read failed), then held, then unknown, then landed. A worktree whose directory is gone is prunable.
 
 - **landed** only when every check holds: nothing unstaged; nothing untracked but linked build targets; no stash entry names it; no process stands in it, and the process check could tell; every own commit is on the branch by ancestry or has an equivalent there by patch-id; and a staged diff, when there is one, is content the branch holds and a change a branch commit or a bank carries.
 - **held** when a check fails over content the branch lacks: own commits with no equivalent whose content the branch lacks; a staged or unstaged diff that no branch commit and no bank carries and whose content the branch lacks; a staged diff a branch commit made whose content the branch no longer holds; a stash entry naming it.

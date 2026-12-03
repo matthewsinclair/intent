@@ -394,6 +394,25 @@ infra_init_propose() {
 
 # --- render (pure) ------------------------------------------------------------
 
+# _infra_init_emit_awk -- the text of the awk function emit(prefix, keys,
+# vals, m): each of the m keys at <prefix> with its value, and a dotted key
+# `top.sub` as nested YAML, one `top:` line over a run of keys that share it.
+# THE ONE RENDERING of a dotted key (issue Ifed08fd): the defaults and each
+# domain's keys each had their own, in two awk programs.
+_infra_init_emit_awk() {
+  printf '%s\n' '  function emit(prefix, keys, vals, m,   i, top, sub_, last) {
+    last = ""
+    for (i = 1; i <= m; i++) {
+      top = keys[i]; sub_ = ""
+      if (index(top, ".")) { sub_ = substr(top, index(top, ".") + 1); top = substr(top, 1, index(top, ".") - 1) }
+      if (sub_ == "") { printf "%s%s: %s\n", prefix, top, vals[i]; last = ""; continue }
+      if (top != last) printf "%s%s:\n", prefix, top
+      printf "%s  %s: %s\n", prefix, sub_, vals[i]
+      last = top
+    }
+  }'
+}
+
 # infra_init_render <name> <pairs> <proposal> -- the profile, in the block form
 # lib/config reads. Keys carry at most one dot, which is all propose emits.
 infra_init_render() {
@@ -403,32 +422,16 @@ infra_init_render() {
   printf '# the authority to propose. Delete it to accept the target as written, or\n'
   printf '# edit the target to say what this estate should be.\n'
   printf 'version: 1\nname: %s\n' "$name"
-  printf '%s\n' "$prop" | awk -F'\t' '
-    function emit(prefix, keys, vals, m,   i, top, sub_, last) {
-      last = ""
-      for (i = 1; i <= m; i++) {
-        top = keys[i]; sub_ = ""
-        if (index(top, ".")) { sub_ = substr(top, index(top, ".") + 1); top = substr(top, 1, index(top, ".") - 1) }
-        if (sub_ == "") { printf "%s%s: %s\n", prefix, top, vals[i]; last = ""; continue }
-        if (top != last) printf "%s%s:\n", prefix, top
-        printf "%s  %s: %s\n", prefix, sub_, vals[i]
-        last = top
-      }
-    }
+  printf '%s\n' "$prop" | awk -F'\t' "$(_infra_init_emit_awk)"'
     $1=="D" { dn++; dk[dn] = $2; dv[dn] = $3 }
     END { if (dn) { print "defaults:"; emit("  ", dk, dv, dn) } }'
   printf 'domains:\n'
   printf '%s\n' "$pairs" | while IFS="$(printf '\t')" read -r h f; do
     [ -n "$h" ] || continue
     printf '  %s:\n    name: %s\n' "$h" "$f"
-    printf '%s\n' "$prop" | awk -F'\t' -v h="$h" '
-      $1=="H" && $2==h {
-        top = $3; sub_ = ""
-        if (index(top, ".")) { sub_ = substr(top, index(top, ".") + 1); top = substr(top, 1, index(top, ".") - 1) }
-        if (sub_ == "") { printf "    %s: %s\n", top, $4; last = ""; next }
-        if (top != last) printf "    %s:\n", top
-        printf "      %s: %s\n", sub_, $4
-        last = top }'
+    printf '%s\n' "$prop" | awk -F'\t' -v h="$h" "$(_infra_init_emit_awk)"'
+      $1=="H" && $2==h { rn++; rk[rn] = $3; rv[rn] = $4 }
+      END { if (rn) emit("    ", rk, rv, rn) }'
   done
   printf '%s\n' "$prop" | awk -F'\t' '
     $1=="U" { if (!u++) print "unreviewed:"; gsub(/"/, "\047", $3); printf "  %s: \"%s\"\n", $2, $3 }'

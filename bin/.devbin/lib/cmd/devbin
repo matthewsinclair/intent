@@ -17,11 +17,27 @@ set -euo pipefail
 . "${DEVBIN_LIB:?run me through bin/devbin}/helpers"
 # shellcheck source=lib/install
 . "$DEVBIN_LIB/install"
+# shellcheck source=lib/config
+. "$DEVBIN_LIB/config"
+# shellcheck source=lib/builtins
+. "$DEVBIN_LIB/builtins"
+# shellcheck source=lib/runlog
+. "$DEVBIN_LIB/runlog"
+# shellcheck source=lib/resolve
+. "$DEVBIN_LIB/resolve"
 
 cd "${PROJECT_ROOT:?}" || die "cannot enter $PROJECT_ROOT"
 
 usage() {
   printf 'usage: %s devbin [templates|bash|--version]\n' "${DEVBIN_INVOKE:-bin/devbin}"
+}
+
+# _runtime_root -- the root whose manifest records the running devbin: the
+# project DEVBIN_DIR sits in. rc 1, printing nothing, where DEVBIN_DIR is not
+# set. runtime_version and runtime_identity read the one root.
+_runtime_root() {
+  [ -n "${DEVBIN_DIR:-}" ] || return 1
+  dirname "$(dirname "$DEVBIN_DIR")"
 }
 
 # The vendored runtime's own version: stamped into the manifest at install.
@@ -45,8 +61,7 @@ usage() {
 # one manifest two ways. The root is the one DEVBIN_DIR names.
 runtime_version() {
   local root="" mf="" v=""
-  if [ -n "${DEVBIN_DIR:-}" ]; then
-    root="$(dirname "$(dirname "$DEVBIN_DIR")")"
+  if root="$(_runtime_root)"; then
     mf="$(manifest_path "$root")"
   fi
   if [ -n "$mf" ] && [ -f "$mf" ]; then
@@ -89,8 +104,8 @@ runtime_version() {
 # statement, and it beats both dying on `--version` and substituting the
 # consumer's own HEAD, which would be 0043's defect wearing a different hat.
 runtime_identity() {
-  local rec=""
-  if [ -n "${DEVBIN_DIR:-}" ] && [ -f "${DEVBIN_DIR}/manifest.sha256" ]; then
+  local rec="" root
+  if root="$(_runtime_root)" && [ -f "$(manifest_path "$root")" ]; then
     rec="$(manifest_source_commit "${PROJECT_ROOT:-.}" 2>/dev/null || true)"
     [ -n "$rec" ] || rec="provenance unrecorded -- re-run upgrade"
     printf '%s' "$rec"
@@ -101,8 +116,18 @@ runtime_identity() {
   git_head_identity "${PROJECT_ROOT:-.}"
 }
 
+# show_version -- `devbin --version`. In a devbin tree, dev, opt or brew, it is
+# T4's line, devbin_tree_line, which `bin/devbin --version` prints there too
+# (issue I985f69a): no third site prints that line. In a vendored project it is
+# the version and the provenance its manifest records for the vendored bytes.
 show_version() {
   local ver ident
+  case "$(devbin_tree "${PROJECT_ROOT:-.}")" in
+    dev | opt | brew)
+      devbin_tree_line "${PROJECT_ROOT:-.}"
+      return 0
+      ;;
+  esac
   ver="$(runtime_version)" || exit 1
   ident="$(runtime_identity)"
   printf 'devbin %s (%s)\n' "$ver" "$ident"
@@ -178,8 +203,25 @@ show_install_overview() {
   show_guides
 }
 
+# _devbin_surface -- devbin's own commands this project offers, joined by " | ",
+# in catalogue order: the catalogue's Devbin group, each one command_active
+# offers here (issue Ie561a03). A list written here by hand left out `use`,
+# which devbin's checkout and a project with a tool of its own are offered.
+# The config is loaded here, since its cache does not cross into a handler.
+_devbin_surface() {
+  local cmd out=""
+  cfg_load_project devbin || exit 1
+  while IFS= read -r cmd; do
+    [ -n "$cmd" ] || continue
+    [ "$(builtin_command_group "$cmd")" = Devbin ] || continue
+    command_active "$cmd" || continue
+    out="${out:+$out | }$cmd"
+  done <<<"$(builtin_commands)"
+  printf '%s\n' "$out"
+}
+
 show_overview() {
-  local src ver vendored=""
+  local src ver vendored="" surface
   # AN INSTALL IS NO PROJECT, and the overview below describes one: its config,
   # its seam, where its upgrades come from (issue 0251). Whether it is one is
   # is_install_tree's answer, as it is for the dispatcher's guard (issue 0262),
@@ -206,12 +248,13 @@ show_overview() {
   if [ -n "$vendored" ]; then
     printf "  bin/devbin, %s/     devbin's -- replaced wholesale by upgrade\n" "$(lib_rel)"
   else
-    # The checkout has no vendored copy to replace: lib/ IS the source, and
-    # upgrade here replaces the machine install instead.
+    # The checkout has no vendored copy to replace: lib/ IS the source. upgrade
+    # refuses here, and install --force replaces the opt install instead.
     printf "  bin/devbin, %s/                 devbin's source -- this tree; nothing vendored\n" "$(lib_rel)"
   fi
   printf '  config.yaml, cmd/, help/, howto/ yours -- never written by install or upgrade\n\n'
-  printf 'The framework surface here: %s install | upgrade | vendor | doctor | new | shell-init\n' "${DEVBIN_INVOKE:-bin/devbin}"
+  surface="$(_devbin_surface)" || exit 1
+  printf 'The framework surface here: %s %s\n' "${DEVBIN_INVOKE:-bin/devbin}" "$surface"
   printf 'Reference config, every key annotated: %s/config.reference.yaml\n' "$(lib_rel)"
   printf 'Scaffold templates: %s devbin templates\n' "${DEVBIN_INVOKE:-bin/devbin}"
   if [ -n "$vendored" ]; then
