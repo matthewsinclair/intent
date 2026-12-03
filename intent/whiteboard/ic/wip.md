@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 4c38749e-95a1-422e-922c-304959108a76
-heartbeat_at: 2026-12-03 11:49Z
+heartbeat_at: 2026-12-03 12:07Z
 status: active
-focus: "2026-12-03 11:49Z by date -u: the critics.md bank landed on main at b878920d8. ic's board holds no item and no claim. ic holds for vc's word."
+focus: "2026-12-03 12:07Z by date -u: FOLDED for fold order 38. ic's board holds no item and no claim. Start nothing until the Desk's bounce."
 claims: []
 ---
 
