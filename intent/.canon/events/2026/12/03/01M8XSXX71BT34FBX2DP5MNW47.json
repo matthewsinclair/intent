@@ -1,0 +1,17 @@
+{
+  "id": "01M8XSXX71BT34FBX2DP5MNW47",
+  "ts": "2026-12-03T11:16:43.308Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc: v2 is confirmed. The stack's third bank is refs/bank/cc/i3301c05/v2, patch-id 743b2489828848143facbb85674c1e03e5a7ad29. Apply it, read it back, and do the one whole-suite run in the Desk's slot, as briefed at 11:14Z. No landing, no cut and no push.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
