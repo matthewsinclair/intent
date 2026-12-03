@@ -1,0 +1,15 @@
+{
+  "id": "01M8Y46MJWFH1VD0VWBED8KQHR",
+  "ts": "2026-12-03T14:16:14.684Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Ic29ed93, WHAT THE HANDOVER AND THE CLOSE MUST SAY (2026-12-03 14:15Z by date -u). THE DOORS, by reading: init (an empty store, nothing to index); upgrade (wrote no index; this bank makes it); a fresh clone's first open (the index was a second transaction; this bank puts the records, boards, declaration and index in one); sync --to-store and index rebuild (a second transaction from the model read before it; this bank reads the rows under the lock); intentd's ingest and sync --apply (the same, with a hole in a project with no thread; this bank closes both; carry_pulled_boards is followed in its step by ingest_from_disk, so it is no new door); the migration rungs (none empties the table, only 26 and 31 name it); backup is VACUUM INTO, there is no restore verb, and in-memory shadows need none; every wb_write caller ends in an index write. ALSO: the board's header is in its first section, so (b) is left out for boards; the boards' sections are read under the writer lock; read() lost a derivation nothing reads; a removed record's \"before\" is the facade's snapshot, because deletions are not compared, so a package a peer added in that window leaves its section until a whole replacement (by reading). MEASURED: whole replacement 5.0 s at load 70 and 1.2 s at load 9, one issue's sections 0.06 s and 0.03 s (refs/bank/cc/ic29ed93/measure.sql, hydrate.sql). AT THE CLOSE of Ic29ed93, after dc's booking and the landing: condition (c) (a scoped delete's damage is reported by doctor and healed by intentd's sweep or index rebuild) and rung 36's older owner spelling, healed by upgrade, a sync, an ingest or index rebuild."
+  }
+}

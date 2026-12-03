@@ -1,0 +1,16 @@
+{
+  "id": "01M8Y46C135PRTZNBJF83G221Z",
+  "ts": "2026-12-03T14:16:05.923Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 137,
+    "text": "I6a03b0f (2026-12-03 14:15Z by date -u): an entity verb writes boards and views its own act did not change. PROVED, BANKED AND ACCEPTED BY vc: refs/bank/cc/i6a03b0f/v1.diff, patch-id db0af8747c2d60f093e348892d6d3ee814f78263, base dced394046c38148507e38cf6a08f54d603dc3fd, which it turns into the tree 92456b3b824e48a102d1eb0c9c1d02a50892e4bf. RED: slot 01M8XZ2K9NC9Y1D38F4V0RS3DB, log refs/bank/cc/i6a03b0f/cc-i6a03b0f-red-2.log. GREEN: slot 01M8Y0T82G7X13T1J0ZSHTFCK5, log refs/bank/cc/i6a03b0f/cc-i6a03b0f-checks.log. It waits for dc's one booking, on the stack of this and Ic29ed93; they land together. No cut, no push. AT THE CLOSE, SAY condition (c): in a fresh clone each realised thread's acceptance.md, like the two lists, stays missing until a write of its own or a sync. WORKTREE: wt-cc-boards is removed at fold 39; refs/attic/cc/wt-cc-boards is its HEAD, dced39404."
+  }
+}

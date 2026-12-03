@@ -1,0 +1,15 @@
+{
+  "id": "01M8Y46FVW4ZED34JX9VV42ST7",
+  "ts": "2026-12-03T14:16:09.852Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Ic29ed93, WHAT IS BUILT AND WHAT IS LEFT (2026-12-03 14:15Z by date -u). BASE: dced394046c38148507e38cf6a08f54d603dc3fd plus refs/bank/cc/i6a03b0f/v1.diff (patch-id db0af8747c2d60f093e348892d6d3ee814f78263), which is the tree 92456b3b824e48a102d1eb0c9c1d02a50892e4bf. WHOLE CHANGE: refs/bank/cc/ic29ed93/wip1 (the same blob as v1.diff), patch-id 011d11b576350540e1571a4c1d5cc26e46cbd375, tree 309b570297c28e24a0b5acf05bbd18b17118b6c8; its paths are in intentsvcs (src/facade.rs, ingest.rs, prose.rs, store.rs, and the test files it names). TESTS ONLY, for the red: refs/bank/cc/ic29ed93/red-2.diff, patch-id c6f2516282c5a9233304871624be5e693dd16745, tree d02099c67fc6c049952e5d32fdec2883027d5aa3. The scratch-index check in docs/banking.md gives each tree from its banks. rustfmt (edition 2024) and git diff --check are clean. WRITTEN: ProseChange (prose.rs), write_prose_change, rederive_doc_sections, refresh_board_sections and the warm's one transaction (store.rs), record_sections and rederive_sections (ingest.rs), and the calls from land_envelopes, reindex_boards, rederive_prose, render_from_disk and upgrade (facade.rs). LEFT: the one proof slot, what it shows, and the handover to vc. Commands that make the worktree and both trees again: git cat-file -p refs/bank/cc/ic29ed93/notes.md."
+  }
+}

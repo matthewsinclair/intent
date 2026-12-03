@@ -1,0 +1,16 @@
+{
+  "id": "01M8Y46E6W7TG1JJ65Q44NTPMF",
+  "ts": "2026-12-03T14:16:08.156Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 138,
+    "text": "Ic29ed93 (2026-12-03 14:15Z by date -u): a write replaces the prose index from its opening snapshot and holds the writer lock while it does. Medium (set). THE WHOLE CHANGE IS WRITTEN AND BANKED, AND NOTHING OF IT HAS BEEN COMPILED OR RUN: refs/bank/cc/ic29ed93/wip1 (stacked on I6a03b0f's v1). The todo lines that start with Ic29ed93 carry the banks, the proof, vc's rulings and the next step for a session that knows nothing; the same is in refs/bank/cc/ic29ed93/notes.md. WORKTREE: wt-cc-prose is removed at fold 39; refs/attic/cc/wt-cc-prose is its HEAD, dced39404."
+  }
+}
