@@ -629,8 +629,13 @@ UNENFORCED=()
 # The gate does not call the critic for them: there is nothing to enforce,
 # so a skip is the correct result and not the gate's own breakage.
 NOPACK=()
-# Declared languages whose critic ran and gave an answer (0, 1 or 3).
+# Declared languages whose critic gave an answer (0, 1 or 3) with a rule armed.
 CHECKED=()
+# Declared languages whose critic exited 0 with no rule armed: every rule of the
+# pack is declared unanswerable, a rule lost its declaration or its proxy, or the
+# project disabled the last armed rule. Nothing of them was checked, so the gate
+# does not count them as enforced.
+UNARMED=()
 # The languages this build can serve, from `intent lang list`, so the gate
 # keeps no language list of its own. When the binary does not answer, the
 # set stays empty and every declared language goes to the critic, as before.
@@ -684,7 +689,15 @@ if [ "${#LANGS[@]}" -gt 0 ]; then
     # Capture output so we can surface findings only when present.
     out="$(intent critic "$lang" --staged --severity-min "$SEVERITY" --format text 2>&1)"
     rc=$?
-    case "$rc" in 0|1|3) CHECKED+=("$lang") ;; esac
+    # **AN EXIT 0 WITH NO RULE ARMED CHECKED NOTHING**, and the critic's own line
+    # says so. Its armed count is read from that line rather than worked out, so
+    # the gate keeps no rule knowledge of its own. Where the line is absent, the
+    # exit alone counts the language.
+    armed="$(printf '%s\n' "$out" | sed -n 's/^critic: .*; \([0-9][0-9]*\) armed in total\..*/\1/p' | head -1)"
+    case "$rc:$armed" in
+      0:0) UNARMED+=("$lang") ;;
+      0:*|1:*|3:*) CHECKED+=("$lang") ;;
+    esac
     # EACH OUTCOME ITS OWN ARM, NOT A BUCKET. `*)` used to swallow every rc that
     # was not 0 or 1 and fail open on all of them, which was fine only while
     # exactly one such code existed. The rule is that a tool-armed rule REFUSES
@@ -809,16 +822,18 @@ fi
 if [ "${#NOPACK[@]}" -gt 0 ]; then
   echo "intent critic gate: skipped ${NOPACK[*]}: this build has no rule pack for it, so no critic can check it. The commit is not blocked. \`intent lang list\` names the languages this build can check." >&2
 fi
-# An on-demand discipline is named on its own, on the line that counts the
-# declared languages. So whenever `intent critic --languages` answers, that
-# count includes no check that did not run.
+# A language that this gate did not check is named on its own, on the line that
+# counts the declared languages, and the count leaves it out: an on-demand
+# discipline, and a language with no rule armed.
 ondemand_note=""
 [ "${#ONDEMAND[@]}" -gt 0 ] && ondemand_note="; on demand, not checked by this gate: ${ONDEMAND[*]}"
+unarmed_note=""
+[ "${#UNARMED[@]}" -gt 0 ] && unarmed_note="; no rule armed, so not checked: ${UNARMED[*]}"
 if [ "${#LANGS[@]}" -eq 0 ]; then
   :
 elif [ "${#UNENFORCED[@]}" -gt 0 ]; then
   echo "" >&2
-  echo "intent critic gate: ${#UNENFORCED[@]} of ${#LANGS[@]} declared language(s) went UNENFORCED (${UNENFORCED[*]})${ondemand_note}." >&2
+  echo "intent critic gate: ${#UNENFORCED[@]} of ${#LANGS[@]} declared language(s) went UNENFORCED (${UNENFORCED[*]})${ondemand_note}${unarmed_note}." >&2
   echo "  the commit is NOT blocked by this -- the gate fails open on its own breakage by design." >&2
   echo "  nothing else reports this, so if it persists the gate is not protecting what you think it is." >&2
 else
@@ -828,7 +843,7 @@ else
   # one that makes that claim, so it is the one that owes its denominator.
   checked_names="none"
   [ "${#CHECKED[@]}" -gt 0 ] && checked_names="${CHECKED[*]}"
-  echo "intent critic gate: ${#CHECKED[@]} of ${#LANGS[@]} declared language(s) enforced (${checked_names}), ${DISABLED_RULES} rule(s) disabled by this project${ondemand_note}." >&2
+  echo "intent critic gate: ${#CHECKED[@]} of ${#LANGS[@]} declared language(s) enforced (${checked_names}), ${DISABLED_RULES} rule(s) disabled by this project${ondemand_note}${unarmed_note}." >&2
 fi
 
 # ---- Estate health: `intent doctor` ----

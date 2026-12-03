@@ -17609,7 +17609,7 @@ fn render_critic_text(report: &intentsvcs::critic::Report, files: usize, severit
   ooc.sort_unstable();
   if !ooc.is_empty() {
     println!(
-      "critic: {} -- ARMED but NOT RUN HERE, the tool does not belong in this context (a whole-workspace analyser is not a per-file gate): {}",
+      "critic: {} -- ARMED but NOT RUN HERE, the tool does not belong in this context (a per-file run does not drive it): {}",
       report.lang,
       ooc.join(" ")
     );

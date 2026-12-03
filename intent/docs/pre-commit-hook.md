@@ -172,7 +172,7 @@ intent lang declared
 
 An empty or absent array means no language critics run, and the gate prints a `0 of 0 declared language(s)` line that says so. When `intent lang declared` exits `4` because the config cannot be read, no language critic runs and the same line says the languages are unknown; any other refusal refuses the commit. Declare with `intent lang init <lang>`; remove with `intent lang remove <lang>`.
 
-`intent critic` owns the code-versus-prose classification from its single registry, so a prose discipline (`author`, `content`) returns a clean no-op here rather than needing the hook to know anything about languages.
+`intent critic` owns the code-versus-prose classification in its single registry, and the hook asks for it with `intent critic --languages`, so the hook needs no language knowledge of its own. The gate runs no critic for a prose discipline (`author`, `content`): it names the discipline as on demand, not checked by this gate, and blocks nothing for it.
 
 `shell` is **not** added automatically. A project that wants staged bash and zsh checked lists `shell` in `languages`. Each language's critic runs independently; a critic exit of `1` or `3` from any language blocks the commit.
 

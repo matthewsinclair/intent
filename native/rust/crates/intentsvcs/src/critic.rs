@@ -145,8 +145,9 @@ impl Severity {
   }
 }
 
-/// Whether anything COULD answer this rule. A property of the rule and the
-/// project's configuration, never of this run.
+/// Whether anything COULD answer this rule. A property of the rule's text alone,
+/// never of the project, the machine or this run. A rule the project disables
+/// has no row at all (see [`run`]).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Arming {
   /// A greppable block with at least one runnable line, or a named tool.
@@ -177,8 +178,9 @@ pub enum Disposition {
   Ran,
   /// Armed on a tool this machine does not have.
   ToolAbsent(String),
-  /// Armed on a tool that does not belong in this run -- a whole-workspace
-  /// analyser is not a per-file gate.
+  /// Armed on a tool that does not belong in this run: a whole-workspace
+  /// analyser, which is not a per-file gate, or a tool that this runner does not
+  /// drive (issue Ib2cecb7).
   OutOfContext(String),
   /// **THE TOOL IS HERE AND IT DECLINED THE FILE** (`intent/wip.md` item 8, hv
   /// ruled the fix 2026-09-12).
@@ -1507,21 +1509,15 @@ pub fn run(
             }
           }
         }
-        // **AN UNDRIVABLE TOOL IS A REFUSAL, WHICH FOLLOWS v2'S COMMENT RATHER
-        // THAN v2'S CODE, AND THE DIVERGENCE IS DELIBERATE AND STATED.** v2
-        // prints a stderr note and returns 0, while the comment directly above
-        // that function says an unknown tool "is a REFUSAL and never a silent
-        // skip". The gate's own definition of 3 is the same sentence: the
-        // project armed a rule, it could not be enforced, and the remedies are
-        // the developer's. **Clippy is one of those tools in a per-file run,
-        // and no arm pretends otherwise** (issue 0339): this run cannot compile
-        // a workspace, so a clippy rule reaching this match is armed and
-        // unenforced. **Blast radius today is nil -- every clippy rule declares
-        // `workspace` context and is dispositioned out of context before this
-        // match, and shellcheck has its own arm, so this arm has NO live
-        // population** and needs a fixture rather than an estate run.
+        // **A TOOL THIS RUNNER DOES NOT DRIVE IS OUT OF CONTEXT** (issue
+        // Ib2cecb7): reported, never counted as asked, and never a refusal.
+        // **Clippy is one of those tools in a per-file run, and no arm pretends
+        // otherwise** (issue 0339): this run cannot compile a workspace. **This
+        // arm has no live population**: every clippy rule declares `workspace`
+        // context and is dispositioned before this match, and shellcheck has
+        // its own arm.
         _ => {
-          refused.insert(rule.id.clone());
+          disposition = Disposition::OutOfContext(by.clone());
         }
       }
     }

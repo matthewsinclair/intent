@@ -706,6 +706,40 @@ EOF
   refute_output_contains "ok: no rust findings"
 }
 
+# A language whose critic has no rule armed exits 0 with nothing asked, and the
+# gate counted it as enforced (issue I3301c05). These rows drive the real critic,
+# because the hook reads the critic's own line. They fail, and pose nothing, once
+# the language they name has an armed rule.
+require_no_rule_armed() {  # require_no_rule_armed <language>
+  run intent critic "$1"
+  assert_success
+  assert_output_contains "; 0 armed in total."
+}
+
+@test "a language with no rule armed is not counted as enforced: lua alone (I3301c05)" {
+  local langs=(lua)
+  declare_languages "${langs[@]}"
+  require_no_rule_armed lua
+  echo "return {}" > m.lua && git add m.lua
+  run git commit -m "lua-alone"
+
+  assert_success
+  assert_output_contains "of ${#langs[@]} declared language(s) enforced (none)"
+  assert_output_contains "no rule armed, so not checked: lua"
+}
+
+@test "an enforced language stays counted beside one with no rule armed: rust and lua (I3301c05)" {
+  local langs=(rust lua)
+  declare_languages "${langs[@]}"
+  require_no_rule_armed lua
+  echo "return {}" > m.lua && git add m.lua
+  run git commit -m "rust-and-lua"
+
+  assert_success
+  assert_output_contains "of ${#langs[@]} declared language(s) enforced (rust),"
+  assert_output_contains "no rule armed, so not checked: lua"
+}
+
 # Put an `intent` on PATH whose `doctor` we control, deferring everything else to
 # the real CLI. The fixture project has no store, so the real `doctor` could not
 # produce either verdict here -- and a gate arm that has only ever seen one

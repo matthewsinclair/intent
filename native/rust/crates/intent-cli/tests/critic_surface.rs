@@ -78,7 +78,8 @@
 //! Both were `IN-AG-NO-SILENT-001`'s subject. (1) is still open: it is a
 //! question about what a bare invocation should do, which nobody has ruled.
 
-use std::path::PathBuf;
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::{Path, PathBuf};
 use std::process::{Command, Output};
 
 use testkit::repo_root;
@@ -333,6 +334,150 @@ fn json_carries_both_the_findings_and_the_denominator_the_bare_array_could_not()
     cv["census"].as_array().map(Vec::len),
     Some(total as usize),
     "the census must account for every rule the denominator claims: {cv}"
+  );
+}
+
+/// The code span that `lead` opens in the critic contract, which declares it
+/// once.
+fn contract_span<'a>(contract: &'a str, lead: &str) -> &'a str {
+  let parts: Vec<&str> = contract.split(lead).collect();
+  let [_, rest] = parts.as_slice() else {
+    panic!("the contract does not say `{lead}` exactly once");
+  };
+  let (span, _) = rest.split_once('`').expect("the code span closes");
+  span
+}
+
+/// The keys of one object in the contract's notation, eg `{a, b: [{c}]}`, each
+/// with the notation of its value, which is empty for a plain key.
+fn declared_keys(object: &str) -> BTreeMap<&str, &str> {
+  let inside = object
+    .trim_matches(['[', ']'])
+    .strip_prefix('{')
+    .and_then(|rest| rest.strip_suffix('}'))
+    .unwrap_or_else(|| panic!("not an object in the contract's notation: {object}"));
+  let mut keys = BTreeMap::new();
+  let mut depth = 0;
+  let mut from = 0;
+  for (at, c) in inside.char_indices().chain([(inside.len(), ',')]) {
+    match c {
+      '{' | '[' => depth += 1,
+      '}' | ']' => depth -= 1,
+      ',' if depth == 0 => {
+        let item = &inside[from..at];
+        let (key, value) = item.split_once(':').unwrap_or((item, ""));
+        keys.insert(key.trim(), value.trim());
+        from = at + 1;
+      }
+      _ => {}
+    }
+  }
+  keys
+}
+
+fn json_keys(object: &serde_json::Value) -> BTreeSet<&str> {
+  object
+    .as_object()
+    .expect("a JSON object")
+    .keys()
+    .map(String::as_str)
+    .collect()
+}
+
+/// **THE JSON IS THE DOCUMENT THAT THE CRITIC CONTRACT DECLARES**: the keys of
+/// the document, of a findings row and of a census row, and the four arming
+/// words, each from a rule planted for it. A reader outside this repository
+/// reads them (devbin), so the keys and the words come out of the contract's own
+/// declaration, and one that moves on one side alone goes red here.
+#[test]
+fn json_is_the_document_the_contract_declares() {
+  let contract = std::fs::read_to_string(repo_root().join(intentsvcs::rules::CRITIC_CONTRACT))
+    .expect("read the critic contract");
+  let document = declared_keys(contract_span(&contract, "The JSON document is `"));
+  let words: BTreeSet<&str> = contract_span(&contract, "`arming` is `")
+    .split('|')
+    .collect();
+
+  let dir = tempfile::tempdir().expect("tempdir");
+  let root = dir.path();
+  let rules = planted_rules(root, &[]);
+  let planted = [
+    (
+      "IN-LU-TEST-951",
+      "armed",
+      "Greppable proxy (not authoritative):\n\n```bash\ngrep -nE 'PLANTED'\n```",
+    ),
+    (
+      "IN-LU-TEST-952",
+      "declared",
+      "No greppable proxy is authoritative for this rule.",
+    ),
+    (
+      "IN-LU-TEST-953",
+      "unrunnable",
+      "Greppable proxy (not authoritative):\n\n```bash\ngrep -n 'PLANTED' | grep -v 'fine'\n```",
+    ),
+    ("IN-LU-TEST-954", "undeclared", "A reader decides."),
+  ];
+  for (id, _, detection) in planted {
+    plant_rule(&rules, "lua", id, "", detection);
+  }
+  std::fs::write(root.join("m.lua"), "-- PLANTED\n").expect("write");
+
+  let o = crate::common::intent()
+    .args([
+      "critic",
+      "lua",
+      "--rules",
+      rules.to_str().expect("utf-8 path"),
+      "--files",
+      "m.lua",
+      "--format",
+      "json",
+    ])
+    .current_dir(root)
+    .output()
+    .expect("run the v3 binary");
+  assert_eq!(
+    o.status.code(),
+    Some(1),
+    "the armed rule finds the line it is planted for, or there is no findings row to read: {}{}",
+    out(&o),
+    err(&o)
+  );
+  let v: serde_json::Value = serde_json::from_str(&out(&o)).expect("parseable JSON");
+
+  let top: BTreeSet<&str> = document.keys().copied().collect();
+  assert_eq!(json_keys(&v), top, "the document's keys: {v}");
+  for rows in ["findings", "census"] {
+    let row_keys: BTreeSet<&str> = declared_keys(document[rows]).into_keys().collect();
+    let printed = v[rows].as_array().expect("an array of rows");
+    assert!(
+      !printed.is_empty(),
+      "no `{rows}` row to read the keys of: {v}"
+    );
+    for row in printed {
+      assert_eq!(json_keys(row), row_keys, "a `{rows}` row's keys: {v}");
+    }
+  }
+
+  let arming: BTreeMap<&str, &str> = v["census"]
+    .as_array()
+    .expect("a census")
+    .iter()
+    .map(|row| {
+      (
+        row["rule"].as_str().expect("a rule id"),
+        row["arming"].as_str().expect("an arming word"),
+      )
+    })
+    .collect();
+  let expected: BTreeMap<&str, &str> = planted.iter().map(|(id, word, _)| (*id, *word)).collect();
+  assert_eq!(arming, expected, "each rule's arming word: {v}");
+  assert_eq!(
+    words,
+    arming.into_values().collect::<BTreeSet<_>>(),
+    "the contract declares the words the census uses, and no other"
   );
 }
 
@@ -934,18 +1079,30 @@ pub(crate) fn planted_rules(root: &std::path::Path, rules: &[(&str, &[&str])]) -
   .expect("project marker");
   let lib = root.join("rules");
   for (id, globs) in rules {
-    let dir = lib.join("shell/code").join(id.to_lowercase());
-    std::fs::create_dir_all(&dir).expect("rule dir");
     let applies: String = globs.iter().map(|g| format!("  - \"{g}\"\n")).collect();
-    std::fs::write(
-      dir.join("RULE.md"),
-      format!(
-        "---\nid: {id}\ntitle: \"Planted\"\nlanguage: shell\ncategory: code\nseverity: warning\napplies_to:\n{applies}---\n\n# Planted\n\n## Problem\n\nN/A\n\n## Detection\n\nGreppable proxy (not authoritative):\n\n```bash\ngrep -nE 'PLANTED'\n```\n\n## Bad\n\nN/A\n\n## Good\n\nN/A\n\n## When This Applies\n\nAlways.\n\n## When This Does Not Apply\n\nNever.\n\n## Further Reading\n\nN/A\n"
-      ),
-    )
-    .expect("rule");
+    plant_rule(
+      &lib,
+      "shell",
+      id,
+      &format!("applies_to:\n{applies}"),
+      "Greppable proxy (not authoritative):\n\n```bash\ngrep -nE 'PLANTED'\n```",
+    );
   }
   lib
+}
+
+/// One rule of `lang` in the rules root `lib`: `keys` are further lines of its
+/// frontmatter, and `detection` is the whole of its Detection.
+fn plant_rule(lib: &Path, lang: &str, id: &str, keys: &str, detection: &str) {
+  let dir = lib.join(lang).join("code").join(id.to_lowercase());
+  std::fs::create_dir_all(&dir).expect("rule dir");
+  std::fs::write(
+    dir.join("RULE.md"),
+    format!(
+      "---\nid: {id}\ntitle: \"Planted\"\nlanguage: {lang}\ncategory: code\nseverity: warning\n{keys}---\n\n# Planted\n\n## Problem\n\nN/A\n\n## Detection\n\n{detection}\n\n## Bad\n\nN/A\n\n## Good\n\nN/A\n\n## When This Applies\n\nAlways.\n\n## When This Does Not Apply\n\nNever.\n\n## Further Reading\n\nN/A\n"
+    ),
+  )
+  .expect("rule");
 }
 
 pub(crate) fn git_in(root: &std::path::Path, args: &[&str]) {
@@ -1212,4 +1369,57 @@ fn staged_shellcheck_reads_a_copy_of_the_blob_and_names_the_staged_path() {
   assert_eq!(v["findings"][0]["rule"], "IN-SH-CODE-001", "{v}");
   assert_eq!(v["findings"][0]["file"], "plant.sh", "{v}");
   assert_eq!(v["findings"][0]["line"], 2, "{v}");
+}
+
+/// Issue Ib2cecb7: a per-file rule armed on a tool that is on this machine, and
+/// that the runner does not drive, was counted as asked, listed in `refused` and
+/// called PARTLY RUN. Nothing was put, so it is out of context, as a clippy rule
+/// is in the same run, and the run still passes.
+#[test]
+fn a_tool_the_runner_does_not_drive_is_out_of_context_and_not_asked() {
+  let dir = tempfile::tempdir().expect("tempdir");
+  let root = dir.path();
+  let rules = planted_rules(root, &[]);
+  // git is on every machine that runs these tests, and the runner drives it for
+  // no rule.
+  plant_rule(
+    &rules,
+    "shell",
+    "IN-SH-TEST-954",
+    "critic_tool: git\n",
+    "The tool's own findings.",
+  );
+  std::fs::write(root.join("s.sh"), "#!/bin/sh\necho fine\n").expect("write");
+  let drive = |format: &str| {
+    let o = crate::common::intent()
+      .args([
+        "critic",
+        "shell",
+        "--rules",
+        rules.to_str().expect("utf-8 path"),
+        "--files",
+        "s.sh",
+        "--format",
+        format,
+      ])
+      .current_dir(root)
+      .output()
+      .expect("run the v3 binary");
+    assert_eq!(o.status.code(), Some(0), "{}{}", out(&o), err(&o));
+    out(&o)
+  };
+
+  let v: serde_json::Value = serde_json::from_str(&drive("json")).expect("json");
+  assert_eq!(
+    v["census"][0]["disposition"], "not-run:out-of-context",
+    "{v}"
+  );
+  assert_eq!(v["refused"], serde_json::json!([]), "{v}");
+
+  let text = drive("text");
+  assert!(
+    text.contains("ARMED but NOT RUN HERE") && text.contains("IN-SH-TEST-954(git)"),
+    "{text}"
+  );
+  assert!(!text.contains("PARTLY RUN"), "{text}");
 }
