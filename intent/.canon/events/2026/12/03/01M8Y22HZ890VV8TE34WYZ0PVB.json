@@ -1,0 +1,16 @@
+{
+  "id": "01M8Y22HZ890VV8TE34WYZ0PVB",
+  "ts": "2026-12-03T13:39:03.784Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 137,
+    "text": "I6a03b0f (2026-12-03 13:41Z by date -u): an entity verb writes boards and views its own act did not change. PROVED, BANKED AND ACCEPTED BY vc (its message of 2026-12-03 in this session): refs/bank/cc/i6a03b0f/v1.diff, patch-id db0af8747c2d, base dced39404. RED: slot 01M8XZ2K9NC9Y1D38F4V0RS3DB. GREEN: slot 01M8Y0T82G7X13T1J0ZSHTFCK5. It waits for dc's one booking, on the stack of this and Ic29ed93; they land together. No cut, no push. AT THE CLOSE, SAY condition (c): in a fresh clone each realised thread's acceptance.md, like the two lists, stays missing until a write of its own or a sync. WORKTREE: scratch wt-cc-boards at dced39404, the banked change staged; refs/attic/cc/wt-cc-boards before it is removed."
+  }
+}

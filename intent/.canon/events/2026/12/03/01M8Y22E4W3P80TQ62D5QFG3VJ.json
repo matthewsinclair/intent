@@ -1,0 +1,15 @@
+{
+  "id": "01M8Y22E4W3P80TQ62D5QFG3VJ",
+  "ts": "2026-12-03T13:38:59.868Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Ic29ed93 (2026-12-03 13:41Z by date -u): a write replaces the prose index from its opening snapshot and holds the writer lock while it does. vc's RULING of 13:27Z: medium (set), and YES to cc's design, as its own bank on top of I6a03b0f, which is green. (a) The delete's owners come from the emitter, for the record before the act and after it, so the sections of a removed package or attachment go too; no filter by hand (0234, 0605). (b) A record whose sections the act leaves as they were is not deleted and inserted again. A board's header is in its first section, so (b) is left out for boards and its one assertion goes in the issue test (vc: YES). (c) The lost healing is accepted: doctor reports the damage, and intentd's sweep or index rebuild heals it. SAY IT AT THE CLOSE, and correct the comments in write_doc_sections that it makes false. No integrity check in these writes. Do not chase the refused pickup of 12:56:53Z; a refusal seen after the fix is filed then. ALSO IN THE BANK (vc: YES): intent upgrade rebuilds the store and writes no prose index; it writes it, with one test. vc's ONE THING for the handover: by reading, name each door that makes or rebuilds a store (upgrade, a fresh clone's first open, a restore, a migration rung, init) and say which writes the prose index; a second door like upgrade's goes in the same bank. PROOF once: the red with two facades for an issue verb and for a board verb, then fmt, clippy, doc and those tests by name, in one light slot. The bank goes to vc when it is green; dc's one booking runs on the stack of both, and they land together. No cut, no push. WORKTREE: scratch wt-cc-prose at dced39404 with I6a03b0f's bank applied (tree 92456b3b824e); the bank is the diff from that tree. refs/attic/cc/wt-cc-prose before it is removed."
+  }
+}
