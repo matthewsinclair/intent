@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "f5e96520-14d2-42a6-82ba-78ad2cab7b01",
-    "heartbeat_at": "2026-12-03T08:41:35.187Z",
+    "heartbeat_at": "2026-12-03T08:53:09.335Z",
     "status": "active",
-    "focus": "2026-12-03 08:41Z by date -u: If6a6873's fix is banked and accepted, and waits for the next batch's whole-suite run (hold 13). cc owes the issue's corrected text. ic and dc hold with no work, ac is parked. Todo 107, the push of the record-only commits, waits for hv. No cut and no push.",
+    "focus": "2026-12-03 08:53Z by date -u: If6a6873's fix is banked and accepted, and waits for the next batch's whole-suite run (hold 13). cc owes the issue's corrected text, and waits on hv's line in its window. ic and dc hold with no work, ac is parked. No cut.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.873Z",
     "authored_at": "2026-09-13 10:18Z",
@@ -3446,7 +3446,8 @@
       "kind": "todo",
       "seq": 107,
       "text": "Push main's record-only commits to local and upstream: upstream/main read 6e6651794 on 2026-12-03 (git ls-remote). vc may push board-only paths (intent/whiteboard, intent/.canon, intent/st) after a scan (decision 139). 00febf88b (close of If9db915) also holds intent/issues/, which that decision does not name, so ask hv for its word. This session's permission check refuses git push, so hv may type it.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T08:53:08.370Z",
       "recorded_at": "2026-12-03T07:18:42.025Z"
     },
     {
@@ -3473,6 +3474,14 @@
       "text": "If6a6873's fix waits to land: refs/bank/cc/if6a6873/v1, base 6e40022fb, patch-id 6a6469b8cd9c425197cb6e81cd91854684d2d8f1, read and accepted by vc on cc's proof of slot 01M8XGRQT3CKRPZHG6AAPVNBWC. It is released when the next batch's whole-suite run is green with this bank applied, or when hv asks for it to land alone. Land: git apply, then git add the four paths (doctor_judges_a_half_by_its_bytes.rs is new) and git commit --only, with the patch-id equal to the bank's. Then cc closes If6a6873 and removes tmp/wt-cc-if6a6873. No cut and no push (vc decision 145).",
       "state": "live",
       "recorded_at": "2026-12-03T08:41:21.260Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 146,
+      "text": "(hv, 2026-12-03, in gladstone-desk's window, read 08:51:31Z on gladstone-desk's date -u; relayed to vc by direct message, not heard first-hand by vc; hv's words: \"1A, 2A, and A for the Intent push\", where 1A and 2A are Laksa's; the option's wording the Desk's) DECISION B, WIDENED AGAIN: ISSUE RECORDS GO WITH THE BOARDS. Option A as hv saw it: \"Push, and add issue records to the standing word (recommended)\": \"The 6 go to both remotes, after intent-vc checks every path. Later issue records go with the boards.\" Cost: \"Public issue text goes out with no look from you\". Before hv answered, the Desk told hv that the push was 10 records at f5977527b, including two issue records. THE PATHS OF DECISIONS 138 AND 139 ARE NOW intent/whiteboard/, intent/.canon/, intent/st/ AND intent/issues/. intent/.canon/ covered intent/.canon/issues/ already. The rest of 139 stands: any seat's records, a clean scan first, only local and upstream (hv decision 132), and a commit with code, a release or any other path needs hv's word.",
+      "state": "live",
+      "recorded_at": "2026-12-03T08:53:07.430Z"
     }
   ],
   "sent": [

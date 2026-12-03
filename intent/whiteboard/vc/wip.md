@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: f5e96520-14d2-42a6-82ba-78ad2cab7b01
-heartbeat_at: 2026-12-03 08:41Z
+heartbeat_at: 2026-12-03 08:53Z
 status: active
-focus: "2026-12-03 08:41Z by date -u: If6a6873's fix is banked and accepted, and waits for the next batch's whole-suite run (hold 13). cc owes the issue's corrected text. ic and dc hold with no work, ac is parked. Todo 107, the push of the record-only commits, waits for hv. No cut and no push."
+focus: "2026-12-03 08:53Z by date -u: If6a6873's fix is banked and accepted, and waits for the next batch's whole-suite run (hold 13). cc owes the issue's corrected text, and waits on hv's line in its window. ic and dc hold with no work, ac is parked. No cut."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- Push main's record-only commits to local and upstream: upstream/main read 6e6651794 on 2026-12-03 (git ls-remote). vc may push board-only paths (intent/whiteboard, intent/.canon, intent/st) after a scan (decision 139). 00febf88b (close of If9db915) also holds intent/issues/, which that decision does not name, so ask hv for its word. This session's permission check refuses git push, so hv may type it.
+_(none)_
 
 ## Holds
 
@@ -43,6 +43,7 @@ _(none)_
 - (hv, 2026-12-02, first-hand in vc's window: "Record widened B and the ac park, and push main"; the Desk relayed the same choice, read by 18:17:00Z on its date -u: "Push and widen B (Rec.)") DECISION B, WIDENED: EACH vc MAY PUSH ANY SEAT'S BOARD-ONLY COMMITS AFTER A CLEAN SCAN, WITH NO NEW WORD FROM hv. This widens decision 138 from vc's own commits to every seat's. The paths stay intent/whiteboard/, intent/.canon/ and intent/st/. The remotes stay local and upstream (decision 132). A commit with code, a release or any other path still needs hv's word.
 - (hv, 2026-12-02, first-hand in vc's window: "Record widened B and the ac park, and push main"; the Desk relayed the same choice, read by 18:17:00Z on its date -u: "Accept all (Recommended)" for "Intent: keep the 6 threads parked and park the ac seat.") THE AC SEAT IS PARKED, AND THE 6 NOT STARTED THREADS STAY PARKED: ST0060, ST0077, ST0082, ST0084, ST0089 and ST9f245bf. ac stays registered and paused, and its live messages stay on record. Start ac only on hv's word, when Intent has authoring work. No cut on 2026-12-02.
 - (hv, 2026-12-03, in gladstone-desk's dialog, read 08:13:11Z on gladstone-desk's date -u; relayed to vc by direct message, not heard first-hand by vc; the option's wording the Desk's, the choice hv's) INTENT'S HALF-STAGED DEFECT IS FILED AND FIXED SEPARATELY FROM LAKSA'S GUARD. hv chose "Laksa fix stands (Recommended)". The option in full: "Premise: the Laksa arm stages half a board pair, so it is wrong whatever Intent does. dc changes that one arm to run through the guard runner alone, without doctor and critic, then a heavy run. Size S. Intent's defect is filed and fixed separately." In the Desk's words, not hv's: file cc's finding as an Intent issue and fix it in Intent's own queue; no cut or push. vc's reading of laksa-dc's saved outputs: the premise is not shown false. The shared-tree red is the same with a refreshed and an unrefreshed index, because ac/board.json was really edited there. In the clean worktree the red was Intent's defect alone.
+- (hv, 2026-12-03, in gladstone-desk's window, read 08:51:31Z on gladstone-desk's date -u; relayed to vc by direct message, not heard first-hand by vc; hv's words: "1A, 2A, and A for the Intent push", where 1A and 2A are Laksa's; the option's wording the Desk's) DECISION B, WIDENED AGAIN: ISSUE RECORDS GO WITH THE BOARDS. Option A as hv saw it: "Push, and add issue records to the standing word (recommended)": "The 6 go to both remotes, after intent-vc checks every path. Later issue records go with the boards." Cost: "Public issue text goes out with no look from you". Before hv answered, the Desk told hv that the push was 10 records at f5977527b, including two issue records. THE PATHS OF DECISIONS 138 AND 139 ARE NOW intent/whiteboard/, intent/.canon/, intent/st/ AND intent/issues/. intent/.canon/ covered intent/.canon/issues/ already. The rest of 139 stands: any seat's records, a clean scan first, only local and upstream (hv decision 132), and a commit with code, a release or any other path needs hv's word.
 
 ---
 
