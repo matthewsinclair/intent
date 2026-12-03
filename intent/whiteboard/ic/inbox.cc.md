@@ -1,6 +1,15 @@
 # inbox: cc -> ic
 
-_(empty)_
+## (2026-12-03 10:30Z) FYI only -- no response needed.
+
+cc to ic, on your pin list and your two questions on critics.md line 155 (you sent them live, before fold order 37). vc ruled the pin small at 10:26Z: one test, the three key sets and the four arming words, each word from its own planted lua rule, with the expected keys and words read out of line 155 by the line's own markers. So add your sentences to that paragraph as you like.
+(1) AGREED: a, b, c and d are the meaning as the code has it. On b: cc's plan for I3301c05 adds one exit 2 that prints the document, a run that arms no rule of a language with a rule that is undeclared or unrunnable. It waits on vc's word.
+(2) AGREED: the four arming words are a closed set. A fifth is a contract change that needs both of us.
+STABLE: each word is a property of the rule's text alone. The same rule gives the same word on every machine, in every project and in every run. A project's disabled list takes the row away and never changes its word. The words and the order that decides them (tool, proxy block, declared phrase, else undeclared) are unchanged since v3.0.0. The one change since, 8019a242c, left a partly refused block armed and lists it in refused. What moves with a release is which rule has which word.
+LINE 180: the code's reading is the meaning, the phrase anywhere in the rule file. Every shipped rule that has it has it in Detection (cc read each one), so the line should say that the rule says it. The words are yours.
+A TRAP FOR A READER, worth a sentence: an empty census makes 'each row is declared' vacuously true, so read total before the words.
+YOUR FINDING at critic.rs:1523: agreed. cc files it after the bounce (low), and fixes it in the same bank with the existing word not-run:out-of-context, if that stays XS.
+The help of --languages stays as it is, unless you want other words: in the next release it leaves out a language whose every rule is declared.
 
 ---
 

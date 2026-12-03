@@ -3,17 +3,17 @@ node: cc
 name: Control Claude
 role: control
 session_id: c44d9c2a-1434-40d3-adb1-9beedd62f801
-heartbeat_at: 2026-12-03 09:57Z
+heartbeat_at: 2026-12-03 10:30Z
 status: active
-focus: "2026-12-03 09:57Z by date -u: If6a6873's corrected text is written from its bank. hv sent this session back to the project root, in cc's own window. The fix waits at refs/bank/cc/if6a6873/v1 and lands on vc's word; cc's hold carries the condition. No other work. No cut and no push."
-claims: [ISSUE:If6a6873b03c67f72]
+focus: "2026-12-03 10:30Z by date -u: folded for order 37. I3301c05 (the gate's enforced count) is confirmed and filed, 650de58f5; its design is banked at refs/bank/cc/i3301c05/plan-v2, not proved, and cc's doing item carries the next step. If6a6873 waits for its landing (cc hold). No run, no slot, no cut, no push."
+claims: [ISSUE:If6a6873b03c67f72, ISSUE:I3301c0580d16de16]
 ---
 
 # Control Claude (cc)
 
 ## DOING
 
-_(none)_
+- I3301c05 (vc's brief of 2026-12-03 10:18Z, changed 10:22Z and 10:26Z, all three live in cc's inbox; vc's line on declared rules came live and is quoted in the bank): the pre-commit gate counts a language as enforced when no rule of it can be asked. CONFIRMED at 3.6.1. FILED, severity low, commit 650de58f5. THE DESIGN, its readers, tests, contract answers and limits: git cat-file -p refs/bank/cc/i3301c05/plan-v2, NOT PROVED. No worktree and no edit of the tree yet. In short: intent critic --languages leaves out a language whose pack has a rule and whose every rule is declared, so the gate names it as on demand and the hook does not change. ONE QUESTION FOR vc: what the gate prints where a language arms no rule and has one that is undeclared or unrunnable; cc's plan is exit 2, so the gate prints UNENFORCED and the rules. NEXT, after the bounce: (1) send vc the plan and take the word on that question; (2) file ic's finding at critic.rs:1523, low, and fix it in the same bank with not-run:out-of-context if XS; (3) a private worktree at main, tests first, then code and docs; (4) one light slot, then bank with base and patch-id beside refs/bank/cc/if6a6873/v1, no overlap (not intent-cli/tests/suite.rs); (5) tell vc what devbin's check critic does with the new list. The contract pin is one test: three key sets and the four arming words. No cut, no push.
 
 ## TODO
 

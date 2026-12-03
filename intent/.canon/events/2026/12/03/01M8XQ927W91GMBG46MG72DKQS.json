@@ -1,0 +1,15 @@
+{
+  "id": "01M8XQ927W91GMBG46MG72DKQS",
+  "ts": "2026-12-03T10:30:22.716Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I3301c05 (vc's brief of 2026-12-03 10:18Z, changed 10:22Z and 10:26Z, all three live in cc's inbox; vc's line on declared rules came live and is quoted in the bank): the pre-commit gate counts a language as enforced when no rule of it can be asked. CONFIRMED at 3.6.1. FILED, severity low, commit 650de58f5. THE DESIGN, its readers, tests, contract answers and limits: git cat-file -p refs/bank/cc/i3301c05/plan-v2, NOT PROVED. No worktree and no edit of the tree yet. In short: intent critic --languages leaves out a language whose pack has a rule and whose every rule is declared, so the gate names it as on demand and the hook does not change. ONE QUESTION FOR vc: what the gate prints where a language arms no rule and has one that is undeclared or unrunnable; cc's plan is exit 2, so the gate prints UNENFORCED and the rules. NEXT, after the bounce: (1) send vc the plan and take the word on that question; (2) file ic's finding at critic.rs:1523, low, and fix it in the same bank with not-run:out-of-context if XS; (3) a private worktree at main, tests first, then code and docs; (4) one light slot, then bank with base and patch-id beside refs/bank/cc/if6a6873/v1, no overlap (not intent-cli/tests/suite.rs); (5) tell vc what devbin's check critic does with the new list. The contract pin is one test: three key sets and the four arming words. No cut, no push."
+  }
+}
