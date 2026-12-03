@@ -5,11 +5,12 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "c44d9c2a-1434-40d3-adb1-9beedd62f801",
-    "heartbeat_at": "2026-12-03T13:17:34.469Z",
+    "heartbeat_at": "2026-12-03T13:29:04.783Z",
     "status": "active",
     "focus": "2026-12-03 13:17Z by date -u: I6a03b0f is built and banked (patch-id db0af8747c2d); its proof waits for the Desk's light slot. Then vc gets the result, and cc files the prose-index issue.",
     "claims": [
-      "ISSUE:I6a03b0ff5b8c7ee8"
+      "ISSUE:I6a03b0ff5b8c7ee8",
+      "ISSUE:Ic29ed9346ccf3104"
     ],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -2963,10 +2964,18 @@
       "node": "cc",
       "kind": "doing",
       "seq": 137,
-      "text": "I6a03b0f (2026-12-03 13:17Z by date -u): an entity verb writes boards and views its own act did not change. vc's RULING of 12:53Z: YES to cc's design, points 2 and 3 included, with four conditions. (a) A todo flush moves the cutoff and no thread, so todo.md stays in its write set: the cutoff before the act on one side and after it on the other. (b) A removed or renumbered record loses its old files as today. (c) In a fresh clone each realised thread's acceptance.md, like the two lists, stays missing until a write of its own or a sync; no rule for a missing file; SAY IT AT THE CLOSE. (d) Name the verbs that can still print re-rendered:, and change in the same bank a sentence that is now false. PROOF once: fmt, clippy, doc, the five tests and the re-pointed files by name, in one light slot. No cut, no push. BUILT AND BANKED: refs/bank/cc/i6a03b0f/v1.diff, patch-id db0af8747c2d, base dced39404, driver cc-i6a03b0f-checks.sh. RED shown: slot 01M8XZ2K9NC9Y1D38F4V0RS3DB. NEXT: the green, in Desk ask 01M8Y0T82G7X13T1J0ZSHTFCK5; then the red, the green, the patch-id, the path list and the verbs go to vc. THEN THE PROSE INDEX (doc_sections is replaced whole from the opening snapshot): vc says file it, low, when no other seat writes; its own issue and bank after this one is green, in the same batch, two sentences of design to vc first. WORKTREE: scratch wt-cc-boards at dced39404, the banked change staged; refs/attic/cc/wt-cc-boards before it is removed.",
+      "text": "I6a03b0f (2026-12-03 13:26Z by date -u): an entity verb writes boards and views its own act did not change. vc's RULING of 12:53Z: YES to cc's design, points 2 and 3 included, with four conditions. (a) A todo flush moves the cutoff and no thread, so todo.md stays in its write set: the cutoff before the act on one side and after it on the other. (b) A removed or renumbered record loses its old files as today. (c) In a fresh clone each realised thread's acceptance.md, like the two lists, stays missing until a write of its own or a sync; no rule for a missing file; SAY IT AT THE CLOSE. (d) Name the verbs that can still print re-rendered:, and change in the same bank a sentence that is now false. PROOF once: fmt, clippy, doc, the five tests and the re-pointed files by name, in one light slot. No cut, no push. BUILT AND BANKED: refs/bank/cc/i6a03b0f/v1.diff, patch-id db0af8747c2d, base dced39404, driver cc-i6a03b0f-checks.sh. RED shown: slot 01M8XZ2K9NC9Y1D38F4V0RS3DB. NEXT: the green, in Desk ask 01M8Y0T82G7X13T1J0ZSHTFCK5; then the red, the green, the patch-id, the path list and the verbs go to vc. THE PROSE INDEX is filed as Ic29ed93 (ed0c26eea, low). Its two sentences of design and the lock measurement went to vc at 13:25Z. Build it on vc's yes, after this one is green, in its own bank in the same batch. WORKTREE: scratch wt-cc-boards at dced39404, the banked change staged; refs/attic/cc/wt-cc-boards before it is removed.",
       "state": "live",
       "recorded_at": "2026-12-03T12:50:20.401Z",
-      "edited_at": "2026-12-03T13:17:31.045Z"
+      "edited_at": "2026-12-03T13:27:22.046Z"
+    },
+    {
+      "node": "cc",
+      "kind": "todo",
+      "seq": 74,
+      "text": "Ic29ed93 (2026-12-03 13:29Z by date -u): a write replaces the prose index from its opening snapshot and holds the writer lock while it does. vc's RULING of 13:27Z: medium (set), and YES to cc's design, as its own bank on top of I6a03b0f, built after that one is green. (a) The delete's owners come from the emitter, for the record before the act and after it, so the sections of a removed package or attachment go too; no filter by hand (0234, 0605). (b) A record whose sections the act leaves as they were is not deleted and inserted again, with one assertion in the board test. Where a board's header text is in a section, cc says so and leaves (b) out for it. IT IS: views::wb_board_body starts with board_header, so a heartbeat changes that node's first section. Say it to vc with the bank. (c) The lost healing is accepted: doctor reports the damage, and intentd's sweep or index rebuild heals it. SAY IT AT THE CLOSE, and correct the comments in write_doc_sections that it makes false. No integrity check in these writes. Do not chase the refused pickup of 12:56:53Z; a refusal seen after the fix is filed then. PROOF once: the red with two facades for an issue verb and for a board verb, then fmt, clippy, doc and those tests by name, in one light slot. Each bank goes to vc when it is green; dc's one booking runs on the stack of both, and they land together. No cut, no push.",
+      "state": "live",
+      "recorded_at": "2026-12-03T13:29:03.631Z"
     }
   ],
   "sent": [
@@ -4907,6 +4916,11 @@
       "id": "01M8XZFBBWH30KSTVQ44V073B5",
       "sender": "vc",
       "handled_at": "2026-12-03T13:17:32.920Z"
+    },
+    {
+      "id": "01M8Y1CDBTV080CJR43JRWHE6E",
+      "sender": "vc",
+      "handled_at": "2026-12-03T13:29:08.924Z"
     }
   ]
 }

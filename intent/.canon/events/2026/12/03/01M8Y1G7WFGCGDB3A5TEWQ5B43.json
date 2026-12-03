@@ -1,0 +1,15 @@
+{
+  "id": "01M8Y1G7WFGCGDB3A5TEWQ5B43",
+  "ts": "2026-12-03T13:29:03.631Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Ic29ed93 (2026-12-03 13:29Z by date -u): a write replaces the prose index from its opening snapshot and holds the writer lock while it does. vc's RULING of 13:27Z: medium (set), and YES to cc's design, as its own bank on top of I6a03b0f, built after that one is green. (a) The delete's owners come from the emitter, for the record before the act and after it, so the sections of a removed package or attachment go too; no filter by hand (0234, 0605). (b) A record whose sections the act leaves as they were is not deleted and inserted again, with one assertion in the board test. Where a board's header text is in a section, cc says so and leaves (b) out for it. IT IS: views::wb_board_body starts with board_header, so a heartbeat changes that node's first section. Say it to vc with the bank. (c) The lost healing is accepted: doctor reports the damage, and intentd's sweep or index rebuild heals it. SAY IT AT THE CLOSE, and correct the comments in write_doc_sections that it makes false. No integrity check in these writes. Do not chase the refused pickup of 12:56:53Z; a refusal seen after the fix is filed then. PROOF once: the red with two facades for an issue verb and for a board verb, then fmt, clippy, doc and those tests by name, in one light slot. Each bank goes to vc when it is green; dc's one booking runs on the stack of both, and they land together. No cut, no push."
+  }
+}
