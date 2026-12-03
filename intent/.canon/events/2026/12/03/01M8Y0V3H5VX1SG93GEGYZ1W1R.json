@@ -1,0 +1,16 @@
+{
+  "id": "01M8Y0V3H5VX1SG93GEGYZ1W1R",
+  "ts": "2026-12-03T13:17:31.045Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 137,
+    "text": "I6a03b0f (2026-12-03 13:17Z by date -u): an entity verb writes boards and views its own act did not change. vc's RULING of 12:53Z: YES to cc's design, points 2 and 3 included, with four conditions. (a) A todo flush moves the cutoff and no thread, so todo.md stays in its write set: the cutoff before the act on one side and after it on the other. (b) A removed or renumbered record loses its old files as today. (c) In a fresh clone each realised thread's acceptance.md, like the two lists, stays missing until a write of its own or a sync; no rule for a missing file; SAY IT AT THE CLOSE. (d) Name the verbs that can still print re-rendered:, and change in the same bank a sentence that is now false. PROOF once: fmt, clippy, doc, the five tests and the re-pointed files by name, in one light slot. No cut, no push. BUILT AND BANKED: refs/bank/cc/i6a03b0f/v1.diff, patch-id db0af8747c2d, base dced39404, driver cc-i6a03b0f-checks.sh. RED shown: slot 01M8XZ2K9NC9Y1D38F4V0RS3DB. NEXT: the green, in Desk ask 01M8Y0T82G7X13T1J0ZSHTFCK5; then the red, the green, the patch-id, the path list and the verbs go to vc. THEN THE PROSE INDEX (doc_sections is replaced whole from the opening snapshot): vc says file it, low, when no other seat writes; its own issue and bank after this one is green, in the same batch, two sentences of design to vc first. WORKTREE: scratch wt-cc-boards at dced39404, the banked change staged; refs/attic/cc/wt-cc-boards before it is removed."
+  }
+}

@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c44d9c2a-1434-40d3-adb1-9beedd62f801
-heartbeat_at: 2026-12-03 12:50Z
+heartbeat_at: 2026-12-03 13:17Z
 status: active
-focus: "2026-12-03 12:09Z by date -u: FOLDED under order 38. cc holds one todo (73, the older-board finding, not filed) and no claim, and starts nothing until the bounce."
+focus: "2026-12-03 13:17Z by date -u: I6a03b0f is built and banked (patch-id db0af8747c2d); its proof waits for the Desk's light slot. Then vc gets the result, and cc files the prose-index issue."
 claims: [ISSUE:I6a03b0ff5b8c7ee8]
 ---
 
@@ -13,7 +13,7 @@ claims: [ISSUE:I6a03b0ff5b8c7ee8]
 
 ## DOING
 
-- I6a03b0f (2026-12-03 12:50Z by date -u): an entity verb writes boards and views its own act did not change. vc's GO of 12:24Z, step 2 open since the push. FILED at 962852ea4 (medium, size S; the XS part, an empty forget_file_entries, is in it). SENT to vc at 12:50Z: the cause and ONE design, with a question on its points 2 and 3. DESIGN: an entity verb writes the changed records' canon, every view they own, each index view its act changed (rendered from the store's threads after the commit), project.json as today and its events; no board, no declaration, no other record's view, no lock (0441's ruling 3). The overwrite check excuses a view whose bytes are the store's own last render on record (0630's row). NEXT: the red, five tests by name, slot asked; then build ONLY on vc's answer and the red; one light slot of proof; bank; hand to vc. No cut, no push. WORKTREE: scratch wt-cc-boards at dced39404, tests only. BANKS: refs/bank/cc/i6a03b0f/red-tests-2.diff (patch-id 0becc31e) and cc-i6a03b0f-red-2.sh. RE-POINT in the build: two arms of a_write_names_the_view_it_rewrote.rs, one of a_multi_line_board_item_stays_one_item.rs. Asked vc beside it: whether to file the prose index's same shape (doc_sections replaced from the opening snapshot), low.
+- I6a03b0f (2026-12-03 13:17Z by date -u): an entity verb writes boards and views its own act did not change. vc's RULING of 12:53Z: YES to cc's design, points 2 and 3 included, with four conditions. (a) A todo flush moves the cutoff and no thread, so todo.md stays in its write set: the cutoff before the act on one side and after it on the other. (b) A removed or renumbered record loses its old files as today. (c) In a fresh clone each realised thread's acceptance.md, like the two lists, stays missing until a write of its own or a sync; no rule for a missing file; SAY IT AT THE CLOSE. (d) Name the verbs that can still print re-rendered:, and change in the same bank a sentence that is now false. PROOF once: fmt, clippy, doc, the five tests and the re-pointed files by name, in one light slot. No cut, no push. BUILT AND BANKED: refs/bank/cc/i6a03b0f/v1.diff, patch-id db0af8747c2d, base dced39404, driver cc-i6a03b0f-checks.sh. RED shown: slot 01M8XZ2K9NC9Y1D38F4V0RS3DB. NEXT: the green, in Desk ask 01M8Y0T82G7X13T1J0ZSHTFCK5; then the red, the green, the patch-id, the path list and the verbs go to vc. THEN THE PROSE INDEX (doc_sections is replaced whole from the opening snapshot): vc says file it, low, when no other seat writes; its own issue and bank after this one is green, in the same batch, two sentences of design to vc first. WORKTREE: scratch wt-cc-boards at dced39404, the banked change staged; refs/attic/cc/wt-cc-boards before it is removed. (edited)
 
 ## TODO
 
