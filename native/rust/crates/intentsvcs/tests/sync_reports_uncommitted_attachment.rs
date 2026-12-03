@@ -32,6 +32,7 @@
 use intentsvcs::sync::{NotInIndex, Uncommitted, uncommitted};
 use std::path::Path;
 use std::process::Command;
+use std::time::{Duration, UNIX_EPOCH};
 
 const REL: &str = "intent/st/ST0001/reference.md";
 
@@ -81,9 +82,35 @@ impl Repo {
     assert!(ok, "git {args:?} failed");
   }
 
+  /// Move one file's mtime and change no byte of it. The instant is fixed,
+  /// because the workspace reads no clock (`one_clock`), and any time but the
+  /// file's own makes the index's stat data for it stale.
+  fn touch(&self, rel: &str) {
+    std::fs::File::options()
+      .write(true)
+      .open(self.root().join(rel))
+      .and_then(|f| f.set_modified(UNIX_EPOCH + Duration::from_secs(2_000_000_000)))
+      .expect("move the mtime");
+  }
+
   fn found(&self, paths: &[&str]) -> Vec<Uncommitted> {
+    self.found_from("", paths)
+  }
+
+  /// What the project at `place`, relative to the repository's top level, is
+  /// told about `paths`, each relative to the project.
+  fn found_from(&self, place: &str, paths: &[&str]) -> Vec<Uncommitted> {
     let owned: Vec<String> = paths.iter().map(|p| (*p).to_string()).collect();
-    uncommitted(self.root(), &owned).expect("a repository exists, so the question is answerable")
+    uncommitted(&self.root().join(place), &owned)
+      .expect("a repository exists, so the question is answerable")
+  }
+}
+
+/// One expected finding.
+fn expected(path: &str, state: NotInIndex) -> Uncommitted {
+  Uncommitted {
+    path: path.to_string(),
+    state,
   }
 }
 
@@ -167,9 +194,9 @@ fn a_staged_edit_is_not_reported() {
 /// **AN UNTRACKED ATTACHMENT IS REPORTED, and it is the one most likely to be
 /// missed.**
 ///
-/// `diff-files` answers only for TRACKED files, so a check built on it alone is
-/// silent about a file the index has never heard of -- which is precisely the
-/// file whose bytes are least likely to be in any commit.
+/// `ls-files --modified` answers only for TRACKED files, so a check built on it
+/// alone is silent about a file the index has never heard of, which is precisely
+/// the file whose bytes are least likely to be in any commit.
 #[test]
 fn an_attachment_the_index_has_never_heard_of_is_reported() {
   let repo = committed();
@@ -241,7 +268,7 @@ fn a_tree_with_no_repository_answers_unknown_rather_than_clean() {
   );
 }
 
-/// Only the paths asked about are reported -- the whole-repo query is
+/// Only the paths asked about are reported: the whole-project query is
 /// intersected, not returned.
 #[test]
 fn a_file_that_is_not_an_attachment_is_not_reported() {
@@ -251,7 +278,7 @@ fn a_file_that_is_not_an_attachment_is_not_reported() {
   assert_eq!(
     repo.found(&[REL]),
     Vec::new(),
-    "a dirty file nobody asked about was reported. The query is over the whole repository, so the \
+    "a dirty file nobody asked about was reported. The query is over the whole project, so the \
      intersection with the attachment list is the only thing keeping this to its subject"
   );
 }
@@ -308,5 +335,99 @@ fn an_unstaged_deletion_is_reported_as_deleted_with_heads_bytes_and_an_edit_as_m
   assert!(
     repo.found(&[REL]).is_empty(),
     "a STAGED deletion is still reported, so the check compares against HEAD rather than the index"
+  );
+}
+
+/// **A STAT CHANGE IS NOT AN EDIT** (issue If6a6873). `git diff-files` reads the
+/// stat data the index holds for a file and no byte of the file. So a file whose
+/// mtime a checkout, a copy or a `touch` moved was reported as edited.
+#[test]
+fn a_file_whose_only_change_is_its_mtime_is_not_reported() {
+  let repo = committed();
+  repo.touch(REL);
+
+  assert_eq!(
+    repo.found(&[REL]),
+    Vec::new(),
+    "a file whose bytes the index holds is reported as edited, because its mtime moved"
+  );
+}
+
+/// The same answer from an index that `git read-tree` made: it holds no stat
+/// data until something refreshes it, and every file in it read as edited. The
+/// edited file beside it is the control.
+#[test]
+fn an_index_read_from_a_tree_and_not_refreshed_reports_the_edit_and_nothing_else() {
+  let repo = committed();
+  let edited = "intent/st/ST0001/design.md";
+  repo.write(edited, "# Design\n");
+  repo.git(&["add", "."]);
+  repo.git(&["commit", "-qm", "a second attachment"]);
+  repo.git(&["read-tree", "HEAD"]);
+  repo.write(edited, "# Design\n\nEdited, and never staged.\n");
+
+  assert_eq!(
+    repo.found(&[REL, edited]),
+    vec![expected(edited, NotInIndex::Modified)],
+    "in an index that nothing refreshed, one file is edited and the other is as the index holds it"
+  );
+}
+
+/// git lists an unmerged path once for each stage it holds, and one file is one
+/// finding (issue If6a6873).
+#[test]
+fn an_unmerged_attachment_is_reported_once() {
+  let repo = committed();
+  repo.git(&["checkout", "-q", "-b", "theirs"]);
+  repo.write(REL, "# Reference\n\nTheirs.\n");
+  repo.git(&["commit", "-qam", "their edit"]);
+  repo.git(&["checkout", "-q", "-"]);
+  repo.write(REL, "# Reference\n\nOurs.\n");
+  repo.git(&["commit", "-qam", "our edit"]);
+  let merged = Command::new("git")
+    .args(["merge", "-q", "theirs"])
+    .current_dir(repo.root())
+    .output()
+    .expect("run git");
+  assert!(
+    !merged.status.success(),
+    "the fixture needs the merge to stop on a conflict"
+  );
+
+  assert_eq!(
+    repo.found(&[REL]),
+    vec![expected(REL, NotInIndex::Modified)],
+    "one unmerged file is one finding"
+  );
+}
+
+/// **A PROJECT CAN BE A SUBDIRECTORY OF ITS REPOSITORY** (issue If6a6873).
+/// `git diff-files` spells a path from the repository's top level, and every
+/// path here is relative to the project. So an edit and a deletion were never
+/// reported there, and HEAD was asked for a path it does not hold. The third
+/// file is the control: the project's own copy is as the index holds it, and the
+/// repository holds an edited file at the same path from its top level.
+#[test]
+fn a_project_in_a_subdirectory_has_its_edit_and_its_deletion_reported() {
+  let repo = Repo::new();
+  let (edited, kept) = ("intent/st/ST0001/design.md", "intent/st/ST0001/impl.md");
+  for rel in [REL, edited, kept] {
+    repo.write(&format!("project/{rel}"), "# As committed\n");
+  }
+  repo.write(kept, "# As committed, at the top level\n");
+  repo.git(&["add", "."]);
+  repo.git(&["commit", "-qm", "a project in a subdirectory"]);
+
+  std::fs::remove_file(repo.root().join("project").join(REL)).expect("delete the attachment");
+  repo.write(&format!("project/{edited}"), "# Edited, and never staged\n");
+  repo.write(kept, "# Edited, at the top level\n");
+
+  assert_eq!(
+    repo.found_from("project", &[REL, edited, kept]),
+    vec![
+      expected(edited, NotInIndex::Modified),
+      expected(REL, NotInIndex::Deleted { in_head: true }),
+    ],
+    "the project's edit and its deletion are reported, and the top level's edit is not the project's"
   );
 }

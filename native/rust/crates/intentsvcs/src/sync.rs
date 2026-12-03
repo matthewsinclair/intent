@@ -1288,11 +1288,17 @@ fn git_paths(root: &Path, args: &[&str]) -> Option<Vec<String>> {
 ///
 /// # Two questions, because "not in the index" has two shapes
 ///
-/// `diff-files` compares the working tree to the index and answers for TRACKED
-/// files. It says nothing about a file the index has never heard of -- so an
-/// attachment created ten seconds ago is absent from its output, and a check
+/// `ls-files --modified` compares the working tree to the index and answers for
+/// TRACKED files. It says nothing about a file the index has never heard of, so
+/// an attachment created ten seconds ago is absent from its output, and a check
 /// built on it alone would be silent about the file whose bytes are LEAST
 /// likely to be in any commit. `ls-files --others` is the other half.
+///
+/// # Every path is relative to the project root
+///
+/// git runs there, and each read spells its paths from there, so a project that
+/// is a subdirectory of its repository reads the same way (issue If6a6873), as
+/// `gitstate` reads it.
 ///
 /// # No repository is `None`, not an empty list
 ///
@@ -1302,19 +1308,36 @@ fn git_paths(root: &Path, args: &[&str]) -> Option<Vec<String>> {
 pub fn uncommitted(root: &Path, paths: &[String]) -> Option<Vec<Uncommitted>> {
   let wanted: BTreeSet<&str> = paths.iter().map(String::as_str).collect();
 
-  // Whole-repo queries intersected in memory, rather than passing 280 paths as
+  // Whole-project queries intersected in memory, rather than passing 280 paths as
   // arguments -- an argv list that grows with the estate is a limit nobody
   // notices until the day it truncates, and a truncated list here reads as
   // "nothing is wrong".
-  let modified = git_paths(root, &["diff-files", "--name-only", "-z"])?;
-  // **A DELETION IS NOT AN EDIT** (issue 0315). `diff-files` lists a tracked
-  // file gone from the working tree beside one edited in it, and labelling both
+  //
+  // **`ls-files` ANSWERS HERE, BECAUSE A STAT CHANGE IS NOT A CHANGE** (issue
+  // If6a6873). `diff-files` reads the index's stat data and no content, so every
+  // file reads as edited in an index that nothing refreshed, as `git read-tree`
+  // leaves one. `ls-files --modified` reads the content where the stat data
+  // differs, and writes no index. A set, because it lists an unmerged path once
+  // per stage.
+  let modified: BTreeSet<String> = git_paths(root, &["ls-files", "--modified", "-z"])?
+    .into_iter()
+    .collect();
+  // **A DELETION IS NOT AN EDIT** (issue 0315). `ls-files` lists a tracked file
+  // gone from the working tree beside one edited in it, and labelling both
   // `Modified` told an operator that bytes HEAD holds were in no commit --
   // measured on seven carried attachments whose every byte HEAD held. git
   // answers which hits are deletions, so this asks git rather than the disk.
+  // `diff-files` answers here: a deletion does not depend on stat data, and
+  // `ls-files --deleted` does not list a file whose place a directory has taken.
   let deleted: BTreeSet<String> = git_paths(
     root,
-    &["diff-files", "--name-only", "--diff-filter=D", "-z"],
+    &[
+      "diff-files",
+      "--name-only",
+      "--relative",
+      "--diff-filter=D",
+      "-z",
+    ],
   )?
   .into_iter()
   .collect();
@@ -1345,11 +1368,12 @@ pub fn uncommitted(root: &Path, paths: &[String]) -> Option<Vec<Uncommitted>> {
   Some(out)
 }
 
-/// Whether HEAD holds a blob at `path` (repository-relative, as `diff-files`
-/// spells it). No HEAD at all -- a repository with no commit -- holds nothing.
+/// Whether HEAD holds a blob at `path`, relative to the project root: the `./`
+/// says so, and without it git reads the path from the repository's top level.
+/// No HEAD at all, as in a repository with no commit, holds nothing.
 fn head_holds(root: &Path, path: &str) -> bool {
   std::process::Command::new("git")
-    .args(["cat-file", "-e", &format!("HEAD:{path}")])
+    .args(["cat-file", "-e", &format!("HEAD:./{path}")])
     .current_dir(root)
     .stderr(std::process::Stdio::null())
     .status()
@@ -1417,9 +1441,11 @@ pub fn tree_state(root: &Path) -> TreeState {
   // **PORCELAIN `diff`, NOT `diff-index`, BECAUSE A STAT CHANGE IS NOT A CHANGE.**
   // `diff-index` compares the index's cached stat data and reports every file
   // whose mtime or inode moved, so a tree `git status` called clean listed 25
-  // "uncommitted" paths. `diff` refreshes that data in memory and compares
-  // content; `--no-optional-locks` keeps the refresh from writing the index,
-  // and `--no-renames` keeps a rename's source path in the list.
+  // "uncommitted" paths. `diff` refreshes that data and compares content, and
+  // `--no-renames` keeps a rename's source path in the list.
+  // `--no-optional-locks` does not keep the refresh from writing the index: git
+  // 2.56.1 and Apple's git 2.54.0 each wrote it with these arguments (measured
+  // 2026-12-03, issue If6a6873). The write changes stat data and no entry.
   let changed = match git_paths(
     root,
     &[
