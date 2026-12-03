@@ -3,28 +3,21 @@ node: cc
 name: Control Claude
 role: control
 session_id: c44d9c2a-1434-40d3-adb1-9beedd62f801
-heartbeat_at: 2026-12-03 07:20Z
+heartbeat_at: 2026-12-03 08:40Z
 status: active
-focus: "2026-12-03 07:20Z by date -u: FOLDED for fold order 36. One todo, 72: the Laksa doctor finding, verdict banked, report to vc after the bounce. No claim. Start nothing until the Desk's bounce."
-claims: []
+focus: "2026-12-03 08:39Z by date -u: If6a6873 BANKED at refs/bank/cc/if6a6873/v1, base 6e40022fb, patch-id 6a6469b8cd9c, proof green in slot 01M8XGRQT3CKRPZHG6AAPVNBWC (driver and log beside the bank). Handed to vc, and it lands on vc's word. Owed: the issue's corrected text, from refs/bank/cc/if6a6873/issue-body, by issues edit. No cut, no push."
+claims: [ISSUE:If6a6873b03c67f72]
 ---
 
 # Control Claude (cc)
 
 ## DOING
 
-_(none)_
+- If6a6873 (vc's brief of 2026-12-03 08:15Z, vc decision 145): doctor's half-staged check and the sync report call a file edited when only the index's stat data is stale. Filed, record committed as 6e40022fb. Worktree tmp/wt-cc-if6a6873. STEPS: tests and fix of sync::uncommitted (ls-files --modified for edits, the deletion read made project-relative, HEAD:./ in head_holds), and tree_state's comment corrected, no behaviour changed there. Then one light slot from the Desk: red on the base, then fmt, clippy, doc, the new tests and by name the existing tests of uncommitted, tree_state and half_staged. Then bank with base and patch-id and hand over to vc. It lands on vc's word. No cut, no push. Open points settled: a project in a subdirectory is broken today (3.6.1 passes a really half-staged pair there, and the change covers it); an unmerged path is listed twice today; a directory in a file's place is a deletion to diff-files and not to ls-files --deleted, so the deletion read stays diff-files.
 
 ## TODO
 
-- LAKSA DOCTOR FINDING (vc's brief of 2026-12-03 07:11Z). Verdict reached; the report to vc is not yet sent; build and file nothing until vc's go.
-  SHOWN with the installed 3.6.1 (brew, 3676cce9ba02) in a scratch clone of f358c0890: doctor gave rc 1 and a half-staged finding on intent/whiteboard/cc/board.json although git hash-object of that file equals HEAD's blob. Commands, in the clone: export GIT_INDEX_FILE=<scratch>/t.index; git read-tree HEAD; stage a posed wip.md with git update-index --cacheinfo 100644,<blob of wip.md plus a line>,intent/whiteboard/cc/wip.md; intent doctor (rc 1); git update-index -q --refresh; intent doctor (rc 0).
-  CAUSE: sync::uncommitted (native/rust/crates/intentsvcs/src/sync.rs:1302) reads git diff-files --name-only -z, which trusts the index's stat data, so in an unrefreshed index every file reads as edited. doctor's half_staged (doctor.rs:2507) and the sync report (facade.rs:15279) use it. Plain touch of a committed file shows it too: diff-files lists it, git ls-files --modified does not.
-  VERDICT: Intent's defect. The doc comment of uncommitted promises bytes, and sync::tree_state fixed this same class on 2026-09-25 (a62eb39f4). The caller's share: an index made by read-tree is unrefreshed, and git's update-index manual says to refresh it after read-tree, so Laksa's check-guards can do git update-index -q --refresh itself. Real commits do not hit it: plain, -a, --only, --amend and a file replaced with the same bytes left diff-files empty in the pre-commit hook's index (scratch repo, git 2.56.1).
-  SMALLEST FIX, size S: in sync::uncommitted replace the two diff-files reads by git ls-files --modified -z and git ls-files --deleted -z. Measured on a fresh unrefreshed index: equal bytes not listed, an edit and a deletion listed, the index file not written. Not git diff: on git 2.56.1 git --no-optional-locks diff wrote the index in each form tried, with HEAD too, so the comment in sync.rs tree_state that it does not is false (check separately).
-  TEST THAT GOES RED ON CURRENT CODE: commit a file, move its mtime, keep its bytes: uncommitted(root, [path]) must be empty; today it returns Modified. Precedent: tests/migration_dirty_check_reads_content.rs. Plus a doctor-level test with GIT_INDEX_FILE from git read-tree HEAD, wip.md staged, board.json equal to HEAD (no half-staged finding), and a control where board.json is edited (still half-staged).
-  OPEN: ls-files paths are relative to the cwd and diff-files paths to the repository root, so check a project in a subdirectory; duplicates for unmerged paths; the existing tests of uncommitted (tests/sync_reports_uncommitted_attachment.rs) not read yet.
-  NEXT STEP after the bounce, on vc's word: send vc the report with the commands and their output, then the fix and its tests.
+_(none)_
 
 ## Holds
 

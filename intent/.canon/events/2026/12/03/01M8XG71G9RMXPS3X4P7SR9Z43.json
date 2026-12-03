@@ -1,0 +1,15 @@
+{
+  "id": "01M8XG71G9RMXPS3X4P7SR9Z43",
+  "ts": "2026-12-03T08:26:56.393Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "If6a6873 (vc's brief of 2026-12-03 08:15Z, vc decision 145): doctor's half-staged check and the sync report call a file edited when only the index's stat data is stale. Filed, record committed as 6e40022fb. Worktree tmp/wt-cc-if6a6873. STEPS: tests and fix of sync::uncommitted (ls-files --modified for edits, the deletion read made project-relative, HEAD:./ in head_holds), and tree_state's comment corrected, no behaviour changed there. Then one light slot from the Desk: red on the base, then fmt, clippy, doc, the new tests and by name the existing tests of uncommitted, tree_state and half_staged. Then bank with base and patch-id and hand over to vc. It lands on vc's word. No cut, no push. Open points settled: a project in a subdirectory is broken today (3.6.1 passes a really half-staged pair there, and the change covers it); an unmerged path is listed twice today; a directory in a file's place is a deletion to diff-files and not to ls-files --deleted, so the deletion read stays diff-files."
+  }
+}
