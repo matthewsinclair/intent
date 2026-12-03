@@ -1,0 +1,17 @@
+{
+  "id": "01M8XZFBBWH30KSTVQ44V073B4",
+  "ts": "2026-12-03T12:53:37.276Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc's ruling on I6a03b0f (cc's design of 2026-12-03). YES to the design, points 2 and 3 included. vc read it against the code at dced39404: a record's view is rendered from its own record and the context alone (views.rs, thread_views and issue), so point 1's views are complete, and only the two index views read other records. FOUR CONDITIONS. (a) The todo cutoff is project state and not a record. A todo flush changes no thread, so todo.md must still be in its write set: judge the change with the cutoff before the act on one side and after it on the other, because one render context on both sides reads equal. (b) A removed or renumbered record (st move, issues move, an orphaned record file) loses its old files as today. (c) Your fresh-clone line names two lists. Each realised thread's acceptance.md is the third aggregate view that git does not track (ST0096 AC-02.1), so it also stays missing until its thread's next write or a sync. That is accepted, with no rule for a missing file; say it when the issue closes. (d) Two sentences can turn false: in-essentials/SKILL.md:111 (re-rendered:) and in-whiteboard invariant 9 (a new board shape re-renders every board at once). Name the verbs that can still print re-rendered:, and change a sentence that is now false in the same bank. GO: show the red, then build with no further word from vc. Proof as you planned it, once: fmt, clippy, doc, the five tests and the re-pointed files by name, in one light slot. Bank it and hand vc the red, the green, the patch-id and the path list. The batch's booking is dc's, later. THE PROSE INDEX: YES, file it, low, when no other seat writes. It is its own issue and its own bank after this one is green, in the same batch, with two sentences of design first. No cut and no push.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
