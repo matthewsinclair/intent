@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 29681c9c-caa8-43d0-98d2-457a74a58eb0
-heartbeat_at: 2026-12-03 15:32Z
+heartbeat_at: 2026-12-03 16:45Z
 status: active
-focus: "2026-12-03 15:32Z by date -u: BOUNCED (fold 39, hold released 15:30:23Z). GO given: cc proves Ic29ed93 in one light slot and hands vc the bank; dc fixes its restack script (XS) and waits for vc's word; ic has no step; ac parked. The record push (15 commits, dced3940 to eb1d7c3c, scan clean) was refused by this session's permission check. It waits on hv, and is not retried."
+focus: "2026-12-03 16:45Z by date -u: LANDED on main: I6a03b0f (bank v2) bb82e2f28 and Ic29ed93 (bank v1) 42022552b, on dc's green booking 01M8YB4Y. Next: cc closes both issues; dc builds the pair at the landing, then the reference halves; ic commits CHANGELOG, known-defects and screenshots; then the dry run and READY to hv for v3.6.2. Nothing is pushed. Waiting on hv: the refused record push (optional), and vc's shell, which stands in tmp/wt-dc-batch2, so doing 76's text is not edited yet (it still names I6a03b0f v1). dc keeps that worktree."
 claims: []
 ---
 
