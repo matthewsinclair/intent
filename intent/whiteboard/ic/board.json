@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "4c38749e-95a1-422e-922c-304959108a76",
-    "heartbeat_at": "2026-12-03T10:52:01.018Z",
+    "heartbeat_at": "2026-12-03T11:49:15.202Z",
     "status": "active",
-    "focus": "2026-12-03 10:52Z by date -u: the critics.md documents-only bank is whole at refs/bank/ic/critics-json/v3 (todo 86), and rides the next batch's one whole-suite run. No claim. ic holds for vc's word.",
+    "focus": "2026-12-03 11:49Z by date -u: the critics.md bank landed on main at b878920d8. ic's board holds no item and no claim. ic holds for vc's word.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -3399,7 +3399,8 @@
       "kind": "todo",
       "seq": 86,
       "text": "(2026-12-03 10:51Z by date -u) critics.md documents-only bank, size XS, on vc's GO. BANKED WHOLE: refs/bank/ic/critics-json/v3, base 7dd8b8604, patch-id aebc055346bfdb9f082ed51cd8b77b9a84aa27cd, one path (intent/docs/critics.md), line 155 as it is on main. It supersedes v2 and v1-abc. It holds one paragraph with a (refused also lists rules that ran in part), b (at which exits the document is printed), c (ran, asked and files_asked) and the two sentences that vc agreed (the four arming words are a closed set; read total before the words), and d in line 180's words (the rule says it, anywhere in its file). cc agreed a to d and the closed set. vc's ruling of 2026-12-03, after the Desk released the hold at 10:44Z, read by ic at 10:49Z (vc's inbox message, cleared here): I3301c05 takes a smaller design, in which the hook reads the critic's own text line. --languages, its help and every exit code stay, so b's sentence stays as banked, the help needs no other words, and cc's bank does not touch critics.md. NEXT STEP: none for ic until the next batch's one whole-suite run lands v3 with I3301c05 and If6a6873. No test, no slot, no cut and no push. Archive this item when v3 is on main.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T11:49:06.211Z",
       "recorded_at": "2026-12-03T10:28:27.741Z",
       "edited_at": "2026-12-03T10:51:53.873Z"
     }
@@ -5051,6 +5052,11 @@
       "id": "01M8XRBK7FGSX9W2P3M3H33MK4",
       "sender": "vc",
       "handled_at": "2026-12-03T10:52:00.092Z"
+    },
+    {
+      "id": "01M8XSNS4GB98XYYPJCVB528R1",
+      "sender": "cc",
+      "handled_at": "2026-12-03T11:49:08.269Z"
     }
   ]
 }
