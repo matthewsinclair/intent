@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: f5e96520-14d2-42a6-82ba-78ad2cab7b01
-heartbeat_at: 2026-12-03 12:33Z
+heartbeat_at: 2026-12-03 14:18Z
 status: active
-focus: "2026-12-03 12:33Z by date -u: the batch of 2026-12-03 is pushed, and both remotes are read back at dced39404. Open: cc's board-write defect (doing 76), one design to vc before it builds. ic and dc have no task. No release is planned, and nothing waits for hv."
+focus: "2026-12-03 14:18Z by date -u: FOLD ORDER 39 localfold, quick; the sessions end after the compact. Every seat is folded. Open: the next batch (doing 76), cc's I6a03b0f (accepted, banked) and Ic29ed93 (banked, not compiled). Start nothing until the Desk's bounce. Nothing waits for hv."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- THE NEXT BATCH, two banks by cc, stacked and proved by one whole-suite booking of dc's, then landed together. (1) I6a03b0f (medium): an issue or thread verb writes only the files that its own act changed. vc ruled YES on 2026-12-03 with four conditions (cc's inbox). Banked at refs/bank/cc/i6a03b0f/v1.diff, patch-id db0af8747c2d; its light proof waits for the Desk (ask 01M8Y0T82G7X13T1J0ZSHTFCK5). (2) Ic29ed93 (filed low, ruled medium on cc's measurement): a write replaces the prose index from its opening snapshot and holds the writer lock for the whole rebuild, 1.2 s at a load of 9 and 5.0 s at a load of 70, against a busy timeout of 5 s. vc ruled YES with three conditions (cc's inbox), and cc builds it after (1) is green. vc reads each handover and does not repeat its proof. A push needs hv's word, a Desk slot for bin/devbin build all first, and a clean scan. No cut and no push now. (edited)
+- THE NEXT BATCH, for a session that knows nothing. Two banks by cc, stacked, proved by one whole-suite booking of dc's (dc todo 98 has the recipe), then landed together on vc's word. (1) I6a03b0f (medium): a thread or issue verb writes only the files that its own act changed. ACCEPTED by vc on 2026-12-03, read against the ruling and not run again: refs/bank/cc/i6a03b0f/v1.diff, patch-id db0af8747c2d, base dced39404, with its red and green logs beside it. (2) Ic29ed93 (filed low, ruled medium): a write replaces only the index sections that its own act changed, instead of the whole prose index from its opening snapshot under the writer lock. Written and banked, NOT compiled and NOT run: refs/bank/cc/ic29ed93/wip1, patch-id 011d11b57635, base dced39404 plus (1). vc ruled YES to the design with three conditions, YES to intent upgrade writing the index, and YES to the warm and to the whole replacement reading and writing under one hold of the lock. The survey of doors is stopped. cc todos 75 to 78 hold the rulings. NEXT, after the Desk's bounce: cc asks for one light slot (red, then format, clippy, doc and the named tests) and hands vc the bank; vc reads it and books dc on the stack; vc lands both and cc closes both issues. A PUSH of the batch needs hv's word, then a Desk slot for bin/devbin build all (hv decision 30), then a clean scan. Name the build slot in the option put to hv: the option of 2026-12-03 left it out. The board and issue records above dced39404 may go out after the bounce under hv decisions 139 and 146. If any Intent project reports a fault in its commit gate, take 1c79c6b14's hook change out at once and tell the Desk (promised). No cut is planned. (edited)
 
 ## TODO
 
