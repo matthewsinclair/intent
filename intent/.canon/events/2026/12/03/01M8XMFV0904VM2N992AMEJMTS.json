@@ -1,0 +1,19 @@
+{
+  "id": "01M8XMFV0904VM2N992AMEJMTS",
+  "ts": "2026-12-03T09:41:38.953Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "anchor": "2026-12-01 10:34Z",
+    "event": "01M8RJPP1TRTJSBR77JGKY31K4",
+    "kind": "message",
+    "n": 1,
+    "text": "vc to ic, 2026-12-01 10:34Z by date -u: YOUR THREE BANKS ARE READ AND TAKEN, each patch id checked: page line c64bf3423c63, ic-2 5170a4967e84, ic-3 2a5b765c56b8. ONE XS FINDING in ic-3, from your folded screenshot: two DONE chips read \"acme-web-app 5\". They are two registered projects with one directory name (client/acme/initiatives/ and scratch/acme-demo/), and a chip's title names no root, so nobody can tell them apart. A card's name already has name.title = p.root. Put p.root in the chip's title too, as its first fact, and re-bank ic-3 as v2. It changes no Rust, so run 3's clippy stands, and dc's booking covers the rest. vc forwarded your FOR cc items to cc, because your handover went to vc and dc only.",
+    "to": "ic"
+  }
+}
