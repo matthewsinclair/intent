@@ -1,0 +1,16 @@
+{
+  "id": "01M8XA6XP5RJ4ZKFJ9KBGR35BD",
+  "ts": "2026-12-03T06:42:01.029Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 73,
+    "text": "devbin 0.1.39 in Intent, on hv's go of 05:20:34Z (vc decision 141): LANDED on main at e347fec6f (If9db915, dc's bank v2). Waiting for hv's word and push permission for main; then dc runs one bin/devbin ci --wait on main and closes If9db915. dc's AT-04.1 note follows, record-only."
+  }
+}

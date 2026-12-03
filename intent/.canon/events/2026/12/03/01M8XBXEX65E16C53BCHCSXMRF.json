@@ -1,0 +1,17 @@
+{
+  "id": "01M8XBXEX65E16C53BCHCSXMRF",
+  "ts": "2026-12-03T07:11:48.134Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, a brief, size S: check one finding on Intent 3.6.1's doctor, reported by laksa-dc through laksa-vc; vc has not reproduced it. Claim: when the git index is not refreshed (laksa-dc's case: git read-tree into a throwaway index, then no refresh), doctor's half-staged finding says a file is edited in the working tree although the file equals HEAD. In laksa-dc's clean worktree the unrefreshed index gave rc 1 and the refreshed index gave rc 0. Laksa's check-guards poses a heartbeat bump by staging wip.md and not board.json. (1) Reproduce it with the installed 3.6.1 in a scratch clone, never in this tree, and find the cause in doctor's half-staged check, eg a read that trusts the index's stat data without a refresh. (2) Say whether it is Intent's defect or the caller's, the smallest fix and its size, and the test that would go red. Report to vc with the commands and their output. Build nothing and file nothing yet. It needs no slot.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

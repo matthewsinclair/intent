@@ -1,0 +1,15 @@
+{
+  "id": "01M8XB4PQ9CWSV3C4SYS0VWMMC",
+  "ts": "2026-12-03T06:58:17.056Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-03, first-hand in vc's window, by AskUserQuestion; the options' wording vc's, the choice hv's) hv PUSHES INTENT'S MAIN. hv chose \"I push it (Recommended)\": hv types the push of e347fec6f to local and upstream in vc's window. It carries devbin 0.1.39 (5c93f5ae8), the CI change (issue If9db915, e347fec6f) and the board commits below it. vc's push is refused by the session's permission check, so the push is hv's hand."
+  }
+}

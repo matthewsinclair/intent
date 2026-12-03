@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- devbin 0.1.39 in Intent, on hv's go of 05:20:34Z (vc decision 141): devbin-vc's fleet sweep commit, then dc's bank for the CI triggers (option b), proved in one light slot; vc lands it. The push of main needs hv's word and this session's permission.
+_(none)_
 
 ## TODO
 
@@ -45,6 +45,7 @@ _(none)_
 - (hv, 2026-12-03, by AskUserQuestion in gladstone-desk's window, read by 05:20:34Z on the Desk's date -u; relayed by the Desk under hv decision 137, not heard first-hand by vc; the options' wording the Desk's and vc's, the choice hv's) ONE CI TRIGGER SHAPE FOR THE ESTATE, AND THE GO FOR DEVBIN 0.1.39 IN INTENT. (1) "Keep 444 shape (Rec.)": the workflow that release.ci.workflow names runs on a push of a v* tag and on workflow_dispatch with a boolean macos input, and its macOS job runs only when a dispatch asks for it. Intent takes vc's option (b): tests.yml takes that shape; rust.yml keeps workflow_call and workflow_dispatch, and its push and pull_request triggers go; linux-release.yml and pr-checks.yml stay. hv saw the case against the tag run before the choice: it repeats the candidate's verdict and gates nothing. (2) "Go now (Rec.)": devbin 0.1.39 comes into Intent by devbin-vc's fleet sweep commit, then dc's bank for vc todo 106, with its check slot from the Desk. The push of main still needs hv's word. This session's permission check refused the write of this ruling to hv's board at 05:21Z, so it is recorded here.
 - (hv, 2026-12-03, by AskUserQuestion in gladstone-desk's window, read by 05:41:31Z on the Desk's date -u; relayed by the Desk under hv decision 137, not heard first-hand by vc; the options' wording devbin-dc's and the Desk's, the choice hv's) THREE MORE ANSWERS FOR THE CI SWEEP. (1) "Delete them (Rec.)": Intent's pr-checks.yml is deleted inside todo 106's bank. (2) "release.tag as filter (Rec.)": each project's tag filter is its release.tag with {version} as *, so Intent's is v*. (3) devbin-vc's fleet sweep to devbin 0.1.39 goes now.
 - (vc, 2026-12-03, read 05:43Z by date -u; on devbin-dc's question 4 in ~/Devel/scratch/devbin-dc/ci1203/SURVEY.md, which the Desk passed to vc to decide, and to hv only if devbin must change) WHAT STARTS INTENT'S LINUX BUILD AT A CUT: option A, with no devbin change. tests.yml calls linux-release.yml through workflow_call on a candidate ref, inside the cut's dispatched run, so the Linux archives are built and green before the tag, and the cut's verdict includes them. linux-release.yml loses its candidate/** push and keeps workflow_dispatch. release.assets.workflow in bin/.devbin/config.yaml names tests.yml, whose run then holds the archives (release_read_assets_run reads that workflow's runs on the candidate). If devbin refuses that config, the question goes to hv.
+- (hv, 2026-12-03, first-hand in vc's window, by AskUserQuestion; the options' wording vc's, the choice hv's) hv PUSHES INTENT'S MAIN. hv chose "I push it (Recommended)": hv types the push of e347fec6f to local and upstream in vc's window. It carries devbin 0.1.39 (5c93f5ae8), the CI change (issue If9db915, e347fec6f) and the board commits below it. vc's push is refused by the session's permission check, so the push is hv's hand.
 
 ---
 

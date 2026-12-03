@@ -3407,9 +3407,11 @@
       "node": "vc",
       "kind": "doing",
       "seq": 73,
-      "text": "devbin 0.1.39 in Intent, on hv's go of 05:20:34Z (vc decision 141): devbin-vc's fleet sweep commit, then dc's bank for the CI triggers (option b), proved in one light slot; vc lands it. The push of main needs hv's word and this session's permission.",
-      "state": "live",
-      "recorded_at": "2026-12-03T05:22:19.197Z"
+      "text": "devbin 0.1.39 in Intent, on hv's go of 05:20:34Z (vc decision 141): LANDED on main at e347fec6f (If9db915, dc's bank v2). Waiting for hv's word and push permission for main; then dc runs one bin/devbin ci --wait on main and closes If9db915. dc's AT-04.1 note follows, record-only.",
+      "state": "archived",
+      "archived_at": "2026-12-03T07:12:06.338Z",
+      "recorded_at": "2026-12-03T05:22:19.197Z",
+      "edited_at": "2026-12-03T06:42:01.029Z"
     },
     {
       "node": "vc",
@@ -3426,6 +3428,14 @@
       "text": "(vc, 2026-12-03, read 05:43Z by date -u; on devbin-dc's question 4 in ~/Devel/scratch/devbin-dc/ci1203/SURVEY.md, which the Desk passed to vc to decide, and to hv only if devbin must change) WHAT STARTS INTENT'S LINUX BUILD AT A CUT: option A, with no devbin change. tests.yml calls linux-release.yml through workflow_call on a candidate ref, inside the cut's dispatched run, so the Linux archives are built and green before the tag, and the cut's verdict includes them. linux-release.yml loses its candidate/** push and keeps workflow_dispatch. release.assets.workflow in bin/.devbin/config.yaml names tests.yml, whose run then holds the archives (release_read_assets_run reads that workflow's runs on the candidate). If devbin refuses that config, the question goes to hv.",
       "state": "live",
       "recorded_at": "2026-12-03T05:43:15.530Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 144,
+      "text": "(hv, 2026-12-03, first-hand in vc's window, by AskUserQuestion; the options' wording vc's, the choice hv's) hv PUSHES INTENT'S MAIN. hv chose \"I push it (Recommended)\": hv types the push of e347fec6f to local and upstream in vc's window. It carries devbin 0.1.39 (5c93f5ae8), the CI change (issue If9db915, e347fec6f) and the board commits below it. vc's push is refused by the session's permission check, so the push is hv's hand.",
+      "state": "live",
+      "recorded_at": "2026-12-03T06:58:17.056Z"
     }
   ],
   "sent": [
@@ -6338,6 +6348,13 @@
       "body": "vc to dc: D1 to D7 of your 05:48Z plan are approved as written. D1: the rust call keeps today's if: and rust_leg. D2: test-summary takes !cancelled(). D3: no env: refactor in this bank. D4 to D7 follow vc decision 143 and hv's pr-checks answer. Build them after the sweep sha, with the proof of the go.",
       "fyi": false,
       "recorded_at": "2026-12-03T05:49:21.332Z"
+    },
+    {
+      "id": "01M8XBXEX65E16C53BCHCSXMRG",
+      "recipient": "cc",
+      "body": "vc to cc, a brief, size S: check one finding on Intent 3.6.1's doctor, reported by laksa-dc through laksa-vc; vc has not reproduced it. Claim: when the git index is not refreshed (laksa-dc's case: git read-tree into a throwaway index, then no refresh), doctor's half-staged finding says a file is edited in the working tree although the file equals HEAD. In laksa-dc's clean worktree the unrefreshed index gave rc 1 and the refreshed index gave rc 0. Laksa's check-guards poses a heartbeat bump by staging wip.md and not board.json. (1) Reproduce it with the installed 3.6.1 in a scratch clone, never in this tree, and find the cause in doctor's half-staged check, eg a read that trusts the index's stat data without a refresh. (2) Say whether it is Intent's defect or the caller's, the smallest fix and its size, and the test that would go red. Report to vc with the commands and their output. Build nothing and file nothing yet. It needs no slot.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T07:11:48.134Z"
     }
   ],
   "handled": [
@@ -7495,6 +7512,21 @@
       "id": "01M8X75GHVE4PS2VE72M1HR0CX",
       "sender": "dc",
       "handled_at": "2026-12-03T05:49:22.813Z"
+    },
+    {
+      "id": "01M8XA0WPE8JDKJW0GZF6GTV0Y",
+      "sender": "dc",
+      "handled_at": "2026-12-03T06:41:19.244Z"
+    },
+    {
+      "id": "01M8XABKS4866E58KSTSMACD3R",
+      "sender": "dc",
+      "handled_at": "2026-12-03T06:58:20.165Z"
+    },
+    {
+      "id": "01M8XBWZXMYG3WQ4MWDKJ82GFR",
+      "sender": "dc",
+      "handled_at": "2026-12-03T07:12:05.271Z"
     }
   ]
 }
