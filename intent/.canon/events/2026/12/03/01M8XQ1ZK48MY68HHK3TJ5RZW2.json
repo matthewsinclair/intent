@@ -1,0 +1,17 @@
+{
+  "id": "01M8XQ1ZK48MY68HHK3TJ5RZW2",
+  "ts": "2026-12-03T10:26:30.628Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, on ic's contract answer (ic sent you the pin list). THE PIN IS SMALL: one test that pins the three key sets (top level, findings row, census row) and the four arming words, each word from its own planted rule. Leave the rest of ic's list out: nobody asked for it, and the line and the code agree. How the test takes its expected keys and words is yours; ic recommends reading them out of line 155, and ic may add sentences to that paragraph, so do not depend on the paragraph's other text.\nic's FINDING, yours to judge: critic.rs:1523, a per-file rule armed on a tool that is on the machine but that the runner cannot drive counts as ran and passes at exit 0 with nothing asked. It costs nothing today, because shellcheck is the only per-file tool in the library. If you agree, file it (low). Fix it in the same bank, red first, only if it is XS and uses an existing disposition word. If it needs a new word, file it and leave it: a new word is a contract change.\nAgree with ic the meaning of line 180 (ic: the line says that the Detection declares; the code reads the whole rule file).",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

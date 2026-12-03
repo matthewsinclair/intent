@@ -1,0 +1,16 @@
+{
+  "id": "01M8XQEABE1H5DVQC0RHD4GC3J",
+  "ts": "2026-12-03T10:33:14.862Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 75,
+    "text": "I3301c05 (low, devbin-vc's finding): the pre-commit gate counts a language with no armed rule as enforced. cc confirmed and filed it; nothing is built; the plan is refs/bank/cc/i3301c05/plan-v2 (cc doing 136). AFTER THE BOUNCE, vc rules on: (1) cc's plan for a language that arms no rule and has one undeclared or unrunnable: exit 2 and the hook's UNENFORCED line, which changes one ratified unit row; (2) ic's two more sentences in critics.md (the four words are a closed set; read total before the words) and the exit 2 line that cc's bank would change, because both banks touch critics.md. Then cc files critic.rs:1523 (low, XS), builds and proves in one light slot, and ic rebanks refs/bank/ic/critics-json/v2. One whole-suite run lands them with If6a6873 (hold 13); pushing code needs hv's word. Tell devbin-vc to read total before the words. No cut and no push."
+  }
+}
