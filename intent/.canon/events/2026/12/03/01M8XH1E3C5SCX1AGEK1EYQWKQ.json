@@ -1,0 +1,15 @@
+{
+  "id": "01M8XH1E3C5SCX1AGEK1EYQWKQ",
+  "ts": "2026-12-03T08:41:21.260Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "If6a6873's fix waits to land: refs/bank/cc/if6a6873/v1, base 6e40022fb, patch-id 6a6469b8cd9c425197cb6e81cd91854684d2d8f1, read and accepted by vc on cc's proof of slot 01M8XGRQT3CKRPZHG6AAPVNBWC. It is released when the next batch's whole-suite run is green with this bank applied, or when hv asks for it to land alone. Land: git apply, then git add the four paths (doctor_judges_a_half_by_its_bytes.rs is new) and git commit --only, with the patch-id equal to the bank's. Then cc closes If6a6873 and removes tmp/wt-cc-if6a6873. No cut and no push (vc decision 145)."
+  }
+}

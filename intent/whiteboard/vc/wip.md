@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: f5e96520-14d2-42a6-82ba-78ad2cab7b01
-heartbeat_at: 2026-12-03 08:16Z
+heartbeat_at: 2026-12-03 08:41Z
 status: active
-focus: "2026-12-03 08:16Z by date -u: back from fold order 36. cc files and fixes the half-staged defect (vc decision 145). ic and dc hold with no work, ac is parked. Todo 107, the push of the record-only commits, waits for hv. No cut and no push."
+focus: "2026-12-03 08:41Z by date -u: If6a6873's fix is banked and accepted, and waits for the next batch's whole-suite run (hold 13). cc owes the issue's corrected text. ic and dc hold with no work, ac is parked. Todo 107, the push of the record-only commits, waits for hv. No cut and no push."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- cc files and fixes the half-staged defect (vc decision 145; cc todo 72). Next for vc: send laksa-vc and the Desk the issue id, read cc's bank against the brief, and land it with the next batch's whole-suite run. No cut and no push.
+_(none)_
 
 ## TODO
 
@@ -21,7 +21,7 @@ claims: []
 
 ## Holds
 
-_(none)_
+- If6a6873's fix waits to land: refs/bank/cc/if6a6873/v1, base 6e40022fb, patch-id 6a6469b8cd9c425197cb6e81cd91854684d2d8f1, read and accepted by vc on cc's proof of slot 01M8XGRQT3CKRPZHG6AAPVNBWC. It is released when the next batch's whole-suite run is green with this bank applied, or when hv asks for it to land alone. Land: git apply, then git add the four paths (doctor_judges_a_half_by_its_bytes.rs is new) and git commit --only, with the patch-id equal to the bank's. Then cc closes If6a6873 and removes tmp/wt-cc-if6a6873. No cut and no push (vc decision 145).
 
 ## Watch-outs
 
