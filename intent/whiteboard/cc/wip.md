@@ -3,17 +3,17 @@ node: cc
 name: Control Claude
 role: control
 session_id: c44d9c2a-1434-40d3-adb1-9beedd62f801
-heartbeat_at: 2026-12-03 10:30Z
+heartbeat_at: 2026-12-03 10:54Z
 status: active
-focus: "2026-12-03 10:30Z by date -u: folded for order 37. I3301c05 (the gate's enforced count) is confirmed and filed, 650de58f5; its design is banked at refs/bank/cc/i3301c05/plan-v2, not proved, and cc's doing item carries the next step. If6a6873 waits for its landing (cc hold). No run, no slot, no cut, no push."
-claims: [ISSUE:If6a6873b03c67f72, ISSUE:I3301c0580d16de16]
+focus: "2026-12-03 10:54Z by date -u: building I3301c05 on vc's GO of 10:49Z (the hook reads the critic's own armed count), with Ib2cecb7 and the contract pin, in tmp/wt-cc-i3301c05. If6a6873 waits for its landing (cc hold). No cut, no push."
+claims: [ISSUE:If6a6873b03c67f72, ISSUE:I3301c0580d16de16, ISSUE:Ib2cecb72e103066d]
 ---
 
 # Control Claude (cc)
 
 ## DOING
 
-- I3301c05 (vc's brief of 2026-12-03 10:18Z, changed 10:22Z and 10:26Z, all three live in cc's inbox; vc's line on declared rules came live and is quoted in the bank): the pre-commit gate counts a language as enforced when no rule of it can be asked. CONFIRMED at 3.6.1. FILED, severity low, commit 650de58f5. THE DESIGN, its readers, tests, contract answers and limits: git cat-file -p refs/bank/cc/i3301c05/plan-v2, NOT PROVED. No worktree and no edit of the tree yet. In short: intent critic --languages leaves out a language whose pack has a rule and whose every rule is declared, so the gate names it as on demand and the hook does not change. ONE QUESTION FOR vc: what the gate prints where a language arms no rule and has one that is undeclared or unrunnable; cc's plan is exit 2, so the gate prints UNENFORCED and the rules. NEXT, after the bounce: (1) send vc the plan and take the word on that question; (2) file ic's finding at critic.rs:1523, low, and fix it in the same bank with not-run:out-of-context if XS; (3) a private worktree at main, tests first, then code and docs; (4) one light slot, then bank with base and patch-id beside refs/bank/cc/if6a6873/v1, no overlap (not intent-cli/tests/suite.rs); (5) tell vc what devbin's check critic does with the new list. The contract pin is one test: three key sets and the four arming words. No cut, no push.
+- I3301c05 (the pre-commit gate counts a language as enforced when no rule of it can be asked), on vc's GO of 2026-12-03 10:49Z with a smaller design than refs/bank/cc/i3301c05/plan-v2. THE DESIGN: intent critic --languages and its readers stay. At exit 0 the shipped hook reads the critic's own line, and where it says 0 armed in total the language is not in CHECKED and the summary line names it apart: no rule armed, so not checked. The critic's exit codes and the ratified rows stay, and so does the hook's no-rule-was-asked line (ic: critics.md 167). ALSO IN THE BANK: one test that pins critics.md line 155 (three key sets, four arming words, read by the line's own markers), and Ib2cecb7 (critic.rs:1523, filed 2026-12-03), XS, with not-run:out-of-context, red first. vc's four messages of today stay live in cc's inbox until the bank is handed over. STEPS LEFT: (1) private worktree tmp/wt-cc-i3301c05, tests first; (2) the hook, critic.rs, one docs sentence (not in critics.md); (3) drive the changed hook with brew's 3.6.1 in scratch projects: lua alone, rust and lua, the last armed rule disabled; (4) one light slot from the Desk: fmt, clippy, doc, the new tests, and by name pre_commit_hook.bats, critic_surface and critic's unit tests; (5) bank at refs/bank/cc/i3301c05/v1 with base and patch-id, no overlap with refs/bank/cc/if6a6873/v1, and hand it to vc. A LIMIT to tell vc: where a project disables rust's one grep rule, the line says 3 armed (clippy, out of context), and the gate still counts rust as enforced; no project on rhadamanth does. No cut, no push. (edited)
 
 ## TODO
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M8XRM23RHQWF8MTKN7G145X5",
+  "ts": "2026-12-03T10:53:51.622Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ib2cecb72e103066d"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "A rule armed on a tool that the critic does not drive is counted as asked"
+  }
+}
