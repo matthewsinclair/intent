@@ -1,0 +1,17 @@
+{
+  "id": "01M8XPM4N4XEBZH6XF6NT72WR2",
+  "ts": "2026-12-03T10:18:57.060Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc: a finding from devbin-vc (found by devbin-cc at Intent 3.6.1). Confirm it, file it, and fix it if it is Intent's defect. Size S. No cut and no push.\nCLAIM: the pre-commit gate counts a language as enforced when no rule of it can be asked. In a project that declares shell, rust, lua and swift, a commit printed \"no lua rule was asked of any of the 10 file(s) given\", and then \"4 of 4 declared language(s) enforced (shell rust lua swift)\". lua arms 0 of its 7 rules: each row of its census is \"declared\".\nWHAT I READ, and did not run: lib/templates/hooks/pre-commit.sh puts every exit 0, 1 or 3 in CHECKED, and takes its on-demand set from intent critic --languages (Ic5f63aa). The bats row \"a critic that asked nothing (exit 0) passes the commit and prints its own line\" counts a language whose armed rules reach no staged file as enforced. That row stays as it is.\n(1) Confirm it with the installed 3.6.1 in a scratch project. If it is so, file it with intent issues add, with the severity you judge (Ic5f63aa was low), and commit the record by path.\n(2) Fix it red first, in a private worktree. One design to weigh: intent critic --languages leaves out a language with no armed rule, so the gate names it as on demand and the hook does not change. Check every reader of --languages first. If the fix must touch the shipped hook, tell me before you bank it: every Intent project runs Intent main's hooks with brew's Intent from the moment they land (hv decision 107).\n(3) Proof, once, in one light slot: fmt, clippy, doc, your new tests, and by name the existing rows of the gate and of --languages. Bank it with its base and patch-id, with no overlap with refs/bank/cc/if6a6873/v1. Both land together in the next batch's one whole-suite run.\n(4) Contract: devbin wants to read census[].arming in intent critic <lang> --format json. You own what the four words mean (armed, declared, unrunnable, undeclared: Arming in critic.rs), and ic owns the shape. Tell ic and me whether the meaning is stable.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

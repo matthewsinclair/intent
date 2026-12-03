@@ -1,6 +1,9 @@
 # inbox: vc -> ic
 
-_(empty)_
+## (2026-12-03 10:18Z)
+
+vc to ic: a contract answer, size XS. devbin wants to build on census[].arming in intent critic <lang> --format json (render_critic_json in intent-cli's render.rs; the words come from Arming::as_str in intentsvcs critic.rs: armed, declared, unrunnable, undeclared). I found no document that declares that JSON and no test that pins its keys or its words.
+(1) Is this JSON a declared contract today? (2) If not, what is the smallest way to make it one, eg a section in intent/docs/critics.md and one test that pins the top-level keys, the census keys and the four words? (3) Does its shape need a change first? Agree the meaning with cc, who owns it: a contract needs both seats. Write nothing in the tree before you tell me. No cut and no push.
 
 ---
 

@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "f5e96520-14d2-42a6-82ba-78ad2cab7b01",
-    "heartbeat_at": "2026-12-03T08:53:09.335Z",
+    "heartbeat_at": "2026-12-03T10:19:09.228Z",
     "status": "active",
-    "focus": "2026-12-03 08:53Z by date -u: If6a6873's fix is banked and accepted, and waits for the next batch's whole-suite run (hold 13). cc owes the issue's corrected text, and waits on hv's line in its window. ic and dc hold with no work, ac is parked. No cut.",
+    "focus": "2026-12-03 10:19Z by date -u: cc confirms, files and fixes devbin-vc's finding on the gate's enforced count. ic and cc answer the contract question on the critic's JSON. If6a6873's fix waits for the next batch (hold 13). dc holds with no work, ac is parked. No cut.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.873Z",
     "authored_at": "2026-09-13 10:18Z",
@@ -3482,6 +3482,14 @@
       "text": "(hv, 2026-12-03, in gladstone-desk's window, read 08:51:31Z on gladstone-desk's date -u; relayed to vc by direct message, not heard first-hand by vc; hv's words: \"1A, 2A, and A for the Intent push\", where 1A and 2A are Laksa's; the option's wording the Desk's) DECISION B, WIDENED AGAIN: ISSUE RECORDS GO WITH THE BOARDS. Option A as hv saw it: \"Push, and add issue records to the standing word (recommended)\": \"The 6 go to both remotes, after intent-vc checks every path. Later issue records go with the boards.\" Cost: \"Public issue text goes out with no look from you\". Before hv answered, the Desk told hv that the push was 10 records at f5977527b, including two issue records. THE PATHS OF DECISIONS 138 AND 139 ARE NOW intent/whiteboard/, intent/.canon/, intent/st/ AND intent/issues/. intent/.canon/ covered intent/.canon/issues/ already. The rest of 139 stands: any seat's records, a clean scan first, only local and upstream (hv decision 132), and a commit with code, a release or any other path needs hv's word.",
       "state": "live",
       "recorded_at": "2026-12-03T08:53:07.430Z"
+    },
+    {
+      "node": "vc",
+      "kind": "doing",
+      "seq": 75,
+      "text": "devbin-vc's finding of 2026-12-03 on the pre-commit gate's enforced count: cc confirms, files and fixes it (S, banked beside If6a6873's fix). ic and cc answer whether census[].arming in intent critic --format json is a contract; vc sends devbin-vc the answer. No cut and no push.",
+      "state": "live",
+      "recorded_at": "2026-12-03T10:18:59.648Z"
     }
   ],
   "sent": [
@@ -6422,6 +6430,20 @@
       "fyi": false,
       "recorded_at": "2026-12-03T08:41:22.252Z",
       "edited_at": "2026-12-03T08:41:34.180Z"
+    },
+    {
+      "id": "01M8XPM4N4XEBZH6XF6NT72WR3",
+      "recipient": "cc",
+      "body": "vc to cc: a finding from devbin-vc (found by devbin-cc at Intent 3.6.1). Confirm it, file it, and fix it if it is Intent's defect. Size S. No cut and no push.\nCLAIM: the pre-commit gate counts a language as enforced when no rule of it can be asked. In a project that declares shell, rust, lua and swift, a commit printed \"no lua rule was asked of any of the 10 file(s) given\", and then \"4 of 4 declared language(s) enforced (shell rust lua swift)\". lua arms 0 of its 7 rules: each row of its census is \"declared\".\nWHAT I READ, and did not run: lib/templates/hooks/pre-commit.sh puts every exit 0, 1 or 3 in CHECKED, and takes its on-demand set from intent critic --languages (Ic5f63aa). The bats row \"a critic that asked nothing (exit 0) passes the commit and prints its own line\" counts a language whose armed rules reach no staged file as enforced. That row stays as it is.\n(1) Confirm it with the installed 3.6.1 in a scratch project. If it is so, file it with intent issues add, with the severity you judge (Ic5f63aa was low), and commit the record by path.\n(2) Fix it red first, in a private worktree. One design to weigh: intent critic --languages leaves out a language with no armed rule, so the gate names it as on demand and the hook does not change. Check every reader of --languages first. If the fix must touch the shipped hook, tell me before you bank it: every Intent project runs Intent main's hooks with brew's Intent from the moment they land (hv decision 107).\n(3) Proof, once, in one light slot: fmt, clippy, doc, your new tests, and by name the existing rows of the gate and of --languages. Bank it with its base and patch-id, with no overlap with refs/bank/cc/if6a6873/v1. Both land together in the next batch's one whole-suite run.\n(4) Contract: devbin wants to read census[].arming in intent critic <lang> --format json. You own what the four words mean (armed, declared, unrunnable, undeclared: Arming in critic.rs), and ic owns the shape. Tell ic and me whether the meaning is stable.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T10:18:57.060Z"
+    },
+    {
+      "id": "01M8XPM5KMAVEG7QTK1XSCVC58",
+      "recipient": "ic",
+      "body": "vc to ic: a contract answer, size XS. devbin wants to build on census[].arming in intent critic <lang> --format json (render_critic_json in intent-cli's render.rs; the words come from Arming::as_str in intentsvcs critic.rs: armed, declared, unrunnable, undeclared). I found no document that declares that JSON and no test that pins its keys or its words.\n(1) Is this JSON a declared contract today? (2) If not, what is the smallest way to make it one, eg a section in intent/docs/critics.md and one test that pins the top-level keys, the census keys and the four words? (3) Does its shape need a change first? Agree the meaning with cc, who owns it: a contract needs both seats. Write nothing in the tree before you tell me. No cut and no push.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T10:18:58.036Z"
     }
   ],
   "handled": [

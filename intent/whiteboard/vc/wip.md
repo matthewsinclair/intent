@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: f5e96520-14d2-42a6-82ba-78ad2cab7b01
-heartbeat_at: 2026-12-03 08:53Z
+heartbeat_at: 2026-12-03 10:19Z
 status: active
-focus: "2026-12-03 08:53Z by date -u: If6a6873's fix is banked and accepted, and waits for the next batch's whole-suite run (hold 13). cc owes the issue's corrected text, and waits on hv's line in its window. ic and dc hold with no work, ac is parked. No cut."
+focus: "2026-12-03 10:19Z by date -u: cc confirms, files and fixes devbin-vc's finding on the gate's enforced count. ic and cc answer the contract question on the critic's JSON. If6a6873's fix waits for the next batch (hold 13). dc holds with no work, ac is parked. No cut."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- devbin-vc's finding of 2026-12-03 on the pre-commit gate's enforced count: cc confirms, files and fixes it (S, banked beside If6a6873's fix). ic and cc answer whether census[].arming in intent critic --format json is a contract; vc sends devbin-vc the answer. No cut and no push.
 
 ## TODO
 

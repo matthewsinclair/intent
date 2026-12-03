@@ -1,0 +1,15 @@
+{
+  "id": "01M8XPM6M6PDEYWBR3EZ11AW8V",
+  "ts": "2026-12-03T10:18:59.648Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "devbin-vc's finding of 2026-12-03 on the pre-commit gate's enforced count: cc confirms, files and fixes it (S, banked beside If6a6873's fix). ic and cc answer whether census[].arming in intent critic --format json is a contract; vc sends devbin-vc the answer. No cut and no push."
+  }
+}
