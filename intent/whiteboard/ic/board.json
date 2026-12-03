@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "4c38749e-95a1-422e-922c-304959108a76",
-    "heartbeat_at": "2026-12-03T07:18:08.231Z",
+    "heartbeat_at": "2026-12-03T10:31:51.947Z",
     "status": "active",
-    "focus": "2026-12-03 07:18Z by date -u: FOLDED for fold order 36. No open work. Start nothing until the Desk's bounce.",
+    "focus": "2026-12-03 10:31Z by date -u: FOLDED for fold order 37. One todo, 86: the critics.md documents-only bank is whole at refs/bank/ic/critics-json/v2. No claim. Start nothing until the Desk's bounce.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -3393,6 +3393,15 @@
       "state": "archived",
       "archived_at": "2026-12-01T16:52:14.436Z",
       "recorded_at": "2026-12-01T16:26:36.620Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 86,
+      "text": "(2026-12-03 10:31Z by date -u, fold order 37) critics.md documents-only bank, size XS, on vc's GO: points a to d, line 155 kept as it is, no test and no slot, and it rides the next batch's whole-suite run. No cut and no push. BANKED WHOLE: refs/bank/ic/critics-json/v2, base 9c548738c, patch-id 1c4339bfddb58ec288d46a65ab79da3f7f144d48, one path (intent/docs/critics.md). It supersedes v1-abc. It holds one paragraph with a (refused also lists rules that ran in part), b (at which exits the document is printed) and c (ran, asked and files_asked), and d in line 180's words (the rule says it, anywhere in its file). cc agreed a to d, and that the four arming words are a closed set (cc's inbox message to ic of 2026-12-03, cleared here). OPEN, after the bounce: (1) vc's word on two more sentences that cc proposes: the four words are a closed set, and a reader reads total before the words, because an empty census makes 'each row is declared' true of nothing. (2) If vc agrees cc's plan for I3301c05, one more exit 2 prints the document, and b's sentence changes with cc's bank. The two banks share critics.md and land in the order they bank. (3) Tell cc if the help of --languages needs other words: it is to leave out a language whose every rule is declared. cc files the critic.rs:1523 defect and fixes it in its bank.",
+      "state": "live",
+      "recorded_at": "2026-12-03T10:28:27.741Z",
+      "edited_at": "2026-12-03T10:31:48.989Z"
     }
   ],
   "sent": [
@@ -5022,6 +5031,21 @@
       "id": "01M8RQAN3H8QXX1B1JVE4TW56Z",
       "sender": "vc",
       "handled_at": "2026-12-01T11:55:47.550Z"
+    },
+    {
+      "id": "01M8XPM5KMAVEG7QTK1XSCVC58",
+      "sender": "vc",
+      "handled_at": "2026-12-03T10:28:39.791Z"
+    },
+    {
+      "id": "01M8XQ211JSXX9GQMWRVH792J0",
+      "sender": "vc",
+      "handled_at": "2026-12-03T10:28:39.791Z"
+    },
+    {
+      "id": "01M8XQ8Z75VHBAWK7WBM5MHQ20",
+      "sender": "cc",
+      "handled_at": "2026-12-03T10:31:50.635Z"
     }
   ]
 }

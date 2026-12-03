@@ -1,0 +1,15 @@
+{
+  "id": "01M8XQ5HYX374QR4DP0Y3AA8J4",
+  "ts": "2026-12-03T10:28:27.741Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "(2026-12-03 10:31Z by date -u, fold order 37) critics.md documents-only bank, size XS, on vc's GO: points a to d, line 155 kept as it is, no test and no slot, and it rides the next batch's whole-suite run. No cut and no push. BANKED WHOLE: refs/bank/ic/critics-json/v2, base 9c548738c, patch-id 1c4339bfddb58ec288d46a65ab79da3f7f144d48, one path (intent/docs/critics.md). It supersedes v1-abc. It holds one paragraph with a (refused also lists rules that ran in part), b (at which exits the document is printed) and c (ran, asked and files_asked), and d in line 180's words (the rule says it, anywhere in its file). cc agreed a to d, and that the four arming words are a closed set (cc's inbox message to ic of 2026-12-03, cleared here). OPEN, after the bounce: (1) vc's word on two more sentences that cc proposes: the four words are a closed set, and a reader reads total before the words, because an empty census makes 'each row is declared' true of nothing. (2) If vc agrees cc's plan for I3301c05, one more exit 2 prints the document, and b's sentence changes with cc's bank. The two banks share critics.md and land in the order they bank. (3) Tell cc if the help of --languages needs other words: it is to leave out a language whose every rule is declared. cc files the critic.rs:1523 defect and fixes it in its bank."
+  }
+}
