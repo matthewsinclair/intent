@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 4c38749e-95a1-422e-922c-304959108a76
-heartbeat_at: 2026-12-03 10:31Z
+heartbeat_at: 2026-12-03 10:52Z
 status: active
-focus: "2026-12-03 10:31Z by date -u: FOLDED for fold order 37. One todo, 86: the critics.md documents-only bank is whole at refs/bank/ic/critics-json/v2. No claim. Start nothing until the Desk's bounce."
+focus: "2026-12-03 10:52Z by date -u: the critics.md documents-only bank is whole at refs/bank/ic/critics-json/v3 (todo 86), and rides the next batch's one whole-suite run. No claim. ic holds for vc's word."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- (2026-12-03 10:31Z by date -u, fold order 37) critics.md documents-only bank, size XS, on vc's GO: points a to d, line 155 kept as it is, no test and no slot, and it rides the next batch's whole-suite run. No cut and no push. BANKED WHOLE: refs/bank/ic/critics-json/v2, base 9c548738c, patch-id 1c4339bfddb58ec288d46a65ab79da3f7f144d48, one path (intent/docs/critics.md). It supersedes v1-abc. It holds one paragraph with a (refused also lists rules that ran in part), b (at which exits the document is printed) and c (ran, asked and files_asked), and d in line 180's words (the rule says it, anywhere in its file). cc agreed a to d, and that the four arming words are a closed set (cc's inbox message to ic of 2026-12-03, cleared here). OPEN, after the bounce: (1) vc's word on two more sentences that cc proposes: the four words are a closed set, and a reader reads total before the words, because an empty census makes 'each row is declared' true of nothing. (2) If vc agrees cc's plan for I3301c05, one more exit 2 prints the document, and b's sentence changes with cc's bank. The two banks share critics.md and land in the order they bank. (3) Tell cc if the help of --languages needs other words: it is to leave out a language whose every rule is declared. cc files the critic.rs:1523 defect and fixes it in its bank. (edited)
+- (2026-12-03 10:51Z by date -u) critics.md documents-only bank, size XS, on vc's GO. BANKED WHOLE: refs/bank/ic/critics-json/v3, base 7dd8b8604, patch-id aebc055346bfdb9f082ed51cd8b77b9a84aa27cd, one path (intent/docs/critics.md), line 155 as it is on main. It supersedes v2 and v1-abc. It holds one paragraph with a (refused also lists rules that ran in part), b (at which exits the document is printed), c (ran, asked and files_asked) and the two sentences that vc agreed (the four arming words are a closed set; read total before the words), and d in line 180's words (the rule says it, anywhere in its file). cc agreed a to d and the closed set. vc's ruling of 2026-12-03, after the Desk released the hold at 10:44Z, read by ic at 10:49Z (vc's inbox message, cleared here): I3301c05 takes a smaller design, in which the hook reads the critic's own text line. --languages, its help and every exit code stay, so b's sentence stays as banked, the help needs no other words, and cc's bank does not touch critics.md. NEXT STEP: none for ic until the next batch's one whole-suite run lands v3 with I3301c05 and If6a6873. No test, no slot, no cut and no push. Archive this item when v3 is on main. (edited)
 
 ## Holds
 

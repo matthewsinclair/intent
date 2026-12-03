@@ -1,0 +1,16 @@
+{
+  "id": "01M8XRGF4HCNWD84SKTE3K4DAK",
+  "ts": "2026-12-03T10:51:53.873Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 86,
+    "text": "(2026-12-03 10:51Z by date -u) critics.md documents-only bank, size XS, on vc's GO. BANKED WHOLE: refs/bank/ic/critics-json/v3, base 7dd8b8604, patch-id aebc055346bfdb9f082ed51cd8b77b9a84aa27cd, one path (intent/docs/critics.md), line 155 as it is on main. It supersedes v2 and v1-abc. It holds one paragraph with a (refused also lists rules that ran in part), b (at which exits the document is printed), c (ran, asked and files_asked) and the two sentences that vc agreed (the four arming words are a closed set; read total before the words), and d in line 180's words (the rule says it, anywhere in its file). cc agreed a to d and the closed set. vc's ruling of 2026-12-03, after the Desk released the hold at 10:44Z, read by ic at 10:49Z (vc's inbox message, cleared here): I3301c05 takes a smaller design, in which the hook reads the critic's own text line. --languages, its help and every exit code stay, so b's sentence stays as banked, the help needs no other words, and cc's bank does not touch critics.md. NEXT STEP: none for ic until the next batch's one whole-suite run lands v3 with I3301c05 and If6a6873. No test, no slot, no cut and no push. Archive this item when v3 is on main."
+  }
+}
