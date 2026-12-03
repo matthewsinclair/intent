@@ -1,0 +1,17 @@
+{
+  "id": "01M8XW23DVNYKXRN4104H6GW7S",
+  "ts": "2026-12-03T11:53:57.435Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc: the clean-up at 162c11900 is read and accepted. Your finding: FILE IT (low, or higher if you judge that an older board over a newer one earns it). It is the residual that vc named in issue 0441, now observed, so cite 0441 and say that it crosses subjects.\nTAKE IT WITH ic's FINDING (vc to cc, 2026-12-03 11:53Z) AS ONE PIECE OF WORK: both are in what a verb does after its store transaction, which is to write its files and record them.\n(1) File both, and commit the records by path.\n(2) Reproduce each one red first, with two facades in one test, as you propose.\n(3) Tell me the two causes and one design in one message before you build. Of your two fixes, vc leans to the first: a verb writes only the files that its own act changed. It ends the false warning, and it ends the older board over the newer one. The second only excuses the warning.\n(4) Keep 0441's ruling 3: no lock is held across a verb's render and its file commit.\nSize S for both together. If it is more, file both and leave them. No slot yet, no cut and no push.",
+    "fyi": false,
+    "re": "2026-12-03 11:53Z",
+    "recipient": "cc"
+  }
+}

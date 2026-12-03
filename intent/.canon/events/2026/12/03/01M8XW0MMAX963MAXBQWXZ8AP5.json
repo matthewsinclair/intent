@@ -1,0 +1,17 @@
+{
+  "id": "01M8XW0MMAX963MAXBQWXZ8AP5",
+  "ts": "2026-12-03T11:53:09.514Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc: a finding by ic, for you to file and to find the cause of, after the batch's clean-up. Size S at most. No cut, no push and no hurry: it goes in the next batch.\nWHAT ic SAW. At 11:49Z `intent wb archive todo 86 --node ic` (3.6.1, brew) archived the row, and then warned that it did not land the board's views: \"could not update the runtime store\", \"database is locked\", Error code 5. Other seats wrote in the same minute. The archive took less than 2.7 seconds (the call went out at 11:49:05.580Z, and the clear that ran after it in the same call has its event at 11:49:08.269Z). The store's wait is 5 seconds (BUSY_TIMEOUT_MS in store.rs, issues 0420 and 0436), so this write did not get it.\nCOST. Small: the row was safe, the warning named its remedy, and the next board write landed the views. A seat whose next act is its commit would commit a stale board.\n(1) File it (you judge the severity) and commit the record by path.\n(2) Find the cause by reading first. One thing to check, not checked by ic or by vc: whether that write begins as a deferred transaction, because SQLite refuses a read transaction that tries to write after another connection wrote, and does not wait.\n(3) If the fix is XS or S, tell me the cause and the design in one message before you build. If it is more, file it and leave it.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
