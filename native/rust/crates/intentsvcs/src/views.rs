@@ -2746,9 +2746,20 @@ pub fn read_thread_file(thread: &Thread, file: &str, ctx: &RenderContext<'_>) ->
   }
 }
 
-pub fn render_all(project: &Project, canon: &Canon, ctx: &RenderContext<'_>) -> Vec<View> {
+/// The views these records own: each thread's, then each issue's.
+///
+/// **EACH IS RENDERED FROM ITS OWN RECORD AND THE CONTEXT, AND NO OTHER
+/// RECORD**, so an entity verb's write renders the records it changed and
+/// leaves every other record's views alone (issue I6a03b0f). The two views that
+/// read every thread are [`index_views`].
+pub fn record_views<'a>(
+  project: &Project,
+  threads: impl IntoIterator<Item = &'a Thread>,
+  issues: impl IntoIterator<Item = &'a Issue>,
+  ctx: &RenderContext<'_>,
+) -> Vec<View> {
   let mut views = Vec::new();
-  for thread in &canon.threads {
+  for thread in threads {
     for (view, content) in thread_views(thread, ctx) {
       views.push(View {
         path: view.path(project, &thread.id),
@@ -2765,12 +2776,19 @@ pub fn render_all(project: &Project, canon: &Canon, ctx: &RenderContext<'_>) -> 
   // stale -- so AC-01.3's "a closed issue is undeclared and its file is
   // dehydrated on apply" is satisfied without this function knowing what
   // closed means.
-  for issue in &canon.issues {
+  for issue in issues {
     views.push(View {
       path: project.issue_view(issue.number),
       content: self::issue(issue, ctx),
     });
   }
+  views
+}
+
+/// Every view the model implies: each record's, each board's and the two index
+/// views.
+pub fn render_all(project: &Project, canon: &Canon, ctx: &RenderContext<'_>) -> Vec<View> {
+  let mut views = record_views(project, &canon.threads, &canon.issues, ctx);
   // **EVERY BOARD, AND AN INBOX FOR EACH ORDERED PAIR `inbox_renders` OPENS**,
   // an empty one included: an inbox that exists and says `_(empty)_` reads
   // differently from one that is missing, and only the first is true.

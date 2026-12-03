@@ -190,3 +190,27 @@ fn another_nodes_board_write_is_refused_naming_a_board_whose_file_moved() {
     "bb's own write is refused naming aa before anything is written: aa's newer file, bb's board and the store's record of aa are as they were"
   );
 }
+
+/// **AN ENTITY VERB RENDERS NO BOARD** (issue I6a03b0f). It rendered every
+/// board, so it wrote the store's older board over the newer file and recorded
+/// that file as the store's own. bb's own write then had nothing to refuse.
+#[test]
+fn an_entity_verb_leaves_a_board_whose_file_moved_under_the_store() {
+  let fx = Fixture::new();
+  two_boards_as_the_store_left_them(&fx);
+  let newer = moved_forward(&fx);
+  let aa_row = row(&fx, AA);
+
+  let mut f = fx.facade_on_disk();
+  f.st_hold(ID, "held while aa's file is ahead of the store")
+    .expect("the thread is held");
+  let held = (fx.read(AA) == newer, row(&fx, AA) == aa_row);
+  let touched = refused_as_not_in_the_store(f.wb_touch("bb"));
+  drop(f);
+
+  assert_eq!(
+    (held, touched, fx.read(AA) == newer),
+    ((true, true), Some(vec!["aa".to_string()]), true),
+    "the hold left aa's newer file and the store's record of it, and bb's own write is still refused naming aa"
+  );
+}

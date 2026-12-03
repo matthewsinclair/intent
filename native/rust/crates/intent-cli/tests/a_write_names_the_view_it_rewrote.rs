@@ -1,12 +1,11 @@
 //! **A PROJECTION THAT OVERWRITES A FILE SAYS WHICH FILE** (batch 4, hv's
 //! silent-deletion gate, 2026-09-12).
 //!
-//! Every mutating verb projects the whole declared estate: `facade::projection`
-//! adds each rendered view to the write set unconditionally, and `WriteSet`
-//! skips a path whose bytes already match. **So the only file a mutation
-//! actually overwrites is one whose bytes differ from the render, which on a
-//! generated view means a file somebody edited by hand** -- and the verb's
-//! whole output was `ok: <id> <moved>`, naming nothing.
+//! An entity verb renders the views of the records it changed, and each index
+//! view it changed (issue I6a03b0f): `WriteSet` skips a path whose bytes already
+//! match. **So a file it overwrites that does not hold what the store last put
+//! there is one somebody edited by hand.** Before the note, the verb's whole
+//! output was `ok: <id> <moved>`, naming nothing.
 //!
 //! **THIS IS NOT A REFUSAL AND MUST NOT BECOME ONE.** A generated view has one
 //! writer and the store is the SSOT (D01, reversed 2026-08-15), so rewriting it
@@ -41,13 +40,11 @@ fn run(args: &[&str], cwd: &Path) -> (String, String, i32) {
 /// `cli_write_moves_only_what_changed.rs` states: a hand-written estate says
 /// nothing about what the tool produces.
 ///
-/// TWO threads, and the second one is the subject. The defect is *a mutation
-/// rewrote a view belonging to a thread it was never asked about*, and on a
-/// one-thread estate the subject's own view and the collateral one are the same
-/// file -- so the case would pass against the very defect it exists to catch.
+/// TWO threads, because what a write leaves alone is half of what it says: on a
+/// one-thread estate every view is the subject's own.
 ///
 /// It answers the project, the id of the thread that moves and the id of the
-/// thread that is edited, each as its mint printed it.
+/// thread beside it, each as its mint printed it.
 fn estate() -> (tempfile::TempDir, String, String) {
   let dir = tempfile::tempdir().expect("tempdir");
   let root = dir.path();
@@ -59,63 +56,74 @@ fn estate() -> (tempfile::TempDir, String, String) {
     crate::common::created(&out)
   };
   let moves = mint("The thread that moves");
-  let edited = mint("The thread that is edited");
+  let beside = mint("The thread beside it");
   // `st new` writes the STORE; the tree is realised lazily, so the views this
   // case is about do not exist until something asks for them.
-  for id in [moves.as_str(), edited.as_str()] {
+  for id in [moves.as_str(), beside.as_str()] {
     let (_, err, code) = run(&["edit", "st", id, "--path"], root);
     assert_eq!(code, 0, "fixture realise failed for {id}: {err}");
   }
-  (dir, moves, edited)
+  (dir, moves, beside)
 }
 
-fn hand_edit(root: &Path, rel: &str) -> String {
-  let path = root.join(rel);
-  let text = std::fs::read_to_string(&path).expect("read the realised view");
-  std::fs::write(&path, format!("{text}\nA LINE SOMEBODY TYPED\n")).expect("hand-edit the view");
-  text
+/// Type a line at the end of the cover at `path`, below the banner, where
+/// nothing carries it back into the store, and answer the path as a verb prints
+/// it.
+fn hand_edit(root: &Path, path: &Path) -> String {
+  let text = std::fs::read_to_string(path).expect("read the realised view");
+  std::fs::write(path, format!("{text}\n{TYPED}\n")).expect("hand-edit the view");
+  intentsvcs::project::Project::open(root)
+    .expect("the project opens")
+    .relative(path)
 }
+
+const TYPED: &str = "A LINE SOMEBODY TYPED";
 
 #[test]
-fn a_mutation_names_the_unrelated_view_it_overwrote() {
-  let (dir, moves, edited_thread) = estate();
+fn a_mutation_names_the_hand_edit_it_overwrote() {
+  let (dir, moves, beside) = estate();
   let root = dir.path();
-  let edited = format!("intent/st/{edited_thread}/info.md");
-  hand_edit(root, &edited);
+  let own = crate::common::info_view(root, &moves);
+  let others = crate::common::info_view(root, &beside);
+  let own_named = hand_edit(root, &own);
+  let others_named = hand_edit(root, &others);
 
   let (out, err, code) = run(&["st", "start", moves.as_str()], root);
   assert_eq!(code, 0, "the mutation itself failed: {err}");
 
   // THE CONTROL. If the hand-edited line survived, no overwrite happened and
   // everything below would be asking whether the verb announced a non-act.
-  let after = std::fs::read_to_string(root.join(edited.as_str())).expect("read the view back");
+  let after = std::fs::read_to_string(&own).expect("read the view back");
   assert!(
-    !after.contains("A LINE SOMEBODY TYPED"),
+    !after.contains(TYPED),
     "the hand edit survived, so this run never exercised an overwrite and the \
      assertions below would pass for free"
   );
 
   assert!(
-    err.contains(edited.as_str()),
-    "the verb overwrote {edited} and did not name it. stdout: {out:?} stderr: {err:?}"
+    err.contains(own_named.as_str()),
+    "the verb overwrote {own_named} and did not name it. stdout: {out:?} stderr: {err:?}"
   );
   assert!(
     err.contains("were not the store's render"),
     "the overwrite is not reported through the notes channel. stderr: {err:?}"
   );
-  // **THE DISCRIMINATION IS THE POINT.** The transitioned thread's own views
-  // were rewritten too, and naming them would be a receipt on every mutation --
-  // one finding printed so many times that the reader skips the line that
-  // matters. They held exactly what the store last rendered, so nobody's work
-  // went under with them.
+  // Issue I6a03b0f: a hand edit in another thread's view was overwritten and
+  // named here too, and it is not this verb's to overwrite.
+  let kept = std::fs::read_to_string(&others).expect("read the other view back");
   assert!(
-    !err.contains(&format!("intent/st/{moves}/info.md")),
-    "the note named a view the store itself had last written, which is the \
-     projection working rather than a loss: {err:?}"
+    kept.contains(TYPED),
+    "the verb rewrote {others_named}, a view of a thread it was not asked about"
   );
+  // **THE DISCRIMINATION IS THE POINT.** The estate views held exactly what the
+  // store last rendered, so nobody's work went under with them, and naming one
+  // would be a receipt on every mutation: one finding printed so many times
+  // that the reader skips the line that matters.
   assert!(
-    !err.contains("intent/todo.md") && !err.contains("steel_threads.md"),
-    "the note named the estate views every mutation re-renders: {err:?}"
+    !err.contains(others_named.as_str())
+      && !err.contains("intent/todo.md")
+      && !err.contains("steel_threads.md"),
+    "the note named a view that holds nobody's lost work: {err:?}"
   );
   assert!(
     out.contains(&format!("ok: {moves} started")),
@@ -132,15 +140,14 @@ fn a_mutation_names_the_unrelated_view_it_overwrote() {
 fn a_mutation_that_rewrites_nothing_names_nothing() {
   let (dir, moves, _) = estate();
   let root = dir.path();
-  let (_, err, code) = run(&["st", "start", moves.as_str()], root);
-  assert_eq!(code, 0, "the first start failed: {err}");
-
-  let (_, err, code) = run(&["st", "start", moves.as_str()], root);
-  assert_eq!(code, 0, "the repeat start failed: {err}");
-  assert!(
-    !err.contains("were not the store's render"),
-    "a verb that overwrote nobody's work still warned about it: {err:?}"
-  );
+  for run_of in ["first", "repeat"] {
+    let (_, err, code) = run(&["st", "start", moves.as_str()], root);
+    assert_eq!(code, 0, "the {run_of} start failed: {err}");
+    assert!(
+      !err.contains("were not the store's render"),
+      "the {run_of} start overwrote nobody's work and still warned about it: {err:?}"
+    );
+  }
 }
 
 /// **A VIEW AN OLDER INTENT RENDERED IS NOT A HAND EDIT.** Its footer names the
@@ -149,11 +156,15 @@ fn a_mutation_that_rewrites_nothing_names_nothing() {
 #[test]
 fn a_view_rendered_by_an_older_intent_is_rewritten_without_a_warning() {
   // Issue 0385: the first write after an upgrade warned for every view whose only difference was the footer's version.
-  let (dir, moves, edited) = estate();
+  let (dir, moves, _) = estate();
   let root = dir.path();
-  let path = crate::common::info_view(root, &edited);
+  let path = crate::common::info_view(root, &moves);
   let rendered = std::fs::read_to_string(&path).expect("read the realised view");
   let marker = "_Generated by Intent v";
+  let banner = |text: &str| -> String {
+    let at = text.rfind(marker).expect("the view carries a banner");
+    text[at..].to_string()
+  };
   let at = rendered.rfind(marker).expect("the view carries a banner") + marker.len();
   let end = at
     + rendered[at..]
@@ -168,8 +179,8 @@ fn a_view_rendered_by_an_older_intent_is_rewritten_without_a_warning() {
   let (_, err, code) = run(&["st", "start", moves.as_str()], root);
   assert_eq!(code, 0, "the mutation itself failed: {err}");
   assert_eq!(
-    std::fs::read_to_string(&path).expect("read the view back"),
-    rendered,
+    banner(&std::fs::read_to_string(&path).expect("read the view back")),
+    banner(&rendered),
     "the control: the older footer was rewritten to this binary's render"
   );
   assert!(

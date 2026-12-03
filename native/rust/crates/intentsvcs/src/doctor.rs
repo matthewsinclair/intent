@@ -771,7 +771,7 @@ fn examine(
   event_checks(project, access, &mut report.findings);
   // **THE FILE INDEX IS READ BEFORE THE VIEWS** (issue 0630), so a view a
   // peer's write has not reached yet is matched against its renderer's row.
-  let before = match store.map(last_renders) {
+  let before = match store.map(crate::store::Store::last_renders) {
     None => std::collections::BTreeMap::new(),
     Some(Ok(rows)) => rows,
     Some(Err(cause)) => {
@@ -796,28 +796,6 @@ fn examine(
   );
 
   report
-}
-
-/// What the file index records, read now, as the store's last render of each
-/// path: project-relative path to sha256, `clean` rows only (issue 0630), so
-/// the skew check can tell a view a write is still landing from a hand edit.
-///
-/// **A VIEW'S ROW IS ITS RENDERER'S, BECAUSE NOTHING ELSE WRITES IT.** The
-/// renderers record the bytes they landed as `clean`, and a scan carries a
-/// view's row forward without ever writing one (`ingest::index_rows`). `clean`
-/// is still asked, so a row a scan wrote before that held, and left `changed`,
-/// excuses nothing.
-fn last_renders(
-  store: &crate::store::Store,
-) -> Result<std::collections::BTreeMap<String, String>, crate::store::StoreError> {
-  Ok(
-    store
-      .file_index()?
-      .into_iter()
-      .filter(|row| row.state == crate::sync::FileState::Clean)
-      .map(|row| (row.path, row.sha256))
-      .collect(),
-  )
 }
 
 /// Every Completed thread's green test row whose cited file no longer carries
@@ -2272,7 +2250,7 @@ fn file_checks(
     before.get(rel).is_some_and(|recorded| recorded == sha)
       || store.is_some_and(|store| {
         after
-          .get_or_init(|| last_renders(store).map_err(|cause| cause.to_string()))
+          .get_or_init(|| store.last_renders().map_err(|cause| cause.to_string()))
           .as_ref()
           .is_ok_and(|now| now.get(rel).is_some_and(|recorded| recorded == sha))
       })

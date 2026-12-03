@@ -61,7 +61,7 @@
 //! otherwise tell them from criteria that drove it -- and that difference is
 //! the whole of their evidential value.
 
-use crate::common::{Fixture, sample_thread};
+use crate::common::{Fixture, changed, sample_thread, tree};
 use intentsvcs::event;
 use intentsvcs::model::{AcceptanceMode, Thread, ThreadStatus, WpStatus};
 
@@ -181,6 +181,68 @@ fn deleting_the_generated_view_does_not_undo_a_flush() {
     flushed,
     "regenerating a deleted view brought a flushed item back, so the view was the watermark's \
      only store"
+  );
+}
+
+/// **A FLUSH MOVES THE CUTOFF AND NO THREAD, AND IT WRITES THE LIST IT CHANGED**
+/// (issue I6a03b0f). An entity verb writes the index views its act changed, so
+/// this one is judged with the cutoff before the act on one side and the cutoff
+/// after it on the other. Its text is the store's, so it holds what a peer wrote
+/// after this facade opened, and the peer's other files stay.
+#[test]
+fn a_flush_writes_the_list_it_changed_and_leaves_a_peers_files() {
+  let fx = Fixture::new();
+  let (done, live) = ("ST0001", "ST0002");
+  fx.write_thread(&finished(done, "2020-01-01"));
+  fx.write_thread(&sample_thread(live));
+  fx.facade_on_disk()
+    .sync_to_disk(&intentsvcs::sync::Scope::All)
+    .expect("render every file");
+  let project = fx.project();
+  let list = || fx.read_at(&project.todo_view());
+
+  let mut facade = fx.facade_on_disk();
+  let opened = list();
+  fx.facade_on_disk()
+    .st_hold(live, "held by a peer")
+    .expect("the peer's hold");
+  let peers = tree(fx.root());
+  let unflushed = list();
+  assert!(
+    unflushed.contains(done) && unflushed != opened,
+    "precondition: the list holds the finished thread, and the peer's hold moved it:\n{unflushed}"
+  );
+
+  facade.todo_flush().expect("flush");
+
+  let own = [
+    project.todo_view(),
+    project.project_json(),
+    project.cache_dir(),
+    project.events_dir(),
+  ]
+  .map(|path| fx.rel(&path));
+  let beyond: Vec<String> = changed(&peers, &tree(fx.root()))
+    .into_iter()
+    .filter(|path| !own.iter().any(|own| path.starts_with(own.as_str())))
+    .collect();
+  assert_eq!(
+    beyond,
+    Vec::<String>::new(),
+    "the flush wrote a file its act did not change"
+  );
+  let flushed = list();
+  assert!(
+    !flushed.contains(done),
+    "the flush left the finished thread on the list on disk:\n{flushed}"
+  );
+  fx.facade_on_disk()
+    .sync_to_disk(&intentsvcs::sync::Scope::All)
+    .expect("render every file from the store");
+  assert_eq!(
+    list(),
+    flushed,
+    "the list holds the flush and the peer's hold, as a sync renders it"
   );
 }
 

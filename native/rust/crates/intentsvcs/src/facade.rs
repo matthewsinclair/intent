@@ -4738,9 +4738,9 @@ pub enum Note {
   /// anything, and a receipt printed on every mutation is one finding printed
   /// so many times that the reader learns to skip the line that matters. The
   /// line that matters is the one where the bytes on disk were not what the
-  /// store would have rendered a moment ago, which is the same question
-  /// `doctor`'s view-skew asks, narrowed to the paths this write is about to
-  /// land on and asked BEFORE it lands.
+  /// store would have rendered a moment ago, nor the store's own last render of
+  /// that view, which is the same question `doctor`'s view-skew asks, narrowed
+  /// to the paths this write is about to land on and asked BEFORE it lands.
   ///
   /// **IT IS A RECORD AND NOT A REFUSAL** (hv's silent-deletion gate,
   /// 2026-09-12, via vc). A generated view has ONE writer and the store is the
@@ -5539,6 +5539,17 @@ struct Projection {
   /// for the caller that lands `set` to remove once it has landed, and name
   /// under `removed:`.
   orphans: Vec<std::path::PathBuf>,
+}
+
+/// What one entity verb's act was taken from, for [`Facade::projection`] to
+/// write that act and nothing beside it (issue I6a03b0f).
+struct Before<'a> {
+  /// The canon the act was taken from.
+  canon: &'a Canon,
+  /// The two index views of that canon, with the DONE cutoff the store held
+  /// before the act: a `todo flush` moves the cutoff and no thread, so the
+  /// cutoff after it on both sides would call `todo.md` unchanged.
+  index: [views::View; 2],
 }
 
 /// One ingest pass between its snapshot and its file commit (issue `0441`):
@@ -11520,14 +11531,7 @@ impl Facade {
     if unless_recorded.is_empty() {
       return Ok(std::collections::BTreeSet::new());
     }
-    let recorded: std::collections::HashMap<String, String> = self
-      .store
-      .file_index()
-      .map_err(FacadeError::Store)?
-      .into_iter()
-      .filter(|entry| entry.state == crate::sync::FileState::Clean)
-      .map(|entry| (entry.path, entry.sha256))
-      .collect();
+    let recorded = self.store.last_renders().map_err(FacadeError::Store)?;
     Ok(
       unless_recorded
         .into_iter()
@@ -15799,13 +15803,22 @@ impl Facade {
   /// sync directions go through it, so a mutation and a resync cannot disagree
   /// about what the tree should look like -- which would be a divergent copy
   /// of the projection rules with a filesystem in between.
+  ///
+  /// **GIVEN `before`, IT IS ONE ENTITY VERB'S ACT AND NOTHING BESIDE IT**
+  /// (issue I6a03b0f): the files and views of the records the act changed, each
+  /// index view it changed, and `project.json`. No board, no declaration and no
+  /// other record's view. `canon` is then the snapshot the verb's facade opened
+  /// with, plus the act, and a peer may have written any other record since: a
+  /// render of it all put the snapshot's text over the peer's file. A board is
+  /// landed by [`Facade::land_board_write`], which takes the boards' lock and
+  /// reads every board again first.
   fn projection(
     &self,
     canon: &Canon,
     threads: &[&Thread],
     issues: &[&Issue],
     views_of: Option<&SyncScope>,
-    before: Option<&Canon>,
+    before: Option<&Before<'_>>,
   ) -> Result<Projection, FacadeError> {
     let mut set = WriteSet::new();
     let mut canon_files: Vec<(std::path::PathBuf, String)> = Vec::new();
@@ -15873,7 +15886,15 @@ impl Facade {
     // `inbox.<sender>.md` stay hand-authored and authoritative until the
     // cutover migrates them; this projects only the file the store carries, so
     // the two can coexist without either overwriting the other.
-    for board in &canon.boards {
+    //
+    // **AND AN ENTITY VERB WRITES NEITHER A BOARD NOR THE DECLARATION** (issue
+    // I6a03b0f): its act changes none, and its copy of them is as old as its
+    // facade.
+    let (boards, declaration) = match before {
+      None => (canon.boards.as_slice(), canon.declaration.as_ref()),
+      Some(_) => (&[][..], None),
+    };
+    for board in boards {
       let path = self.project.board_json(&board.node.moniker);
       canon_files.push((path.clone(), format!("board {}", board.node.moniker)));
       set.add(
@@ -15884,7 +15905,7 @@ impl Facade {
     // **THE BOARD'S TEAM DECLARATION, BESIDE THE NODE DIRECTORIES** (ST0092
     // WP-03), rendered from the store as a board is. Written only where the
     // board declares a team: a board that declares none has no file.
-    if let Some(declaration) = &canon.declaration {
+    if let Some(declaration) = declaration {
       let path = self.project.declaration_json();
       canon_files.push((path.clone(), "the team declaration".to_string()));
       set.add(
@@ -15963,13 +15984,38 @@ impl Facade {
       // Neither skips a view below, so neither needs the prior render.
       Realised::NothingSaid | Realised::Unreadable => false,
     };
+    let ctx = self.render_ctx()?;
     let rendered_before: Vec<views::View> = match before {
-      Some(prior) if undeclared_changed => {
-        views::render_all(&self.project, prior, &self.render_ctx()?)
-      }
+      Some(before) if undeclared_changed => views::record_views(
+        &self.project,
+        before
+          .canon
+          .threads
+          .iter()
+          .filter(|t| changed.contains(t.id.as_str())),
+        before
+          .canon
+          .issues
+          .iter()
+          .filter(|i| changed_issues.contains(&i.number)),
+        &ctx,
+      ),
       _ => Vec::new(),
     };
-    for view in views::render_all(&self.project, canon, &self.render_ctx()?) {
+    let rendered = match before {
+      None => views::render_all(&self.project, canon, &ctx),
+      Some(before) => {
+        let mut views = views::record_views(
+          &self.project,
+          threads.iter().copied(),
+          issues.iter().copied(),
+          &ctx,
+        );
+        views.extend(self.index_views_changed(&before.index, canon, &ctx)?);
+        views
+      }
+    };
+    for view in rendered {
       // **ONE SKIP FOR BOTH ARTEFACT KINDS, AND IT WAS TWO NEAR-IDENTICAL
       // BLOCKS UNTIL THE SECOND ONE'S QUESTION WAS FOUND TO BE THE FIRST
       // ONE'S.** The thread block read `owning_thread`, which answers `None`
@@ -16019,6 +16065,39 @@ impl Facade {
       canon_files,
       orphans,
     })
+  }
+
+  /// The index views an act changed, as the store renders them now (issue
+  /// I6a03b0f).
+  ///
+  /// **WHICH ONES IS THE ACT'S TO SAY, AND THEIR TEXT IS THE STORE'S.** `canon`
+  /// is the snapshot plus the act, so comparing its render with `index`, the
+  /// render from before the act, says whether the act moved a line of either
+  /// view. The text is then rendered from the threads the store holds, because
+  /// a peer may have moved another line since the snapshot. This runs after the
+  /// act's own commit, so the store holds the act too.
+  fn index_views_changed(
+    &self,
+    index: &[views::View; 2],
+    canon: &Canon,
+    ctx: &RenderContext<'_>,
+  ) -> Result<Vec<views::View>, FacadeError> {
+    let moved: Vec<bool> = views::index_views(&self.project, &canon.threads, ctx)
+      .iter()
+      .zip(index)
+      .map(|(after, before)| after != before)
+      .collect();
+    if !moved.contains(&true) {
+      return Ok(Vec::new());
+    }
+    let threads = self.store.load_threads().map_err(FacadeError::Store)?;
+    Ok(
+      views::index_views(&self.project, &threads, ctx)
+        .into_iter()
+        .zip(moved)
+        .filter_map(|(view, moved)| moved.then_some(view))
+        .collect(),
+    )
   }
 
   /// The record files on disk under `thread`'s records directory that the
@@ -18277,8 +18356,9 @@ impl Facade {
     // failure mode. Pinned after, `st start` was the one write that missed its
     // own thread: the projection inside `apply` reads the manifest, so the
     // thread was listed with no files until the next write by anyone. Pinned
-    // before, this write renders it exactly as every write renders every
-    // declared thread -- no second realiser, and attachments stay `organize`'s.
+    // before, this write renders it exactly as a write renders any declared
+    // thread it changed: no second realiser, and attachments stay
+    // `organize`'s.
     // Before the first write, the manifest included (issue 0739).
     self.refuse_a_store_not_this_checkouts()?;
     self.realise_on_record(op, id, list, &mut next)?;
@@ -22669,6 +22749,9 @@ impl Facade {
     // disagree about which edits are kept. An edit it cannot carry is not
     // refused here: the write goes ahead and its note names what it overwrote.
     let ctx = self.render_ctx()?;
+    // What the act's index views are judged against, taken here because the
+    // cutoff in `ctx` is the one the store holds before the act.
+    let index = views::index_views(&self.project, &self.canon.threads, &ctx);
     for thread in self
       .canon
       .threads
@@ -22942,7 +23025,7 @@ impl Facade {
     }
 
     // The SAME projection both sync directions use, so a mutation and a
-    // resync cannot render the tree differently.
+    // resync cannot render the tree differently, narrowed to this act.
     let changed_threads: Vec<&Thread> = next
       .threads
       .iter()
@@ -22958,7 +23041,10 @@ impl Facade {
       &changed_threads,
       &changed_issues,
       None,
-      Some(&self.canon),
+      Some(&Before {
+        canon: &self.canon,
+        index,
+      }),
     );
     drop(changed_threads);
     drop(changed_issues);
@@ -23093,6 +23179,13 @@ impl Facade {
   /// produce -- an attachment's opaque sidecar, a blob -- has no store-side
   /// "should" to compare against, so it is left out rather than reported on a
   /// comparison that was never made.
+  ///
+  /// **AND A VIEW HOLDING THE STORE'S OWN LAST RENDER OF IT IS NOBODY'S WORK**
+  /// (issue I6a03b0f). The prior render is of the canon this facade opened with.
+  /// A peer may have rendered an index view since, and a view no later write
+  /// rendered holds an older text of the store's. The file index records the
+  /// bytes each view's renderer last landed (issue 0630), and a hand edit is
+  /// not those bytes, so it is still named.
   fn foreign_bytes(&self, set: &WriteSet) -> Result<Vec<String>, FacadeError> {
     let candidates: Vec<(std::path::PathBuf, Vec<u8>)> = set
       .writes()
@@ -23123,32 +23216,40 @@ impl Facade {
       before.insert(self.project.issue_json(issue.number), json.into_bytes());
     }
     let earlier = views::EarlierRenders::new(&self.project, &self.canon, &ctx);
-    Ok(
-      candidates
-        .into_iter()
-        // **A VIEW AN OLDER INTENT RENDERED IS NOT A HAND EDIT**, by the one
-        // predicate doctor asks (issue 0539): text the renderer owns (0309,
-        // widened by 0446), a node's board in the shape before 0532, or an inbox
-        // with the handled marks it carried before 0612. Nobody's work is under
-        // any of them. Issue 0385: the first write after an upgrade
-        // warned for every such view, and 0539 found that again for boards.
-        // A view in an earlier canon format's shape is excused too, by the
-        // same builder doctor and organize ask (ST1c2db93 P22).
-        .filter(|(path, disk)| {
-          before.get(path).is_some_and(|prior| {
-            prior != disk
-              && views::rendered_by_an_older_intent(
-                views::view_kind(&self.project, path),
-                &String::from_utf8_lossy(disk),
-                &String::from_utf8_lossy(prior),
-                earlier.of(path),
-              )
-              .is_none()
-          })
+    let mut foreign: Vec<(String, Vec<u8>)> = candidates
+      .into_iter()
+      // **A VIEW AN OLDER INTENT RENDERED IS NOT A HAND EDIT**, by the one
+      // predicate doctor asks (issue 0539): text the renderer owns (0309,
+      // widened by 0446), a node's board in the shape before 0532, or an inbox
+      // with the handled marks it carried before 0612. Nobody's work is under
+      // any of them. Issue 0385: the first write after an upgrade
+      // warned for every such view, and 0539 found that again for boards.
+      // A view in an earlier canon format's shape is excused too, by the
+      // same builder doctor and organize ask (ST1c2db93 P22).
+      .filter(|(path, disk)| {
+        before.get(path).is_some_and(|prior| {
+          prior != disk
+            && views::rendered_by_an_older_intent(
+              views::view_kind(&self.project, path),
+              &String::from_utf8_lossy(disk),
+              &String::from_utf8_lossy(prior),
+              earlier.of(path),
+            )
+            .is_none()
         })
-        .map(|(path, _)| self.project.relative(&path))
-        .collect(),
-    )
+      })
+      .map(|(path, disk)| (self.project.relative(&path), disk))
+      .collect();
+    // Read only when something is left to judge, as the prior render above is.
+    if !foreign.is_empty() {
+      let is_view = self.project.generated_view_matcher();
+      let last = self.store.last_renders().map_err(FacadeError::Store)?;
+      foreign.retain(|(path, disk)| {
+        let rendered = last.get(path).filter(|_| is_view(path));
+        rendered != Some(&crate::model::sha256_hex(disk))
+      });
+    }
+    Ok(foreign.into_iter().map(|(path, _)| path).collect())
   }
 
   /// What a CLOSING transition has to say before it happens (AC-05.2).

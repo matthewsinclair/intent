@@ -218,27 +218,26 @@ fn an_absent_manifest_is_written_from_status_and_declares_only_the_open() {
      `diverged` is where that shows: {said}"
   );
   // **THE CRITERION ALLOWS `unchanged` OR `to hydrate`**: both mean that the
-  // preview accepts the declaration. This fixture is realised (see below), and
-  // files_of counts the files on disk, so the preview must call each of them
-  // unchanged.
+  // preview accepts the declaration. The first thread is realised (see below),
+  // and files_of counts its files on disk, so the preview must call each of
+  // them unchanged.
   assert!(
     said.contains(&format!(", {first_files} unchanged,")),
     "{first}'s {first_files} files are on disk and must be accounted for as unchanged: {said}"
   );
 
-  // **AND `refused` IS DELIBERATELY NOT ASSERTED HERE, WHICH NEEDS SAYING
-  // BECAUSE THIS FIXTURE PRODUCES ONE.** The refusal is the dehydration gate
-  // declining to remove the UNDECLARED thread's files -- AC-11.4's subject, and
-  // driven there. Folding it into this test would make an AC-11.1 red mean
-  // either of two unrelated things.
+  // **AND `refused` IS NOT ASSERTED HERE, BECAUSE THIS FIXTURE GIVES THE GATE
+  // NOTHING TO REFUSE.** A refusal is the dehydration gate declining to remove
+  // an UNDECLARED thread's files, and the second thread has no file on disk.
+  // That is AC-11.4's subject, and it is driven next door, where the second
+  // thread is realised. Folding it into this test would make an AC-11.1 red
+  // mean either of two unrelated things.
   //
-  // **THE FIXTURE IS FULLY REALISED, AND IT IS REALISED BY AN ORDERING THAT
-  // READS LIKE IT COULD NOT MATTER.** The manifest is removed and `st start`
-  // runs after it; with the manifest ABSENT nobody has said what is realised, so
-  // everything is, and the next write realises the whole estate -- both threads,
-  // not just the one being started. Measured, because `st start` BEFORE the
-  // removal leaves the same manifest and NOTHING on disk. Two orderings, same
-  // file, opposite estates.
+  // **THE FIRST THREAD IS REALISED AND THE SECOND IS NOT.** The manifest is
+  // removed and `st start` runs after it. With the manifest ABSENT nobody has
+  // said what is realised, so everything is, but a write puts only the files its
+  // own act changed on disk (issue I6a03b0f). So the started thread's files are
+  // there and the second thread has none.
 }
 
 // ---------------------------------------------------------------------------
@@ -347,15 +346,23 @@ fn force_on_its_own_is_a_usage_error_rather_than_a_silent_no_op() {
 /// guard now names the realised view path, which is the population actually
 /// at risk.
 ///
-/// Realisation comes from an ordering that reads like it could not matter: the
-/// manifest is removed FIRST, and with it absent nobody has said what is
-/// realised, so everything is -- and the next write puts the whole estate on
-/// disk. `st start` before the removal leaves the same manifest and nothing on
-/// disk at all.
+/// Each thread is realised by an act of its own, because a write puts only the
+/// files its own act changed on disk (issue I6a03b0f): `st hydrate` realises the
+/// undeclared thread while the manifest is present, and `st start` realises the
+/// other once the manifest is gone.
 #[test]
 fn default_removes_no_file_belonging_to_an_undeclared_thread() {
   let (dir, first, second) = project();
   let root = dir.path();
+
+  // **THE UNDECLARED THREAD IS REALISED BEFORE THE MANIFEST GOES.** The `st
+  // start` below is the other thread's act, so it renders nothing of this one.
+  assert!(
+    intent(root, &["st", "hydrate", second.as_str()])
+      .status
+      .success(),
+    "{second} is realised by its own act"
+  );
 
   // **THE MANIFEST MUST BE ABSENT OR THIS VERB DOES NOTHING AT ALL.** `init`
   // writes `.intentfiles` and `st new` adds each id to it, so by this point the
@@ -466,12 +473,9 @@ fn default_removes_no_file_belonging_to_an_undeclared_thread() {
 /// sentence *no thread file was created or removed*, and until now nothing drove the
 /// first half of it.
 ///
-/// **THE ORDERING IS THE FIXTURE AND IT IS EASY TO GET BACKWARDS.** `st start`
-/// runs while the manifest is still PRESENT, so it edits the list; its realised
-/// files are removed (issue 0079), and the manifest is removed AFTER. Reverse those two and the write
-/// lands with the manifest absent, which means nobody has said what is realised,
-/// so everything is -- and the estate arrives fully on disk with nothing left
-/// for this test to catch.
+/// **THE ORDERING IS THE FIXTURE.** `st start` runs while the manifest is still
+/// PRESENT, so it edits the list. Its realised files are removed (issue 0079),
+/// and the manifest is removed after that, so `--default` finds it absent.
 #[test]
 fn default_creates_no_file_for_a_declared_thread_it_has_not_realised() {
   let (dir, first, _) = project();

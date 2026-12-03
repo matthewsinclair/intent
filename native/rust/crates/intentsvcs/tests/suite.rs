@@ -123,6 +123,8 @@ mod address_resolution_single_home;
 mod address_views_have_no_url;
 #[path = "an_attachment_door_writes_one_file.rs"]
 mod an_attachment_door_writes_one_file;
+#[path = "an_entity_write_leaves_what_a_peer_wrote.rs"]
+mod an_entity_write_leaves_what_a_peer_wrote;
 #[path = "an_issue_body_can_be_corrected.rs"]
 mod an_issue_body_can_be_corrected;
 #[path = "an_unreadable_index_table_is_named_and_the_canon_is_not_blamed.rs"]

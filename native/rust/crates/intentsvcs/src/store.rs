@@ -5400,9 +5400,15 @@ impl Store {
   /// than a tame one.
   pub fn load_canon(&self) -> Result<(Vec<Thread>, Vec<Issue>), StoreError> {
     Ok((
-      Self::hydrate_threads(&self.conn, None)?,
+      self.load_threads()?,
       Self::hydrate_issues(&self.conn, None)?,
     ))
+  }
+
+  /// Every thread the store holds, read now: the thread half of
+  /// [`Store::load_canon`], for a render that is of the threads alone.
+  pub fn load_threads(&self) -> Result<Vec<Thread>, StoreError> {
+    Self::hydrate_threads(&self.conn, None)
   }
 
   /// The ids of every thread and issue the store holds, read now and nothing
@@ -7439,7 +7445,14 @@ impl Store {
   /// reader trips on it. Not [`Store::replace_file_index`], which is the sync
   /// scan's whole-set writer: a verb removes a handful of files and knows
   /// nothing of the rest.
+  ///
+  /// **NO FILE IS NO WRITE** (issue I6a03b0f): most verbs remove nothing, and
+  /// an empty delete took the writer lock all the same, so it could wait for
+  /// it, and fail on it, with nothing to say.
   pub fn forget_file_entries(&mut self, paths: &[String]) -> Result<(), StoreError> {
+    if paths.is_empty() {
+      return Ok(());
+    }
     let tx = Self::write_tx(&mut self.conn)?;
     tx.execute(
       "DELETE FROM file_index WHERE path IN (SELECT value FROM json_each(?1))",
@@ -7486,6 +7499,28 @@ impl Store {
   /// Every indexed file, ordered by path.
   pub fn file_index(&self) -> Result<Vec<FileEntry>, StoreError> {
     Self::read_file_index(&self.conn)
+  }
+
+  /// What the file index records, read now, as the store's last render of each
+  /// path: project-relative path to sha256, `clean` rows only (issue 0630).
+  /// Doctor's skew check asks it, to tell a view a write is still landing from
+  /// a hand edit, and so does a write, of a view it is about to render over
+  /// (issue I6a03b0f).
+  ///
+  /// **A VIEW'S ROW IS ITS RENDERER'S, BECAUSE NOTHING ELSE WRITES IT.** The
+  /// renderers record the bytes they landed as `clean`, and a scan carries a
+  /// view's row forward without ever writing one (`ingest::index_rows`). `clean`
+  /// is still asked, so a row a scan wrote before that held, and left `changed`,
+  /// excuses nothing.
+  pub fn last_renders(&self) -> Result<std::collections::BTreeMap<String, String>, StoreError> {
+    Ok(
+      self
+        .file_index()?
+        .into_iter()
+        .filter(|row| row.state == crate::sync::FileState::Clean)
+        .map(|row| (row.path, row.sha256))
+        .collect(),
+    )
   }
 
   /// The one reader of the file index, on whatever connection or transaction

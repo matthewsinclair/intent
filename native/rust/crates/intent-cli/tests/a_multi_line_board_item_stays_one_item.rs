@@ -157,38 +157,46 @@ fn wb_show_and_wb_pickup_print_an_items_lines_under_it() {
   }
 }
 
-/// Issue 0539: a thread write over a board an older Intent wrote names no lost
-/// edit, and a hand edit in that board is still named. Before 0539 the write's
-/// foreign-bytes check asked only about text the renderer owns, so `st new`
-/// warned that an edit to the board was gone when nobody had made one.
+/// Issue I6a03b0f: a thread write renders no board, so a board an older Intent
+/// wrote stays as it is, and so does a hand edit in one, and neither is named:
+/// nothing was overwritten. The board's own write is what renders it in today's
+/// shape. Before this, `st new` rendered both, and 0539 was its warning of a
+/// lost edit over the first.
 #[test]
-fn a_thread_write_over_an_older_board_warns_only_of_a_hand_edit() {
+fn a_thread_write_leaves_an_older_board_and_a_hand_edited_one_and_names_neither() {
   const WARNING: &str = "overwrote bytes that were not the store's render";
-  let write_over = |shape: &dyn Fn(&str) -> String| -> (String, String) {
+  const OLDER_SUB_BULLET: &str = "\n- first";
+  let older = |now: &str| intentsvcs::views::board_before_0532(now);
+  let edited = |now: &str| older(now).replacen("git log -1", "git log -2", 1);
+  let shapes: [&dyn Fn(&str) -> String; 2] = [&older, &edited];
+  for shape in shapes {
     let dir = seeded();
-    let view = dir.path().join("intent/whiteboard/cc/wip.md");
-    let now = board_view(dir.path());
-    std::fs::write(&view, shape(&now)).expect("write the board as it was left");
+    let left = shape(&board_view(dir.path()));
+    assert!(
+      left.contains(OLDER_SUB_BULLET),
+      "precondition: the board is in the older shape:\n{left}"
+    );
+    std::fs::write(dir.path().join("intent/whiteboard/cc/wip.md"), &left)
+      .expect("write the board as it was left");
+
     let (text, code) = run(dir.path(), &["st", "new", "a thread"]);
     assert_eq!(code, 0, "st new: {text}");
-    (text, board_view(dir.path()))
-  };
+    assert!(
+      !text.contains(WARNING),
+      "the write overwrote no board, so it names none:\n{text}"
+    );
+    assert_eq!(
+      board_view(dir.path()),
+      left,
+      "the thread write changed a board"
+    );
 
-  let (text, after) = write_over(&|now: &str| intentsvcs::views::board_before_0532(now));
-  assert!(
-    !text.contains(WARNING),
-    "a board an older Intent wrote holds no edit to lose:\n{text}"
-  );
-  assert!(
-    !after.contains("\n- first"),
-    "the write re-rendered the board in today's shape:\n{after}"
-  );
-
-  let (text, _) = write_over(&|now: &str| {
-    intentsvcs::views::board_before_0532(now).replacen("git log -1", "git log -2", 1)
-  });
-  assert!(
-    text.contains(WARNING) && text.contains("intent/whiteboard/cc/wip.md"),
-    "control: a hand edit in the older shape is still named:\n{text}"
-  );
+    let (text, code) = run(dir.path(), &["wb", "touch", "--node", "cc"]);
+    assert_eq!(code, 0, "wb touch: {text}");
+    let after = board_view(dir.path());
+    assert!(
+      !after.contains(OLDER_SUB_BULLET),
+      "control: the node's own board write renders today's shape:\n{after}"
+    );
+  }
 }

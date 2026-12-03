@@ -133,6 +133,27 @@ fn an_ingest_that_outwaits_a_held_writer_is_told_the_store_was_busy() {
   );
 }
 
+/// **A REMOVAL OF NOTHING OPENS NO TRANSACTION** (issue I6a03b0f). Each board
+/// write asks for two of them after its files are on disk. One that waited for
+/// the writer lock and was refused told the node that its board's views had not
+/// landed, and they had.
+#[test]
+fn forgetting_no_file_needs_no_writer_lock() {
+  let fx = Fixture::new();
+  drop(fx.facade_on_disk());
+  let mut store = intentsvcs::store::Store::open(&fx.project().db_path()).expect("the store opens");
+
+  let (release, released) = std::sync::mpsc::channel::<()>();
+  let holder = hold_the_writer_lock(&fx, move || {
+    let _ = released.recv();
+  });
+  let forgotten = store.forget_file_entries(&[]);
+  release.send(()).expect("the holder waits to be released");
+  holder.join().expect("the holder finished");
+
+  forgotten.expect("a removal of nothing has nothing to write, so a held writer cannot refuse it");
+}
+
 fn secure_delete_of(fx: &Fixture, table: &str) -> String {
   rusqlite::Connection::open(fx.project().db_path())
     .unwrap()
