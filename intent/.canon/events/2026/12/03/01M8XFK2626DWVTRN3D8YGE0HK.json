@@ -1,0 +1,15 @@
+{
+  "id": "01M8XFK2626DWVTRN3D8YGE0HK",
+  "ts": "2026-12-03T08:16:01.730Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "cc files and fixes the half-staged defect (vc decision 145; cc todo 72). Next for vc: send laksa-vc and the Desk the issue id, read cc's bank against the brief, and land it with the next batch's whole-suite run. No cut and no push."
+  }
+}

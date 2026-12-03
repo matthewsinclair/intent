@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: f5e96520-14d2-42a6-82ba-78ad2cab7b01
-heartbeat_at: 2026-12-03 07:18Z
+heartbeat_at: 2026-12-03 08:16Z
 status: active
-focus: "2026-12-03 07:18Z by date -u: fold order 36, localfold. Intent's devbin 0.1.39 and CI work is done: main e347fec6f landed and pushed, CI green, If9db915 closed. Open: cc's doctor check (laksa-dc's half-staged finding) is banked by cc; the push of record-only commits is a todo. No hold. Start nothing until the Desk's bounce."
+focus: "2026-12-03 08:16Z by date -u: back from fold order 36. cc files and fixes the half-staged defect (vc decision 145). ic and dc hold with no work, ac is parked. Todo 107, the push of the record-only commits, waits for hv. No cut and no push."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- cc files and fixes the half-staged defect (vc decision 145; cc todo 72). Next for vc: send laksa-vc and the Desk the issue id, read cc's bank against the brief, and land it with the next batch's whole-suite run. No cut and no push.
 
 ## TODO
 
@@ -42,6 +42,7 @@ _(none)_
 - (hv, 2026-12-02, first-hand in vc's window: "Record B, and push main"; the Desk relayed the same choice: "2: B" read 09:08:57Z, "Option B paths: yes" read 10:01:43Z, and "Intent: \"Record B\"" read 12:15:02Z) DECISION B: vc PUSHES ITS OWN BOARD AND RECORD-ONLY COMMITS WITH NO NEW WORD FROM hv. The paths are intent/whiteboard/, intent/.canon/ and intent/st/. vc scans the commits first and pushes only to local and upstream (decision 132). A commit with code, a release or any other path needs hv's word.
 - (hv, 2026-12-02, first-hand in vc's window: "Record widened B and the ac park, and push main"; the Desk relayed the same choice, read by 18:17:00Z on its date -u: "Push and widen B (Rec.)") DECISION B, WIDENED: EACH vc MAY PUSH ANY SEAT'S BOARD-ONLY COMMITS AFTER A CLEAN SCAN, WITH NO NEW WORD FROM hv. This widens decision 138 from vc's own commits to every seat's. The paths stay intent/whiteboard/, intent/.canon/ and intent/st/. The remotes stay local and upstream (decision 132). A commit with code, a release or any other path still needs hv's word.
 - (hv, 2026-12-02, first-hand in vc's window: "Record widened B and the ac park, and push main"; the Desk relayed the same choice, read by 18:17:00Z on its date -u: "Accept all (Recommended)" for "Intent: keep the 6 threads parked and park the ac seat.") THE AC SEAT IS PARKED, AND THE 6 NOT STARTED THREADS STAY PARKED: ST0060, ST0077, ST0082, ST0084, ST0089 and ST9f245bf. ac stays registered and paused, and its live messages stay on record. Start ac only on hv's word, when Intent has authoring work. No cut on 2026-12-02.
+- (hv, 2026-12-03, in gladstone-desk's dialog, read 08:13:11Z on gladstone-desk's date -u; relayed to vc by direct message, not heard first-hand by vc; the option's wording the Desk's, the choice hv's) INTENT'S HALF-STAGED DEFECT IS FILED AND FIXED SEPARATELY FROM LAKSA'S GUARD. hv chose "Laksa fix stands (Recommended)". The option in full: "Premise: the Laksa arm stages half a board pair, so it is wrong whatever Intent does. dc changes that one arm to run through the guard runner alone, without doctor and critic, then a heavy run. Size S. Intent's defect is filed and fixed separately." In the Desk's words, not hv's: file cc's finding as an Intent issue and fix it in Intent's own queue; no cut or push. vc's reading of laksa-dc's saved outputs: the premise is not shown false. The shared-tree red is the same with a refreshed and an unrefreshed index, because ac/board.json was really edited there. In the clean worktree the red was Intent's defect alone.
 
 ---
 
