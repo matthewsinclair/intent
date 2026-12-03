@@ -11,6 +11,8 @@
 //! markdown samples, and a splitter that broke on them would silently shred
 //! the bodies it exists to preserve.
 
+use std::collections::{BTreeMap, BTreeSet};
+
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
@@ -34,6 +36,13 @@ pub struct DocSection {
   pub level: u8,
   /// The bytes under this heading, verbatim, excluding the heading line.
   pub body: String,
+}
+
+impl DocSection {
+  /// Whose this section is.
+  pub fn owner(&self) -> Owner {
+    (self.owner_type.clone(), self.owner_id.clone())
+  }
 }
 
 /// One search result: the section, and the 1-indexed line of its FILE where
@@ -90,6 +99,74 @@ pub fn is_canon_owned(owner_type: &str) -> bool {
 
 /// The owner of a board's and its inboxes' sections: the node's board.
 pub const BOARD_OWNER: &str = "board";
+
+/// Whose a section is, as the index spells it: its `owner_type` and its
+/// `owner_id`.
+pub type Owner = (String, String);
+
+/// What one act did to the prose index: the owners whose sections it changed,
+/// and the sections those owners have after it (issue Ic29ed93).
+///
+/// **THE OWNERS ARE READ OFF THE EMITTER'S SECTIONS, BEFORE THE ACT AND AFTER
+/// IT, AND ARE NEVER NAMED BY HAND.** A partial write that named the rows it
+/// replaces with a filter kept rows the emitter also gave (issue 0234), and a
+/// delete and an insert that each held their own predicate came apart (0605).
+/// Here both come from one value, whose one constructor keeps them together:
+/// a removed record, package or attachment takes its sections with it, and an
+/// owner the act left as it was is not named at all.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct ProseChange {
+  owners: BTreeSet<Owner>,
+  sections: Vec<DocSection>,
+}
+
+impl ProseChange {
+  /// The change from the sections an act's records had to the sections they
+  /// have, each list as the emitter gives it.
+  pub fn between(before: &[DocSection], after: Vec<DocSection>) -> Self {
+    let held = by_owner(before);
+    let given = by_owner(&after);
+    let owners: BTreeSet<Owner> = held
+      .keys()
+      .chain(given.keys())
+      .filter(|owner| held.get(*owner) != given.get(*owner))
+      .map(|(owner_type, owner_id)| (owner_type.to_string(), owner_id.to_string()))
+      .collect();
+    let sections = after
+      .into_iter()
+      .filter(|s| owners.contains(&s.owner()))
+      .collect();
+    Self { owners, sections }
+  }
+
+  /// The owners whose sections the act changed.
+  pub fn owners(&self) -> &BTreeSet<Owner> {
+    &self.owners
+  }
+
+  /// Every section those owners have after the act. An owner the act removed
+  /// has none.
+  pub fn sections(&self) -> &[DocSection] {
+    &self.sections
+  }
+
+  /// Whether the act left every section as it was.
+  pub fn is_empty(&self) -> bool {
+    self.owners.is_empty()
+  }
+}
+
+/// A section list by owner, each owner's sections in the order given.
+fn by_owner(sections: &[DocSection]) -> BTreeMap<(&str, &str), Vec<&DocSection>> {
+  let mut groups: BTreeMap<(&str, &str), Vec<&DocSection>> = BTreeMap::new();
+  for s in sections {
+    groups
+      .entry((s.owner_type.as_str(), s.owner_id.as_str()))
+      .or_default()
+      .push(s);
+  }
+  groups
+}
 
 /// Split one markdown document into sections.
 ///

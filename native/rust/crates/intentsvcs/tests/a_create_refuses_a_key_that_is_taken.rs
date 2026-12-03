@@ -182,7 +182,7 @@ fn create_issue(
     created_issues: &[issue.number],
     expected_threads: &[],
     expected_issues: &[],
-    sections: &[],
+    prose: &intentsvcs::prose::ProseChange::default(),
     envelopes: &[&envelope],
     project_state: intentsvcs::store::ProjectStateEdit::Unchanged,
   })

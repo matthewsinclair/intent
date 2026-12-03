@@ -37,6 +37,9 @@ use crate::sync::{self, FileState, Scope};
 pub struct Canon {
   pub threads: Vec<Thread>,
   pub issues: Vec<Issue>,
+  /// The prose a load read from the index or wrote to it. A canon read from
+  /// the files carries none, because the index is derived from the records the
+  /// store holds ([`rederive_sections`]).
   pub sections: Vec<DocSection>,
   /// One per node, each carrying that node's row, its items, the messages it
   /// sent and its marks on the messages it handled (issue 0612).
@@ -520,17 +523,6 @@ pub fn read(project: &Project) -> Result<Canon, IngestError> {
   }
 
   if findings.is_empty() {
-    // **DERIVED FROM THE ASSEMBLED CANON, NOT ACCUMULATED DURING THE WALK.**
-    // Attachment bytes arrive with `load_blobs` and a caller may carry more in
-    // afterwards, so the index is taken from the finished model through the
-    // one derivation every other caller uses.
-    canon.sections = sections_of(
-      project,
-      &canon.threads,
-      &canon.issues,
-      &canon.boards,
-      canon.declaration.as_ref(),
-    );
     Ok(canon)
   } else {
     Err(Refusal::new(findings).into())
@@ -747,14 +739,7 @@ pub fn load(project: &Project, store: &mut Store) -> Result<Canon, IngestError> 
   recording(store, |store| {
     let mut canon = read(project)?;
     store.rebuild(&canon.threads, &canon.issues)?;
-    let stored = store.hydrate_boards()?;
-    swap_board_sections(
-      project,
-      &mut canon.sections,
-      &stored,
-      canon.declaration.as_ref(),
-    );
-    store.replace_doc_sections(&canon.sections)?;
+    canon.sections = rederive_sections(project, store)?;
     carry_project_state(project, store)?;
     take_event_files(project, store)?;
     record_canon_files(
@@ -1287,9 +1272,8 @@ pub fn load_fresh(project: &Project, store: &mut Store) -> Result<Canon, IngestE
 pub(crate) fn load_warm(project: &Project, store: &Store) -> Result<Option<Canon>, IngestError> {
   let (threads, issues) = store.load_canon()?;
   // **THE STORE'S BOARDS, NOT NONE.** This is the open nearly every command
-  // pays, and a model with no boards is one whose next thread mutation
-  // re-derives the index without them and whose corpus survey leaves
-  // `board.json` in as a file.
+  // pays, and a model with no boards is one whose next board write indexes
+  // every board again and whose corpus survey leaves `board.json` in as a file.
   //
   // **AND A BOARD IS CONTENT, SO IT MAKES THE STORE WARM** (issue 0535). An
   // estate whose store holds boards and no thread or issue would otherwise take
@@ -1440,18 +1424,6 @@ pub fn collect_attachments_into(project: &Project, canon: &mut Canon) -> Vec<Fin
   findings
 }
 
-/// Does this section belong to `id`'s thread?
-///
-/// A thread's own sections carry its id; a work package's carry the thread id
-/// with the sequence appended. Both forms are matched, because a scope that
-/// took a thread's prose and left its work packages' prose behind would leave
-/// the search index describing a thread that no longer exists in that shape --
-/// AC-06.4's failure, content present and findable as something else.
-fn section_of_thread(section: &DocSection, id: &str) -> bool {
-  crate::id::split_wp_address(&section.owner_id)
-    .map_or(section.owner_id == id, |(thread, _)| thread == id)
-}
-
 /// The canon a SCOPED restore installs: named threads take their value from
 /// disk, everything else keeps the value the store already holds.
 ///
@@ -1461,18 +1433,14 @@ fn section_of_thread(section: &DocSection, id: &str) -> bool {
 /// worse defect than the estate-wide read it exists to fix, and a silent one,
 /// because the node that ran it was saving its own work.
 ///
-/// **Issues and prose compose the same way, and the prose half is the one that
-/// is easy to miss.** `doc_sections` feeds the full-text index, so a scoped
-/// restore that replaced every section from disk would take a peer's
+/// **Issues compose the same way, and the prose index follows the composition.**
+/// A scoped restore that indexed every section from disk would take a peer's
 /// uncommitted prose into search while correctly keeping it out of canon --
 /// the same leak, one table over, and invisible because nothing about canon
-/// would look wrong.
-fn compose_scoped(
-  project: &Project,
-  store: &Store,
-  disk: Canon,
-  named: &[String],
-) -> Result<Canon, IngestError> {
+/// would look wrong. So the sections are not composed here: the caller derives
+/// them from the records the store holds once the composition is in it
+/// ([`rederive_sections`]).
+fn compose_scoped(store: &Store, disk: Canon, named: &[String]) -> Result<Canon, IngestError> {
   let scoped = |id: &str| named.iter().any(|n| n == id);
   let (stored_threads, stored_issues) = store.load_canon()?;
 
@@ -1483,29 +1451,13 @@ fn compose_scoped(
   threads.extend(disk.threads.into_iter().filter(|t| scoped(&t.id)));
   threads.sort_by(crate::id::record_order);
 
-  // **THE READ-BACK KEEPS ONLY THE CANON HALF** (issue 0605). The store's file
-  // and whiteboard sections are not this restore's to write: the canon writer
-  // spares them, so handing them back to it inserted each one again beside
-  // itself, one doubling per scoped ingest.
-  let mut sections: Vec<DocSection> = read_sections(project, store)?
-    .into_iter()
-    .filter(|s| crate::prose::is_canon_owned(&s.owner_type))
-    .filter(|s| !named.iter().any(|id| section_of_thread(s, id)))
-    .collect();
-  sections.extend(
-    disk
-      .sections
-      .into_iter()
-      .filter(|s| named.iter().any(|id| section_of_thread(s, id))),
-  );
-
   // Issues are not threads, so a thread scope does not name any of them and
   // they all keep the store's value. `sync <issue>` is a surface that does not
   // exist yet; when it does, it composes here by the same rule.
   Ok(Canon {
     threads,
     issues: stored_issues,
-    sections,
+    sections: Vec::new(),
     boards: store.hydrate_boards()?,
     declaration: store.wb_declaration()?,
   })
@@ -1721,7 +1673,7 @@ fn resync_inner(
   };
   let mut canon = match scope.named() {
     None => canon,
-    Some(named) => compose_scoped(project, store, canon, named)?,
+    Some(named) => compose_scoped(store, canon, named)?,
   };
 
   // **AFTER THE SCOPE NARROWS, NEVER BEFORE.** A scoped run carries only the
@@ -1811,7 +1763,18 @@ fn resync_inner(
     // carry the peer's write yet -- and the rest of this pass, which exists to
     // warm, has nothing left to do.
     Load::WarmIfCold => {
-      if !store.warm_if_cold(&canon.threads, &canon.issues, &canon.boards)? {
+      // A cold store warms with the declaration too, so a fresh clone holds the
+      // team its canon file declares (ST0092 WP-03, AC-03.8).
+      let warmed = store.warm_if_cold(
+        &canon.threads,
+        &canon.issues,
+        &canon.boards,
+        canon.declaration.as_ref(),
+        &|threads, issues, boards, declaration| {
+          sections_of(project, threads, issues, boards, declaration)
+        },
+      )?;
+      let Some(sections) = warmed else {
         let (threads, issues) = store.load_canon()?;
         return Ok(Canon {
           threads,
@@ -1820,10 +1783,8 @@ fn resync_inner(
           boards: store.hydrate_boards()?,
           declaration: store.wb_declaration()?,
         });
-      }
-      // A cold store warms with the declaration too, so a fresh clone holds the
-      // team its canon file declares (ST0092 WP-03, AC-03.8).
-      store.replace_declaration(canon.declaration.as_ref())?;
+      };
+      canon.sections = sections;
     }
   }
   // **ONLY AN UNSCOPED `Restore` CARRIES BOARDS FROM DISK INTO THE STORE HERE.**
@@ -1853,20 +1814,16 @@ fn resync_inner(
   // **AND THE PROSE INDEX IS REPLACED ONLY AFTER THAT IS DECIDED**, so its board
   // half is derived from the boards the store holds rather than from the disk
   // read above, which does not carry a board write whose extract has not been
-  // projected yet.
+  // projected yet. A cold warm has written its index in its own transaction.
   if scope.named().is_none() && load == Load::Restore {
     store.replace_boards(&canon.boards)?;
     store.replace_declaration(canon.declaration.as_ref())?;
   }
   canon.boards = store.hydrate_boards()?;
-  swap_board_sections(
-    project,
-    &mut canon.sections,
-    &canon.boards,
-    canon.declaration.as_ref(),
-  );
   canon.declaration = store.wb_declaration()?;
-  store.replace_doc_sections(&canon.sections)?;
+  if load != Load::WarmIfCold {
+    canon.sections = rederive_sections(project, store)?;
+  }
   carry_project_state(project, store)?;
   // **AN INGEST RENDER NEVER TOUCHES THE EVENT FILES; ITS COMMIT TAKES THEM.**
   // The plan previews an ingest against a shadow store that holds no events,
@@ -2339,7 +2296,7 @@ impl Validated for IssueV3 {
 /// projections rebuilt from `thread.json` on every load, so this is one truth
 /// carrying two indexes, which is what an index is. The authored/generated
 /// line D02 protects is untouched: nothing here is written back to a file.
-/// **THE PROSE INDEX, DERIVED FROM A CANON. THE ONLY PLACE THAT HAPPENS**
+/// **THE PROSE INDEX, DERIVED FROM RECORDS. THE ONLY PLACE THAT HAPPENS**
 /// (issue 0234, and the Highlander rule this file already keeps for rows).
 ///
 /// Three callers used to derive it separately and all three disagreed, in both
@@ -2363,14 +2320,44 @@ impl Validated for IssueV3 {
 ///
 /// Both defects are the same defect: a partial re-derivation has to name what
 /// it is replacing, and a name that drifts from what the emitter emits is
-/// invisible. **This function replaces the whole index from the whole model**,
-/// so there is no set to name and nothing to drift.
+/// invisible. So a door that replaces the estate derives the whole index from
+/// the whole model here, and a write to some records derives those records'
+/// sections from [`record_sections`], before its act and after it, and replaces
+/// the owners whose sections differ ([`prose::ProseChange`], issue Ic29ed93).
+/// Neither has a set to name, so nothing can drift.
+///
+/// **A RELEASE THAT CHANGES WHAT THIS GIVES MUST INDEX EACH STORE AGAIN.** A
+/// write no longer brings the records it did not change up to a new derivation;
+/// `intent upgrade` does, as every door that replaces the estate does.
 pub fn sections_of(
   project: &Project,
   threads: &[Thread],
   issues: &[Issue],
   boards: &[crate::model::Board],
   declaration: Option<&crate::model::TeamDeclaration>,
+) -> Vec<DocSection> {
+  let mut out = record_sections(project, threads, issues);
+  out.append(&mut board_sections(project, boards, declaration));
+  out
+}
+
+/// Replace the canon half of the prose index with what the records the store
+/// holds derive, and return it.
+pub fn rederive_sections(
+  project: &Project,
+  store: &mut Store,
+) -> Result<Vec<DocSection>, StoreError> {
+  store.rederive_doc_sections(&|threads, issues, boards, declaration| {
+    sections_of(project, threads, issues, boards, declaration)
+  })
+}
+
+/// The prose sections of the threads and the issues given, their work packages
+/// and attachments included.
+pub fn record_sections<'a>(
+  project: &Project,
+  threads: impl IntoIterator<Item = &'a Thread>,
+  issues: impl IntoIterator<Item = &'a Issue>,
 ) -> Vec<DocSection> {
   let mut out = Vec::new();
   for thread in threads {
@@ -2396,7 +2383,6 @@ pub fn sections_of(
       &issue.body,
     ));
   }
-  out.append(&mut board_sections(project, boards, declaration));
   out
 }
 
@@ -2441,25 +2427,6 @@ pub fn board_sections(
     }
   }
   out
-}
-
-/// Make the board half of a section list describe `boards`, leaving the
-/// thread and issue halves exactly as they were derived.
-///
-/// **THE BOARDS A SECTION LIST IS DERIVED FROM ARE THE STORE'S, NOT THE
-/// DISK'S.** A read derives sections from whatever `board.json` sits on disk,
-/// and the store is where a board write lands first; replacing the index from
-/// the read would erase every board section a write had stored before its
-/// extract was projected -- measured: 14 board sections after `wb add`, 0 after
-/// the next `intent search` opened the project.
-pub fn swap_board_sections(
-  project: &Project,
-  sections: &mut Vec<DocSection>,
-  boards: &[crate::model::Board],
-  declaration: Option<&crate::model::TeamDeclaration>,
-) {
-  sections.retain(|s| s.owner_type != prose::BOARD_OWNER);
-  sections.append(&mut board_sections(project, boards, declaration));
 }
 
 pub fn collect_thread_prose(project: &Project, out: &mut Vec<DocSection>, thread: &Thread) {

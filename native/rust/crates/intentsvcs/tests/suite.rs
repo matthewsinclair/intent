@@ -101,6 +101,8 @@ mod a_view_an_older_renderer_wrote_is_not_a_hand_edit;
 mod a_work_packages_criteria_are_its_scoped_rows;
 #[path = "a_write_refuses_a_record_that_moved_under_it.rs"]
 mod a_write_refuses_a_record_that_moved_under_it;
+#[path = "a_write_replaces_only_its_own_prose.rs"]
+mod a_write_replaces_only_its_own_prose;
 #[path = "a_write_waits_for_the_lock_rather_than_refusing.rs"]
 mod a_write_waits_for_the_lock_rather_than_refusing;
 #[path = "absent_manifest_is_not_unreadable.rs"]

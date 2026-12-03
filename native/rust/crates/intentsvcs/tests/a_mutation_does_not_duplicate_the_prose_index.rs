@@ -1,10 +1,12 @@
 //! **THE PROSE INDEX IS A REPLACEMENT, NOT AN ACCUMULATION** (issue 0234).
 //!
-//! Every mutation recomputes `doc_sections` alongside the model, because work
-//! package text is DERIVED FROM CANON (D28) and an index left behind would let
-//! `intent search` answer from the previous model. The recompute kept the
-//! sections it did not derive and re-derived the rest -- and the two sets were
-//! named by a filter on `owner_type` that only ever excluded `work-package`.
+//! A mutation writes its records' sections of `doc_sections` with the records
+//! (issue Ic29ed93), because work package text is DERIVED FROM CANON (D28) and
+//! an index left behind would let `intent search` answer from the previous
+//! model. When this was found, every mutation recomputed the whole table: it
+//! kept the sections it did not derive and re-derived the rest, and the two
+//! sets were named by a filter on `owner_type` that only ever excluded
+//! `work-package`.
 //!
 //! The emitter was called `collect_wp_text` and emits THREE kinds of section:
 //! a thread's own objective and context, one per text attachment, and one per

@@ -348,7 +348,9 @@ fn the_two_prose_writers_leave_each_other_alone() {
   };
 
   store
-    .replace_doc_sections(&[section("thread", "ST0001", "intent/st/ST0001/info.md")])
+    .rederive_doc_sections(&|_, _, _, _| {
+      vec![section("thread", "ST0001", "intent/st/ST0001/info.md")]
+    })
     .expect("canon");
   store
     .replace_file_sections(&[section(FILE_OWNER, "README.md", "README.md")])
@@ -358,7 +360,9 @@ fn the_two_prose_writers_leave_each_other_alone() {
   assert_eq!(both.len(), 2, "both halves are in the table: {both:?}");
 
   store
-    .replace_doc_sections(&[section("thread", "ST0002", "intent/st/ST0002/info.md")])
+    .rederive_doc_sections(&|_, _, _, _| {
+      vec![section("thread", "ST0002", "intent/st/ST0002/info.md")]
+    })
     .expect("canon again");
   let after = store.doc_sections().expect("sections");
   assert!(
@@ -497,7 +501,9 @@ fn the_section_files_door_answers_one_owner_type_and_nothing_else() {
   };
   let mut store = Store::open_in_memory().expect("store");
   store
-    .replace_doc_sections(&[section("thread", "ST0001", "intent/st/ST0001/design.md", 0)])
+    .rederive_doc_sections(&|_, _, _, _| {
+      vec![section("thread", "ST0001", "intent/st/ST0001/design.md", 0)]
+    })
     .expect("canon sections");
   store
     .replace_wb_sections_for(

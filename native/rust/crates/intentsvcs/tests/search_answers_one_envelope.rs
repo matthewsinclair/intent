@@ -52,12 +52,11 @@ fn a_board_and_an_inbox_are_found_where_their_views_sit() {
     .expect("a hold");
   f.wb_ask("vc", "cc", "the numbat order", None, false)
     .expect("a message");
-  // A thread mutation re-derives the whole index from the model it holds, so
-  // it is the write that would put a stale board back.
+  // A thread mutation writes its own record's sections (issue Ic29ed93), so
+  // the boards' stay as their own writes left them.
   f.st_new("A thread written after the board")
     .expect("mint a thread");
-  // And a fresh open of the same store, which re-derives the index from what
-  // it reads -- the open every command pays.
+  // And a fresh open of the same store, the open every command pays.
   drop(f);
   let mut f = fx.facade_on_disk();
 

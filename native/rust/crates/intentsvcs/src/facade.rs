@@ -6040,17 +6040,8 @@ impl Facade {
   /// [`Facade::index_rebuild`]'s, which the verb runs next, and a second
   /// writer of them here would be a second home for the walk.
   fn rederive_prose(&mut self) -> Result<(), FacadeError> {
-    self.canon.sections = ingest::sections_of(
-      &self.project,
-      &self.canon.threads,
-      &self.canon.issues,
-      &self.canon.boards,
-      self.canon.declaration.as_ref(),
-    );
-    self
-      .store
-      .replace_doc_sections(&self.canon.sections)
-      .map_err(FacadeError::Store)?;
+    self.canon.sections =
+      ingest::rederive_sections(&self.project, &mut self.store).map_err(FacadeError::Store)?;
     let migrated: Vec<String> = self
       .canon
       .boards
@@ -6321,6 +6312,11 @@ impl Facade {
       }
       let mut store = Store::open(&project.db_path())?;
       store.rebuild(&threads, &issues)?;
+      // **AND THE PROSE INDEX, WHICH THE REBUILD DOES NOT WRITE** (issue
+      // Ic29ed93). A later write indexes the records it changes and no others,
+      // so a record the upgrade put here would be found by its words only once
+      // something changed it.
+      ingest::rederive_sections(project, &mut store)?;
       // **AND THE PROJECT STATE, WHICH THE REBUILD DOES NOT CARRY** (issue
       // 0485). On a cold store the rebuild left no `project` row, so every
       // later render read no DONE watermark from the store while `doctor` read
@@ -11052,33 +11048,31 @@ impl Facade {
   /// Bring the model's boards and the prose index up to what a board write
   /// just stored. Every whiteboard write ends here.
   ///
-  /// **THE SAME DERIVATION AND THE SAME WRITER A THREAD MUTATION USES**:
-  /// `sections_of` over the whole model and `replace_doc_sections`, never a
-  /// board-only patch of the index. A mutation clones `self.canon` and indexes
-  /// what the clone carries, so the boards are refreshed there too, or the next
-  /// thread mutation in a long-lived facade would put a stale board back.
+  /// **THE BOARDS' SECTIONS AND NO OTHERS** (issue Ic29ed93), as a thread
+  /// mutation writes its own records' alone: from the boards this model held to
+  /// the boards the store holds, so a board neither this write nor a peer's
+  /// moved is left as it is. The team declaration is a board-level row (ST0092
+  /// WP-03) and decides which inboxes have a view, so it is read with them.
   ///
   /// **NOT IN THE BOARD WRITE'S OWN TRANSACTION**, which a thread mutation's
   /// index is. A failure between the two leaves the row written and the index
-  /// one write behind, reported as this call's error rather than swallowed, and
-  /// the next board write or rebuild derives the whole index again.
+  /// one write behind, reported as this call's error rather than swallowed. The
+  /// model moves only once the index has, so this facade's next board write
+  /// writes what this one did not. In a later process the board's own next
+  /// change does, and so does every door that replaces the estate.
   fn reindex_boards(&mut self) -> Result<(), FacadeError> {
-    self.canon.boards = self.boards()?;
-    // The team declaration is a board-level row (ST0092 WP-03), so a board
-    // write that moved it renders it from the store as it renders a board.
-    self.canon.declaration = self.store.wb_declaration().map_err(FacadeError::Store)?;
-    let sections = ingest::sections_of(
+    let before = ingest::board_sections(
       &self.project,
-      &self.canon.threads,
-      &self.canon.issues,
       &self.canon.boards,
       self.canon.declaration.as_ref(),
     );
-    self
+    let project = &self.project;
+    (self.canon.boards, self.canon.declaration) = self
       .store
-      .replace_doc_sections(&sections)
+      .refresh_board_sections(&before, |boards, declaration| {
+        ingest::board_sections(project, boards, declaration)
+      })
       .map_err(FacadeError::Store)?;
-    self.canon.sections = sections;
     Ok(())
   }
 
@@ -15132,21 +15126,12 @@ impl Facade {
         store.rebuild(&canon.threads, &canon.issues)?;
       }
 
-      // **The index is derived during `read`, which by design has not seen the
-      // attachments yet, so it has to be re-derived here or the carry lands in
-      // canon and reaches the FTS index nowhere.** That is AC-06.4's failure
-      // shape exactly -- content present and findable by nothing -- so rebuilding
-      // the thread sections is part of the carry rather than a tidy-up after it.
-      if !canon.threads.is_empty() {
-        canon.sections = ingest::sections_of(
-          project,
-          &canon.threads,
-          &canon.issues,
-          &canon.boards,
-          canon.declaration.as_ref(),
-        );
-        store.replace_doc_sections(&canon.sections)?;
-      }
+      // **The index `resync` wrote has by design not seen the attachments yet,
+      // so it has to be re-derived here or the carry lands in canon and reaches
+      // the FTS index nowhere.** That is AC-06.4's failure shape exactly,
+      // content present and findable by nothing, so rebuilding the sections is
+      // part of the carry rather than a tidy-up after it.
+      canon.sections = ingest::rederive_sections(project, store)?;
 
       Ok(canon)
     })?;
@@ -22790,27 +22775,6 @@ impl Facade {
     // the same transaction as the rows it describes. Reading a clock and
     // writing the value would hold it across a gap the write could be
     // retried or deferred inside.
-    // The prose index is refreshed with the derived tables, not left behind.
-    //
-    // Prose is DERIVED FROM CANON (D28), so a mutation that rebuilt the model
-    // and left `doc_sections` alone would leave `intent search` answering from
-    // the previous model -- silently, since a search that finds nothing looks
-    // exactly like a search with no matches.
-    //
-    // **THE WHOLE INDEX, FROM THE WHOLE POST-MUTATION MODEL** (issue 0234).
-    // This used to keep part of the previous index and recompute the rest, and
-    // naming the part to keep is what went wrong: the filter excluded
-    // `work-package` while the emitter also produced two kinds of `thread`
-    // section, so every mutation left one more copy of a thread's prose
-    // behind, and issue prose was never derived here at all. `sections_of` has
-    // no set to name.
-    let sections = ingest::sections_of(
-      &self.project,
-      &next.threads,
-      &next.issues,
-      &next.boards,
-      next.declaration.as_ref(),
-    );
 
     // THE DATABASE IS THE MUTATION (D01, reversed by hv 2026-08-15: the DB is
     // the SSOT and the files are re-creatable).
@@ -22894,6 +22858,46 @@ impl Facade {
       .filter(|c| changed_issue_numbers.contains(&c.number))
       .collect();
 
+    // The prose index is refreshed with the derived tables, not left behind.
+    //
+    // Prose is DERIVED FROM CANON (D28), so a mutation that rebuilt the model
+    // and left `doc_sections` alone would leave `intent search` answering from
+    // the previous model. It would say nothing, since a search that finds
+    // nothing looks exactly like a search with no matches.
+    //
+    // **THE SECTIONS OF THE RECORDS THIS ACT CHANGED, AND OF NO OTHER** (issue
+    // Ic29ed93). The whole index, derived from this facade's model, put back
+    // the older words of every record a peer had changed since the model was
+    // read. What to replace is read off the emitter, for the records before the
+    // act and after it, and is never named here: a filter that named it missed
+    // two kinds of section (issue 0234). The sections before the act are the
+    // store's own, because the compare-and-swap refuses a changed record that
+    // moved.
+    let prose = crate::prose::ProseChange::between(
+      &ingest::record_sections(
+        &self.project,
+        expected_threads.iter().copied().chain(
+          self
+            .canon
+            .threads
+            .iter()
+            .filter(|t| removed_threads.contains(&t.id)),
+        ),
+        expected_issues.iter().copied().chain(
+          self
+            .canon
+            .issues
+            .iter()
+            .filter(|i| removed_issues.contains(&i.number)),
+        ),
+      ),
+      ingest::record_sections(
+        &self.project,
+        changed_threads.iter().copied(),
+        changed_issues.iter().copied(),
+      ),
+    );
+
     let dates = self
       .store
       .commit_mutation(crate::store::Mutation {
@@ -22905,7 +22909,7 @@ impl Facade {
         created_issues: &created_issues,
         expected_threads: &expected_threads,
         expected_issues: &expected_issues,
-        sections: &sections,
+        prose: &prose,
         envelopes: &envelopes.iter().collect::<Vec<_>>(),
         project_state,
       })

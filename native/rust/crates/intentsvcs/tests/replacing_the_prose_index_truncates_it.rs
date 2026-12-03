@@ -1,11 +1,13 @@
 //! **THE SECOND MECHANISM OF ISSUE 0234, AND THE ONE THAT ACCOUNTS FOR THE
 //! GIGABYTES.**
 //!
-//! `doc_sections` is written one way only: emptied and refilled. `DELETE FROM`
-//! an FTS5 table does not remove the deleted rows' terms from the inverted
-//! index -- it writes a DELETE MARKER for each of them into `doc_sections_data`
-//! -- so under this write pattern the index accumulates tombstones on every
-//! mutation, for the life of the store.
+//! When this was found, `doc_sections` was written one way only, emptied and
+//! refilled, and a door that replaces the estate still writes it so. `DELETE
+//! FROM` an FTS5 table does not remove the deleted rows' terms from the inverted
+//! index: it writes a DELETE MARKER for each of them into `doc_sections_data`.
+//! So under that pattern the index accumulated tombstones on every mutation, for
+//! the life of the store. A write to one record replaces that record's sections
+//! alone (issue Ic29ed93), and an arm below holds that it leaves none.
 //!
 //! **NOTHING REPORTS IT.** The row count is correct, the content table is the
 //! right size, searches keep answering correctly, and `VACUUM` reclaims none of
@@ -52,17 +54,15 @@ fn index_bytes(fx: &Fixture, shadow: &str) -> i64 {
 fn replacing_the_index_truncates_it_rather_than_tombstoning_it() {
   let fx = Fixture::new();
   fx.write_thread(&sample_thread("ST0001"));
-  let canon = ingest::read(&fx.project()).expect("read the canon");
-  assert!(
-    !canon.sections.is_empty(),
-    "the fixture indexed no prose at all, so nothing below can observe growth"
-  );
+  let project = fx.project();
 
   {
-    let mut store = Store::open(&fx.project().db_path()).expect("open the store");
-    store
-      .replace_doc_sections(&canon.sections)
-      .expect("the first write");
+    let mut store = Store::open(&project.db_path()).expect("open the store");
+    let canon = ingest::load(&project, &mut store).expect("the first write");
+    assert!(
+      !canon.sections.is_empty(),
+      "the fixture indexed no prose at all, so nothing below can observe growth"
+    );
   }
   let once = index_bytes(&fx, "doc_sections_data");
   assert!(
@@ -72,13 +72,11 @@ fn replacing_the_index_truncates_it_rather_than_tombstoning_it() {
 
   // **THE SAME SECTIONS, TWENTY MORE TIMES.** Identical input is the point: a
   // store holding exactly what it held before must not have grown. Twenty is
-  // an ordinary week of mutations on a live project, not a stress test.
+  // an ordinary week of ingests on a live project, not a stress test.
   {
-    let mut store = Store::open(&fx.project().db_path()).expect("reopen the store");
+    let mut store = Store::open(&project.db_path()).expect("reopen the store");
     for _ in 0..20 {
-      store
-        .replace_doc_sections(&canon.sections)
-        .expect("a replacement");
+      ingest::rederive_sections(&project, &mut store).expect("a replacement");
     }
   }
   let twenty_one = index_bytes(&fx, "doc_sections_data");
@@ -87,6 +85,40 @@ fn replacing_the_index_truncates_it_rather_than_tombstoning_it() {
     twenty_one <= once * 2,
     "twenty-one identical writes left an index {twenty_one} bytes wide where one write leaves {once} -- \
      the replacement is tombstoning the old terms instead of truncating them"
+  );
+}
+
+#[test]
+fn edits_of_one_record_leave_no_tombstones() {
+  // Issue Ic29ed93: a mutation deletes the sections of the records it changed
+  // and runs no `rebuild`, so the tables' `secure-delete` is what keeps its
+  // deletes from leaving tombstones, as it is for the scoped refresh below.
+  let fx = Fixture::new();
+  fx.write_thread(&sample_thread("ST0001"));
+  let mut f = fx.facade_on_disk();
+  let number = f
+    .issue_add("an issue", None, None, "its first words")
+    .expect("the issue is filed");
+  let mut reword = |round: usize| {
+    let word = if round.is_multiple_of(2) {
+      "quoll"
+    } else {
+      "bilby"
+    };
+    let body: String = (0..60).map(|i| format!("{word} {word}{i}\n")).collect();
+    f.issue_edit(number, Some(&body), None, None)
+      .expect("the issue is reworded");
+  };
+  reword(1);
+  let once = index_bytes(&fx, "doc_sections_data");
+  for round in 2..22 {
+    reword(round);
+  }
+  let twenty_one = index_bytes(&fx, "doc_sections_data");
+  assert!(
+    twenty_one <= once * 2,
+    "twenty-one edits of one issue left an index {twenty_one} bytes wide where one leaves {once}: \
+     the scoped delete is tombstoning the old terms"
   );
 }
 

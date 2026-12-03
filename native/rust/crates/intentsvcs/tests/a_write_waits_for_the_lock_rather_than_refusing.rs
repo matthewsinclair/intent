@@ -181,7 +181,7 @@ fn secure_delete_is_on_after_a_mutation_an_ingest_and_an_index_rebuild() {
   f.ac_edit(
     "ST0001",
     "AC-03.1",
-    Some("a mutation replaces the canon half".to_string()),
+    Some("a mutation writes its record's sections".to_string()),
     None,
   )
   .expect("the edit lands");

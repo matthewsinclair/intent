@@ -22,7 +22,7 @@ use crate::model::{
   RowChange, THREAD_SCHEMA, Thread, WbHandled, WbItem, WbMessage, WbMessageState, WbNode, WbSent,
   WorkPackage, enum_str,
 };
-use crate::prose::DocSection;
+use crate::prose::{DocSection, ProseChange};
 use crate::sync::FileEntry;
 
 /// The DDL face. Applied verbatim on open; committed under `schema/ddl.sql`
@@ -2789,7 +2789,7 @@ const MATCH_MARK: char = '\u{E000}';
 /// can because the row says which is which.** `owner_type` is `file` for the
 /// repository's own prose, `wb_node` for a whiteboard node's carried history
 /// and an entity kind for canon's, so each writer's delete-missing names its
-/// own half in SQL. See [`Store::replace_doc_sections`] for why the index's
+/// own half in SQL. See [`Store::rederive_doc_sections`] for why the index's
 /// other tables are not arranged this way.
 ///
 /// **THE WHITEBOARD HALF IS SCOPED TO ONE NODE AND THE OTHER TWO ARE NOT**,
@@ -2803,6 +2803,16 @@ enum ProseHalf<'a> {
   Files,
   Whiteboard(&'a str),
 }
+
+/// How the canon half of the prose index is derived from records:
+/// `ingest::sections_of`. The derivation is not the store's to make, so it is
+/// handed in, as [`Store::rebuild_deciding`]'s decision is.
+pub type ProseEmitter<'a> = &'a dyn Fn(
+  &[Thread],
+  &[Issue],
+  &[Board],
+  Option<&crate::model::TeamDeclaration>,
+) -> Vec<DocSection>;
 
 /// One `doc_sections` row, from its first seven columns in declaration order.
 fn section_from(row: &rusqlite::Row<'_>) -> rusqlite::Result<DocSection> {
@@ -3370,7 +3380,9 @@ pub struct Mutation<'a> {
   /// verb -- the same rule `created_threads` states, for the same reason.
   pub expected_threads: &'a [&'a Thread],
   pub expected_issues: &'a [&'a Issue],
-  pub sections: &'a [DocSection],
+  /// What this mutation did to the prose index: the sections of the records it
+  /// changed, and no other record's (issue Ic29ed93).
+  pub prose: &'a ProseChange,
   /// The events this mutation records, written inside its own transaction.
   ///
   /// **A SLICE RATHER THAN ONE, BECAUSE A FIAT CASCADE MOVES SEVERAL ENTITIES IN
@@ -3669,6 +3681,19 @@ impl WbWrite<'_> {
        OR readme_baseline IS NOT ?5",
       params![d.base, layers, d.mediator, d.human, d.readme_baseline],
     )?;
+    Ok(())
+  }
+
+  /// Make the board's team declaration the one given, or none: what a warm and
+  /// a restore write of it.
+  fn restore_declaration(
+    &mut self,
+    declaration: Option<&crate::model::TeamDeclaration>,
+  ) -> Result<(), StoreError> {
+    match declaration {
+      Some(d) => self.set_declaration(d)?,
+      None => self.moved += self.tx.execute("DELETE FROM wb_declaration", [])?,
+    }
     Ok(())
   }
 
@@ -5146,9 +5171,9 @@ impl Store {
         closed,
       });
     }
-    // The canon half: this is the rebuild from canon, and the repository's own
-    // prose is not its to delete.
-    Self::write_doc_sections(&tx, change.sections, ProseHalf::Canon)?;
+    // The prose of the records this mutation changed. A record a peer changed
+    // after this one's caller opened keeps the sections the peer's write gave it.
+    Self::write_prose_change(&tx, change.prose)?;
     // **AND THE PROJECT STATE, IN THIS TRANSACTION, WHICH IS THE WHOLE OF
     // AC-14.7.** The clock is the database's, read inside the statement, so
     // this keeps D42 for the same reason the envelope does: a time read in Rust
@@ -5263,7 +5288,7 @@ impl Store {
   }
 
   /// **Warm an EMPTY store from canon, and do nothing to one that is not**
-  /// (0131). Returns whether it warmed.
+  /// (0131). Returns the prose it indexed, or `None` where it did nothing.
   ///
   /// The cold path used to decide "empty" in `load_fresh` and rebuild much
   /// later, inside `resync`. Between the two a peer could commit its first
@@ -5291,12 +5316,19 @@ impl Store {
   /// every open. Each of those warms would restore the disk's boards over the
   /// store's, reverting a board write whose file had not landed: 0216's shape,
   /// on the one table this warm now writes.
+  ///
+  /// **THE DECLARATION AND THE PROSE INDEX LAND IN THIS TRANSACTION TOO** (issue
+  /// Ic29ed93). A later open reads this store as warm and writes neither, and a
+  /// write indexes its own records alone, so a warm that ended between its
+  /// records and its index would leave `intent search` finding nothing.
   pub fn warm_if_cold(
     &mut self,
     threads: &[Thread],
     issues: &[Issue],
     boards: &[Board],
-  ) -> Result<bool, StoreError> {
+    declaration: Option<&crate::model::TeamDeclaration>,
+    emit: ProseEmitter<'_>,
+  ) -> Result<Option<Vec<DocSection>>, StoreError> {
     let mut w = WbWrite {
       tx: Self::write_tx(&mut self.conn)?,
       moved: 0,
@@ -5307,12 +5339,14 @@ impl Store {
       |row| row.get(0),
     )?;
     if held > 0 {
-      return Ok(false);
+      return Ok(None);
     }
     Self::replace_estate(&w.tx, threads, issues)?;
     w.restore(boards)?;
+    w.restore_declaration(declaration)?;
+    let sections = Self::rederive_on(&w.tx, emit)?;
     w.tx.commit()?;
-    Ok(true)
+    Ok(Some(sections))
   }
 
   /// Rebuild the store from canon CHOSEN UNDER THE WRITE LOCK (issue `0216`).
@@ -7055,9 +7089,16 @@ impl Store {
   /// The board's team declaration, or `None` for a board that declares no
   /// profile (ST0092 WP-03).
   pub fn wb_declaration(&self) -> Result<Option<crate::model::TeamDeclaration>, StoreError> {
+    Self::wb_declaration_on(&self.conn)
+  }
+
+  /// [`Store::wb_declaration`] on any connection, for a write that derives from
+  /// the declaration inside its own transaction.
+  fn wb_declaration_on(
+    conn: &rusqlite::Connection,
+  ) -> Result<Option<crate::model::TeamDeclaration>, StoreError> {
     use rusqlite::OptionalExtension;
-    let row = self
-      .conn
+    let row = conn
       .query_row(
         "SELECT base, layers, mediator, human, readme_baseline FROM wb_declaration WHERE id = 1",
         [],
@@ -7230,10 +7271,7 @@ impl Store {
       tx: Self::write_tx(&mut self.conn)?,
       moved: 0,
     };
-    match declaration {
-      Some(d) => w.set_declaration(d)?,
-      None => w.moved += w.tx.execute("DELETE FROM wb_declaration", [])?,
-    }
+    w.restore_declaration(declaration)?;
     w.tx.commit()?;
     Ok(())
   }
@@ -7553,7 +7591,18 @@ impl Store {
     Ok(out)
   }
 
-  /// Replace the CANON half of the prose index in one transaction.
+  /// Replace the CANON half of the prose index with what `emit` derives from
+  /// the records this store holds, and return it.
+  ///
+  /// **THE RECORDS ARE READ UNDER THE WRITER LOCK THE REPLACEMENT HOLDS** (issue
+  /// Ic29ed93). Derived from records read before it, the whole half went back
+  /// to what they said: a record a peer committed meanwhile lost its newer
+  /// words, and one the peer filed left the index.
+  ///
+  /// **FOR THE DOORS THAT REPLACE THE ESTATE**: an ingest, a restore, an
+  /// upgrade and the index's own rebuild. A write to one record takes
+  /// [`Store::commit_mutation`], and a board's takes
+  /// [`Store::refresh_board_sections`].
   ///
   /// **THE PROSE TABLE HAS TWO WRITERS AND THEY DELETE ONLY THEIR OWN ROWS.**
   /// The canon ingest owns every section that belongs to an entity; the search
@@ -7568,10 +7617,81 @@ impl Store {
   /// delete-missing could not be scoped and the writer that ran last deleted
   /// the other's rows. Here the row carries its own answer in `owner_type`, so
   /// each writer names its own half in SQL and knows nothing about the other's.
-  pub fn replace_doc_sections(&mut self, sections: &[DocSection]) -> Result<(), StoreError> {
+  pub fn rederive_doc_sections(
+    &mut self,
+    emit: ProseEmitter<'_>,
+  ) -> Result<Vec<DocSection>, StoreError> {
     let tx = Self::write_tx(&mut self.conn)?;
-    Self::write_doc_sections(&tx, sections, ProseHalf::Canon)?;
+    let sections = Self::rederive_on(&tx, emit)?;
     tx.commit()?;
+    Ok(sections)
+  }
+
+  /// The body [`Store::rederive_doc_sections`] and [`Store::warm_if_cold`] run
+  /// inside their own transaction.
+  fn rederive_on(
+    conn: &rusqlite::Connection,
+    emit: ProseEmitter<'_>,
+  ) -> Result<Vec<DocSection>, StoreError> {
+    let sections = emit(
+      &Self::hydrate_threads(conn, None)?,
+      &Self::hydrate_issues(conn, None)?,
+      &Self::hydrate_boards_on(conn)?,
+      Self::wb_declaration_on(conn)?.as_ref(),
+    );
+    Self::write_doc_sections(conn, &sections, ProseHalf::Canon)?;
+    Ok(sections)
+  }
+
+  /// Bring the boards' sections up to the boards this store holds, and return
+  /// the boards and the declaration they were derived from.
+  ///
+  /// `before` is the sections of the boards the caller held, so the write names
+  /// the owners its board write moved and no others (issue Ic29ed93). The
+  /// boards are read under the writer lock the write holds, so a peer's board
+  /// write lands wholly before or wholly after both.
+  pub fn refresh_board_sections(
+    &mut self,
+    before: &[DocSection],
+    emit: impl FnOnce(&[Board], Option<&crate::model::TeamDeclaration>) -> Vec<DocSection>,
+  ) -> Result<(Vec<Board>, Option<crate::model::TeamDeclaration>), StoreError> {
+    let tx = Self::write_tx(&mut self.conn)?;
+    let boards = Self::hydrate_boards_on(&tx)?;
+    let declaration = Self::wb_declaration_on(&tx)?;
+    let after = emit(&boards, declaration.as_ref());
+    Self::write_prose_change(&tx, &ProseChange::between(before, after))?;
+    tx.commit()?;
+    Ok((boards, declaration))
+  }
+
+  /// Write what one act did to the prose index: the sections of the owners it
+  /// changed, and no others (issue Ic29ed93).
+  ///
+  /// **NO `rebuild`, SO THE WRITER LOCK IS HELD FOR THE ACT'S OWN SECTIONS AND
+  /// ONE SCAN OF THE TABLE.** A `rebuild` reads every row the delete left, which
+  /// is every section the act did not change. `secure-delete` is on (schema
+  /// 26), so the delete writes none of the tombstones a `rebuild` clears, as in
+  /// [`Store::replace_sections_for`].
+  ///
+  /// **AND NO CHECK OF THE TABLE, FOR THE SAME REASON.** A secure delete can
+  /// leave the index damaged (see `repair_if_damaged`), and a write of this
+  /// kind neither finds that nor heals it. Doctor reports it, and intentd's
+  /// sweep ([`Store::repair_search_table`]) or `intent index rebuild` heals it.
+  fn write_prose_change(
+    conn: &rusqlite::Connection,
+    change: &ProseChange,
+  ) -> Result<(), StoreError> {
+    if change.is_empty() {
+      return Ok(());
+    }
+    conn.execute(
+      "DELETE FROM doc_sections WHERE (owner_type, owner_id) IN \
+       (SELECT value ->> 0, value ->> 1 FROM json_each(?1))",
+      params![serde_json::to_string(change.owners())?],
+    )?;
+    for s in change.sections() {
+      insert_doc_section(conn, s)?;
+    }
     Ok(())
   }
 
@@ -7605,7 +7725,7 @@ impl Store {
   }
 
   /// Replace the FILE half of the prose index: the repository's own prose,
-  /// which the search index owns. See [`Store::replace_doc_sections`].
+  /// which the search index owns. See [`Store::rederive_doc_sections`].
   pub fn replace_file_sections(&mut self, sections: &[DocSection]) -> Result<(), StoreError> {
     for s in sections {
       debug_assert_eq!(
@@ -7620,8 +7740,8 @@ impl Store {
     Ok(())
   }
 
-  /// THE ONLY PLACE SECTIONS BECOME ROWS, for the same Highlander reason as
-  /// [`Store::write_thread`].
+  /// THE ONLY PLACE ONE HALF IS REPLACED WHOLE, for the same Highlander reason
+  /// as [`Store::write_thread`].
   fn write_doc_sections(
     conn: &rusqlite::Connection,
     sections: &[DocSection],
@@ -7644,13 +7764,13 @@ impl Store {
     }?;
     // **THE `DELETE` EMPTIES THE ROWS AND LEAVES THE INDEX BEHIND** (issue
     // 0234, second mechanism). Deleting from an FTS5 table does not remove a
-    // row's terms from the inverted index; it writes a DELETE MARKER for each
-    // one into `doc_sections_data`. Wholesale replacement is this table's only
-    // write pattern, so those markers accumulate on every mutation for the
-    // life of the store, and nothing reports it: the row count is correct, the
-    // content table is the right size, `VACUUM` reclaims nothing because
-    // tombstones are live data rather than free pages, and searches keep
-    // answering correctly the whole time.
+    // row's terms from the inverted index; with `secure-delete` off, as here,
+    // it writes a DELETE MARKER for each one into `doc_sections_data`. Those
+    // markers would accumulate with every replacement for the life of the
+    // store, and nothing reports it: the row count is correct, the content
+    // table is the right size, `VACUUM` reclaims nothing because tombstones are
+    // live data rather than free pages, and searches keep answering correctly
+    // the whole time.
     //
     // Measured on the worst project in the estate: 859 sections holding 5 MB
     // of content, against 589 MB of `doc_sections_data`. After the rebuild
@@ -7661,14 +7781,12 @@ impl Store {
     // SQLite refuses it here -- *"'delete-all' may only be used with a
     // contentless or external content fts5 table"* -- so it would have failed
     // at runtime on a path with no test. `rebuild` re-derives the index from
-    // the content table, which the line above just emptied, so it costs
-    // nothing here and truncates what it replaces.
+    // the content table, and truncates what it replaces.
     //
-    // **IT STILL CLEARS THEM NOW THAT THE DELETE IS SCOPED TO ONE HALF**, which
-    // is why it is still here rather than left over: `rebuild` re-derives the
-    // index from the content table as it stands, so it takes in the OTHER
-    // writer's rows as well as this one's. A scoped delete leaves tombstones
-    // exactly as a wholesale one does, and this is what clears them either way.
+    // **IT READS THE OTHER HALVES, WHICH THE DELETE LEFT, SO IT COSTS WHAT THEY
+    // HOLD** (issue Ic29ed93): on this repository's store it was the dearest
+    // step of a replacement. So a write to one record does not come here; it
+    // takes `Store::write_prose_change`.
     conn.execute(
       "INSERT INTO doc_sections(doc_sections) VALUES('rebuild')",
       [],
@@ -7697,10 +7815,11 @@ impl Store {
   /// index pages holding its terms, and the `rebuild` that follows re-derives
   /// the whole index and discards that work, so the index ends identical either
   /// way and only the time the writer lock is held differs -- and that
-  /// transaction is the writer lock every mutation and every ingest holds (the
-  /// measurement is in issue 0420's landing commit). It is restored inside the same
-  /// transaction, so a rollback cannot leave it off: issue 0355's scoped refresh
-  /// door deletes with no `rebuild` after it and relies on it being on.
+  /// transaction is the writer lock every ingest holds (the measurement is in
+  /// issue 0420's landing commit). It is restored inside the same transaction,
+  /// so a rollback cannot leave it off: issue 0355's scoped refresh door and
+  /// `Store::write_prose_change` delete with no `rebuild` after it and rely on
+  /// it being on.
   fn secure_delete(conn: &rusqlite::Connection, table: &str, on: bool) -> Result<(), StoreError> {
     conn.execute(
       &format!("INSERT INTO {table}({table}, rank) VALUES('secure-delete', ?1)"),
