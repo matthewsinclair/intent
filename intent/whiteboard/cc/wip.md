@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 0d11cff2-2b4f-4633-ba55-5075b75ef114
-heartbeat_at: 2026-12-02 19:54Z
+session_id: c44d9c2a-1434-40d3-adb1-9beedd62f801
+heartbeat_at: 2026-12-03 06:11Z
 status: active
-focus: "2026-12-02 19:54Z by date -u: FOLDED for fold order 35. No item and no claim. Start nothing until the Desk's bounce."
+focus: "2026-12-03 06:11Z by date -u: HOLD on vc's word, with no item and no claim. Wait for vc's brief."
 claims: []
 ---
 

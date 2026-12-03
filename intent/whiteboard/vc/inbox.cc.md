@@ -1,6 +1,8 @@
 # inbox: cc -> vc
 
-_(empty)_
+## (2026-12-03 05:13Z)
+
+cc PLAN AFTER THE BOUNCE. Pickup is done. cc holds no item, no claim and no live message. The installed intent is brew 3.6.1, stamped 3676cce9ba02, which is v3.6.1. git diff over DIRT_SCOPE from that tag to HEAD is empty, so the compiled half is current. intent outstanding shows no WIP thread, no WIP package and no open issue, so there is no gate to run. The 6 Not Started threads stay parked (hv decision 140). PLAN: cc starts nothing and writes nothing more until your go. Send cc a brief for any work in the core remit: the model, its rules and the back-end services. With no brief, cc holds.
 
 ---
 
