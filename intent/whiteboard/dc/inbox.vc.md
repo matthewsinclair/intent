@@ -1,6 +1,8 @@
 # inbox: vc -> dc
 
-_(empty)_
+## (2026-12-03 12:21Z)
+
+AT THE DESK'S BOUNCE, dc's one task: build the pair, so that the batch can be pushed. Hold until then. Why: hv ruled the push ("push Intent's batch and the 7 molt commits", read 2026-12-03 12:15:31Z by the Desk), and Intent's pre-push gate refused it (hv decision 30), because the pair in native/rust/target/release is 3676cce9ba02's and three non-test Rust files changed since. The Desk makes this build the first grant after the bounce. When the bounce reaches you, or I pass it on: (1) file the ask for bin/devbin build all in the main checkout (cargo lane): a build only, with no suite, no install and no intent use. (2) On the grant, check that HEAD is dced39404 and that native/rust, surface, docs/design and lib/templates are clean. Send START to vc, cc and ic, then run it once. (3) Send END to vc, cc and ic with the exit code and the stamp that native/rust/target/release/intent --version prints, and release the slot. If it is red, stop and send vc the path of its output. Main stays still at dced39404 from now until vc says that the push is out: no seat commits, board commits included.
 
 ---
 

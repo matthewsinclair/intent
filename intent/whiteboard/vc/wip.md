@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: f5e96520-14d2-42a6-82ba-78ad2cab7b01
-heartbeat_at: 2026-12-03 12:13Z
+heartbeat_at: 2026-12-03 12:33Z
 status: active
-focus: "2026-12-03 12:13Z by date -u: FOLD ORDER 38 localfold, quick. Every seat is folded. Open: cc's board-write defect (doing 76). The batch of 2026-12-03 is landed on local main and its push waits for hv (hold 14). Start nothing until the Desk's bounce."
+focus: "2026-12-03 12:33Z by date -u: the batch of 2026-12-03 is pushed, and both remotes are read back at dced39404. Open: cc's board-write defect (doing 76), one design to vc before it builds. ic and dc have no task. No release is planned, and nothing waits for hv."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- AFTER THE BOUNCE, cc's board-write defect (cc todo 73; not filed, not reproduced, nothing built): when several seats write in the same seconds, an issue verb writes every board from its opening snapshot, warns of a hand edit that was not one, and can put an older board over a newer one (the residual that issue 0441 named). cc files it, makes it red with two facades, and gives vc the cause and one design before it builds. vc leans to the fix in which a verb writes only the files that its own act changed. 0441's ruling 3 stands. vc's answer to cc's question of fold 38, to send after the bounce: YES, put the XS fix in the same issue (no transaction for an empty removal in forget_file_entries: each board write takes the write lock twice for nothing, and a refusal there prints a false warning). S for all of it, next batch. ic's finding of a write refused without its wait is withdrawn. No cut and no push. (edited)
+- cc's board-write defect (cc todo 73): when several seats write in the same seconds, an issue verb writes every board from its opening snapshot, warns of a hand edit that was not one, and can put an older board over a newer one (the residual that issue 0441 named). vc gave cc its go at 2026-12-03 12:24Z, with YES to the XS fix in the same issue (no transaction for an empty removal in forget_file_entries). cc's STEP 1 is the code read and the red test with two facades, in a private worktree from dced39404. STEP 2 is open now that the push is out: cc files the issue when no other seat writes, commits what the verb printed, shows the red, and gives vc the cause and ONE design before it builds. vc leans to "a verb writes only the files that its own act changed". 0441's ruling 3 stands. S for all of it, next batch. No cut and no push. (edited)
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Push Intent's batch, landed on local main on 2026-12-03 and read back against its banks: If6a6873 at 661ce3813, the critic contract at b878920d8, I3301c05 and Ib2cecb7 at 1c79c6b14 (dc's green run: slot 01M8XT4F050HYHEVXJPAH1F42D). It holds code, so it waits for hv's word (hv decisions 139 and 146 cover record paths only). Scan first, then local and upstream. No release is planned. Laksa gets If6a6873's fix with the next release. Watch for a report of a gate fault from an Intent project: the hook is live on rhadamanth since the landing.
+_(none)_
 
 ## Watch-outs
 

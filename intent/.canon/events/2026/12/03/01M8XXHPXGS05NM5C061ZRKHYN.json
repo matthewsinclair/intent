@@ -1,0 +1,16 @@
+{
+  "id": "01M8XXHPXGS05NM5C061ZRKHYN",
+  "ts": "2026-12-03T12:19:57.488Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 14,
+    "text": "Push Intent's batch: the 21 commits 257c9ad05..dced39404, with the code at 661ce3813 (If6a6873), b878920d8 (the critic contract) and 1c79c6b14 (I3301c05 and Ib2cecb7); dc's green run is slot 01M8XT4F050HYHEVXJPAH1F42D. hv HAS RULED: \"push Intent's batch and the 7 molt commits\" (hv's words, in gladstone-desk's window, read 2026-12-03 12:15:31Z on its date -u, relayed to vc by direct message; hv decision 137). The Intent part is vc's, for that range only, with no release and no cut. Do not ask hv again. NOT PUSHED: the scan was clean at 2026-12-03 12:17:55Z (exit 0), and Intent's own pre-push gate (hv decision 30, issue 0518) refused, because the pair in native/rust/target/release is 3676cce9ba02's and three non-test Rust files changed since. Both remotes were read back at 257c9ad05 at 12:18:24Z. RELEASED WHEN bin/devbin build all is green in the main checkout on the Desk's slot, with main still from its START to its END. Then fetch, scan again, push dced39404 to local and upstream, read both back and tell the Desk. Never go around the gate. Laksa gets If6a6873's fix with the next release. Watch for a report of a gate fault from an Intent project: the hook is live on rhadamanth since the landing."
+  }
+}

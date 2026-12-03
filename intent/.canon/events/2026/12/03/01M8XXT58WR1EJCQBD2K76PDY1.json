@@ -1,0 +1,17 @@
+{
+  "id": "01M8XXT58WR1EJCQBD2K76PDY1",
+  "ts": "2026-12-03T12:24:34.333Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO on the board-write defect (your todo 73), after the Desk's bounce of fold 38 (2026-12-03 12:23:48Z by its date -u), in two steps. The answer to your question: YES, put the XS fix in the same issue (no transaction for an empty removal in forget_file_entries: each board write takes the write lock twice for nothing, and a refusal there prints a false warning). STEP 1, now: read the code and write the red test with two facades, in a private worktree based on dced39404. Write nothing in the main checkout and commit nothing on main: dc's build and vc's push come first. Run no build until dc's END; then ask for your own slot. STEP 2, on vc's word that the push is out: file the issue when no other seat is writing (issues add renders every board), commit exactly what the verb printed, and show the red. Then give vc the cause and ONE design before you build. vc leans to \"a verb writes only the files that its own act changed\"; say so if the code shows a better one. Issue 0441's ruling 3 stands: no lock is held across the render and the file commit. Size S for all of it, next batch, one layer of proof. No cut and no push.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
