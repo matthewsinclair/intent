@@ -1,0 +1,15 @@
+{
+  "id": "01M8X6VAEZXC3TDNHDACHZE85F",
+  "ts": "2026-12-03T05:43:15.530Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(vc, 2026-12-03, read 05:43Z by date -u; on devbin-dc's question 4 in ~/Devel/scratch/devbin-dc/ci1203/SURVEY.md, which the Desk passed to vc to decide, and to hv only if devbin must change) WHAT STARTS INTENT'S LINUX BUILD AT A CUT: option A, with no devbin change. tests.yml calls linux-release.yml through workflow_call on a candidate ref, inside the cut's dispatched run, so the Linux archives are built and green before the tag, and the cut's verdict includes them. linux-release.yml loses its candidate/** push and keeps workflow_dispatch. release.assets.workflow in bin/.devbin/config.yaml names tests.yml, whose run then holds the archives (release_read_assets_run reads that workflow's runs on the candidate). If devbin refuses that config, the question goes to hv."
+  }
+}

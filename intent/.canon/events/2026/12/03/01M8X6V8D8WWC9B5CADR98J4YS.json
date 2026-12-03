@@ -1,0 +1,15 @@
+{
+  "id": "01M8X6V8D8WWC9B5CADR98J4YS",
+  "ts": "2026-12-03T05:43:13.064Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-03, by AskUserQuestion in gladstone-desk's window, read by 05:41:31Z on the Desk's date -u; relayed by the Desk under hv decision 137, not heard first-hand by vc; the options' wording devbin-dc's and the Desk's, the choice hv's) THREE MORE ANSWERS FOR THE CI SWEEP. (1) \"Delete them (Rec.)\": Intent's pr-checks.yml is deleted inside todo 106's bank. (2) \"release.tag as filter (Rec.)\": each project's tag filter is its release.tag with {version} as *, so Intent's is v*. (3) devbin-vc's fleet sweep to devbin 0.1.39 goes now."
+  }
+}

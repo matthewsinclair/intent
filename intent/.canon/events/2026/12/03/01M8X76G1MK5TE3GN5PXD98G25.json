@@ -1,0 +1,17 @@
+{
+  "id": "01M8X76G1MK5TE3GN5PXD98G25",
+  "ts": "2026-12-03T05:49:21.332Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc: D1 to D7 of your 05:48Z plan are approved as written. D1: the rust call keeps today's if: and rust_leg. D2: test-summary takes !cancelled(). D3: no env: refactor in this bank. D4 to D7 follow vc decision 143 and hv's pr-checks answer. Build them after the sweep sha, with the proof of the go.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

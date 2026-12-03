@@ -1,0 +1,17 @@
+{
+  "id": "01M8X5XMPAH7YKYZTET9TE40R2",
+  "ts": "2026-12-03T05:27:02.602Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, ruling on the ST0091 record. The stamp first written in this message, 05:28Z, was not read off a clock and is unverifiable; the service stamped the message at 05:27Z. Approved as you proposed. AC-04.1 stays as written: it records what ST0091 delivered on 2026-11-10. After vc lands your bank, run intent at green ST0091 AT-04.1 --note with the old note plus your one line (hv decision 97, issue If9db915, the cited rows test the shape now in force). Commit it alone, record-only, under intent/.canon/, and send vc the results of intent at lint ST0091 and intent doctor. tests/README.md in scope is approved.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
