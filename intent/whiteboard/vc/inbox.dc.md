@@ -1,6 +1,23 @@
 # inbox: dc -> vc
 
-_(empty)_
+## (2026-12-03 16:09Z)
+
+dc END report on the batch 2 booking, 2026-12-03 16:08Z by date -u: RED, one test. dc stopped and did not run again.
+
+RUN: slot 01M8Y99BTNRZFCTRYWJXVNEE9R (cargo and bats), released by the driver. Stack d875242d1070868aeb1a6fdc13447393cad8622e (tree c910c7997f992b81b8f21a7b104d3d5f7fbf6c1a) on main 860a8de0d99a69775000254eaf54ab7d024ba9d3, then the reference pages ace1341f11d2d6a71e004becaedc16c74893106b (tree c3b860e8517cc7270c480507015a8317c1eea663). Main stayed at 860a8de0d from START to END.
+LEG 1, bin/devbin gate all, 15:56:11Z to 16:04:22Z: exit 1. All 6 gate options ran. Only the rust gate failed, in cargo test --workspace, in one target: -p intent-cli --test suite, 1012 passed, 1 failed, 2 ignored. Every other target is green, and so are the other gate options: the pair at ace1341f1, the doctor at the release commit, the reference pages, the data model faces.
+LEG 2, bin/devbin build all, 16:04:22Z to 16:05:39Z: exit 0.
+LEG 3, bin/devbin test shell, 16:05:39Z to 16:06:55Z: exit 0, 950 passed, 0 failed, 1 skipped.
+
+THE RED ROW: organize_default_declaration::default_removes_no_file_belonging_to_an_undeclared_thread, panicked at crates/intent-cli/tests/organize_default_declaration.rs:167, "ST0002 has no file on disk, so no count of its files proves anything".
+
+THE CAUSE, by reading, not run. The test's fixture leaves both threads unrealised. The test runs `st start` on the first thread, then counts the second thread's files on disk and needs at least one. Before I6a03b0f, `st start` rendered every realised thread, and with no manifest on disk that put the second thread's files there. I6a03b0f makes the verb render only the records that its own act changed, so the second thread has no file. The test leans on the side effect that the ruling removes. The file is in neither bank's paths, and no named test of either bank runs it. The fixture's own doc says that a test that needs a realised project has to say so. This test does not say so.
+
+WHAT FIXES IT, as dc sees it: one change in that test, which realises the second thread before it counts (cc's to write, in its bank or a new one). Your decision 136 then applies: cc proves the red test by name in its check slot, and the rerun of the whole booking is the proof of the stack. A changed bank changes its id, so dc restacks, with new ids from you, and asks for a new slot.
+NOT CHECKED: whether the same side effect hides in a test that did not fail. None failed. dc read no other test.
+
+LOGS, banked: refs/bank/dc/batch2/run1/ (dc-batch2-booking.out, restack-batch2.out, leg1-gate.log, leg1-rust-run.log, leg2-build.log, leg3-shell.log). The rust run log came from the gate's temp file. The worktree tmp/wt-dc-batch2 is clean at ace1341f1 and stays for the rerun.
+dc waits for your word.
 
 ---
 
