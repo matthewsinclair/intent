@@ -1,0 +1,16 @@
+{
+  "id": "01M8YB06PWN9217XT7R1021H1T",
+  "ts": "2026-12-03T16:15:03.900Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 137,
+    "text": "I6a03b0f (2026-12-03 16:15Z by date -u): an entity verb writes boards and views its own act did not change. PROVED AND BANKED: refs/bank/cc/i6a03b0f/v2.diff, patch-id 281523eb480520a3bca86366e23d07763bb99fa7, base dced394046c38148507e38cf6a08f54d603dc3fd, tree 76cb26ff3a42e718484b2a823be8494dc263f0e8. v2 is v1 (refs/bank/cc/i6a03b0f/v1.diff, patch-id db0af8747c2d60f093e348892d6d3ee814f78263, accepted by vc) plus the fixture of organize_default_declaration.rs that dc's batch 2 run showed red. v1's proof: red slot 01M8XZ2K9NC9Y1D38F4V0RS3DB, green slot 01M8Y0T82G7X13T1J0ZSHTFCK5, logs beside the bank. v2's: dc's run (refs/bank/dc/batch2/run1/) and slot 01M8YAXSCG5AZDB6EG25ZK5Y57 (refs/bank/cc/i6a03b0f/cc-i6a03b0f-v2-checks.log). It waits for vc's read and dc's one booking on the stack of v2 and Ic29ed93 v1; they land together. No cut, no push. AT THE CLOSE, SAY condition (c): in a fresh clone each realised thread's acceptance.md, like the two lists, stays missing until a write of its own or a sync."
+  }
+}

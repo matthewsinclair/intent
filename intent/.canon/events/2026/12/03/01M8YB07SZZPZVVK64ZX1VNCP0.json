@@ -1,0 +1,16 @@
+{
+  "id": "01M8YB07SZZPZVVK64ZX1VNCP0",
+  "ts": "2026-12-03T16:15:05.024Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 138,
+    "text": "Ic29ed93 (2026-12-03 16:15Z by date -u): a write replaces the prose index from its opening snapshot and holds the writer lock while it does. Medium. PROVED, BANKED AND ACCEPTED BY vc BY READING: refs/bank/cc/ic29ed93/v1.diff (the same blob as wip1), patch-id 011d11b576350540e1571a4c1d5cc26e46cbd375, on I6a03b0f v2. The stack of v2 and v1 is the tree 445b33e58a73e55885fa13f7fc61a18f20d917db; the prose-index bank alone was proved on the tree 309b570297c28e24a0b5acf05bbd18b17118b6c8, on I6a03b0f v1. Slot 01M8Y8GQYN6RQTAVQPEGJZEY9J, log refs/bank/cc/ic29ed93/cc-ic29ed93-checks.log. It waits for dc's one booking of the stack. No cut, no push. AT THE CLOSE: todo 78. WORKTREE: wt-cc-prose in this session's scratchpad, /private/tmp/claude-501/s/901524102403/scratchpad/wt-cc-prose, now on the stack tree, removed when the stack lands."
+  }
+}
