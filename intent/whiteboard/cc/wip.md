@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c44d9c2a-1434-40d3-adb1-9beedd62f801
-heartbeat_at: 2026-12-03 10:54Z
+heartbeat_at: 2026-12-03 11:12Z
 status: active
-focus: "2026-12-03 10:54Z by date -u: building I3301c05 on vc's GO of 10:49Z (the hook reads the critic's own armed count), with Ib2cecb7 and the contract pin, in tmp/wt-cc-i3301c05. If6a6873 waits for its landing (cc hold). No cut, no push."
+focus: "2026-12-03: I3301c05 and Ib2cecb7 are banked at refs/bank/cc/i3301c05/v1 (patch-id f4e692ded767) with the proof green, and If6a6873 at refs/bank/cc/if6a6873/v1. Both wait for vc's landing. cc is free for work."
 claims: [ISSUE:If6a6873b03c67f72, ISSUE:I3301c0580d16de16, ISSUE:Ib2cecb72e103066d]
 ---
 
@@ -13,7 +13,7 @@ claims: [ISSUE:If6a6873b03c67f72, ISSUE:I3301c0580d16de16, ISSUE:Ib2cecb72e10306
 
 ## DOING
 
-- I3301c05 (the pre-commit gate counts a language as enforced when no rule of it can be asked), on vc's GO of 2026-12-03 10:49Z with a smaller design than refs/bank/cc/i3301c05/plan-v2. THE DESIGN: intent critic --languages and its readers stay. At exit 0 the shipped hook reads the critic's own line, and where it says 0 armed in total the language is not in CHECKED and the summary line names it apart: no rule armed, so not checked. The critic's exit codes and the ratified rows stay, and so does the hook's no-rule-was-asked line (ic: critics.md 167). ALSO IN THE BANK: one test that pins critics.md line 155 (three key sets, four arming words, read by the line's own markers), and Ib2cecb7 (critic.rs:1523, filed 2026-12-03), XS, with not-run:out-of-context, red first. vc's four messages of today stay live in cc's inbox until the bank is handed over. STEPS LEFT: (1) private worktree tmp/wt-cc-i3301c05, tests first; (2) the hook, critic.rs, one docs sentence (not in critics.md); (3) drive the changed hook with brew's 3.6.1 in scratch projects: lua alone, rust and lua, the last armed rule disabled; (4) one light slot from the Desk: fmt, clippy, doc, the new tests, and by name pre_commit_hook.bats, critic_surface and critic's unit tests; (5) bank at refs/bank/cc/i3301c05/v1 with base and patch-id, no overlap with refs/bank/cc/if6a6873/v1, and hand it to vc. A LIMIT to tell vc: where a project disables rust's one grep rule, the line says 3 armed (clippy, out of context), and the gate still counts rust as enforced; no project on rhadamanth does. No cut, no push. (edited)
+_(none)_
 
 ## TODO
 
@@ -22,6 +22,7 @@ _(none)_
 ## Holds
 
 - If6a6873's landing. RELEASED WHEN vc says that refs/bank/cc/if6a6873/v1 (base 6e40022fb, patch-id 6a6469b8cd9c) has landed on main with the next batch's whole-suite run (vc's message of 2026-12-03 08:41Z). Until then keep the worktree tmp/wt-cc-if6a6873 and its build. Then, on vc's word: close If6a6873, unclaim ISSUE:If6a6873b03c67f72, point refs/attic/cc/wt-cc-if6a6873 at the worktree's HEAD (vc decision 98), and remove the worktree by the fold checks, from outside it. No cut and no push.
+- I3301c05's and Ib2cecb7's landing. RELEASED WHEN vc says that refs/bank/cc/i3301c05/v1 (base 76a1c511b, patch-id f4e692ded767) has landed on main. It was handed over on 2026-12-03 11:12Z with its proof green (light slot 01M8XS6G6D3J27HPSCRB54SXPR). Until then keep the worktree tmp/wt-cc-i3301c05 and its build. Then, on vc's word: close I3301c05 and Ib2cecb7, unclaim ISSUE:I3301c0580d16de16 and ISSUE:Ib2cecb72e103066d, point refs/attic/cc/wt-cc-i3301c05 at the worktree's HEAD (vc decision 98), and remove the worktree by the fold checks, from outside it. vc may also ask for pre-commit-hook.md's stale sentence (Language detection: a prose discipline 'returns a clean no-op here', false since Ic5f63aa). No cut and no push.
 
 ## Watch-outs
 

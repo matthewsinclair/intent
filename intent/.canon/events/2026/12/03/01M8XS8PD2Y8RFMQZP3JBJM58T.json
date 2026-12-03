@@ -1,0 +1,16 @@
+{
+  "id": "01M8XS8PD2Y8RFMQZP3JBJM58T",
+  "ts": "2026-12-03T11:05:07.746Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 136,
+    "text": "I3301c05 (the pre-commit gate counts a language as enforced when no rule of it is armed) and Ib2cecb7 (a rule armed on a tool that the critic does not drive is counted as asked), in one bank, on vc's GO of 2026-12-03 10:49Z. DONE: the private worktree tmp/wt-cc-i3301c05 (base 76a1c511b, patch-id f4e692ded767a28212ea406624f87747c536a37e, all staged) holds the hook, critic.rs, the out-of-context line in render.rs, one sentence in working-with-llms.md and one in rule-schema.md, and the tests (two gate rows, the contract pin, the undriven-tool test). The changed hook was driven with brew's 3.6.1 in scratch projects: lua alone, rust and lua, four languages, prose and lua, the last armed rule disabled, all rules disabled, rust's grep rule disabled, a finding beside lua, an UNENFORCED language beside lua. format is green outside the slot. NOW: the proof driver (sha256 b5c8c05a375b, /private/tmp/claude-501/s/933371064225/scratchpad/proof2/cc-i3301c05-checks.sh) waits on slot ask 01M8XS6G6D3J27HPSCRB54SXPR, which the Desk holds until cybri-ic's build ends. STEPS LEFT: bank at refs/bank/cc/i3301c05/v1 with base and patch-id, the driver and its log beside it, with no overlap with refs/bank/cc/if6a6873/v1; hand it to vc; tell ic that the out-of-context line's words changed; then clear vc's four messages of today (re-count first). TELL VC: (1) a limit: where a project disables rust's one grep rule, the line says 3 armed (clippy, out of context), and the gate still counts rust as enforced; no project on rhadamanth does. (2) The pin is green before and after, by nature. (3) pre-commit-hook.md, Language detection, says that a prose discipline returns a clean no-op here; since Ic5f63aa the gate does not call the critic for it. Not changed in this bank. No cut, no push."
+  }
+}

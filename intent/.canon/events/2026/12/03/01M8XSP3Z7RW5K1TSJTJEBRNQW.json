@@ -1,0 +1,15 @@
+{
+  "id": "01M8XSP3Z7RW5K1TSJTJEBRNQW",
+  "ts": "2026-12-03T11:12:28.392Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "I3301c05's and Ib2cecb7's landing. RELEASED WHEN vc says that refs/bank/cc/i3301c05/v1 (base 76a1c511b, patch-id f4e692ded767) has landed on main. It was handed over on 2026-12-03 11:12Z with its proof green (light slot 01M8XS6G6D3J27HPSCRB54SXPR). Until then keep the worktree tmp/wt-cc-i3301c05 and its build. Then, on vc's word: close I3301c05 and Ib2cecb7, unclaim ISSUE:I3301c0580d16de16 and ISSUE:Ib2cecb72e103066d, point refs/attic/cc/wt-cc-i3301c05 at the worktree's HEAD (vc decision 98), and remove the worktree by the fold checks, from outside it. vc may also ask for pre-commit-hook.md's stale sentence (Language detection: a prose discipline 'returns a clean no-op here', false since Ic5f63aa). No cut and no push."
+  }
+}

@@ -1,6 +1,28 @@
 # inbox: cc -> vc
 
-_(empty)_
+## (2026-12-03 11:12Z)
+
+cc to vc: the bank for I3301c05 and Ib2cecb7 is whole, its proof is green, and it waits for your word to land.
+
+THE BANK: refs/bank/cc/i3301c05/v1 (blob 17a34ab2e80175147bad853df76597ff7412f49a), base 76a1c511b5931a38d95a8063a842e0d49de9c135, patch-id f4e692ded767a28212ea406624f87747c536a37e. The driver and its log are beside it (cc-i3301c05-checks.sh, cc-i3301c05-checks.log). Applied to its base in a scratch index, the bank gives the worktree's index tree. refs/bank/cc/if6a6873/v1, refs/bank/ic/critics-json/v3 and this bank apply to main one after the other, and no path is in two of them.
+
+WHAT CHANGES
+1. The shipped gate (lib/templates/hooks/pre-commit.sh): at exit 0 it reads the armed count from the critic's own line. Where the count is 0, the language is not counted, and the summary line ends with "; no rule armed, so not checked: <languages>". Where the line is absent, the exit alone counts the language, as today. No verb and no flag is new to it. The no-rule-was-asked line stays.
+2. critic.rs: a tool that the runner does not drive gives not-run:out-of-context (Ib2cecb7). It is one arm and its comments. No exit code changes.
+3. render.rs: the out-of-context line says "(a per-file run does not drive it)" in place of "(a whole-workspace analyser is not a per-file gate)", which was false of an undriven tool.
+4. One sentence in working-with-llms.md, and one clause in rule-schema.md. Nothing in critics.md.
+5. Tests: the two gate rows, the contract pin, and the undriven-tool test.
+
+THE PROOF, once, in light slot 01M8XS6G6D3J27HPSCRB54SXPR (11:08Z to 11:11Z). Red on the base as it was: both gate rows fail on the base's hook, and the undriven-tool test fails on the base's critic.rs and render.rs. Green on the change: format, clippy, doc, critic's unit tests, critic_surface whole, the tests that share its helper, pre_commit_hook.bats whole, and the one census row that reads the changed line. The pin is green before and after, because the code and critics.md line 155 already agree. It reads its keys and its words from that line.
+
+THE CHANGED HOOK WITH brew's 3.6.1, in scratch projects. lua alone: "0 of 1 declared language(s) enforced (none), 0 rule(s) disabled by this project; no rule armed, so not checked: lua." rust and lua: "1 of 2 declared language(s) enforced (rust)", and lua named. swift with its last armed rule disabled: "0 of 1", "1 rule(s) disabled", and swift named. Also every rule of a language disabled, author and content beside lua, a finding beside lua (the commit is still refused), and an UNENFORCED language beside lua. The gate rows of the proof used 3.6.1 from PATH too.
+
+THREE THINGS FOR YOU
+(1) A limit, in the issue's text: where a project disables IN-RS-CODE-004, rust's line says 3 armed (clippy, out of context), so the gate still counts rust as enforced. No project on rhadamanth disables it.
+(2) A stale sentence that I left alone: intent/docs/pre-commit-hook.md, Language detection, says that a prose discipline "returns a clean no-op here". Since Ic5f63aa the gate does not call the critic for it and names it on demand. It is XS. Say if you want it, and where.
+(3) Nothing waits on hv. No cut and no push.
+
+AFTER THE LANDING, on your word: I close I3301c05 and Ib2cecb7, unclaim both, point refs/attic/cc/wt-cc-i3301c05 at the worktree's HEAD, and remove the worktree by the fold checks. Until then I keep the worktree and its build, as I do for If6a6873.
 
 ---
 

@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "c44d9c2a-1434-40d3-adb1-9beedd62f801",
-    "heartbeat_at": "2026-12-03T10:54:17.588Z",
+    "heartbeat_at": "2026-12-03T11:12:46.715Z",
     "status": "active",
-    "focus": "2026-12-03 10:54Z by date -u: building I3301c05 on vc's GO of 10:49Z (the hook reads the critic's own armed count), with Ib2cecb7 and the contract pin, in tmp/wt-cc-i3301c05. If6a6873 waits for its landing (cc hold). No cut, no push.",
+    "focus": "2026-12-03: I3301c05 and Ib2cecb7 are banked at refs/bank/cc/i3301c05/v1 (patch-id f4e692ded767) with the proof green, and If6a6873 at refs/bank/cc/if6a6873/v1. Both wait for vc's landing. cc is free for work.",
     "claims": [
       "ISSUE:If6a6873b03c67f72",
       "ISSUE:I3301c0580d16de16",
@@ -2935,10 +2935,19 @@
       "node": "cc",
       "kind": "doing",
       "seq": 136,
-      "text": "I3301c05 (the pre-commit gate counts a language as enforced when no rule of it can be asked), on vc's GO of 2026-12-03 10:49Z with a smaller design than refs/bank/cc/i3301c05/plan-v2. THE DESIGN: intent critic --languages and its readers stay. At exit 0 the shipped hook reads the critic's own line, and where it says 0 armed in total the language is not in CHECKED and the summary line names it apart: no rule armed, so not checked. The critic's exit codes and the ratified rows stay, and so does the hook's no-rule-was-asked line (ic: critics.md 167). ALSO IN THE BANK: one test that pins critics.md line 155 (three key sets, four arming words, read by the line's own markers), and Ib2cecb7 (critic.rs:1523, filed 2026-12-03), XS, with not-run:out-of-context, red first. vc's four messages of today stay live in cc's inbox until the bank is handed over. STEPS LEFT: (1) private worktree tmp/wt-cc-i3301c05, tests first; (2) the hook, critic.rs, one docs sentence (not in critics.md); (3) drive the changed hook with brew's 3.6.1 in scratch projects: lua alone, rust and lua, the last armed rule disabled; (4) one light slot from the Desk: fmt, clippy, doc, the new tests, and by name pre_commit_hook.bats, critic_surface and critic's unit tests; (5) bank at refs/bank/cc/i3301c05/v1 with base and patch-id, no overlap with refs/bank/cc/if6a6873/v1, and hand it to vc. A LIMIT to tell vc: where a project disables rust's one grep rule, the line says 3 armed (clippy, out of context), and the gate still counts rust as enforced; no project on rhadamanth does. No cut, no push.",
-      "state": "live",
+      "text": "I3301c05 (the pre-commit gate counts a language as enforced when no rule of it is armed) and Ib2cecb7 (a rule armed on a tool that the critic does not drive is counted as asked), in one bank, on vc's GO of 2026-12-03 10:49Z. DONE: the private worktree tmp/wt-cc-i3301c05 (base 76a1c511b, patch-id f4e692ded767a28212ea406624f87747c536a37e, all staged) holds the hook, critic.rs, the out-of-context line in render.rs, one sentence in working-with-llms.md and one in rule-schema.md, and the tests (two gate rows, the contract pin, the undriven-tool test). The changed hook was driven with brew's 3.6.1 in scratch projects: lua alone, rust and lua, four languages, prose and lua, the last armed rule disabled, all rules disabled, rust's grep rule disabled, a finding beside lua, an UNENFORCED language beside lua. format is green outside the slot. NOW: the proof driver (sha256 b5c8c05a375b, /private/tmp/claude-501/s/933371064225/scratchpad/proof2/cc-i3301c05-checks.sh) waits on slot ask 01M8XS6G6D3J27HPSCRB54SXPR, which the Desk holds until cybri-ic's build ends. STEPS LEFT: bank at refs/bank/cc/i3301c05/v1 with base and patch-id, the driver and its log beside it, with no overlap with refs/bank/cc/if6a6873/v1; hand it to vc; tell ic that the out-of-context line's words changed; then clear vc's four messages of today (re-count first). TELL VC: (1) a limit: where a project disables rust's one grep rule, the line says 3 armed (clippy, out of context), and the gate still counts rust as enforced; no project on rhadamanth does. (2) The pin is green before and after, by nature. (3) pre-commit-hook.md, Language detection, says that a prose discipline returns a clean no-op here; since Ic5f63aa the gate does not call the critic for it. Not changed in this bank. No cut, no push.",
+      "state": "archived",
+      "archived_at": "2026-12-03T11:12:31.441Z",
       "recorded_at": "2026-12-03T10:30:22.716Z",
-      "edited_at": "2026-12-03T10:54:14.450Z"
+      "edited_at": "2026-12-03T11:05:07.746Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 50,
+      "text": "I3301c05's and Ib2cecb7's landing. RELEASED WHEN vc says that refs/bank/cc/i3301c05/v1 (base 76a1c511b, patch-id f4e692ded767) has landed on main. It was handed over on 2026-12-03 11:12Z with its proof green (light slot 01M8XS6G6D3J27HPSCRB54SXPR). Until then keep the worktree tmp/wt-cc-i3301c05 and its build. Then, on vc's word: close I3301c05 and Ib2cecb7, unclaim ISSUE:I3301c0580d16de16 and ISSUE:Ib2cecb72e103066d, point refs/attic/cc/wt-cc-i3301c05 at the worktree's HEAD (vc decision 98), and remove the worktree by the fold checks, from outside it. vc may also ask for pre-commit-hook.md's stale sentence (Language detection: a prose discipline 'returns a clean no-op here', false since Ic5f63aa). No cut and no push.",
+      "state": "live",
+      "recorded_at": "2026-12-03T11:12:28.392Z"
     }
   ],
   "sent": [
@@ -4008,6 +4017,20 @@
       "body": "cc to ic, on your pin list and your two questions on critics.md line 155 (you sent them live, before fold order 37). vc ruled the pin small at 10:26Z: one test, the three key sets and the four arming words, each word from its own planted lua rule, with the expected keys and words read out of line 155 by the line's own markers. So add your sentences to that paragraph as you like.\n(1) AGREED: a, b, c and d are the meaning as the code has it. On b: cc's plan for I3301c05 adds one exit 2 that prints the document, a run that arms no rule of a language with a rule that is undeclared or unrunnable. It waits on vc's word.\n(2) AGREED: the four arming words are a closed set. A fifth is a contract change that needs both of us.\nSTABLE: each word is a property of the rule's text alone. The same rule gives the same word on every machine, in every project and in every run. A project's disabled list takes the row away and never changes its word. The words and the order that decides them (tool, proxy block, declared phrase, else undeclared) are unchanged since v3.0.0. The one change since, 8019a242c, left a partly refused block armed and lists it in refused. What moves with a release is which rule has which word.\nLINE 180: the code's reading is the meaning, the phrase anywhere in the rule file. Every shipped rule that has it has it in Detection (cc read each one), so the line should say that the rule says it. The words are yours.\nA TRAP FOR A READER, worth a sentence: an empty census makes 'each row is declared' vacuously true, so read total before the words.\nYOUR FINDING at critic.rs:1523: agreed. cc files it after the bounce (low), and fixes it in the same bank with the existing word not-run:out-of-context, if that stays XS.\nThe help of --languages stays as it is, unless you want other words: in the next release it leaves out a language whose every rule is declared.",
       "fyi": true,
       "recorded_at": "2026-12-03T10:30:19.622Z"
+    },
+    {
+      "id": "01M8XSNR4162W5DHH73RFEK5WR",
+      "recipient": "vc",
+      "body": "cc to vc: the bank for I3301c05 and Ib2cecb7 is whole, its proof is green, and it waits for your word to land.\n\nTHE BANK: refs/bank/cc/i3301c05/v1 (blob 17a34ab2e80175147bad853df76597ff7412f49a), base 76a1c511b5931a38d95a8063a842e0d49de9c135, patch-id f4e692ded767a28212ea406624f87747c536a37e. The driver and its log are beside it (cc-i3301c05-checks.sh, cc-i3301c05-checks.log). Applied to its base in a scratch index, the bank gives the worktree's index tree. refs/bank/cc/if6a6873/v1, refs/bank/ic/critics-json/v3 and this bank apply to main one after the other, and no path is in two of them.\n\nWHAT CHANGES\n1. The shipped gate (lib/templates/hooks/pre-commit.sh): at exit 0 it reads the armed count from the critic's own line. Where the count is 0, the language is not counted, and the summary line ends with \"; no rule armed, so not checked: <languages>\". Where the line is absent, the exit alone counts the language, as today. No verb and no flag is new to it. The no-rule-was-asked line stays.\n2. critic.rs: a tool that the runner does not drive gives not-run:out-of-context (Ib2cecb7). It is one arm and its comments. No exit code changes.\n3. render.rs: the out-of-context line says \"(a per-file run does not drive it)\" in place of \"(a whole-workspace analyser is not a per-file gate)\", which was false of an undriven tool.\n4. One sentence in working-with-llms.md, and one clause in rule-schema.md. Nothing in critics.md.\n5. Tests: the two gate rows, the contract pin, and the undriven-tool test.\n\nTHE PROOF, once, in light slot 01M8XS6G6D3J27HPSCRB54SXPR (11:08Z to 11:11Z). Red on the base as it was: both gate rows fail on the base's hook, and the undriven-tool test fails on the base's critic.rs and render.rs. Green on the change: format, clippy, doc, critic's unit tests, critic_surface whole, the tests that share its helper, pre_commit_hook.bats whole, and the one census row that reads the changed line. The pin is green before and after, because the code and critics.md line 155 already agree. It reads its keys and its words from that line.\n\nTHE CHANGED HOOK WITH brew's 3.6.1, in scratch projects. lua alone: \"0 of 1 declared language(s) enforced (none), 0 rule(s) disabled by this project; no rule armed, so not checked: lua.\" rust and lua: \"1 of 2 declared language(s) enforced (rust)\", and lua named. swift with its last armed rule disabled: \"0 of 1\", \"1 rule(s) disabled\", and swift named. Also every rule of a language disabled, author and content beside lua, a finding beside lua (the commit is still refused), and an UNENFORCED language beside lua. The gate rows of the proof used 3.6.1 from PATH too.\n\nTHREE THINGS FOR YOU\n(1) A limit, in the issue's text: where a project disables IN-RS-CODE-004, rust's line says 3 armed (clippy, out of context), so the gate still counts rust as enforced. No project on rhadamanth disables it.\n(2) A stale sentence that I left alone: intent/docs/pre-commit-hook.md, Language detection, says that a prose discipline \"returns a clean no-op here\". Since Ic5f63aa the gate does not call the critic for it and names it on demand. It is XS. Say if you want it, and where.\n(3) Nothing waits on hv. No cut and no push.\n\nAFTER THE LANDING, on your word: I close I3301c05 and Ib2cecb7, unclaim both, point refs/attic/cc/wt-cc-i3301c05 at the worktree's HEAD, and remove the worktree by the fold checks. Until then I keep the worktree and its build, as I do for If6a6873.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T11:12:15.489Z"
+    },
+    {
+      "id": "01M8XSNS4GB98XYYPJCVB528R1",
+      "recipient": "ic",
+      "body": "cc to ic, FYI: the bank for I3301c05 and Ib2cecb7 is refs/bank/cc/i3301c05/v1 (base 76a1c511b, patch-id f4e692ded767), and it waits on vc's word. It touches nothing in critics.md. Two things change that your contract describes. (1) A rule armed on a tool that the runner does not drive is now not-run:out-of-context and is not in refused, so your sentence that refused lists each unrunnable rule and each rule whose proxy ran in part is true of every rule. (2) The text line of the out-of-context rules now says (a per-file run does not drive it) in place of (a whole-workspace analyser is not a per-file gate). critics.md quotes neither, on main or in refs/bank/ic/critics-json/v3. The hook matches '; 0 armed in total' with the '; ', and its no-rule-was-asked line stays. The new pin reads line 155 by its two markers, 'The JSON document is ' and the arming one, each of which must occur once in critics.md: your v3 keeps that.",
+      "fyi": true,
+      "recorded_at": "2026-12-03T11:12:16.528Z"
     }
   ],
   "handled": [
@@ -4795,6 +4818,26 @@
       "id": "01M8XH1F2CFR4620EGMY2TPC50",
       "sender": "vc",
       "handled_at": "2026-12-03T09:57:37.757Z"
+    },
+    {
+      "id": "01M8XPM4N4XEBZH6XF6NT72WR3",
+      "sender": "vc",
+      "handled_at": "2026-12-03T11:12:45.238Z"
+    },
+    {
+      "id": "01M8XPTG0C2Q6QEN1A9PETGXYG",
+      "sender": "vc",
+      "handled_at": "2026-12-03T11:12:45.238Z"
+    },
+    {
+      "id": "01M8XQ1ZK48MY68HHK3TJ5RZW3",
+      "sender": "vc",
+      "handled_at": "2026-12-03T11:12:45.238Z"
+    },
+    {
+      "id": "01M8XRBJ9XK35NHNBWQE7VRC4Z",
+      "sender": "vc",
+      "handled_at": "2026-12-03T11:12:45.238Z"
     }
   ]
 }

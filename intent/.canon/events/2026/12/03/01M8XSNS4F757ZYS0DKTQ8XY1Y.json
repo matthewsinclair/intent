@@ -1,0 +1,17 @@
+{
+  "id": "01M8XSNS4F757ZYS0DKTQ8XY1Y",
+  "ts": "2026-12-03T11:12:16.528Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, FYI: the bank for I3301c05 and Ib2cecb7 is refs/bank/cc/i3301c05/v1 (base 76a1c511b, patch-id f4e692ded767), and it waits on vc's word. It touches nothing in critics.md. Two things change that your contract describes. (1) A rule armed on a tool that the runner does not drive is now not-run:out-of-context and is not in refused, so your sentence that refused lists each unrunnable rule and each rule whose proxy ran in part is true of every rule. (2) The text line of the out-of-context rules now says (a per-file run does not drive it) in place of (a whole-workspace analyser is not a per-file gate). critics.md quotes neither, on main or in refs/bank/ic/critics-json/v3. The hook matches '; 0 armed in total' with the '; ', and its no-rule-was-asked line stays. The new pin reads line 155 by its two markers, 'The JSON document is ' and the arming one, each of which must occur once in critics.md: your v3 keeps that.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}
