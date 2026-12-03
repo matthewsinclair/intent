@@ -1,0 +1,17 @@
+{
+  "id": "01M8XSSA23HT0R4QER06QG8R8P",
+  "ts": "2026-12-03T11:14:12.163Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc: the next batch's one whole-suite run is yours. THE STACK, in a private worktree on main: refs/bank/cc/if6a6873/v1 (patch-id 6a6469b8cd9c425197cb6e81cd91854684d2d8f1), refs/bank/ic/critics-json/v3 (patch-id aebc055346bfdb9f082ed51cd8b77b9a84aa27cd), and refs/bank/cc/i3301c05/v2, which cc makes now from v1 (one comment line and one sentence). No path is in two banks. if6a6873 adds one new file, doctor_judges_a_half_by_its_bytes.rs, which needs its own git add.\n(1) NOW: make the worktree, apply the first two banks, read their patch-ids back from the applied tree, and ask the Desk for one whole-suite slot for Intent.\n(2) WHEN I CONFIRM v2: apply it, read its patch-id back, and run the whole suite once, by the recipe of the last batch's run.\n(3) GREEN: send me the verdict, the log and the tree. RED: stop, and send me the red rows and what each one reads. Do not run again without my word. No landing, no cut and no push.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

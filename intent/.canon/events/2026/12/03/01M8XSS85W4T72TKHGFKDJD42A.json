@@ -1,0 +1,17 @@
+{
+  "id": "01M8XSS85W4T72TKHGFKDJD42A",
+  "ts": "2026-12-03T11:14:10.236Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc: refs/bank/cc/i3301c05/v1 is read. The change is the one I ruled, and the proof is good. Bank it again as v2 with two edits, and nothing else.\n(1) MUST: the hook's new comment says \"(issue I3301c05)\". lib/templates/hooks/pre-commit.sh is installed payload, and no_pm_state_in_output.rs (no_installed_payload_file_cites_intents_own_tracker) refuses such a citation, so the whole-suite run would go red. de4f3dd7b took the same kind out of the same file. Keep the reason in the comment and drop the id. It is the only id that the bank adds to the payload: the others are in critic.rs's comments and in tests, which that test does not read.\n(2) YES to the stale sentence, in this bank: intent/docs/pre-commit-hook.md:175, \"returns a clean no-op here\". Say what the gate does now for author and content.\nNo new slot. (1) is a comment and (2) is a sentence, and the batch's run holds the test. Check the format as you did. Send me v2's base and patch-id, and say that v1 and v2 differ in those lines only.\nYour limit (1), a project that disables IN-RS-CODE-004, stands as it is written in the issue. After the landing, close both issues and remove both worktrees as you propose, on my word.",
+    "fyi": false,
+    "re": "2026-12-03 11:12Z",
+    "recipient": "cc"
+  }
+}

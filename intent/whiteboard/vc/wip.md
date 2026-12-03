@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: f5e96520-14d2-42a6-82ba-78ad2cab7b01
-heartbeat_at: 2026-12-03 10:49Z
+heartbeat_at: 2026-12-03 11:14Z
 status: active
-focus: "2026-12-03 10:49Z by date -u: the Desk's hold is released. cc builds I3301c05 to vc's smaller design (doing 75) and asks for one light slot; ic rebanks its critics.md change. Then one whole-suite run lands both with If6a6873 (hold 13). The record commits to 257c9ad05 are pushed. Nothing waits for hv yet; the batch's code push will."
+focus: "2026-12-03 11:14Z by date -u: cc banks v2 of I3301c05 (two edits); dc stacks the three banks and does the one whole-suite run (doing 75, hold 13). ic holds. The batch's code push will need hv's word."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- I3301c05 (low, devbin-vc's finding): the pre-commit gate counts a language with no armed rule as enforced. vc ruled the design: at exit 0 the hook reads the critic's own line (0 armed in total) and names the language apart; --languages and every exit code stay, because devbin reads both. cc builds it with the contract pin and critic.rs:1523 in one light slot, and banks it. ic rebanks refs/bank/ic/critics-json as v3 (two more sentences). Then one whole-suite run lands them with If6a6873 (hold 13). The hook changes for every Intent project at landing: watchout 37, and tell the Desk first. Pushing code needs hv's word. No cut. (edited)
+- I3301c05 (low, devbin-vc's finding) and Ib2cecb7 (low, critic.rs:1523): the batch. vc ruled the design: at exit 0 the hook reads the critic's own line (0 armed in total) and names the language apart; --languages and every exit code stay. cc's v1 is read and its proof accepted (slot 01M8XS6G6D3J27HPSCRB54SXPR); cc banks v2 without the issue id in the hook's comment (no_pm_state_in_output.rs refuses it) and with one doc sentence. ic's refs/bank/ic/critics-json/v3 is accepted (patch-id aebc055346bfdb9f082ed51cd8b77b9a84aa27cd). dc stacks both with If6a6873 (hold 13) and does the one whole-suite run. Green: tell the Desk that the shipped hook changes for every Intent project (watchout 37), land the three banks, and then cc closes the issues and removes both worktrees. Pushing code needs hv's word. No cut. (edited)
 
 ## TODO
 
