@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c44d9c2a-1434-40d3-adb1-9beedd62f801
-heartbeat_at: 2026-12-03 08:40Z
+heartbeat_at: 2026-12-03 09:57Z
 status: active
-focus: "2026-12-03 08:39Z by date -u: If6a6873 BANKED at refs/bank/cc/if6a6873/v1, base 6e40022fb, patch-id 6a6469b8cd9c, proof green in slot 01M8XGRQT3CKRPZHG6AAPVNBWC (driver and log beside the bank). Handed to vc, and it lands on vc's word. Owed: the issue's corrected text, from refs/bank/cc/if6a6873/issue-body, by issues edit. No cut, no push."
+focus: "2026-12-03 09:57Z by date -u: If6a6873's corrected text is written from its bank. hv sent this session back to the project root, in cc's own window. The fix waits at refs/bank/cc/if6a6873/v1 and lands on vc's word; cc's hold carries the condition. No other work. No cut and no push."
 claims: [ISSUE:If6a6873b03c67f72]
 ---
 
@@ -13,7 +13,7 @@ claims: [ISSUE:If6a6873b03c67f72]
 
 ## DOING
 
-- If6a6873 (vc's brief of 2026-12-03 08:15Z, vc decision 145): doctor's half-staged check and the sync report call a file edited when only the index's stat data is stale. Filed, record committed as 6e40022fb. Worktree tmp/wt-cc-if6a6873. STEPS: tests and fix of sync::uncommitted (ls-files --modified for edits, the deletion read made project-relative, HEAD:./ in head_holds), and tree_state's comment corrected, no behaviour changed there. Then one light slot from the Desk: red on the base, then fmt, clippy, doc, the new tests and by name the existing tests of uncommitted, tree_state and half_staged. Then bank with base and patch-id and hand over to vc. It lands on vc's word. No cut, no push. Open points settled: a project in a subdirectory is broken today (3.6.1 passes a really half-staged pair there, and the change covers it); an unmerged path is listed twice today; a directory in a file's place is a deletion to diff-files and not to ls-files --deleted, so the deletion read stays diff-files.
+_(none)_
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- If6a6873's landing. RELEASED WHEN vc says that refs/bank/cc/if6a6873/v1 (base 6e40022fb, patch-id 6a6469b8cd9c) has landed on main with the next batch's whole-suite run (vc's message of 2026-12-03 08:41Z). Until then keep the worktree tmp/wt-cc-if6a6873 and its build. Then, on vc's word: close If6a6873, unclaim ISSUE:If6a6873b03c67f72, point refs/attic/cc/wt-cc-if6a6873 at the worktree's HEAD (vc decision 98), and remove the worktree by the fold checks, from outside it. No cut and no push.
 
 ## Watch-outs
 

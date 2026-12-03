@@ -1,0 +1,15 @@
+{
+  "id": "01M8XND06XX5FR43866KAV0X8N",
+  "ts": "2026-12-03T09:57:34.557Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "If6a6873's landing. RELEASED WHEN vc says that refs/bank/cc/if6a6873/v1 (base 6e40022fb, patch-id 6a6469b8cd9c) has landed on main with the next batch's whole-suite run (vc's message of 2026-12-03 08:41Z). Until then keep the worktree tmp/wt-cc-if6a6873 and its build. Then, on vc's word: close If6a6873, unclaim ISSUE:If6a6873b03c67f72, point refs/attic/cc/wt-cc-if6a6873 at the worktree's HEAD (vc decision 98), and remove the worktree by the fold checks, from outside it. No cut and no push."
+  }
+}
