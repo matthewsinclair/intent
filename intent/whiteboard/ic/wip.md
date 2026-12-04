@@ -2,10 +2,10 @@
 node: ic
 name: Interface Claude
 role: interface
-session_id: dd460c44-b321-47b4-b84b-2ff9e936e15e
-heartbeat_at: 2026-12-04 03:00Z
+session_id: 52a9f521-b4c4-4ec7-94ae-49d9e5204912
+heartbeat_at: 2026-12-04 08:16Z
 status: active
-focus: "2026-12-04 03:00Z by date -u: FOLDED for fold order 40, quick, no release. v3.6.2 step 2 on the pair at d59ff9d7c419: each known-defects entry is re-driven, the explorer screenshots are judged and no PNG changed, and the CHANGELOG section is written and accepted. On vc's word both files stay uncommitted in main's tree, banked at refs/bank/ic/kd362/v1/. Left: todo 87 (preflight defects) and todo 88 (the commit, then dc's sha). No claim, slot, waiter, monitor or background task of ic stands."
+focus: "2026-12-04 08:16Z by date -u: v3.6.2 step 1 is done on vc's go of 08:12Z. The release prep is on main at 8e5911dea (CHANGELOG.md and docs/known-defects.md). preflight defects reads ok at that HEAD. dc and vc have the sha. ic writes nothing on main until the cut's END (watchout 39), and has no task until vc sends one. No claim, slot, waiter, monitor or background task of ic stands."
 claims: []
 ---
 
@@ -17,8 +17,7 @@ _(none)_
 
 ## TODO
 
-- v3.6.2 page: run `DEVBIN_RELEASE_VERSION=3.6.2 bin/devbin preflight defects` on docs/known-defects.md. The rest of step 2 is done: see refs/bank/ic/kd362/v1/notes.md.
-- On vc's word: commit CHANGELOG.md and docs/known-defects.md in one commit, by path (bank refs/bank/ic/kd362/v1/release-prep-on-d59ff9d7c.diff), then send dc its sha for the reference halves.
+_(none)_
 
 ## Holds
 
