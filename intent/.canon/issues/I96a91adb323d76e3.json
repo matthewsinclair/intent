@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I96a91adb323d76e3",
+  "origin": "01M90DF89D9MAYFV33R1324H3S",
+  "realised": true,
+  "slug": "intent-critic-shell-reads-a-file-as-clean-when-s",
+  "title": "intent critic shell reads a file as clean when shellcheck fails on it",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-12-04",
+  "reporter": "Matthew Sinclair",
+  "body": "WHAT IS BROKEN. `intent critic shell` reads a file as clean when shellcheck fails on it. `shellcheck_findings` in `native/rust/crates/intentsvcs/src/critic.rs` runs `shellcheck --format=gcc <file>` and reads only its stdout. It never reads the exit status. shellcheck exits 2 for a file that it could not process, 3 for bad syntax in its invocation and 4 for a bad option value. None of these exits means findings, and stdout is then empty. A kill by signal gives no exit code and an empty or partial stdout. The runner then reports no findings, counts the file as asked, and the rule's census row says `ran`.\n\nWHAT IT COSTS. A file that shellcheck never read passes every shellcheck-armed rule, and the pre-commit gate passes it. The census says that the file was asked.\n\nHOW TO SEE IT. On shellcheck 0.12.0, a path that does not exist gives exit 2, an empty stdout and no SC code. `-s bats` gives exit 4, an empty stdout and \"Unknown shell: bats\" on stderr.\n\nTHE FIX. Treat an exit other than 0 or 1, and a kill by signal, as the tool failing on that file. Report the file as the runner reports a file that shellcheck declines: named on the rule's census row, and not counted as asked. An exit of 1 stays keyed on the output, because it means findings or a refusal.\n"
+}

@@ -3,17 +3,17 @@ node: cc
 name: Control Claude
 role: control
 session_id: cb2c0355-886b-49c6-b945-659dbf779220
-heartbeat_at: 2026-12-04 05:00Z
+heartbeat_at: 2026-12-04 11:32Z
 status: active
 focus: "2026-12-04 02:54Z by date -u: FOLDED for fold order 40, quick, no release. cc's board holds no item and no claim. I6a03b0f and Ic29ed93 are landed (bb82e2f28, 42022552b) and closed (d3912fb0c), and wt-cc-prose is removed. No worktree, slot ask, waiter, monitor or background task of cc's stands. cc has no task until vc sends one."
-claims: []
+claims: [ISSUE:I96a91adb323d76e3]
 ---
 
 # Control Claude (cc)
 
 ## DOING
 
-_(none)_
+- I96a91ad (I96a91adb323d76e3), THE SHELL CRITIC'S EXIT-CODE FIX, on vc's brief of 2026-12-04 11:31Z (hv's word "2. yes" via the Desk, vc decision 148). shellcheck_findings in native/rust/crates/intentsvcs/src/critic.rs reads only stdout. THE FIX: an exit other than 0 or 1, or a kill by signal, marks the file declined. The file is named on the rule's census row and not counted as asked. The output shape does not change, so ic has nothing to agree. The change also adds one clause to intent/docs/critics.md on what `declined` names. BANKS, base de1b23799: red.diff (the test only, patch-id 089f0a4232328bfa8f76485168176acae9122753, tree d68cbdc87e72) and wip1 (the whole change, patch-id e2c9cfdc572c94d5dca9c55b5d19162c1d2d7cd4, tree aac0befe4267), under refs/bank/cc/i96a91ad/. wip1 becomes v1.diff when clippy is green. PROOF: Desk ask 01M90DSRXC9R7J7GN22A0HPN9X on the cargo lane. The driver refs/bank/cc/i96a91ad/cc-i96a91ad-checks.sh (sha256 b8c08c2619ff) waits on it, then runs the test critic::tests::a_file_shellcheck_fails_on_is_declined_not_read_as_clean red on red.diff, and check format, clippy, doc and the same test green on wip1. Its log goes to the scratchpad's i96a91ad-run1/. THEN: bank the log, land on main by path with the issue closed, no push, and send vc the commit, the slot, the test and its result. WORKTREE: /private/tmp/claude-501/s/352299860503/scratchpad/wt-cc-i96a91ad. (edited)
 
 ## TODO
 
