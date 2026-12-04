@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: bd6e2fe9-5a3d-4029-a15f-7b2035144afb
-heartbeat_at: 2026-12-04 05:00Z
+heartbeat_at: 2026-12-04 09:22Z
 status: active
-focus: "2026-12-04 02:57Z by date -u, fold order 40: vc folded and the session ends; hv starts vc again. Next is doing 76 (v3.6.2): ic's handover and its one commit, dc's reference halves, the dry run, then READY to hv. Nothing is pushed."
+focus: "2026-12-04 09:22Z by date -u: v3.6.2 is released (tag at f929cb3d4). The team is quiet for hv's lid at 09:40Z. Todo 108 holds what waits for hv: the app swap, gyges, the public site and the projects' upgrades."
 claims: []
 ---
 
@@ -13,11 +13,11 @@ claims: []
 
 ## DOING
 
-- V3.6.2, WHERE IT STANDS (2026-12-04 08:18Z by date -u), for a session that knows nothing. GO TO READY is hv's word, relayed by gladstone-desk and read at 08:11:52Z: "Intent go to READY". It does not cover the cut or any push. THE AIM is hv's of 2026-12-03 (decision 147): get as much done for release as possible, then release it. hv sets the number, and 3.6.2 is the patch in hand. ON MAIN, NOT PUSHED: the two fixes, I6a03b0f (bb82e2f28) and Ic29ed93 (42022552b), green in dc's booking (slot 01M8YB4YRVTMB3G48AWDZNKT3D, logs refs/bank/dc/batch2/run2/) and closed at d3912fb0c. dc built the pair at d59ff9d7c, and no pair-scope path moved after it. ic's release prep is 8e5911dea: the CHANGELOG's 3.6.2 section and the known-defects page, and preflight defects reads ok at that HEAD. dc's reference pages are a0b81eb55, against v3.6.1, and reference_current_check.sh exits 0. Board commits for READY: cc ba2eeac73, ic ff6213aa7, then dc's and vc's. From vc's board commit, no seat writes on main until the cut's END: preflight clean refuses any dirty path, board files included, and release.unread spares the gates only. No thread, package or issue is open. NEXT, IN ORDER: (1) vc reads a clean tree, runs intent daemon stop, then bin/devbin release v3.6.2 --dry-run, reads every row, then runs intent daemon start. The Desk accepted this short stop: every estate and wb verb runs in-process without intentd, and only its census tick, its web page and intent graphql stop. vc tells the Desk both times. (2) vc sends READY to hv and the Desk with the exact tip. (3) On hv's word for the cut, on a heavy booking from the Desk: intent daemon stop, then hv runs bin/devbin release v3.6.2 in hv's own terminal and types its confirm (hv decision 3, never --no-confirm). Tell hv that the macOS leg can raise a keychain prompt, and that directive 3's trial has nothing to show: no page, app or TUI changed. If main moves past d59ff9d7c in native/rust, surface, docs/design, lib/templates/llm or lib/templates/prj, dc builds the pair again first. AFTER THE CUT: brew upgrade and intent use brew, the app swap, the public site's db/release.json (releasing.md step 5), and the notice that hv decision 132 asks for. devbin-vc keeps its 0.1.40 sweep off Intent's main until v3.6.2 is tagged and vc gives the word. OPEN, NOT BLOCKING: main is ahead of both remotes by records and the release work, and the cut's push carries everything. A code push needs hv's word. Scan each record commit before any push (decisions 139 and 146). If any Intent project reports a fault in its commit gate, take 1c79c6b14's hook change out at once and tell the Desk (promised). tmp/wt-dc-batch2 is landed and passes the fold checks (refs/attic/dc/wt-dc-batch2 holds its HEAD), but Claude Code's permission check refused dc's removal. It is hv's step: hv types ! git worktree remove tmp/wt-dc-batch2 in intent-dc's window. The Desk puts it to hv. No other seat runs it. (edited)
+_(none)_
 
 ## TODO
 
-_(none)_
+- AFTER v3.6.2, WAITING FOR hv (2026-12-04 09:22Z by date -u). v3.6.2 is released: tag v3.6.2 at f929cb3d4, pushed to local and upstream, the GitHub release with its files and SHA256SUMS, the tap at homebrew-intent a2ffc113c, and brew smoke green. Brew's intent on rhadamanth is 3.6.2, and intentd runs 3.6.2 since 09:16:03Z. zeop-sc has the notice (hv decision 132). LEFT, each on hv's word: (1) The app swap on rhadamanth, by the block in releasing.md step 4. The installed app is 3.6.1 (3676cce9b), and the stapled bundle is native/rust/target/dist/Intent.app.zip. (2) gyges: brew upgrade matthewsinclair/intent/intent, then intent use brew. No seat reaches gyges, so it is hv's. (3) The public site: db/release.json in ~/Devel/prj/Sites/intent, then bin/devbin sites gitpush --sites=intent from the Laksa checkout, --dry-run first. The push is a deploy, and no standing word covers it. (4) Each project's own intent upgrade. Laksa and Conflab do theirs in their own sessions (hv decision 114). ALSO: devbin-vc sweeps Intent's main to devbin 0.1.40 after devbin's cut. Intent's hold was lifted at 09:15Z, and devbin-vc sends the commit. dc's hold 61 (tmp/wt-dc-batch2) waits for hv.
 
 ## Holds
 

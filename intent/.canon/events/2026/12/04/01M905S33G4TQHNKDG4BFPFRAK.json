@@ -1,0 +1,15 @@
+{
+  "id": "01M905S33G4TQHNKDG4BFPFRAK",
+  "ts": "2026-12-04T09:22:16.816Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "AFTER v3.6.2, WAITING FOR hv (2026-12-04 09:22Z by date -u). v3.6.2 is released: tag v3.6.2 at f929cb3d4, pushed to local and upstream, the GitHub release with its files and SHA256SUMS, the tap at homebrew-intent a2ffc113c, and brew smoke green. Brew's intent on rhadamanth is 3.6.2, and intentd runs 3.6.2 since 09:16:03Z. zeop-sc has the notice (hv decision 132). LEFT, each on hv's word: (1) The app swap on rhadamanth, by the block in releasing.md step 4. The installed app is 3.6.1 (3676cce9b), and the stapled bundle is native/rust/target/dist/Intent.app.zip. (2) gyges: brew upgrade matthewsinclair/intent/intent, then intent use brew. No seat reaches gyges, so it is hv's. (3) The public site: db/release.json in ~/Devel/prj/Sites/intent, then bin/devbin sites gitpush --sites=intent from the Laksa checkout, --dry-run first. The push is a deploy, and no standing word covers it. (4) Each project's own intent upgrade. Laksa and Conflab do theirs in their own sessions (hv decision 114). ALSO: devbin-vc sweeps Intent's main to devbin 0.1.40 after devbin's cut. Intent's hold was lifted at 09:15Z, and devbin-vc sends the commit. dc's hold 61 (tmp/wt-dc-batch2) waits for hv."
+  }
+}
