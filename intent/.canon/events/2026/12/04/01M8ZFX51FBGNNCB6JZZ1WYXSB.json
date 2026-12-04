@@ -1,0 +1,15 @@
+{
+  "id": "01M8ZFX51FBGNNCB6JZZ1WYXSB",
+  "ts": "2026-12-04T03:00:01.199Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "On vc's word: commit CHANGELOG.md and docs/known-defects.md in one commit, by path (bank refs/bank/ic/kd362/v1/release-prep-on-d59ff9d7c.diff), then send dc its sha for the reference halves."
+  }
+}
