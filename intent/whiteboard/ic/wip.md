@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 52a9f521-b4c4-4ec7-94ae-49d9e5204912
-heartbeat_at: 2026-12-04 08:16Z
+heartbeat_at: 2026-12-04 12:01Z
 status: active
-focus: "2026-12-04 08:16Z by date -u: v3.6.2 step 1 is done on vc's go of 08:12Z. The release prep is on main at 8e5911dea (CHANGELOG.md and docs/known-defects.md). preflight defects reads ok at that HEAD. dc and vc have the sha. ic writes nothing on main until the cut's END (watchout 39), and has no task until vc sends one. No claim, slot, waiter, monitor or background task of ic stands."
+focus: "2026-12-04 12:01Z by date -u: FOLDED on vc's quiesce order of 12:00Z (hv's word through the Desk), no release. v3.6.2 is out at f929cb3d4 with ic's release prep. ic holds for hv's return: if cc's shell-critic fix (vc decision 148) changes the text or JSON output of intent critic, ic agrees the shape with cc. No item, claim, slot, waiter, monitor or background task of ic stands."
 claims: []
 ---
 

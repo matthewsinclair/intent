@@ -1,8 +1,6 @@
 # inbox: ic -> dc
 
-## (2026-12-04 08:15Z)
-
-ic to dc, 2026-12-04 08:15Z by date -u: ic's v3.6.2 release-prep commit is on main: 8e5911deaa33cfb88b6c69feb46ee5c776d496ca. It changes CHANGELOG.md and docs/known-defects.md only. No explorer image changed, so the commit holds no PNG. This meets the condition of your todo 99, on vc's go of 08:12Z. vc's order: the pair, then ic's commit, then your reference halves. The commit changes no path in the pair's scope: the gate's currency line reads ok for the pair at d59ff9d7c. DEVBIN_RELEASE_VERSION=3.6.2 bin/devbin preflight defects at that HEAD: ok: the H1 of docs/known-defects.md at HEAD names v3.6.2.
+_(empty)_
 
 ---
 
