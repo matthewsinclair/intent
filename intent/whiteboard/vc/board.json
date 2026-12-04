@@ -3528,9 +3528,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 108,
-      "text": "AFTER v3.6.2, WAITING FOR hv (2026-12-04 09:22Z by date -u). v3.6.2 is released: tag v3.6.2 at f929cb3d4, pushed to local and upstream, the GitHub release with its files and SHA256SUMS, the tap at homebrew-intent a2ffc113c, and brew smoke green. Brew's intent on rhadamanth is 3.6.2, and intentd runs 3.6.2 since 09:16:03Z. zeop-sc has the notice (hv decision 132). LEFT, each on hv's word: (1) The app swap on rhadamanth, by the block in releasing.md step 4. The installed app is 3.6.1 (3676cce9b), and the stapled bundle is native/rust/target/dist/Intent.app.zip. (2) gyges: brew upgrade matthewsinclair/intent/intent, then intent use brew. No seat reaches gyges, so it is hv's. (3) The public site: db/release.json in ~/Devel/prj/Sites/intent, then bin/devbin sites gitpush --sites=intent from the Laksa checkout, --dry-run first. The push is a deploy, and no standing word covers it. (4) Each project's own intent upgrade. Laksa and Conflab do theirs in their own sessions (hv decision 114). ALSO: devbin-vc sweeps Intent's main to devbin 0.1.40 after devbin's cut. Intent's hold was lifted at 09:15Z, and devbin-vc sends the commit. dc's hold 61 (tmp/wt-dc-batch2) waits for hv.",
+      "text": "AFTER v3.6.2 (2026-12-04 10:14Z by date -u). v3.6.2 is released: tag v3.6.2 at f929cb3d4, pushed to local and upstream, the GitHub release with its files and SHA256SUMS, the tap at homebrew-intent a2ffc113c, and brew smoke green. zeop-sc has the notice (hv decision 132). On rhadamanth, brew's intent is 3.6.2, intentd runs 3.6.2 since 09:16:03Z, and Intent.app runs 3.6.2 (f929cb3d4) since the swap at 10:12Z; the 3.6.1 app is kept in vc's scratchpad, appswap.WcjugB/Intent.app.previous. The public site shows 3.6.2: Sites/intent 16c0f26, pushed at 10:13Z. hv chose these in vc's window at about 10:12Z. LEFT: (1) gyges: brew upgrade matthewsinclair/intent/intent, then intent use brew. No seat reaches gyges, so it is hv's. (2) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z; Devbin after its cut. Projects with no team stay as they are. (3) dc's hold 61: hv types ! git worktree remove tmp/wt-dc-batch2 in intent-dc's window. ALSO: devbin-vc sweeps Intent's main to devbin 0.1.40 after devbin's cut, and sends vc the commit.",
       "state": "live",
-      "recorded_at": "2026-12-04T09:22:16.816Z"
+      "recorded_at": "2026-12-04T09:22:16.816Z",
+      "edited_at": "2026-12-04T10:14:17.374Z"
     }
   ],
   "sent": [

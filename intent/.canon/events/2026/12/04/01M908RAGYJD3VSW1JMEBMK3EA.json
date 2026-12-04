@@ -1,0 +1,16 @@
+{
+  "id": "01M908RAGYJD3VSW1JMEBMK3EA",
+  "ts": "2026-12-04T10:14:17.374Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 108,
+    "text": "AFTER v3.6.2 (2026-12-04 10:14Z by date -u). v3.6.2 is released: tag v3.6.2 at f929cb3d4, pushed to local and upstream, the GitHub release with its files and SHA256SUMS, the tap at homebrew-intent a2ffc113c, and brew smoke green. zeop-sc has the notice (hv decision 132). On rhadamanth, brew's intent is 3.6.2, intentd runs 3.6.2 since 09:16:03Z, and Intent.app runs 3.6.2 (f929cb3d4) since the swap at 10:12Z; the 3.6.1 app is kept in vc's scratchpad, appswap.WcjugB/Intent.app.previous. The public site shows 3.6.2: Sites/intent 16c0f26, pushed at 10:13Z. hv chose these in vc's window at about 10:12Z. LEFT: (1) gyges: brew upgrade matthewsinclair/intent/intent, then intent use brew. No seat reaches gyges, so it is hv's. (2) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z; Devbin after its cut. Projects with no team stay as they are. (3) dc's hold 61: hv types ! git worktree remove tmp/wt-dc-batch2 in intent-dc's window. ALSO: devbin-vc sweeps Intent's main to devbin 0.1.40 after devbin's cut, and sends vc the commit."
+  }
+}
