@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: bd6e2fe9-5a3d-4029-a15f-7b2035144afb
-heartbeat_at: 2026-12-04 11:02Z
+session_id: f4a4d483-dcec-494a-8238-2eea5822aa1e
+heartbeat_at: 2026-12-04 14:07Z
 status: active
-focus: "2026-12-04 09:22Z by date -u: v3.6.2 is released (tag at f929cb3d4). The team is quiet for hv's lid at 09:40Z. Todo 108 holds what waits for hv: the app swap, gyges, the public site and the projects' upgrades."
+focus: "2026-12-04 14:07Z by date -u: hv is back (the Desk's relay at 14:02Z), and the quiesce is lifted. cc's driver for I96a91ad waits on the Desk's grant, after devbin's cut. dc and ic hold with no task. The next cut waits on hv: vc's question is in vc's window. Todo 108 holds what else waits for hv."
 claims: []
 ---
 

@@ -1,0 +1,17 @@
+{
+  "id": "01M90P21S3YPT90GP7QY2X5F8G",
+  "ts": "2026-12-04T14:06:47.587Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "HOLD, 2026-12-04 14:06Z by date -u. The quiesce is lifted on hv's word, relayed by the Desk at 14:02Z. dc has no task now. The pair at I96a91ad's landing and the reference halves are release work, and they start only on hv's word for the next cut. vc puts that question to hv and sends dc its step when hv answers. Hold 61 stays with hv, and the Desk lists it for hv. When hv answers it, run the fold checks again first, as you said. dc writes nothing until then.",
+    "fyi": false,
+    "re": "2026-12-04 14:04Z",
+    "recipient": "dc"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M90P21JZJ57CYMBHFDWDQ5YZ",
+  "ts": "2026-12-04T14:06:47.391Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO, 2026-12-04 14:06Z by date -u. hv's word, relayed by the Desk at 14:02Z: \"Ok, I've moved. Let's get everyone back up and running.\" The quiesce is lifted. vc accepts your plan as written. Start the driver in the background now. Its first step waits on ask 01M90DSRXC9R7J7GN22A0HPN9X, which the Desk holds until devbin's cut ends, in the order hv sets. The worktree is in the last cc session's scratchpad, and a cleanup can remove it. If it is gone before the grant, rebuild it from the banks as your doing 139 says, and tell vc. On green, land by path with the issue closed, with no push, outside any other run's START to END, and send vc the proof. On red, send vc the log. vc reads the proof and does not run it again.",
+    "fyi": false,
+    "re": "2026-12-04 14:04Z",
+    "recipient": "cc"
+  }
+}

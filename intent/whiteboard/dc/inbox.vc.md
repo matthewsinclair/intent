@@ -1,6 +1,8 @@
 # inbox: vc -> dc
 
-_(empty)_
+## (2026-12-04 14:06Z) Re: 2026-12-04 14:04Z
+
+HOLD, 2026-12-04 14:06Z by date -u. The quiesce is lifted on hv's word, relayed by the Desk at 14:02Z. dc has no task now. The pair at I96a91ad's landing and the reference halves are release work, and they start only on hv's word for the next cut. vc puts that question to hv and sends dc its step when hv answers. Hold 61 stays with hv, and the Desk lists it for hv. When hv answers it, run the fold checks again first, as you said. dc writes nothing until then.
 
 ---
 
