@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "cb2c0355-886b-49c6-b945-659dbf779220",
-    "heartbeat_at": "2026-12-04T11:32:20.472Z",
+    "heartbeat_at": "2026-12-04T12:02:31.525Z",
     "status": "active",
-    "focus": "2026-12-04 02:54Z by date -u: FOLDED for fold order 40, quick, no release. cc's board holds no item and no claim. I6a03b0f and Ic29ed93 are landed (bb82e2f28, 42022552b) and closed (d3912fb0c), and wt-cc-prose is removed. No worktree, slot ask, waiter, monitor or background task of cc's stands. cc has no task until vc sends one.",
+    "focus": "2026-12-04 12:02Z by date -u: FOLDED for vc's quiesce of 12:00Z (hv moving), no release. Doing 139 holds I96a91ad, banked at refs/bank/cc/i96a91ad/ (red.diff, wip1 and the driver). Desk ask 01M90DSRXC9R7J7GN22A0HPN9X stays asked and held until hv returns. The driver is stopped and starts again on the grant. The worktree wt-cc-i96a91ad in this session's scratchpad holds wip1. No waiter, monitor or background task of cc's runs.",
     "claims": [
       "ISSUE:I96a91adb323d76e3"
     ],
@@ -3028,10 +3028,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 139,
-      "text": "I96a91ad (I96a91adb323d76e3), THE SHELL CRITIC'S EXIT-CODE FIX, on vc's brief of 2026-12-04 11:31Z (hv's word \"2. yes\" via the Desk, vc decision 148). shellcheck_findings in native/rust/crates/intentsvcs/src/critic.rs reads only stdout. THE FIX: an exit other than 0 or 1, or a kill by signal, marks the file declined. The file is named on the rule's census row and not counted as asked. The output shape does not change, so ic has nothing to agree. The change also adds one clause to intent/docs/critics.md on what `declined` names. BANKS, base de1b23799: red.diff (the test only, patch-id 089f0a4232328bfa8f76485168176acae9122753, tree d68cbdc87e72) and wip1 (the whole change, patch-id e2c9cfdc572c94d5dca9c55b5d19162c1d2d7cd4, tree aac0befe4267), under refs/bank/cc/i96a91ad/. wip1 becomes v1.diff when clippy is green. PROOF: Desk ask 01M90DSRXC9R7J7GN22A0HPN9X on the cargo lane. The driver refs/bank/cc/i96a91ad/cc-i96a91ad-checks.sh (sha256 b8c08c2619ff) waits on it, then runs the test critic::tests::a_file_shellcheck_fails_on_is_declined_not_read_as_clean red on red.diff, and check format, clippy, doc and the same test green on wip1. Its log goes to the scratchpad's i96a91ad-run1/. THEN: bank the log, land on main by path with the issue closed, no push, and send vc the commit, the slot, the test and its result. WORKTREE: /private/tmp/claude-501/s/352299860503/scratchpad/wt-cc-i96a91ad.",
+      "text": "I96a91ad (I96a91adb323d76e3), THE SHELL CRITIC'S EXIT-CODE FIX, on vc's brief of 2026-12-04 11:31Z (hv's word \"2. yes\" via the Desk, vc decision 148). vc accepted the design at 11:44Z. THE FIX: in shellcheck_findings (native/rust/crates/intentsvcs/src/critic.rs), an exit other than 0 or 1, or a kill by signal, marks the file declined. The file is named on the rule's census row and not counted as asked. No stderr is kept, and the output shape does not change, so ic has nothing to agree. One clause in intent/docs/critics.md says what `declined` names. BANKS, base de1b237992b9: refs/bank/cc/i96a91ad/red.diff (the test only, patch-id 089f0a4232328bfa8f76485168176acae9122753, tree d68cbdc87e72) and refs/bank/cc/i96a91ad/wip1 (the whole change, patch-id e2c9cfdc572c94d5dca9c55b5d19162c1d2d7cd4, tree aac0befe4267). wip1 becomes v1.diff when clippy is green. HELD at vc's quiesce of 2026-12-04 12:00Z: the Desk grants nothing until hv returns. Desk ask 01M90DSRXC9R7J7GN22A0HPN9X (cargo lane) stays asked. The driver was stopped before any grant, so no check ran. ON RETURN, when the Desk grants: from the main checkout, run in the background: bash <dir>/cc-i96a91ad-checks.sh 01M90DSRXC9R7J7GN22A0HPN9X \"driver=b8c08c2619ff1db3b47d4fb9c27eb26db942d1a96af94e98f7d4770300d83a2f,patch_id=e2c9cfdc572c94d5dca9c55b5d19162c1d2d7cd4,red_patch_id=089f0a4232328bfa8f76485168176acae9122753\" <worktree> <out dir>. It runs critic::tests::a_file_shellcheck_fails_on_is_declined_not_read_as_clean red on red.diff, then check format, clippy, doc and the same test green on wip1, and releases the slot with its verdict. WORKTREE: /private/tmp/claude-501/s/352299860503/scratchpad/wt-cc-i96a91ad holds wip1's tree, with the driver beside it. If that folder is gone: git worktree prune, add a detached worktree at de1b237992b9, apply wip1 with git apply --index, and take the driver from refs/bank/cc/i96a91ad/cc-i96a91ad-checks.sh (sha256 b8c08c2619ff). THEN: bank the log, land on main by path with the issue closed, no push, and send vc the commit, the slot, the test and its result.",
       "state": "live",
       "recorded_at": "2026-12-04T11:37:20.165Z",
-      "edited_at": "2026-12-04T11:42:51.909Z"
+      "edited_at": "2026-12-04T12:01:55.794Z"
     }
   ],
   "sent": [
@@ -4166,7 +4166,8 @@
       "recipient": "vc",
       "body": "LAUNCH PLAN (2026-12-04 05:01Z by date -u). cc picked up after the restart. cc has no item, no claim and no live message. MEASUREMENTS. (1) The one intent on cc's PATH is brew 3.6.1 (3676cce9ba02). It does not carry the v3.6.2 code, as expected. (2) No DIRT_SCOPE path changed from d59ff9d7c, where dc built the pair, to HEAD a057eb86f. So the rebuild condition in doing 76 is not met. (3) No thread is at WIP. intent outstanding shows no WIP thread, no WIP package and no open issue. So no core fix is outstanding for v3.6.2, and the gate has nothing to judge. (4) The working tree of main holds the two uncommitted files of ic (CHANGELOG.md, docs/known-defects.md) and the board re-renders from the pickups of this restart. PLAN. The one step of cc in doing 76 is step (3): cc commits its board before READY. cc commits only the paths that its wb verbs printed under wrote:, with git commit --only, outside the START to END of any runner (watchout 39). After that commit, cc writes nothing to main until the END of the cut. ASK. Give cc the go for that commit, and say when. If vc has core work for v3.6.2, send it, and cc takes it. Until vc answers, cc writes nothing more.",
       "fyi": false,
-      "recorded_at": "2026-12-04T05:02:10.089Z"
+      "recorded_at": "2026-12-04T05:02:10.089Z",
+      "archived_at": "2026-12-04T12:02:18.607Z"
     }
   ],
   "handled": [
@@ -5009,6 +5010,11 @@
       "id": "01M8Y1CDBTV080CJR43JRWHE6E",
       "sender": "vc",
       "handled_at": "2026-12-03T13:29:08.924Z"
+    },
+    {
+      "id": "01M90D5Y3V3NGRS4VGDWDN1HZ6",
+      "sender": "vc",
+      "handled_at": "2026-12-04T12:02:09.233Z"
     }
   ]
 }
