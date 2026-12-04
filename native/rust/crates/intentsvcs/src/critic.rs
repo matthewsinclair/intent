@@ -209,6 +209,10 @@ pub enum Disposition {
   /// that read some files and was declined on others `Ran`, and the files it
   /// was declined on are named on its row, in [`CensusRow::declined`], either
   /// way.
+  ///
+  /// **A FILE THAT THE TOOL FAILS ON IS DECLINED THE SAME WAY** (issue
+  /// I96a91ad). shellcheck's exits 2, 3 and 4, and a kill by signal, mean that
+  /// it did not read the file, and none of them means findings.
   ToolDeclined,
   /// Nothing to run; the arming axis already said why.
   NotApplicable,
@@ -234,9 +238,10 @@ pub struct CensusRow {
   pub disposition: Disposition,
   /// What would answer it -- `grep`, a tool name, or nothing.
   pub by: String,
-  /// The files the rule's tool declined to read, sorted as given. Named because
-  /// a reader told a rule did not run on "some of" a staged set cannot act on
-  /// it. Non-empty beside `Ran` when the tool read the rest (issue 0581).
+  /// The files the rule's tool declined to read or failed on (issue I96a91ad),
+  /// sorted as given. Named because a reader told a rule did not run on "some
+  /// of" a staged set cannot act on it. Non-empty beside `Ran` when the tool
+  /// read the rest (issue 0581).
   pub declined: Vec<String>,
 }
 
@@ -942,6 +947,16 @@ fn shellcheck_findings(
     // for a fault that has nothing to do with it.
     return (Vec::new(), false);
   };
+  // **AN EXIT OTHER THAN 0 OR 1, OR A KILL BY SIGNAL, IS THE TOOL FAILING ON
+  // THIS FILE** (issue I96a91ad). shellcheck exits 2 for a file that it could
+  // not process, 3 for bad syntax in its invocation and 4 for a bad option
+  // value, and a signal gives no exit code. None of these means findings, and
+  // stdout is then empty or partial, so a read of stdout alone reads the file
+  // as clean. The file is declined, as a refused file is: the census names it
+  // and does not count it as asked.
+  if !matches!(out.status.code(), Some(0 | 1)) {
+    return (Vec::new(), true);
+  }
   let stdout = String::from_utf8_lossy(&out.stdout);
   if shellcheck_declined(&stdout) {
     return (Vec::new(), true);
@@ -986,10 +1001,12 @@ fn shellcheck_findings(
 /// file it will not follow), arrive as `note` or `warning` and are NOT a
 /// decline: the analysis completed, one branch of it unresolved.
 ///
-/// **IT IS KEYED ON THE OUTPUT AND NOT ON THE EXIT CODE, DELIBERATELY.**
-/// shellcheck exits 1 both for *here are your findings* and for *I refused
-/// this file*, so the code cannot tell them apart; the severity and the code
-/// can, and they are in the tool's own words.
+/// **AT EXIT 1 IT IS KEYED ON THE OUTPUT, BECAUSE THE EXIT CODE CANNOT TELL
+/// THE TWO APART.** shellcheck exits 1 both for *here are your findings* and
+/// for *I refused this file*; the severity and the code can tell them apart,
+/// and they are in the tool's own words. The exits that never mean findings
+/// (2, 3, 4 and a kill by signal) are read by `shellcheck_findings` before
+/// this runs (issue I96a91ad).
 fn shellcheck_declined(stdout: &str) -> bool {
   stdout.lines().any(|line| {
     line.contains(": error: ")
@@ -2003,6 +2020,41 @@ mod tests {
     assert!(!shellcheck_declined(
       "x.sh:3:1: error: Argument mixes string and array. [SC2145]\n"
     ));
+  }
+
+  /// **A FILE THAT SHELLCHECK FAILS ON IS NOT A CLEAN FILE** (issue
+  /// I96a91ad). shellcheck exits 2 for a file that it could not process, and 3
+  /// or 4 for a bad invocation. None of these exits means findings, and stdout
+  /// is then empty, so a runner that reads only stdout reads the file as clean.
+  /// A path that does not exist gives exit 2 through the real tool, so this
+  /// test needs no stub.
+  ///
+  /// **IT ASSERTS ON BOTH KINDS OF MACHINE.** Where shellcheck is installed,
+  /// the file is declined. Where it is not, the tool does not start, and that is
+  /// `ToolAbsent` for the whole run, never a decline of one file.
+  #[test]
+  fn a_file_shellcheck_fails_on_is_declined_not_read_as_clean() -> std::io::Result<()> {
+    let dir = tempfile::tempdir()?;
+    let absent = dir.path().join("absent.sh");
+    let (findings, declined) = shellcheck_findings(
+      &absent,
+      &absent,
+      "",
+      "IN-SH-FIXTURE-001",
+      Severity::Warning,
+      &["SC2086".to_string()],
+    );
+    assert!(
+      findings.is_empty(),
+      "a file that the tool did not read has no findings: {findings:?}"
+    );
+    assert_eq!(
+      declined,
+      tool_available("shellcheck"),
+      "shellcheck exits 2 on a file that it could not process, so the runner \
+       must decline that file and never read it as clean"
+    );
+    Ok(())
   }
 
   // ---- the proxy block ----------------------------------------------------
