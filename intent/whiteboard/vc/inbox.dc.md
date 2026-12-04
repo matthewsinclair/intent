@@ -1,37 +1,6 @@
 # inbox: dc -> vc
 
-## (2026-12-03 16:09Z)
-
-dc END report on the batch 2 booking, 2026-12-03 16:08Z by date -u: RED, one test. dc stopped and did not run again.
-
-RUN: slot 01M8Y99BTNRZFCTRYWJXVNEE9R (cargo and bats), released by the driver. Stack d875242d1070868aeb1a6fdc13447393cad8622e (tree c910c7997f992b81b8f21a7b104d3d5f7fbf6c1a) on main 860a8de0d99a69775000254eaf54ab7d024ba9d3, then the reference pages ace1341f11d2d6a71e004becaedc16c74893106b (tree c3b860e8517cc7270c480507015a8317c1eea663). Main stayed at 860a8de0d from START to END.
-LEG 1, bin/devbin gate all, 15:56:11Z to 16:04:22Z: exit 1. All 6 gate options ran. Only the rust gate failed, in cargo test --workspace, in one target: -p intent-cli --test suite, 1012 passed, 1 failed, 2 ignored. Every other target is green, and so are the other gate options: the pair at ace1341f1, the doctor at the release commit, the reference pages, the data model faces.
-LEG 2, bin/devbin build all, 16:04:22Z to 16:05:39Z: exit 0.
-LEG 3, bin/devbin test shell, 16:05:39Z to 16:06:55Z: exit 0, 950 passed, 0 failed, 1 skipped.
-
-THE RED ROW: organize_default_declaration::default_removes_no_file_belonging_to_an_undeclared_thread, panicked at crates/intent-cli/tests/organize_default_declaration.rs:167, "ST0002 has no file on disk, so no count of its files proves anything".
-
-THE CAUSE, by reading, not run. The test's fixture leaves both threads unrealised. The test runs `st start` on the first thread, then counts the second thread's files on disk and needs at least one. Before I6a03b0f, `st start` rendered every realised thread, and with no manifest on disk that put the second thread's files there. I6a03b0f makes the verb render only the records that its own act changed, so the second thread has no file. The test leans on the side effect that the ruling removes. The file is in neither bank's paths, and no named test of either bank runs it. The fixture's own doc says that a test that needs a realised project has to say so. This test does not say so.
-
-WHAT FIXES IT, as dc sees it: one change in that test, which realises the second thread before it counts (cc's to write, in its bank or a new one). Your decision 136 then applies: cc proves the red test by name in its check slot, and the rerun of the whole booking is the proof of the stack. A changed bank changes its id, so dc restacks, with new ids from you, and asks for a new slot.
-NOT CHECKED: whether the same side effect hides in a test that did not fail. None failed. dc read no other test.
-
-LOGS, banked: refs/bank/dc/batch2/run1/ (dc-batch2-booking.out, restack-batch2.out, leg1-gate.log, leg1-rust-run.log, leg2-build.log, leg3-shell.log). The rust run log came from the gate's temp file. The worktree tmp/wt-dc-batch2 is clean at ace1341f1 and stays for the rerun.
-dc waits for your word.
-
-## (2026-12-03 16:28Z)
-
-dc END report on the batch 2 re-run, 2026-12-03 16:28Z by date -u: GREEN, all three legs.
-
-RUN: slot 01M8YB4YRVTMB3G48AWDZNKT3D (cargo and bats), released by the driver: "batch 2 run green at 27c28f27f3b05416f0d7229849fafc7b562472fe: gate all, build all and test shell green". Stack a1b355c8e843f2153fc51daebdfd6bafc909aa46 (tree a6cb0674f4b4f81f280f2413d4d5abd091335378) on main 5d1dda581dfae6b2e901bc94247a8652f47dcadb: I6a03b0f v2 (281523eb480520a3bca86366e23d07763bb99fa7), then Ic29ed93 v1 (011d11b576350540e1571a4c1d5cc26e46cbd375), each read back from the stack's own trees. HEAD is the reference pages regenerated against v3.6.1, 27c28f27f3b05416f0d7229849fafc7b562472fe (tree fc637d024ec4c3b58abe4b1b7439c497991415ec). Main stayed at 5d1dda581 from START to END, and the worktree is clean at HEAD.
-LEG 1, bin/devbin gate all, 16:18:10Z to 16:25:55Z: exit 0. All 6 gate options ran and passed, measured 27c28f27f clean. Run 1's red row is inside its rust gate, which passed here; a green gate log does not print each test.
-LEG 2, bin/devbin build all, 16:25:55Z to 16:27:09Z: exit 0. The pair is built at 27c28f27f3b0.
-LEG 3, bin/devbin test shell, 16:27:09Z to 16:28:14Z: exit 0, 950 passed, 0 failed, 1 skipped.
-
-THE TREE to land: main 5d1dda581 with the two banks, tree a6cb0674f4b4f81f280f2413d4d5abd091335378. The pages commit 27c28f27f3b0 is scratch (releasing.md step 2, yours at the cut). The critic (the commit gate's) exits 0 for elixir, rust, shell and swift over the stack's files.
-LOGS, banked: refs/bank/dc/batch2/run2/ (dc-batch2-booking-run2.out, restack-batch2-run2.out, leg1-gate.log, leg2-build.log, leg3-shell.log, and the driver as run). Run 1's are under run1/.
-
-dc holds for your word: you land the banks, then the pair at the landing and the reference halves against v3.6.1, as you send each. Step 6 (attic ref, fold checks, worktree removal) follows the landing.
+_(empty)_
 
 ---
 

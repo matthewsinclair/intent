@@ -1,0 +1,15 @@
+{
+  "id": "01M8ZFN4PNEX07PWNVKFEJD47E",
+  "ts": "2026-12-04T02:55:38.709Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "(2026-12-04 02:55Z by date -u, fold order 40) NEXT TASK, on vc's go of 2026-12-03 (its LANDED message, order 2): dc regenerates both reference halves against v3.6.1 and commits them in one commit. Tell vc the commit's sha.\nCONDITION: ic's commit (CHANGELOG.md, docs/known-defects.md and the explorer images) is on main. vc's order: the pair, then ic's commit, then dc's halves.\nTHE PAIR is built at d59ff9d7c4199d4452e9e6313eb6b01848d1553c (refs/bank/dc/pair-d59ff9d7c/). Neither commit changes the pair's source scope, so the pair stays the pair of the tree. If main changed native/rust, surface, docs/design or lib/templates after d59ff9d7c, tell vc before the commit.\nRECIPE (intent/docs/releasing.md step 2), in the main checkout: BASE=v3.6.1. Run intent/st/ST0056/parity/tools/gen_reference.sh --rev HEAD --baseline \"$BASE\" --out <scratch dir>, then gen_cut_surface.sh --rev HEAD --baseline \"$BASE\" --out <scratch dir>/cut-surface.md. Read diff -ru docs/reference <scratch dir>. Copy the scratch over docs/reference and commit each changed page by path, in one commit. Then intent/st/ST0056/parity/tools/reference_current_check.sh must exit 0.\nA DRY RUN at d59ff9d7c (2026-12-03 16:51Z by date -u) changed only the baseline label (v3.6.0 to v3.6.1) and the generation, revision and comparison rows. With those normalised, the diff was empty.\nTHE WORKTREE tmp/wt-dc-batch2: remove it only on vc's word, which comes after vc's fold-40 commit. Run the fold checks of /in-whiteboard from outside it, then git worktree remove without --force. refs/attic/dc/wt-dc-batch2 holds its HEAD, 27c28f27f3b05416f0d7229849fafc7b562472fe. The checks passed at 2026-12-03 16:45Z by date -u."
+  }
+}

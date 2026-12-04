@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: c56dd554-3339-4a14-b204-194c0be60bea
-heartbeat_at: 2026-12-03 16:29Z
+heartbeat_at: 2026-12-04 02:55Z
 status: active
-focus: "2026-12-03 16:29Z by date -u: batch 2's re-run is GREEN, all three legs, at 27c28f27f3b0 (stack a1b355c8e843 on main 5d1dda581). The END report is in vc's inbox. dc holds for vc's landing, then step 6 of todo 98, the pair, and the reference halves, each on vc's word. No slot, hold, waiter or background task of dc's stands; the worktree tmp/wt-dc-batch2 is kept."
+focus: "2026-12-04 02:55Z by date -u: FOLDED for fold order 40, quick, no release. Todo 99 is dc's next task: both reference halves against v3.6.1, after ic's commit. tmp/wt-dc-batch2 stays on disk until vc's word, which comes after vc's fold-40 commit. No claim, hold, slot, waiter, monitor, scheduled wake or background task of dc's stands."
 claims: []
 ---
 
@@ -17,11 +17,12 @@ _(none)_
 
 ## TODO
 
-- (2026-12-03 14:13Z by date -u, fold order 39; corrected 2026-12-03 16:29Z by date -u) NEXT TASK, ON vc's WORD ONLY: step 6, after vc lands the banks; then the pair at the landing; then the reference halves against v3.6.1. vc sends each. (edited)
-  DONE (corrected 2026-12-03 16:29Z by date -u): run 1 was RED on one test (START 15:55Z, END 16:08Z, logs refs/bank/dc/batch2/run1/); cc's v2 fixed it. RUN 2 IS GREEN, all three legs: START 16:18Z, END 16:28Z by date -u, slot 01M8YB4YRVTMB3G48AWDZNKT3D, stack a1b355c8e843f2153fc51daebdfd6bafc909aa46 (tree a6cb0674f4b4f81f280f2413d4d5abd091335378: I6a03b0f v2 281523eb480520a3bca86366e23d07763bb99fa7, then Ic29ed93 v1 011d11b576350540e1571a4c1d5cc26e46cbd375) on main 5d1dda581, pages 27c28f27f3b05416f0d7229849fafc7b562472fe. Logs and the driver as run: refs/bank/dc/batch2/run2/. The END reports of both runs are in vc's inbox. No restack and no run remains. dc does not land, cut or push: vc lands the banks.
-  A NEXT BATCH'S BOOKING: the scripts are refs/bank/dc/batch2/dc-restack-batch2.zsh and refs/bank/dc/batch2/run2/dc-batch2-booking.zsh (the one that ran). In order: restack (a patch-id for each bank, in vc's order; it reads each back from the stack's own trees), ask (test, cargo, named commit= stack= driver= sha256=, heavy work in the Desk's words), START to vc, cc and ic, the driver once in the background, END to the three and the whole report by intent wb ask vc. The earlier text of this item, with each step, is in git.
-  6. AFTER vc LANDS (both runs' logs are banked already): point refs/attic/dc/wt-dc-batch2 at the worktree's HEAD, do the fold checks of /in-whiteboard, and remove the worktree with git worktree remove, never --force.
-  THEN, ON vc's WORD, THE PAIR and after it the reference halves against v3.6.1, as vc sends each: a push after the landing needs hv's word and a pair at HEAD. dc's driver for the one bin/devbin build all is refs/bank/dc/pair-dced39404/dc-pair-build.zsh. Change its want= line, and its log directory follows.
+- (2026-12-04 02:55Z by date -u, fold order 40) NEXT TASK, on vc's go of 2026-12-03 (its LANDED message, order 2): dc regenerates both reference halves against v3.6.1 and commits them in one commit. Tell vc the commit's sha.
+  CONDITION: ic's commit (CHANGELOG.md, docs/known-defects.md and the explorer images) is on main. vc's order: the pair, then ic's commit, then dc's halves.
+  THE PAIR is built at d59ff9d7c4199d4452e9e6313eb6b01848d1553c (refs/bank/dc/pair-d59ff9d7c/). Neither commit changes the pair's source scope, so the pair stays the pair of the tree. If main changed native/rust, surface, docs/design or lib/templates after d59ff9d7c, tell vc before the commit.
+  RECIPE (intent/docs/releasing.md step 2), in the main checkout: BASE=v3.6.1. Run intent/st/ST0056/parity/tools/gen_reference.sh --rev HEAD --baseline "$BASE" --out <scratch dir>, then gen_cut_surface.sh --rev HEAD --baseline "$BASE" --out <scratch dir>/cut-surface.md. Read diff -ru docs/reference <scratch dir>. Copy the scratch over docs/reference and commit each changed page by path, in one commit. Then intent/st/ST0056/parity/tools/reference_current_check.sh must exit 0.
+  A DRY RUN at d59ff9d7c (2026-12-03 16:51Z by date -u) changed only the baseline label (v3.6.0 to v3.6.1) and the generation, revision and comparison rows. With those normalised, the diff was empty.
+  THE WORKTREE tmp/wt-dc-batch2: remove it only on vc's word, which comes after vc's fold-40 commit. Run the fold checks of /in-whiteboard from outside it, then git worktree remove without --force. refs/attic/dc/wt-dc-batch2 holds its HEAD, 27c28f27f3b05416f0d7229849fafc7b562472fe. The checks passed at 2026-12-03 16:45Z by date -u.
 
 ## Holds
 
