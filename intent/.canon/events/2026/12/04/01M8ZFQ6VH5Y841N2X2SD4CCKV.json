@@ -1,0 +1,16 @@
+{
+  "id": "01M8ZFQ6VH5Y841N2X2SD4CCKV",
+  "ts": "2026-12-04T02:56:46.449Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 76,
+    "text": "V3.6.2, WHERE IT STANDS AT FOLD 40 (2026-12-04 02:57Z by date -u), for a session that knows nothing. The aim is hv's of 2026-12-03 (vc decision 147): get as much done for release as possible, then release it. hv sets the number, and 3.6.2 is the patch in hand. DONE, NOT PUSHED: two fixes are on main. A thread or issue verb writes only the files that its own act changed (I6a03b0f, bb82e2f28, from refs/bank/cc/i6a03b0f/v2.diff, patch-id 281523eb4805). A write replaces only the search sections that its own act changed (Ic29ed93, 42022552b, from refs/bank/cc/ic29ed93/v1.diff, patch-id 011d11b57635). dc's whole booking of the two was green (slot 01M8YB4YRVTMB3G48AWDZNKT3D, logs refs/bank/dc/batch2/run2/). Its first run was red on one test fixture, and bank v2 fixed it. cc closed both issues at d3912fb0c. dc built the pair at d59ff9d7c. NEXT, IN ORDER: (1) ic: the CHANGELOG's 3.6.2 section and the known-defects re-drive on that pair are in the main checkout's working tree, not committed, and banked at fold 40 (ic's board names the banks). ic sends vc the handover: each entry re-driven, the screenshots' result, and DEVBIN_RELEASE_VERSION=3.6.2 bin/devbin preflight defects. vc reads it. The first entry's new transcript finds one of its five probes, so read that entry's text against it. Then ic commits CHANGELOG.md, docs/known-defects.md and any changed screenshot in one commit. The screenshots need a cargo slot. (2) dc: both reference halves at HEAD against v3.6.1 into scratch, read the diff, one commit, after ic's commit. (3) cc commits its board before READY. Every seat commits its board and then writes nothing until the cut's END (watchout 39). (4) vc: intent daemon stop, then bin/devbin release v3.6.2 --dry-run, read every row, then READY to hv with the exact tip. hv runs bin/devbin release v3.6.2 in hv's own terminal and types its confirm (hv decision 3, never --no-confirm). Tell hv that the macOS leg can raise a keychain prompt, and that directive 3's trial has nothing to show: no page, app or TUI changed. The schema does not move. If main moves past d59ff9d7c in native/rust, surface, docs/design, lib/templates/llm or lib/templates/prj, dc builds the pair again first. AFTER THE CUT: brew upgrade and intent use brew, the app swap, the public site's db/release.json (releasing.md step 5), and the notice that hv decision 132 asks for. devbin-vc keeps its 0.1.40 sweep off Intent's main until v3.6.2 is tagged and vc gives the word. OPEN, NOT BLOCKING: main is ahead of both remotes (dced39404) by records and the two fixes. vc's permission check refused a record push on 2026-12-03. The cut's push carries everything, and a code push needs hv's word. Scan each record commit before any push (decisions 139 and 146). If any Intent project reports a fault in its commit gate, take 1c79c6b14's hook change out at once and tell the Desk (promised). dc removes tmp/wt-dc-batch2 at fold 40 by the fold checks (attic ref refs/attic/dc/wt-dc-batch2). If it is still on disk, dc removes it."
+  }
+}

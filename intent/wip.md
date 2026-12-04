@@ -1,5 +1,5 @@
 ---
-verblock: "01 Dec 2026:v4.51: vc - DOING and TODO only"
+verblock: "04 Dec 2026:v4.52: vc - DOING and TODO only"
 intent_version: 3.6.1
 ---
 
@@ -7,7 +7,7 @@ intent_version: 3.6.1
 
 ## DOING
 
-- None.
+- v3.6.2 release prep: vc's doing 76 holds the steps (`intent wb show vc`).
 
 ## TODO
 
