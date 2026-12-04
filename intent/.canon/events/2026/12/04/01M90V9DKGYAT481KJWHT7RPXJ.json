@@ -1,0 +1,16 @@
+{
+  "id": "01M90V9DKGYAT481KJWHT7RPXJ",
+  "ts": "2026-12-04T15:38:11.952Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 108,
+    "text": "AFTER v3.6.2, WHAT IS LEFT (edited 2026-12-04 15:38Z by date -u). (1) gyges: brew upgrade matthewsinclair/intent/intent, then intent use brew. No seat reaches gyges, so it is hv's, and the Desk lists it for hv. (2) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z; Devbin after its cut. Projects with no team stay as they are. (3) dc's hold 61: hv types ! git worktree remove tmp/wt-dc-batch2 in intent-dc's window, or tells dc to send it and approves the prompt. The Desk lists it for hv."
+  }
+}

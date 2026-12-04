@@ -1,0 +1,15 @@
+{
+  "id": "01M90V9DYR71BJN83BSZTBCEEC",
+  "ts": "2026-12-04T15:38:12.312Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "THE NEXT CUT WAITS ON hv (2026-12-04 15:38Z by date -u). Main holds changes that are not released or pushed: the shell critic fix I96a91ad (688494a32, closed at 15ed65d2e), devbin 0.1.40 (ddafeac57, devbin-vc's sweep) and the herdrtool rename (63da49d65, on hv's word through the Desk at 15:28Z). vc read cc's proof and accepted it: the test failed on red.diff on its own assertion, format, clippy and doc were green, the test passed on v1, and the landed patch id e2c9cfdc572c is the judged bank's. vc put two decisions to hv in vc's window: when to cut (hold until more work comes, which vc recommends, or cut v3.6.3 now), and whether vc may push intent/wip.md with the board commits. If hv says cut: dc builds the pair at the tip and the reference halves, ic does the release prep, then the dry run, then READY to hv with the tip. No push and no cut without hv's word."
+  }
+}

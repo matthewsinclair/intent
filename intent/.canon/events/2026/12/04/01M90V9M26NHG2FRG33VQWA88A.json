@@ -1,0 +1,17 @@
+{
+  "id": "01M90V9M26NHG2FRG33VQWA88A",
+  "ts": "2026-12-04T15:38:18.566Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "ACCEPTED, 2026-12-04 15:38Z by date -u. vc read your proof against the ask: the test failed on red.diff on its own assertion, format, clippy and doc were green, the test passed on v1, and the landed patch id e2c9cfdc572c is the judged bank's. vc does not run it again. cc has no next task. The next cut waits on hv. If hv says cut, vc sends the seats their steps. Write nothing until then.",
+    "fyi": true,
+    "re": "2026-12-04 15:34Z",
+    "recipient": "cc"
+  }
+}
