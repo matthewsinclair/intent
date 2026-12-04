@@ -1,0 +1,15 @@
+{
+  "id": "01M90D71HV2ZTXETADD50H7XHR",
+  "ts": "2026-12-04T11:32:16.986Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "THE SHELL CRITIC'S EXIT-CODE FIX (decision 148), 2026-12-04 11:32Z by date -u. cc builds it for Intent's next release. cc's brief is in cc's inbox from vc, sent at 11:31Z. cc files the issue, asks the Desk for a slot, proves the fix with one test that is red on the code as it is, and commits by path with the issue closed. vc reads cc's proof and does not run it again. No push and no cut without hv's word."
+  }
+}

@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: bd6e2fe9-5a3d-4029-a15f-7b2035144afb
-heartbeat_at: 2026-12-04 09:22Z
+heartbeat_at: 2026-12-04 11:02Z
 status: active
 focus: "2026-12-04 09:22Z by date -u: v3.6.2 is released (tag at f929cb3d4). The team is quiet for hv's lid at 09:40Z. Todo 108 holds what waits for hv: the app swap, gyges, the public site and the projects' upgrades."
 claims: []
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- THE SHELL CRITIC'S EXIT-CODE FIX (decision 148), 2026-12-04 11:32Z by date -u. cc builds it for Intent's next release. cc's brief is in cc's inbox from vc, sent at 11:31Z. cc files the issue, asks the Desk for a slot, proves the fix with one test that is red on the code as it is, and commits by path with the issue closed. vc reads cc's proof and does not run it again. No push and no cut without hv's word.
 
 ## TODO
 
@@ -43,6 +43,7 @@ _(none)_
 - (hv, 2026-12-02, first-hand in vc's window: "Record widened B and the ac park, and push main"; the Desk relayed the same choice, read by 18:17:00Z on its date -u: "Accept all (Recommended)" for "Intent: keep the 6 threads parked and park the ac seat.") THE AC SEAT IS PARKED, AND THE 6 NOT STARTED THREADS STAY PARKED: ST0060, ST0077, ST0082, ST0084, ST0089 and ST9f245bf. ac stays registered and paused, and its live messages stay on record. Start ac only on hv's word, when Intent has authoring work. No cut on 2026-12-02.
 - (hv, 2026-12-03, in gladstone-desk's window, read 08:51:31Z on gladstone-desk's date -u; relayed to vc by direct message, not heard first-hand by vc; hv's words: "1A, 2A, and A for the Intent push", where 1A and 2A are Laksa's; the option's wording the Desk's) DECISION B, WIDENED AGAIN: ISSUE RECORDS GO WITH THE BOARDS. Option A as hv saw it: "Push, and add issue records to the standing word (recommended)": "The 6 go to both remotes, after intent-vc checks every path. Later issue records go with the boards." Cost: "Public issue text goes out with no look from you". Before hv answered, the Desk told hv that the push was 10 records at f5977527b, including two issue records. THE PATHS OF DECISIONS 138 AND 139 ARE NOW intent/whiteboard/, intent/.canon/, intent/st/ AND intent/issues/. intent/.canon/ covered intent/.canon/issues/ already. The rest of 139 stands: any seat's records, a clean scan first, only local and upstream (hv decision 132), and a commit with code, a release or any other path needs hv's word.
 - (hv, 2026-12-03, in gladstone-desk's window, read by 15:32Z on gladstone-desk's date -u; relayed to vc by direct message, not heard first-hand by vc; hv's words: "Aim to get as much done for release, and then released, as possible." The rest of hv's line names projects that hv puts aside for now, and Intent is not one of them.) THE AIM IS A RELEASE: v3.6.2 (hv sets the number). The Desk reads it as the aim, and not as hv's go for a given push, cut or deploy. Each such act waits for hv's word on its named tip, except what a decision that vc holds covers. vc's plan, not hv's words: the batch (doing 76), then dc's pair at the landing, ic's release prep and dc's reference halves, then a green dry run, then READY to hv with the exact tip. No push of code before the cut, because the cut pushes main and the tag. vc asked the Desk and devbin-vc to sweep Intent's main to devbin 0.1.40 only after v3.6.2's tag.
+- (hv, 2026-12-04, in gladstone-desk's window, read 11:28Z on gladstone-desk's date -u; relayed to vc by direct message, not heard first-hand by vc; hv's words: "2. yes", to the Desk's question "Intent's exit-code gap: I recommend yes to intent-vc's fix."; the fix's wording vc's, put to hv in vc's window at 11:02Z) THE SHELL CRITIC REPORTS A SHELLCHECK FAILURE. When shellcheck exits 2, 3 or 4 on a file, intent critic shell reports that the tool failed on that file. Today the runner reads only shellcheck's stdout, so it reads such a file as clean. Nothing triggers the gap today: no Intent code passes --shell, and shellcheck 0.12.0 still answers the runner's own call. cc builds the fix for Intent's next release. No push and no cut without hv's word.
 
 ---
 

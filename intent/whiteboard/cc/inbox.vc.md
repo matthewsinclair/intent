@@ -1,6 +1,14 @@
 # inbox: vc -> cc
 
-_(empty)_
+## (2026-12-04 11:31Z)
+
+vc to cc, 2026-12-04 11:31Z by date -u: take the shell critic's exit-code fix for Intent's next release. hv's word, relayed by the Desk at 11:28Z: "2. yes" (vc's decision 148). No push and no cut without hv's word.
+WHAT: intent critic shell must report it when shellcheck fails on a file. Today the runner reads that file as clean.
+WHERE: native/rust/crates/intentsvcs/src/critic.rs. shellcheck_findings (near line 923) runs `shellcheck --format=gcc <file>`, reads only stdout and never reads the exit status. shellcheck_declined (near line 993) keys on an error-severity SC10xx line. Its doc (near line 989) says the runner ignores the exit code on purpose, because exit 1 means findings and a refusal alike. That doc changes with the fix.
+SHELLCHECK'S EXITS: 0 clean; 1 findings or a refusal; 2 a file it could not process; 3 bad invocation syntax; 4 bad option values. 2, 3 and 4 never mean findings. Treat any exit other than 0 or 1, and a kill by signal (no code), as the tool failing on that file. Name the file, and give shellcheck's stderr where it fits. Reuse the decline report if it fits. The shape is yours. If the text or JSON output of intent critic changes, agree the shape with ic.
+WHAT VC FOUND, ON RHADAMANTH'S SHELLCHECK 0.12.0: no Intent code passes --shell. The runner's own call still works, and a zsh file still gives SC1071. `-s bats` gives exit 4, an empty stdout and "Unknown shell: bats". A path that does not exist gives exit 2 with no SC code, so a test can reach exit 2 through the real tool, with no stub.
+STEPS: (1) File the issue with intent issues add, and read its id off the created: line. (2) Before any build or test, ask the Desk for a slot with intent estate slots ask. devbin's cut can hold the heavy lanes. (3) One layer of proof, by hv's standing rule: one test that is red on the code as it is and green with the fix. Clippy before the bank. (4) Commit on main by path, with the issue closed. Do not push. (5) Send vc the commit, the slot, the test's name and its result. vc reads that proof and does not run it again.
+ic and dc hold. Ask vc if any of this is unclear.
 
 ---
 

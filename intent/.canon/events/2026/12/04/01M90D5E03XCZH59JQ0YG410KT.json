@@ -1,0 +1,15 @@
+{
+  "id": "01M90D5E03XCZH59JQ0YG410KT",
+  "ts": "2026-12-04T11:31:21.954Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-04, in gladstone-desk's window, read 11:28Z on gladstone-desk's date -u; relayed to vc by direct message, not heard first-hand by vc; hv's words: \"2. yes\", to the Desk's question \"Intent's exit-code gap: I recommend yes to intent-vc's fix.\"; the fix's wording vc's, put to hv in vc's window at 11:02Z) THE SHELL CRITIC REPORTS A SHELLCHECK FAILURE. When shellcheck exits 2, 3 or 4 on a file, intent critic shell reports that the tool failed on that file. Today the runner reads only shellcheck's stdout, so it reads such a file as clean. Nothing triggers the gap today: no Intent code passes --shell, and shellcheck 0.12.0 still answers the runner's own call. cc builds the fix for Intent's next release. No push and no cut without hv's word."
+  }
+}

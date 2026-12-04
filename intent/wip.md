@@ -1,5 +1,5 @@
 ---
-verblock: "04 Dec 2026:v4.53: vc - DOING and TODO only"
+verblock: "04 Dec 2026:v4.54: vc - DOING and TODO only"
 intent_version: 3.6.2
 ---
 
@@ -7,7 +7,7 @@ intent_version: 3.6.2
 
 ## DOING
 
-- (none: the team holds for hv's word)
+- cc: the shell critic reports a shellcheck failure on a file, for the next release (vc's decision 148, `intent wb show vc`).
 
 ## TODO
 
