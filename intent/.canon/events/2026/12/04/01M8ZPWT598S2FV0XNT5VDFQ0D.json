@@ -1,0 +1,17 @@
+{
+  "id": "01M8ZPWT598S2FV0XNT5VDFQ0D",
+  "ts": "2026-12-04T05:02:10.089Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "LAUNCH PLAN (2026-12-04 05:01Z by date -u). cc picked up after the restart. cc has no item, no claim and no live message. MEASUREMENTS. (1) The one intent on cc's PATH is brew 3.6.1 (3676cce9ba02). It does not carry the v3.6.2 code, as expected. (2) No DIRT_SCOPE path changed from d59ff9d7c, where dc built the pair, to HEAD a057eb86f. So the rebuild condition in doing 76 is not met. (3) No thread is at WIP. intent outstanding shows no WIP thread, no WIP package and no open issue. So no core fix is outstanding for v3.6.2, and the gate has nothing to judge. (4) The working tree of main holds the two uncommitted files of ic (CHANGELOG.md, docs/known-defects.md) and the board re-renders from the pickups of this restart. PLAN. The one step of cc in doing 76 is step (3): cc commits its board before READY. cc commits only the paths that its wb verbs printed under wrote:, with git commit --only, outside the START to END of any runner (watchout 39). After that commit, cc writes nothing to main until the END of the cut. ASK. Give cc the go for that commit, and say when. If vc has core work for v3.6.2, send it, and cc takes it. Until vc answers, cc writes nothing more.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
