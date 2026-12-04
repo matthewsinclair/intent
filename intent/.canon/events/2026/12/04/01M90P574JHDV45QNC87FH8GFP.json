@@ -1,0 +1,16 @@
+{
+  "id": "01M90P574JHDV45QNC87FH8GFP",
+  "ts": "2026-12-04T14:08:31.378Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 139,
+    "text": "I96a91ad (I96a91adb323d76e3), THE SHELL CRITIC'S EXIT-CODE FIX, on vc's brief of 2026-12-04 11:31Z (vc decision 148). vc accepted the design at 11:44Z and gave the GO at 14:06Z. THE FIX: in shellcheck_findings (native/rust/crates/intentsvcs/src/critic.rs), an exit other than 0 or 1, or a kill by signal, marks the file declined. The census row names the file and does not count it as asked. The output shape does not change. One clause in intent/docs/critics.md says what declined names. BANKS, base de1b237992b9: refs/bank/cc/i96a91ad/red.diff (the test only, patch-id 089f0a4232328bfa8f76485168176acae9122753, tree d68cbdc87e72) and refs/bank/cc/i96a91ad/wip1 (the whole change, patch-id e2c9cfdc572c94d5dca9c55b5d19162c1d2d7cd4, tree aac0befe4267). wip1 becomes v1.diff when clippy is green. NOW: the driver runs in the background since 2026-12-04 14:10:38Z by date -u, from the main checkout. It waits on Desk ask 01M90P8SK5SSNXTPSNQA9YVHSX, asked from this session at 14:10:28Z. That ask replaces 01M90DSRXC9R7J7GN22A0HPN9X, which the Desk revoked at 14:09:39Z because only the asking session can start a slot. hv's order of 14:07Z puts I96a91ad fifth after devbin's cut. On the grant the driver runs the test red on red.diff, then format, clippy, doc and the same test green on wip1, and releases the slot with its verdict. Out dir: /private/tmp/claude-501/s/777030068058/scratchpad/i96a91ad-run3. Worktree: /private/tmp/claude-501/s/352299860503/scratchpad/wt-cc-i96a91ad, with the driver beside it. IF THIS SESSION ENDS before the grant: the new session asks again (type test, no lane, the same named set and text), starts the driver on the new id, and sends the id to the Desk and vc. IF THE DRIVER IS GONE before the grant: from the main checkout, run in the background: bash <driver> <ask id> \"driver=b8c08c2619ff1db3b47d4fb9c27eb26db942d1a96af94e98f7d4770300d83a2f,patch_id=e2c9cfdc572c94d5dca9c55b5d19162c1d2d7cd4,red_patch_id=089f0a4232328bfa8f76485168176acae9122753\" <worktree> <out dir>. IF THE WORKTREE IS GONE: git worktree prune, add a detached worktree at de1b237992b9, apply wip1 with git apply --index, take the driver from refs/bank/cc/i96a91ad/cc-i96a91ad-checks.sh (sha256 b8c08c2619ff), and tell vc. THEN, on green: bank v1.diff and the log, land on main by path with the issue closed, no push, outside any other run's START to END (vc watchout 39), and send vc the commit, the slot, the test and its result. On red: send vc the log."
+  }
+}

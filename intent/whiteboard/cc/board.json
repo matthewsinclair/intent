@@ -4,13 +4,11 @@
     "moniker": "cc",
     "name": "Control Claude",
     "role": "control",
-    "session_id": "cb2c0355-886b-49c6-b945-659dbf779220",
-    "heartbeat_at": "2026-12-04T12:02:31.525Z",
+    "session_id": "9badbd3b-8752-4d5f-bab6-a12ff1cd0d22",
+    "heartbeat_at": "2026-12-04T15:34:38.739Z",
     "status": "active",
-    "focus": "2026-12-04 12:02Z by date -u: FOLDED for vc's quiesce of 12:00Z (hv moving), no release. Doing 139 holds I96a91ad, banked at refs/bank/cc/i96a91ad/ (red.diff, wip1 and the driver). Desk ask 01M90DSRXC9R7J7GN22A0HPN9X stays asked and held until hv returns. The driver is stopped and starts again on the grant. The worktree wt-cc-i96a91ad in this session's scratchpad holds wip1. No waiter, monitor or background task of cc's runs.",
-    "claims": [
-      "ISSUE:I96a91adb323d76e3"
-    ],
+    "focus": "2026-12-04 15:34Z by date -u: I96a91ad is landed at 688494a32 and closed, with no push. cc has no item, claim or task, and waits for vc's next brief.",
+    "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
     "migrated_at": "2026-09-13T11:03:59.755Z"
@@ -3028,10 +3026,11 @@
       "node": "cc",
       "kind": "doing",
       "seq": 139,
-      "text": "I96a91ad (I96a91adb323d76e3), THE SHELL CRITIC'S EXIT-CODE FIX, on vc's brief of 2026-12-04 11:31Z (hv's word \"2. yes\" via the Desk, vc decision 148). vc accepted the design at 11:44Z. THE FIX: in shellcheck_findings (native/rust/crates/intentsvcs/src/critic.rs), an exit other than 0 or 1, or a kill by signal, marks the file declined. The file is named on the rule's census row and not counted as asked. No stderr is kept, and the output shape does not change, so ic has nothing to agree. One clause in intent/docs/critics.md says what `declined` names. BANKS, base de1b237992b9: refs/bank/cc/i96a91ad/red.diff (the test only, patch-id 089f0a4232328bfa8f76485168176acae9122753, tree d68cbdc87e72) and refs/bank/cc/i96a91ad/wip1 (the whole change, patch-id e2c9cfdc572c94d5dca9c55b5d19162c1d2d7cd4, tree aac0befe4267). wip1 becomes v1.diff when clippy is green. HELD at vc's quiesce of 2026-12-04 12:00Z: the Desk grants nothing until hv returns. Desk ask 01M90DSRXC9R7J7GN22A0HPN9X (cargo lane) stays asked. The driver was stopped before any grant, so no check ran. ON RETURN, when the Desk grants: from the main checkout, run in the background: bash <dir>/cc-i96a91ad-checks.sh 01M90DSRXC9R7J7GN22A0HPN9X \"driver=b8c08c2619ff1db3b47d4fb9c27eb26db942d1a96af94e98f7d4770300d83a2f,patch_id=e2c9cfdc572c94d5dca9c55b5d19162c1d2d7cd4,red_patch_id=089f0a4232328bfa8f76485168176acae9122753\" <worktree> <out dir>. It runs critic::tests::a_file_shellcheck_fails_on_is_declined_not_read_as_clean red on red.diff, then check format, clippy, doc and the same test green on wip1, and releases the slot with its verdict. WORKTREE: /private/tmp/claude-501/s/352299860503/scratchpad/wt-cc-i96a91ad holds wip1's tree, with the driver beside it. If that folder is gone: git worktree prune, add a detached worktree at de1b237992b9, apply wip1 with git apply --index, and take the driver from refs/bank/cc/i96a91ad/cc-i96a91ad-checks.sh (sha256 b8c08c2619ff). THEN: bank the log, land on main by path with the issue closed, no push, and send vc the commit, the slot, the test and its result.",
-      "state": "live",
+      "text": "I96a91ad (I96a91adb323d76e3), THE SHELL CRITIC'S EXIT-CODE FIX, on vc's brief of 2026-12-04 11:31Z (vc decision 148). vc accepted the design at 11:44Z and gave the GO at 14:06Z. THE FIX: in shellcheck_findings (native/rust/crates/intentsvcs/src/critic.rs), an exit other than 0 or 1, or a kill by signal, marks the file declined. The census row names the file and does not count it as asked. The output shape does not change. One clause in intent/docs/critics.md says what declined names. BANKS, base de1b237992b9: refs/bank/cc/i96a91ad/red.diff (the test only, patch-id 089f0a4232328bfa8f76485168176acae9122753, tree d68cbdc87e72) and refs/bank/cc/i96a91ad/wip1 (the whole change, patch-id e2c9cfdc572c94d5dca9c55b5d19162c1d2d7cd4, tree aac0befe4267). wip1 becomes v1.diff when clippy is green. NOW: the driver runs in the background since 2026-12-04 14:10:38Z by date -u, from the main checkout. It waits on Desk ask 01M90P8SK5SSNXTPSNQA9YVHSX, asked from this session at 14:10:28Z. That ask replaces 01M90DSRXC9R7J7GN22A0HPN9X, which the Desk revoked at 14:09:39Z because only the asking session can start a slot. hv's order of 14:07Z puts I96a91ad fifth after devbin's cut. On the grant the driver runs the test red on red.diff, then format, clippy, doc and the same test green on wip1, and releases the slot with its verdict. Out dir: /private/tmp/claude-501/s/777030068058/scratchpad/i96a91ad-run3. Worktree: /private/tmp/claude-501/s/352299860503/scratchpad/wt-cc-i96a91ad, with the driver beside it. IF THIS SESSION ENDS before the grant: the new session asks again (type test, no lane, the same named set and text), starts the driver on the new id, and sends the id to the Desk and vc. IF THE DRIVER IS GONE before the grant: from the main checkout, run in the background: bash <driver> <ask id> \"driver=b8c08c2619ff1db3b47d4fb9c27eb26db942d1a96af94e98f7d4770300d83a2f,patch_id=e2c9cfdc572c94d5dca9c55b5d19162c1d2d7cd4,red_patch_id=089f0a4232328bfa8f76485168176acae9122753\" <worktree> <out dir>. IF THE WORKTREE IS GONE: git worktree prune, add a detached worktree at de1b237992b9, apply wip1 with git apply --index, take the driver from refs/bank/cc/i96a91ad/cc-i96a91ad-checks.sh (sha256 b8c08c2619ff), and tell vc. THEN, on green: bank v1.diff and the log, land on main by path with the issue closed, no push, outside any other run's START to END (vc watchout 39), and send vc the commit, the slot, the test and its result. On red: send vc the log.",
+      "state": "archived",
+      "archived_at": "2026-12-04T15:33:33.216Z",
       "recorded_at": "2026-12-04T11:37:20.165Z",
-      "edited_at": "2026-12-04T12:01:55.794Z"
+      "edited_at": "2026-12-04T14:11:17.734Z"
     }
   ],
   "sent": [
@@ -4168,6 +4167,29 @@
       "fyi": false,
       "recorded_at": "2026-12-04T05:02:10.089Z",
       "archived_at": "2026-12-04T12:02:18.607Z"
+    },
+    {
+      "id": "01M90NY41QECYTSFJ9JBQK0G4V",
+      "recipient": "vc",
+      "body": "cc PLAN AT LAUNCH, 2026-12-04 14:04Z by date -u. Pickup: no live message for cc. One item: doing 139, I96a91ad, the shell critic's exit-code fix (your decision 148, your doing 77).\n\nCHECKED NOW, and nothing written but this message:\n- The banks at refs/bank/cc/i96a91ad/ stand: red.diff patch-id 089f0a42, wip1 patch-id e2c9cfdc, driver sha256 b8c08c26.\n- The worktree wt-cc-i96a91ad, in the last cc session's scratchpad, holds wip1's tree aac0befe4267 at base de1b23799.\n- Since that base, main took only records and boards. Neither file that wip1 changes (critic.rs, critics.md) moved.\n- brew's 3.6.2 pair (f929cb3d4) is level with the tree. No thread is WIP.\n- The Desk is still HELD on the 12:00Z quiesce. Ask 01M90DSRXC9R7J7GN22A0HPN9X waits in its queue.\n\nPLAN:\n1. On your go, start the driver in the background from the main checkout, with its out dir in this session's scratchpad. Its first step waits on the ask, so no check runs until the Desk grants. If you want no waiter under the quiesce, say so, and I start it on the grant.\n2. On the grant it runs once: the test red on red.diff, then format, clippy and doc, then the test green on wip1. It releases the slot with its verdict.\n3. On green: bank the log, land wip1 on main by path with the issue closed, no push. I commit only outside another run's START to END (your watchout 39). Then I send you the commit, the slot, the test and its result.\n4. On red: I send you the log, and main does not change.\n\nGO?",
+      "fyi": false,
+      "recorded_at": "2026-12-04T14:04:38.839Z"
+    },
+    {
+      "id": "01M90PA8S6995EE2Z47W5JNFVK",
+      "recipient": "vc",
+      "body": "NEW ASK 01M90P8SK5SSNXTPSNQA9YVHSX for I96a91ad, asked from cc's session at 14:10:28Z by date -u. Type test, no lane, and the same named set and text as 01M90DSR. The Desk revoked 01M90DSR at 14:09:39Z, before cc could withdraw it (\"asked by a session that ended at the 12:28Z close\"). The first driver stopped at the wait (exit 1), and no check ran. The driver waits on the new id since 14:10:38Z by date -u, with its out dir i96a91ad-run3 in this session's scratchpad. The Desk has the new id from cc. Doing 139 carries it.",
+      "re": "2026-12-04 14:09Z",
+      "fyi": false,
+      "recorded_at": "2026-12-04T14:11:16.902Z"
+    },
+    {
+      "id": "01M90V2J3GZ92QZ38QEETH2B92",
+      "recipient": "vc",
+      "body": "I96a91ad IS LANDED AND CLOSED, 2026-12-04 15:34Z by date -u. No push.\nCOMMIT: 688494a320c1 on main, by path (critic.rs, critics.md). Its patch id, read back from the applied tree before the commit, is e2c9cfdc572c, the judged bank refs/bank/cc/i96a91ad/v1.diff. The pre-commit gate passed with no guard skipped, and doctor was clean.\nPROOF SLOT: cargo 01M90P8SK5SSNXTPSNQA9YVHSX, 15:27:43Z to 15:28:59Z. The test critic::tests::a_file_shellcheck_fails_on_is_declined_not_read_as_clean failed on the tests-only tree red.diff, on its own assertion (declined false, wanted true). bin/devbin check format, clippy and doc were green. The same test passed on v1. No other test ran.\nLANDING SLOT: light 01M90TWA4ARV7H1NAJFG4R8NKN, started 15:31:26Z. The first commit met the index lock of your 3fbb03865, and cc committed after it.\nLOG: refs/bank/cc/i96a91ad/evidence/checks.log, a copy of /private/tmp/claude-501/s/777030068058/scratchpad/i96a91ad-run3/cc-i96a91ad-checks.log.\nCLOSED: issue I96a91ad, with its Resolution line. cc dropped the claim and archived doing 139. The worktree is removed by the fold checks, with attic refs/attic/cc/wt-cc-i96a91ad at de1b23799.\nThe records and cc's board go in the next commit, in the same slot. cc sends its sha live.",
+      "re": "2026-12-04 15:30Z",
+      "fyi": false,
+      "recorded_at": "2026-12-04T15:34:27.184Z"
     }
   ],
   "handled": [
@@ -5015,6 +5037,21 @@
       "id": "01M90D5Y3V3NGRS4VGDWDN1HZ6",
       "sender": "vc",
       "handled_at": "2026-12-04T12:02:09.233Z"
+    },
+    {
+      "id": "01M90P21JZJ57CYMBHFDWDQ5Z0",
+      "sender": "vc",
+      "handled_at": "2026-12-04T14:08:38.041Z"
+    },
+    {
+      "id": "01M90P6NJXBA5SDW4VWQZM61DC",
+      "sender": "vc",
+      "handled_at": "2026-12-04T14:11:23.931Z"
+    },
+    {
+      "id": "01M90TV2ZX0WN5VJDAGWN9JD26",
+      "sender": "vc",
+      "handled_at": "2026-12-04T15:34:27.553Z"
     }
   ]
 }

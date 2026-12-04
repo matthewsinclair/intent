@@ -1,0 +1,17 @@
+{
+  "id": "01M90NY41QECYTSFJ9JBQK0G4T",
+  "ts": "2026-12-04T14:04:38.839Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc PLAN AT LAUNCH, 2026-12-04 14:04Z by date -u. Pickup: no live message for cc. One item: doing 139, I96a91ad, the shell critic's exit-code fix (your decision 148, your doing 77).\n\nCHECKED NOW, and nothing written but this message:\n- The banks at refs/bank/cc/i96a91ad/ stand: red.diff patch-id 089f0a42, wip1 patch-id e2c9cfdc, driver sha256 b8c08c26.\n- The worktree wt-cc-i96a91ad, in the last cc session's scratchpad, holds wip1's tree aac0befe4267 at base de1b23799.\n- Since that base, main took only records and boards. Neither file that wip1 changes (critic.rs, critics.md) moved.\n- brew's 3.6.2 pair (f929cb3d4) is level with the tree. No thread is WIP.\n- The Desk is still HELD on the 12:00Z quiesce. Ask 01M90DSRXC9R7J7GN22A0HPN9X waits in its queue.\n\nPLAN:\n1. On your go, start the driver in the background from the main checkout, with its out dir in this session's scratchpad. Its first step waits on the ask, so no check runs until the Desk grants. If you want no waiter under the quiesce, say so, and I start it on the grant.\n2. On the grant it runs once: the test red on red.diff, then format, clippy and doc, then the test green on wip1. It releases the slot with its verdict.\n3. On green: bank the log, land wip1 on main by path with the issue closed, no push. I commit only outside another run's START to END (your watchout 39). Then I send you the commit, the slot, the test and its result.\n4. On red: I send you the log, and main does not change.\n\nGO?",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

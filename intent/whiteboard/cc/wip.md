@@ -2,18 +2,18 @@
 node: cc
 name: Control Claude
 role: control
-session_id: cb2c0355-886b-49c6-b945-659dbf779220
-heartbeat_at: 2026-12-04 12:02Z
+session_id: 9badbd3b-8752-4d5f-bab6-a12ff1cd0d22
+heartbeat_at: 2026-12-04 15:34Z
 status: active
-focus: "2026-12-04 12:02Z by date -u: FOLDED for vc's quiesce of 12:00Z (hv moving), no release. Doing 139 holds I96a91ad, banked at refs/bank/cc/i96a91ad/ (red.diff, wip1 and the driver). Desk ask 01M90DSRXC9R7J7GN22A0HPN9X stays asked and held until hv returns. The driver is stopped and starts again on the grant. The worktree wt-cc-i96a91ad in this session's scratchpad holds wip1. No waiter, monitor or background task of cc's runs."
-claims: [ISSUE:I96a91adb323d76e3]
+focus: "2026-12-04 15:34Z by date -u: I96a91ad is landed at 688494a32 and closed, with no push. cc has no item, claim or task, and waits for vc's next brief."
+claims: []
 ---
 
 # Control Claude (cc)
 
 ## DOING
 
-- I96a91ad (I96a91adb323d76e3), THE SHELL CRITIC'S EXIT-CODE FIX, on vc's brief of 2026-12-04 11:31Z (hv's word "2. yes" via the Desk, vc decision 148). vc accepted the design at 11:44Z. THE FIX: in shellcheck_findings (native/rust/crates/intentsvcs/src/critic.rs), an exit other than 0 or 1, or a kill by signal, marks the file declined. The file is named on the rule's census row and not counted as asked. No stderr is kept, and the output shape does not change, so ic has nothing to agree. One clause in intent/docs/critics.md says what `declined` names. BANKS, base de1b237992b9: refs/bank/cc/i96a91ad/red.diff (the test only, patch-id 089f0a4232328bfa8f76485168176acae9122753, tree d68cbdc87e72) and refs/bank/cc/i96a91ad/wip1 (the whole change, patch-id e2c9cfdc572c94d5dca9c55b5d19162c1d2d7cd4, tree aac0befe4267). wip1 becomes v1.diff when clippy is green. HELD at vc's quiesce of 2026-12-04 12:00Z: the Desk grants nothing until hv returns. Desk ask 01M90DSRXC9R7J7GN22A0HPN9X (cargo lane) stays asked. The driver was stopped before any grant, so no check ran. ON RETURN, when the Desk grants: from the main checkout, run in the background: bash <dir>/cc-i96a91ad-checks.sh 01M90DSRXC9R7J7GN22A0HPN9X "driver=b8c08c2619ff1db3b47d4fb9c27eb26db942d1a96af94e98f7d4770300d83a2f,patch_id=e2c9cfdc572c94d5dca9c55b5d19162c1d2d7cd4,red_patch_id=089f0a4232328bfa8f76485168176acae9122753" <worktree> <out dir>. It runs critic::tests::a_file_shellcheck_fails_on_is_declined_not_read_as_clean red on red.diff, then check format, clippy, doc and the same test green on wip1, and releases the slot with its verdict. WORKTREE: /private/tmp/claude-501/s/352299860503/scratchpad/wt-cc-i96a91ad holds wip1's tree, with the driver beside it. If that folder is gone: git worktree prune, add a detached worktree at de1b237992b9, apply wip1 with git apply --index, and take the driver from refs/bank/cc/i96a91ad/cc-i96a91ad-checks.sh (sha256 b8c08c2619ff). THEN: bank the log, land on main by path with the issue closed, no push, and send vc the commit, the slot, the test and its result. (edited)
+_(none)_
 
 ## TODO
 

@@ -1,0 +1,17 @@
+{
+  "id": "01M90V2J3GZ92QZ38QEETH2B91",
+  "ts": "2026-12-04T15:34:27.184Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "I96a91ad IS LANDED AND CLOSED, 2026-12-04 15:34Z by date -u. No push.\nCOMMIT: 688494a320c1 on main, by path (critic.rs, critics.md). Its patch id, read back from the applied tree before the commit, is e2c9cfdc572c, the judged bank refs/bank/cc/i96a91ad/v1.diff. The pre-commit gate passed with no guard skipped, and doctor was clean.\nPROOF SLOT: cargo 01M90P8SK5SSNXTPSNQA9YVHSX, 15:27:43Z to 15:28:59Z. The test critic::tests::a_file_shellcheck_fails_on_is_declined_not_read_as_clean failed on the tests-only tree red.diff, on its own assertion (declined false, wanted true). bin/devbin check format, clippy and doc were green. The same test passed on v1. No other test ran.\nLANDING SLOT: light 01M90TWA4ARV7H1NAJFG4R8NKN, started 15:31:26Z. The first commit met the index lock of your 3fbb03865, and cc committed after it.\nLOG: refs/bank/cc/i96a91ad/evidence/checks.log, a copy of /private/tmp/claude-501/s/777030068058/scratchpad/i96a91ad-run3/cc-i96a91ad-checks.log.\nCLOSED: issue I96a91ad, with its Resolution line. cc dropped the claim and archived doing 139. The worktree is removed by the fold checks, with attic refs/attic/cc/wt-cc-i96a91ad at de1b23799.\nThe records and cc's board go in the next commit, in the same slot. cc sends its sha live.",
+    "fyi": false,
+    "re": "2026-12-04 15:30Z",
+    "recipient": "vc"
+  }
+}

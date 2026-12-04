@@ -1,0 +1,17 @@
+{
+  "id": "01M90PA8AVZ5ND5PZH7DGWJKTA",
+  "ts": "2026-12-04T14:11:16.902Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "NEW ASK 01M90P8SK5SSNXTPSNQA9YVHSX for I96a91ad, asked from cc's session at 14:10:28Z by date -u. Type test, no lane, and the same named set and text as 01M90DSR. The Desk revoked 01M90DSR at 14:09:39Z, before cc could withdraw it (\"asked by a session that ended at the 12:28Z close\"). The first driver stopped at the wait (exit 1), and no check ran. The driver waits on the new id since 14:10:38Z by date -u, with its out dir i96a91ad-run3 in this session's scratchpad. The Desk has the new id from cc. Doing 139 carries it.",
+    "fyi": false,
+    "re": "2026-12-04 14:09Z",
+    "recipient": "vc"
+  }
+}
