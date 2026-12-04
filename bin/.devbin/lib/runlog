@@ -1201,10 +1201,14 @@ END {
 # project before anyone wrote it down; the last observer had to say "passed
 # vacuously" by hand, because the gate would not say it.
 #
-# ITS FORMS, ALL `exit 0`, all read off the source of `intent critic` itself
-# rather than off one observed run: it prints
-# `ok: no staged <lang> files to scan` (examined nothing) and
-# `ok: no <lang> findings at severity >= <sev> across <n> file(s)`.
+# ITS FORMS, BOTH `exit 0`, both declared by Intent's critics.md ("Headless
+# runner") rather than read off one observed run:
+# `ok: no <lang> findings at severity >= <min> across <n> file(s)`, where <n>
+# counts the files some rule was asked of, and
+# `no <lang> rule was asked of any of the <n> file(s) given`, which examined
+# nothing, whatever its <n> is. The second was not read here, and Intent has
+# printed it since 3.2.1 for each run that asked nothing, so such a run had no
+# count and was never promoted (issue Id7344cf).
 # A run WITH findings exits non-zero, so it never reaches the promotion, which is
 # guarded on rc==0.
 #
@@ -1214,12 +1218,13 @@ END {
 # empty run.
 #
 # `seen` is set by EITHER form, so a critic that printed neither -- a different
-# version, an error path, a tool that did not answer -- returns empty and is
-# never promoted. That is the safe direction this file already commits to: a
-# grammar with no counter is not evidence that nothing ran.
+# version, an error path, a tool that did not answer -- returns empty and is not
+# promoted by default. That is the safe direction this file already commits to: a
+# grammar with no counter is not evidence that nothing ran. `check critic` with
+# arguments requires a count (issue I11ab868), so there it is promoted.
 # shellcheck disable=SC2016
 _DEVBIN_COUNT_CRITIC='
-/^ok: no staged .* files to scan$/ { seen = 1; next }
+/^no .* rule was asked of any of the [0-9]+ file\(s\) given$/ { seen = 1; next }
 /^ok: no .* findings at severity >= .* across [0-9]+ file\(s\)$/ {
   seen = 1
   if (match($0, /across [0-9]+ file/)) {
@@ -3128,10 +3133,13 @@ run_gate_seal() {
         # run's emptiness is expected (a wrapper flag gate_split_args carries
         # from any gate's command line -- before that split existed, advising
         # it sent users to their own tool's unknown-argument error);
-        # `grammar: generic` says this gate is never a counted run at all.
+        # `grammar: generic` says this gate is never a counted run at all, and
+        # is read only beside a `run:` of the gate's own, so the reason names
+        # the `run:` too (issue I5de012b: a built-in option's grammar is its
+        # catalogue row's, and the key alone left the run as red as before).
         # A caller that gave --empty-reason gives the whole reason instead.
         [ -n "$empty_reason" ] ||
-          empty_reason="0 tests executed -- check the filter (if intended: pass --allow-empty, or declare 'grammar: generic' on this option in config)"
+          empty_reason="0 tests executed -- check the filter (if intended: pass --allow-empty, or declare 'grammar: generic' on this option in config, beside a run: of its own)"
         note_promotion "$log" "${label:-$suffix}" "$empty_reason"
         rc=1
       fi

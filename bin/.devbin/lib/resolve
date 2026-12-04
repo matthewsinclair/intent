@@ -230,8 +230,9 @@ option_switched_off() {
 }
 
 # command_switched_off <command> -- true when config switches the command off
-# with `enabled: false`. The one place that key is read for a command (issue
-# Ide32a80).
+# with `enabled: false`. The one place a switch-off is read for a command (issue
+# Ide32a80); whether an opt-in command is switched on is cfg_command_enabled's
+# answer (lib/config).
 command_switched_off() {
   is_false_word "$(cfg_get "commands.$1.enabled" true)"
 }
@@ -548,6 +549,7 @@ exec_handler() {
   shift
   IFS=$'\t' read -r n handler <<<"$(descend_words is_handler "$handler" "$@")"
   shift "$n"
+  # shellcheck disable=SC2093 # the die below runs only if exec returns
   exec "$handler" "$@"
   die "could not run $handler"
 }
@@ -864,7 +866,7 @@ command_active() {
   # declared, and `opt-in` says only when the project asks. One column, one
   # question, no second table to drift.
   if [ "$lang" = opt-in ]; then
-    is_true_word "$(cfg_get "commands.$cmd.enabled" false)"
+    cfg_command_enabled "$cmd"
     return
   fi
   project_speaks "$lang"
@@ -1227,8 +1229,8 @@ option_run_tier() {
 #   option, with no row, keeps `log:` opt-in, so an interactive option is not
 #   teed.
 # - every other tier: the catalogue's row alone. devbin's own handler runs a
-#   catalogue option, and config's `log:` beside no `run:` is read by nothing
-#   (issue 0133: doctor names it).
+#   catalogue option, and config's `log:` and `grammar:` beside no `run:` are
+#   read by nothing (issues 0133 and I5de012b: doctor names each).
 #
 # The two variables are the caller's names, handed on to option_seal_from.
 option_seal() {
@@ -1893,6 +1895,7 @@ _run_line() {
     # whole, with a word for any flag devbin did not act on (issue 0122).
     gate_split_args "$@"
     gate_flags_unsealed "$label" passed
+    # shellcheck disable=SC2093 # the die below runs only if exec returns
     exec "${words[@]}" "$@"
     # Reached only if exec could not replace the process at all. Without this
     # line `exec` is silently doing control-flow duty as well as its own job:

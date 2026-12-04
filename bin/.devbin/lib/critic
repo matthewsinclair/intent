@@ -12,9 +12,21 @@
 [ -n "${_DEVBIN_CRITIC_LOADED:-}" ] && return 0
 _DEVBIN_CRITIC_LOADED=1
 
-# critic_require_armed <lang> [<critic args>...] -- 0 when `intent critic <lang>
-# <critic args> --format json` arms at least one rule; 1, saying so, when it
-# arms none; and the run dies when the runner gives no `armed` count.
+# critic_unread <lang> <what> <untold> -- die: the runner's <lang> census is an
+# answer in no shape this reads, a broken or unknown toolchain, NOT a clean
+# corpus and NOT an empty library. <what> is what was found in it, or not found,
+# and <untold> what this gate cannot tell without it.
+critic_unread() {
+  local ver vrc=0
+  ver="$(intent --version 2>&1)" || vrc=$?
+  die "critic: $2 in the runner's $1 census, so this gate cannot tell $3. It is refusing rather than guessing. \`intent --version\` exits $vrc and says: ${ver%%$'\n'*}"
+}
+
+# critic_require_armed [--or-declared] <lang> [<critic args>...] -- 0 when
+# `intent critic <lang> <critic args> --format json` arms at least one rule; 1,
+# saying which zero it is, when it arms none; and the run dies when the answer
+# is in no shape this reads. With --or-declared it is 0 as well, saying so in
+# one line, for the one zero that a sound library gives (below).
 #
 # THE GATE ASKS WHETHER IT WAS ARMED BEFORE IT ASKS WHETHER IT PASSED. The move
 # to Intent 3 once took devbin's tree from `2 of 6 rule(s) ASKED; 2 armed in
@@ -23,12 +35,27 @@ _DEVBIN_CRITIC_LOADED=1
 # both exited 0. Two commits landed through it. A run that armed nothing has
 # not passed, it has ABSTAINED, and the two must not share an exit code.
 #
-# The count is read from `--format json`'s `armed`, a documented field of a
-# machine format, never from the census line in the text output. Intent v2's
-# runner printed no such field; v2 is retired, and a runner that gives no
-# count is refused here, never guessed at.
+# The counts and the census are read from `--format json`, whose keys and arming
+# words Intent's critics.md declares ("Headless runner"), never from the census
+# line in the text output. Intent v2's runner printed no such field; v2 is
+# retired, and a runner that gives no count is refused here, never guessed at.
+#
+# WHICH ZERO IT IS (issue Id7344cf). Arming is a property of a rule, not of a
+# run, so a sound library can arm none: each rule of a language can be one that
+# the library declares no headless run can ask. Read by `armed` alone, that was
+# an empty library, and `check critic` failed in every project that declares such
+# a language. It is told apart here by the census: a row for each rule of
+# `total`, each `declared`, and none disabled by the project, since a disabled
+# rule leaves no row. Every other zero is refused, naming its case, an arming
+# word this does not know included. devbin's own gate asks for an armed rule
+# whatever the census says, since it gates one language that has them.
 critic_require_armed() {
-  local lang="$1" census census_err armed census_rc=0 said ver vrc=0
+  local or_declared="" lang census census_err armed zero census_rc=0 said why
+  if [ "$1" = --or-declared ]; then
+    or_declared=1
+    shift
+  fi
+  lang="$1"
   shift
   require_tool jq "brew install jq, or apt-get install jq"
   census_err="$(mktemp)" || die "critic: could not make a file for the runner's stderr"
@@ -44,19 +71,36 @@ critic_require_armed() {
     # (issue 0075): its own stderr names the argument it would not take.
     die "critic: the runner refused the $lang census call (exited $census_rc), so no \`armed\` count was produced. It said: ${said:-(nothing on stderr)}"
   fi
-  if [ -z "$armed" ]; then
-    # An answer in no shape this reads: a broken or unknown toolchain, NOT a
-    # clean corpus and NOT an empty library.
-    ver="$(intent --version 2>&1)" || vrc=$?
-    die "critic: no \`armed\` count in the runner's $lang census, so this gate cannot tell an armed run from a disarmed one. It is refusing rather than guessing. \`intent --version\` exits $vrc and says: ${ver%%$'\n'*}"
-  fi
+  [ -n "$armed" ] || critic_unread "$lang" "no \`armed\` count" "an armed run from a disarmed one"
   case "$armed" in
     *[!0-9]*) die "critic: the runner's $lang census gave \`armed\` as '$armed', not a count" ;;
   esac
-  if [ "$armed" -eq 0 ]; then
-    warn "critic: 0 $lang rules armed -- the rule library answered EMPTY, so this run would examine its files against nothing"
-    printf 'critic: a gate that armed no rules has not passed, it has abstained; refusing rather than sealing ok over an empty denominator\n' >&2
-    return 1
-  fi
-  return 0
+  [ "$armed" -eq 0 ] || return 0
+
+  zero="$(printf '%s' "$census" | jq -r '
+    if (.total | type) != "number" then "unread no `total`"
+    elif (.census | type) != "array" then "unread no `census`"
+    elif (.disabled | type) != "array" then "unread no `disabled`"
+    elif (.census | length) != .total then "unread \(.census | length) `census` row(s) to a `total` of \(.total)"
+    elif (.disabled | length) > 0 then "disabled \(.disabled | join(", "))"
+    elif .total == 0 then "empty"
+    else .total as $n | [.census[] | select(.arming != "declared") | "\(.rule) (\(.arming))"]
+      | if length > 0 then "other \(join(", "))" else "declared \($n)" end
+    end' 2>/dev/null)" || zero="unread no row that reads"
+  case "$zero" in
+    declared\ *)
+      if [ -n "$or_declared" ]; then
+        warn "critic: nothing is enforced for $lang: a headless run can ask none of its ${zero#* } rule(s) (0 armed, ${zero#* } declared unanswerable)"
+        return 0
+      fi
+      why="the library declares each of its ${zero#* } rule(s) unanswerable, and this gate asks for an armed one"
+      ;;
+    empty) why="the rule library answered EMPTY, so this run would examine its files against nothing" ;;
+    disabled\ *) why="the project's .intent_critic.yml disables ${zero#* }" ;;
+    other\ *) why="the library does not declare each of its rules unanswerable: ${zero#* }" ;;
+    *) critic_unread "$lang" "0 \`armed\`, and ${zero#* }" "why it armed no rule" ;;
+  esac
+  warn "critic: 0 $lang rules armed: $why"
+  printf 'critic: a gate that armed no rules has not passed, it has abstained; refusing rather than sealing ok over an empty denominator\n' >&2
+  return 1
 }

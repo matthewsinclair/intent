@@ -3502,6 +3502,7 @@ git_readonly() {
 # subshell its caller opened: the one statement of the flags, for git_readonly
 # and git_readonly_index.
 _git_readonly_exec() {
+  # shellcheck disable=SC2093 # the die below runs only if exec returns
   exec git --no-optional-locks -c core.fsmonitor=false -c core.untrackedCache=false "$@"
   die "could not run git"
 }
@@ -5012,6 +5013,7 @@ rlwrap_exec() {
     exec rlwrap "${opts[@]}" "$@"
   fi
   warn "rlwrap not found -- no history or tab completion (try: brew install rlwrap, or apt-get install rlwrap)"
+  # shellcheck disable=SC2093 # the die below runs only if exec returns
   exec "$@"
   die "could not run $1"
 }

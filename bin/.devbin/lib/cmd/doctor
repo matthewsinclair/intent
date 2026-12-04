@@ -137,13 +137,17 @@ check_config() {
   return 0
 }
 
-# check_release -- a release: block that nothing reads (ST0007).
+# check_release -- a release: block in a project that has not enabled
+# `release` (ST0007).
 #
 # `release` is opt-in, and a release: block does not enable it by being
-# present: that would be a second activation route for one row. So a block in
-# a project that has not enabled `release` configures nothing, and inert
-# configuration otherwise says nothing. A note, not a failure: declaring the
-# block before enabling the command is a legitimate order to adopt in.
+# present: that would be a second activation route for one row. So no cut reads
+# a block in a project that has not enabled `release`, and nothing else says
+# so. Other commands read it there, each its own keys: `ci` and `ci-state`,
+# which every project is offered, and `formula` and `macos` where they are
+# enabled. So the note never says to remove the block (issue Id6edef1). A note,
+# not a failure: declaring the block before enabling the command is a
+# legitimate order to adopt in, and so is declaring it for `ci` alone.
 #
 # A config that does not load returns quietly HERE because check_config, which
 # runs first, already FAILS on it by name; a second report would say the same
@@ -152,37 +156,43 @@ check_release() {
   [ "$_DOCTOR_CFG" = loaded ] || return 0
   [ -n "$(cfg_list release)" ] || return 0
   command_active release && return 0
-  _note "release: a release: block is declared and inert -- release is not enabled here"
-  _detail "enable it with commands.release.enabled: true, or remove the block"
+  _note "release: a release: block is declared and release is not enabled here, so no cut reads it"
+  _detail "bin/devbin ci and bin/devbin ci-state read it, and so do formula and macos where they are enabled"
+  _detail "to enable release, set commands.release.enabled: true"
   return 0
 }
 
-# check_log_keys -- every `log:` in config sits where something reads it
-# (issue 0133).
+# check_seal_key <key> -- every <key> in config, `log:` or `grammar:`, sits
+# where something reads it (issues 0133 and I5de012b).
 #
-# `log:` is read only beside an option's own `run:`, which
-# run_option seals under it, and on a command whose own line runs -- config's
-# `commands.<cmd>.run`, or the catalogue's -- which run_command seals under it.
-# Everywhere else a handler runs the command, devbin's or the project's, and
-# seals as it seals, whatever the key says. The key still validates, since
-# validation is schema-only, and until 0133 nothing said that nothing read it:
-# check.md and test.md told a reader that `log: false` alone ran a shipped
-# option unsealed.
+# Each is read only beside an option's own `run:`, which run_option seals by it,
+# and on a command whose own line runs -- config's `commands.<cmd>.run`, or the
+# catalogue's -- which run_command seals by it. Everywhere else a handler runs
+# the command, devbin's or the project's, and seals as it seals, whatever the
+# key says. The key still validates, since validation is schema-only, and until
+# 0133 nothing said that nothing read a `log:`: check.md and test.md told a
+# reader that `log: false` alone ran a shipped option unsealed. Until I5de012b
+# nothing said it of a `grammar:`, and an empty run's own failure told a reader
+# to declare one there.
 #
 # A FAILURE, NOT A NOTE: the project asked for a seal, or for none, and does not
-# get it. Measured before it shipped: every `log:` key in the projects it was
-# measured on is read, so none of them turns red on this.
+# get it. Measured before the check of each key shipped: every such key in the
+# projects it was measured on is read, so none of them turns red on this.
 #
 # WHETHER A RUN READS THE KEY IS command_tier's AND option_run_tier's ANSWER
 # (issue 0128), the orders run_command and run_option act on, so this cannot
-# call a key dead that a run reads, or read one a run ignores. A config that
-# does not load returns quietly, as check_release does: check_config fails it.
-check_log_keys() {
-  local cmd opt n=0 dead=0 why suffix
+# call a key dead that a run reads, or read one a handler ignores. A tier that
+# reads one of the two keys reads the other, so both are asked this one
+# question, and each line below is true of both. A line that runs bare seals
+# nothing and has no use for a `grammar:` beside it: the key sits where a run
+# reads it, so it passes. A config that does not load returns quietly, as
+# check_release does: check_config fails it.
+check_seal_key() {
+  local key="$1" cmd opt n=0 dead=0 why suffix
   local -a lines=()
   [ "$_DOCTOR_CFG" = loaded ] || return 0
   for cmd in $(cfg_list commands); do
-    if cfg_has "commands.$cmd.log"; then
+    if cfg_has "commands.$cmd.$key"; then
       n=$((n + 1))
       why=""
       case "$(command_tier "$cmd")" in
@@ -193,11 +203,11 @@ check_log_keys() {
       esac
       if [ -n "$why" ]; then
         dead=$((dead + 1))
-        lines+=("commands.$cmd.log: $why")
+        lines+=("commands.$cmd.$key: $why")
       fi
     fi
     for opt in $(cfg_list "commands.$cmd.options"); do
-      cfg_has "commands.$cmd.options.$opt.log" || continue
+      cfg_has "commands.$cmd.options.$opt.$key" || continue
       n=$((n + 1))
       why=""
       case "$(option_run_tier "$cmd" "$opt")" in
@@ -206,34 +216,34 @@ check_log_keys() {
           # Read with its status (issue 0159): a row that cannot be read is
           # named, never taken for a row with no seal suffix.
           if ! suffix="$(builtin_option_suffix "$cmd" "$opt")"; then
-            _fail "log: devbin's catalogue row for $cmd $opt cannot be read, so whether its log: key is read cannot be told"
+            _fail "$key: devbin's catalogue row for $cmd $opt cannot be read, so whether its $key: key is read cannot be told"
             return 0
           fi
           if [ -n "$suffix" ] && ! is_no_default "$suffix"; then
             why="devbin's own $cmd $opt seals under $suffix whatever this says -- declare its run: beside it to change the seal"
           else
-            why="devbin's own $cmd $opt runs as it ships whatever this says -- declare its run: beside it to seal a line of the project's own"
+            why="devbin's own $cmd $opt runs as it ships whatever this says -- declare its run: and log: to seal a line of the project's own"
           fi
           ;;
         handler | mapped) why="the project's handler runs $cmd $opt and seals as it seals" ;;
-        run) why="commands.$cmd.run runs $cmd $opt, sealed by commands.$cmd.log -- declare the option's own run: to seal it apart" ;;
+        run) why="commands.$cmd.run runs $cmd $opt, sealed by commands.$cmd.log and commands.$cmd.grammar -- declare the option's own run: and log: to seal it apart" ;;
         *) why="nothing runs $cmd $opt -- declare its run:" ;;
       esac
       if [ -n "$why" ]; then
         dead=$((dead + 1))
-        lines+=("commands.$cmd.options.$opt.log: $why")
+        lines+=("commands.$cmd.options.$opt.$key: $why")
       fi
     done
   done
   if [ "$n" -eq 0 ]; then
-    _pass "log: no log: key declared"
+    _pass "$key: no $key: key declared"
     return 0
   fi
   if [ "$dead" -eq 0 ]; then
-    _pass "log: $n key(s), each where a run reads it"
+    _pass "$key: $n key(s), each where a run reads it"
     return 0
   fi
-  _fail "log: $dead of $n key(s) read by nothing"
+  _fail "$key: $dead of $n key(s) read by nothing"
   for why in "${lines[@]}"; do
     _detail "$why"
   done
@@ -1794,7 +1804,8 @@ main() {
   check_languages
   check_version
   check_release
-  check_log_keys
+  check_seal_key log
+  check_seal_key grammar
   check_devbin_version
   check_manifest
   check_line_endings

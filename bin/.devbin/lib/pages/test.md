@@ -37,7 +37,7 @@ The `.errors` file starts as an in-flight marker and is sealed when the run ends
 
 ## An empty run fails
 
-A run whose output shows it examined nothing (zero tests, or zero source files for credo) is PROMOTED TO FAILED, and the reason is written into the seal: a filter that matches nothing exits 0 and would otherwise read as a pass. Pass `--allow-empty` after the option when an empty run is intended, or declare `grammar: generic` on the option in config to stop the count. `lua` is never promoted, because devbin cannot count its output, and neither is output with no summary line to count. A run whose count devbin could not read, because its own reading of the output failed, is promoted too, with the failure named, and `--allow-empty` does not cover it.
+A run whose output shows it examined nothing (zero tests, zero source files for credo, or no rule asked by critic) is PROMOTED TO FAILED, and the reason is written into the seal: a filter that matches nothing exits 0 and would otherwise read as a pass. Pass `--allow-empty` after the option when an empty run is intended, or declare `grammar: generic` on the option in config, beside a `run:` of its own, to stop the count. `lua` is never promoted, because devbin cannot count its output, and neither is output with no summary line to count, except that of devbin's own `check critic` with arguments. A run whose count devbin could not read, because its own reading of the output failed, is promoted too, with the failure named, and `--allow-empty` does not cover it.
 
 ## The seal line
 
@@ -90,7 +90,7 @@ In `bin/.devbin/config.yaml`:
           credo:
             enabled: false   # not offered here
 
-A new option is offered whatever the languages, and is sealed only if it declares `log:` (`true`, or a suffix of its own). `grammar:` names the reader that extracts its failures and counts what it ran, one of `mix`, `credo`, `cargo`, `xcodebuild`, `lua`, `shell`, `critic` or `generic`; `generic` is the default, and it and `lua` count nothing. `log: false` beside a `run:` of the option's own runs it unsealed; `log:` alone changes nothing, and `bin/devbin doctor` fails it. `platforms:` lists the platform words an option runs on, `macos` or `linux`: on any other host it is inactive here, counted on `all`'s count line and named by `help --why`, never failed. A `run:` is split into words and never given to a shell, so quotes, `$`, `;` and redirections are literal. `bin/devbin devbin` names the annotated reference config, which lists every key.
+A new option is offered whatever the languages, and is sealed only if it declares `log:` (`true`, or a suffix of its own). `grammar:` names the reader that extracts its failures and counts what it ran, one of `mix`, `credo`, `cargo`, `xcodebuild`, `lua`, `shell`, `critic` or `generic`; `generic` is the default, and it and `lua` count nothing. `log: false` beside a `run:` of the option's own runs it unsealed; `log:` or `grammar:` with no `run:` beside it changes nothing, and `bin/devbin doctor` fails it. `platforms:` lists the platform words an option runs on, `macos` or `linux`: on any other host it is inactive here, counted on `all`'s count line and named by `help --why`, never failed. A `run:` is split into words and never given to a shell, so quotes, `$`, `;` and redirections are literal. `bin/devbin devbin` names the annotated reference config, which lists every key.
 
 ## What is active here
 

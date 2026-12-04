@@ -43,6 +43,7 @@ if [ -z "$history" ]; then
     history="$home/.${name}_repl_history"
   else
     warn "no home directory (HOME is empty, relative or /), so the REPL keeps no history: set $history_var to keep one"
+    # shellcheck disable=SC2093 # the die below runs only if exec returns
     exec mix "${DEVBIN_CLI_TASK:?}" repl "$@"
     die "could not run mix"
   fi

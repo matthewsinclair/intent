@@ -26,6 +26,9 @@ In this order:
     log             every log: key sits where a run reads it: beside an
                     option's own run:, or on a command whose own line runs;
                     one that nothing reads fails, naming what runs instead
+    grammar         every grammar: key sits where a run reads it, by the same
+                    rule; a line that runs bare has no use for the one beside
+                    it, and that passes
     devbin_version  the running devbin satisfies the project's
                     devbin_version; a note when none is declared
     manifest        every vendored file matches its recorded checksum, and

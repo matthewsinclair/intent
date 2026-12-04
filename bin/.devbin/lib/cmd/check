@@ -43,7 +43,11 @@ set -euo pipefail
 #                                  "no tests ran", and green.
 #   an explicit --files corpus  -> FAILED on zero, unchanged. The caller named
 #                                  files; examining none of them is never what
-#                                  was intended.
+#                                  was intended. A file of a language whose
+#                                  library arms no rule is one of them (issue
+#                                  Id7344cf): no rule can be asked of it. FAILED
+#                                  on no count too (issue I11ab868): nothing
+#                                  then says that a file was examined.
 #
 # WHAT THIS DELIBERATELY DOES NOT CLAIM, because the first version of it claimed
 # exactly this and was wrong in the field within the hour. It does not
@@ -74,14 +78,22 @@ set -euo pipefail
 # of this question devbin can answer without owning a language map it does not
 # own.
 #
-# Deliberately silent about WHY it is empty. The announcement is run_gate's
-# ("no tests ran (--allow-empty)") and the builtin's own warn; a third voice
-# saying the same thing in a different place is how the reason and the verdict
-# drift apart.
+# Deliberately silent about WHY a default corpus is empty. The announcement is
+# run_gate's ("no tests ran (--allow-empty)") and the builtin's own warn; a third
+# voice saying the same thing in a different place is how the reason and the
+# verdict drift apart.
 builtin_check_critic_gateflags() {
   # An explicit corpus is never legitimately empty -- the caller named files and
-  # expects them examined -- so say nothing and let the promotion stand.
-  [ $# -eq 0 ] || return 0
+  # expects them examined -- so let the promotion stand, in this gate's words:
+  # run_gate's own speak of tests and a filter. A RUN WITH NO COUNT IS PROMOTED TOO
+  # (issue I11ab868): Intent 3.2.1 changed the line it prints for a run that asked
+  # nothing, so such a run had no count, and sealed green. run_gate gives one
+  # reason for both, so these words are true of a count of zero and of no count
+  # alike; for a zero, the runner's own line above them names the cause.
+  if [ $# -gt 0 ]; then
+    printf '%s\n' --require-count '--empty-reason=no file was counted as examined (if intended: pass --allow-empty)'
+    return 0
+  fi
   # The default corpus may legitimately hold nothing a critic reads. Whether it
   # does is known to the critic, not to this gate; see the header.
   printf '%s\n' '--allow-empty'
@@ -154,10 +166,12 @@ $lang
   fi
 
   # ARMED BEFORE PASSED, for each language (lib/critic, issue I5a59d09): a
-  # language whose rules armed nothing has abstained, and fails the gate.
+  # language whose rules armed nothing has abstained, and fails the gate. One
+  # whose library declares each rule unanswerable says so instead, and its run
+  # goes on (issue Id7344cf): nothing in the project can arm a rule there.
   for lang in $langs; do
     printf '    %s\n' "$lang"
-    if ! critic_require_armed "$lang" "$@"; then
+    if ! critic_require_armed --or-declared "$lang" "$@"; then
       rc=1
       continue
     fi

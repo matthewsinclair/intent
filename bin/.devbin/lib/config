@@ -627,18 +627,20 @@ _cfg_path_known() {
 # --- the release: block (ST0007) -------------------------------------------
 #
 # THE ONE STATEMENT OF THE RELEASE KEYS: shape, dotted key under `release.`,
-# the verbs of `release` that read it, and default. The schema branch above,
+# what reads it, and default. The schema branch above,
 # the readers below and the value checks all read it, so a key added here is
 # known, defaulted and validated in one edit. Every key has a default and every
 # default can be overridden.
 #
-# THE READERS COLUMN (ST0008 WP-08) names, comma-separated, each verb that
-# reads the key, from `verbs`' own default: a cut (`cut`), `status`, `notes`,
-# `check`, `attach`, `snapshot`, `gates` and `target`. A declared key that no verb
-# `release.verbs` offers reads is refused as unread config, issue 0080's class.
-# `<verb>!<key>` reads it only while `release.<key>` is not declared: `attach`
-# reads `remotes` only as `repo`'s fallback (release_repo), so with `repo`
-# declared it reads none, and `snapshot` reads `branch` only while
+# THE READERS COLUMN (ST0008 WP-08, issue I66630c8) names, comma-separated, what
+# reads the key: a verb of `release`, from `verbs`' own default, a cut (`cut`),
+# `status`, `notes`, `check`, `attach`, `snapshot`, `gates` and `target`; or a
+# command that reads the block outside `release` (_DEVBIN_RELEASE_COMMANDS,
+# below). A declared key that neither a verb `release.verbs` offers nor such a
+# command reads is refused as unread config, issue 0080's class.
+# `<reader>!<key>` reads it only while `release.<key>` is not declared: `attach`
+# and each command read `remotes` only as `repo`'s fallback (release_repo), so
+# with `repo` declared they read none, and `snapshot` reads `branch` only while
 # `publish.branch` is not. A cut reads the snapshot's keys and the publish keys,
 # since under `publish.url` it makes its release public as that snapshot, and
 # `status` reads the publish keys, to read the public repository's refs.
@@ -665,9 +667,22 @@ _cfg_path_known() {
 # is the invocation in every project, so an alias of it is no spelling of the
 # built-in.
 _DEVBIN_CI_BUILTIN_QUERY="bin/devbin ci-state"
+
+# THE COMMANDS THAT READ THE BLOCK OUTSIDE `release` (issue I66630c8), each with
+# when it does: `always`, in every project, or `enabled`, where
+# commands.<command>.enabled is true (cfg_command_enabled). None of them asks
+# whether `release` is enabled. The readers column names them, and they are no
+# verb of `release`.
+_DEVBIN_RELEASE_COMMANDS="
+ci       always
+ci-state always
+formula  enabled
+macos    enabled
+"
+
 _DEVBIN_RELEASE_SCHEMA="
-scalar tag             cut,status,attach,snapshot,gates,target v{version}
-list   remotes         cut,status,attach!repo
+scalar tag             cut,status,attach,snapshot,gates,target,formula,macos v{version}
+list   remotes         cut,status,attach!repo,ci!repo,ci-state!repo,formula!repo,macos!repo
 scalar branch          cut,status,snapshot!publish.branch main
 scalar notes.kind      cut,status,notes,check changelog
 scalar notes.run       cut,status,notes,check
@@ -675,16 +690,16 @@ list   derived         cut
 list   preflight       cut
 list   trailer         cut
 list   gates           cut,status,gates               check all|test all
-list   unread          cut,status,gates
+list   unread          cut,status,gates,macos
 list   legs            cut,status
-scalar ci.query        cut,status,check               $_DEVBIN_CI_BUILTIN_QUERY
-scalar ci.workflow     cut,check                      tests.yml
-scalar ci.summary      cut,check
-scalar ci.wait         cut                            60m
+scalar ci.query        cut,status,check,ci,ci-state   $_DEVBIN_CI_BUILTIN_QUERY
+scalar ci.workflow     cut,check,ci,ci-state          tests.yml
+scalar ci.summary      cut,check,ci-state
+scalar ci.wait         cut,ci                         60m
 scalar gate_cache.max  cut,gates                      12G
-scalar object          cut,status,check,attach local
+scalar object          cut,status,check,attach,macos local
 scalar title           cut,status                     {tag}
-scalar repo            cut,status,attach
+scalar repo            cut,status,attach,ci,ci-state,formula,macos
 scalar object_wait     cut                            20m
 scalar formula         cut,status                     false
 list   after           cut,status
@@ -694,7 +709,7 @@ scalar assets.wait     cut,attach                     30m
 scalar snapshot.list   cut,snapshot
 scalar snapshot.author cut,snapshot
 scalar snapshot.message cut,snapshot                  {name} {version}
-scalar publish.url     cut,status,snapshot,attach
+scalar publish.url     cut,status,snapshot,attach,formula
 scalar publish.branch  cut,status,snapshot
 scalar publish.candidate cut,status,target            candidate/{tag}
 "
@@ -703,9 +718,8 @@ scalar publish.candidate cut,status,target            candidate/{tag}
 # schema table that <table> names: release (the table above), macos
 # (_DEVBIN_MACOS_SCHEMA) or formula (_DEVBIN_FORMULA_SCHEMA); non-zero when the
 # table has no such key. THE ONE READER of a schema row by its key (issue
-# Ifa79c59). A release row names the verbs that read its key between the key
-# and the default, and the reader steps over them; a macos or formula row names
-# none.
+# Ifa79c59). A release row names what reads its key between the key and the
+# default, and the reader steps over it; a macos or formula row names none.
 _cfg_table_row() {
   local table="$1" want="$2" rows shape key def IFS=$' \t\n'
   case "$table" in
@@ -1083,7 +1097,15 @@ cfg_macos_app_asset() {
 # notarising the app at the release commit (ST0011 WP-06). THE ONE TEST, which
 # a cut's pre-flight, release status and doctor ask.
 cfg_macos_declared() {
-  is_true_word "$(cfg_get "commands.macos.enabled" false)"
+  cfg_command_enabled macos
+}
+
+# cfg_command_enabled <command> -- 0 when the project enables the opt-in built-in
+# <command> in its config (commands.<command>.enabled). THE ONE TEST, which the
+# activation rule (command_active, lib/resolve), cfg_macos_declared and the check
+# of a release key nothing reads ask.
+cfg_command_enabled() {
+  is_true_word "$(cfg_get "commands.$1.enabled" false)"
 }
 
 # cfg_macos_version_file -- the file the app's version is read from, as the
@@ -1799,13 +1821,14 @@ _cfg_release_problems() {
     printf 'config: %s: release.publish.candidate is read only where a cut has a candidate, and release.ci.query is -, the opt-out\n' "$_DEVBIN_CFG_FILE" >&2
     rc=1
   fi
-  # A DECLARED KEY THAT NO OFFERED VERB READS IS REFUSED (ST0008 WP-08), read
-  # from the table's readers column: with `cut` and `status` both off, a gate or
-  # a title is config nothing acts on. An empty list is refused above, so it is
+  # A DECLARED KEY THAT NOTHING READS IS REFUSED (ST0008 WP-08, issue I66630c8),
+  # read from the table's readers column: no verb `release.verbs` offers and no
+  # command outside `release` reads it. With `cut` and `status` both off, a gate
+  # or a title is config nothing acts on. An empty list is refused above, so it is
   # not asked about every key a second time. A list that could not be read is
   # said, never taken for an empty one.
   if ! offered="$(cfg_release_list verbs)"; then
-    printf 'config: %s: release.verbs could not be read, so no key was checked against the verbs that read it\n' "$_DEVBIN_CFG_FILE" >&2
+    printf 'config: %s: release.verbs could not be read, so no key was checked against what reads it\n' "$_DEVBIN_CFG_FILE" >&2
     rc=1
   elif [ -n "$offered" ]; then
     while read -r shape key readers _; do
@@ -1820,16 +1843,38 @@ _cfg_release_problems() {
   return "$rc"
 }
 
+# _cfg_release_command_when <command> -- when <command> reads the release block
+# (_DEVBIN_RELEASE_COMMANDS): `always` or `enabled`; non-zero when it is not one
+# of the commands.
+_cfg_release_command_when() {
+  local name when
+  while read -r name when; do
+    [ "$name" = "$1" ] || continue
+    printf '%s\n' "$when"
+    return 0
+  done <<<"$_DEVBIN_RELEASE_COMMANDS"
+  return 1
+}
+
+# _cfg_release_reader_offered <reader> <offered> -- true when <reader> is a verb
+# in <offered>, one per line, or a command that reads the block in this project.
+_cfg_release_reader_offered() {
+  local when
+  grep -qxF -- "$1" <<<"$2" && return 0
+  when="$(_cfg_release_command_when "$1")" || return 1
+  [ "$when" = always ] || cfg_command_enabled "$1"
+}
+
 # _cfg_release_read_by <readers> <offered> -- true when a verb in <offered>, one
-# per line, reads a key whose readers column is <readers>: a verb named alone,
-# or `<verb>!<key>` while `release.<key>` is not declared.
+# per line, or a command, reads a key whose readers column is <readers>: one
+# named alone, or `<reader>!<key>` while `release.<key>` is not declared.
 _cfg_release_read_by() {
   local r v
   local -a rs=()
   IFS=',' read -r -a rs <<<"$1"
   for r in "${rs[@]}"; do
     v="${r%%!*}"
-    grep -qxF -- "$v" <<<"$2" || continue
+    _cfg_release_reader_offered "$v" "$2" || continue
     [ "$r" = "$v" ] || ! cfg_release_declared "${r#*!}" || continue
     return 0
   done
@@ -1837,21 +1882,45 @@ _cfg_release_read_by() {
 }
 
 # _cfg_release_readers_said <readers> -- a readers column in words, for a
-# refusal: `cut and status`, `cut, status and attach while release.repo is not
-# declared`.
+# refusal: `cut and status`, `cut, status and gates, and by macos where it is
+# enabled`. The readers that read the key in every case come first, and each
+# reader with a condition (a command to enable, a key to leave out) after `and
+# by`, its condition named.
 _cfg_release_readers_said() {
-  local r said="" last=""
-  local -a rs=()
+  local r v when cond i words last said=""
+  local -a rs=() conds=() lists=() _crrs_group=()
   IFS=',' read -r -a rs <<<"$1"
+  # One group a condition, in the order the column first names it.
   for r in "${rs[@]}"; do
-    [ -z "$last" ] || said+="${said:+, }$last"
-    if [ "$r" = "${r%%!*}" ]; then
-      last="$r"
-    else
-      last="${r%%!*} while release.${r#*!} is not declared"
-    fi
+    v="${r%%!*}"
+    cond=""
+    if when="$(_cfg_release_command_when "$v")" && [ "$when" = enabled ]; then cond=enabled; fi
+    [ "$r" = "$v" ] || cond+=" !${r#*!}"
+    for ((i = 0; i < ${#conds[@]}; i++)); do
+      [ "${conds[i]}" != "$cond" ] || break
+    done
+    conds[i]="$cond"
+    lists[i]+="${lists[i]:+,}$v"
   done
-  printf '%s\n' "${said:+$said and }$last"
+  for i in "${!conds[@]}"; do
+    IFS=',' read -r -a _crrs_group <<<"${lists[i]}"
+    words=""
+    last=""
+    for v in "${_crrs_group[@]}"; do
+      [ -z "$last" ] || words+="${words:+, }$last"
+      last="$v"
+    done
+    words="${words:+$words and }$last"
+    if [[ "${conds[i]}" == enabled* ]]; then
+      if [ "${#_crrs_group[@]}" -eq 1 ]; then words+=" where it is enabled"; else words+=" where they are enabled"; fi
+    fi
+    if [[ "${conds[i]}" == *'!'* ]]; then
+      if [[ "${conds[i]}" == enabled* ]]; then words+=","; fi
+      words+=" while release.${conds[i]#*!} is not declared"
+    fi
+    said+="${said:+, and by }$words"
+  done
+  printf '%s\n' "$said"
 }
 
 # _cfg_path_platform <path> -- true when the path is an item of an option's

@@ -1,15 +1,15 @@
 # devbin manifest -- written by: devbin install. Read by: devbin upgrade, devbin doctor.
 # Every line below is a file devbin owns. An edit to one is DETECTED, not overwritten.
 # Files not listed here -- config.yaml, cmd/, help/, howto/ -- belong to the project.
-# devbin_version: 0.1.39
-# source_commit: 19c2e5b732c3ef9849d473eff5a121f403ed7c4c
+# devbin_version: 0.1.40
+# source_commit: 0cabd9efa55b03697e32345485ab0c9c603d18bc
 # source: install
 4208a2a0c11e1d35b9d400c456af750883aef846db5d9fc04dbc9d299aebfde2  bin/.devbin/lib/LICENSE.md
 7b37cdcef39856abfda26a9b5ac4f51b00b37f7110e02ad5b1a8eebcffce1d89  bin/.devbin/lib/bats-lanes
 f56ffa8b007ceddaf2272c7712eda7d2a9ff21c2f4cdec999157058fdcba5f0f  bin/.devbin/lib/batsuite
 9a32aaa6e2ee422ed8941a126ede5115e0e9bd111009a1af1a6877ee5a90a731  bin/.devbin/lib/builtins
 e3f6f4863d038752355d20fa4bc354b6a04a8814f9d55c98bcfd00fe8d0e6846  bin/.devbin/lib/cmd/cache
-7972f2be0e15b20f7d8a4c068476115c4df422505f44a9c455af3af54e580541  bin/.devbin/lib/cmd/check
+e84fcda39c4e232c5fa7d0efb7b18bd13fb4a5275d0ac0feedd5c19368b9c619  bin/.devbin/lib/cmd/check
 3c0e92151a2acb9567017276222e89911e7f3d4bcfd7f0c8f8e0345820e747ef  bin/.devbin/lib/cmd/ci
 594664b37c0f7eecc704a6d445b13d67a94a9d7c3ea279a546deb6e45374e3d4  bin/.devbin/lib/cmd/ci-state
 6575bf851d7e861f2f69cdcbbc7a9912b8a5847ec843b63d4a68341763ef3693  bin/.devbin/lib/cmd/clean
@@ -18,7 +18,7 @@ e3f6f4863d038752355d20fa4bc354b6a04a8814f9d55c98bcfd00fe8d0e6846  bin/.devbin/li
 0999790f2729f56f401266d476ba72f15cacb928c6ae4ca70bc389171b88f8e5  bin/.devbin/lib/cmd/deps
 9ead88d3f5c9ed8d051dce181da869cf0afc23041a0916622e36d679ac491f6c  bin/.devbin/lib/cmd/devbin
 95be3b6eee2d0af323bf8f8d048d8805e19be93a08d70ae297e782b6be222669  bin/.devbin/lib/cmd/docs
-bbf994a4783f2bd6d7883950152784c0f5eeedc8433b26107138de62edf5011c  bin/.devbin/lib/cmd/doctor
+c42965a14007efb251078635846d43b9805b7f545c049dcd62c95144b7362757  bin/.devbin/lib/cmd/doctor
 3281fc767dc759dc1a57f9f05a0be3e36a965e1fc22fb4566ff0129378781103  bin/.devbin/lib/cmd/dormancy
 9483b793d889860615605b78755e34b5b1e2a2715d76e4ad94fb3e1694afb397  bin/.devbin/lib/cmd/fmt
 07982a472d0ba9713e5c119639fff95f4170aa77dcf8d7d2fd876651055ae2bf  bin/.devbin/lib/cmd/formula
@@ -33,7 +33,7 @@ a4c7fb7b0aae140344fe620c48e81faccc1885d26d51212517664079abfbb1d0  bin/.devbin/li
 8586535cbe2fc3ab252b1bfaae7cd7be3e78a01110f17f03d66e7aa81ec351f9  bin/.devbin/lib/cmd/macos
 acbe8b123971e8074fb70b84ede8225e02907caa6dfba12c2f198b01c9649b43  bin/.devbin/lib/cmd/new
 c7dab4651a27e3be7f3bb6aeb33971bbe0c292b31e755a3fcf53ce544affb34d  bin/.devbin/lib/cmd/release
-6a30197b4c5917f7aec7cb9b24d9a9848b8620d869c0a8a0156eaeb6340aed6c  bin/.devbin/lib/cmd/repl
+12e950479b7d8f42ef77bc5e0f286941fe077e75dd724ae1db8a16bc4041e5f4  bin/.devbin/lib/cmd/repl
 5e887c5a4b9278cce4215fa676f99690595bceadd84c169a423974a2c18c97d0  bin/.devbin/lib/cmd/server
 f0693dd1dcd49f378247dfa02e3608a3518ee8993d1feb5e3ac517a44e2dc1b5  bin/.devbin/lib/cmd/shell-init
 333753f855b827b7941fc41f95f3eb5fe86c889d7eed17ed8610e03d000698da  bin/.devbin/lib/cmd/test
@@ -42,12 +42,12 @@ f0693dd1dcd49f378247dfa02e3608a3518ee8993d1feb5e3ac517a44e2dc1b5  bin/.devbin/li
 8530467d4544ac4b6b28de740f69bd1fafec1ab0d150fcab9e68cd40a431140d  bin/.devbin/lib/cmd/vendor
 9930dd64ab11b3f110c3e48dcb4127055bd3f928b067d73f7768309a9da89b8b  bin/.devbin/lib/cmd/version
 ad1cd10b9c65a912887d31406d9b9d5e09124388022da23e915b1812ff2b99a3  bin/.devbin/lib/cmd/worktrees
-5a367b8ee9c1f9f9c4aebd6b5ffdd870f830bd1ed1b090df3d6899ca17e27a53  bin/.devbin/lib/config
-44f442fad1196b672110b186696fcbf5d9febe045923af8e230b95671a4da131  bin/.devbin/lib/config.reference.yaml
-2374036f431b4dbec3b58b209300ed4ebf5c8cfda68add34c9c398bb713c1e51  bin/.devbin/lib/critic
+12bb2e4c5551c5ab18ba71bc9a3e2c0c0c31aaa4ec9b0a41af8a82d6ff94580b  bin/.devbin/lib/config
+3df98ed1fa228255f7f43b63c0e318354e56929173538462120c2fb711577541  bin/.devbin/lib/config.reference.yaml
+161f704bfd2ca0f032f8da17d4e2c85894cf1967c1df8231a14d8b8d721cb6cd  bin/.devbin/lib/critic
 ac729f9d9f992393e35b7a1bf85cd909a2818ee4a3542b96d7ef2c46c92ae010  bin/.devbin/lib/gatecmd
 3a6a4ac0dffe57a17b3808b5d9029ef83ee4407d2c4acd0fafd33f77f19ca699  bin/.devbin/lib/help
-ba5fe29916bdd5f8ec99e758d053c012aad67b4c5a554f20336069b1599f2847  bin/.devbin/lib/helpers
+6fec34ecde4076a0b156188c7c7c673aa0e501e018ec95a673536dd2f2c26b68  bin/.devbin/lib/helpers
 a0f3b31aef5e5b51100cdeb7b957680e0d2d7d2caf92ade7a2551ea150afcf28  bin/.devbin/lib/howto/closeout/index.md
 a02b5711787ac81ff3ca31e941d8c89e79c1ef7d1c5a9c6126452dcbb18e0ddc  bin/.devbin/lib/howto/forllms/index.md
 252ee5179bda292ad6e0eaf989ef4dc04e2f7357ba18b1f6db026f165a9854ba  bin/.devbin/lib/infra
@@ -58,7 +58,7 @@ a02b5711787ac81ff3ca31e941d8c89e79c1ef7d1c5a9c6126452dcbb18e0ddc  bin/.devbin/li
 bb1753b2f8899c358ed898111798b9f6f71719dab8fb39ad16de3cacf609fc5e  bin/.devbin/lib/install
 bd37b747bda91147e837d145aa93f3827cd49c6a2256103dd31f76fcc212d30a  bin/.devbin/lib/pages/build.md
 b31003527474b01285d49eb30f4efee527c2bfea6792c947f41c67d94d0784b2  bin/.devbin/lib/pages/cache.md
-1f4afce78649fb9d3030a12d7b05cba1b04bf0264f10bc0a2fc860ad2579ae58  bin/.devbin/lib/pages/check.md
+1ab28d20b439a8d79afaf06e1fbf8092a128541b32ce285b59cae35a1a18e694  bin/.devbin/lib/pages/check.md
 adaa2f07f6b39248426d383e1888948b15e576d5083aa78b9e923fc89c55947a  bin/.devbin/lib/pages/ci-state.md
 6ab283f88cd0a96f7e7f836367d8ed1b2787938ab21ed01db4420f03d9d0249c  bin/.devbin/lib/pages/ci.md
 d89a6004e4f0372d7c7418824f1752273acc708c13e05953765890869ffdb43c  bin/.devbin/lib/pages/clean.md
@@ -68,8 +68,8 @@ d1afb68e5c3f79149587460fbe80b2ca9c8624b9a45018a522c49f99b17a59ea  bin/.devbin/li
 d6dc9fc37bd47711194f0081f1f54e9ae724feb16d511268f66741f32c05538f  bin/.devbin/lib/pages/deps.md
 c5215e74113254eab00a8e8311d179dab8364289e3a6dd5edac35792772b039b  bin/.devbin/lib/pages/devbin.md
 bd6bfc1c3f95f2f88747b21b352aee57c2542e19434bbb6620bc9624ffa4cbd7  bin/.devbin/lib/pages/docs.md
-d3c9a0ad0bd1f2af9e8525124c057003b71328226ec38aff7007d249ea7e1f4b  bin/.devbin/lib/pages/doctor.md
-426c3305710f73381ab85cccd6fcb7894ee15794611f2efb635a0df1b7e0f5b7  bin/.devbin/lib/pages/dormancy.md
+a3cf0082ed020544b41162d8adfa6c29f2ddec5d837aff6a9203b2a06ae45dde  bin/.devbin/lib/pages/doctor.md
+48520ca955208b216cbb7cb841a8360e1be96c6c741c5e7bdc24c8af54f22592  bin/.devbin/lib/pages/dormancy.md
 1763ccf9e755e3e26c49b7830cdd29770b44b5a6ba8f0696a11de0544c17ae84  bin/.devbin/lib/pages/fmt.md
 145a69be095b828bdca0d8aa3abfdad8057a2c5fac51e9b4f9a6360a206b9d01  bin/.devbin/lib/pages/formula.md
 049f7c5c76c172c04b777ecb5379b9028ce68354907c3b252213114374c0786e  bin/.devbin/lib/pages/fullcycle.md
@@ -85,7 +85,7 @@ f414e9ff87b5d4b49a92172009f248625469722391bad0231074e8cefafe09a6  bin/.devbin/li
 5f256a0a495f3f43d0d08bc85800043907ec8800307172bbf16edb08d539831d  bin/.devbin/lib/pages/repl.md
 9ef53d9cb6caa9a7bd5feca18e02cc2ad5c3a955bbb77d52deb1a0c9fc2f0981  bin/.devbin/lib/pages/server.md
 d493f836beaacfe235f19bb61fa90b0772771acc906f4ca6de496b2e389f444d  bin/.devbin/lib/pages/shell-init.md
-0bb70e2b8276950403ce2a997f5777f0235999f320aad1a1a718f70a723f24e0  bin/.devbin/lib/pages/test.md
+e03c13836642f7081a9ad36b7acf732af3bb54feddf4e6edec18525ea1828988  bin/.devbin/lib/pages/test.md
 0799f48ba250c372751001f0948335d86a957a3f0e94ce1d540cfed7d1626eb6  bin/.devbin/lib/pages/upgrade.md
 cdeccb6d7ec5282d79e038ebf4524960f9b8cc1281455d58ea398182e8a13a6f  bin/.devbin/lib/pages/use.md
 370b93416a1f18f287c85dce6f469000996710b07ecaa42fdc5d1a0618c62de6  bin/.devbin/lib/pages/vendor.md
@@ -96,8 +96,8 @@ cdeccb6d7ec5282d79e038ebf4524960f9b8cc1281455d58ea398182e8a13a6f  bin/.devbin/li
 1147d21cd88148529c75342341943654c1167df32c98d58916010b714060ebac  bin/.devbin/lib/release.macos
 6cf336dabd89b6557df35a29801752a4321f0b1273359bab42b6c070b912fe60  bin/.devbin/lib/release.notes
 7067e191f3ebfe4bc0fe042134bdc8d6f30868ff1205f1d3c19261ec91669d72  bin/.devbin/lib/release.steps
-0a48da676af693348871f9a1ad445d7e005907b7efc6f8687b4adb752938daca  bin/.devbin/lib/resolve
-c4fb8bf0e81009a52243ecd7e075e9aeb95eb1b6df06b4da97de51097f7e7b78  bin/.devbin/lib/runlog
+d5a3e950e801f1db8ead6590f088b53d4924405eb49013912f055c93f3211706  bin/.devbin/lib/resolve
+e58cc01dd6422a41eacf497902f2daca4c66747b3a476eddb8c46dd1d5778809  bin/.devbin/lib/runlog
 bd0cbc8b8177a3f11fec834dfde7d5b9d064a874f61b86eca20fcfb2ed2f5e15  bin/.devbin/lib/tmpl/handler
 6245f8e52619bfa5e07c192d78ace260566b247852a9df5515550bebd127b90d  bin/.devbin/lib/tmpl/help.md
 88657f14f607650b80be548ea65b58f76fcc489cd149efc7214546a9c0804537  bin/.devbin/lib/tmpl/test.bats
