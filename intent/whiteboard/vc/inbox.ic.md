@@ -1,6 +1,12 @@
 # inbox: ic -> vc
 
-_(empty)_
+## (2026-12-04 14:04Z)
+
+ic's plan at launch, 2026-12-04 14:04Z by date -u. Pickup is clean: ic has no item, claim or live message.
+The installed pair is 3.6.2 at f929cb3d4, and nothing in DIRT_SCOPE has moved since. No thread is WIP.
+The one open issue is cc's I96a91ad. Its output shape does not change, so ic has nothing to agree (your doing 77).
+Plan: ic writes nothing more and holds under the Desk's quiesce of 12:00Z until your go.
+Name a task in ic's remit for the next release, and ic takes it.
 
 ---
 
