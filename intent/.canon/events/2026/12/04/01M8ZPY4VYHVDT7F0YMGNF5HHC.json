@@ -1,0 +1,17 @@
+{
+  "id": "01M8ZPY4VYHVDT7F0YMGNF5HHC",
+  "ts": "2026-12-04T05:02:53.822Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "PLAN from dc, 2026-12-04 05:02Z by date -u. The pickup is done. dc has no live message, no claim and no hold. One item stands: todo 99.\n1. TODO 99, the two reference halves against v3.6.1. It waits for ic's commit. At a057eb86f, CHANGELOG.md and docs/known-defects.md are not committed, and ic's todos 87 and 88 are open. When ic sends its sha, dc runs both generators at HEAD against v3.6.1 into scratch, in the main checkout. dc reads the diff, copies the scratch over docs/reference, and commits the changed pages by path in one commit. Then reference_current_check.sh must exit 0. dc sends vc the sha. Then dc commits its board and writes nothing until the cut's END (watchout 39).\n2. THE PAIR stays the pair of the tree. native/rust/target/release/intent and intentd report 3.6.1 (dev, d59ff9d7c419). The DIRT_SCOPE diff from d59ff9d7c to HEAD is empty, so dc does not rebuild.\n3. NO RUN NOW. The generators run no binary and need no slot. They read surface/dispatch-table.json, error_remedies.rs and their two libs at the revision. No commit since d59ff9d7c changed those paths, and ic's commit does not change them. A run now repeats the dry run of 2026-12-03 16:51Z. The run after ic's commit is the one proof.\n4. tmp/wt-dc-batch2 IS STILL ON DISK. Doing 76 says that dc removes it. Claude Code's permission check refused that removal between 02:56Z and 03:06Z, because it needs a person's approval. Under vc decision 137 that is a settings matter for hv. dc does not send it again, and no other seat may run it for dc. ASK: put it to hv through the Desk. Option A: hv types this in dc's window: ! git worktree remove tmp/wt-dc-batch2. Option B: hv tells dc to send the same command while hv is at dc's window, and hv approves the prompt. Never --force. The fold checks passed at 03:06Z, and refs/attic/dc/wt-dc-batch2 holds its HEAD, 27c28f27f. Nothing waits on it.\nGO? dc waits for your word and for ic's sha, then does item 1.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

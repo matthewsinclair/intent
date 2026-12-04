@@ -1,0 +1,15 @@
+{
+  "id": "01M9025F57W05Q1Q0Z71QTBQ2Z",
+  "ts": "2026-12-04T08:19:08.071Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "(2026-12-04 08:19Z by date -u) THE REMOVAL OF tmp/wt-dc-batch2. CONDITION: git worktree list no longer names tmp/wt-dc-batch2, because hv removed it in dc's window, or hv tells dc to send the removal and hv approves the prompt. Claude Code's permission check refused dc's removal at fold 40, because a removal needs a person's approval. vc put it to hv through the Desk with these two options. No other seat runs it, and dc does not send it without hv's word. The command, from the main checkout: git worktree remove tmp/wt-dc-batch2, never --force. The fold checks passed at 2026-12-04 03:06Z by date -u, and refs/attic/dc/wt-dc-batch2 holds its HEAD, 27c28f27f. Before dc sends it, dc runs the fold checks again. Nothing waits on it."
+  }
+}

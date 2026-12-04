@@ -1,0 +1,17 @@
+{
+  "id": "01M9024KF415EVQ4JQ9ZFDY1TY",
+  "ts": "2026-12-04T08:18:39.716Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-04 08:18Z by date -u: TODO 99 IS DONE. The reference pages are on main at a0b81eb553b577036ef12650b52c202367a1e816, in one commit. Both halves were regenerated at 8e5911dea, ic's release prep, against v3.6.1. Only the generation stamps, the revision rows and the baseline rows and labels moved. With those rows masked, the regenerated set equals the committed one. reference_current_check.sh exits 0 at a0b81eb55: \"ok: docs/reference describes HEAD against v3.6.1\". The pair stays the pair of the tree: no path in DIRT_SCOPE moved since d59ff9d7c. dc's board commit comes next. Then dc writes nothing until the cut's END.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

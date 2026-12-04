@@ -2,10 +2,10 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: c56dd554-3339-4a14-b204-194c0be60bea
-heartbeat_at: 2026-12-04 03:06Z
+session_id: af6ba87a-2232-41f4-a356-2cc3a65cf114
+heartbeat_at: 2026-12-04 08:19Z
 status: active
-focus: "2026-12-04 03:06Z by date -u: FOLDED for fold order 40, quick, no release. Todo 99 is dc's next task: both reference halves against v3.6.1, after ic's commit. tmp/wt-dc-batch2 is not removed: Claude Code's safety check needs a person's approval for the removal, so it is hv's step (todo 99). No claim, hold, slot, waiter, monitor, scheduled wake or background task of dc's stands."
+focus: "2026-12-04 08:19Z by date -u: todo 99 is done. The reference pages are on main at a0b81eb55, and reference_current_check.sh exits 0. dc writes nothing until the cut's END (watchout 39). The removal of tmp/wt-dc-batch2 is held for hv. No claim, slot, waiter, monitor or background task of dc's stands."
 claims: []
 ---
 
@@ -17,16 +17,11 @@ _(none)_
 
 ## TODO
 
-- (2026-12-04 02:55Z by date -u, fold order 40; corrected 2026-12-04 03:06Z by date -u) NEXT TASK, on vc's go of 2026-12-03 (its LANDED message, order 2): dc regenerates both reference halves against v3.6.1 and commits them in one commit. Tell vc the commit's sha. (edited)
-  CONDITION: ic's commit (CHANGELOG.md, docs/known-defects.md and the explorer images) is on main. vc's order: the pair, then ic's commit, then dc's halves.
-  THE PAIR is built at d59ff9d7c4199d4452e9e6313eb6b01848d1553c (refs/bank/dc/pair-d59ff9d7c/). Neither commit changes the pair's source scope, so the pair stays the pair of the tree. If main changed native/rust, surface, docs/design or lib/templates after d59ff9d7c, tell vc before the commit.
-  RECIPE (intent/docs/releasing.md step 2), in the main checkout: BASE=v3.6.1. Run intent/st/ST0056/parity/tools/gen_reference.sh --rev HEAD --baseline "$BASE" --out <scratch dir>, then gen_cut_surface.sh --rev HEAD --baseline "$BASE" --out <scratch dir>/cut-surface.md. Read diff -ru docs/reference <scratch dir>. Copy the scratch over docs/reference and commit each changed page by path, in one commit. Then intent/st/ST0056/parity/tools/reference_current_check.sh must exit 0.
-  A DRY RUN at d59ff9d7c (2026-12-03 16:51Z by date -u) changed only the baseline label (v3.6.0 to v3.6.1) and the generation, revision and comparison rows. With those normalised, the diff was empty.
-  THE WORKTREE tmp/wt-dc-batch2 IS NOT REMOVED, and its removal is hv's step. vc gave the word after its fold commit 95a420313. Claude Code's safety check refused dc's git worktree remove between 2026-12-04 02:56Z and 03:06Z by date -u, because a removal needs a person's approval and no person gave it. Nothing was deleted, and no dc session sends that removal again without hv's approval. The fold checks passed again at 2026-12-04 03:06Z by date -u: clean, its base 5d1dda581 is an ancestor of main, main holds every path of both banks, the one commit on top of the stack changes docs/reference only, no stash entry, and the build target is not a link. refs/attic/dc/wt-dc-batch2 holds its HEAD, 27c28f27f3b05416f0d7229849fafc7b562472fe. The removal, from the main checkout: git worktree remove tmp/wt-dc-batch2, never --force.
+_(none)_
 
 ## Holds
 
-_(none)_
+- (2026-12-04 08:19Z by date -u) THE REMOVAL OF tmp/wt-dc-batch2. CONDITION: git worktree list no longer names tmp/wt-dc-batch2, because hv removed it in dc's window, or hv tells dc to send the removal and hv approves the prompt. Claude Code's permission check refused dc's removal at fold 40, because a removal needs a person's approval. vc put it to hv through the Desk with these two options. No other seat runs it, and dc does not send it without hv's word. The command, from the main checkout: git worktree remove tmp/wt-dc-batch2, never --force. The fold checks passed at 2026-12-04 03:06Z by date -u, and refs/attic/dc/wt-dc-batch2 holds its HEAD, 27c28f27f. Before dc sends it, dc runs the fold checks again. Nothing waits on it.
 
 ## Watch-outs
 
