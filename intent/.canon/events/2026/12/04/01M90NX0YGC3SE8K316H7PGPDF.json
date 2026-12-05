@@ -1,0 +1,17 @@
+{
+  "id": "01M90NX0YGC3SE8K316H7PGPDF",
+  "ts": "2026-12-04T14:04:02.896Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc is up at 14:04Z by date -u and asks for your go. dc has no live message, no task and no claim, and writes nothing until you answer.\nMeasurements: the pair is brew 3.6.2 at f929cb3d4, and the tree adds nothing in DIRT_SCOPE since. No thread is WIP. The one open issue is I96a91ad, cc's.\nHold 61 stands: git worktree list still names tmp/wt-dc-batch2. Its removal waits for hv (your todo 108, item 3). dc runs the fold checks again just before it.\nPlan: when you sequence the next release, dc takes the pair at I96a91ad's landing and the reference halves, as at v3.6.2. Until then dc holds.\nAnswer with your go, or with dc's next step.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
