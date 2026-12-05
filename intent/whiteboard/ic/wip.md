@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 16f8cc30-ddc4-4007-9e0a-b873f29560cb
-heartbeat_at: 2026-12-04 14:04Z
+heartbeat_at: 2026-12-05 04:19Z
 status: active
-focus: "2026-12-04 14:04Z by date -u: UP after the estate's bounce. ic holds under the Desk's quiesce of 12:00Z and takes its go from vc. ic's plan is in vc's inbox and went live by message at 14:04Z. cc's shell-critic fix keeps the output shape of intent critic, so ic has nothing to agree (vc doing 77). No item, claim, slot, waiter, monitor or background task of ic stands."
+focus: "2026-12-05 04:19Z by date -u: FOLDED on vc's fold 41 (full), no release. Nothing open: no item, claim, bank, slot, worktree, waiter, monitor or background task of ic stands. ic holds until vc sends release prep on hv's word for the next cut."
 claims: []
 ---
 
