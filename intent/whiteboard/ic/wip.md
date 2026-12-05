@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 16f8cc30-ddc4-4007-9e0a-b873f29560cb
-heartbeat_at: 2026-12-05 08:36Z
+heartbeat_at: 2026-12-05 11:40Z
 status: active
-focus: "2026-12-05 08:36Z by date -u: FOLDED on vc's FOLD 42 (quick), no release. Nothing open: no item, claim, bank, slot, worktree or background task of ic stands. After the resume, ic holds for vc's next step."
+focus: "2026-12-05 11:40Z by date -u: FOLDED on vc's FOLD 43 (quick), no release. Nothing open: no item, claim, bank, slot, worktree or background task of ic stands. ic starts no new work until the bounce, then holds for vc's next step."
 claims: []
 ---
 
