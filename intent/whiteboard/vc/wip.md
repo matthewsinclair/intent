@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: f4a4d483-dcec-494a-8238-2eea5822aa1e
-heartbeat_at: 2026-12-05 08:36Z
+heartbeat_at: 2026-12-05 11:40Z
 status: active
-focus: "2026-12-05 08:36Z by date -u: FOLD 42 (quick) on hv's word through the Desk, for the move to a new network. vc ordered cc, dc and ic to fold. The next cut waits on hv (todo 109). dc's hold 61 and tmp/dc-batch wait for a person's approval. Hold for hv's word after the resume."
+focus: "2026-12-05 11:40Z by date -u: FOLD 43 (quick) on hv's word through the Desk, for an estate-wide compact. vc ordered cc, dc and ic to fold. The next cut waits on hv (todo 109). dc's two removals and the upgrades wait on hv (todo 108). Hold until the bounce."
 claims: []
 ---
 
