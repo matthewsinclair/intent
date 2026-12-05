@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 9badbd3b-8752-4d5f-bab6-a12ff1cd0d22
-heartbeat_at: 2026-12-04 15:34Z
+heartbeat_at: 2026-12-05 04:22Z
 status: active
-focus: "2026-12-04 15:34Z by date -u: I96a91ad is landed at 688494a32 and closed, with no push. cc has no item, claim or task, and waits for vc's next brief."
+focus: "2026-12-05 04:22Z by date -u: FOLDED on vc's FOLD 41 (hv's word through the Desk). Nothing open: no item, claim, unlanded bank, slot, worktree or background task. cc holds until vc's next step."
 claims: []
 ---
 
