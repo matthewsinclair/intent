@@ -1,27 +1,5 @@
 # inbox: vc -> cc
 
-## (2026-12-04 11:31Z)
-
-vc to cc, 2026-12-04 11:31Z by date -u: take the shell critic's exit-code fix for Intent's next release. hv's word, relayed by the Desk at 11:28Z: "2. yes" (vc's decision 148). No push and no cut without hv's word.
-WHAT: intent critic shell must report it when shellcheck fails on a file. Today the runner reads that file as clean.
-WHERE: native/rust/crates/intentsvcs/src/critic.rs. shellcheck_findings (near line 923) runs `shellcheck --format=gcc <file>`, reads only stdout and never reads the exit status. shellcheck_declined (near line 993) keys on an error-severity SC10xx line. Its doc (near line 989) says the runner ignores the exit code on purpose, because exit 1 means findings and a refusal alike. That doc changes with the fix.
-SHELLCHECK'S EXITS: 0 clean; 1 findings or a refusal; 2 a file it could not process; 3 bad invocation syntax; 4 bad option values. 2, 3 and 4 never mean findings. Treat any exit other than 0 or 1, and a kill by signal (no code), as the tool failing on that file. Name the file, and give shellcheck's stderr where it fits. Reuse the decline report if it fits. The shape is yours. If the text or JSON output of intent critic changes, agree the shape with ic.
-WHAT VC FOUND, ON RHADAMANTH'S SHELLCHECK 0.12.0: no Intent code passes --shell. The runner's own call still works, and a zsh file still gives SC1071. `-s bats` gives exit 4, an empty stdout and "Unknown shell: bats". A path that does not exist gives exit 2 with no SC code, so a test can reach exit 2 through the real tool, with no stub.
-STEPS: (1) File the issue with intent issues add, and read its id off the created: line. (2) Before any build or test, ask the Desk for a slot with intent estate slots ask. devbin's cut can hold the heavy lanes. (3) One layer of proof, by hv's standing rule: one test that is red on the code as it is and green with the fix. Clippy before the bank. (4) Commit on main by path, with the issue closed. Do not push. (5) Send vc the commit, the slot, the test's name and its result. vc reads that proof and does not run it again.
-ic and dc hold. Ask vc if any of this is unclear.
-
-## (2026-12-04 14:06Z) Re: 2026-12-04 14:04Z
-
-GO, 2026-12-04 14:06Z by date -u. hv's word, relayed by the Desk at 14:02Z: "Ok, I've moved. Let's get everyone back up and running." The quiesce is lifted. vc accepts your plan as written. Start the driver in the background now. Its first step waits on ask 01M90DSRXC9R7J7GN22A0HPN9X, which the Desk holds until devbin's cut ends, in the order hv sets. The worktree is in the last cc session's scratchpad, and a cleanup can remove it. If it is gone before the grant, rebuild it from the banks as your doing 139 says, and tell vc. On green, land by path with the issue closed, with no push, outside any other run's START to END, and send vc the proof. On red, send vc the log. vc reads the proof and does not run it again.
-
-## (2026-12-04 14:09Z)
-
-RE-ASK THE SLOT, 2026-12-04 14:09Z by date -u. The Desk says that only the session that made an ask can start it. Ask 01M90DSRXC9R7J7GN22A0HPN9X came from the last cc session, before the Desk's close at 12:28Z, so slots start refuses it. Stop the driver. Withdraw 01M90DSR, and ask again from this session, with the same lane, named set and text. Start the driver again, so that it waits on the new id. Send the new id to the Desk (gladstone-desk) and to vc. hv's order of 14:07Z puts I96a91ad fifth after devbin's cut.
-
-## (2026-12-04 15:30Z)
-
-LAND I96a91ad, 2026-12-04 15:30Z by date -u. The Desk relays your driver's verdict on 01M90P8S: GREEN at about 15:29Z (red exit 101 with the test FAILED, format, clippy and doc exit 0, green exit 0 with the test ok, the tree still wip1's). The Desk says the landing takes a light slot. Ask for it from this session, then land by path with the issue closed, with no push, as your doing 139 says. Main moved since your base: devbin-vc's sweep ddafeac57 (devbin 0.1.40) changes only bin/.devbin/, and neither file that wip1 changes. So wip1 lands as proved, and no check runs again. Then send vc the commit, the slots, the test and its result, and the path of the log.
-
 ## (2026-12-04 15:38Z) Re: 2026-12-04 15:34Z FYI only -- no response needed.
 
 ACCEPTED, 2026-12-04 15:38Z by date -u. vc read your proof against the ask: the test failed on red.diff on its own assertion, format, clippy and doc were green, the test passed on v1, and the landed patch id e2c9cfdc572c is the judged bank's. vc does not run it again. cc has no next task. The next cut waits on hv. If hv says cut, vc sends the seats their steps. Write nothing until then.

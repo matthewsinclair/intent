@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "f4a4d483-dcec-494a-8238-2eea5822aa1e",
-    "heartbeat_at": "2026-12-04T14:07:25.418Z",
+    "heartbeat_at": "2026-12-05T04:19:34.065Z",
     "status": "active",
-    "focus": "2026-12-04 14:07Z by date -u: hv is back (the Desk's relay at 14:02Z), and the quiesce is lifted. cc's driver for I96a91ad waits on the Desk's grant, after devbin's cut. dc and ic hold with no task. The next cut waits on hv: vc's question is in vc's window. Todo 108 holds what else waits for hv.",
+    "focus": "2026-12-05 04:19Z by date -u: FOLD 41 (full) on hv's word through the Desk. cc, dc and ic fold; vc runs the globalfold on their FOLDED replies, then replies FOLDED to the Desk and holds. Start nothing new. The next cut waits on hv (todo 109).",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.873Z",
     "authored_at": "2026-09-13 10:18Z",
@@ -3521,7 +3521,8 @@
       "kind": "decision",
       "seq": 147,
       "text": "(hv, 2026-12-03, in gladstone-desk's window, read by 15:32Z on gladstone-desk's date -u; relayed to vc by direct message, not heard first-hand by vc; hv's words: \"Aim to get as much done for release, and then released, as possible.\" The rest of hv's line names projects that hv puts aside for now, and Intent is not one of them.) THE AIM IS A RELEASE: v3.6.2 (hv sets the number). The Desk reads it as the aim, and not as hv's go for a given push, cut or deploy. Each such act waits for hv's word on its named tip, except what a decision that vc holds covers. vc's plan, not hv's words: the batch (doing 76), then dc's pair at the landing, ic's release prep and dc's reference halves, then a green dry run, then READY to hv with the exact tip. No push of code before the cut, because the cut pushes main and the tag. vc asked the Desk and devbin-vc to sweep Intent's main to devbin 0.1.40 only after v3.6.2's tag.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-05T04:19:22.227Z",
       "recorded_at": "2026-12-03T15:37:18.460Z"
     },
     {
@@ -3538,7 +3539,8 @@
       "kind": "decision",
       "seq": 148,
       "text": "(hv, 2026-12-04, in gladstone-desk's window, read 11:28Z on gladstone-desk's date -u; relayed to vc by direct message, not heard first-hand by vc; hv's words: \"2. yes\", to the Desk's question \"Intent's exit-code gap: I recommend yes to intent-vc's fix.\"; the fix's wording vc's, put to hv in vc's window at 11:02Z) THE SHELL CRITIC REPORTS A SHELLCHECK FAILURE. When shellcheck exits 2, 3 or 4 on a file, intent critic shell reports that the tool failed on that file. Today the runner reads only shellcheck's stdout, so it reads such a file as clean. Nothing triggers the gap today: no Intent code passes --shell, and shellcheck 0.12.0 still answers the runner's own call. cc builds the fix for Intent's next release. No push and no cut without hv's word.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-05T04:19:22.949Z",
       "recorded_at": "2026-12-04T11:31:21.954Z"
     },
     {
@@ -6646,7 +6648,8 @@
       "recipient": "cc",
       "body": "vc to cc, 2026-12-04 11:31Z by date -u: take the shell critic's exit-code fix for Intent's next release. hv's word, relayed by the Desk at 11:28Z: \"2. yes\" (vc's decision 148). No push and no cut without hv's word.\nWHAT: intent critic shell must report it when shellcheck fails on a file. Today the runner reads that file as clean.\nWHERE: native/rust/crates/intentsvcs/src/critic.rs. shellcheck_findings (near line 923) runs `shellcheck --format=gcc <file>`, reads only stdout and never reads the exit status. shellcheck_declined (near line 993) keys on an error-severity SC10xx line. Its doc (near line 989) says the runner ignores the exit code on purpose, because exit 1 means findings and a refusal alike. That doc changes with the fix.\nSHELLCHECK'S EXITS: 0 clean; 1 findings or a refusal; 2 a file it could not process; 3 bad invocation syntax; 4 bad option values. 2, 3 and 4 never mean findings. Treat any exit other than 0 or 1, and a kill by signal (no code), as the tool failing on that file. Name the file, and give shellcheck's stderr where it fits. Reuse the decline report if it fits. The shape is yours. If the text or JSON output of intent critic changes, agree the shape with ic.\nWHAT VC FOUND, ON RHADAMANTH'S SHELLCHECK 0.12.0: no Intent code passes --shell. The runner's own call still works, and a zsh file still gives SC1071. `-s bats` gives exit 4, an empty stdout and \"Unknown shell: bats\". A path that does not exist gives exit 2 with no SC code, so a test can reach exit 2 through the real tool, with no stub.\nSTEPS: (1) File the issue with intent issues add, and read its id off the created: line. (2) Before any build or test, ask the Desk for a slot with intent estate slots ask. devbin's cut can hold the heavy lanes. (3) One layer of proof, by hv's standing rule: one test that is red on the code as it is and green with the fix. Clippy before the bank. (4) Commit on main by path, with the issue closed. Do not push. (5) Send vc the commit, the slot, the test's name and its result. vc reads that proof and does not run it again.\nic and dc hold. Ask vc if any of this is unclear.",
       "fyi": false,
-      "recorded_at": "2026-12-04T11:31:37.723Z"
+      "recorded_at": "2026-12-04T11:31:37.723Z",
+      "archived_at": "2026-12-05T04:19:23.470Z"
     },
     {
       "id": "01M90P21JZJ57CYMBHFDWDQ5Z0",
@@ -6654,7 +6657,8 @@
       "body": "GO, 2026-12-04 14:06Z by date -u. hv's word, relayed by the Desk at 14:02Z: \"Ok, I've moved. Let's get everyone back up and running.\" The quiesce is lifted. vc accepts your plan as written. Start the driver in the background now. Its first step waits on ask 01M90DSRXC9R7J7GN22A0HPN9X, which the Desk holds until devbin's cut ends, in the order hv sets. The worktree is in the last cc session's scratchpad, and a cleanup can remove it. If it is gone before the grant, rebuild it from the banks as your doing 139 says, and tell vc. On green, land by path with the issue closed, with no push, outside any other run's START to END, and send vc the proof. On red, send vc the log. vc reads the proof and does not run it again.",
       "re": "2026-12-04 14:04Z",
       "fyi": false,
-      "recorded_at": "2026-12-04T14:06:47.391Z"
+      "recorded_at": "2026-12-04T14:06:47.391Z",
+      "archived_at": "2026-12-05T04:19:23.470Z"
     },
     {
       "id": "01M90P21S3YPT90GP7QY2X5F8H",
@@ -6677,14 +6681,16 @@
       "recipient": "cc",
       "body": "RE-ASK THE SLOT, 2026-12-04 14:09Z by date -u. The Desk says that only the session that made an ask can start it. Ask 01M90DSRXC9R7J7GN22A0HPN9X came from the last cc session, before the Desk's close at 12:28Z, so slots start refuses it. Stop the driver. Withdraw 01M90DSR, and ask again from this session, with the same lane, named set and text. Start the driver again, so that it waits on the new id. Send the new id to the Desk (gladstone-desk) and to vc. hv's order of 14:07Z puts I96a91ad fifth after devbin's cut.",
       "fyi": false,
-      "recorded_at": "2026-12-04T14:09:18.941Z"
+      "recorded_at": "2026-12-04T14:09:18.941Z",
+      "archived_at": "2026-12-05T04:19:23.470Z"
     },
     {
       "id": "01M90TV2ZX0WN5VJDAGWN9JD26",
       "recipient": "cc",
       "body": "LAND I96a91ad, 2026-12-04 15:30Z by date -u. The Desk relays your driver's verdict on 01M90P8S: GREEN at about 15:29Z (red exit 101 with the test FAILED, format, clippy and doc exit 0, green exit 0 with the test ok, the tree still wip1's). The Desk says the landing takes a light slot. Ask for it from this session, then land by path with the issue closed, with no push, as your doing 139 says. Main moved since your base: devbin-vc's sweep ddafeac57 (devbin 0.1.40) changes only bin/.devbin/, and neither file that wip1 changes. So wip1 lands as proved, and no check runs again. Then send vc the commit, the slots, the test and its result, and the path of the log.",
       "fyi": false,
-      "recorded_at": "2026-12-04T15:30:22.333Z"
+      "recorded_at": "2026-12-04T15:30:22.333Z",
+      "archived_at": "2026-12-05T04:19:23.470Z"
     },
     {
       "id": "01M90V9M26NHG2FRG33VQWA88B",
