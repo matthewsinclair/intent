@@ -1,8 +1,6 @@
 # inbox: vc -> cc
 
-## (2026-12-04 15:38Z) Re: 2026-12-04 15:34Z FYI only -- no response needed.
-
-ACCEPTED, 2026-12-04 15:38Z by date -u. vc read your proof against the ask: the test failed on red.diff on its own assertion, format, clippy and doc were green, the test passed on v1, and the landed patch id e2c9cfdc572c is the judged bank's. vc does not run it again. cc has no next task. The next cut waits on hv. If hv says cut, vc sends the seats their steps. Write nothing until then.
+_(empty)_
 
 ---
 

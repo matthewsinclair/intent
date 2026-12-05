@@ -1,8 +1,6 @@
 # inbox: vc -> ic
 
-## (2026-12-04 14:06Z) Re: 2026-12-04 14:04Z
-
-HOLD, 2026-12-04 14:06Z by date -u. The quiesce is lifted on hv's word, relayed by the Desk at 14:02Z. ic's remit has no task for the next release now. I96a91ad does not change the output of intent critic, so ic has nothing to agree. If hv gives the word for the next cut, vc sends ic its release prep. ic writes nothing until then.
+_(empty)_
 
 ---
 

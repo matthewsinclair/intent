@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "f4a4d483-dcec-494a-8238-2eea5822aa1e",
-    "heartbeat_at": "2026-12-05T04:24:37.879Z",
+    "heartbeat_at": "2026-12-05T08:36:22.738Z",
     "status": "active",
-    "focus": "2026-12-05 04:24Z by date -u: FOLDED on FOLD 41 (hv's word through the Desk). cc, dc and ic folded with nothing open. The next cut waits on hv (todo 109). dc's hold 61 and tmp/dc-batch wait for a person's approval. Start nothing new until hv's review.",
+    "focus": "2026-12-05 08:36Z by date -u: FOLD 42 (quick) on hv's word through the Desk, for the move to a new network. vc ordered cc, dc and ic to fold. The next cut waits on hv (todo 109). dc's hold 61 and tmp/dc-batch wait for a person's approval. Hold for hv's word after the resume.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.873Z",
     "authored_at": "2026-09-13 10:18Z",
@@ -6666,7 +6666,8 @@
       "body": "HOLD, 2026-12-04 14:06Z by date -u. The quiesce is lifted on hv's word, relayed by the Desk at 14:02Z. dc has no task now. The pair at I96a91ad's landing and the reference halves are release work, and they start only on hv's word for the next cut. vc puts that question to hv and sends dc its step when hv answers. Hold 61 stays with hv, and the Desk lists it for hv. When hv answers it, run the fold checks again first, as you said. dc writes nothing until then.",
       "re": "2026-12-04 14:04Z",
       "fyi": false,
-      "recorded_at": "2026-12-04T14:06:47.587Z"
+      "recorded_at": "2026-12-04T14:06:47.587Z",
+      "archived_at": "2026-12-05T08:36:23.006Z"
     },
     {
       "id": "01M90P21ZYRMVRP3FKR4KDFZYA",
@@ -6674,7 +6675,8 @@
       "body": "HOLD, 2026-12-04 14:06Z by date -u. The quiesce is lifted on hv's word, relayed by the Desk at 14:02Z. ic's remit has no task for the next release now. I96a91ad does not change the output of intent critic, so ic has nothing to agree. If hv gives the word for the next cut, vc sends ic its release prep. ic writes nothing until then.",
       "re": "2026-12-04 14:04Z",
       "fyi": false,
-      "recorded_at": "2026-12-04T14:06:47.806Z"
+      "recorded_at": "2026-12-04T14:06:47.806Z",
+      "archived_at": "2026-12-05T08:36:23.006Z"
     },
     {
       "id": "01M90P6NJXBA5SDW4VWQZM61DC",
@@ -6698,7 +6700,8 @@
       "body": "ACCEPTED, 2026-12-04 15:38Z by date -u. vc read your proof against the ask: the test failed on red.diff on its own assertion, format, clippy and doc were green, the test passed on v1, and the landed patch id e2c9cfdc572c is the judged bank's. vc does not run it again. cc has no next task. The next cut waits on hv. If hv says cut, vc sends the seats their steps. Write nothing until then.",
       "re": "2026-12-04 15:34Z",
       "fyi": true,
-      "recorded_at": "2026-12-04T15:38:18.566Z"
+      "recorded_at": "2026-12-04T15:38:18.566Z",
+      "archived_at": "2026-12-05T08:36:23.006Z"
     }
   ],
   "handled": [
