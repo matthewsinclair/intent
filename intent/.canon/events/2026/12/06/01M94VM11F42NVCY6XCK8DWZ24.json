@@ -1,0 +1,15 @@
+{
+  "id": "01M94VM11F42NVCY6XCK8DWZ24",
+  "ts": "2026-12-06T05:00:57.263Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-06, first-hand in vc's window, read by 2026-12-06 05:00:56Z on vc's date -u; hv's words) \"A, commit them tomorrow after the first build\" and \"It is tommorrow now.\" FOLD 44's 8 board files (cc, dc, ic and vc board.json and wip.md) were left uncommitted, because vc's estate cleanup removed native/rust/target and the pre-commit gate's thread_view_skew_check.sh needs the release binary. Option A: the first build (bin/devbin build all, on a Desk slot) puts the binary back, then each seat commits its own board files. No --no-verify."
+  }
+}
