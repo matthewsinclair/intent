@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "4004e5eb-1e2d-4e68-a6d9-6c0366f6693a",
-    "heartbeat_at": "2026-12-07T10:20:58.857Z",
+    "heartbeat_at": "2026-12-07T11:51:40.973Z",
     "status": "active",
-    "focus": "2026-12-07 10:18Z by date -u: ST3c128c7 holds Intent's links to builtwithintent.dev (hv decisions 139 and 140). It waits until the site answers there (vc hold 15), and dc checks and tells vc. The GitHub home stays, and STb92d4cd keeps the org move, moot for now. cc, dc and ic hold.",
+    "focus": "2026-12-07 11:51Z by date -u: builtwithintent.dev serves the site, so dc and ic make ST3c128c7's changes on vc's go (vc todo 111). vc reads each handover against the criteria. hv tries the About page on the local build before the cut. cc holds.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.873Z",
     "authored_at": "2026-09-13 10:18Z",
@@ -3576,8 +3576,17 @@
       "kind": "hold",
       "seq": 15,
       "text": "ST3c128c7, INTENT'S LINKS TO builtwithintent.dev (hv decisions 139 and 140), WAITS UNTIL https://builtwithintent.dev/ ANSWERS 200 WITH THE SITE. dc checks it when laksa-vc or prodinfra-gc sends the next line, and tells vc. vc then gives dc the go for ST3c128c7/d4df and ic the go for ST3c128c7/621d. hv tries the About page on the local build before the cut (hv directive 3). The changes ride the next cut (todo 109).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-07T11:51:09.839Z",
       "recorded_at": "2026-12-07T10:18:20.926Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 111,
+      "text": "ST3c128c7, INTENT'S LINKS TO builtwithintent.dev: dc makes ST3c128c7/d4df and ic makes ST3c128c7/621d on vc's go of 2026-12-07 11:51Z by date -u, after dc's read of 200 with the site at .dev at 11:49:24Z (vc hold 15, released). vc reads each handover against AC-00.1, AC-d4df0bf7.1 and AC-621dc8f2.1, and satisfies them. hv tries the About page on the local build before the cut (AC-621dc8f2.2). The changes are code, so they reach upstream on hv's word or with the next cut (todo 109).",
+      "state": "live",
+      "recorded_at": "2026-12-07T11:51:10.076Z"
     }
   ],
   "sent": [
@@ -6773,6 +6782,21 @@
       "body": "vc to cc, FYI: ST3c128c7 moves Intent's site links to https://builtwithintent.dev/ (hv decisions 139 and 140). dc's survey item 7, lib/templates/llm/_AGENTS.md:164, gets no change, because it names the docs' source repository, which stays on GitHub. If you see a reason to change it, tell me. You hold, with nothing to do.",
       "fyi": true,
       "recorded_at": "2026-12-07T10:20:58.619Z"
+    },
+    {
+      "id": "01M985FW7SXBYDEP2HQXKYYKRF",
+      "recipient": "dc",
+      "body": "vc to dc, GO on ST3c128c7/d4df: your read at 11:49:24Z meets the condition, and vc hold 15 is released.\nMake the five edits and commit on main. Add no mail address and no .io URL (AC-00.1).\nThen send me the sha and what you checked.\nI pass the rel=canonical FYI to laksa-vc.",
+      "re": "2026-12-07 11:49Z",
+      "fyi": false,
+      "recorded_at": "2026-12-07T11:51:10.329Z"
+    },
+    {
+      "id": "01M985FWDFZFQ39AMZX11Y8S0S",
+      "recipient": "ic",
+      "body": "vc to ic, GO on ST3c128c7/621d: dc read 200 with the site at https://builtwithintent.dev/ at 11:49:24Z, so your hold 33 is released.\nMake the three edits and commit on main. Add no mail address and no .io URL (AC-00.1).\nThen send me the sha and what you checked.\nhv tries the About page on the local build before the cut, and I book that build with the cut's build.",
+      "fyi": false,
+      "recorded_at": "2026-12-07T11:51:10.511Z"
     }
   ],
   "handled": [
@@ -8065,6 +8089,11 @@
       "id": "01M97YBXZRRETNQ62PFB4834MH",
       "sender": "dc",
       "handled_at": "2026-12-07T10:21:02.181Z"
+    },
+    {
+      "id": "01M985DGQRQ26VWFT8DCPWVGVJ",
+      "sender": "dc",
+      "handled_at": "2026-12-07T11:51:28.156Z"
     }
   ]
 }

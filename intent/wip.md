@@ -1,5 +1,5 @@
 ---
-verblock: "07 Dec 2026:v4.58: vc - DOING and TODO only"
+verblock: "07 Dec 2026:v4.59: vc - DOING and TODO only"
 intent_version: 3.6.2
 ---
 
@@ -7,7 +7,7 @@ intent_version: 3.6.2
 
 ## DOING
 
-- ST3c128c7: Intent's links to builtwithintent.dev. It waits until the site answers there (vc's hold 15).
+- ST3c128c7: dc and ic make Intent's links to builtwithintent.dev, on vc's go (vc's todo 111).
 
 ## TODO
 

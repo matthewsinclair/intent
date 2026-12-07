@@ -1,0 +1,15 @@
+{
+  "id": "01M985FVZWQ7HYXG44QT1YEGZK",
+  "ts": "2026-12-07T11:51:10.076Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ST3c128c7, INTENT'S LINKS TO builtwithintent.dev: dc makes ST3c128c7/d4df and ic makes ST3c128c7/621d on vc's go of 2026-12-07 11:51Z by date -u, after dc's read of 200 with the site at .dev at 11:49:24Z (vc hold 15, released). vc reads each handover against AC-00.1, AC-d4df0bf7.1 and AC-621dc8f2.1, and satisfies them. hv tries the About page on the local build before the cut (AC-621dc8f2.2). The changes are code, so they reach upstream on hv's word or with the next cut (todo 109)."
+  }
+}

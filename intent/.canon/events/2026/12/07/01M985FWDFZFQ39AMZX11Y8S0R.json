@@ -1,0 +1,17 @@
+{
+  "id": "01M985FWDFZFQ39AMZX11Y8S0R",
+  "ts": "2026-12-07T11:51:10.511Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic, GO on ST3c128c7/621d: dc read 200 with the site at https://builtwithintent.dev/ at 11:49:24Z, so your hold 33 is released.\nMake the three edits and commit on main. Add no mail address and no .io URL (AC-00.1).\nThen send me the sha and what you checked.\nhv tries the About page on the local build before the cut, and I book that build with the cut's build.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

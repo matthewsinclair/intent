@@ -1,0 +1,17 @@
+{
+  "id": "01M985FW7SXBYDEP2HQXKYYKRE",
+  "ts": "2026-12-07T11:51:10.329Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, GO on ST3c128c7/d4df: your read at 11:49:24Z meets the condition, and vc hold 15 is released.\nMake the five edits and commit on main. Add no mail address and no .io URL (AC-00.1).\nThen send me the sha and what you checked.\nI pass the rel=canonical FYI to laksa-vc.",
+    "fyi": false,
+    "re": "2026-12-07 11:49Z",
+    "recipient": "dc"
+  }
+}
