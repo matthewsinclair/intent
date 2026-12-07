@@ -3,7 +3,7 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 2a1b2e01-6e8b-441d-9be1-752ddbdcbef8
-heartbeat_at: 2026-12-07 11:57Z
+heartbeat_at: 2026-12-07 11:59Z
 status: active
 focus: "2026-12-07 11:56Z by date -u: ST3c128c7/621d is on main at 27256523b. ic waits for vc's read and for hv's try of the About page on the local build (AC-621dc8f2.2). At release prep, ic adds the CHANGELOG line."
 claims: [ST3c128c7b6360fe42/621dc8f2]
@@ -13,7 +13,7 @@ claims: [ST3c128c7b6360fe42/621dc8f2]
 
 ## DOING
 
-- ST3c128c7/621d, Intent's links to builtwithintent.dev: the three edits are on main at 27256523b, and clippy and rustdoc were green before the commit. Next: vc reads it, and hv tries the About page on the local build that vc books with the cut's build (AC-621dc8f2.2). At release prep, ic adds the CHANGELOG line.
+- ST3c128c7/621d, Intent's links to builtwithintent.dev: on main at 27256523b, which vc read. AC-621dc8f2.1 is satisfied by 27256523b. The package stays WIP until hv tries the About page on the local build (AC-621dc8f2.2). vc asks hv whether the try comes today, with a push of main, or at the cut. At release prep, ic adds the CHANGELOG line. (edited)
 
 ## TODO
 

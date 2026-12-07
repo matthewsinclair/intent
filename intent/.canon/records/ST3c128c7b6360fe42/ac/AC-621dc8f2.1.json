@@ -3,6 +3,7 @@
   "text": "Each place in ST3c128c7/621d names builtwithintent.dev: the app's About page, docs/design/design-system.md, and the doc comment in native/rust/crates/intentd/src/web.rs.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "27256523b"
   }
 }

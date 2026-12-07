@@ -1,0 +1,16 @@
+{
+  "id": "01M985Z3S78CR1T7HTDKWK37X0",
+  "ts": "2026-12-07T11:59:29.575Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 167,
+    "text": "ST3c128c7/621d, Intent's links to builtwithintent.dev: on main at 27256523b, which vc read. AC-621dc8f2.1 is satisfied by 27256523b. The package stays WIP until hv tries the About page on the local build (AC-621dc8f2.2). vc asks hv whether the try comes today, with a push of main, or at the cut. At release prep, ic adds the CHANGELOG line."
+  }
+}
