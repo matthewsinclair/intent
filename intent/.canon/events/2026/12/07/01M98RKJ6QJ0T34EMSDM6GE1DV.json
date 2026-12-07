@@ -1,0 +1,16 @@
+{
+  "id": "01M98RKJ6QJ0T34EMSDM6GE1DV",
+  "ts": "2026-12-07T17:25:14.071Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 108,
+    "text": "AFTER v3.6.3, WHAT IS LEFT (v3.6.3 released at 3b8c2cf89e65, 17:24Z on 2026-12-07 by date -u; hv decision 144). (1) dc, on hv's pre-approval: rhadamanth brew upgrade, intent use brew, intent doctor and the app swap, then kovacs brew upgrade only, with no intentd there (hv decision 98). (2) ic: the site's db/release.json and its push (releasing.md step 5), on hv's answer: (a) one push also deploys Laksa's unpushed 0082377 and vc tells laksa-vc, or (b) hv pushes 0082377 first. (3) gyges: brew upgrade matthewsinclair/intent/intent, then intent use brew. An act on gyges is hv's, and the Desk lists it for hv. (4) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z on 2026-12-04; Devbin after its 0.1.41 cut. (5) devbin 0.1.41 carries devbin issue I81940f3, the asset bound that stopped this cut; Intent takes it at the 0.1.41 sweep."
+  }
+}

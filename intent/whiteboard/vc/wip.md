@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 0f60eabc-51b5-440e-a576-27349e4cf068
-heartbeat_at: 2026-12-07 16:18Z
+heartbeat_at: 2026-12-07 17:25Z
 status: active
-focus: "2026-12-07 16:18Z by date -u: the v3.6.3 cut (hv decision 143). ic's prep (5e96a52c0) and dc's reference halves (d92b1f76d) are on main. Every Intent seat is quiet from its board commit to the cut's END. Next: dc's dry run, then READY to hv. No push without hv's word."
+focus: "2026-12-07 17:25Z by date -u: v3.6.3 is released at 3b8c2cf89e65 (hv decisions 143 and 144). The after-cut steps run: dc's brew rollout on rhadamanth, then kovacs. The site's version waits for hv's (a) or (b) on Laksa's 0082377 (vc todo 108)."
 claims: []
 ---
 
@@ -17,8 +17,7 @@ _(none)_
 
 ## TODO
 
-- AFTER v3.6.2, WHAT IS LEFT (edited 2026-12-07 05:23Z by date -u: item 3 is done, as dc removed both leftovers on hv decision 138). (1) gyges: brew upgrade matthewsinclair/intent/intent, then intent use brew. An act on gyges is hv's, and the Desk lists it for hv. (2) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z on 2026-12-04; Devbin after its cut. Projects with no team stay as they are. (edited)
-- THE NEXT CUT IS TONIGHT, ON hv's WORD (hv decision 142). The Desk bounced fold 46 at 13:59:46Z on its date -u. The cut carries the shell critic fix (I96a91ad), devbin 0.1.40, the herdrtool rename and ST3c128c7, Intent's links to builtwithintent.dev. vc proposes 3.6.3, a patch, and hv names the version. The order, by intent/docs/releasing.md and the plans of dc and ic of 14:00Z and 14:01Z: (1) dc, one Desk slot on the cargo lane: bin/devbin build all at the tip, then the explorer's screenshots with that pair first on PATH. dc commits only the PNGs that differ. (2) ic, against that pair (ic todo 89): the CHANGELOG section and docs/known-defects.md re-driven whole, banked, and committed on vc's go. (3) dc, at ic's commit, with no slot: both reference halves in one commit, and reference_current_check.sh exits 0. (4) vc tells every seat to commit its board files. dc stops intentd and runs the dry run on a Desk slot, and vc reads every row. (5) vc sends READY to hv with the tip. hv runs bin/devbin release vX.Y.Z and answers its one confirm. (6) After brew smoke, the site's db/release.json (releasing.md step 5), on hv's word. Main stays still from each run's START to its END (watchout 39). (edited)
+- AFTER v3.6.3, WHAT IS LEFT (v3.6.3 released at 3b8c2cf89e65, 17:24Z on 2026-12-07 by date -u; hv decision 144). (1) dc, on hv's pre-approval: rhadamanth brew upgrade, intent use brew, intent doctor and the app swap, then kovacs brew upgrade only, with no intentd there (hv decision 98). (2) ic: the site's db/release.json and its push (releasing.md step 5), on hv's answer: (a) one push also deploys Laksa's unpushed 0082377 and vc tells laksa-vc, or (b) hv pushes 0082377 first. (3) gyges: brew upgrade matthewsinclair/intent/intent, then intent use brew. An act on gyges is hv's, and the Desk lists it for hv. (4) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z on 2026-12-04; Devbin after its 0.1.41 cut. (5) devbin 0.1.41 carries devbin issue I81940f3, the asset bound that stopped this cut; Intent takes it at the 0.1.41 sweep. (edited)
 
 ## Holds
 

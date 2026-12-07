@@ -1,0 +1,15 @@
+{
+  "id": "01M98RKADVPGHYS3TP3BS4J5QE",
+  "ts": "2026-12-07T17:25:06.107Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-07, first-hand in vc's question dialog in vc's window, read by 16:26Z on vc's date -u; the options' wording vc's, the choices hv's) CUT v3.6.3 NOW, AND THE AFTER-CUT STEPS ARE PRE-APPROVED. hv chose \"Cut now (Recommended)\": \"vc tells the Desk, and the Desk grants Intent's heavy slot. vc then tells you in this window to run bin/devbin release v3.6.3 in your own terminal in ~/Devel/prj/Intent, and you type its one confirm. Size L with its legs. vc follows each leg and releases the slot at the end.\" The other option was \"Later tonight\". hv chose \"Yes, pre-approve (Recommended)\": \"dc upgrades brew Intent on rhadamanth and kovacs (3.6.2 on both now), runs intent use brew, intent doctor and the app swap. ic writes the site's db/release.json, pushes it and checks that builtwithintent.dev shows 3.6.3. vc tells zeop-sc the tag and its sha (hv decision 132). gyges stays your own act.\" The other option was \"Ask me at each step\". Executed: the cut stopped at its object step at 16:57:46Z, after the tag and the push, because gh run download of the Linux assets passed devbin's 120 s call bound (devbin issue I81940f3, for 0.1.41). hv resumed it with DEVBIN_RELEASE_CALL_SECONDS=600, and it sealed green at 17:24:14Z: v3.6.3 at 3b8c2cf89e65, 5 assets, the tap published, brew smoke passed. vc told zeop-sc at 17:24Z. Not executed: the site step's premise proved false, because its push would also deploy Laksa's unpushed commit 0082377 (Laksa hv decision 158), so vc put it to hv again as (a) or (b), and it waits for hv."
+  }
+}
