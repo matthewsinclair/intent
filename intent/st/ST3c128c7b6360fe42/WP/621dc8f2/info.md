@@ -2,7 +2,7 @@
 wp_id: WP-621d
 title: ic: the app's About page, the design-system doc and the intentd web.rs comment
 scope: S
-status: Not Started
+status: WIP
 ---
 
 # WP-621d: ic: the app's About page, the design-system doc and the intentd web.rs comment

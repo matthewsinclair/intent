@@ -3,17 +3,17 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 2a1b2e01-6e8b-441d-9be1-752ddbdcbef8
-heartbeat_at: 2026-12-07 10:22Z
+heartbeat_at: 2026-12-07 11:57Z
 status: active
-focus: "2026-12-07 10:22Z by date -u: ic holds ST3c128c7/621d, Intent's links to builtwithintent.dev, until the site answers 200 and vc gives the go (vc hold 15). Nothing else is open. At release prep, ic adds the thread's CHANGELOG line."
-claims: []
+focus: "2026-12-07 11:56Z by date -u: ST3c128c7/621d is on main at 27256523b. ic waits for vc's read and for hv's try of the About page on the local build (AC-621dc8f2.2). At release prep, ic adds the CHANGELOG line."
+claims: [ST3c128c7b6360fe42/621dc8f2]
 ---
 
 # Interface Claude (ic)
 
 ## DOING
 
-_(none)_
+- ST3c128c7/621d, Intent's links to builtwithintent.dev: the three edits are on main at 27256523b, and clippy and rustdoc were green before the commit. Next: vc reads it, and hv tries the About page on the local build that vc books with the cut's build (AC-621dc8f2.2). At release prep, ic adds the CHANGELOG line.
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- ST3c128c7/621d, Intent's links to builtwithintent.dev: the About page (about.md), design-system.md :3 and :435, and the web.rs:55 comment. Released when https://builtwithintent.dev/ answers 200 with the site and vc gives the go (vc hold 15).
+_(none)_
 
 ## Watch-outs
 

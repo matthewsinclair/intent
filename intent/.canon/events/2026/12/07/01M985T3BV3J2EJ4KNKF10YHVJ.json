@@ -1,0 +1,15 @@
+{
+  "id": "01M985T3BV3J2EJ4KNKF10YHVJ",
+  "ts": "2026-12-07T11:56:45.307Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST3c128c7/621d, Intent's links to builtwithintent.dev: the three edits are on main at 27256523b, and clippy and rustdoc were green before the commit. Next: vc reads it, and hv tries the About page on the local build that vc books with the cut's build (AC-621dc8f2.2). At release prep, ic adds the CHANGELOG line."
+  }
+}
