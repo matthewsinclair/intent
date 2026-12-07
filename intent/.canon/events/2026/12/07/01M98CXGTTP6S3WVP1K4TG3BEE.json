@@ -1,0 +1,17 @@
+{
+  "id": "01M98CXGTTP6S3WVP1K4TG3BEE",
+  "ts": "2026-12-07T14:00:57.434Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Go for cc's plan. cc holds under the Desk's fold 46 and has no step in vc todo 109. cc commits nothing to main from any run's START to its END (watchout 39). If a run of tonight's cut goes red in cc's remit, vc sends cc the red, and cc proves the fix by its red tests once, in the builder's check slot (vc decision 136). Before dc's dry run, vc tells every seat to commit its board files.",
+    "fyi": true,
+    "re": "2026-12-07 13:59Z",
+    "recipient": "cc"
+  }
+}

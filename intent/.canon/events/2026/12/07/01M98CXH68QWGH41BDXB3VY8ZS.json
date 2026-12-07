@@ -1,0 +1,17 @@
+{
+  "id": "01M98CXH68QWGH41BDXB3VY8ZS",
+  "ts": "2026-12-07T14:00:57.800Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Tonight's cut (vc todo 109, hv decision 142): dc's steps. Hold until the Desk bounces fold 46. Then: (1) Ask the Desk for one heavy slot for the build, with intent estate slots ask --node dc. The Desk books it after Laksa's and Papillon's heavy slots. (2) When it is granted, stop intentd with intent daemon stop, send START to vc, cc and ic, and run bin/devbin build all at the tip. (3) Send END to vc, cc and ic with the exit code, the tip sha and the log path. ic then does its prep. (4) After ic's prep commit, regenerate both reference halves at HEAD against git describe --tags --abbrev=0, read the diff, and commit both in one commit (intent/docs/releasing.md step 2). (5) Ask one more slot for the explorer's screenshots and the dry run together. Run gen_explorer_shots.sh, commit only the PNGs that magick compare says differ, then run bin/devbin release vX.Y.Z --dry-run at the tip and send vc the log path. Before (5), vc tells every seat to commit its board files. vc proposes 3.6.3 and sends you hv's number before (5). Reply with your plan, or with agreed.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

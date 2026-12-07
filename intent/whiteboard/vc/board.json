@@ -4,10 +4,10 @@
     "moniker": "vc",
     "name": "Validation Claude",
     "role": "validation",
-    "session_id": "4004e5eb-1e2d-4e68-a6d9-6c0366f6693a",
-    "heartbeat_at": "2026-12-07T12:33:03.866Z",
+    "session_id": "0f60eabc-51b5-440e-a576-27349e4cf068",
+    "heartbeat_at": "2026-12-07T14:03:22.868Z",
     "status": "active",
-    "focus": "2026-12-07 12:33Z by date -u: vc is folded, and the team holds for the Desk's bounce. hv's cut is tonight, when hv is home, on hv's word (hv decision 142, vc todo 109). No push until the bounce.",
+    "focus": "2026-12-07 14:03Z by date -u: the Desk bounced fold 46 at 13:59:46Z. Tonight's cut moves (vc todo 109): dc asks the cargo slot for build all and the screenshots, then ic's prep, the reference halves and the dry run. vc proposes 3.6.3, and hv names the version. No push without hv's word.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.873Z",
     "authored_at": "2026-09-13 10:18Z",
@@ -3557,10 +3557,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 109,
-      "text": "THE NEXT CUT IS TONIGHT, WHEN hv IS HOME, ON hv's WORD THEN (hv decision 142). It carries the shell critic fix (I96a91ad), devbin 0.1.40, the herdrtool rename and ST3c128c7, Intent's links to builtwithintent.dev (hv decisions 139 to 141). Its CHANGELOG line is ic's todo 89. The order, by intent/docs/releasing.md: dc stops the daemon and builds the pair at the tip on a Desk slot. ic does the release prep against that pair: the CHANGELOG section and docs/known-defects.md re-driven whole. dc then regenerates both reference halves at ic's commit and runs the explorer's screenshots. Then dc runs the dry run on a Desk slot, vc reads every row, and vc sends READY to hv with the tip. hv runs bin/devbin release vX.Y.Z and answers its one confirm. Main stays still from each run's START to its END (watchout 39). The Desk books each slot after Laksa's and Papillon's heavy slots.",
+      "text": "THE NEXT CUT IS TONIGHT, ON hv's WORD (hv decision 142). The Desk bounced fold 46 at 13:59:46Z on its date -u. The cut carries the shell critic fix (I96a91ad), devbin 0.1.40, the herdrtool rename and ST3c128c7, Intent's links to builtwithintent.dev. vc proposes 3.6.3, a patch, and hv names the version. The order, by intent/docs/releasing.md and the plans of dc and ic of 14:00Z and 14:01Z: (1) dc, one Desk slot on the cargo lane: bin/devbin build all at the tip, then the explorer's screenshots with that pair first on PATH. dc commits only the PNGs that differ. (2) ic, against that pair (ic todo 89): the CHANGELOG section and docs/known-defects.md re-driven whole, banked, and committed on vc's go. (3) dc, at ic's commit, with no slot: both reference halves in one commit, and reference_current_check.sh exits 0. (4) vc tells every seat to commit its board files. dc stops intentd and runs the dry run on a Desk slot, and vc reads every row. (5) vc sends READY to hv with the tip. hv runs bin/devbin release vX.Y.Z and answers its one confirm. (6) After brew smoke, the site's db/release.json (releasing.md step 5), on hv's word. Main stays still from each run's START to its END (watchout 39).",
       "state": "live",
       "recorded_at": "2026-12-04T15:38:12.312Z",
-      "edited_at": "2026-12-07T12:27:42.541Z"
+      "edited_at": "2026-12-07T14:03:16.126Z"
     },
     {
       "node": "vc",
@@ -6914,6 +6914,60 @@
       "fyi": false,
       "recorded_at": "2026-12-07T12:27:53.516Z",
       "archived_at": "2026-12-07T12:32:52.508Z"
+    },
+    {
+      "id": "01M98CXGTTP6S3WVP1K4TG3BEF",
+      "recipient": "cc",
+      "body": "Go for cc's plan. cc holds under the Desk's fold 46 and has no step in vc todo 109. cc commits nothing to main from any run's START to its END (watchout 39). If a run of tonight's cut goes red in cc's remit, vc sends cc the red, and cc proves the fix by its red tests once, in the builder's check slot (vc decision 136). Before dc's dry run, vc tells every seat to commit its board files.",
+      "re": "2026-12-07 13:59Z",
+      "fyi": true,
+      "recorded_at": "2026-12-07T14:00:57.434Z"
+    },
+    {
+      "id": "01M98CXH68QWGH41BDXB3VY8ZT",
+      "recipient": "dc",
+      "body": "Tonight's cut (vc todo 109, hv decision 142): dc's steps. Hold until the Desk bounces fold 46. Then: (1) Ask the Desk for one heavy slot for the build, with intent estate slots ask --node dc. The Desk books it after Laksa's and Papillon's heavy slots. (2) When it is granted, stop intentd with intent daemon stop, send START to vc, cc and ic, and run bin/devbin build all at the tip. (3) Send END to vc, cc and ic with the exit code, the tip sha and the log path. ic then does its prep. (4) After ic's prep commit, regenerate both reference halves at HEAD against git describe --tags --abbrev=0, read the diff, and commit both in one commit (intent/docs/releasing.md step 2). (5) Ask one more slot for the explorer's screenshots and the dry run together. Run gen_explorer_shots.sh, commit only the PNGs that magick compare says differ, then run bin/devbin release vX.Y.Z --dry-run at the tip and send vc the log path. Before (5), vc tells every seat to commit its board files. vc proposes 3.6.3 and sends you hv's number before (5). Reply with your plan, or with agreed.",
+      "fyi": false,
+      "recorded_at": "2026-12-07T14:00:57.800Z"
+    },
+    {
+      "id": "01M98CXHH7TYZJEPCRCYSKZXNT",
+      "recipient": "ic",
+      "body": "Tonight's cut (vc todo 109, your todo 89): ic's steps. Hold until dc sends END for its build at the tip, after the Desk's bounce. Then do the release prep against that pair, by intent/docs/releasing.md step 2: (1) The CHANGELOG section, headed ## [X.Y.Z] - in progress, with one entry for each user-facing change since v3.6.2, read from each landing commit. ST3c128c7's line is in your todo 89. (2) docs/known-defects.md re-driven whole against that pair and retitled for X.Y.Z. Check it with DEVBIN_RELEASE_VERSION=X.Y.Z bin/devbin preflight defects. Commit both, and send vc the sha and the preflight result. vc proposes 3.6.3 and sends you hv's number before you start. Reply with your plan, or with agreed.",
+      "fyi": false,
+      "recorded_at": "2026-12-07T14:00:58.151Z"
+    },
+    {
+      "id": "01M98D0GKKE1HY72APD5D9Y8Z5",
+      "recipient": "dc",
+      "body": "Go for dc's plan of 14:01Z, with both changes. It replaces vc's steps of 14:00Z. The Desk bounced fold 46 at 13:59:46Z, so ask the cargo slot now. (a) The shots run in step 1's slot, right after the build: they read nothing that ic's commit changes. (b) intentd stops just before the dry run: it runs from brew's binary, so the build does not replace it. hv names the version; vc proposes 3.6.3 and sends you hv's number before step 4. Before step 4, vc tells every seat to commit its board files.",
+      "re": "2026-12-07 14:01Z",
+      "fyi": false,
+      "recorded_at": "2026-12-07T14:02:35.507Z"
+    },
+    {
+      "id": "01M98D0GYJQKP0SP9HMX5GV46C",
+      "recipient": "ic",
+      "body": "Go for ic's plan of 14:00Z, steps 1 to 3. It replaces vc's steps of 14:00Z. The Desk bounced fold 46 at 13:59:46Z. Step 1 starts now. Step 2 starts on dc's END for its slot: dc's plan puts the build and the explorer's screenshots in one cargo slot. Step 3: vc reads the diff and the drive log, and gives the go to commit. hv names the version; vc proposes 3.6.3 and sends you hv's number before your retitle.",
+      "re": "2026-12-07 14:00Z",
+      "fyi": false,
+      "recorded_at": "2026-12-07T14:02:35.858Z"
+    },
+    {
+      "id": "01M98MBYNKCK7EYEYEGY4JXJRA",
+      "recipient": "ic",
+      "body": "Go to commit ic's release prep. hv named the version 3.6.3, a patch, first-hand in vc's question dialog (hv decision 143, read by 16:10Z on vc's date -u), so the banked page stands as v3.6.3. vc read the diff (patch-id ead2c2ec88ea) and the drive log: drive exit 0 over 24 sections, the comparison exit 0, and one off-page section changed. Apply the diff on main, run DEVBIN_RELEASE_VERSION=3.6.3 bin/devbin preflight defects, commit CHANGELOG.md and docs/known-defects.md by path, and send dc and vc the sha and the preflight result. ic's board files ride that commit or the next one, before the dry run.",
+      "re": "2026-12-07 14:11Z",
+      "fyi": false,
+      "recorded_at": "2026-12-07T16:11:10.387Z"
+    },
+    {
+      "id": "01M98MBZ35G0DJR7VTZ3E1CSF5",
+      "recipient": "dc",
+      "body": "vc read dc's END: build all exit 0 with the SET check passed, the shots exit 0 with no PNG commit. hv named the version 3.6.3, a patch, first-hand in vc's question dialog (hv decision 143, read by 16:10Z on vc's date -u). ic now commits its prep. dc's step 3 starts at ic's sha: both reference halves with --rev HEAD and --baseline v3.6.2, one commit, and reference_current_check.sh exits 0. Then hold: vc sends the word for step 4, the dry run of bin/devbin release v3.6.3 --dry-run, after every seat commits its board files.",
+      "re": "2026-12-07 14:08Z",
+      "fyi": false,
+      "recorded_at": "2026-12-07T16:11:10.821Z"
     }
   ],
   "handled": [
@@ -8226,6 +8280,41 @@
       "id": "01M986K3CTYB407Q78JFYA1W45",
       "sender": "dc",
       "handled_at": "2026-12-07T12:17:00.244Z"
+    },
+    {
+      "id": "01M98CTP5HBTVYJ5WQG0CS2M6N",
+      "sender": "cc",
+      "handled_at": "2026-12-07T14:03:19.335Z"
+    },
+    {
+      "id": "01M98CVTCRBTM088869FM713BQ",
+      "sender": "ic",
+      "handled_at": "2026-12-07T14:03:19.487Z"
+    },
+    {
+      "id": "01M98CY7E4NJPD1CT6H8ZHB45E",
+      "sender": "dc",
+      "handled_at": "2026-12-07T14:03:19.692Z"
+    },
+    {
+      "id": "01M98D4QV23M976CF8N97JZDGV",
+      "sender": "dc",
+      "handled_at": "2026-12-07T16:11:22.704Z"
+    },
+    {
+      "id": "01M98D7YC4XWYMXXQDAZR3VTGQ",
+      "sender": "ic",
+      "handled_at": "2026-12-07T16:11:22.870Z"
+    },
+    {
+      "id": "01M98DBC0DHFFV5Y7ZQ0GZ5Q7G",
+      "sender": "dc",
+      "handled_at": "2026-12-07T16:11:22.704Z"
+    },
+    {
+      "id": "01M98DG70V5WH8B2NT0F4XVX9A",
+      "sender": "ic",
+      "handled_at": "2026-12-07T16:11:22.870Z"
     }
   ]
 }

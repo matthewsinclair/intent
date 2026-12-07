@@ -1,0 +1,17 @@
+{
+  "id": "01M98D0GYJQKP0SP9HMX5GV46B",
+  "ts": "2026-12-07T14:02:35.858Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Go for ic's plan of 14:00Z, steps 1 to 3. It replaces vc's steps of 14:00Z. The Desk bounced fold 46 at 13:59:46Z. Step 1 starts now. Step 2 starts on dc's END for its slot: dc's plan puts the build and the explorer's screenshots in one cargo slot. Step 3: vc reads the diff and the drive log, and gives the go to commit. hv names the version; vc proposes 3.6.3 and sends you hv's number before your retitle.",
+    "fyi": false,
+    "re": "2026-12-07 14:00Z",
+    "recipient": "ic"
+  }
+}

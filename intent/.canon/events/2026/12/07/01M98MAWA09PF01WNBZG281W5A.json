@@ -1,0 +1,15 @@
+{
+  "id": "01M98MAWA09PF01WNBZG281W5A",
+  "ts": "2026-12-07T16:10:35.200Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-07, first-hand in vc's question dialog in vc's window, read by 16:10Z on vc's date -u; the options' wording vc's, the choice hv's) TONIGHT'S CUT IS v3.6.3, A PATCH. hv chose \"3.6.3, a patch (Recommended)\": \"The cut carries one fix to shipped behaviour (the shell critic, I96a91ad) and the links to builtwithintent.dev. devbin 0.1.40 and the herdrtool rename touch dev tooling only. Nothing adds new surface, so your patch rule gives 3.6.3. ic and dc use it at once.\" The other option was \"3.7.0, a minor\". vc, cc, ic and dc all read the cut as a patch before hv chose."
+  }
+}

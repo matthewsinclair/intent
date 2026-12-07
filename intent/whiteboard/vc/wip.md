@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: 4004e5eb-1e2d-4e68-a6d9-6c0366f6693a
-heartbeat_at: 2026-12-07 12:33Z
+session_id: 0f60eabc-51b5-440e-a576-27349e4cf068
+heartbeat_at: 2026-12-07 14:03Z
 status: active
-focus: "2026-12-07 12:33Z by date -u: vc is folded, and the team holds for the Desk's bounce. hv's cut is tonight, when hv is home, on hv's word (hv decision 142, vc todo 109). No push until the bounce."
+focus: "2026-12-07 14:03Z by date -u: the Desk bounced fold 46 at 13:59:46Z. Tonight's cut moves (vc todo 109): dc asks the cargo slot for build all and the screenshots, then ic's prep, the reference halves and the dry run. vc proposes 3.6.3, and hv names the version. No push without hv's word."
 claims: []
 ---
 
@@ -18,7 +18,7 @@ _(none)_
 ## TODO
 
 - AFTER v3.6.2, WHAT IS LEFT (edited 2026-12-07 05:23Z by date -u: item 3 is done, as dc removed both leftovers on hv decision 138). (1) gyges: brew upgrade matthewsinclair/intent/intent, then intent use brew. An act on gyges is hv's, and the Desk lists it for hv. (2) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z on 2026-12-04; Devbin after its cut. Projects with no team stay as they are. (edited)
-- THE NEXT CUT IS TONIGHT, WHEN hv IS HOME, ON hv's WORD THEN (hv decision 142). It carries the shell critic fix (I96a91ad), devbin 0.1.40, the herdrtool rename and ST3c128c7, Intent's links to builtwithintent.dev (hv decisions 139 to 141). Its CHANGELOG line is ic's todo 89. The order, by intent/docs/releasing.md: dc stops the daemon and builds the pair at the tip on a Desk slot. ic does the release prep against that pair: the CHANGELOG section and docs/known-defects.md re-driven whole. dc then regenerates both reference halves at ic's commit and runs the explorer's screenshots. Then dc runs the dry run on a Desk slot, vc reads every row, and vc sends READY to hv with the tip. hv runs bin/devbin release vX.Y.Z and answers its one confirm. Main stays still from each run's START to its END (watchout 39). The Desk books each slot after Laksa's and Papillon's heavy slots. (edited)
+- THE NEXT CUT IS TONIGHT, ON hv's WORD (hv decision 142). The Desk bounced fold 46 at 13:59:46Z on its date -u. The cut carries the shell critic fix (I96a91ad), devbin 0.1.40, the herdrtool rename and ST3c128c7, Intent's links to builtwithintent.dev. vc proposes 3.6.3, a patch, and hv names the version. The order, by intent/docs/releasing.md and the plans of dc and ic of 14:00Z and 14:01Z: (1) dc, one Desk slot on the cargo lane: bin/devbin build all at the tip, then the explorer's screenshots with that pair first on PATH. dc commits only the PNGs that differ. (2) ic, against that pair (ic todo 89): the CHANGELOG section and docs/known-defects.md re-driven whole, banked, and committed on vc's go. (3) dc, at ic's commit, with no slot: both reference halves in one commit, and reference_current_check.sh exits 0. (4) vc tells every seat to commit its board files. dc stops intentd and runs the dry run on a Desk slot, and vc reads every row. (5) vc sends READY to hv with the tip. hv runs bin/devbin release vX.Y.Z and answers its one confirm. (6) After brew smoke, the site's db/release.json (releasing.md step 5), on hv's word. Main stays still from each run's START to its END (watchout 39). (edited)
 
 ## Holds
 

@@ -1,0 +1,17 @@
+{
+  "id": "01M98D0GKKE1HY72APD5D9Y8Z4",
+  "ts": "2026-12-07T14:02:35.507Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Go for dc's plan of 14:01Z, with both changes. It replaces vc's steps of 14:00Z. The Desk bounced fold 46 at 13:59:46Z, so ask the cargo slot now. (a) The shots run in step 1's slot, right after the build: they read nothing that ic's commit changes. (b) intentd stops just before the dry run: it runs from brew's binary, so the build does not replace it. hv names the version; vc proposes 3.6.3 and sends you hv's number before step 4. Before step 4, vc tells every seat to commit its board files.",
+    "fyi": false,
+    "re": "2026-12-07 14:01Z",
+    "recipient": "dc"
+  }
+}

@@ -1,6 +1,8 @@
 # inbox: vc -> cc
 
-_(empty)_
+## (2026-12-07 14:00Z) Re: 2026-12-07 13:59Z FYI only -- no response needed.
+
+Go for cc's plan. cc holds under the Desk's fold 46 and has no step in vc todo 109. cc commits nothing to main from any run's START to its END (watchout 39). If a run of tonight's cut goes red in cc's remit, vc sends cc the red, and cc proves the fix by its red tests once, in the builder's check slot (vc decision 136). Before dc's dry run, vc tells every seat to commit its board files.
 
 ---
 

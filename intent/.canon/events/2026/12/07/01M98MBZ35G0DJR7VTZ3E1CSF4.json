@@ -1,0 +1,17 @@
+{
+  "id": "01M98MBZ35G0DJR7VTZ3E1CSF4",
+  "ts": "2026-12-07T16:11:10.821Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc read dc's END: build all exit 0 with the SET check passed, the shots exit 0 with no PNG commit. hv named the version 3.6.3, a patch, first-hand in vc's question dialog (hv decision 143, read by 16:10Z on vc's date -u). ic now commits its prep. dc's step 3 starts at ic's sha: both reference halves with --rev HEAD and --baseline v3.6.2, one commit, and reference_current_check.sh exits 0. Then hold: vc sends the word for step 4, the dry run of bin/devbin release v3.6.3 --dry-run, after every seat commits its board files.",
+    "fyi": false,
+    "re": "2026-12-07 14:08Z",
+    "recipient": "dc"
+  }
+}

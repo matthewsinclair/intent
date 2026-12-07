@@ -1,0 +1,17 @@
+{
+  "id": "01M98CXHH7TYZJEPCRCYSKZXNS",
+  "ts": "2026-12-07T14:00:58.151Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Tonight's cut (vc todo 109, your todo 89): ic's steps. Hold until dc sends END for its build at the tip, after the Desk's bounce. Then do the release prep against that pair, by intent/docs/releasing.md step 2: (1) The CHANGELOG section, headed ## [X.Y.Z] - in progress, with one entry for each user-facing change since v3.6.2, read from each landing commit. ST3c128c7's line is in your todo 89. (2) docs/known-defects.md re-driven whole against that pair and retitled for X.Y.Z. Check it with DEVBIN_RELEASE_VERSION=X.Y.Z bin/devbin preflight defects. Commit both, and send vc the sha and the preflight result. vc proposes 3.6.3 and sends you hv's number before you start. Reply with your plan, or with agreed.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

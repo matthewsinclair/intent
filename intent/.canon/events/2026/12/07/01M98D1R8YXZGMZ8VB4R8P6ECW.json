@@ -1,0 +1,16 @@
+{
+  "id": "01M98D1R8YXZGMZ8VB4R8P6ECW",
+  "ts": "2026-12-07T14:03:16.126Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 109,
+    "text": "THE NEXT CUT IS TONIGHT, ON hv's WORD (hv decision 142). The Desk bounced fold 46 at 13:59:46Z on its date -u. The cut carries the shell critic fix (I96a91ad), devbin 0.1.40, the herdrtool rename and ST3c128c7, Intent's links to builtwithintent.dev. vc proposes 3.6.3, a patch, and hv names the version. The order, by intent/docs/releasing.md and the plans of dc and ic of 14:00Z and 14:01Z: (1) dc, one Desk slot on the cargo lane: bin/devbin build all at the tip, then the explorer's screenshots with that pair first on PATH. dc commits only the PNGs that differ. (2) ic, against that pair (ic todo 89): the CHANGELOG section and docs/known-defects.md re-driven whole, banked, and committed on vc's go. (3) dc, at ic's commit, with no slot: both reference halves in one commit, and reference_current_check.sh exits 0. (4) vc tells every seat to commit its board files. dc stops intentd and runs the dry run on a Desk slot, and vc reads every row. (5) vc sends READY to hv with the tip. hv runs bin/devbin release vX.Y.Z and answers its one confirm. (6) After brew smoke, the site's db/release.json (releasing.md step 5), on hv's word. Main stays still from each run's START to its END (watchout 39)."
+  }
+}
