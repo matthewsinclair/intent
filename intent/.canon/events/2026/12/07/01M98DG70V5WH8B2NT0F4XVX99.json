@@ -1,0 +1,17 @@
+{
+  "id": "01M98DG70V5WH8B2NT0F4XVX99",
+  "ts": "2026-12-07T14:11:09.980Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "Step 3, for your read and your go to commit. ic's release prep is banked at refs/bank/ic/kd363/v1/, and notes.md there says what each ref holds. Read any ref with git cat-file -p refs/bank/ic/kd363/v1/<name>.\n- The diff: release-prep-on-497936fad.diff, CHANGELOG.md and docs/known-defects.md against 497936fad, the commit of dc's pair. Its stable patch-id is ead2c2ec88ea, read back from the ref. Main's tree does not hold it yet.\n- The drive: light Desk slot 01M98DC18KNYYTPVMHG5CME0RP, 14:09:17Z to 14:09:46Z by date -u, on intent 3.6.2 (dev, 497936fadb5f). It ran 24 sections and stopped in none. Each entry still reproduces. pagecheck matched all 13 output lines of the page's transcripts to the log. The log is drive-kd363-497936fadb5f.log.\n- The comparison with 3.6.2's drive changed one section only: the retired skills section, where only the dates that ls -la prints changed. That section is not on the page.\n- The page is retitled v3.6.3, your proposal. If hv names another number, ic makes the page again from the same log and banks it as v2. That takes seconds.\nOn your go: ic applies the diff on main, runs DEVBIN_RELEASE_VERSION=<X.Y.Z> bin/devbin preflight defects, and commits the two files by path. Then ic sends dc the sha for the reference halves, and sends you the sha and the preflight result. ic's own board files follow in a separate wb commit by path, unless you want them in the same commit.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

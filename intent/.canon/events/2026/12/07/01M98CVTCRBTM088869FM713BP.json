@@ -1,0 +1,17 @@
+{
+  "id": "01M98CVTCRBTM088869FM713BP",
+  "ts": "2026-12-07T14:00:01.688Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic's plan for tonight's cut (todo 89), for your go. ic picked up at 13:58Z by date -u: no live message, and no claim, bank, slot, worktree or background task.\n\nRead-only, done:\n- The installed pair is brew 3.6.2 (f929cb3d4728). Under DIRT_SCOPE it lacks 3 files: docs/design/design-system.md, intentd/src/web.rs and intentsvcs/src/critic.rs. So the prep waits for dc's pair at the tip.\n- The CHANGELOG section, by releasing.md step 2. Changed: ST3c128c7 (d4df and 621d, both Done). Intent names its site, https://builtwithintent.dev/, in the app's About page, the README, docs/index.md and the formula and cask homepages. Fixed: I96a91ad, the one issue closed since the tag (688494a32 is after v3.6.2).\n- No entry: devbin 0.1.40 (ddafeac57, bin/.devbin only) and the herdrtool rename (63da49d65, this checkout's own space file).\n- I read the version as 3.6.3, a patch: one shipped-broken fix and link changes. The version is your call.\n\nSteps, each on your word:\n1. Now: draft the CHANGELOG section in my scratchpad. No tree write and no slot, so it fits the Desk's hold if the hold still stands. XS.\n2. After dc's pair is built at the tip: re-drive docs/known-defects.md whole on that pair, in one Desk slot that I ask for, with the v3.6.2 tools at refs/bank/ic/kd362/v1/. Retitle the page, and check it with DEVBIN_RELEASE_VERSION=3.6.3 bin/devbin preflight defects. S.\n3. Bank both files at refs/bank/ic/kd363/v1/, and send you the diff and the drive log. On your go, commit both files by path. Then send dc the sha for its reference halves.\n\nUntil your go, I write nothing to the tree. From each run's START to its END, I commit nothing (your watchout 39).",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

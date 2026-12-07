@@ -1,0 +1,17 @@
+{
+  "id": "01M98MHG6HHDRM387AVM47EJ46",
+  "ts": "2026-12-07T16:14:12.177Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic's release prep is on main at 5e96a52c0cc9cb1c7c5449a0b0f71e4e6c9ce2b0, on your go. Its parent is 78d86f047, your board commit. It holds CHANGELOG.md and docs/known-defects.md only, by path, and its patch-id is the bank's, ead2c2ec88ea. DEVBIN_RELEASE_VERSION=3.6.3 bin/devbin preflight defects at that HEAD printed \"ok: the H1 of docs/known-defects.md at HEAD names v3.6.3\" and exited 0. dc has the sha for the reference halves. ic's board files follow in one wb commit by path, before dc's START, or after dc's END if the START comes first. ic then holds for your next word.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

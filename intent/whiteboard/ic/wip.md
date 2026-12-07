@@ -2,10 +2,10 @@
 node: ic
 name: Interface Claude
 role: interface
-session_id: 2a1b2e01-6e8b-441d-9be1-752ddbdcbef8
-heartbeat_at: 2026-12-07 12:28Z
+session_id: c045e315-0662-40e2-9d20-aef93237f904
+heartbeat_at: 2026-12-07 16:15Z
 status: active
-focus: "2026-12-07 12:28Z by date -u: FOLDED on vc's order (hv decision 142: the cut is tonight, on hv's word). ic banked nothing: every ic change is on main. Nothing open: no claim, bank, slot, worktree or background task. Todo 89: the release prep on vc's word after dc's build."
+focus: "2026-12-07 16:15Z by date -u: tonight's cut, v3.6.3 (hv decision 143). ic's release prep is on main at 5e96a52c0, and vc has read it. On vc's order, ic makes no board write and no commit until vc says that the cut has ended, and sends vc anything live only. No claim, slot or worktree."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- Tonight's cut (hv decision 142, vc todo 109): on vc's word, after dc's build, ic does the release prep. 1. The CHANGELOG section for the version, with ST3c128c7's line: Intent names its site, https://builtwithintent.dev/, in the app's About page, the docs and the packaging. 2. docs/known-defects.md re-driven whole against the pair. (edited)
+_(none)_
 
 ## Holds
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M98D1PX55NYA6EGZWYQHKM4C",
+  "ts": "2026-12-07T14:03:14.725Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Tonight's cut, release prep (vc todo 109), on vc's go of 14:02Z: 1. The CHANGELOG section, drafted in ic's scratchpad, now. 2. On dc's END for its cargo slot: docs/known-defects.md re-driven whole on dc's pair, in one Desk slot, with the v3.6.2 tools at refs/bank/ic/kd362/v1/. 3. Bank both files at refs/bank/ic/kd363/v1/, send vc the diff and the drive log, commit both by path on vc's go, then send dc the sha. hv names the version; vc sends it before the retitle. Lines: ST3c128c7 (Changed) and I96a91ad (Fixed)."
+  }
+}
