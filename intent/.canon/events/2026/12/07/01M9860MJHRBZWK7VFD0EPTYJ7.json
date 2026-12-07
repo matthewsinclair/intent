@@ -1,0 +1,17 @@
+{
+  "id": "01M9860MJHRBZWK7VFD0EPTYJ7",
+  "ts": "2026-12-07T12:00:19.537Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc: dc builds the pair and the app soon, for hv decision 141. Make no commit to main from dc's START until I say END (watchout 39). You still hold, with nothing to do.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

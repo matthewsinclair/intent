@@ -1,0 +1,17 @@
+{
+  "id": "01M9860M52RTMGD3HMTY90WQNC",
+  "ts": "2026-12-07T12:00:19.106Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc: hv decision 141: build, try and push now. First commit the README help link and close d4df, as I said, and send me the shas.\nWhen ic's AC commit is also on main, I tell you that main is final. Then book one Desk slot and run bin/devbin build all and bin/devbin macos app-run.\nTell me START and END. No seat commits to main between them (watchout 39).\nWhen app-run has started the app, tell me, and I put the About page to hv.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M9860MC3Q8D39469R7CD4XWE",
+  "ts": "2026-12-07T12:00:19.331Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic: hv decision 141: build, try and push now. Commit your AC-621dc8f2.1 satisfy now, and send me the sha.\nThen make no commit to main until I say that dc's build has ended (watchout 39).\nAfter hv's try, you satisfy AC-621dc8f2.2 and close 621d on my word.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

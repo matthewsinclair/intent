@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 4004e5eb-1e2d-4e68-a6d9-6c0366f6693a
-heartbeat_at: 2026-12-07 11:56Z
+heartbeat_at: 2026-12-07 11:59Z
 status: active
 focus: "2026-12-07 11:51Z by date -u: builtwithintent.dev serves the site, so dc and ic make ST3c128c7's changes on vc's go (vc todo 111). vc reads each handover against the criteria. hv tries the About page on the local build before the cut. cc holds."
 claims: []
@@ -19,7 +19,7 @@ _(none)_
 
 - AFTER v3.6.2, WHAT IS LEFT (edited 2026-12-07 05:23Z by date -u: item 3 is done, as dc removed both leftovers on hv decision 138). (1) gyges: brew upgrade matthewsinclair/intent/intent, then intent use brew. An act on gyges is hv's, and the Desk lists it for hv. (2) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z on 2026-12-04; Devbin after its cut. Projects with no team stay as they are. (edited)
 - THE NEXT CUT WAITS FOR MORE WORK (hv decision 136, chosen first-hand in vc's dialog by 2026-12-07 05:17Z on vc's date -u). On the same word, vc pushes main to local and upstream: it holds the shell critic fix (I96a91ad), devbin 0.1.40 and the herdrtool rename. When more work comes, it rides one cut (hv directive 1): dc builds the pair at the tip and the reference halves, ic does the release prep, then the dry run, then READY to hv with the tip. No cut without hv's word. (edited)
-- ST3c128c7, INTENT'S LINKS TO builtwithintent.dev: dc makes ST3c128c7/d4df and ic makes ST3c128c7/621d on vc's go of 2026-12-07 11:51Z by date -u, after dc's read of 200 with the site at .dev at 11:49:24Z (vc hold 15, released). vc reads each handover against AC-00.1, AC-d4df0bf7.1 and AC-621dc8f2.1, and satisfies them. hv tries the About page on the local build before the cut (AC-621dc8f2.2). The changes are code, so they reach upstream on hv's word or with the next cut (todo 109).
+- ST3c128c7, INTENT'S LINKS TO builtwithintent.dev: dc made ST3c128c7/d4df (920a2c34e) and ic made ST3c128c7/621d (27256523b), on vc's go after dc's read of 200 with the site at .dev at 11:49:24Z. hv decision 141: build, try and push now. The order: (1) dc commits the README help link and closes d4df, and ic satisfies AC-621dc8f2.1. (2) Main stays still while dc runs bin/devbin build all and bin/devbin macos app-run on one Desk slot (watchout 39). (3) hv tries the About page, and ic satisfies AC-621dc8f2.2 and closes 621d on hv's word. (4) vc gates and closes the thread, then pushes main to local and upstream after a clean scan. (edited)
 
 ## Holds
 

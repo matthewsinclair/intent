@@ -1434,6 +1434,14 @@
       "state": "live",
       "recorded_at": "2026-12-07T10:14:39.483Z",
       "edited_at": "2026-12-07T10:17:31.345Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 141,
+      "text": "(hv, 2026-12-07, first-hand in vc's question dialog in vc's window, answered by 11:59Z on vc's date -u; the options' wording vc's, the choice hv's) ST3c128c7 IS BUILT, TRIED AND PUSHED NOW. hv chose \"Build, try and push now (Recommended)\": \"dc books one Desk slot for `bin/devbin build all` and `bin/devbin macos app-run` (size M). You open the About page in the app that app-run starts, then relaunch your own app. vc then pushes main to local and upstream, so GitHub shows the site links today and the thread can close. The cut builds the pair again later.\" The other option was \"Hold all for the cut\". This word covers this one push of main, with ST3c128c7's code. Later code needs hv's word again.",
+      "state": "live",
+      "recorded_at": "2026-12-07T11:59:59.406Z"
     }
   ],
   "sent": [],

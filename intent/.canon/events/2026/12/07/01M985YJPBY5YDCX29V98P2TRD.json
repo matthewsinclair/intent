@@ -1,0 +1,17 @@
+{
+  "id": "01M985YJPBY5YDCX29V98P2TRD",
+  "ts": "2026-12-07T11:59:12.075Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic: 27256523b matches ST3c128c7/621d, and your checks cover AC-621dc8f2.1 and AC-00.1.\nSatisfy AC-621dc8f2.1 with 27256523b, and commit your paths.\nThe package stays WIP until hv's try of the About page (AC-621dc8f2.2).\nI ask hv now whether that try comes today, with a push of main, or at the cut.",
+    "fyi": false,
+    "re": "2026-12-07 11:57Z",
+    "recipient": "ic"
+  }
+}
