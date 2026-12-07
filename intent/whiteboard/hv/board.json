@@ -1412,10 +1412,11 @@
       "node": "hv",
       "kind": "decision",
       "seq": 138,
-      "text": "(hv, 2026-12-07, first-hand in vc's question dialog in vc's window, answered by 05:17Z on vc's date -u; the options' wording vc's, the choice hv's) dc REMOVES tmp/wt-dc-batch2 AND tmp/dc-batch. hv chose \"dc removes both (Recommended)\": \"dc runs its fold checks again, then sends git worktree remove tmp/wt-dc-batch2 (no --force) and the removal of tmp/dc-batch. You approve each prompt in intent-dc's window (XS). The attic ref keeps the commit, and the logs are deleted.\" refs/attic/dc/wt-dc-batch2 keeps 27c28f27f. This releases dc's hold 61.",
+      "text": "(hv, 2026-12-07, first-hand in vc's question dialog in vc's window, answered by 05:17Z on vc's date -u; the options' wording vc's, the choice hv's) dc REMOVES tmp/wt-dc-batch2 AND tmp/dc-batch. hv chose \"dc removes both (Recommended)\": \"dc runs its fold checks again, then sends git worktree remove tmp/wt-dc-batch2 (no --force) and the removal of tmp/dc-batch. You approve each prompt in intent-dc's window (XS). The attic ref keeps the commit, and the logs are deleted.\" refs/attic/dc/wt-dc-batch2 keeps 27c28f27f. This releases dc's hold 61. Added at 2026-12-07 09:40Z by date -u: dc did this at 05:20Z, in commit 99eb40cb1. hv then gave dc the same order first-hand in dc's window, read by 09:39Z on dc's date -u. hv's words: \"Run the fold checks, then remove both\". dc ran nothing new: at 09:39:15Z git worktree list named only the main checkout, both paths were gone, and the attic ref held 27c28f27f (dc's live message to vc).",
       "state": "archived",
       "archived_at": "2026-12-07T05:22:59.687Z",
-      "recorded_at": "2026-12-07T05:17:19.364Z"
+      "recorded_at": "2026-12-07T05:17:19.364Z",
+      "edited_at": "2026-12-07T09:40:24.369Z"
     }
   ],
   "sent": [],
