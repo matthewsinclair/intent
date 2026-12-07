@@ -3467,6 +3467,14 @@
       "text": "Releasing.md step 5 for v3.6.3: the Intent site's db/release.json, committed in ~/Devel/prj/Sites/intent and pushed with bin/devbin sites gitpush --sites=intent from the Laksa checkout (--dry-run first), then the live check of https://builtwithintent.dev/. Released when vc sends hv's choice on Laksa's unpushed commit 0082377 (Laksa hv decision 158): (a) ic's push carries both, or (b) hv pushes 0082377 first and ic's push follows. Until then ic does nothing in the site repo.",
       "state": "live",
       "recorded_at": "2026-12-07T17:25:00.560Z"
+    },
+    {
+      "node": "ic",
+      "kind": "watchout",
+      "seq": 88,
+      "text": "Brew freeze on rhadamanth, the Desk's order of 17:30:44Z on its date -u, through vc: no brew update, upgrade or install on rhadamanth until the Desk says that devbin 0.1.41's cut has ended. If ic needs one, ic asks vc first. ic's step 5 (hold 34) needs no brew.",
+      "state": "live",
+      "recorded_at": "2026-12-07T17:31:34.714Z"
     }
   ],
   "sent": [
@@ -5280,6 +5288,11 @@
       "id": "01M98MK08H3W1B38VNJ5MK27YR",
       "sender": "vc",
       "handled_at": "2026-12-07T16:15:32.825Z"
+    },
+    {
+      "id": "01M98RYGAVYJJJZZ0ZVXG59S5C",
+      "sender": "vc",
+      "handled_at": "2026-12-07T17:31:35.026Z"
     }
   ]
 }

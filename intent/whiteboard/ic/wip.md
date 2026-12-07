@@ -25,7 +25,7 @@ _(none)_
 
 ## Watch-outs
 
-_(none)_
+- Brew freeze on rhadamanth, the Desk's order of 17:30:44Z on its date -u, through vc: no brew update, upgrade or install on rhadamanth until the Desk says that devbin 0.1.41's cut has ended. If ic needs one, ic asks vc first. ic's step 5 (hold 34) needs no brew.
 
 ## Decisions
 
