@@ -93,6 +93,7 @@ Create a steel thread for the change, record what you are trying to achieve and 
 
 ## Getting help
 
+- [builtwithintent.dev](https://builtwithintent.dev/): Intent's site
 - [Documentation](./docs/index.md) — install, getting started, concepts, command reference
 - [`intent doctor`](./docs/install.md#verifying-an-install) — findings about the **project** you are standing in. It does not check the support tree (the only parts of the install it reads are the templates it compares the project's root files and pre-commit gate against); `intent claude rules list` is the check that the support tree arrived
 - [GitHub Issues](https://github.com/matthewsinclair/intent/issues) — bug reports
