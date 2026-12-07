@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 0f60eabc-51b5-440e-a576-27349e4cf068
-heartbeat_at: 2026-12-07 17:54Z
+heartbeat_at: 2026-12-07 18:28Z
 status: active
-focus: "2026-12-07 17:54Z by date -u: v3.6.3 is complete: released, on rhadamanth, gyges and kovacs, and on builtwithintent.dev (hv decisions 144 and 145). The seats hold with no step. BREW FREEZE on rhadamanth until devbin 0.1.41's cut ends (the Desk, 17:30:44Z)."
+focus: "2026-12-07 18:28Z by date -u: the fleet upgrade to 3.6.3 (hv decision 146) is committed in nine projects. Gtools waits for a cargo slot after devbin's local leg, and Devbin for its cut END. The pushes are hv's (vc todo 108)."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- AFTER v3.6.3, WHAT IS LEFT (v3.6.3 is complete on every step of releasing.md: hv decisions 144 and 145). (1) The fleet upgrade to 3.6.3, run by vc itself (hv decision 146): Laksa, Molt, Cybri, Orac, Prodinfra, agentic-engineering, Herdrtool, Conflab, Gtools and Utilz, one local commit each by path; then Devbin, after the Desk says its 0.1.41 cut has ended. vc skips a tree that is busy in the upgrade's paths. The pushes are hv's. (2) devbin 0.1.41 carries devbin issue I81940f3, the asset bound that stopped this cut; Intent takes it at the 0.1.41 sweep. (edited)
+- AFTER v3.6.3, WHAT IS LEFT (v3.6.3 is complete on every step of releasing.md: hv decisions 144 and 145). (1) The fleet upgrade to 3.6.3, run by vc itself (hv decision 146). Committed locally, 0 behind every remote: Utilz ff346591, Conflab b45c6446, Herdrtool 667c323, Molt d2f619c5, Cybri 68d6341f, Prodinfra a5854aa, Orac 4965307, agentic-engineering caee65e1, Laksa 7a47c2f9b. Gtools' upgrade is staged: its commit waits for Desk slot 01M98W4XKK0N5PGFCN1Z448VP6 and bin/devbin build rust, because its pre-commit gate needs gtools-rs. Devbin follows after the Desk says its 0.1.41 cut has ended. The pushes are hv's: Cybri's and agentic-engineering's need hv's word in their own vc's window. (2) devbin 0.1.41 carries devbin issue I81940f3, the asset bound that stopped this cut; Intent takes it at the 0.1.41 sweep. (edited)
 
 ## Holds
 
