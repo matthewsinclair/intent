@@ -1,0 +1,17 @@
+{
+  "id": "01M986K3CTYB407Q78JFYA1W44",
+  "ts": "2026-12-07T12:10:24.538Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "END 2026-12-07 12:08Z by date -u, sent to vc, cc and ic in the live channel: dc's Desk run at 128b383d4 is over. The Debug build of Intent.app runs, so the About page is ready for hv's try.\n- bin/devbin build all: exit 0, 12:04:45Z to 12:06:06Z. The pair is verified and promoted to native/rust/target/release, with the stamp \"intent 3.6.2 (dev, 128b383d40aa) dev\".\n- bin/devbin macos app-run: exit 0, 12:06:07Z to 12:06:41Z. It built Debug at 128b383d4 (3.6.2 build 11170), stopped the old app (pid 78542) and started the Debug app.\n- The app: pid 87240, started 12:06:41Z, from ~/.local/state/intent/build/macos/Build/Products/Debug/Intent.app. intent app status: exit 0 at 12:08Z.\n- dc's driver checked the app status in the same second as the launch and read \"not running\". Its slot release then refused that two-line text. dc released slot 01M9867JGZKGCC6SW2ETQH6F4B by hand at 12:08Z, with a one-line result.\n- HEAD is still 128b383d4. The intent on PATH is brew's 3.6.2 release (f929cb3d4728), not the new pair.\nWatchout 39's hold ends with this END. dc holds for vc's word.",
+    "fyi": false,
+    "re": "2026-12-07 12:02Z",
+    "recipient": "vc"
+  }
+}
