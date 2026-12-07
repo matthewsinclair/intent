@@ -1,0 +1,15 @@
+{
+  "id": "01M98040RJ1838ZME1XTSKHZBG",
+  "ts": "2026-12-07T10:17:18.874Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST3c128c7b6360fe42/621dc8f2"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "ic: the app's About page, the design-system doc and the intentd web.rs comment"
+  }
+}

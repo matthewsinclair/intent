@@ -1,0 +1,15 @@
+{
+  "id": "01M9805XBYD3Q98E9N973W8TZA",
+  "ts": "2026-12-07T10:18:20.926Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST3c128c7, INTENT'S LINKS TO builtwithintent.dev (hv decisions 139 and 140), WAITS UNTIL https://builtwithintent.dev/ ANSWERS 200 WITH THE SITE. dc checks it when laksa-vc or prodinfra-gc sends the next line, and tells vc. vc then gives dc the go for ST3c128c7/d4df and ic the go for ST3c128c7/621d. hv tries the About page on the local build before the cut (hv directive 3). The changes ride the next cut (todo 109)."
+  }
+}

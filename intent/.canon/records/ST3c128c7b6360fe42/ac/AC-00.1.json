@@ -1,0 +1,8 @@
+{
+  "id": "AC-00.1",
+  "text": "The thread adds no builtwithintent.io URL and no builtwithintent.dev mail address, and each .dev link lands only after https://builtwithintent.dev/ answers 200 with the site.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

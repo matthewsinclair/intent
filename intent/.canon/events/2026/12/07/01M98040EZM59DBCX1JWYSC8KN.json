@@ -1,0 +1,15 @@
+{
+  "id": "01M98040EZM59DBCX1JWYSC8KN",
+  "ts": "2026-12-07T10:17:18.568Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST3c128c7b6360fe42/d4df0bf7"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "dc: the formula and cask homepages, releasing.md step 5, and the README and docs/index.md links"
+  }
+}

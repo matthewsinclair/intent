@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "4004e5eb-1e2d-4e68-a6d9-6c0366f6693a",
-    "heartbeat_at": "2026-12-07T09:45:07.965Z",
+    "heartbeat_at": "2026-12-07T10:18:51.186Z",
     "status": "active",
-    "focus": "2026-12-07 09:45Z by date -u: hv gave Intent two new domains (hv decision 139). dc asks prodinfra-gc for the details and surveys the tree read-only, then sends vc the scope (vc todo 110). The changes ride the next cut, on hv's word (vc todo 109). cc and ic hold, with nothing open.",
+    "focus": "2026-12-07 10:18Z by date -u: ST3c128c7 holds Intent's links to builtwithintent.dev (hv decisions 139 and 140). It waits until the site answers there (vc hold 15), and dc checks and tells vc. The GitHub home stays, and STb92d4cd keeps the org move, moot for now. cc, dc and ic hold.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.873Z",
     "authored_at": "2026-09-13 10:18Z",
@@ -3567,8 +3567,17 @@
       "kind": "todo",
       "seq": 110,
       "text": "THE NEW DOMAINS (hv decision 139): builtwithintent.dev is the main one, and builtwithintent.io is the secondary one. dc asks prodinfra-gc for the details, surveys the tree read-only, and sends vc the scope, with the seat that owns each change. vc makes the scope one thread, with its docs before any code, and sequences the writes. The changes ride the next cut (todo 109), and no cut is made for them alone. A change that cannot wait for the next release goes to hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-07T10:18:21.134Z",
       "recorded_at": "2026-12-07T09:44:37.388Z"
+    },
+    {
+      "node": "vc",
+      "kind": "hold",
+      "seq": 15,
+      "text": "ST3c128c7, INTENT'S LINKS TO builtwithintent.dev (hv decisions 139 and 140), WAITS UNTIL https://builtwithintent.dev/ ANSWERS 200 WITH THE SITE. dc checks it when laksa-vc or prodinfra-gc sends the next line, and tells vc. vc then gives dc the go for ST3c128c7/d4df and ic the go for ST3c128c7/621d. hv tries the About page on the local build before the cut (hv directive 3). The changes ride the next cut (todo 109).",
+      "state": "live",
+      "recorded_at": "2026-12-07T10:18:20.926Z"
     }
   ],
   "sent": [

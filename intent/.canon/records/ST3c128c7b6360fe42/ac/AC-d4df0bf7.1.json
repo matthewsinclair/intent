@@ -1,0 +1,8 @@
+{
+  "id": "AC-d4df0bf7.1",
+  "text": "Each place in ST3c128c7/d4df names https://builtwithintent.dev/: the homepage in packaging/homebrew/intent.rb and packaging/homebrew/intent-app.rb, step 5 of intent/docs/releasing.md, README.md, and the footer of docs/index.md.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

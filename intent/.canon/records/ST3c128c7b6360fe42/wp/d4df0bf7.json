@@ -1,0 +1,10 @@
+{
+  "id": "d4df0bf7",
+  "origin": "01M98040EZM59DBCX1JWYSC8KN",
+  "title": "dc: the formula and cask homepages, releasing.md step 5, and the README and docs/index.md links",
+  "scope": "XS",
+  "status": "not-started",
+  "objective": "dc changes the formula and cask homepages, releasing.md step 5, and the README and docs/index.md links to https://builtwithintent.dev/.",
+  "body": "Owner: dc. Size: XS.\n\nChange each place below to name https://builtwithintent.dev/:\n\n1. packaging/homebrew/intent.rb:11 and packaging/homebrew/intent-app.rb:14: the homepage. The release URLs stay on GitHub. The cut renders the formula and the cask from these templates, so the tap takes the change at the next cut.\n2. intent/docs/releasing.md, step 5: the public site's name and its fetch check.\n3. README.md: the links at line 98, and a site line at the top.\n4. docs/index.md:53: the site in the footer.\n\nItems 3 and 4 are ac's remit. ac stays parked (vc decision 140), so dc makes them on vc's word.\n\nCondition: start only after https://builtwithintent.dev/ answers 200 with the site.\n\nAcceptance:\n\n- Each place above names https://builtwithintent.dev/.\n- The change adds no .io URL and no .dev mail address.\n- The pre-commit gate passes.\n",
+  "preamble": ""
+}

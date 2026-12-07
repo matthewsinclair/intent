@@ -1,0 +1,13 @@
+{
+  "schema": "intent/thread@4.0",
+  "id": "STb92d4cd82c526b26",
+  "origin": "01M97ZZAH8B14C2RPYCKYKM0KT",
+  "title": "Move Intent's GitHub home to the builtwithintent org",
+  "slug": "move-intent-s-github-home-to-the-builtwithintent",
+  "status": "triage",
+  "created": "2026-12-07",
+  "objective": "Intent's GitHub home moves from github.com/matthewsinclair/intent to a builtwithintent org on GitHub, as Arca's is at github.com/builtwitharca. hv ruled it for a later stage, not today (hv decision 140).",
+  "context": "- hv decision 140 (2026-12-07): this move is for a later stage, not today. hv then said, first-hand in vc's window: \"Actually, gh already has a builtwithintent org, so that plan is moot for now.\" On GitHub, the name builtwithintent belongs to a user account, not an org. The move waits until Intent has a GitHub org to move to, on hv's word.\n- ST3c128c7 moves Intent's site links to https://builtwithintent.dev/ first, with the GitHub home as it is.\n- From dc's read-only survey of 2026-12-07, the move touches: the release URLs; the tap and cask names; devbin's release config; the docs, eg docs/install.md and intent/docs/working-with-llms.md; the remedy text in native/rust/crates/intentsvcs/src/macapp.rs; lib/templates/_intent_critic.yml; the source-repository line in lib/templates/llm/_AGENTS.md; and the tap on each machine that has Intent installed.\n- If an org verifies the domain, prodinfra-gc adds GitHub's TXT record at Hover on hv's word.\n- Before any change, Phase 0 elaborates each work package and stops for hv's review.",
+  "body": "",
+  "preamble": ""
+}

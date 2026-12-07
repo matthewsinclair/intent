@@ -1,0 +1,10 @@
+{
+  "id": "621dc8f2",
+  "origin": "01M98040RJ1838ZME1XTSKHZBG",
+  "title": "ic: the app's About page, the design-system doc and the intentd web.rs comment",
+  "scope": "S",
+  "status": "not-started",
+  "objective": "ic adds https://builtwithintent.dev/ to the app's About page, and changes the design-system doc and the intentd web.rs comment to name builtwithintent.dev.",
+  "body": "Owner: ic. Size: S.\n\n1. native/macos/Intent/Intent/Masthead/about.md:10: add the site link, https://builtwithintent.dev/, to the app's About page. It is a UI change, so hv tries it on the local build before the cut (hv directive 3).\n2. docs/design/design-system.md:3 and :435: change intent.laksa.io to builtwithintent.dev.\n3. native/rust/crates/intentd/src/web.rs:55: the doc comment that names intent.laksa.io as the site that serves the logo. It is a comment only, so behaviour does not change.\n\nCondition: start only after https://builtwithintent.dev/ answers 200 with the site.\n\nAcceptance:\n\n- Each place above names builtwithintent.dev.\n- The change adds no .io URL and no .dev mail address.\n- hv tries the About page on the local build before the cut.\n- The pre-commit gate passes.\n",
+  "preamble": ""
+}

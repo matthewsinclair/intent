@@ -1,0 +1,8 @@
+{
+  "id": "AC-621dc8f2.2",
+  "text": "hv tries the app's About page on the local build before the cut (hv directive 3).",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

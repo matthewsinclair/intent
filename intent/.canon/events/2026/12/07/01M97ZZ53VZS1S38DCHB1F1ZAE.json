@@ -1,0 +1,15 @@
+{
+  "id": "01M97ZZ53VZS1S38DCHB1F1ZAE",
+  "ts": "2026-12-07T10:14:39.483Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-07, first-hand in vc's question dialog in vc's window, answered by 10:14Z on vc's date -u; the options' wording vc's, the answer in hv's own words) INTENT'S GITHUB HOME STAYS AT github.com/matthewsinclair/intent FOR NOW, AND dc's SCOPE FOR builtwithintent.dev GOES AHEAD. A NEW THREAD HOLDS THE MOVE TO A builtwithintent GITHUB ORG, FOR A LATER STAGE, NOT TODAY. hv makes the builtwithintent org on GitHub in any case. hv: \"Let's do 1 now, and then create a new ST to do 2 for a later stage, not today. While you do that, I'll go and make the GH org for builtwithintent/ in any case.\" Option 1 as hv saw it, \"Stay on GitHub as now (Recommended)\": \"The repo, the tap and the release URLs stay as they are. dc's scope is then complete: 8 link changes by dc and ic, size S, made after builtwithintent.dev serves the site, in the next cut. A move can still come later.\" Option 2 as hv saw it, \"Move to a builtwithintent org\": \"You make the org and transfer the repo. prodinfra-gc adds GitHub's TXT record at Hover on your word. dc and ic then change the release URLs, the tap and cask names, devbin's release config, the docs and the remedy text. Each machine with Intent re-taps. vc's size: L, and the next cut waits for it.\" Added at 2026-12-07 10:17Z by date -u: hv then said, first-hand in prose in vc's window: \"Actually, gh already has a builtwithintent org, so that plan is moot for now.\" On GitHub, the name builtwithintent belongs to a user account, not an org (vc read it with gh api). The move to a builtwithintent org is moot for now. vc made STb92d4cd for it, Not Started, with hv's words in its context, and ST3c128c7 for dc's scope."
+  }
+}

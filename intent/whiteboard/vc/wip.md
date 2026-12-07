@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 4004e5eb-1e2d-4e68-a6d9-6c0366f6693a
-heartbeat_at: 2026-12-07 09:45Z
+heartbeat_at: 2026-12-07 10:18Z
 status: active
-focus: "2026-12-07 09:45Z by date -u: hv gave Intent two new domains (hv decision 139). dc asks prodinfra-gc for the details and surveys the tree read-only, then sends vc the scope (vc todo 110). The changes ride the next cut, on hv's word (vc todo 109). cc and ic hold, with nothing open."
+focus: "2026-12-07 10:18Z by date -u: ST3c128c7 holds Intent's links to builtwithintent.dev (hv decisions 139 and 140). It waits until the site answers there (vc hold 15), and dc checks and tells vc. The GitHub home stays, and STb92d4cd keeps the org move, moot for now. cc, dc and ic hold."
 claims: []
 ---
 
@@ -19,11 +19,10 @@ _(none)_
 
 - AFTER v3.6.2, WHAT IS LEFT (edited 2026-12-07 05:23Z by date -u: item 3 is done, as dc removed both leftovers on hv decision 138). (1) gyges: brew upgrade matthewsinclair/intent/intent, then intent use brew. An act on gyges is hv's, and the Desk lists it for hv. (2) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z on 2026-12-04; Devbin after its cut. Projects with no team stay as they are. (edited)
 - THE NEXT CUT WAITS FOR MORE WORK (hv decision 136, chosen first-hand in vc's dialog by 2026-12-07 05:17Z on vc's date -u). On the same word, vc pushes main to local and upstream: it holds the shell critic fix (I96a91ad), devbin 0.1.40 and the herdrtool rename. When more work comes, it rides one cut (hv directive 1): dc builds the pair at the tip and the reference halves, ic does the release prep, then the dry run, then READY to hv with the tip. No cut without hv's word. (edited)
-- THE NEW DOMAINS (hv decision 139): builtwithintent.dev is the main one, and builtwithintent.io is the secondary one. dc asks prodinfra-gc for the details, surveys the tree read-only, and sends vc the scope, with the seat that owns each change. vc makes the scope one thread, with its docs before any code, and sequences the writes. The changes ride the next cut (todo 109), and no cut is made for them alone. A change that cannot wait for the next release goes to hv.
 
 ## Holds
 
-_(none)_
+- ST3c128c7, INTENT'S LINKS TO builtwithintent.dev (hv decisions 139 and 140), WAITS UNTIL https://builtwithintent.dev/ ANSWERS 200 WITH THE SITE. dc checks it when laksa-vc or prodinfra-gc sends the next line, and tells vc. vc then gives dc the go for ST3c128c7/d4df and ic the go for ST3c128c7/621d. hv tries the About page on the local build before the cut (hv directive 3). The changes ride the next cut (todo 109).
 
 ## Watch-outs
 
