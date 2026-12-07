@@ -1,0 +1,15 @@
+{
+  "id": "01M98VTE3CBXC68XWSJC2YM8FZ",
+  "ts": "2026-12-07T18:21:24.972Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-07, first-hand in vc's window: hv's words \"I'd actually prefer that you did the fleet upgrade directly.\", then hv's choice in vc's question dialog, read by 18:21Z on vc's date -u; the options' wording vc's, the choice hv's) INTENT-VC RUNS THE FLEET'S intent upgrade TO 3.6.3 ITSELF. hv chose \"The working fleet (Recommended)\": \"Projects with work going on: Laksa, Molt, Cybri, Orac, Prodinfra, agentic-engineering and Herdrtool. Also Conflab, Gtools and Utilz from past fleet orders. Then Devbin. Size M.\" The other option was \"Every Intent project here\". The question said: each project gets one local commit, and the pushes stay hv's; the client tree stays with zeop-sc; Devbin waits until its 0.1.41 cut ends; this replaces hv decision 114, under which Laksa and Conflab upgrade in their own sessions. It also replaces hv's word, relayed by the Desk at 10:12Z on 2026-12-04, that each team's vc runs the upgrade in its own project."
+  }
+}

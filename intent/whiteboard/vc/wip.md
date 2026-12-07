@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- AFTER v3.6.3, WHAT IS LEFT (v3.6.3 is complete on every step of releasing.md: hv decisions 144 and 145). (1) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z on 2026-12-04; Devbin after its 0.1.41 cut. (2) devbin 0.1.41 carries devbin issue I81940f3, the asset bound that stopped this cut; Intent takes it at the 0.1.41 sweep. (edited)
+- AFTER v3.6.3, WHAT IS LEFT (v3.6.3 is complete on every step of releasing.md: hv decisions 144 and 145). (1) The fleet upgrade to 3.6.3, run by vc itself (hv decision 146): Laksa, Molt, Cybri, Orac, Prodinfra, agentic-engineering, Herdrtool, Conflab, Gtools and Utilz, one local commit each by path; then Devbin, after the Desk says its 0.1.41 cut has ended. vc skips a tree that is busy in the upgrade's paths. The pushes are hv's. (2) devbin 0.1.41 carries devbin issue I81940f3, the asset bound that stopped this cut; Intent takes it at the 0.1.41 sweep. (edited)
 
 ## Holds
 

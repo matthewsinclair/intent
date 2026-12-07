@@ -1,5 +1,5 @@
 ---
-verblock: "07 Dec 2026:v4.67: vc - DOING and TODO only"
+verblock: "07 Dec 2026:v4.68: vc - DOING and TODO only"
 intent_version: 3.6.3
 ---
 
@@ -7,10 +7,9 @@ intent_version: 3.6.3
 
 ## DOING
 
-- Nothing now. The next work waits for hv's word (`intent wb show vc`).
+- The fleet upgrade to 3.6.3, run by vc itself: one local commit per project, and the pushes are hv's (hv decision 146, vc's todo 108, `intent wb show vc`).
 
 ## TODO
 
-- After v3.6.3: each team's project upgrade, and devbin 0.1.41's fix for the cut's asset bound (vc's todo 108).
+- Devbin's upgrade after its 0.1.41 cut, and devbin 0.1.41's fix for the cut's asset bound (vc's todo 108).
 - Parked for hv: STb92d4cd (moot for now), ST9f245bf and the older Not Started threads (`intent st list --status tbc`).
-- Laksa and Conflab take Intent's upgrade in their own sessions (hv decision 114).

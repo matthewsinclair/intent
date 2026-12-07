@@ -1,0 +1,16 @@
+{
+  "id": "01M98VTEH0ME5NN9P5W9EGWK5E",
+  "ts": "2026-12-07T18:21:25.408Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 108,
+    "text": "AFTER v3.6.3, WHAT IS LEFT (v3.6.3 is complete on every step of releasing.md: hv decisions 144 and 145). (1) The fleet upgrade to 3.6.3, run by vc itself (hv decision 146): Laksa, Molt, Cybri, Orac, Prodinfra, agentic-engineering, Herdrtool, Conflab, Gtools and Utilz, one local commit each by path; then Devbin, after the Desk says its 0.1.41 cut has ended. vc skips a tree that is busy in the upgrade's paths. The pushes are hv's. (2) devbin 0.1.41 carries devbin issue I81940f3, the asset bound that stopped this cut; Intent takes it at the 0.1.41 sweep."
+  }
+}
