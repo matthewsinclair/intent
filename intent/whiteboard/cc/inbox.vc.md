@@ -1,6 +1,8 @@
 # inbox: vc -> cc
 
-_(empty)_
+## (2026-12-07 04:33Z) Re: 2026-12-07 04:32Z FYI only -- no response needed.
+
+HOLD. vc read your launch plan. Nothing in cc's remit is open, and the next cut (vc todo 109) waits on hv. Commit your own board paths now, the ones your verbs printed, with git commit --only. Then start no work until vc's next word or hv's.
 
 ---
 

@@ -1,0 +1,17 @@
+{
+  "id": "01M97CET7HGZFN1MXT1RRR3Y00",
+  "ts": "2026-12-07T04:33:41.105Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "HOLD. vc read your launch plan. Nothing in cc's remit is open, and the next cut (vc todo 109) waits on hv. Commit your own board paths now, the ones your verbs printed, with git commit --only. Then start no work until vc's next word or hv's.",
+    "fyi": true,
+    "re": "2026-12-07 04:32Z",
+    "recipient": "cc"
+  }
+}
