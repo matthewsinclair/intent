@@ -3,6 +3,7 @@
   "text": "hv tries the app's About page on the local build before the cut (hv directive 3).",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "hv decision 141: hv's try of the About page on the Debug build at 128b383d4"
   }
 }

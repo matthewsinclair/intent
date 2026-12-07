@@ -5,12 +5,10 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "2a1b2e01-6e8b-441d-9be1-752ddbdcbef8",
-    "heartbeat_at": "2026-12-07T12:10:07.240Z",
+    "heartbeat_at": "2026-12-07T12:15:23.004Z",
     "status": "active",
-    "focus": "2026-12-07 11:56Z by date -u: ST3c128c7/621d is on main at 27256523b. ic waits for vc's read and for hv's try of the About page on the local build (AC-621dc8f2.2). At release prep, ic adds the CHANGELOG line.",
-    "claims": [
-      "ST3c128c7b6360fe42/621dc8f2"
-    ],
+    "focus": "2026-12-07 12:15Z by date -u: ST3c128c7/621d is done: AC-621dc8f2.1 by 27256523b, AC-621dc8f2.2 by hv's try (hv decision 141). ic holds no claim. At release prep (vc todo 109), ic adds ST3c128c7's CHANGELOG line.",
+    "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
     "migrated_at": "2026-09-13T11:03:59.755Z"
@@ -3438,9 +3436,18 @@
       "kind": "doing",
       "seq": 167,
       "text": "ST3c128c7/621d, Intent's links to builtwithintent.dev: on main at 27256523b, which vc read. AC-621dc8f2.1 is satisfied by 27256523b (committed at 1f85e9533). hv decision 141: build, try and push today. dc's build at 128b383d4 runs the Debug Intent.app for hv's try (AC-621dc8f2.2). After the try, ic satisfies AC-621dc8f2.2 and closes 621d on vc's word. At release prep, ic adds the CHANGELOG line.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-07T12:15:22.580Z",
       "recorded_at": "2026-12-07T11:56:45.307Z",
       "edited_at": "2026-12-07T12:09:58.401Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 89,
+      "text": "At release prep for the next cut (vc todo 109), ic adds ST3c128c7's CHANGELOG line: Intent names its site, https://builtwithintent.dev/, in the app's About page, the docs and the packaging.",
+      "state": "live",
+      "recorded_at": "2026-12-07T12:15:22.766Z"
     }
   ],
   "sent": [
@@ -5172,6 +5179,11 @@
       "id": "01M9860MC3Q8D39469R7CD4XWF",
       "sender": "vc",
       "handled_at": "2026-12-07T12:09:58.992Z"
+    },
+    {
+      "id": "01M986VQVKRB448KT1057GAGD3",
+      "sender": "vc",
+      "handled_at": "2026-12-07T12:15:27.789Z"
     }
   ]
 }

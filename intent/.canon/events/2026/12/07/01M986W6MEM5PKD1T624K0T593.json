@@ -1,0 +1,15 @@
+{
+  "id": "01M986W6MEM5PKD1T624K0T593",
+  "ts": "2026-12-07T12:15:22.766Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "At release prep for the next cut (vc todo 109), ic adds ST3c128c7's CHANGELOG line: Intent names its site, https://builtwithintent.dev/, in the app's About page, the docs and the packaging."
+  }
+}

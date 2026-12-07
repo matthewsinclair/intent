@@ -1,0 +1,14 @@
+{
+  "id": "01M986VZXYQ9XQZS57DJGZ12F2",
+  "ts": "2026-12-07T12:15:15.903Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST3c128c7b6360fe42/AC-621dc8f2.2"
+  },
+  "payload": {
+    "evidence": "hv decision 141: hv's try of the About page on the Debug build at 128b383d4"
+  }
+}
