@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: a33d384c-36db-48a3-b68a-dd6472207731
-heartbeat_at: 2026-12-07 04:30Z
+heartbeat_at: 2026-12-07 05:21Z
 status: active
-focus: "2026-12-06 14:47Z by date -u: FOLDED on vc's FOLD 45 (quick, the day's close-down, hv's word through the Desk). Nothing open: no task, claim, slot, bank or background task. Hold 61 (tmp/wt-dc-batch2) and the removal of tmp/dc-batch stay with hv."
+focus: "2026-12-07 05:21Z by date -u: hold 61 is done on hv decision 138. tmp/wt-dc-batch2 and tmp/dc-batch are removed, and refs/attic/dc/wt-dc-batch2 keeps 27c28f27f. Nothing open. dc holds for vc's word."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- (2026-12-04 08:19Z by date -u) THE REMOVAL OF tmp/wt-dc-batch2. CONDITION: git worktree list no longer names tmp/wt-dc-batch2, because hv removed it in dc's window, or hv tells dc to send the removal and hv approves the prompt. Claude Code's permission check refused dc's removal at fold 40, because a removal needs a person's approval. vc put it to hv through the Desk with these two options. No other seat runs it, and dc does not send it without hv's word. The command, from the main checkout: git worktree remove tmp/wt-dc-batch2, never --force. The fold checks passed at 2026-12-04 03:06Z by date -u, and refs/attic/dc/wt-dc-batch2 holds its HEAD, 27c28f27f. Before dc sends it, dc runs the fold checks again. Nothing waits on it.
+_(none)_
 
 ## Watch-outs
 
