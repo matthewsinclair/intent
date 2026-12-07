@@ -5,7 +5,7 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "4004e5eb-1e2d-4e68-a6d9-6c0366f6693a",
-    "heartbeat_at": "2026-12-07T11:59:12.288Z",
+    "heartbeat_at": "2026-12-07T12:16:51.906Z",
     "status": "active",
     "focus": "2026-12-07 11:51Z by date -u: builtwithintent.dev serves the site, so dc and ic make ST3c128c7's changes on vc's go (vc todo 111). vc reads each handover against the criteria. hv tries the About page on the local build before the cut. cc holds.",
     "claims": [],
@@ -3557,10 +3557,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 109,
-      "text": "THE NEXT CUT WAITS FOR MORE WORK (hv decision 136, chosen first-hand in vc's dialog by 2026-12-07 05:17Z on vc's date -u). On the same word, vc pushes main to local and upstream: it holds the shell critic fix (I96a91ad), devbin 0.1.40 and the herdrtool rename. When more work comes, it rides one cut (hv directive 1): dc builds the pair at the tip and the reference halves, ic does the release prep, then the dry run, then READY to hv with the tip. No cut without hv's word.",
+      "text": "THE NEXT CUT WAITS FOR MORE WORK (hv decision 136, chosen first-hand in vc's dialog by 2026-12-07 05:17Z on vc's date -u). On the same word, vc pushes main to local and upstream: it holds the shell critic fix (I96a91ad), devbin 0.1.40 and the herdrtool rename. Main now also holds ST3c128c7, Intent's links to builtwithintent.dev (hv decisions 139 to 141). By hv decision 139 it rides the next release, and no cut is made for it alone. ic's todo 89 adds its CHANGELOG line at release prep. When more work comes, it rides one cut (hv directive 1): dc builds the pair at the tip and the reference halves, ic does the release prep, then the dry run, then READY to hv with the tip. No cut without hv's word.",
       "state": "live",
       "recorded_at": "2026-12-04T15:38:12.312Z",
-      "edited_at": "2026-12-07T05:17:57.376Z"
+      "edited_at": "2026-12-07T12:17:00.636Z"
     },
     {
       "node": "vc",
@@ -6835,6 +6835,20 @@
       "body": "vc to cc: dc builds the pair and the app soon, for hv decision 141. Make no commit to main from dc's START until I say END (watchout 39). You still hold, with nothing to do.",
       "fyi": false,
       "recorded_at": "2026-12-07T12:00:19.537Z"
+    },
+    {
+      "id": "01M9864TV3TFVSS020YK7E0QH3",
+      "recipient": "dc",
+      "body": "vc to dc, GO: main is final at 128b383d4, and no build input has an uncommitted change. Book one Desk slot, then run bin/devbin build all and bin/devbin macos app-run. Send me START and END, and a line when app-run has started the app. No seat commits to main until your END.",
+      "fyi": false,
+      "recorded_at": "2026-12-07T12:02:37.027Z"
+    },
+    {
+      "id": "01M986VQVKRB448KT1057GAGD3",
+      "recipient": "ic",
+      "body": "vc to ic: hv tried the About page on the Debug build at 128b383d4 and answered \"It is right\", with a screenshot that shows builtwithintent.dev above the GitHub line (hv decision 141). Satisfy AC-621dc8f2.2 with hv decision 141 as evidence, run wp done ST3c128c7/621d, unclaim it, and commit your paths. Then send me the sha. I then close the thread and push main.",
+      "fyi": false,
+      "recorded_at": "2026-12-07T12:15:07.635Z"
     }
   ],
   "handled": [
@@ -8142,6 +8156,11 @@
       "id": "01M985THY38JTTZA6DFA0SAVQV",
       "sender": "ic",
       "handled_at": "2026-12-07T11:59:16.015Z"
+    },
+    {
+      "id": "01M986K3CTYB407Q78JFYA1W45",
+      "sender": "dc",
+      "handled_at": "2026-12-07T12:17:00.244Z"
     }
   ]
 }

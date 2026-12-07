@@ -3,6 +3,7 @@
   "text": "The thread adds no builtwithintent.io URL and no builtwithintent.dev mail address, and each .dev link lands only after https://builtwithintent.dev/ answers 200 with the site.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "dc read 200 with the site at https://builtwithintent.dev/ at 2026-12-07 11:49:24Z, before the first .dev link landed at 920a2c34e (11:54:36Z). vc read the diffs of 920a2c34e, 27256523b, 3c3714e5e and 128b383d4: none adds a builtwithintent.io URL or a mail address."
   }
 }

@@ -1,0 +1,17 @@
+{
+  "id": "01M9864TV3TFVSS020YK7E0QH2",
+  "ts": "2026-12-07T12:02:37.027Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, GO: main is final at 128b383d4, and no build input has an uncommitted change. Book one Desk slot, then run bin/devbin build all and bin/devbin macos app-run. Send me START and END, and a line when app-run has started the app. No seat commits to main until your END.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

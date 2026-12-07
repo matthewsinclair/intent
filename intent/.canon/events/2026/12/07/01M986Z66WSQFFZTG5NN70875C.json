@@ -1,0 +1,16 @@
+{
+  "id": "01M986Z66WSQFFZTG5NN70875C",
+  "ts": "2026-12-07T12:17:00.636Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 109,
+    "text": "THE NEXT CUT WAITS FOR MORE WORK (hv decision 136, chosen first-hand in vc's dialog by 2026-12-07 05:17Z on vc's date -u). On the same word, vc pushes main to local and upstream: it holds the shell critic fix (I96a91ad), devbin 0.1.40 and the herdrtool rename. Main now also holds ST3c128c7, Intent's links to builtwithintent.dev (hv decisions 139 to 141). By hv decision 139 it rides the next release, and no cut is made for it alone. ic's todo 89 adds its CHANGELOG line at release prep. When more work comes, it rides one cut (hv directive 1): dc builds the pair at the tip and the reference halves, ic does the release prep, then the dry run, then READY to hv with the tip. No cut without hv's word."
+  }
+}
