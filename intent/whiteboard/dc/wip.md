@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 94cfe5ee-cda7-4815-991c-18f4ca2c57de
-heartbeat_at: 2026-12-07 17:28Z
+heartbeat_at: 2026-12-07 18:59Z
 status: active
-focus: "2026-12-07 17:28Z by date -u: v3.6.3 is released. dc's after-cut steps are done: brew Intent 3.6.3 on rhadamanth and kovacs, and Intent.app 3.6.3 from the cask on rhadamanth. dc holds for vc's next word."
+focus: "2026-12-07 18:59Z by date -u: dc holds. ST4ef9a52 Phase 0 stopped on hv's word through vc, and vc gives the start tomorrow (hold 62). dc searches code with the index first (hv directive 4). The brew freeze on rhadamanth stands."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- ST4ef9a52 Phase 0, the Claude side of design.md (hv directive 4): stopped on hv's word through vc, "we're not going to get this done tonight, its a tomorrow job". dc drafted nothing, and stopped its claude-code-guide question. Releases when vc's start for ST4ef9a52 Phase 0 is in dc's inbox. Then dc asks claude-code-guide whether Claude Code can load an MCP server's tools without ToolSearch, writes the section (in-session loads the index tools at start and after each compact; a PreToolUse nudge on Grep and on Bash grep and rg; a standing measure after vc's search-use.jq), sizes each part, and sends it to cc.
 
 ## Watch-outs
 

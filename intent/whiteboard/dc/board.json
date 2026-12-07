@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "94cfe5ee-cda7-4815-991c-18f4ca2c57de",
-    "heartbeat_at": "2026-12-07T17:28:30.669Z",
+    "heartbeat_at": "2026-12-07T18:59:07.310Z",
     "status": "active",
-    "focus": "2026-12-07 17:28Z by date -u: v3.6.3 is released. dc's after-cut steps are done: brew Intent 3.6.3 on rhadamanth and kovacs, and Intent.app 3.6.3 from the cask on rhadamanth. dc holds for vc's next word.",
+    "focus": "2026-12-07 18:59Z by date -u: dc holds. ST4ef9a52 Phase 0 stopped on hv's word through vc, and vc gives the start tomorrow (hold 62). dc searches code with the index first (hv directive 4). The brew freeze on rhadamanth stands.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -3671,6 +3671,14 @@
       "text": "releasing.md step 4's app block gives the manual swap from native/rust/target/dist/Intent.app.zip. Change it to the cask path that the v3.6.3 cut used: intent app stop, brew upgrade --cask matthewsinclair/intent/intent-app, intent app start, then spctl, stapler validate, intent app status and the plist check. Make the step's text agree with the section that already names intent-app. It rides the next cut, on vc's word of 2026-12-07; no edit tonight.",
       "state": "live",
       "recorded_at": "2026-12-07T17:28:29.819Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 62,
+      "text": "ST4ef9a52 Phase 0, the Claude side of design.md (hv directive 4): stopped on hv's word through vc, \"we're not going to get this done tonight, its a tomorrow job\". dc drafted nothing, and stopped its claude-code-guide question. Releases when vc's start for ST4ef9a52 Phase 0 is in dc's inbox. Then dc asks claude-code-guide whether Claude Code can load an MCP server's tools without ToolSearch, writes the section (in-session loads the index tools at start and after each compact; a PreToolUse nudge on Grep and on Bash grep and rg; a standing measure after vc's search-use.jq), sizes each part, and sends it to cc.",
+      "state": "live",
+      "recorded_at": "2026-12-07T18:59:03.628Z"
     }
   ],
   "sent": [
