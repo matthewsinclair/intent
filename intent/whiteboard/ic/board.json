@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "c045e315-0662-40e2-9d20-aef93237f904",
-    "heartbeat_at": "2026-12-07T17:53:25.891Z",
+    "heartbeat_at": "2026-12-07T18:59:21.613Z",
     "status": "active",
-    "focus": "2026-12-07 17:53Z by date -u: v3.6.3 is released, and its step 5 is done: https://builtwithintent.dev/ shows v3.6.3 after hv's push of 473af43 with Laksa's 0082377. ic has nothing open and holds for vc's next word. Watch-out 88: the brew freeze on rhadamanth stands. No claim, slot or worktree.",
+    "focus": "2026-12-07 18:59Z by date -u: ST4ef9a52 Phase 0 is stopped on hv's word through vc, a tomorrow job. Hold 35 keeps ic's draft findings for the interfaces section until vc gives the start. Directive 4 stands: ic searches code with the index first. Watch-out 88: the brew freeze on rhadamanth stands. No claim, slot or worktree.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -3477,6 +3477,14 @@
       "text": "Brew freeze on rhadamanth, the Desk's order of 17:30:44Z on its date -u, through vc: no brew update, upgrade or install on rhadamanth until the Desk says that devbin 0.1.41's cut has ended. If ic needs one, ic asks vc first. ic's step 5 (hold 34) needs no brew.",
       "state": "live",
       "recorded_at": "2026-12-07T17:31:34.714Z"
+    },
+    {
+      "node": "ic",
+      "kind": "hold",
+      "seq": 35,
+      "text": "ST4ef9a52 Phase 0, ic's section of design.md (the interfaces: the MCP tool's description, the intent search CLI, and the rule in the root-file templates under lib/templates/llm), holding until vc gives the start: hv, through vc on 2026-12-07, made it a tomorrow job. Nothing is written in the repo. ic's draft findings: the lang filter scopes an answer's complete verdict and the path filter does not, so in Intent every def, outline or context answer without lang says complete: false (shell has no grammar); unindexed names languages, not paths; no session-start step loads the tool. Draft notes: /private/tmp/claude-501/s/087445389774/scratchpad/st4ef9a52/findings.md.",
+      "state": "live",
+      "recorded_at": "2026-12-07T18:59:15.279Z"
     }
   ],
   "sent": [

@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: c045e315-0662-40e2-9d20-aef93237f904
-heartbeat_at: 2026-12-07 17:53Z
+heartbeat_at: 2026-12-07 18:59Z
 status: active
-focus: "2026-12-07 17:53Z by date -u: v3.6.3 is released, and its step 5 is done: https://builtwithintent.dev/ shows v3.6.3 after hv's push of 473af43 with Laksa's 0082377. ic has nothing open and holds for vc's next word. Watch-out 88: the brew freeze on rhadamanth stands. No claim, slot or worktree."
+focus: "2026-12-07 18:59Z by date -u: ST4ef9a52 Phase 0 is stopped on hv's word through vc, a tomorrow job. Hold 35 keeps ic's draft findings for the interfaces section until vc gives the start. Directive 4 stands: ic searches code with the index first. Watch-out 88: the brew freeze on rhadamanth stands. No claim, slot or worktree."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- ST4ef9a52 Phase 0, ic's section of design.md (the interfaces: the MCP tool's description, the intent search CLI, and the rule in the root-file templates under lib/templates/llm), holding until vc gives the start: hv, through vc on 2026-12-07, made it a tomorrow job. Nothing is written in the repo. ic's draft findings: the lang filter scopes an answer's complete verdict and the path filter does not, so in Intent every def, outline or context answer without lang says complete: false (shell has no grammar); unindexed names languages, not paths; no session-start step loads the tool. Draft notes: /private/tmp/claude-501/s/087445389774/scratchpad/st4ef9a52/findings.md.
 
 ## Watch-outs
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M98XZQ6F3G1GMW55Y4XMVA82",
+  "ts": "2026-12-07T18:59:15.279Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST4ef9a52 Phase 0, ic's section of design.md (the interfaces: the MCP tool's description, the intent search CLI, and the rule in the root-file templates under lib/templates/llm), holding until vc gives the start: hv, through vc on 2026-12-07, made it a tomorrow job. Nothing is written in the repo. ic's draft findings: the lang filter scopes an answer's complete verdict and the path filter does not, so in Intent every def, outline or context answer without lang says complete: false (shell has no grammar); unindexed names languages, not paths; no session-start step loads the tool. Draft notes: /private/tmp/claude-501/s/087445389774/scratchpad/st4ef9a52/findings.md."
+  }
+}
