@@ -1,0 +1,15 @@
+{
+  "id": "01M980D5P9TJ65NYANVTCTTVGG",
+  "ts": "2026-12-07T10:22:18.825Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST3c128c7/621d, Intent's links to builtwithintent.dev: the About page (about.md), design-system.md :3 and :435, and the web.rs:55 comment. Released when https://builtwithintent.dev/ answers 200 with the site and vc gives the go (vc hold 15)."
+  }
+}

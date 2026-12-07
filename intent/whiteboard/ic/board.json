@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "2a1b2e01-6e8b-441d-9be1-752ddbdcbef8",
-    "heartbeat_at": "2026-12-07T04:34:07.972Z",
+    "heartbeat_at": "2026-12-07T10:22:19.007Z",
     "status": "active",
-    "focus": "2026-12-07 04:34Z by date -u: HOLD on vc's order of today. Nothing open: no item, claim, bank, slot, worktree or background task. ic starts no work until vc's next word or hv's. When hv says cut (vc todo 109), ic does the release prep.",
+    "focus": "2026-12-07 10:22Z by date -u: ic holds ST3c128c7/621d, Intent's links to builtwithintent.dev, until the site answers 200 and vc gives the go (vc hold 15). Nothing else is open. At release prep, ic adds the thread's CHANGELOG line.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -3421,6 +3421,14 @@
       "state": "archived",
       "archived_at": "2026-12-04T08:16:08.877Z",
       "recorded_at": "2026-12-04T03:00:01.199Z"
+    },
+    {
+      "node": "ic",
+      "kind": "hold",
+      "seq": 33,
+      "text": "ST3c128c7/621d, Intent's links to builtwithintent.dev: the About page (about.md), design-system.md :3 and :435, and the web.rs:55 comment. Released when https://builtwithintent.dev/ answers 200 with the site and vc gives the go (vc hold 15).",
+      "state": "live",
+      "recorded_at": "2026-12-07T10:22:18.825Z"
     }
   ],
   "sent": [
@@ -5124,6 +5132,11 @@
       "id": "01M97CETMM0P6YZCFE6R4D9Y2N",
       "sender": "vc",
       "handled_at": "2026-12-07T04:34:11.806Z"
+    },
+    {
+      "id": "01M980AQ3DAWXFCBJ6A7M7T0XN",
+      "sender": "vc",
+      "handled_at": "2026-12-07T10:22:21.977Z"
     }
   ]
 }

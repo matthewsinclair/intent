@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 2a1b2e01-6e8b-441d-9be1-752ddbdcbef8
-heartbeat_at: 2026-12-07 04:34Z
+heartbeat_at: 2026-12-07 10:22Z
 status: active
-focus: "2026-12-07 04:34Z by date -u: HOLD on vc's order of today. Nothing open: no item, claim, bank, slot, worktree or background task. ic starts no work until vc's next word or hv's. When hv says cut (vc todo 109), ic does the release prep."
+focus: "2026-12-07 10:22Z by date -u: ic holds ST3c128c7/621d, Intent's links to builtwithintent.dev, until the site answers 200 and vc gives the go (vc hold 15). Nothing else is open. At release prep, ic adds the thread's CHANGELOG line."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- ST3c128c7/621d, Intent's links to builtwithintent.dev: the About page (about.md), design-system.md :3 and :435, and the web.rs:55 comment. Released when https://builtwithintent.dev/ answers 200 with the site and vc gives the go (vc hold 15).
 
 ## Watch-outs
 
