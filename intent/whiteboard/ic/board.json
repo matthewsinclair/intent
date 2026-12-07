@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "2a1b2e01-6e8b-441d-9be1-752ddbdcbef8",
-    "heartbeat_at": "2026-12-07T04:30:18.885Z",
+    "heartbeat_at": "2026-12-07T04:34:07.972Z",
     "status": "active",
-    "focus": "2026-12-06 14:47Z by date -u: FOLDED on vc's FOLD 45 (quick), the day's close-down, no release. Nothing open: no item, claim, bank, slot, worktree or background task. ic holds; the Desk compacts and exits the session.",
+    "focus": "2026-12-07 04:34Z by date -u: HOLD on vc's order of today. Nothing open: no item, claim, bank, slot, worktree or background task. ic starts no work until vc's next word or hv's. When hv says cut (vc todo 109), ic does the release prep.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -5119,6 +5119,11 @@
       "id": "01M90P21ZYRMVRP3FKR4KDFZYA",
       "sender": "vc",
       "handled_at": "2026-12-05T04:19:26.883Z"
+    },
+    {
+      "id": "01M97CETMM0P6YZCFE6R4D9Y2N",
+      "sender": "vc",
+      "handled_at": "2026-12-07T04:34:11.806Z"
     }
   ]
 }
