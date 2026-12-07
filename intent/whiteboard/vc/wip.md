@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 0f60eabc-51b5-440e-a576-27349e4cf068
-heartbeat_at: 2026-12-07 17:45Z
+heartbeat_at: 2026-12-07 17:54Z
 status: active
-focus: "2026-12-07 17:45Z by date -u: v3.6.3 is released and on rhadamanth, gyges and kovacs (hv decision 144). ic pushes the site's version with Laksa's 0082377 on hv's (a) (hv decision 145); vc then tells laksa-vc. BREW FREEZE on rhadamanth until devbin 0.1.41's cut ends (the Desk, 17:30:44Z)."
+focus: "2026-12-07 17:54Z by date -u: v3.6.3 is complete: released, on rhadamanth, gyges and kovacs, and on builtwithintent.dev (hv decisions 144 and 145). The seats hold with no step. BREW FREEZE on rhadamanth until devbin 0.1.41's cut ends (the Desk, 17:30:44Z)."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- AFTER v3.6.3, WHAT IS LEFT (v3.6.3 released at 3b8c2cf89e65, 17:24Z on 2026-12-07 by date -u; hv decision 144). (1) ic: the site's db/release.json and Laksa's 0082377 in one push (releasing.md step 5), on hv's (a) (hv decision 145). After the push, vc tells laksa-vc through the Desk that 0082377 is live. (2) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z on 2026-12-04; Devbin after its 0.1.41 cut. (3) devbin 0.1.41 carries devbin issue I81940f3, the asset bound that stopped this cut; Intent takes it at the 0.1.41 sweep. (edited)
+- AFTER v3.6.3, WHAT IS LEFT (v3.6.3 is complete on every step of releasing.md: hv decisions 144 and 145). (1) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z on 2026-12-04; Devbin after its 0.1.41 cut. (2) devbin 0.1.41 carries devbin issue I81940f3, the asset bound that stopped this cut; Intent takes it at the 0.1.41 sweep. (edited)
 
 ## Holds
 

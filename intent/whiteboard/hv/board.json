@@ -1476,9 +1476,10 @@
       "node": "hv",
       "kind": "decision",
       "seq": 145,
-      "text": "(hv, 2026-12-07, first-hand in vc's window, read by 17:45Z on vc's date -u; the options' wording vc's, the choice hv's) THE SITE'S v3.6.3 VERSION GOES OUT IN ONE PUSH WITH LAKSA'S 0082377. hv's words: \"> site version (a)\". vc's options were: (a) \"One push puts out the 3.6.3 version and your canonical-link commit 0082377 together. I then tell laksa-vc that 0082377 is live.\" (b) \"You push 0082377 yourself first. The site shows 3.6.2 until ic pushes the version.\" So ic writes db/release.json in ~/Devel/prj/Sites/intent and pushes it with 0082377, by releasing.md step 5 (hv decision 47). After the push, vc tells laksa-vc through the Desk that 0082377 is live, for Laksa's hv decision 158. This executes the site step of hv decision 144, whose premise proved false.",
+      "text": "(hv, 2026-12-07, first-hand in vc's window, read by 17:45Z on vc's date -u; the options' wording vc's, the choice hv's) THE SITE'S v3.6.3 VERSION GOES OUT IN ONE PUSH WITH LAKSA'S 0082377. hv's words: \"> site version (a)\". vc's options were: (a) \"One push puts out the 3.6.3 version and your canonical-link commit 0082377 together. I then tell laksa-vc that 0082377 is live.\" (b) \"You push 0082377 yourself first. The site shows 3.6.2 until ic pushes the version.\" So ic writes db/release.json in ~/Devel/prj/Sites/intent and pushes it with 0082377, by releasing.md step 5 (hv decision 47). After the push, vc tells laksa-vc through the Desk that 0082377 is live, for Laksa's hv decision 158. This executes the site step of hv decision 144, whose premise proved false. Executed: ic committed 473af43 on 0082377 and its dry run passed, but ic's own permission check refused the push at 17:47Z. hv ran bin/devbin sites gitpush --sites=intent from ~/Devel/prj/Laksa. hv's screenshot at 17:52:09Z shows v3.6.3 on builtwithintent.dev. ic read 473af43cd79d on local, origin and upstream at 17:52:55Z, with the canonical link on the page. vc told laksa-vc through the Desk at 17:54Z.",
       "state": "live",
-      "recorded_at": "2026-12-07T17:45:22.985Z"
+      "recorded_at": "2026-12-07T17:45:22.985Z",
+      "edited_at": "2026-12-07T17:54:06.274Z"
     }
   ],
   "sent": [],
