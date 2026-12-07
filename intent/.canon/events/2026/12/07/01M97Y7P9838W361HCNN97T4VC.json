@@ -1,0 +1,15 @@
+{
+  "id": "01M97Y7P9838W361HCNN97T4VC",
+  "ts": "2026-12-07T09:44:22.056Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-07, first-hand in dc's window, read by 09:42Z on dc's date -u; relayed to vc by dc's live message, not heard first-hand by vc; the wording hv's, verbatim, with each line break shown as \" / \") INTENT HAS TWO NEW DOMAINS: builtwithintent.dev IS THE MAIN ONE, AND builtwithintent.io IS THE SECONDARY ONE. INTENT MAKES THE CHANGES IT NEEDS, AND THEY RIDE THE NEXT RELEASE. NO RELEASE IS CUT FOR THEM ALONE. hv: \"Heads up: I now have a new domain for intent (well, two, actually): / builtwithintent.dev / builtwithintent.io / The .dev will be the main one, with .io as a secondary domain that points to the same service in Laksa. prodinfra-gc is doing the DNS and Google Apps config work now. You can ping it to get the details and let it know you're here to work to affect the changes here in the Intent project as needed. This shouldn't require a new intent release for this, but we whould make whatever changes we need to make and then they'll be included in the next Intent release (unless I'm missing something important). / As a sidenote: I am using this convention: \"builtwith*.{io,dev}\" for a few projects: Webber and Arca, as well as Intent. Just to be aware of that.\" dc takes it on this word: dc asks prodinfra-gc for the details, surveys the tree read-only, and sends vc the scope, with the seat that owns each change, before any write."
+  }
+}

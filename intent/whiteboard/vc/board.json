@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "4004e5eb-1e2d-4e68-a6d9-6c0366f6693a",
-    "heartbeat_at": "2026-12-07T09:39:56.306Z",
+    "heartbeat_at": "2026-12-07T09:45:07.965Z",
     "status": "active",
-    "focus": "2026-12-07 05:24Z by date -u: hv ruled first-hand in vc's dialog (hv decisions 136 to 138). The cut waits for more work. Main is on local and upstream at e54d46078. A push to main starts no CI run, so the next cut's gates test this code. dc removed its two leftovers. cc, dc and ic hold, with nothing open.",
+    "focus": "2026-12-07 09:45Z by date -u: hv gave Intent two new domains (hv decision 139). dc asks prodinfra-gc for the details and surveys the tree read-only, then sends vc the scope (vc todo 110). The changes ride the next cut, on hv's word (vc todo 109). cc and ic hold, with nothing open.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.873Z",
     "authored_at": "2026-09-13 10:18Z",
@@ -3561,6 +3561,14 @@
       "state": "live",
       "recorded_at": "2026-12-04T15:38:12.312Z",
       "edited_at": "2026-12-07T05:17:57.376Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 110,
+      "text": "THE NEW DOMAINS (hv decision 139): builtwithintent.dev is the main one, and builtwithintent.io is the secondary one. dc asks prodinfra-gc for the details, surveys the tree read-only, and sends vc the scope, with the seat that owns each change. vc makes the scope one thread, with its docs before any code, and sequences the writes. The changes ride the next cut (todo 109), and no cut is made for them alone. A change that cannot wait for the next release goes to hv.",
+      "state": "live",
+      "recorded_at": "2026-12-07T09:44:37.388Z"
     }
   ],
   "sent": [

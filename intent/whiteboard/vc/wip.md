@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 4004e5eb-1e2d-4e68-a6d9-6c0366f6693a
-heartbeat_at: 2026-12-07 09:39Z
+heartbeat_at: 2026-12-07 09:45Z
 status: active
-focus: "2026-12-07 05:24Z by date -u: hv ruled first-hand in vc's dialog (hv decisions 136 to 138). The cut waits for more work. Main is on local and upstream at e54d46078. A push to main starts no CI run, so the next cut's gates test this code. dc removed its two leftovers. cc, dc and ic hold, with nothing open."
+focus: "2026-12-07 09:45Z by date -u: hv gave Intent two new domains (hv decision 139). dc asks prodinfra-gc for the details and surveys the tree read-only, then sends vc the scope (vc todo 110). The changes ride the next cut, on hv's word (vc todo 109). cc and ic hold, with nothing open."
 claims: []
 ---
 
@@ -19,6 +19,7 @@ _(none)_
 
 - AFTER v3.6.2, WHAT IS LEFT (edited 2026-12-07 05:23Z by date -u: item 3 is done, as dc removed both leftovers on hv decision 138). (1) gyges: brew upgrade matthewsinclair/intent/intent, then intent use brew. An act on gyges is hv's, and the Desk lists it for hv. (2) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z on 2026-12-04; Devbin after its cut. Projects with no team stay as they are. (edited)
 - THE NEXT CUT WAITS FOR MORE WORK (hv decision 136, chosen first-hand in vc's dialog by 2026-12-07 05:17Z on vc's date -u). On the same word, vc pushes main to local and upstream: it holds the shell critic fix (I96a91ad), devbin 0.1.40 and the herdrtool rename. When more work comes, it rides one cut (hv directive 1): dc builds the pair at the tip and the reference halves, ic does the release prep, then the dry run, then READY to hv with the tip. No cut without hv's word. (edited)
+- THE NEW DOMAINS (hv decision 139): builtwithintent.dev is the main one, and builtwithintent.io is the secondary one. dc asks prodinfra-gc for the details, surveys the tree read-only, and sends vc the scope, with the seat that owns each change. vc makes the scope one thread, with its docs before any code, and sequences the writes. The changes ride the next cut (todo 109), and no cut is made for them alone. A change that cannot wait for the next release goes to hv.
 
 ## Holds
 

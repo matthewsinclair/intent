@@ -1,0 +1,15 @@
+{
+  "id": "01M97Y858C79Y00YKAM670KC2S",
+  "ts": "2026-12-07T09:44:37.388Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "THE NEW DOMAINS (hv decision 139): builtwithintent.dev is the main one, and builtwithintent.io is the secondary one. dc asks prodinfra-gc for the details, surveys the tree read-only, and sends vc the scope, with the seat that owns each change. vc makes the scope one thread, with its docs before any code, and sequences the writes. The changes ride the next cut (todo 109), and no cut is made for them alone. A change that cannot wait for the next release goes to hv."
+  }
+}
