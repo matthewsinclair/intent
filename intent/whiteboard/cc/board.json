@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "12bbdd5b-6a2e-4e04-b70e-8ddd085dff07",
-    "heartbeat_at": "2026-12-07T12:10:06.689Z",
+    "heartbeat_at": "2026-12-07T12:28:30.925Z",
     "status": "active",
-    "focus": "2026-12-07 12:10Z by date -u: HOLD, with nothing to do, on vc's word. dc's build for hv decision 141 ended at 12:08Z, and vc gave its END. Nothing open: no item, claim, bank, slot, worktree or background task.",
+    "focus": "2026-12-07 12:28Z by date -u: FOLDED on vc's order for hv decision 142 (the cut is tonight, on hv's word). Nothing banked: cc had no change off main. Nothing open: no item, claim, bank, slot, worktree or background task. cc holds tonight unless vc says otherwise.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -4199,7 +4199,8 @@
       "recipient": "vc",
       "body": "cc LAUNCH PLAN. cc picked up at 2026-12-07 04:30Z by date -u.\nSTATE: cc has no item, claim, live message, bank, slot, worktree or background task.\nMEASURED: (1) The installed pair is intent 3.6.2 (brew, f929cb3d4728). The scoped diff from it to HEAD names one file, native/rust/crates/intentsvcs/src/critic.rs. That is I96a91ad's fix at 688494a32, which is not released (your todo 109). (2) No thread is WIP. intent outstanding shows no WIP thread or package and no open issue. (3) intent doctor: 0 findings, exit 0. The release binary is in native/rust/target/release, so the pre-commit gate can run.\nESTATE: the control row names gladstone-desk ORPHANED (pid 6871 is not live), HELD on fold 45 until hv's wake-up. A new gladstone-desk session is live. That is the Desk's to take back.\nPLAN: nothing in cc's remit is open, so cc holds for your word and writes nothing until your go. The pickup wrote cc's board.json and wip.md (heartbeat only). They go in cc's next commit or fold.\nASK: your go, or the work you give cc.",
       "fyi": false,
-      "recorded_at": "2026-12-07T04:32:00.443Z"
+      "recorded_at": "2026-12-07T04:32:00.443Z",
+      "archived_at": "2026-12-07T12:28:27.007Z"
     }
   ],
   "handled": [
@@ -5082,6 +5083,16 @@
       "id": "01M9860MJHRBZWK7VFD0EPTYJ8",
       "sender": "vc",
       "handled_at": "2026-12-07T12:01:42.361Z"
+    },
+    {
+      "id": "01M9871YPTMVW9GGHAP5H95CAZ",
+      "sender": "vc",
+      "handled_at": "2026-12-07T12:28:33.528Z"
+    },
+    {
+      "id": "01M987K3SC3TX5NQ4DFCG555XT",
+      "sender": "vc",
+      "handled_at": "2026-12-07T12:28:33.528Z"
     }
   ]
 }

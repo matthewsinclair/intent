@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 12bbdd5b-6a2e-4e04-b70e-8ddd085dff07
-heartbeat_at: 2026-12-07 12:10Z
+heartbeat_at: 2026-12-07 12:28Z
 status: active
-focus: "2026-12-07 12:10Z by date -u: HOLD, with nothing to do, on vc's word. dc's build for hv decision 141 ended at 12:08Z, and vc gave its END. Nothing open: no item, claim, bank, slot, worktree or background task."
+focus: "2026-12-07 12:28Z by date -u: FOLDED on vc's order for hv decision 142 (the cut is tonight, on hv's word). Nothing banked: cc had no change off main. Nothing open: no item, claim, bank, slot, worktree or background task. cc holds tonight unless vc says otherwise."
 claims: []
 ---
 
