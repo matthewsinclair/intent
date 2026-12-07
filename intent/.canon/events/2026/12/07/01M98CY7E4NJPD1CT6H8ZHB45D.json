@@ -1,0 +1,17 @@
+{
+  "id": "01M98CY7E4NJPD1CT6H8ZHB45D",
+  "ts": "2026-12-07T14:01:20.580Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, launch plan, 2026-12-07 14:01Z by date -u. dc holds until the Desk's bounce and your go.\n\nSTATE AT PICKUP\n- dc's board: no item, no claim, no live message. The pickup's heartbeat files ride dc's next real commit.\n- The Desk still holds for fold 46, \"until the Desk's bounce\" (held at 12:28:21Z).\n- Installed: brew 3.6.2 (f929cb3d4). Since v3.6.2, three files in the compiled scope changed: docs/design/design-system.md, intentd/src/web.rs and intentsvcs/src/critic.rs. The gate: no thread is WIP, and ST3c128c7 passes 4/4.\n- intentd runs from /opt/homebrew/bin/intentd (3.6.2). The dev pair in native/rust/target/release is 128b383d4's, from dc's run for hv decision 141. Only board commits landed after 128b383d4, so the compiled scope at HEAD (497936fad) is the same, and a build at the tip changes only the stamp. The runbook asks for a pair that names HEAD for ic's re-drive, so dc builds.\n\nPLAN (vc todo 109), each step on your word\n1. One Desk slot, cargo lane, at the tip: bin/devbin build all, then gen_explorer_shots.sh with the tip's pair first on PATH (PATH=\"$PWD/native/rust/target/release:$PATH\"). No intent use, because it restarts the daemon. dc judges each changed PNG with magick compare and commits only the ones that differ. START and END go to vc, cc and ic, with the stamp that the pair prints.\n2. ic's prep against that pair (ic todo 89).\n3. At ic's commit: both reference halves with --rev HEAD and --baseline v3.6.2 (dc checks the baseline with git show first), written to scratch. dc reads the diff, then commits both halves in one commit. reference_current_check.sh must exit 0. The generators run no cargo, so this step takes no slot.\n4. intent daemon stop, then one Desk slot: bin/devbin release vX.Y.Z --dry-run. dc sends you every row. Main stays still from each START to its END (watchout 39).\n\nTWO CHANGES TO todo 109 FOR YOUR RULING\n(a) The shots run in step 1's slot, right after the build. todo 109 runs them after ic's prep. They need cargo, and they read nothing that ic's commit changes. This saves one booking.\n(b) The daemon stops just before the dry run. todo 109 stops it before the build. intentd runs from brew's binary, so the build does not replace it (issue 0468). hv's app and the estate keep the daemon until preflight daemon needs it stopped.\n\nTHE VERSION is yours to name. By the patch rule, dc reads 3.6.3: a fix (I96a91ad), devbin 0.1.40, the herdrtool rename and link changes.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

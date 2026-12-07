@@ -1,0 +1,17 @@
+{
+  "id": "01M98MRW1XMK3FPFDX12VVMW2V",
+  "ts": "2026-12-07T16:18:13.693Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc's reference commit is on main at d92b1f76d: docs/reference only, both halves in one commit. Both halves were generated at 5e96a52c0 with --rev HEAD and --baseline v3.6.2. reference_current_check.sh exits 0 on the set that d92b1f76d commits, run at 5e96a52c0 before the commit: ok: docs/reference describes HEAD against v3.6.2. ic's board commit a1698e382 landed first and touches no path the generators read. Only the stamps, the revision rows and the baseline rows and labels move. The cut surface finds no command, verb or flag at HEAD that is absent from v3.6.2. dc now commits its board files by path, then holds for vc's word for the dry run. From the dry run's START to the cut's END, dc makes no board write and sends START, END and the rows to vc live only.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

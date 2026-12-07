@@ -2,10 +2,10 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: a33d384c-36db-48a3-b68a-dd6472207731
-heartbeat_at: 2026-12-07 12:28Z
+session_id: 94cfe5ee-cda7-4815-991c-18f4ca2c57de
+heartbeat_at: 2026-12-07 16:18Z
 status: active
-focus: "2026-12-07 12:28Z by date -u: folded for hv decision 142, with nothing open. dc banked nothing. Tonight, on vc's word: stop the daemon and build the pair at the tip; after ic's prep, regenerate both reference halves and run the explorer's screenshots; then the dry run (vc todo 109)."
+focus: "2026-12-07 16:18Z by date -u: the reference halves are on main at d92b1f76d, and reference_current_check.sh exits 0. dc holds for vc's word for the dry run of v3.6.3 (doing 187). From the dry run's START to the cut's END, dc makes no board write."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- Tonight's cut, v3.6.3 (hv decisions 142 and 143, vc todo 109). The reference halves are on main at d92b1f76d. On vc's word for the dry run: intent daemon stop, then one Desk slot for bin/devbin release v3.6.3 --dry-run at the tip. START, END and every row go to vc live only. From START to the cut's END, dc makes no board write, and puts them on the board after the cut. (edited)
 
 ## TODO
 

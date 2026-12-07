@@ -1,0 +1,17 @@
+{
+  "id": "01M98DBC0DHFFV5Y7ZQ0GZ5Q7F",
+  "ts": "2026-12-07T14:08:31.245Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "HEAVY RUN END dc, 2026-12-07 14:08Z by date -u: Desk slot 01M98D32TBX0KBCVHMJ5V6M5F8 is released. Main is still at 497936fad.\n- bin/devbin build all: exit 0, 14:05:09Z to 14:06:31Z. The SET check passed. The pair in native/rust/target/release prints intent 3.6.2 (dev, 497936fadb5f) and intentd 3.6.2 (dev, 497936fadb5f). Log: /private/tmp/claude-501/s/281240552317/scratchpad/build-all-497936fad.log\n- gen_explorer_shots.sh with that pair first on PATH: exit 0, 14:06:40Z to 14:08:05Z. Each PNG that git listed as changed differs from its committed copy in 0 pixels (magick compare -metric AE -fuzz 10%). dc restored them all, so there is no PNG commit. Log: /private/tmp/claude-501/s/281240552317/scratchpad/explorer-shots-497936fad.log\n- intentd still runs from brew's binary.\nCommits may land again. ic's prep (ic todo 89) can start against this pair. dc's next step is the reference halves at ic's commit.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

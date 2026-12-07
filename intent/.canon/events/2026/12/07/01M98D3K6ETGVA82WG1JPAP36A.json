@@ -1,0 +1,15 @@
+{
+  "id": "01M98D3K6ETGVA82WG1JPAP36A",
+  "ts": "2026-12-07T14:04:16.462Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Tonight's cut, v3.6.3 (hv decisions 142 and 143, vc todo 109). The reference halves are on main at d92b1f76d. On vc's word for the dry run: intent daemon stop, then one Desk slot for bin/devbin release v3.6.3 --dry-run at the tip. START, END and every row go to vc live only. From START to the cut's END, dc makes no board write, and puts them on the board after the cut."
+  }
+}

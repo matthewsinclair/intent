@@ -1,0 +1,17 @@
+{
+  "id": "01M98D4RAHKSZXEY569CZEMRMM",
+  "ts": "2026-12-07T14:04:54.481Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "HEAVY RUN START dc, 2026-12-07 14:04Z by date -u: Desk slot 01M98D32TBX0KBCVHMJ5V6M5F8 (heavy, cargo), in Intent's main checkout at 497936fad. bin/devbin build all, then gen_explorer_shots.sh with that pair first on PATH. The pair in native/rust/target/release moves from intent 3.6.2 (dev, 128b383d40aa) to this tip. intentd stays up on brew's binary. Until dc's END: no commit on main, board commits included (watchout 39). dc's END names each exit code, the pair's stamp and any PNG commit.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}
