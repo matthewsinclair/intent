@@ -7,5 +7,6 @@ Steel threads and intentd in the menu bar, and intent:// links from anywhere.
 - {app}
 - source tree {tree}
 - Built by `int macos app-build` from Intent/native/macos.
+- [builtwithintent.dev](https://builtwithintent.dev/)
 - [github.com/matthewsinclair/intent](https://github.com/matthewsinclair/intent)
 - [Matthew Sinclair](https://matthewsinclair.com)

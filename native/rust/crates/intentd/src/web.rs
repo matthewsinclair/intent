@@ -52,7 +52,7 @@ use crate::registry::Registry;
 ///
 /// **THE PROJECT'S OWN MARK, EMBEDDED FROM THE ONE COPY THE REPOSITORY ALREADY
 /// CARRIES** -- `docs/design/intent-logo.svg`, byte-identical to the one
-/// `intent.laksa.io` serves. Not copied into this crate: a second copy is a
+/// `builtwithintent.dev` serves. Not copied into this crate: a second copy is a
 /// second thing to update when the mark changes, and the failure is the kind
 /// nobody notices, because a stale logo still renders.
 const TURTLE: &str = include_str!("../../../../../docs/design/intent-logo.svg");
