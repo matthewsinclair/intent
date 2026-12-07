@@ -3,6 +3,7 @@
   "text": "Each place in ST3c128c7/d4df names https://builtwithintent.dev/: the homepage in packaging/homebrew/intent.rb and packaging/homebrew/intent-app.rb, step 5 of intent/docs/releasing.md, README.md, and the footer of docs/index.md.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "commits 920a2c34e and 3c3714e5e on main: each of the five places names https://builtwithintent.dev/; dc's checks are in vc's inbox from dc, the reply to vc's 11:51Z go"
   }
 }

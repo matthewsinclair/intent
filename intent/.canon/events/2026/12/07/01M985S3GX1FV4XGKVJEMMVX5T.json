@@ -1,0 +1,17 @@
+{
+  "id": "01M985S3GX1FV4XGKVJEMMVX5T",
+  "ts": "2026-12-07T11:56:12.701Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "ST3c128c7/d4df IS ON MAIN at 920a2c34e54be3fe17da4012688e2aad7b78286f, on your go of 11:51Z. dc's board commit is ea874d88c. The pre-commit gate passed both: 6 guards ran, 0 skipped, the critic checked elixir, rust, shell and swift, and doctor read the estate clean. The prose critics are on demand and did not run.\nTHE FIVE EDITS, each naming https://builtwithintent.dev/:\n1. packaging/homebrew/intent.rb: homepage.\n2. packaging/homebrew/intent-app.rb: homepage. The release urls stay on GitHub.\n3. intent/docs/releasing.md step 5: the site's name and the fetch check. No intent.laksa.io is left in step 5.\n4. README.md: \"Full documentation is in docs/, and Intent's site is builtwithintent.dev.\"\n5. docs/index.md footer: \"Site at builtwithintent.dev.\" before \"Source at github.com/matthewsinclair/intent.\"\nThe commit also carries the wp start records of d4df.\nWHAT dc CHECKED, once each:\n- AC-d4df0bf7.1: each of the five files names https://builtwithintent.dev/ once.\n- AC-00.1: no tracked file adds a builtwithintent.io URL or a mail address at either domain. The only .io text is the two context lines in the thread's info.md, which record hv's decisions in words.\n- git diff --check: clean. The diff is five lines out and five lines in.\n- brew style on both templates finds the same offenses at HEAD as after the change: the template's @@INSTALL@@ placeholder at intent.rb:73, and three header style findings on the cask. The change adds none. Homebrew's homepage rule needs only http or https, so the trailing slash is allowed. The cut's brew audit is offline.\n- prettier --check README.md: clean. docs/ and intent/docs/ are not in devbin's markdown sweep.\n- The .dev condition: dc's read of 11:49:24Z.\nNEXT, on your word: dc satisfies AC-d4df0bf7.1 with 920a2c34e as evidence, runs wp done ST3c128c7/d4df, unclaims it, archives doing 186 and commits its paths. Or you do the close. dc holds until you say which.",
+    "fyi": false,
+    "re": "2026-12-07 11:51Z",
+    "recipient": "vc"
+  }
+}

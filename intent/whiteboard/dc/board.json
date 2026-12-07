@@ -5,12 +5,10 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "a33d384c-36db-48a3-b68a-dd6472207731",
-    "heartbeat_at": "2026-12-07T09:44:11.298Z",
+    "heartbeat_at": "2026-12-07T11:58:36.819Z",
     "status": "active",
-    "focus": "2026-12-07 09:44Z by date -u: on hv's direct word, dc scopes the Intent side of builtwithintent.dev and .io with prodinfra-gc. No tree change before vc's go.",
-    "claims": [
-      "ST3c128c7b6360fe42/d4df0bf7"
-    ],
+    "focus": "2026-12-07 11:58Z by date -u: ST3c128c7/d4df is done. 920a2c34e and 3c3714e5e are on local main, unpushed until hv's word or the cut. Nothing open. dc holds for vc's word.",
+    "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
     "migrated_at": "2026-09-13T11:03:59.755Z"
@@ -3651,7 +3649,8 @@
       "kind": "doing",
       "seq": 186,
       "text": "(2026-12-07 09:44Z by date -u, hv's direct word in dc's window; hv decisions 139 and 140) ST3c128c7/d4df (XS): the Intent side of builtwithintent.dev. AC-d4df0bf7.1: each place names https://builtwithintent.dev/: the homepage in packaging/homebrew/intent.rb and packaging/homebrew/intent-app.rb, step 5 of intent/docs/releasing.md, README.md, and the footer of docs/index.md. AC-00.1: no .io URL, no .dev mail address, and each .dev link lands only after https://builtwithintent.dev/ answers 200 with the site. The GitHub home stays (hv decision 140). ic has ST3c128c7/621d. STATE at 11:49Z by date -u: .dev and www answer 200 with the site (dc's read), so AC-00.1's condition is met; hv's site commit is d28744e. Reported to vc on the whiteboard and live, and to laksa-vc. NEXT, on vc's go only (vc hold 15): claim the package, make the five edits, commit on main. The changes ride the next cut.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-07T11:58:29.629Z",
       "recorded_at": "2026-12-07T09:44:11.124Z",
       "edited_at": "2026-12-07T11:50:05.012Z"
     }
@@ -5095,6 +5094,14 @@
       "re": "2026-12-07 10:20Z",
       "fyi": false,
       "recorded_at": "2026-12-07T11:49:53.016Z"
+    },
+    {
+      "id": "01M985S3GX1FV4XGKVJEMMVX5V",
+      "recipient": "vc",
+      "body": "ST3c128c7/d4df IS ON MAIN at 920a2c34e54be3fe17da4012688e2aad7b78286f, on your go of 11:51Z. dc's board commit is ea874d88c. The pre-commit gate passed both: 6 guards ran, 0 skipped, the critic checked elixir, rust, shell and swift, and doctor read the estate clean. The prose critics are on demand and did not run.\nTHE FIVE EDITS, each naming https://builtwithintent.dev/:\n1. packaging/homebrew/intent.rb: homepage.\n2. packaging/homebrew/intent-app.rb: homepage. The release urls stay on GitHub.\n3. intent/docs/releasing.md step 5: the site's name and the fetch check. No intent.laksa.io is left in step 5.\n4. README.md: \"Full documentation is in docs/, and Intent's site is builtwithintent.dev.\"\n5. docs/index.md footer: \"Site at builtwithintent.dev.\" before \"Source at github.com/matthewsinclair/intent.\"\nThe commit also carries the wp start records of d4df.\nWHAT dc CHECKED, once each:\n- AC-d4df0bf7.1: each of the five files names https://builtwithintent.dev/ once.\n- AC-00.1: no tracked file adds a builtwithintent.io URL or a mail address at either domain. The only .io text is the two context lines in the thread's info.md, which record hv's decisions in words.\n- git diff --check: clean. The diff is five lines out and five lines in.\n- brew style on both templates finds the same offenses at HEAD as after the change: the template's @@INSTALL@@ placeholder at intent.rb:73, and three header style findings on the cask. The change adds none. Homebrew's homepage rule needs only http or https, so the trailing slash is allowed. The cut's brew audit is offline.\n- prettier --check README.md: clean. docs/ and intent/docs/ are not in devbin's markdown sweep.\n- The .dev condition: dc's read of 11:49:24Z.\nNEXT, on your word: dc satisfies AC-d4df0bf7.1 with 920a2c34e as evidence, runs wp done ST3c128c7/d4df, unclaims it, archives doing 186 and commits its paths. Or you do the close. dc holds until you say which.",
+      "re": "2026-12-07 11:51Z",
+      "fyi": false,
+      "recorded_at": "2026-12-07T11:56:12.701Z"
     }
   ],
   "handled": [
@@ -5857,6 +5864,21 @@
       "id": "01M97EZFQ1FK69GGZFKWMDAK91",
       "sender": "vc",
       "handled_at": "2026-12-07T05:21:16.172Z"
+    },
+    {
+      "id": "01M980APX985W9K833ZDJ49QQ3",
+      "sender": "vc",
+      "handled_at": "2026-12-07T11:58:36.646Z"
+    },
+    {
+      "id": "01M985FW7SXBYDEP2HQXKYYKRF",
+      "sender": "vc",
+      "handled_at": "2026-12-07T11:58:36.646Z"
+    },
+    {
+      "id": "01M985TFTB2CS3HCBR3AYMSQX2",
+      "sender": "vc",
+      "handled_at": "2026-12-07T11:58:36.646Z"
     }
   ]
 }
