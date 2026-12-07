@@ -1,5 +1,5 @@
 ---
-verblock: "04 Dec 2026:v4.55: vc - DOING and TODO only"
+verblock: "07 Dec 2026:v4.56: vc - DOING and TODO only"
 intent_version: 3.6.2
 ---
 
@@ -7,11 +7,11 @@ intent_version: 3.6.2
 
 ## DOING
 
-- (none: the team holds for hv's word)
+- dc removes tmp/wt-dc-batch2 and tmp/dc-batch on hv's word (vc's todo 108, `intent wb show vc`).
 
 ## TODO
 
-- Cut the next release on hv's word (vc's todo 109, `intent wb show vc`).
-- After v3.6.2: gyges' brew upgrade, each team's project upgrade and dc's worktree removal (vc's todo 108, `intent wb show vc`).
+- Cut the next release when more work comes, on hv's word (vc's todo 109, `intent wb show vc`).
+- After v3.6.2: gyges' brew upgrade and each team's project upgrade (vc's todo 108, `intent wb show vc`).
 - Parked for hv: ST9f245bf and the older Not Started threads (`intent st list --status tbc`).
 - Laksa and Conflab take Intent's upgrade in their own sessions (hv decision 114).

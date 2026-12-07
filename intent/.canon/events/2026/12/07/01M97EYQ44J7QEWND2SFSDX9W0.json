@@ -1,0 +1,15 @@
+{
+  "id": "01M97EYQ44J7QEWND2SFSDX9W0",
+  "ts": "2026-12-07T05:17:19.364Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-07, first-hand in vc's question dialog in vc's window, answered by 05:17Z on vc's date -u; the options' wording vc's, the choice hv's) dc REMOVES tmp/wt-dc-batch2 AND tmp/dc-batch. hv chose \"dc removes both (Recommended)\": \"dc runs its fold checks again, then sends git worktree remove tmp/wt-dc-batch2 (no --force) and the removal of tmp/dc-batch. You approve each prompt in intent-dc's window (XS). The attic ref keeps the commit, and the logs are deleted.\" refs/attic/dc/wt-dc-batch2 keeps 27c28f27f. This releases dc's hold 61."
+  }
+}

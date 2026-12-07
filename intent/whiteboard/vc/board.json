@@ -3529,10 +3529,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 108,
-      "text": "AFTER v3.6.2, WHAT IS LEFT (edited 2026-12-04 15:38Z by date -u). (1) gyges: brew upgrade matthewsinclair/intent/intent, then intent use brew. No seat reaches gyges, so it is hv's, and the Desk lists it for hv. (2) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z; Devbin after its cut. Projects with no team stay as they are. (3) dc's hold 61: hv types ! git worktree remove tmp/wt-dc-batch2 in intent-dc's window, or tells dc to send it and approves the prompt. The Desk lists it for hv.",
+      "text": "AFTER v3.6.2, WHAT IS LEFT (edited 2026-12-07 05:17Z by date -u). (1) gyges: brew upgrade matthewsinclair/intent/intent, then intent use brew. An act on gyges is hv's, and the Desk lists it for hv. (2) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z on 2026-12-04; Devbin after its cut. Projects with no team stay as they are. (3) dc removes tmp/wt-dc-batch2 and tmp/dc-batch on hv decision 138 (2026-12-07), and hv approves each of dc's prompts in intent-dc's window.",
       "state": "live",
       "recorded_at": "2026-12-04T09:22:16.816Z",
-      "edited_at": "2026-12-04T15:38:11.952Z"
+      "edited_at": "2026-12-07T05:17:57.867Z"
     },
     {
       "node": "vc",
@@ -3557,9 +3557,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 109,
-      "text": "THE NEXT CUT WAITS ON hv (2026-12-04 15:38Z by date -u). Main holds changes that are not released or pushed: the shell critic fix I96a91ad (688494a32, closed at 15ed65d2e), devbin 0.1.40 (ddafeac57, devbin-vc's sweep) and the herdrtool rename (63da49d65, on hv's word through the Desk at 15:28Z). vc read cc's proof and accepted it: the test failed on red.diff on its own assertion, format, clippy and doc were green, the test passed on v1, and the landed patch id e2c9cfdc572c is the judged bank's. vc put two decisions to hv in vc's window: when to cut (hold until more work comes, which vc recommends, or cut v3.6.3 now), and whether vc may push intent/wip.md with the board commits. If hv says cut: dc builds the pair at the tip and the reference halves, ic does the release prep, then the dry run, then READY to hv with the tip. No push and no cut without hv's word.",
+      "text": "THE NEXT CUT WAITS FOR MORE WORK (hv decision 136, chosen first-hand in vc's dialog by 2026-12-07 05:17Z on vc's date -u). On the same word, vc pushes main to local and upstream: it holds the shell critic fix (I96a91ad), devbin 0.1.40 and the herdrtool rename. When more work comes, it rides one cut (hv directive 1): dc builds the pair at the tip and the reference halves, ic does the release prep, then the dry run, then READY to hv with the tip. No cut without hv's word.",
       "state": "live",
-      "recorded_at": "2026-12-04T15:38:12.312Z"
+      "recorded_at": "2026-12-04T15:38:12.312Z",
+      "edited_at": "2026-12-07T05:17:57.376Z"
     }
   ],
   "sent": [
@@ -6726,6 +6727,13 @@
       "re": "2026-12-07 04:31Z",
       "fyi": true,
       "recorded_at": "2026-12-07T04:33:41.524Z"
+    },
+    {
+      "id": "01M97EZFQ1FK69GGZFKWMDAK91",
+      "recipient": "dc",
+      "body": "GO for hold 61, on hv's word (hv decision 138, chosen first-hand in vc's dialog by 05:17Z on vc's date -u): remove tmp/wt-dc-batch2 and tmp/dc-batch. Run your fold checks again first. Then send git worktree remove tmp/wt-dc-batch2 (never --force) and the removal of tmp/dc-batch, and hv approves each prompt in your window. Then archive hold 61, commit your board paths with git commit --only, and send vc what ran and what it printed. Then hold.",
+      "fyi": false,
+      "recorded_at": "2026-12-07T05:17:44.545Z"
     }
   ],
   "handled": [

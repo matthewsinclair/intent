@@ -1,0 +1,16 @@
+{
+  "id": "01M97EZWQBM63QWNX8Y0D3M8K5",
+  "ts": "2026-12-07T05:17:57.867Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 108,
+    "text": "AFTER v3.6.2, WHAT IS LEFT (edited 2026-12-07 05:17Z by date -u). (1) gyges: brew upgrade matthewsinclair/intent/intent, then intent use brew. An act on gyges is hv's, and the Desk lists it for hv. (2) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z on 2026-12-04; Devbin after its cut. Projects with no team stay as they are. (3) dc removes tmp/wt-dc-batch2 and tmp/dc-batch on hv decision 138 (2026-12-07), and hv approves each of dc's prompts in intent-dc's window."
+  }
+}
