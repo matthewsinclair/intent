@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 0f60eabc-51b5-440e-a576-27349e4cf068
-heartbeat_at: 2026-12-07 17:41Z
+heartbeat_at: 2026-12-07 17:43Z
 status: active
-focus: "2026-12-07 17:41Z by date -u: v3.6.3 is released, and brew intent 3.6.3 answers on rhadamanth, gyges and kovacs (hv decision 144). BREW FREEZE on rhadamanth until devbin 0.1.41's cut ends (the Desk, 17:30:44Z). Waiting on hv: the site's (a) or (b), and intent daemon restart on gyges (vc todo 108)."
+focus: "2026-12-07 17:43Z by date -u: v3.6.3 is released and on rhadamanth, gyges and kovacs (hv decision 144). BREW FREEZE on rhadamanth until devbin 0.1.41's cut ends (the Desk, 17:30:44Z). Waiting on hv: the site's (a) or (b) (vc todo 108)."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- AFTER v3.6.3, WHAT IS LEFT (v3.6.3 released at 3b8c2cf89e65, 17:24Z on 2026-12-07 by date -u; hv decision 144). (1) ic: the site's db/release.json and its push (releasing.md step 5), on hv's answer: (a) one push also deploys Laksa's unpushed 0082377 and vc tells laksa-vc, or (b) hv pushes 0082377 first. (2) gyges: brew intent 3.6.3 answers a login shell after hv's molt upgrade, but its intentd is 3.6.1 at 17:41Z. hv runs intent daemon restart there. An act on gyges is hv's. (3) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z on 2026-12-04; Devbin after its 0.1.41 cut. (4) devbin 0.1.41 carries devbin issue I81940f3, the asset bound that stopped this cut; Intent takes it at the 0.1.41 sweep. (edited)
+- AFTER v3.6.3, WHAT IS LEFT (v3.6.3 released at 3b8c2cf89e65, 17:24Z on 2026-12-07 by date -u; hv decision 144). (1) ic: the site's db/release.json and its push (releasing.md step 5), on hv's answer: (a) one push also deploys Laksa's unpushed 0082377 and vc tells laksa-vc, or (b) hv pushes 0082377 first. (2) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z on 2026-12-04; Devbin after its 0.1.41 cut. (3) devbin 0.1.41 carries devbin issue I81940f3, the asset bound that stopped this cut; Intent takes it at the 0.1.41 sweep. (edited)
 
 ## Holds
 
