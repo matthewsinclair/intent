@@ -1,0 +1,15 @@
+{
+  "id": "01M98XV9A1HVX0X8HJV4KHKZGV",
+  "ts": "2026-12-07T18:56:49.985Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST4ef9a52, on hv directive 4 (critical): every Claude searches every form of source code with Intent's index first. Phase 0 tonight, documents only: cc owns design.md and the index, dc the Claude side, ic the interfaces. vc reads the design and puts it to hv before any code."
+  }
+}

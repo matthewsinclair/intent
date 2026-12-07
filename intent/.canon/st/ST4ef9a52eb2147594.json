@@ -1,0 +1,13 @@
+{
+  "schema": "intent/thread@4.0",
+  "id": "ST4ef9a52eb2147594",
+  "origin": "01M98XS41W0C7J1NBWR2D073FV",
+  "title": "Claudes use Intent's index for every form of source code",
+  "slug": "claudes-use-intent-s-index-for-every-form-of-sou",
+  "status": "triage",
+  "created": "2026-12-07",
+  "objective": "Every Claude in an Intent project searches every form of source code with Intent's tree-sitter index first, and uses grep only where the index says that it cannot answer.\n\nhv's directive 4, 2026-12-07, first-hand in vc's window: \"it is _critical_ that Claudes use this index for all source code forms.\"",
+  "context": "On 2026-12-07 hv asked whether the Claudes in Intent projects use the index, and if not, why not and how to make sure that they do. vc read the last 24 hours of session transcripts across the estate. Index searches were rare, and grep was the default in every project, vc's own session included.\n\nThe causes that vc found:\n\n1. Claude Code defers the intent MCP tools. A session must load `mcp__intent__intent_search` through ToolSearch before it can call it, but Grep is always loaded. CLAUDE.md asks for the index first, and nothing enforces it.\n2. The index parses a file by its extension, and it has no shell grammar (`intent index status` reports shell as no-grammar). Shell code, and scripts with no extension such as `bin/devbin` and its library files, have no symbols.\n3. Nothing measures which tool a session used.\n\nThe fix proposed for hv's review, before any code:\n\n- `/in-session` loads the index tools at session start and after each compact.\n- A nudge on Grep, and on Bash grep and rg, when the pattern is a code name in an indexed language.\n- A shell grammar, detection by shebang for scripts with no extension, and every other source form that the working fleet uses.\n- The rule in the root-file templates, and an MCP tool answer that says when grep is the right fallback.\n- A standing measure of which tool each session used.\n\nOwners: cc owns design.md and the index; dc the Claude side; ic the interfaces. vc reads the design and puts it to hv.",
+  "body": "",
+  "preamble": ""
+}

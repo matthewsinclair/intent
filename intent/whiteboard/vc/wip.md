@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 0f60eabc-51b5-440e-a576-27349e4cf068
-heartbeat_at: 2026-12-07 18:28Z
+heartbeat_at: 2026-12-07 18:56Z
 status: active
-focus: "2026-12-07 18:28Z by date -u: the fleet upgrade to 3.6.3 (hv decision 146) is committed in nine projects. Gtools waits for a cargo slot after devbin's local leg, and Devbin for its cut END. The pushes are hv's (vc todo 108)."
+focus: "2026-12-07 18:56Z by date -u: ST4ef9a52 (hv directive 4, critical): Claudes use Intent's index for all source code; Phase 0 by cc, dc and ic, then hv's review. The fleet upgrade's last two: Gtools after its build slot, Devbin after its cut (vc todo 108)."
 claims: []
 ---
 
@@ -13,12 +13,11 @@ claims: []
 
 ## DOING
 
-_(none)_
+- ST4ef9a52, on hv directive 4 (critical): every Claude searches every form of source code with Intent's index first. Phase 0 tonight, documents only: cc owns design.md and the index, dc the Claude side, ic the interfaces. vc reads the design and puts it to hv before any code.
 
 ## TODO
 
 - AFTER v3.6.3, WHAT IS LEFT (v3.6.3 is complete on every step of releasing.md: hv decisions 144 and 145). (1) The fleet upgrade to 3.6.3, run by vc itself (hv decision 146), and its pushes (hv decision 147). Pushed and read back: Herdrtool, Utilz, Conflab, Cybri, Prodinfra and Orac. Committed, and pushed by their own vc: Laksa 7a47c2f9b (laksa-vc), Molt d2f619c5 (molt-vc), agentic-engineering caee65e1 (its vc, under its vc decision 32). Gtools' upgrade is staged: its commit waits for Desk slot 01M98W4XKK0N5PGFCN1Z448VP6 and bin/devbin build rust, then its push. Devbin follows after the Desk says its 0.1.41 cut has ended. (2) devbin 0.1.41 carries devbin issue I81940f3, the asset bound that stopped this cut; Intent takes it at the 0.1.41 sweep. (edited)
-- hv's question, 2026-12-07, first-hand in vc's window: do the Claudes in Intent projects use Intent's tree-sitter index, and if not, why not and how do we make sure they do? vc's answer in chat, 18:53Z by date -u, measured on the last 24 hours of session transcripts: they rarely do, vc included. The causes vc found: the index tool is deferred, so a session must load it through ToolSearch while Grep is always loaded; the index has no shell grammar, so shell code cannot be searched with it; and nothing checks which tool a session used. Next, on hv's word: a thread for the fix, documented before code (load the tool in /in-session, a nudge on Grep, a shell grammar, a standing measure).
 
 ## Holds
 

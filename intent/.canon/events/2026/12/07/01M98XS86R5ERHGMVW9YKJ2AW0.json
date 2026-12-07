@@ -1,0 +1,15 @@
+{
+  "id": "01M98XS86R5ERHGMVW9YKJ2AW0",
+  "ts": "2026-12-07T18:55:43.321Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "directive",
+    "text": "(hv, 2026-12-07, first-hand in vc's window, read by 18:55Z on vc's date -u; hv's wording) \"it is _critical_ that Claudes use this index for all source code forms.\" This index is Intent's tree-sitter source index: intent search, and the MCP tool mcp__intent__intent_search. Every Claude in an Intent project loads the tool at session start and after each compact, and searches source code with it first: kind def, context and outline. It uses grep only for what the index's answer names as not complete, or for text that is not source code. ST4ef9a52 closes the gaps that still force grep."
+  }
+}

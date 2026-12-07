@@ -1496,6 +1496,14 @@
       "text": "(hv, 2026-12-07, in the Desk's window, relayed to vc by gladstone-desk, read by 18:31:45Z and 18:32:32Z on the Desk's date -u; hv's own words, quoted by the Desk) PUSH THE FLEET'S INTENT UPGRADES, AND WHATEVER ELSE CAN BE PUSHED. hv's words: \"push the intent upgrades too\", after \"push molt\", which molt-vc does; then \"yes, push whatwver can be pushed\", hv's answer to the Desk's question \"If you want Laksa and Orac pushed in full, D included, say so.\" The Desk's scope: each upgraded project's main in full, no force, no tag, no deploy; Laksa's main goes to laksa-vc. Executed by vc after its checks, each read back on every remote: Herdrtool 667c3232, Utilz ff346591, Conflab b45c6446, Cybri 9abb39ef, Prodinfra a5854aa9 and Orac 4965307a. Not by vc: Laksa is laksa-vc's and Molt is molt-vc's. agentic-engineering waits for its own vc, because its vc decision 32 asks for hv's word in that vc's window. Gtools follows its build, and Devbin its cut END.",
       "state": "live",
       "recorded_at": "2026-12-07T18:36:04.474Z"
+    },
+    {
+      "node": "hv",
+      "kind": "directive",
+      "seq": 4,
+      "text": "(hv, 2026-12-07, first-hand in vc's window, read by 18:55Z on vc's date -u; hv's wording) \"it is _critical_ that Claudes use this index for all source code forms.\" This index is Intent's tree-sitter source index: intent search, and the MCP tool mcp__intent__intent_search. Every Claude in an Intent project loads the tool at session start and after each compact, and searches source code with it first: kind def, context and outline. It uses grep only for what the index's answer names as not complete, or for text that is not source code. ST4ef9a52 closes the gaps that still force grep.",
+      "state": "live",
+      "recorded_at": "2026-12-07T18:55:43.321Z"
     }
   ],
   "sent": [],

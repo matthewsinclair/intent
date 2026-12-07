@@ -1,5 +1,5 @@
 ---
-verblock: "07 Dec 2026:v4.68: vc - DOING and TODO only"
+verblock: "07 Dec 2026:v4.69: vc - DOING and TODO only"
 intent_version: 3.6.3
 ---
 
@@ -7,7 +7,8 @@ intent_version: 3.6.3
 
 ## DOING
 
-- The fleet upgrade to 3.6.3, run by vc itself: one local commit per project, and the pushes are hv's (hv decision 146, vc's todo 108, `intent wb show vc`).
+- ST4ef9a52 (hv directive 4, critical): every Claude searches every form of source code with Intent's index first. Phase 0 documents, then hv's review (`intent wb show vc`).
+- The fleet upgrade's last two: Gtools after its build slot, Devbin after its cut (hv decisions 146 and 147, vc's todo 108).
 
 ## TODO
 

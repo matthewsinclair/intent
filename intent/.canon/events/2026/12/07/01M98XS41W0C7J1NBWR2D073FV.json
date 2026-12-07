@@ -1,0 +1,14 @@
+{
+  "id": "01M98XS41W0C7J1NBWR2D073FV",
+  "ts": "2026-12-07T18:55:39.077Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "st.new",
+  "subject": {
+    "type": "thread",
+    "id": "ST4ef9a52eb2147594"
+  },
+  "payload": {
+    "title": "Claudes use Intent's index for every form of source code"
+  }
+}
