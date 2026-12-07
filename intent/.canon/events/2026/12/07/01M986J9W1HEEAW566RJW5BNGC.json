@@ -1,0 +1,16 @@
+{
+  "id": "01M986J9W1HEEAW566RJW5BNGC",
+  "ts": "2026-12-07T12:09:58.401Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 167,
+    "text": "ST3c128c7/621d, Intent's links to builtwithintent.dev: on main at 27256523b, which vc read. AC-621dc8f2.1 is satisfied by 27256523b (committed at 1f85e9533). hv decision 141: build, try and push today. dc's build at 128b383d4 runs the Debug Intent.app for hv's try (AC-621dc8f2.2). After the try, ic satisfies AC-621dc8f2.2 and closes 621d on vc's word. At release prep, ic adds the CHANGELOG line."
+  }
+}
