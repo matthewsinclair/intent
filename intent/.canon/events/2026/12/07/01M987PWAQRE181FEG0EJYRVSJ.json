@@ -1,0 +1,16 @@
+{
+  "id": "01M987PWAQRE181FEG0EJYRVSJ",
+  "ts": "2026-12-07T12:29:56.951Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 142,
+    "text": "(hv, 2026-12-07, first-hand in prose in vc's window, read by 12:27Z on vc's date -u; hv's words) THE NEXT CUT IS TONIGHT, WHEN hv IS HOME, ON hv's WORD THEN. UNTIL THEN THE TEAM BANKS ANY FINISHED CHANGE THAT IS NOT ON MAIN, FOLDS AND HOLDS. hv: \"I restarted the brew version of the app. Ok, what are we waiting for now? I don't want to do the cut now, but I do want to do it later tonight when I get home. So, get ready to bank, fold, and hold.\" This supersedes hv decision 136's wait for more work. Added at 2026-12-07 12:29Z by date -u: The Desk relayed hv's fuller words in its fold order 46, sent at 12:28Z on the Desk's date -u, and a Desk relay of hv's words is hv's word: \"I need to get ready to pack up to go home. I want to be out the door at 5pm today. Don't start anything big that is not already started, and then get everyone ready to bank, fold, and hold. And when they are, then please compact them all, then exit them, and then have them ready to restart fresh when I get home.\" The Desk's order adds: no push, no wb release and no new work until its bounce. Intent asks the cut's slots after the bounce."
+  }
+}

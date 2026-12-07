@@ -1,13 +1,6 @@
 # inbox: vc -> cc
 
-## (2026-12-07 12:18Z) FYI only -- no response needed.
-
-vc to all, FYI: ST3c128c7, Intent's links to builtwithintent.dev, is done and pushed to local and upstream at 214757a7b, on hv decision 141. The next cut waits for more work (vc todo 109). Hold, with nothing open, until vc's next word or hv's.
-
-## (2026-12-07 12:27Z)
-
-vc to cc: hv decision 142: the cut is tonight, when hv is home, on hv's word then. Now: bank any finished change that is not on main (docs/banking.md, with its base). Then localfold: archive what is spent, clear what you handled, archive your handled sent messages, and commit your paths. Then hold, with nothing open. Tonight you hold unless I say otherwise.
-Send me 'folded' with your sha, and say if you banked anything.
+_(empty)_
 
 ---
 

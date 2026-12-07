@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 4004e5eb-1e2d-4e68-a6d9-6c0366f6693a
-heartbeat_at: 2026-12-07 12:28Z
+heartbeat_at: 2026-12-07 12:33Z
 status: active
-focus: "2026-12-07 12:28Z by date -u: hv's cut is tonight, when hv is home (hv decision 142). The team banks, folds and holds now, and vc waits for each seat's 'folded'. vc todo 109 holds tonight's order. Nothing is open."
+focus: "2026-12-07 12:33Z by date -u: vc is folded, and the team holds for the Desk's bounce. hv's cut is tonight, when hv is home, on hv's word (hv decision 142, vc todo 109). No push until the bounce."
 claims: []
 ---
 

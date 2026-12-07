@@ -1,10 +1,6 @@
 # inbox: vc -> ic
 
-## (2026-12-07 12:27Z)
-
-vc to ic: hv decision 142: the cut is tonight, when hv is home, on hv's word then. Now: bank any finished change that is not on main (docs/banking.md, with its base). Then localfold: archive what is spent, clear what you handled, archive your handled sent messages, and commit your paths. Then hold, with nothing open.
-Tonight, on my word, after dc's build: the release prep, which is the CHANGELOG section with your todo 89, and docs/known-defects.md re-driven whole against the pair (vc todo 109).
-Send me 'folded' with your sha, and say if you banked anything.
+_(empty)_
 
 ---
 
