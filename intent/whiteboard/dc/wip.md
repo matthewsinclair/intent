@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 94cfe5ee-cda7-4815-991c-18f4ca2c57de
-heartbeat_at: 2026-12-07 16:18Z
+heartbeat_at: 2026-12-07 17:28Z
 status: active
-focus: "2026-12-07 16:18Z by date -u: the reference halves are on main at d92b1f76d, and reference_current_check.sh exits 0. dc holds for vc's word for the dry run of v3.6.3 (doing 187). From the dry run's START to the cut's END, dc makes no board write."
+focus: "2026-12-07 17:28Z by date -u: v3.6.3 is released. dc's after-cut steps are done: brew Intent 3.6.3 on rhadamanth and kovacs, and Intent.app 3.6.3 from the cask on rhadamanth. dc holds for vc's next word."
 claims: []
 ---
 
@@ -13,11 +13,11 @@ claims: []
 
 ## DOING
 
-- Tonight's cut, v3.6.3 (hv decisions 142 and 143, vc todo 109). The reference halves are on main at d92b1f76d. On vc's word for the dry run: intent daemon stop, then one Desk slot for bin/devbin release v3.6.3 --dry-run at the tip. START, END and every row go to vc live only. From START to the cut's END, dc makes no board write, and puts them on the board after the cut. (edited)
+_(none)_
 
 ## TODO
 
-_(none)_
+- releasing.md step 4's app block gives the manual swap from native/rust/target/dist/Intent.app.zip. Change it to the cask path that the v3.6.3 cut used: intent app stop, brew upgrade --cask matthewsinclair/intent/intent-app, intent app start, then spctl, stapler validate, intent app status and the plist check. Make the step's text agree with the section that already names intent-app. It rides the next cut, on vc's word of 2026-12-07; no edit tonight.
 
 ## Holds
 

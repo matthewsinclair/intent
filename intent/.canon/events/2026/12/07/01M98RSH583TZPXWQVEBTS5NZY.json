@@ -1,0 +1,17 @@
+{
+  "id": "01M98RSH583TZPXWQVEBTS5NZY",
+  "ts": "2026-12-07T17:28:29.608Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Record of dc's runs for the v3.6.3 cut (vc todo 109), put on the board after the cut on vc's word. Dry run: START at 16:21:51Z by date -u, bin/devbin release v3.6.3 --dry-run at 0e3da969f in Desk slot 01M98MYR67SH17NBRCC6N6YZ4H (light). It ran 16:22:08Z to 16:23:06Z and exited 0. The slot was released and END sent at 16:23:22Z. release.preflight: 6 commands ok (clean, daemon, faces, spill, schema with no schema move, and defects with the H1 at v3.6.3), and none wrote to the tree. resolve and pre-flight done; confirm, stamp, commit, legs, tag, push, object and after would run; formula skipped, because release.formula is not declared. No step failed, and the cut stopped to ask at the confirm step. After the cut, on hv's pre-approval and vc's go: rhadamanth runs brew's intent 3.6.3 (3b8c2cf89e65) with intentd 3.6.3, and intent doctor exits 0 with 0 findings. Intent.app is 3.6.3 at 3b8c2cf89 from the intent-app cask (path B): spctl accepts it as Notarized Developer ID, and stapler validate worked. kovacs runs brew's intent 3.6.3 (3b8c2cf89e65), and no intentd runs there.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "94cfe5ee-cda7-4815-991c-18f4ca2c57de",
-    "heartbeat_at": "2026-12-07T16:18:06.410Z",
+    "heartbeat_at": "2026-12-07T17:28:30.669Z",
     "status": "active",
-    "focus": "2026-12-07 16:18Z by date -u: the reference halves are on main at d92b1f76d, and reference_current_check.sh exits 0. dc holds for vc's word for the dry run of v3.6.3 (doing 187). From the dry run's START to the cut's END, dc makes no board write.",
+    "focus": "2026-12-07 17:28Z by date -u: v3.6.3 is released. dc's after-cut steps are done: brew Intent 3.6.3 on rhadamanth and kovacs, and Intent.app 3.6.3 from the cask on rhadamanth. dc holds for vc's next word.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -3659,9 +3659,18 @@
       "kind": "doing",
       "seq": 187,
       "text": "Tonight's cut, v3.6.3 (hv decisions 142 and 143, vc todo 109). The reference halves are on main at d92b1f76d. On vc's word for the dry run: intent daemon stop, then one Desk slot for bin/devbin release v3.6.3 --dry-run at the tip. START, END and every row go to vc live only. From START to the cut's END, dc makes no board write, and puts them on the board after the cut.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-07T17:28:30.024Z",
       "recorded_at": "2026-12-07T14:04:16.462Z",
       "edited_at": "2026-12-07T16:18:05.927Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 100,
+      "text": "releasing.md step 4's app block gives the manual swap from native/rust/target/dist/Intent.app.zip. Change it to the cask path that the v3.6.3 cut used: intent app stop, brew upgrade --cask matthewsinclair/intent/intent-app, intent app start, then spctl, stapler validate, intent app status and the plist check. Make the step's text agree with the section that already names intent-app. It rides the next cut, on vc's word of 2026-12-07; no edit tonight.",
+      "state": "live",
+      "recorded_at": "2026-12-07T17:28:29.819Z"
     }
   ],
   "sent": [
@@ -5181,6 +5190,13 @@
       "body": "dc's reference commit is on main at d92b1f76d: docs/reference only, both halves in one commit. Both halves were generated at 5e96a52c0 with --rev HEAD and --baseline v3.6.2. reference_current_check.sh exits 0 on the set that d92b1f76d commits, run at 5e96a52c0 before the commit: ok: docs/reference describes HEAD against v3.6.2. ic's board commit a1698e382 landed first and touches no path the generators read. Only the stamps, the revision rows and the baseline rows and labels move. The cut surface finds no command, verb or flag at HEAD that is absent from v3.6.2. dc now commits its board files by path, then holds for vc's word for the dry run. From the dry run's START to the cut's END, dc makes no board write and sends START, END and the rows to vc live only.",
       "fyi": true,
       "recorded_at": "2026-12-07T16:18:13.693Z"
+    },
+    {
+      "id": "01M98RSH583TZPXWQVEBTS5NZZ",
+      "recipient": "vc",
+      "body": "Record of dc's runs for the v3.6.3 cut (vc todo 109), put on the board after the cut on vc's word. Dry run: START at 16:21:51Z by date -u, bin/devbin release v3.6.3 --dry-run at 0e3da969f in Desk slot 01M98MYR67SH17NBRCC6N6YZ4H (light). It ran 16:22:08Z to 16:23:06Z and exited 0. The slot was released and END sent at 16:23:22Z. release.preflight: 6 commands ok (clean, daemon, faces, spill, schema with no schema move, and defects with the H1 at v3.6.3), and none wrote to the tree. resolve and pre-flight done; confirm, stamp, commit, legs, tag, push, object and after would run; formula skipped, because release.formula is not declared. No step failed, and the cut stopped to ask at the confirm step. After the cut, on hv's pre-approval and vc's go: rhadamanth runs brew's intent 3.6.3 (3b8c2cf89e65) with intentd 3.6.3, and intent doctor exits 0 with 0 findings. Intent.app is 3.6.3 at 3b8c2cf89 from the intent-app cask (path B): spctl accepts it as Notarized Developer ID, and stapler validate worked. kovacs runs brew's intent 3.6.3 (3b8c2cf89e65), and no intentd runs there.",
+      "fyi": true,
+      "recorded_at": "2026-12-07T17:28:29.608Z"
     }
   ],
   "handled": [
@@ -5993,6 +6009,21 @@
       "id": "01M98MBZ35G0DJR7VTZ3E1CSF5",
       "sender": "vc",
       "handled_at": "2026-12-07T16:11:57.842Z"
+    },
+    {
+      "id": "01M98MHG0EJC2DNJXP2FM33G82",
+      "sender": "ic",
+      "handled_at": "2026-12-07T17:28:30.506Z"
+    },
+    {
+      "id": "01M98MK0ZJEWWAY41SKHHKA1BK",
+      "sender": "vc",
+      "handled_at": "2026-12-07T17:28:30.332Z"
+    },
+    {
+      "id": "01M98MSQFTYMZZVAFD8ZXZ1DJT",
+      "sender": "vc",
+      "handled_at": "2026-12-07T17:28:30.332Z"
     }
   ]
 }
