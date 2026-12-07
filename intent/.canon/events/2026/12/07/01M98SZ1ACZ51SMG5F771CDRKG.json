@@ -1,0 +1,16 @@
+{
+  "id": "01M98SZ1ACZ51SMG5F771CDRKG",
+  "ts": "2026-12-07T17:48:58.572Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 34,
+    "text": "Releasing.md step 5 for v3.6.3, the Intent site's version (hv decision 145: one push with Laksa's 0082377). Done: 473af43, db/release.json for v3.6.3, is committed on 0082377 in ~/Devel/prj/Sites/intent, and the dry run of bin/devbin sites gitpush --sites=intent is green. The permission check in ic's session denied the real push, and no seat runs it for ic. Released when vc or hv says that hv ran the push (cd ~/Devel/prj/Laksa && bin/devbin sites gitpush --sites=intent). Then ic reads each remote back, checks https://builtwithintent.dev/ for v3.6.3, and sends vc the results."
+  }
+}
