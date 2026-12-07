@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.3] - in progress
+
+### Changed
+
+- **Intent names its site, https://builtwithintent.dev/** (thread ST3c128c7). The README, the documentation index and the About page of Intent.app link to the site. The Homebrew formula and cask give it as their homepage, in place of the GitHub repository. The source stays at https://github.com/matthewsinclair/intent.
+
+### Fixed
+
+- **`intent critic shell` no longer reads a file as clean when shellcheck fails on it** (issue I96a91ad). The runner read shellcheck's output and not its exit status. shellcheck exits 2 for a file that it cannot process, 3 for bad syntax in its invocation and 4 for a bad option value. None of these exits means findings, and the output is then empty. A kill by signal gives no exit code, and the output can be partial. In each case the runner found nothing, counted the file as asked, and the rule's census row said `ran`. So the pre-commit gate passed a file that shellcheck never read. Now an exit other than 0 or 1, or a kill by signal, declines the file, as a refusal by shellcheck does. The rule's census row names the file in `declined`, and the file is not counted as asked. At exit 1 the runner still reads the output, because that exit means findings or a refusal. The output's shape does not change.
+
 ## [3.6.2] - 2026-12-04
 
 ### Changed
