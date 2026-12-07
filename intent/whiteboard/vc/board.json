@@ -3590,6 +3590,14 @@
       "archived_at": "2026-12-07T12:18:30.692Z",
       "recorded_at": "2026-12-07T11:51:10.076Z",
       "edited_at": "2026-12-07T12:00:18.632Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 112,
+      "text": "hv's question, 2026-12-07, first-hand in vc's window: do the Claudes in Intent projects use Intent's tree-sitter index, and if not, why not and how do we make sure they do? vc's answer in chat, 18:53Z by date -u, measured on the last 24 hours of session transcripts: they rarely do, vc included. The causes vc found: the index tool is deferred, so a session must load it through ToolSearch while Grep is always loaded; the index has no shell grammar, so shell code cannot be searched with it; and nothing checks which tool a session used. Next, on hv's word: a thread for the fix, documented before code (load the tool in /in-session, a nudge on Grep, a shell grammar, a standing measure).",
+      "state": "live",
+      "recorded_at": "2026-12-07T18:53:40.132Z"
     }
   ],
   "sent": [
