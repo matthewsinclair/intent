@@ -1,5 +1,5 @@
 ---
-verblock: "07 Dec 2026:v4.70: vc - DOING and TODO only"
+verblock: "07 Dec 2026:v4.71: vc - DOING and TODO only"
 intent_version: 3.6.3
 ---
 
@@ -7,10 +7,11 @@ intent_version: 3.6.3
 
 ## DOING
 
-- The fleet upgrade's last two: Gtools after its build slot, Devbin after its cut (hv decisions 146 and 147, vc's todo 108).
+- None.
 
 ## TODO
 
+- hv: restore Intent's `bin/.devbin` to HEAD, the 11 paths that devbin 0.1.41's refused sweep wrote (vc's todo 108).
 - ST4ef9a52 starts tomorrow (hv directive 4, hv decision 148): every Claude searches every form of source code with Intent's index first, shell and issue I5296638 included (vc's todo 113).
-- devbin 0.1.41's fix for the cut's asset bound, at Intent's 0.1.41 sweep (vc's todo 108).
+- devbin 0.1.41 into Intent by a sweep of Intent alone, after issue Ic77f9a1's fix and before the next cut (vc's todo 108).
 - Parked for hv: STb92d4cd (moot for now), ST9f245bf and the older Not Started threads (`intent st list --status tbc`).

@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 0f60eabc-51b5-440e-a576-27349e4cf068
-heartbeat_at: 2026-12-07 18:59Z
+heartbeat_at: 2026-12-07 19:30Z
 status: active
-focus: "2026-12-07 18:58Z by date -u: ST4ef9a52 (hv directive 4) starts tomorrow, on hv's word; the directive is in force now. The fleet upgrade's last two: Gtools after its build slot, Devbin after its cut (vc todo 108)."
+focus: "2026-12-07 19:30Z by date -u: tomorrow, ST4ef9a52 (hv directive 4, hv decision 148), then devbin 0.1.41 into Intent after issue Ic77f9a1 (vc todo 108). With hv: the restore of Intent's bin/.devbin, and the push of Intent's new commits."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- AFTER v3.6.3, WHAT IS LEFT (v3.6.3 is complete on every step of releasing.md: hv decisions 144 and 145). (1) The fleet upgrade to 3.6.3, run by vc itself (hv decision 146), and its pushes (hv decision 147). Pushed and read back: Herdrtool, Utilz, Conflab, Cybri, Prodinfra and Orac. Committed, and pushed by their own vc: Laksa 7a47c2f9b (laksa-vc), Molt d2f619c5 (molt-vc), agentic-engineering caee65e1 (its vc, under its vc decision 32). Gtools' upgrade is staged: its commit waits for Desk slot 01M98W4XKK0N5PGFCN1Z448VP6 and bin/devbin build rust, then its push. Devbin follows after the Desk says its 0.1.41 cut has ended. (2) devbin 0.1.41 carries devbin issue I81940f3, the asset bound that stopped this cut; Intent takes it at the 0.1.41 sweep. (edited)
+- Intent takes devbin 0.1.41 before its next cut, by a sweep of Intent alone. 0.1.41 carries the fix for the cut's asset bound (devbin issue I81940f3). The sweep waits for issue Ic77f9a1, because Intent's id-pattern guard refused tonight's sweep. The 11 paths that it wrote into bin/.devbin are uncommitted, and their restore to HEAD is with hv: vc's permission refused the discard. (edited)
 - Tomorrow, 2026-12-08 (hv decision 148): ST4ef9a52, on hv directive 4 (critical). In scope: the shell grammar, scripts with no extension, and issue I5296638. vc gives the start: Phase 0 documents first. cc owns design.md and the index, dc the Claude side, and ic the interfaces. vc puts the design to hv before any code. Inputs for the start: issue I5296638 holds the estate's measures of the complete flag. cc's draft inventory is in ~/Devel/scratch/intent-cc/st4ef9a52/ (cc's todo 79). ic's draft findings are in ic's hold 35. dc's facts came by live message at 18:59Z: no PreToolUse hook exists, the hooks run through intent claude hook and intentsvcs::install::HOOKS, and in-session's source is intent/plugins/claude/skills/in-session/SKILL.md. Molt declares only shell, so the index holds no Molt symbols (molt-vc, through the Desk). (edited)
 
 ## Holds

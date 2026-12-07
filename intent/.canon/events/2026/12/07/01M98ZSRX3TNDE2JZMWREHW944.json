@@ -1,0 +1,16 @@
+{
+  "id": "01M98ZSRX3TNDE2JZMWREHW944",
+  "ts": "2026-12-07T19:30:57.572Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 108,
+    "text": "Intent takes devbin 0.1.41 before its next cut, by a sweep of Intent alone. 0.1.41 carries the fix for the cut's asset bound (devbin issue I81940f3). The sweep waits for issue Ic77f9a1, because Intent's id-pattern guard refused tonight's sweep. The 11 paths that it wrote into bin/.devbin are uncommitted, and their restore to HEAD is with hv: vc's permission refused the discard."
+  }
+}

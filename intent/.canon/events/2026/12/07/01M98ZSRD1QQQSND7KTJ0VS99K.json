@@ -1,0 +1,16 @@
+{
+  "id": "01M98ZSRD1QQQSND7KTJ0VS99K",
+  "ts": "2026-12-07T19:30:57.057Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 147,
+    "text": "(hv, 2026-12-07, in the Desk's window, relayed to vc by gladstone-desk, read by 18:31:45Z and 18:32:32Z on the Desk's date -u; hv's own words, quoted by the Desk) PUSH THE FLEET'S INTENT UPGRADES, AND WHATEVER ELSE CAN BE PUSHED. hv's words: \"push the intent upgrades too\", after \"push molt\", which molt-vc does; then \"yes, push whatwver can be pushed\", hv's answer to the Desk's question \"If you want Laksa and Orac pushed in full, D included, say so.\" The Desk's scope: each upgraded project's main in full, no force, no tag, no deploy; Laksa's main goes to laksa-vc. Executed by vc after its checks, each read back on every remote: Herdrtool 667c3232, Utilz ff346591, Conflab b45c6446, Cybri 9abb39ef, Prodinfra a5854aa9 and Orac 4965307a; then Gtools 1659e294 after its build, at 19:07Z, and Devbin 8f7d0dca7 after its cut and sweep ended, to local, upstream and archive, at 19:30Z. Each push carried its main's earlier unpushed commits, scanned with it. Not by vc: Laksa is laksa-vc's and Molt is molt-vc's. agentic-engineering's vc pushed 842776f4, under its vc decision 67."
+  }
+}
