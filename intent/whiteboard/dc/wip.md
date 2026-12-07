@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- ST4ef9a52 Phase 0, the Claude side of design.md (hv directive 4): stopped on hv's word through vc, "we're not going to get this done tonight, its a tomorrow job". dc drafted nothing, and stopped its claude-code-guide question. Releases when vc's start for ST4ef9a52 Phase 0 is in dc's inbox. Then dc asks claude-code-guide whether Claude Code can load an MCP server's tools without ToolSearch, writes the section (in-session loads the index tools at start and after each compact; a PreToolUse nudge on Grep and on Bash grep and rg; a standing measure after vc's search-use.jq), sizes each part, and sends it to cc.
+- ST4ef9a52 Phase 0, the Claude side of design.md (hv directive 4): stopped on hv's word through vc, "we're not going to get this done tonight, its a tomorrow job". hv decision 148 starts it on 2026-12-08, with shell in scope. Releases when vc's start for ST4ef9a52 Phase 0 is in dc's inbox. Then dc asks claude-code-guide whether Claude Code can load an MCP server's tools without ToolSearch, writes the section (ic's finding that no session-start step loads the index tool; in-session loads the index tools at start and after each compact; a PreToolUse nudge on Grep and on Bash grep and rg; a standing measure after vc's search-use.jq), sizes each part, and sends it to cc. vc's todo 113 keeps the facts dc read on 2026-12-07. (edited)
 
 ## Watch-outs
 
