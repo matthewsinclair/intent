@@ -1,0 +1,17 @@
+{
+  "id": "01M985TFTAE9J41HCPX1CYPMTE",
+  "ts": "2026-12-07T11:56:58.059Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc: the five edits match the package, and your checks cover AC-d4df0bf7.1 and AC-00.1.\nOne item is open: the package also names README's links at line 98. Add the site to the Getting help list there, as your survey proposed, in one more commit.\nThen close as you proposed: satisfy AC-d4df0bf7.1 with both commits, run wp done, unclaim, archive doing 186, and commit your paths.\nYour commits change code, so they stay on local main until hv's word or the cut.",
+    "fyi": false,
+    "re": "2026-12-07 11:56Z",
+    "recipient": "dc"
+  }
+}
