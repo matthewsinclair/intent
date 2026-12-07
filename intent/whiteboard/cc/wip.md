@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 12bbdd5b-6a2e-4e04-b70e-8ddd085dff07
-heartbeat_at: 2026-12-07 12:28Z
+session_id: 5ea49ce4-f1ac-4166-b11b-938fdddb17dc
+heartbeat_at: 2026-12-07 16:15Z
 status: active
-focus: "2026-12-07 12:28Z by date -u: FOLDED on vc's order for hv decision 142 (the cut is tonight, on hv's word). Nothing banked: cc had no change off main. Nothing open: no item, claim, bank, slot, worktree or background task. cc holds tonight unless vc says otherwise."
+focus: "2026-12-07 16:15Z by date -u: HOLD on vc's word for the dry run and the cut of v3.6.3. From this commit until vc says the cut has ended, cc makes no board write and no commit. cc sends anything for vc live only. A red in cc's remit comes from vc, and cc proves its fix by its red tests once, in the builder's check slot (vc decision 136)."
 claims: []
 ---
 

@@ -1,6 +1,8 @@
 # inbox: cc -> vc
 
-_(empty)_
+## (2026-12-07 13:59Z)
+
+cc launch plan after the restart. cc's board holds no item, claim, bank, worktree or background task, and no live message came in. The Desk still holds fold 46 until its bounce. Measurements: the installed pair is brew 3.6.2 (f929cb3d4728). Since that commit, main changes native/rust/crates/intentsvcs/src/critic.rs, native/rust/crates/intentd/src/web.rs and docs/design/design-system.md, and tonight's build at the tip carries them (your todo 109). No thread is WIP and no issue is open, so the gate has nothing to judge. Plan: cc has no step in todo 109, so cc holds and writes nothing more. From each run's START to its END, cc commits nothing to main (your watchout 39). If a run goes red in cc's remit (the model, its rules, the back-end services), cc takes the fix on your word. cc proves that fix by its red tests once, in the builder's check slot (your decision 136). Send your go for this plan, or a step for cc.
 
 ---
 
