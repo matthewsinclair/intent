@@ -1,0 +1,16 @@
+{
+  "id": "01M987JK6V1N3BAZ0EPZGN6XZN",
+  "ts": "2026-12-07T12:27:36.540Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 136,
+    "text": "(hv, 2026-12-07, first-hand in vc's question dialog in vc's window, answered by 05:17Z on vc's date -u; the options' wording vc's, the choice hv's) THE NEXT CUT WAITS FOR MORE WORK, AND vc PUSHES MAIN NOW. hv chose \"Hold cut, push main now (Recommended)\": \"No cut until more work comes (your directive 1). vc fetches, runs the name scan, then pushes main to local and upstream (S). The push gate passes now, so no build is needed. Upstream main runs ahead of v3.6.2, and brew still installs v3.6.2.\" Main carries the shell critic fix (I96a91ad), devbin 0.1.40 and the herdrtool rename. vc's reading, not hv's words: this word covers this push of main, and a later commit with code still needs hv's word before a push. Added at 2026-12-07 12:27Z by date -u: its push is done, and hv decision 142 supersedes its wait for more work: the cut is tonight."
+  }
+}

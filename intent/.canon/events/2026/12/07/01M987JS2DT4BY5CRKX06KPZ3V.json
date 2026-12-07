@@ -1,0 +1,16 @@
+{
+  "id": "01M987JS2DT4BY5CRKX06KPZ3V",
+  "ts": "2026-12-07T12:27:42.541Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 109,
+    "text": "THE NEXT CUT IS TONIGHT, WHEN hv IS HOME, ON hv's WORD THEN (hv decision 142). It carries the shell critic fix (I96a91ad), devbin 0.1.40, the herdrtool rename and ST3c128c7, Intent's links to builtwithintent.dev (hv decisions 139 to 141). Its CHANGELOG line is ic's todo 89. The order, by intent/docs/releasing.md: dc stops the daemon and builds the pair at the tip on a Desk slot. ic does the release prep against that pair: the CHANGELOG section and docs/known-defects.md re-driven whole. dc then regenerates both reference halves at ic's commit and runs the explorer's screenshots. Then dc runs the dry run on a Desk slot, vc reads every row, and vc sends READY to hv with the tip. hv runs bin/devbin release vX.Y.Z and answers its one confirm. Main stays still from each run's START to its END (watchout 39). The Desk books each slot after Laksa's and Papillon's heavy slots."
+  }
+}

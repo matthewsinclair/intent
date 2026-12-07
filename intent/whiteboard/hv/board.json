@@ -1395,9 +1395,11 @@
       "node": "hv",
       "kind": "decision",
       "seq": 136,
-      "text": "(hv, 2026-12-07, first-hand in vc's question dialog in vc's window, answered by 05:17Z on vc's date -u; the options' wording vc's, the choice hv's) THE NEXT CUT WAITS FOR MORE WORK, AND vc PUSHES MAIN NOW. hv chose \"Hold cut, push main now (Recommended)\": \"No cut until more work comes (your directive 1). vc fetches, runs the name scan, then pushes main to local and upstream (S). The push gate passes now, so no build is needed. Upstream main runs ahead of v3.6.2, and brew still installs v3.6.2.\" Main carries the shell critic fix (I96a91ad), devbin 0.1.40 and the herdrtool rename. vc's reading, not hv's words: this word covers this push of main, and a later commit with code still needs hv's word before a push.",
-      "state": "live",
-      "recorded_at": "2026-12-07T05:17:18.925Z"
+      "text": "(hv, 2026-12-07, first-hand in vc's question dialog in vc's window, answered by 05:17Z on vc's date -u; the options' wording vc's, the choice hv's) THE NEXT CUT WAITS FOR MORE WORK, AND vc PUSHES MAIN NOW. hv chose \"Hold cut, push main now (Recommended)\": \"No cut until more work comes (your directive 1). vc fetches, runs the name scan, then pushes main to local and upstream (S). The push gate passes now, so no build is needed. Upstream main runs ahead of v3.6.2, and brew still installs v3.6.2.\" Main carries the shell critic fix (I96a91ad), devbin 0.1.40 and the herdrtool rename. vc's reading, not hv's words: this word covers this push of main, and a later commit with code still needs hv's word before a push. Added at 2026-12-07 12:27Z by date -u: its push is done, and hv decision 142 supersedes its wait for more work: the cut is tonight.",
+      "state": "archived",
+      "archived_at": "2026-12-07T12:27:36.879Z",
+      "recorded_at": "2026-12-07T05:17:18.925Z",
+      "edited_at": "2026-12-07T12:27:36.540Z"
     },
     {
       "node": "hv",
@@ -1440,9 +1442,18 @@
       "kind": "decision",
       "seq": 141,
       "text": "(hv, 2026-12-07, first-hand in vc's question dialog in vc's window, answered by 11:59Z on vc's date -u; the options' wording vc's, the choice hv's) ST3c128c7 IS BUILT, TRIED AND PUSHED NOW. hv chose \"Build, try and push now (Recommended)\": \"dc books one Desk slot for `bin/devbin build all` and `bin/devbin macos app-run` (size M). You open the About page in the app that app-run starts, then relaunch your own app. vc then pushes main to local and upstream, so GitHub shows the site links today and the thread can close. The cut builds the pair again later.\" The other option was \"Hold all for the cut\". This word covers this one push of main, with ST3c128c7's code. Later code needs hv's word again. Added at 2026-12-07 12:14Z by date -u: hv tried the About page on the Debug build that dc's bin/devbin macos app-run started at 12:06:41Z, built at 128b383d4, and answered first-hand in vc's question dialog: \"It is right\". The option as hv saw it: \"ic satisfies AC-621dc8f2.2 and closes its package. vc closes ST3c128c7 and pushes main to local and upstream after a clean name scan. Then quit the Debug app and start your own, or tell vc and dc does it.\"",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-07T12:27:37.100Z",
       "recorded_at": "2026-12-07T11:59:59.406Z",
       "edited_at": "2026-12-07T12:14:50.370Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 142,
+      "text": "(hv, 2026-12-07, first-hand in prose in vc's window, read by 12:27Z on vc's date -u; hv's words) THE NEXT CUT IS TONIGHT, WHEN hv IS HOME, ON hv's WORD THEN. UNTIL THEN THE TEAM BANKS ANY FINISHED CHANGE THAT IS NOT ON MAIN, FOLDS AND HOLDS. hv: \"I restarted the brew version of the app. Ok, what are we waiting for now? I don't want to do the cut now, but I do want to do it later tonight when I get home. So, get ready to bank, fold, and hold.\" This supersedes hv decision 136's wait for more work.",
+      "state": "live",
+      "recorded_at": "2026-12-07T12:27:35.873Z"
     }
   ],
   "sent": [],

@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 4004e5eb-1e2d-4e68-a6d9-6c0366f6693a
-heartbeat_at: 2026-12-07 12:18Z
+heartbeat_at: 2026-12-07 12:28Z
 status: active
-focus: "2026-12-07 12:18Z by date -u: ST3c128c7, Intent's links to builtwithintent.dev, is done and on local and upstream (hv decisions 139 to 141). The next cut waits for more work (vc todo 109). cc, dc and ic hold, with nothing open."
+focus: "2026-12-07 12:28Z by date -u: hv's cut is tonight, when hv is home (hv decision 142). The team banks, folds and holds now, and vc waits for each seat's 'folded'. vc todo 109 holds tonight's order. Nothing is open."
 claims: []
 ---
 
@@ -18,7 +18,7 @@ _(none)_
 ## TODO
 
 - AFTER v3.6.2, WHAT IS LEFT (edited 2026-12-07 05:23Z by date -u: item 3 is done, as dc removed both leftovers on hv decision 138). (1) gyges: brew upgrade matthewsinclair/intent/intent, then intent use brew. An act on gyges is hv's, and the Desk lists it for hv. (2) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z on 2026-12-04; Devbin after its cut. Projects with no team stay as they are. (edited)
-- THE NEXT CUT WAITS FOR MORE WORK (hv decision 136, chosen first-hand in vc's dialog by 2026-12-07 05:17Z on vc's date -u). On the same word, vc pushes main to local and upstream: it holds the shell critic fix (I96a91ad), devbin 0.1.40 and the herdrtool rename. Main now also holds ST3c128c7, Intent's links to builtwithintent.dev (hv decisions 139 to 141). By hv decision 139 it rides the next release, and no cut is made for it alone. ic's todo 89 adds its CHANGELOG line at release prep. When more work comes, it rides one cut (hv directive 1): dc builds the pair at the tip and the reference halves, ic does the release prep, then the dry run, then READY to hv with the tip. No cut without hv's word. (edited)
+- THE NEXT CUT IS TONIGHT, WHEN hv IS HOME, ON hv's WORD THEN (hv decision 142). It carries the shell critic fix (I96a91ad), devbin 0.1.40, the herdrtool rename and ST3c128c7, Intent's links to builtwithintent.dev (hv decisions 139 to 141). Its CHANGELOG line is ic's todo 89. The order, by intent/docs/releasing.md: dc stops the daemon and builds the pair at the tip on a Desk slot. ic does the release prep against that pair: the CHANGELOG section and docs/known-defects.md re-driven whole. dc then regenerates both reference halves at ic's commit and runs the explorer's screenshots. Then dc runs the dry run on a Desk slot, vc reads every row, and vc sends READY to hv with the tip. hv runs bin/devbin release vX.Y.Z and answers its one confirm. Main stays still from each run's START to its END (watchout 39). The Desk books each slot after Laksa's and Papillon's heavy slots. (edited)
 
 ## Holds
 

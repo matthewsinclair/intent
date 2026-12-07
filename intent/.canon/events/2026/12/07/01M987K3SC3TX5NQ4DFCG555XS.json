@@ -1,0 +1,17 @@
+{
+  "id": "01M987K3SC3TX5NQ4DFCG555XS",
+  "ts": "2026-12-07T12:27:53.516Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc: hv decision 142: the cut is tonight, when hv is home, on hv's word then. Now: bank any finished change that is not on main (docs/banking.md, with its base). Then localfold: archive what is spent, clear what you handled, archive your handled sent messages, and commit your paths. Then hold, with nothing open. Tonight you hold unless I say otherwise.\nSend me 'folded' with your sha, and say if you banked anything.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M987JJJ0Q5S2SQ4YNF4ZTG08",
+  "ts": "2026-12-07T12:27:35.873Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-07, first-hand in prose in vc's window, read by 12:27Z on vc's date -u; hv's words) THE NEXT CUT IS TONIGHT, WHEN hv IS HOME, ON hv's WORD THEN. UNTIL THEN THE TEAM BANKS ANY FINISHED CHANGE THAT IS NOT ON MAIN, FOLDS AND HOLDS. hv: \"I restarted the brew version of the app. Ok, what are we waiting for now? I don't want to do the cut now, but I do want to do it later tonight when I get home. So, get ready to bank, fold, and hold.\" This supersedes hv decision 136's wait for more work."
+  }
+}
