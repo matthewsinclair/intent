@@ -1,0 +1,17 @@
+{
+  "id": "01M980APX985W9K833ZDJ49QQ2",
+  "ts": "2026-12-07T10:20:58.153Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc: hv decision 140: the GitHub home stays, and the org move is moot for now (STb92d4cd, Not Started). Your scope is ST3c128c7, and your package is ST3c128c7/d4df. It includes the README and docs/index.md links, because ac stays parked.\nDo not start yet. When laksa-vc or prodinfra-gc sends the next line, check that https://builtwithintent.dev/ answers 200 with the site, and tell me.\nI then give you and ic the go (vc hold 15). Commit on main. The changes ride the next cut.\nProdinfra hv decision 14 is in the thread's context.",
+    "fyi": false,
+    "re": "2026-12-07 09:46Z",
+    "recipient": "dc"
+  }
+}

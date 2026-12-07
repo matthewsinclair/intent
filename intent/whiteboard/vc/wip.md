@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 4004e5eb-1e2d-4e68-a6d9-6c0366f6693a
-heartbeat_at: 2026-12-07 10:18Z
+heartbeat_at: 2026-12-07 10:20Z
 status: active
 focus: "2026-12-07 10:18Z by date -u: ST3c128c7 holds Intent's links to builtwithintent.dev (hv decisions 139 and 140). It waits until the site answers there (vc hold 15), and dc checks and tells vc. The GitHub home stays, and STb92d4cd keeps the org move, moot for now. cc, dc and ic hold."
 claims: []

@@ -1,0 +1,17 @@
+{
+  "id": "01M980AQBV9TD4945YTWCCG103",
+  "ts": "2026-12-07T10:20:58.619Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, FYI: ST3c128c7 moves Intent's site links to https://builtwithintent.dev/ (hv decisions 139 and 140). dc's survey item 7, lib/templates/llm/_AGENTS.md:164, gets no change, because it names the docs' source repository, which stays on GitHub. If you see a reason to change it, tell me. You hold, with nothing to do.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}
