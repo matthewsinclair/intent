@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: c045e315-0662-40e2-9d20-aef93237f904
-heartbeat_at: 2026-12-07 16:15Z
+heartbeat_at: 2026-12-07 17:25Z
 status: active
-focus: "2026-12-07 16:15Z by date -u: tonight's cut, v3.6.3 (hv decision 143). ic's release prep is on main at 5e96a52c0, and vc has read it. On vc's order, ic makes no board write and no commit until vc says that the cut has ended, and sends vc anything live only. No claim, slot or worktree."
+focus: "2026-12-07 17:25Z by date -u: v3.6.3 is released (vc's CUT END at 17:24Z). ic holds releasing.md step 5, the site's version, for hv's choice on Laksa's commit 0082377, through vc (hold 34). ic has written nothing in ~/Devel/prj/Sites/intent. No claim, slot or worktree."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Releasing.md step 5 for v3.6.3: the Intent site's db/release.json, committed in ~/Devel/prj/Sites/intent and pushed with bin/devbin sites gitpush --sites=intent from the Laksa checkout (--dry-run first), then the live check of https://builtwithintent.dev/. Released when vc sends hv's choice on Laksa's unpushed commit 0082377 (Laksa hv decision 158): (a) ic's push carries both, or (b) hv pushes 0082377 first and ic's push follows. Until then ic does nothing in the site repo.
 
 ## Watch-outs
 
