@@ -21,11 +21,12 @@ _(none)_
 
 ## Holds
 
-- ST4ef9a52 Phase 0, ic's section of design.md (the interfaces: the MCP tool's description, the intent search CLI, and the rule in the root-file templates under lib/templates/llm), holding until vc gives the start: hv, through vc on 2026-12-07, made it a tomorrow job. Nothing is written in the repo. ic's draft findings: the lang filter scopes an answer's complete verdict and the path filter does not, so in Intent every def, outline or context answer without lang says complete: false (shell has no grammar); unindexed names languages, not paths; no session-start step loads the tool. Draft notes: /private/tmp/claude-501/s/087445389774/scratchpad/st4ef9a52/findings.md.
+- ST4ef9a52 Phase 0, ic's section of design.md (the interfaces: the MCP tool's description, the intent search CLI, and the rule in the root-file templates under lib/templates/llm), holding until vc gives the start: hv decision 148 starts the work on 2026-12-08, with shell in its scope. Nothing is written in the repo. ic's findings 1 and 2 (the path filter does not scope the complete verdict; unindexed names languages, not paths) are case 5 of issue I5296638. Finding 3, the session-start load of the tool, goes in dc's section. Draft notes: /private/tmp/claude-501/s/087445389774/scratchpad/st4ef9a52/findings.md. (edited)
 
 ## Watch-outs
 
 - Brew freeze on rhadamanth, the Desk's order of 17:30:44Z on its date -u, through vc: no brew update, upgrade or install on rhadamanth until the Desk says that devbin 0.1.41's cut has ended. If ic needs one, ic asks vc first. ic's step 5 (hold 34) needs no brew.
+- Until ST4ef9a52 lands, vc's order of 2026-12-07 sets how ic searches code. Set lang on every def or context question, because lang scopes the complete flag. Grep shell, zsh and scripts with no extension whatever the flag says, because the flag can say true for a file that the index did not read (issue I5296638). For every other source file, the index comes first (hv directive 4).
 
 ## Decisions
 

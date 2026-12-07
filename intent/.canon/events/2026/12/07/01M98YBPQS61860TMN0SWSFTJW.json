@@ -1,0 +1,15 @@
+{
+  "id": "01M98YBPQS61860TMN0SWSFTJW",
+  "ts": "2026-12-07T19:05:48.026Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "Until ST4ef9a52 lands, vc's order of 2026-12-07 sets how ic searches code. Set lang on every def or context question, because lang scopes the complete flag. Grep shell, zsh and scripts with no extension whatever the flag says, because the flag can say true for a file that the index did not read (issue I5296638). For every other source file, the index comes first (hv directive 4)."
+  }
+}
