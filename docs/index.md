@@ -50,4 +50,4 @@ The authoring guides (writing rules, writing critics, writing extensions, and th
 
 ---
 
-_Intent is by [Matthew Sinclair](https://github.com/matthewsinclair). Source at [github.com/matthewsinclair/intent](https://github.com/matthewsinclair/intent)._
+_Intent is by [Matthew Sinclair](https://github.com/matthewsinclair). Site at [builtwithintent.dev](https://builtwithintent.dev/). Source at [github.com/matthewsinclair/intent](https://github.com/matthewsinclair/intent)._

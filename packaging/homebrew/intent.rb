@@ -8,7 +8,7 @@ class Intent < Formula
   SOURCE_COMMIT = "@@REVISION@@".freeze
 
   desc "Steel thread process for helping LLMs help you work with your code"
-  homepage "https://github.com/matthewsinclair/intent"
+  homepage "https://builtwithintent.dev/"
   # THE URL IS AT TOP LEVEL, NOT INSIDE `on_macos do on_arm do`. Until 3.0.1 it
   # was nested there, and `brew tap` validates a tap's formulae under EVERY
   # simulated OS and arch: on Linux and on Intel the nested form has no url, so

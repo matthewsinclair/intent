@@ -8,7 +8,7 @@ Your code says what it does and version control says when it changed. Neither sa
   $ brew install matthewsinclair/intent/intent
 ```
 
-The Homebrew build is for macOS on Apple silicon and for [Linux](./docs/install.md#linux); anywhere else, [build from source](./docs/install.md#from-source). Full documentation is in [`docs/`](./docs/). If you are new, start at [the documentation index](./docs/index.md). This build does not support an Intent v2 project: Intent 3.5.1 is the last release that converts one.
+The Homebrew build is for macOS on Apple silicon and for [Linux](./docs/install.md#linux); anywhere else, [build from source](./docs/install.md#from-source). Full documentation is in [`docs/`](./docs/), and Intent's site is [builtwithintent.dev](https://builtwithintent.dev/). If you are new, start at [the documentation index](./docs/index.md). This build does not support an Intent v2 project: Intent 3.5.1 is the last release that converts one.
 
 ## What it is
 

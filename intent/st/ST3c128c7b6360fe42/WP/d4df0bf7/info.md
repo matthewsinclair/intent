@@ -2,7 +2,7 @@
 wp_id: WP-d4df
 title: dc: the formula and cask homepages, releasing.md step 5, and the README and docs/index.md links
 scope: XS
-status: Not Started
+status: WIP
 ---
 
 # WP-d4df: dc: the formula and cask homepages, releasing.md step 5, and the README and docs/index.md links

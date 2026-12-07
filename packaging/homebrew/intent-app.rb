@@ -11,7 +11,7 @@ cask "intent-app" do
   url "https://github.com/matthewsinclair/intent/releases/download/v#{version}/Intent.app.zip"
   name "Intent"
   desc "Menubar app for Intent's steel thread process"
-  homepage "https://github.com/matthewsinclair/intent"
+  homepage "https://builtwithintent.dev/"
 
   depends_on formula: "matthewsinclair/intent/intent"
   depends_on macos: :tahoe
