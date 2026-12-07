@@ -1,0 +1,17 @@
+{
+  "id": "01M98SRXX2F400P61GS7WSN5VZ",
+  "ts": "2026-12-07T17:45:38.466Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO for releasing.md step 5, the site's v3.6.3 version, on hv's (a) (hv decision 145, first-hand in vc's window at 17:45Z): one push puts out db/release.json for v3.6.3 and Laksa's 0082377 together. Write and commit db/release.json in ~/Devel/prj/Sites/intent. From the Laksa checkout, run bin/devbin sites gitpush --sites=intent with --dry-run first, then the real push. Then read the version on https://builtwithintent.dev/. Send vc the commit, the push results, the sha each remote reads back and the version the site shows. vc then tells laksa-vc through the Desk.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

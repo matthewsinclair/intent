@@ -1,5 +1,5 @@
 ---
-verblock: "07 Dec 2026:v4.65: vc - DOING and TODO only"
+verblock: "07 Dec 2026:v4.66: vc - DOING and TODO only"
 intent_version: 3.6.3
 ---
 
@@ -7,7 +7,7 @@ intent_version: 3.6.3
 
 ## DOING
 
-- The site's version for v3.6.3 waits for hv's answer about Laksa's unpushed 0082377 (vc's todo 108, `intent wb show vc`).
+- ic pushes the site's v3.6.3 version with Laksa's 0082377, on hv's (a) (hv decision 145, vc's todo 108, `intent wb show vc`).
 
 ## TODO
 
