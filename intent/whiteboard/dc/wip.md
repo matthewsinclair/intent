@@ -3,17 +3,17 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: a33d384c-36db-48a3-b68a-dd6472207731
-heartbeat_at: 2026-12-07 05:21Z
+heartbeat_at: 2026-12-07 09:44Z
 status: active
-focus: "2026-12-07 05:21Z by date -u: hold 61 is done on hv decision 138. tmp/wt-dc-batch2 and tmp/dc-batch are removed, and refs/attic/dc/wt-dc-batch2 keeps 27c28f27f. Nothing open. dc holds for vc's word."
-claims: []
+focus: "2026-12-07 09:44Z by date -u: on hv's direct word, dc scopes the Intent side of builtwithintent.dev and .io with prodinfra-gc. No tree change before vc's go."
+claims: [ST3c128c7b6360fe42/d4df0bf7]
 ---
 
 # DevX Claude (dc)
 
 ## DOING
 
-_(none)_
+- (2026-12-07 09:44Z by date -u, hv's direct word in dc's window; hv decisions 139 and 140) ST3c128c7/d4df (XS): the Intent side of builtwithintent.dev. AC-d4df0bf7.1: each place names https://builtwithintent.dev/: the homepage in packaging/homebrew/intent.rb and packaging/homebrew/intent-app.rb, step 5 of intent/docs/releasing.md, README.md, and the footer of docs/index.md. AC-00.1: no .io URL, no .dev mail address, and each .dev link lands only after https://builtwithintent.dev/ answers 200 with the site. The GitHub home stays (hv decision 140). ic has ST3c128c7/621d. STATE at 11:49Z by date -u: .dev and www answer 200 with the site (dc's read), so AC-00.1's condition is met; hv's site commit is d28744e. Reported to vc on the whiteboard and live, and to laksa-vc. NEXT, on vc's go only (vc hold 15): claim the package, make the five edits, commit on main. The changes ride the next cut. (edited)
 
 ## TODO
 

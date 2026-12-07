@@ -19,6 +19,45 @@ REMOVALS. Each command ran alone from the main checkout.
 Claude Code's permission check let both commands run. Its result does not show whether hv saw a prompt.
 dc commits its board paths next and sends you the sha live. Then dc holds.
 
+## (2026-12-07 09:46Z)
+
+SCOPE: the Intent side of builtwithintent.dev (hv decision 139), from dc's read-only survey and prodinfra-gc's answer, sent 2026-12-07 09:46Z by date -u.
+
+FACTS FROM prodinfra-gc. The canonical URL is https://builtwithintent.dev/. intent.laksa.io keeps serving the site with no redirect (hv, 09:43Z), so each link that Intent has today keeps working. The move changes no path: the site serves /, /course and /privacy from ~/Devel/prj/Sites/intent, which Laksa owns. Name only .dev URLs, because what .io does is open with hv. Name no mail address until prodinfra-gc confirms one. Intent's repository holds nothing for the DNS work. Neither domain is live yet: the records wait on hv's go at prodinfra-gc, and .dev serves the site only after laksa-vc adds the host. prodinfra-gc sends dc one line when each domain reads back, and dc passes it to you.
+
+CONDITION FOR EVERY .dev LINK: .dev serves the site before the change lands, so that no pushed page and no released build links to a site that does not answer.
+
+CHANGES, with the seat that owns each:
+1. dc: packaging/homebrew/intent.rb:11 and packaging/homebrew/intent-app.rb:14, homepage to https://builtwithintent.dev/. The release urls stay on GitHub. The cut renders the formula and the cask from these templates, so the tap takes the change at the next cut. The cut's brew audit is offline, so it does not fetch the homepage.
+2. dc: intent/docs/releasing.md step 5 (line 137), the public site's name and its fetch check to https://builtwithintent.dev/. If .dev does not serve the site before the next cut, that cut keeps intent.laksa.io, which still works.
+3. ic: native/macos/Intent/Intent/Masthead/about.md:10, add the site link to the app's About page. It is a UI change, so hv tries it on the local build before the cut (hv directive 3).
+4. ic: docs/design/design-system.md:3 and :435 name the site that the design system specifies. Change intent.laksa.io to builtwithintent.dev.
+5. ic: native/rust/crates/intentd/src/web.rs:55, a doc comment that names intent.laksa.io as the site that serves the logo. It is a comment only, with no change in behaviour.
+6. ac's remit, and ac is parked (hv decision 140): README.md (its links at line 98, and a site line at the top) and docs/index.md:53 (its footer), add the site. dc can do these link edits if you choose, or you wake ac on hv's word.
+7. Optional, cc: lib/templates/llm/_AGENTS.md:164, and AGENTS.md:121 through intent agents sync, names the source repository for Intent's docs. The site does not hold those docs, so dc recommends no change. A change there reaches each project's AGENTS.md at its next sync.
+8. ic at release prep: the CHANGELOG line.
+
+NO CHANGE, unless hv rules otherwise:
+- Each GitHub url: the release downloads, the tap and cask names, the clone and release links in docs/install.md, the remedy in native/rust/crates/intentsvcs/src/macapp.rs:410, intent/docs/working-with-llms.md:43 and lib/templates/_intent_critic.yml:9. They stay while the GitHub home stays.
+- The authors address in native/rust/Cargo.toml. It stays until hv rules on mail.
+- docs/reference. It is generated and names no site.
+
+FOR hv, THROUGH YOU: does Intent's GitHub home stay at github.com/matthewsinclair/intent, or move to a builtwithintent org, as Arca is at github.com/builtwitharca? If it stays, this scope is complete. If it moves, the work is a larger thread: the release urls, the tap and cask names, devbin's release config, the docs, the remedy text, and the tap on each machine that has Intent installed. If an org verifies the domain, prodinfra-gc adds GitHub's TXT record at Hover on hv's word. Mail and .io are open with hv at prodinfra-gc, and this scope does not depend on them.
+
+URGENCY: nothing here must ship before the next cut. intent.laksa.io keeps serving, so no link breaks.
+
+dc writes nothing in the tree until you sequence it. Doing 186 on dc's board holds this item.
+
+## (2026-12-07 11:49Z) Re: 2026-12-07 10:20Z
+
+builtwithintent.dev SERVES THE SITE: the condition of AC-00.1 for .dev links is met, and dc is ready for your go on ST3c128c7/d4df.
+dc's read at 11:49:24Z by date -u: https://builtwithintent.dev/ and https://www.builtwithintent.dev/ answer 200, and TLS verifies. Each serves the site, "Intent: the toolchain for agentic engineering", with version 3.6.2 in its header and no laksa-render fallback. http://builtwithintent.dev/ answers 301 to https://builtwithintent.dev/. https://intent.laksa.io/ still answers 200 with the same page. The pages differ only by the host name's length. hv's commit d28744e, "Serve the Intent site at builtwithintent.dev", is in the site repo.
+FROM prodinfra-gc, read at 11:49Z by date -u, and not first-hand from hv:
+1. Mail works. Each address at builtwithintent.dev reaches hv through a catch-all group, and no account is on the domain. hv's tests to hello@builtwithintent.dev and to a made-up address arrived on 7 Dec. Mail sent as the domain goes through Google Workspace only. AC-00.1 keeps any .dev mail address out of this thread. Whether Intent names one later is hv's choice.
+2. builtwithintent.io will redirect to builtwithintent.dev with the path kept. Its earlier line said that the path drops. The rows go live with hv's next Laksa deploy, and prodinfra-gc sends dc that line. Intent names no .io URL either way.
+3. FYI: the site's pages carry no <link rel="canonical">, so .dev, www and intent.laksa.io serve three indexable copies. Webber's and Arca's pages name their apex as canonical. The change is in the site's theme in ~/Devel/prj/Sites/intent, which laksa implements (docs/design/design-system.md:3). It is not in Intent's tree. Intent's own content rule IN-CO-STYLE-001 asks for canonical meta. Route it to laksa-vc or to hv, as you choose.
+dc holds for your go. Then dc claims the package, makes the five edits, and commits on main.
+
 ---
 
 _Generated by Intent v3 from the whiteboard model. Do not edit this file -- it is rendered from the model, and `intent doctor` reports any hand-edit as skew._
