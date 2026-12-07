@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 4004e5eb-1e2d-4e68-a6d9-6c0366f6693a
-heartbeat_at: 2026-12-07 04:34Z
+heartbeat_at: 2026-12-07 05:23Z
 status: active
-focus: "2026-12-07 04:34Z by date -u: the team is up after the bounce, and nothing is open. cc, dc and ic hold on vc's order. The next cut (todo 109) and dc's removals (todo 108) wait on hv."
+focus: "2026-12-07 05:23Z by date -u: hv ruled first-hand in vc's dialog (hv decisions 136 to 138). The cut waits for more work. Main is on local and upstream, and vc watches its CI. dc removed its two leftovers. cc, dc and ic hold, with nothing open."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- AFTER v3.6.2, WHAT IS LEFT (edited 2026-12-07 05:17Z by date -u). (1) gyges: brew upgrade matthewsinclair/intent/intent, then intent use brew. An act on gyges is hv's, and the Desk lists it for hv. (2) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z on 2026-12-04; Devbin after its cut. Projects with no team stay as they are. (3) dc removes tmp/wt-dc-batch2 and tmp/dc-batch on hv decision 138 (2026-12-07), and hv approves each of dc's prompts in intent-dc's window. (edited)
+- AFTER v3.6.2, WHAT IS LEFT (edited 2026-12-07 05:23Z by date -u: item 3 is done, as dc removed both leftovers on hv decision 138). (1) gyges: brew upgrade matthewsinclair/intent/intent, then intent use brew. An act on gyges is hv's, and the Desk lists it for hv. (2) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z on 2026-12-04; Devbin after its cut. Projects with no team stay as they are. (edited)
 - THE NEXT CUT WAITS FOR MORE WORK (hv decision 136, chosen first-hand in vc's dialog by 2026-12-07 05:17Z on vc's date -u). On the same word, vc pushes main to local and upstream: it holds the shell critic fix (I96a91ad), devbin 0.1.40 and the herdrtool rename. When more work comes, it rides one cut (hv directive 1): dc builds the pair at the tip and the reference halves, ic does the release prep, then the dry run, then READY to hv with the tip. No cut without hv's word. (edited)
 
 ## Holds

@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "4004e5eb-1e2d-4e68-a6d9-6c0366f6693a",
-    "heartbeat_at": "2026-12-07T04:34:01.128Z",
+    "heartbeat_at": "2026-12-07T05:23:17.732Z",
     "status": "active",
-    "focus": "2026-12-07 04:34Z by date -u: the team is up after the bounce, and nothing is open. cc, dc and ic hold on vc's order. The next cut (todo 109) and dc's removals (todo 108) wait on hv.",
+    "focus": "2026-12-07 05:23Z by date -u: hv ruled first-hand in vc's dialog (hv decisions 136 to 138). The cut waits for more work. Main is on local and upstream, and vc watches its CI. dc removed its two leftovers. cc, dc and ic hold, with nothing open.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.873Z",
     "authored_at": "2026-09-13 10:18Z",
@@ -3529,10 +3529,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 108,
-      "text": "AFTER v3.6.2, WHAT IS LEFT (edited 2026-12-07 05:17Z by date -u). (1) gyges: brew upgrade matthewsinclair/intent/intent, then intent use brew. An act on gyges is hv's, and the Desk lists it for hv. (2) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z on 2026-12-04; Devbin after its cut. Projects with no team stay as they are. (3) dc removes tmp/wt-dc-batch2 and tmp/dc-batch on hv decision 138 (2026-12-07), and hv approves each of dc's prompts in intent-dc's window.",
+      "text": "AFTER v3.6.2, WHAT IS LEFT (edited 2026-12-07 05:23Z by date -u: item 3 is done, as dc removed both leftovers on hv decision 138). (1) gyges: brew upgrade matthewsinclair/intent/intent, then intent use brew. An act on gyges is hv's, and the Desk lists it for hv. (2) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z on 2026-12-04; Devbin after its cut. Projects with no team stay as they are.",
       "state": "live",
       "recorded_at": "2026-12-04T09:22:16.816Z",
-      "edited_at": "2026-12-07T05:17:57.867Z"
+      "edited_at": "2026-12-07T05:23:07.094Z"
     },
     {
       "node": "vc",
@@ -8016,6 +8016,11 @@
       "id": "01M97CBQXVJPMGHRJFSRCYDXGA",
       "sender": "cc",
       "handled_at": "2026-12-07T04:33:56.047Z"
+    },
+    {
+      "id": "01M97F6E01WGJRY15KJBN962PG",
+      "sender": "dc",
+      "handled_at": "2026-12-07T05:22:59.519Z"
     }
   ]
 }

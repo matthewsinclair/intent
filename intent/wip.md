@@ -7,7 +7,7 @@ intent_version: 3.6.2
 
 ## DOING
 
-- dc removes tmp/wt-dc-batch2 and tmp/dc-batch on hv's word (vc's todo 108, `intent wb show vc`).
+- (none: the team holds until more work comes)
 
 ## TODO
 

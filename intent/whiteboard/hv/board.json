@@ -1387,7 +1387,8 @@
       "kind": "decision",
       "seq": 135,
       "text": "(hv, 2026-12-06, first-hand in vc's window, read by 2026-12-06 05:00:56Z on vc's date -u; hv's words) \"A, commit them tomorrow after the first build\" and \"It is tommorrow now.\" FOLD 44's 8 board files (cc, dc, ic and vc board.json and wip.md) were left uncommitted, because vc's estate cleanup removed native/rust/target and the pre-commit gate's thread_view_skew_check.sh needs the release binary. Option A: the first build (bin/devbin build all, on a Desk slot) puts the binary back, then each seat commits its own board files. No --no-verify.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-07T05:22:59.903Z",
       "recorded_at": "2026-12-06T05:00:57.263Z"
     },
     {
@@ -1412,7 +1413,8 @@
       "kind": "decision",
       "seq": 138,
       "text": "(hv, 2026-12-07, first-hand in vc's question dialog in vc's window, answered by 05:17Z on vc's date -u; the options' wording vc's, the choice hv's) dc REMOVES tmp/wt-dc-batch2 AND tmp/dc-batch. hv chose \"dc removes both (Recommended)\": \"dc runs its fold checks again, then sends git worktree remove tmp/wt-dc-batch2 (no --force) and the removal of tmp/dc-batch. You approve each prompt in intent-dc's window (XS). The attic ref keeps the commit, and the logs are deleted.\" refs/attic/dc/wt-dc-batch2 keeps 27c28f27f. This releases dc's hold 61.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-07T05:22:59.687Z",
       "recorded_at": "2026-12-07T05:17:19.364Z"
     }
   ],
