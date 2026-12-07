@@ -1,0 +1,15 @@
+{
+  "id": "01M98Y0KRH9Q4ZR9B91T9RD7CN",
+  "ts": "2026-12-07T18:59:44.529Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ST4ef9a52 Phase 0: the index section of design.md, with dc's and ic's sections folded in. It starts on vc's word tomorrow (hv: \"a tomorrow job\"). cc's draft inventory and notes are in ~/Devel/scratch/intent-cc/st4ef9a52/, and nothing is written to the thread."
+  }
+}

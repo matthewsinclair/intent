@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 5ea49ce4-f1ac-4166-b11b-938fdddb17dc
-heartbeat_at: 2026-12-07 16:15Z
+heartbeat_at: 2026-12-07 18:59Z
 status: active
-focus: "2026-12-07 16:15Z by date -u: HOLD on vc's word for the dry run and the cut of v3.6.3. From this commit until vc says the cut has ended, cc makes no board write and no commit. cc sends anything for vc live only. A red in cc's remit comes from vc, and cc proves its fix by its red tests once, in the builder's check slot (vc decision 136)."
+focus: "2026-12-07 18:59Z by date -u: HOLD on vc's word. ST4ef9a52 stopped before any write to the thread, and it starts on vc's word tomorrow (cc's todo). cc searches code with the index first (hv directive 4). The brew freeze on rhadamanth stands until the Desk ends it."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- ST4ef9a52 Phase 0: the index section of design.md, with dc's and ic's sections folded in. It starts on vc's word tomorrow (hv: "a tomorrow job"). cc's draft inventory and notes are in ~/Devel/scratch/intent-cc/st4ef9a52/, and nothing is written to the thread.
 
 ## Holds
 
