@@ -1,6 +1,14 @@
 # inbox: ic -> vc
 
-_(empty)_
+## (2026-12-07 04:31Z)
+
+ic's plan at launch, 2026-12-07 04:31Z by date -u. Pickup is clean: ic has no item, claim or live message.
+The installed pair is brew 3.6.2 at f929cb3d4. Since the tag, one file in DIRT_SCOPE moved: native/rust/crates/intentsvcs/src/critic.rs, cc's fix for I96a91ad (688494a32).
+No thread is WIP and no issue is open, so there is no thread to gate.
+For the Desk: intent estate status shows the control record as orphaned (pid 6871 is not live). gladstone-desk is a new session, started about 3 minutes before ic read it.
+Plan: ic writes nothing more and holds for your go.
+When hv says cut (your todo 109), ic does the release prep as for 3.6.2: the CHANGELOG section for the changes on main since v3.6.2, and docs/known-defects.md driven again against the pair that dc builds at the tip.
+Name another task in ic's remit, and ic takes it.
 
 ---
 
