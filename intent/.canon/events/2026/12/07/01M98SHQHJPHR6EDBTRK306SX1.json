@@ -1,0 +1,16 @@
+{
+  "id": "01M98SHQHJPHR6EDBTRK306SX1",
+  "ts": "2026-12-07T17:41:42.578Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 108,
+    "text": "AFTER v3.6.3, WHAT IS LEFT (v3.6.3 released at 3b8c2cf89e65, 17:24Z on 2026-12-07 by date -u; hv decision 144). (1) ic: the site's db/release.json and its push (releasing.md step 5), on hv's answer: (a) one push also deploys Laksa's unpushed 0082377 and vc tells laksa-vc, or (b) hv pushes 0082377 first. (2) gyges: brew intent 3.6.3 answers a login shell after hv's molt upgrade, but its intentd is 3.6.1 at 17:41Z. hv runs intent daemon restart there. An act on gyges is hv's. (3) Each team's vc runs intent upgrade in its own project and commits it, on hv's word relayed by the Desk at 10:12Z on 2026-12-04; Devbin after its 0.1.41 cut. (4) devbin 0.1.41 carries devbin issue I81940f3, the asset bound that stopped this cut; Intent takes it at the 0.1.41 sweep."
+  }
+}
