@@ -1,0 +1,16 @@
+{
+  "id": "01M98WNBF3KPV1CDKJ4FAR16KQ",
+  "ts": "2026-12-07T18:36:07.011Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 108,
+    "text": "AFTER v3.6.3, WHAT IS LEFT (v3.6.3 is complete on every step of releasing.md: hv decisions 144 and 145). (1) The fleet upgrade to 3.6.3, run by vc itself (hv decision 146), and its pushes (hv decision 147). Pushed and read back: Herdrtool, Utilz, Conflab, Cybri, Prodinfra and Orac. Committed, and pushed by their own vc: Laksa 7a47c2f9b (laksa-vc), Molt d2f619c5 (molt-vc), agentic-engineering caee65e1 (its vc, under its vc decision 32). Gtools' upgrade is staged: its commit waits for Desk slot 01M98W4XKK0N5PGFCN1Z448VP6 and bin/devbin build rust, then its push. Devbin follows after the Desk says its 0.1.41 cut has ended. (2) devbin 0.1.41 carries devbin issue I81940f3, the asset bound that stopped this cut; Intent takes it at the 0.1.41 sweep."
+  }
+}

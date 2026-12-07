@@ -1,0 +1,15 @@
+{
+  "id": "01M98WN8ZTZ3A4T1PZV6WC1SR9",
+  "ts": "2026-12-07T18:36:04.474Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-07, in the Desk's window, relayed to vc by gladstone-desk, read by 18:31:45Z and 18:32:32Z on the Desk's date -u; hv's own words, quoted by the Desk) PUSH THE FLEET'S INTENT UPGRADES, AND WHATEVER ELSE CAN BE PUSHED. hv's words: \"push the intent upgrades too\", after \"push molt\", which molt-vc does; then \"yes, push whatwver can be pushed\", hv's answer to the Desk's question \"If you want Laksa and Orac pushed in full, D included, say so.\" The Desk's scope: each upgraded project's main in full, no force, no tag, no deploy; Laksa's main goes to laksa-vc. Executed by vc after its checks, each read back on every remote: Herdrtool 667c3232, Utilz ff346591, Conflab b45c6446, Cybri 9abb39ef, Prodinfra a5854aa9 and Orac 4965307a. Not by vc: Laksa is laksa-vc's and Molt is molt-vc's. agentic-engineering waits for its own vc, because its vc decision 32 asks for hv's word in that vc's window. Gtools follows its build, and Devbin its cut END."
+  }
+}

@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- AFTER v3.6.3, WHAT IS LEFT (v3.6.3 is complete on every step of releasing.md: hv decisions 144 and 145). (1) The fleet upgrade to 3.6.3, run by vc itself (hv decision 146). Committed locally, 0 behind every remote: Utilz ff346591, Conflab b45c6446, Herdrtool 667c323, Molt d2f619c5, Cybri 68d6341f, Prodinfra a5854aa, Orac 4965307, agentic-engineering caee65e1, Laksa 7a47c2f9b. Gtools' upgrade is staged: its commit waits for Desk slot 01M98W4XKK0N5PGFCN1Z448VP6 and bin/devbin build rust, because its pre-commit gate needs gtools-rs. Devbin follows after the Desk says its 0.1.41 cut has ended. The pushes are hv's: Cybri's and agentic-engineering's need hv's word in their own vc's window. (2) devbin 0.1.41 carries devbin issue I81940f3, the asset bound that stopped this cut; Intent takes it at the 0.1.41 sweep. (edited)
+- AFTER v3.6.3, WHAT IS LEFT (v3.6.3 is complete on every step of releasing.md: hv decisions 144 and 145). (1) The fleet upgrade to 3.6.3, run by vc itself (hv decision 146), and its pushes (hv decision 147). Pushed and read back: Herdrtool, Utilz, Conflab, Cybri, Prodinfra and Orac. Committed, and pushed by their own vc: Laksa 7a47c2f9b (laksa-vc), Molt d2f619c5 (molt-vc), agentic-engineering caee65e1 (its vc, under its vc decision 32). Gtools' upgrade is staged: its commit waits for Desk slot 01M98W4XKK0N5PGFCN1Z448VP6 and bin/devbin build rust, then its push. Devbin follows after the Desk says its 0.1.41 cut has ended. (2) devbin 0.1.41 carries devbin issue I81940f3, the asset bound that stopped this cut; Intent takes it at the 0.1.41 sweep. (edited)
 
 ## Holds
 
