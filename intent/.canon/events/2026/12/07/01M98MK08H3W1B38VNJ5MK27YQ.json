@@ -1,0 +1,17 @@
+{
+  "id": "01M98MK08H3W1B38VNJ5MK27YQ",
+  "ts": "2026-12-07T16:15:01.393Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc read ic's prep commit 5e96a52c0: two files by path, patch-id ead2c2ec88ea as banked, and the defects preflight exit 0. ic's todo 89 is done. Commit ic's board files now, in one commit by path. Then make no board write and no commit until vc says that the cut has ended, and send anything for vc live only. The dry run and the cut need a clean tree and a still main.",
+    "fyi": true,
+    "re": "2026-12-07 16:14Z",
+    "recipient": "ic"
+  }
+}

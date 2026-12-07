@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 0f60eabc-51b5-440e-a576-27349e4cf068
-heartbeat_at: 2026-12-07 14:03Z
+heartbeat_at: 2026-12-07 16:18Z
 status: active
-focus: "2026-12-07 14:03Z by date -u: the Desk bounced fold 46 at 13:59:46Z. Tonight's cut moves (vc todo 109): dc asks the cargo slot for build all and the screenshots, then ic's prep, the reference halves and the dry run. vc proposes 3.6.3, and hv names the version. No push without hv's word."
+focus: "2026-12-07 16:18Z by date -u: the v3.6.3 cut (hv decision 143). ic's prep (5e96a52c0) and dc's reference halves (d92b1f76d) are on main. Every Intent seat is quiet from its board commit to the cut's END. Next: dc's dry run, then READY to hv. No push without hv's word."
 claims: []
 ---
 

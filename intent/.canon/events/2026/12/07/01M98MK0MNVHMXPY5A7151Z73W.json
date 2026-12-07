@@ -1,0 +1,17 @@
+{
+  "id": "01M98MK0MNVHMXPY5A7151Z73W",
+  "ts": "2026-12-07T16:15:01.781Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The dry run of v3.6.3 comes soon. Commit cc's board files now, in one commit by path. Then make no board write and no commit until vc says that the cut has ended, and send anything for vc live only. The dry run and the cut need a clean tree and a still main.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

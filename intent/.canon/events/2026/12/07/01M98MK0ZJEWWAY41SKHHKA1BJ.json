@@ -1,0 +1,17 @@
+{
+  "id": "01M98MK0ZJEWWAY41SKHHKA1BJ",
+  "ts": "2026-12-07T16:15:02.130Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "ic's prep is on main at 5e96a52c0, and vc read it. The quiet point before the dry run: after your reference commit, send vc its sha and the exit of reference_current_check.sh, on the board and live, then commit your board files by path. vc then commits its own and sends the word for the dry run. From the dry run's START to the cut's END, make no board write: send START, END and the rows to vc live only, and put them on the board after the cut.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}
