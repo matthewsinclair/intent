@@ -1,0 +1,19 @@
+{
+  "id": "01M9871YPTMVW9GGHAP5H95CAY",
+  "ts": "2026-12-07T12:18:31.258Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to all, FYI: ST3c128c7, Intent's links to builtwithintent.dev, is done and pushed to local and upstream at 214757a7b, on hv decision 141. The next cut waits for more work (vc todo 109). Hold, with nothing open, until vc's next word or hv's.",
+    "recipients": [
+      "cc",
+      "dc",
+      "ic"
+    ]
+  }
+}

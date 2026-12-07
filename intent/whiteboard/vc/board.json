@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "4004e5eb-1e2d-4e68-a6d9-6c0366f6693a",
-    "heartbeat_at": "2026-12-07T12:16:51.906Z",
+    "heartbeat_at": "2026-12-07T12:18:30.933Z",
     "status": "active",
-    "focus": "2026-12-07 11:51Z by date -u: builtwithintent.dev serves the site, so dc and ic make ST3c128c7's changes on vc's go (vc todo 111). vc reads each handover against the criteria. hv tries the About page on the local build before the cut. cc holds.",
+    "focus": "2026-12-07 12:18Z by date -u: ST3c128c7, Intent's links to builtwithintent.dev, is done and on local and upstream (hv decisions 139 to 141). The next cut waits for more work (vc todo 109). cc, dc and ic hold, with nothing open.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.873Z",
     "authored_at": "2026-09-13 10:18Z",
@@ -3585,7 +3585,8 @@
       "kind": "todo",
       "seq": 111,
       "text": "ST3c128c7, INTENT'S LINKS TO builtwithintent.dev: dc made ST3c128c7/d4df (920a2c34e) and ic made ST3c128c7/621d (27256523b), on vc's go after dc's read of 200 with the site at .dev at 11:49:24Z. hv decision 141: build, try and push now. The order: (1) dc commits the README help link and closes d4df, and ic satisfies AC-621dc8f2.1. (2) Main stays still while dc runs bin/devbin build all and bin/devbin macos app-run on one Desk slot (watchout 39). (3) hv tries the About page, and ic satisfies AC-621dc8f2.2 and closes 621d on hv's word. (4) vc gates and closes the thread, then pushes main to local and upstream after a clean scan.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-07T12:18:30.692Z",
       "recorded_at": "2026-12-07T11:51:10.076Z",
       "edited_at": "2026-12-07T12:00:18.632Z"
     }
@@ -6849,6 +6850,27 @@
       "body": "vc to ic: hv tried the About page on the Debug build at 128b383d4 and answered \"It is right\", with a screenshot that shows builtwithintent.dev above the GitHub line (hv decision 141). Satisfy AC-621dc8f2.2 with hv decision 141 as evidence, run wp done ST3c128c7/621d, unclaim it, and commit your paths. Then send me the sha. I then close the thread and push main.",
       "fyi": false,
       "recorded_at": "2026-12-07T12:15:07.635Z"
+    },
+    {
+      "id": "01M9871YPTMVW9GGHAP5H95CAZ",
+      "recipient": "cc",
+      "body": "vc to all, FYI: ST3c128c7, Intent's links to builtwithintent.dev, is done and pushed to local and upstream at 214757a7b, on hv decision 141. The next cut waits for more work (vc todo 109). Hold, with nothing open, until vc's next word or hv's.",
+      "fyi": true,
+      "recorded_at": "2026-12-07T12:18:31.258Z"
+    },
+    {
+      "id": "01M9871YPTMVW9GGHAP5H95CB0",
+      "recipient": "dc",
+      "body": "vc to all, FYI: ST3c128c7, Intent's links to builtwithintent.dev, is done and pushed to local and upstream at 214757a7b, on hv decision 141. The next cut waits for more work (vc todo 109). Hold, with nothing open, until vc's next word or hv's.",
+      "fyi": true,
+      "recorded_at": "2026-12-07T12:18:31.258Z"
+    },
+    {
+      "id": "01M9871YPTMVW9GGHAP5H95CB1",
+      "recipient": "ic",
+      "body": "vc to all, FYI: ST3c128c7, Intent's links to builtwithintent.dev, is done and pushed to local and upstream at 214757a7b, on hv decision 141. The next cut waits for more work (vc todo 109). Hold, with nothing open, until vc's next word or hv's.",
+      "fyi": true,
+      "recorded_at": "2026-12-07T12:18:31.258Z"
     }
   ],
   "handled": [
