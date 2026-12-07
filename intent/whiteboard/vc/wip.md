@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 0f60eabc-51b5-440e-a576-27349e4cf068
-heartbeat_at: 2026-12-07 17:25Z
+heartbeat_at: 2026-12-07 17:31Z
 status: active
-focus: "2026-12-07 17:25Z by date -u: v3.6.3 is released at 3b8c2cf89e65 (hv decisions 143 and 144). The after-cut steps run: dc's brew rollout on rhadamanth, then kovacs. The site's version waits for hv's (a) or (b) on Laksa's 0082377 (vc todo 108)."
+focus: "2026-12-07 17:31Z by date -u: v3.6.3 is released and rolled out on rhadamanth and kovacs (hv decision 144). BREW FREEZE on rhadamanth until devbin 0.1.41's cut ends (the Desk, 17:30:44Z). Waiting on hv: the site's (a) or (b), gyges, and the refused board push to upstream."
 claims: []
 ---
 

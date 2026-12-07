@@ -1,0 +1,17 @@
+{
+  "id": "01M98RYGHY34J46R64WAV13359",
+  "ts": "2026-12-07T17:31:12.830Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The Desk's order, 17:30:44Z on its date -u: BREW FREEZE on rhadamanth until the Desk says that devbin 0.1.41's cut has ended (it starts before 20:00Z). No Intent seat runs brew update, upgrade or install on rhadamanth. If one is needed, ask vc, and vc asks devbin-vc first. Intent's v3.6.3 rollout ended before the freeze, so nothing is caught. kovacs is not named.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}
