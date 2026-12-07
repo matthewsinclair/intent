@@ -1,0 +1,15 @@
+{
+  "id": "01M98Y80ZBN1DNEH8TCY39EP8N",
+  "ts": "2026-12-07T19:03:47.445Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I5296638386f5c202"
+  },
+  "payload": {
+    "severity": "high",
+    "title": "The index says complete: true for source files that it did not read or cannot parse"
+  }
+}

@@ -1501,9 +1501,18 @@
       "node": "hv",
       "kind": "directive",
       "seq": 4,
-      "text": "(hv, 2026-12-07, first-hand in vc's window, read by 18:55Z on vc's date -u; hv's wording) \"it is _critical_ that Claudes use this index for all source code forms.\" This index is Intent's tree-sitter source index: intent search, and the MCP tool mcp__intent__intent_search. Every Claude in an Intent project loads the tool at session start and after each compact, and searches source code with it first: kind def, context and outline. It uses grep only for what the index's answer names as not complete, or for text that is not source code. ST4ef9a52 closes the gaps that still force grep.",
+      "text": "(hv, 2026-12-07, first-hand in vc's window, read by 18:55Z on vc's date -u; hv's wording) \"it is _critical_ that Claudes use this index for all source code forms.\" This index is Intent's tree-sitter source index: intent search, and the MCP tool mcp__intent__intent_search. Every Claude in an Intent project loads the tool at session start and after each compact, and searches source code with it first: kind def, context and outline, with lang set to the language of the code, because lang scopes the answer's complete flag. It uses grep only for what the index's answer names as not complete, or for text that is not source code. Until ST4ef9a52 lands, it also greps shell, zsh and scripts with no extension, whatever the complete flag says, because the flag can say true for a file that the index did not read (issue I5296638). ST4ef9a52 closes the gaps that still force grep, the shell grammar included (hv decision 148).",
       "state": "live",
-      "recorded_at": "2026-12-07T18:55:43.321Z"
+      "recorded_at": "2026-12-07T18:55:43.321Z",
+      "edited_at": "2026-12-07T19:03:58.131Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 148,
+      "text": "(hv, 2026-12-07, two words on ST4ef9a52; the words in quotes are hv's, verbatim) (1) First-hand in vc's window, read by 18:58Z on vc's date -u: \"we're not going to get this done tonight  its a tomorrow job\". ST4ef9a52's work starts tomorrow, 2026-12-08. (2) Said in the Desk's window and relayed by the Desk, read by 18:58:42Z on the Desk's date -u: \"we need to index shell as part of the work of eneuring that Claude uses rhe index\". The shell grammar, and scripts with no extension, are in ST4ef9a52's scope. vc's reading, for hv to correct: issue I5296638 is in that scope too, because the index's complete flag can say true for a file that the index did not read, and directive 4's grep rule depends on that flag. Directive 4 is in force now. Until ST4ef9a52 lands, a Claude greps shell, zsh and scripts with no extension, whatever the flag says. The Desk gave every team that order at 19:00Z.",
+      "state": "live",
+      "recorded_at": "2026-12-07T19:03:57.648Z"
     }
   ],
   "sent": [],

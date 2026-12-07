@@ -1,0 +1,15 @@
+{
+  "id": "01M98XXQMP13Y3NE2Z4GEMP5VT",
+  "ts": "2026-12-07T18:58:10.198Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Tomorrow, 2026-12-08 (hv decision 148): ST4ef9a52, on hv directive 4 (critical). In scope: the shell grammar, scripts with no extension, and issue I5296638. vc gives the start: Phase 0 documents first. cc owns design.md and the index, dc the Claude side, and ic the interfaces. vc puts the design to hv before any code. Inputs for the start: issue I5296638 holds the estate's measures of the complete flag. cc's draft inventory is in ~/Devel/scratch/intent-cc/st4ef9a52/ (cc's todo 79). ic's draft findings are in ic's hold 35. dc's facts came by live message at 18:59Z: no PreToolUse hook exists, the hooks run through intent claude hook and intentsvcs::install::HOOKS, and in-session's source is intent/plugins/claude/skills/in-session/SKILL.md. Molt declares only shell, so the index holds no Molt symbols (molt-vc, through the Desk)."
+  }
+}

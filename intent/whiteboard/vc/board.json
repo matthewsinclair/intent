@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "0f60eabc-51b5-440e-a576-27349e4cf068",
-    "heartbeat_at": "2026-12-07T18:56:50.246Z",
+    "heartbeat_at": "2026-12-07T18:59:42.049Z",
     "status": "active",
-    "focus": "2026-12-07 18:56Z by date -u: ST4ef9a52 (hv directive 4, critical): Claudes use Intent's index for all source code; Phase 0 by cc, dc and ic, then hv's review. The fleet upgrade's last two: Gtools after its build slot, Devbin after its cut (vc todo 108).",
+    "focus": "2026-12-07 18:58Z by date -u: ST4ef9a52 (hv directive 4) starts tomorrow, on hv's word; the directive is in force now. The fleet upgrade's last two: Gtools after its build slot, Devbin after its cut (vc todo 108).",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.873Z",
     "authored_at": "2026-09-13 10:18Z",
@@ -3605,8 +3605,18 @@
       "kind": "doing",
       "seq": 78,
       "text": "ST4ef9a52, on hv directive 4 (critical): every Claude searches every form of source code with Intent's index first. Phase 0 tonight, documents only: cc owns design.md and the index, dc the Claude side, ic the interfaces. vc reads the design and puts it to hv before any code.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-07T18:58:09.827Z",
       "recorded_at": "2026-12-07T18:56:49.985Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 113,
+      "text": "Tomorrow, 2026-12-08 (hv decision 148): ST4ef9a52, on hv directive 4 (critical). In scope: the shell grammar, scripts with no extension, and issue I5296638. vc gives the start: Phase 0 documents first. cc owns design.md and the index, dc the Claude side, and ic the interfaces. vc puts the design to hv before any code. Inputs for the start: issue I5296638 holds the estate's measures of the complete flag. cc's draft inventory is in ~/Devel/scratch/intent-cc/st4ef9a52/ (cc's todo 79). ic's draft findings are in ic's hold 35. dc's facts came by live message at 18:59Z: no PreToolUse hook exists, the hooks run through intent claude hook and intentsvcs::install::HOOKS, and in-session's source is intent/plugins/claude/skills/in-session/SKILL.md. Molt declares only shell, so the index holds no Molt symbols (molt-vc, through the Desk).",
+      "state": "live",
+      "recorded_at": "2026-12-07T18:58:10.198Z",
+      "edited_at": "2026-12-07T19:03:58.745Z"
     }
   ],
   "sent": [
