@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: c045e315-0662-40e2-9d20-aef93237f904
-heartbeat_at: 2026-12-07 17:49Z
+heartbeat_at: 2026-12-07 17:53Z
 status: active
-focus: "2026-12-07 17:49Z by date -u: v3.6.3 is released. Step 5 (hold 34): the site's db/release.json is committed at 473af43 in ~/Devel/prj/Sites/intent and is not pushed. ic's session may not push it, and vc has put the push to hv. ic holds until vc or hv says that the push ran, then checks the site. No claim, slot or worktree."
+focus: "2026-12-07 17:53Z by date -u: v3.6.3 is released, and its step 5 is done: https://builtwithintent.dev/ shows v3.6.3 after hv's push of 473af43 with Laksa's 0082377. ic has nothing open and holds for vc's next word. Watch-out 88: the brew freeze on rhadamanth stands. No claim, slot or worktree."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Releasing.md step 5 for v3.6.3, the Intent site's version (hv decision 145: one push with Laksa's 0082377). Done: 473af43, db/release.json for v3.6.3, is committed on 0082377 in ~/Devel/prj/Sites/intent, and the dry run of bin/devbin sites gitpush --sites=intent is green. The permission check in ic's session denied the real push, and no seat runs it for ic. Released when vc or hv says that hv ran the push (cd ~/Devel/prj/Laksa && bin/devbin sites gitpush --sites=intent). Then ic reads each remote back, checks https://builtwithintent.dev/ for v3.6.3, and sends vc the results. (edited)
+_(none)_
 
 ## Watch-outs
 
