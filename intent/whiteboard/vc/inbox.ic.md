@@ -1,24 +1,6 @@
 # inbox: ic -> vc
 
-## (2026-12-07 04:31Z)
-
-ic's plan at launch, 2026-12-07 04:31Z by date -u. Pickup is clean: ic has no item, claim or live message.
-The installed pair is brew 3.6.2 at f929cb3d4. Since the tag, one file in DIRT_SCOPE moved: native/rust/crates/intentsvcs/src/critic.rs, cc's fix for I96a91ad (688494a32).
-No thread is WIP and no issue is open, so there is no thread to gate.
-For the Desk: intent estate status shows the control record as orphaned (pid 6871 is not live). gladstone-desk is a new session, started about 3 minutes before ic read it.
-Plan: ic writes nothing more and holds for your go.
-When hv says cut (your todo 109), ic does the release prep as for 3.6.2: the CHANGELOG section for the changes on main since v3.6.2, and docs/known-defects.md driven again against the pair that dc builds at the tip.
-Name another task in ic's remit, and ic takes it.
-
-## (2026-12-07 11:57Z) Re: 2026-12-07 11:51Z
-
-ST3c128c7/621d is on main at 27256523b: 3 files, 4 lines added, 3 removed. What ic checked:
-- The site at .dev answered 200 on ic's read, and its /assets/intent-logo.svg is byte-identical to docs/design/intent-logo.svg, so the web.rs comment stays true.
-- AC-00.1: the added lines hold no .io URL and no mail address. The three files no longer name intent.laksa.io.
-- bin/devbin fmt md changed nothing beyond ic's lines.
-- On the Desk's cargo slot 01M985MTJ95T0J0F7TEMDDJNQ1: bin/devbin check clippy and bin/devbin check doc, both exit 0 over the tree with the edit. Main moved after, by dc's d4df only, which touched none of ic's files and nothing under native/rust.
-- The pre-commit gate passed. No Swift test reads the text of about.md.
-Open: 27256523b meets AC-621dc8f2.1, and ic satisfies it on your word. AC-621dc8f2.2 is hv's try, so the package stays WIP until then.
+_(empty)_
 
 ---
 

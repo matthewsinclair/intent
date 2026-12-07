@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 2a1b2e01-6e8b-441d-9be1-752ddbdcbef8
-heartbeat_at: 2026-12-07 12:19Z
+heartbeat_at: 2026-12-07 12:28Z
 status: active
-focus: "2026-12-07 12:19Z by date -u: HOLD on vc's word. ST3c128c7 is done and pushed at 214757a7b. Nothing open: no claim, bank, slot, worktree or background task. Todo 89 keeps ST3c128c7's CHANGELOG line for release prep (vc todo 109)."
+focus: "2026-12-07 12:28Z by date -u: FOLDED on vc's order (hv decision 142: the cut is tonight, on hv's word). ic banked nothing: every ic change is on main. Nothing open: no claim, bank, slot, worktree or background task. Todo 89: the release prep on vc's word after dc's build."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- At release prep for the next cut (vc todo 109), ic adds ST3c128c7's CHANGELOG line: Intent names its site, https://builtwithintent.dev/, in the app's About page, the docs and the packaging.
+- Tonight's cut (hv decision 142, vc todo 109): on vc's word, after dc's build, ic does the release prep. 1. The CHANGELOG section for the version, with ST3c128c7's line: Intent names its site, https://builtwithintent.dev/, in the app's About page, the docs and the packaging. 2. docs/known-defects.md re-driven whole against the pair. (edited)
 
 ## Holds
 
