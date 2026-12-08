@@ -1,0 +1,16 @@
+{
+  "id": "01M9BD25E1QADZZBY8GPBZNE5X",
+  "ts": "2026-12-08T18:01:12.897Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 42,
+    "text": "The next CHANGELOG bank, one bank before the rebuild (vc's message after dc's END at 17:36Z). It carries the Fixed entry for issue Iedc5a6c, banked as the blob refs/bank/ic/st4ef9a52/chlog/iedc5a6c-draft (git cat-file -p prints it). ic checked it against cc's landing at 8991949e1 and cc's measures in its message, on vc's word after the fold. It also takes any entry that hv's tries or the ruling on WP 9f8c7406 add. This hold releases when vc says that no other entry is due before the rebuild. Then, at main's tip: put the entry in the release's Fixed section, check each new entry against its landing, bank with no run (no code changes), and send vc the bank."
+  }
+}

@@ -3709,10 +3709,10 @@
       "node": "ic",
       "kind": "hold",
       "seq": 42,
-      "text": "The next CHANGELOG bank, one bank before the rebuild (vc's message after dc's END at 17:36Z). It carries the Fixed entry for issue Iedc5a6c (cc's fix of the per-symbol index reads), drafted from the issue's text and banked as the blob refs/bank/ic/st4ef9a52/chlog/iedc5a6c-draft (git cat-file -p prints it), and any entry that hv's tries or the ruling on WP 9f8c7406 add. This hold releases when vc lands cc's fix for Iedc5a6c and says that no other entry is due before the rebuild. Then, at main's tip: check each entry against its landing and cc's measure after the fix, bank with no run (no code changes), and send vc the bank.",
+      "text": "The next CHANGELOG bank, one bank before the rebuild (vc's message after dc's END at 17:36Z). It carries the Fixed entry for issue Iedc5a6c, banked as the blob refs/bank/ic/st4ef9a52/chlog/iedc5a6c-draft (git cat-file -p prints it). ic checked it against cc's landing at 8991949e1 and cc's measures in its message, on vc's word after the fold. It also takes any entry that hv's tries or the ruling on WP 9f8c7406 add. This hold releases when vc says that no other entry is due before the rebuild. Then, at main's tip: put the entry in the release's Fixed section, check each new entry against its landing, bank with no run (no code changes), and send vc the bank.",
       "state": "live",
       "recorded_at": "2026-12-08T17:46:33.447Z",
-      "edited_at": "2026-12-08T17:55:13.399Z"
+      "edited_at": "2026-12-08T18:01:12.897Z"
     }
   ],
   "sent": [
