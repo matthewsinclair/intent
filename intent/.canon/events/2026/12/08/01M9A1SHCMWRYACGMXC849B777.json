@@ -1,0 +1,15 @@
+{
+  "id": "01M9A1SHCMWRYACGMXC849B777",
+  "ts": "2026-12-08T05:25:01.460Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST4ef9a52 WP 378a75d1 (ic's Part 4, S: the search tool's description and the server instructions), holding until WP f1c524c5 has landed its shape (paths and paths_total) and WP f2b25cd5 has its words on detection, as design.md section 8 orders. The texts go last, so their words describe what the code does."
+  }
+}

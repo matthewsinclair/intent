@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 93056998-527a-41a6-8b8e-afc0e26f792d
-heartbeat_at: 2026-12-08 04:41Z
+heartbeat_at: 2026-12-08 05:31Z
 status: active
-focus: "2026-12-08 04:41Z by date -u: ST4ef9a52 Phase 0. ic's interfaces section v3 is banked at refs/bank/ic/st4ef9a52/v3/section.md and sent to cc, with three questions on the meaning of complete. Hold 36: ic's part of the build waits for vc's go for code after hv has seen the design. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension (watch-out 89). No claim, slot, worktree or background task."
+focus: "2026-12-08 05:31Z by date -u: ST4ef9a52 WP 71b6eda4 (Part 6, mcp_always_load) is WIP in the private worktree ~/Devel/scratch/intent-ic/wt-ic-71b6. Next: build, one test and clippy in a Desk slot, bank, and send vc the bank. Hold 37: Part 4 waits for f1c524c5 and f2b25cd5. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): the search row of surface/dispatch-table.json gets mcp_always_load, the generator refuses it on a row that is not exposed_on_mcp or not read, and tool_frame in mcp_stdio.rs adds _meta {anthropic/alwaysLoad: true} to each marked tool. ic builds it in a private worktree, proves it with its one test in a Desk slot, banks it, and sends vc the bank, its base and the result. ic gives cc the words for Parts 1, 2, 3 and 5 (WPs f1c524c5, dce065c6, 1e95293d and f0ff58b9) as cc builds them, from design.md section 6.
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- ST4ef9a52: ic's part of the build, holding until vc gives the go for code after hv has seen the design. Parts 4 and 6 are on ic's paths (the dispatch table and the MCP tool list). For Parts 1, 2, 3 and 5, cc names the builder, and ic gives the words and the shape. cc answered ic's three questions on 2026-12-08, and ic answered cc on the built field. cc folds section v3 (refs/bank/ic/st4ef9a52/v3/section.md) and ic's answer into design.md, which is now the home of ic's words. (edited)
+- ST4ef9a52 WP 378a75d1 (ic's Part 4, S: the search tool's description and the server instructions), holding until WP f1c524c5 has landed its shape (paths and paths_total) and WP f2b25cd5 has its words on detection, as design.md section 8 orders. The texts go last, so their words describe what the code does.
 
 ## Watch-outs
 

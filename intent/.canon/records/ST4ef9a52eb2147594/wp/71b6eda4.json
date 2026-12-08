@@ -3,7 +3,7 @@
   "origin": "01M99ZCSMDNAA9SEWBFA3HA4NY",
   "title": "The MCP tool list loads intent_search at session start",
   "scope": "XS",
-  "status": "not-started",
+  "status": "wip",
   "objective": "Claude Code loads `intent_search` at session start, because Intent's MCP server marks that tool alone to load.",
   "body": "## Deliverables\n\n- A field `mcp_always_load` on the `search` row of `surface/dispatch-table.json`. An absent field means false.\n- The generator (`gen_dispatch_table.sh`) refuses the field on a row that is not `exposed_on_mcp`, or not `read`.\n- `tool_frame` in `native/rust/crates/intent-cli/src/mcp_stdio.rs` adds `_meta: {\"anthropic/alwaysLoad\": true}` to the entry of each marked tool.\n\n## Approach\n\ndesign.md, sections 6.8 and 7.2 (dc's A1). The ToolSearch sentence in `mcp_instructions` stays, for a client that does not read the key.\n\n## Dependencies\n\nNone.\n\n## Risks\n\n- About 6 KB of context in each session (design.md, section 2).\n- It reaches only a session whose user approved the server, on Claude Code 2.1.285 or later. WP 3d66f911 covers the other sessions.\n\n## Verification\n\nOne test that the tools/list entry of each marked row carries the key, and that no other entry carries it. The test reads the marked rows from the table. One headless session (`claude -p`) that calls `mcp__intent__intent_search` with no ToolSearch call.\n\n## Builder\n\nic.\n",
   "preamble": ""

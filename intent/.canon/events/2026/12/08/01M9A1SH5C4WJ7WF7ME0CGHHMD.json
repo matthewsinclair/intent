@@ -1,0 +1,15 @@
+{
+  "id": "01M9A1SH5C4WJ7WF7ME0CGHHMD",
+  "ts": "2026-12-08T05:25:01.228Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): the search row of surface/dispatch-table.json gets mcp_always_load, the generator refuses it on a row that is not exposed_on_mcp or not read, and tool_frame in mcp_stdio.rs adds _meta {anthropic/alwaysLoad: true} to each marked tool. ic builds it in a private worktree, proves it with its one test in a Desk slot, banks it, and sends vc the bank, its base and the result. ic gives cc the words for Parts 1, 2, 3 and 5 (WPs f1c524c5, dce065c6, 1e95293d and f0ff58b9) as cc builds them, from design.md section 6."
+  }
+}
