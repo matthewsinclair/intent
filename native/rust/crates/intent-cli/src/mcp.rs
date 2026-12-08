@@ -2638,6 +2638,38 @@ mod tests {
     }
   }
 
+  /// How many characters of a tool's description, and of a server's
+  /// instructions, Claude Code gives the model (issue I2cb3696). It cuts the
+  /// rest and marks the cut with `[truncated]`. The client sets this bound, and
+  /// this is its one name.
+  const CLAUDE_CODE_CUT: usize = 4096;
+
+  /// Issue I2cb3696: **EACH RULE IS IN THE PART OF EACH TEXT THAT CLAUDE CODE
+  /// GIVES THE MODEL.** A rule after [`CLAUDE_CODE_CUT`] never reaches the
+  /// model, whatever the whole text carries. The texts are the search tool's
+  /// description as the server sends it (its help, its safety sentence and its
+  /// `when_to_use`) and the server's instructions.
+  #[test]
+  fn each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model() {
+    let table = crate::dispatch::table();
+    let search = all()
+      .into_iter()
+      .find(|tool| tool.path == "search")
+      .expect("the search tool");
+    for (face, text) in [
+      ("the search tool's description", search.description.as_str()),
+      ("mcp_instructions", table.mcp_instructions.as_str()),
+    ] {
+      let given: String = text.chars().take(CLAUDE_CODE_CUT).collect();
+      let missing =
+        intentsvcs::search::rules_missing_from(&given, intentsvcs::search::published_rules());
+      assert!(
+        missing.is_empty(),
+        "Claude Code gives the model the first {CLAUDE_CODE_CUT} characters of {face}, and these rules are after them: {missing:?}"
+      );
+    }
+  }
+
   /// **D37, ON THE NEW SURFACE, AS A SWEEP**: no Intent-internal tracker id
   /// in anything a tool publishes. The discrimination follows the guide's own
   /// shipped precedent (`guide.rs` emits `ST0000` in its example error): a
