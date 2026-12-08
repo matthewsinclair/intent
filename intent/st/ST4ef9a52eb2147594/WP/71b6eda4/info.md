@@ -2,7 +2,7 @@
 wp_id: WP-71b6
 title: The MCP tool list loads intent_search at session start
 scope: XS
-status: WIP
+status: Done
 ---
 
 # WP-71b6: The MCP tool list loads intent_search at session start

@@ -3,6 +3,7 @@
   "text": "A headless Claude Code session in an Intent project calls mcp__intent__intent_search with no ToolSearch call.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "AT-71b6eda4.7, read: ic's headless claude -p session in the Desk's light slot 01M9A48WY6Q60W8A9SHAJBN57V, 06:08:42Z to 06:09:57Z by date -u (ic to vc, 06:12Z). Its only MCP server was a debug build of main at 2a44fe456, which carries f19241706. Its first call was mcp__intent__intent_search, with no ToolSearch call before it."
   }
 }
