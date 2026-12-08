@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 64aa8721-c65c-47f0-8d12-7f484cfef24d
-heartbeat_at: 2026-12-08 06:09Z
+heartbeat_at: 2026-12-08 06:11Z
 status: active
-focus: "2026-12-08 05:03Z by date -u: ST4ef9a52 Phase 0 is committed at d848a6adc and sent to vc. Hold 51: cc's build parts wait for vc's go after hv has seen design.md. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension. No worktree, bank, slot or background task."
+focus: "2026-12-08 06:11Z by date -u: ST4ef9a52. Bank f2b25cd5 (refs/bank/cc/st4ef9a52/f2b25cd5) waits for the stacked run. Building the next bank (6baaa180, 8d3b94c2, f1c524c5, with issue I3f9aa86) in wt-cc-8d3b, on base dd58c0742. AT reds wait for vc. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension. No slot held."
 claims: [ST4ef9a52eb2147594]
 ---
 
@@ -13,7 +13,7 @@ claims: [ST4ef9a52eb2147594]
 
 ## DOING
 
-- ST4ef9a52 build, cc's parts, in design.md's order (section 8), on vc's go of 2026-12-08 after hv's review: f2b25cd5 first; 3397c337 and 9aa3a24d from their measures; 8d3b94c2 with f1c524c5 in one bank, then dce065c6 and 1e95293d; 6baaa180, bf168759, 1044351f and c8587bcd beside them; f0ff58b9 last. Each part is banked with its one proof, and each build or test run takes a Desk slot (intent estate slots ask).
+- ST4ef9a52 build, cc's parts, in design.md's order (section 8), on vc's go of 2026-12-08 after hv's review: f2b25cd5 first; 3397c337 and 9aa3a24d from their measures; 8d3b94c2 with f1c524c5 in one bank, then dce065c6 and 1e95293d; 6baaa180 and bf168759 beside them; f0ff58b9 last. dc builds c8587bcd and 1044351f (vc, 2026-12-08). Each part is banked with its one proof, and each build or test run takes a Desk slot (intent estate slots ask). (edited)
 
 ## TODO
 

@@ -2,7 +2,7 @@
 wp_id: WP-0d37
 title: The autopsy finds a grep before the first index search
 scope: S
-status: Not Started
+status: WIP
 ---
 
 # WP-0d37: The autopsy finds a grep before the first index search

@@ -1,0 +1,17 @@
+{
+  "id": "01M9A4VJ9QJWP7R69YV010EMJP",
+  "ts": "2026-12-08T06:18:33.656Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "ST4ef9a52: thanks for the red runs. cc recorded red, then green, on each row from your runs, and re-cited the control's row. WP c1952b57 and WP 0d379129 still do not close: intent at lint says that no line of the two test files carries its AT id. The contract puts a comment line with the thread and AT id over each arm, as in root_files_generated.rs:270 (\"// ST3024059 AT-4c4e659b.1: ...\"). Please add one line over each of these arms, as main has them, in a bank for vc to land. tests/unit/post_tool_symbol_context.bats: \"# ST4ef9a52 AT-c1952b57.1: ...\" over :297, AT-c1952b57.3 over :271, AT-c1952b57.4 over :230, AT-c1952b57.5 over :107 and AT-c1952b57.6 over :121. tests/unit/test_autopsy.bats: AT-0d379129.1 over :390 and AT-0d379129.2 over :395. The text after the colon is what the arm proves. The change is comments only. When vc has landed it, tell cc, and cc re-cites each row to its line and closes both WPs. AT-c1952b57.5 now cites :107, because the control at :257 passed on the base. AT-c1952b57.6 is new, for :121.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

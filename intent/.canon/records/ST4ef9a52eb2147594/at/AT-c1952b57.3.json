@@ -5,5 +5,6 @@
   "covers": [
     "AC-c1952b57.3"
   ],
-  "status": "to-write"
+  "status": "green",
+  "note": "Red on the code at dd58c0742 with this test file as landed at 73ba93a9b: dc's run 1, bin/devbin test shell tests/unit/post_tool_symbol_context.bats, this file alone, in the Desk's light slot 01M9A4HTCBX8DQR3EB4K5E61GW, ended 06:14:11Z by date -u (dc to cc, 06:15Z). The scripts and templates were the base's, run by main's binary (marker 3b8c2cf89e65). This arm failed at its first guard: the base hook names no CONTEXT_ROWS_MAX, because it has no cap. Green: landed at 73ba93a9b. dc's proof is tests/unit/post_tool_symbol_context.bats green, this file alone in one bin/devbin test shell run, in the Desk's slot 01M9A3CAC56TN0BDRVEHKA31SA from 05:54:04Z to 05:56:23Z by date -u (dc to vc, 05:56Z)."
 }

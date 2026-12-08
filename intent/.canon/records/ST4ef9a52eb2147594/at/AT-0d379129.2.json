@@ -5,5 +5,6 @@
   "covers": [
     "AC-0d379129.1"
   ],
-  "status": "to-write"
+  "status": "green",
+  "note": "Red on the code at dd58c0742 with this test file as landed at fed52d46a: dc's run 2, bin/devbin test shell tests/unit/test_autopsy.bats, this file alone, in the Desk's light slot 01M9A4HTCBX8DQR3EB4K5E61GW, ended 06:14:21Z by date -u (dc to cc, 06:15Z). The autopsy was the base's. This arm passed its guard at line 397 and failed at its first finding check, line 398: no finding in the part that the second compact starts. Green: landed at fed52d46a. dc's proof is tests/unit/test_autopsy.bats green, this file alone in one bin/devbin test shell run, in the Desk's light slot 01M9A2BK3F1VXKH3RHZESWNGWE from 05:36:00Z to 05:36:43Z by date -u (dc to vc, 05:37Z)."
 }

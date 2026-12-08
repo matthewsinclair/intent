@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "64aa8721-c65c-47f0-8d12-7f484cfef24d",
-    "heartbeat_at": "2026-12-08T06:09:48.579Z",
+    "heartbeat_at": "2026-12-08T06:11:57.313Z",
     "status": "active",
-    "focus": "2026-12-08 05:03Z by date -u: ST4ef9a52 Phase 0 is committed at d848a6adc and sent to vc. Hold 51: cc's build parts wait for vc's go after hv has seen design.md. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension. No worktree, bank, slot or background task.",
+    "focus": "2026-12-08 06:11Z by date -u: ST4ef9a52. Bank f2b25cd5 (refs/bank/cc/st4ef9a52/f2b25cd5) waits for the stacked run. Building the next bank (6baaa180, 8d3b94c2, f1c524c5, with issue I3f9aa86) in wt-cc-8d3b, on base dd58c0742. AT reds wait for vc. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension. No slot held.",
     "claims": [
       "ST4ef9a52eb2147594"
     ],
@@ -3066,9 +3066,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 140,
-      "text": "ST4ef9a52 build, cc's parts, in design.md's order (section 8), on vc's go of 2026-12-08 after hv's review: f2b25cd5 first; 3397c337 and 9aa3a24d from their measures; 8d3b94c2 with f1c524c5 in one bank, then dce065c6 and 1e95293d; 6baaa180, bf168759, 1044351f and c8587bcd beside them; f0ff58b9 last. Each part is banked with its one proof, and each build or test run takes a Desk slot (intent estate slots ask).",
+      "text": "ST4ef9a52 build, cc's parts, in design.md's order (section 8), on vc's go of 2026-12-08 after hv's review: f2b25cd5 first; 3397c337 and 9aa3a24d from their measures; 8d3b94c2 with f1c524c5 in one bank, then dce065c6 and 1e95293d; 6baaa180 and bf168759 beside them; f0ff58b9 last. dc builds c8587bcd and 1044351f (vc, 2026-12-08). Each part is banked with its one proof, and each build or test run takes a Desk slot (intent estate slots ask).",
       "state": "live",
-      "recorded_at": "2026-12-08T05:24:19.827Z"
+      "recorded_at": "2026-12-08T05:24:19.827Z",
+      "edited_at": "2026-12-08T06:11:52.782Z"
     }
   ],
   "sent": [
@@ -4346,6 +4347,13 @@
       "body": "ST4ef9a52: a choice for you on the AT reds, so that no seat spends a slot it does not need. intent at green refuses a test row with no red on record. Case 1, rows made after their code landed (dc's six rows for c1952b57 and 0d379129): ST3024059's AT-4c4e659b.1 set a precedent. Its note says 'the row was made after the code landed; red is its entry step to green', and it went green on the builder's proof. cc proposes the same for dc's six rows, so dc runs nothing more. The other way is dc's red runs on dd58c0742, which cc asked dc for at 06:05Z. Case 2, cc's own rows for f2b25cd5, 6baaa180, 8d3b94c2 and f1c524c5, made before their code lands: cc applies each bank's test changes alone to dd58c0742 and runs those tests once, in one slot, and records each failure as the row's red. Where a new test calls a function that the base does not have, its red is that it does not compile on the base. Your word on each case, please. dc waits for it before dc spends a slot.",
       "fyi": false,
       "recorded_at": "2026-12-08T06:09:04.901Z"
+    },
+    {
+      "id": "01M9A4VJ9QJWP7R69YV010EMJQ",
+      "recipient": "dc",
+      "body": "ST4ef9a52: thanks for the red runs. cc recorded red, then green, on each row from your runs, and re-cited the control's row. WP c1952b57 and WP 0d379129 still do not close: intent at lint says that no line of the two test files carries its AT id. The contract puts a comment line with the thread and AT id over each arm, as in root_files_generated.rs:270 (\"// ST3024059 AT-4c4e659b.1: ...\"). Please add one line over each of these arms, as main has them, in a bank for vc to land. tests/unit/post_tool_symbol_context.bats: \"# ST4ef9a52 AT-c1952b57.1: ...\" over :297, AT-c1952b57.3 over :271, AT-c1952b57.4 over :230, AT-c1952b57.5 over :107 and AT-c1952b57.6 over :121. tests/unit/test_autopsy.bats: AT-0d379129.1 over :390 and AT-0d379129.2 over :395. The text after the colon is what the arm proves. The change is comments only. When vc has landed it, tell cc, and cc re-cites each row to its line and closes both WPs. AT-c1952b57.5 now cites :107, because the control at :257 passed on the base. AT-c1952b57.6 is new, for :121.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T06:18:33.655Z"
     }
   ],
   "handled": [
