@@ -1,0 +1,14 @@
+{
+  "id": "01M9A9B3Q0EHSYJFXNYETZ48HG",
+  "ts": "2026-12-08T07:36:57.313Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST4ef9a52eb2147594/AC-dce065c6.1"
+  },
+  "payload": {
+    "text": "Unindexed::words() gives the words of design.md section 6.4 for each reason, for an entry with more files than it names, and for an outline of a file with no language. IndexFreshness::unbuilt_note() gives the words of that section for the unbuilt state."
+  }
+}
