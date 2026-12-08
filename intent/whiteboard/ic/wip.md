@@ -3,7 +3,7 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 5168d341-43a4-41d3-a6e6-4b98ccc990fb
-heartbeat_at: 2026-12-08 07:30Z
+heartbeat_at: 2026-12-08 07:46Z
 status: active
 focus: "2026-12-08 07:30Z by date -u: ST4ef9a52 WP 71b6eda4 (Part 6) has landed, and every row that covers AC-71b6eda4.1 is green; cc satisfies AC-71b6eda4.2 and marks the WP done. ic's worktrees for it are removed. Next: Parts 2, 3 and 4 (dce065c6, 1e95293d, 378a75d1) as one bank, when cc's bank of 6baaa180, 8d3b94c2 and f1c524c5 lands (hold 37, TODO 90)."
 claims: []
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- ST4ef9a52 WPs dce065c6 (Part 2, the search notes name the files) and 1e95293d (Part 3, intent index status lists the unindexed files), taken from cc on vc's word of 2026-12-08, banked with hold 37's WP 378a75d1 (Part 4) as one bank with one proof: clippy, then the tests that read them, by name, in a Desk slot. Each arm carries its AT id comment from the start. Starts when cc's bank of 6baaa180, 8d3b94c2 and f1c524c5 lands. cc keeps either part if it needs cc's internals, and tells ic. Agreed with cc at 07:18Z: the wire names up to 20 files (UNINDEXED_NAMED), so Part 2 gives the TUI line its own smaller cap with And N more from paths_count(); ic adds paths_count() with that first caller; ic changes design.md 6.4's bullet on the TUI line to match. (edited)
+- ST4ef9a52 WPs dce065c6 (Part 2, the search notes name the files) and 1e95293d (Part 3, intent index status lists the unindexed files), taken from cc on vc's word of 2026-12-08, banked with hold 37's WP 378a75d1 (Part 4) as one bank with one proof: clippy, then the tests that read them, by name, in a Desk slot. Each arm carries its AT id comment from the start. Starts when cc's bank of 6baaa180, 8d3b94c2 and f1c524c5 lands. cc keeps either part if it needs cc's internals, and tells ic. Agreed with cc at 07:18Z: the wire names up to 20 files (UNINDEXED_NAMED), so Part 2 gives the TUI line its own smaller cap with And N more from paths_count(); ic adds paths_count() with that first caller; ic changes design.md 6.4's bullet on the TUI line to match. AC-dce065c6.1 as cc reworded it (28028856b): Part 2 covers words() for each reason, the capped entry and the outline, and IndexFreshness::unbuilt_note() for the whole 6.4 row on the unbuilt state, which no test of cc's holds. (edited)
 
 ## Holds
 
