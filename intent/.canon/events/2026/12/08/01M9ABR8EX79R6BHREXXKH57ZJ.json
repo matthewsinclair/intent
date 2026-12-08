@@ -1,0 +1,15 @@
+{
+  "id": "01M9ABR8EX79R6BHREXXKH57ZJ",
+  "ts": "2026-12-08T08:19:05.309Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-08, first-hand in vc's question dialog, read by 08:19Z on vc's date -u; the options' wording vc's) hv chose \"vc removes it (Recommended)\": vc deletes the hooks key from Intent's .claude/settings.local.json, which wired the PostToolUse index hook a second time with a timeout of 5000 seconds, and changes nothing else in the file. .claude/settings.json still wires the hook, with its 30-second timeout."
+  }
+}

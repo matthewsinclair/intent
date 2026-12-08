@@ -1,0 +1,15 @@
+{
+  "id": "01M9ABR87PA2FMXJH6FB8C5QYJ",
+  "ts": "2026-12-08T08:19:05.078Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-08, first-hand in vc's question dialog, read by 08:19Z on vc's date -u; the options' wording vc's, from cc's measure) INTENT'S BUILDS PARSE SHELL BY DEFAULT, AND THE BATS HEADER MASK STAYS. hv chose \"Shell on, mask kept (Recommended)\" for ST4ef9a52 WP 3397c337. cc turns shell parsing on in every build, keeps the bats header mask (hv's b1), and keeps calls to shell builtins in the index, in WP 3397c337's bank (S). The question put b1 to hv again, because its premise was false: a bats @test header parses as bash with no error. The mask stays because, without it, the index records @test and } as calls, and a test's variables as top-level variables. The question gave the binary's cost as 1.38 MB (11.7%), against September's release binary. After hv's answer, cc corrected the share: the same 1,378,576 bytes are 5.8% of today's release binary of 23,948,256 bytes. vc did not put the choice again, because the true cost is lower than the cost that hv chose with."
+  }
+}

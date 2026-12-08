@@ -1,5 +1,5 @@
 ---
-verblock: "08 Dec 2026:v4.79: vc - DOING and TODO only"
+verblock: "08 Dec 2026:v4.80: vc - DOING and TODO only"
 intent_version: 3.6.3
 ---
 
@@ -11,5 +11,4 @@ intent_version: 3.6.3
 
 ## TODO
 
-- hv: Intent's .claude/settings.local.json still wires the PostToolUse hook that .claude/settings.json now wires. The file is hv's.
 - Parked for hv: STb92d4cd (Intent's repo moves to the builtwith-intent org, hv decision 151), ST9f245bf and the older Not Started threads (`intent st list --status tbc`).

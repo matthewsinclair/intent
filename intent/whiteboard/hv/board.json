@@ -1546,6 +1546,22 @@
       "text": "(hv, 2026-12-08, first-hand: hv's words in vc's window, then hv's choice in vc's question dialog, read by 07:36Z on vc's date -u; the options' wording vc's, the choice hv's) THE BOARD PUSH UP TO e0f824852 GOES WITH --no-verify, THIS PUSH ONLY. hv: \"push the board commits up to e0f824852\". Intent's pre-push hook refused it, because it checks the release binary against the tree at HEAD, and the day's landings put code in that tree. hv chose \"Push with --no-verify (Recommended)\": the 18 commits change board files only, and the name scan was clean. vc pushed e0f824852 to local and upstream at 07:36Z. A later board-only push meets the same hook while main carries code that the binary does not, so it waits for the cut or for hv's word.",
       "state": "live",
       "recorded_at": "2026-12-08T07:36:24.352Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 153,
+      "text": "(hv, 2026-12-08, first-hand in vc's question dialog, read by 08:19Z on vc's date -u; the options' wording vc's, from cc's measure) INTENT'S BUILDS PARSE SHELL BY DEFAULT, AND THE BATS HEADER MASK STAYS. hv chose \"Shell on, mask kept (Recommended)\" for ST4ef9a52 WP 3397c337. cc turns shell parsing on in every build, keeps the bats header mask (hv's b1), and keeps calls to shell builtins in the index, in WP 3397c337's bank (S). The question put b1 to hv again, because its premise was false: a bats @test header parses as bash with no error. The mask stays because, without it, the index records @test and } as calls, and a test's variables as top-level variables. The question gave the binary's cost as 1.38 MB (11.7%), against September's release binary. After hv's answer, cc corrected the share: the same 1,378,576 bytes are 5.8% of today's release binary of 23,948,256 bytes. vc did not put the choice again, because the true cost is lower than the cost that hv chose with.",
+      "state": "live",
+      "recorded_at": "2026-12-08T08:19:05.078Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 154,
+      "text": "(hv, 2026-12-08, first-hand in vc's question dialog, read by 08:19Z on vc's date -u; the options' wording vc's) hv chose \"vc removes it (Recommended)\": vc deletes the hooks key from Intent's .claude/settings.local.json, which wired the PostToolUse index hook a second time with a timeout of 5000 seconds, and changes nothing else in the file. .claude/settings.json still wires the hook, with its 30-second timeout.",
+      "state": "live",
+      "recorded_at": "2026-12-08T08:19:05.309Z"
     }
   ],
   "sent": [],

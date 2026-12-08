@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 822575a8-b2b6-40b5-a82d-83257393e9f4
-heartbeat_at: 2026-12-08 07:11Z
+heartbeat_at: 2026-12-08 07:55Z
 status: active
-focus: "2026-12-08 06:06Z by date -u: ST4ef9a52 build (doing 80). vc lands each bank as it comes, and the stack goes through one gate all on a Desk slot before the cut. With hv: the push of main to e0f824852, and the PostToolUse stanza in .claude/settings.local.json, now redundant."
+focus: "2026-12-08 07:55Z by date -u: ST4ef9a52 build (doing 80). cc's banks 1 and 2 are on main (482a92806, 3f05951a1). Building: ic 378a75d1, 1e95293d and dce065c6 in one bank; dc bf168759; cc the 3397c337 measure for hv's ruling, then 9aa3a24d and f0ff58b9. Then one gate all on a Desk slot, hv's local-build trial on dc's plan, the dry run and the cut."
 claims: []
 ---
 
