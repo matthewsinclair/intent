@@ -3,6 +3,7 @@
   "text": "Before the default features change, a record gives vc and hv the binary's size with and without the HEEx grammar by AC-20.4's method, and the fleet's .heex files whose tree has an error node.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "AT-9aa3a24d.1, read: cc's measure to vc of 2026-12-08 and hv decision 155 on hv's board (read by 08:25Z on vc's date -u), both before the default features changed."
   }
 }

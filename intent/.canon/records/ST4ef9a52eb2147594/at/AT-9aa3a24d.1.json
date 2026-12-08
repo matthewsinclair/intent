@@ -1,0 +1,10 @@
+{
+  "id": "AT-9aa3a24d.1",
+  "kind": "non-test",
+  "prose": "Before the default features changed, a record gave vc and hv the HEEx grammar's measure: the binary's size with and without the grammar by AC-20.4's method, and the fleet's .heex files whose tree has an error node.",
+  "covers": [
+    "AC-9aa3a24d.1"
+  ],
+  "status": "n-a",
+  "note": "cc sent the measure to vc on 2026-12-08, and vc put it to hv. hv ruled on it in decision 155, which records that each release binary grows 16,960 bytes (0.07%) and that 3 of the fleet's 68 .heex files have parse errors, all of them layouts. The record exists, so the row is n/a."
+}
