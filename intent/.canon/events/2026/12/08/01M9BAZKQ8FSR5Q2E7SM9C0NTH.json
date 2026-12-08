@@ -1,0 +1,14 @@
+{
+  "id": "01M9BAZKQ8FSR5Q2E7SM9C0NTH",
+  "ts": "2026-12-08T17:24:52.074Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST4ef9a52eb2147594/AC-8d3b94c2.1"
+  },
+  "payload": {
+    "text": "A structural answer says complete: false when its reach holds a source file that a ready grammar of a declared language did not parse into a tree with no error node, and it names the file with its language and reason. A question by a name is a def, ref or context question, or a text question that only the structural tier answers. For such a question, a file that the index cannot read whole, whatever its reason (no-grammar, no-tags-query, not-declared, unparsable or parse-errors), counts only when its text holds the name's last segment, in the same case."
+  }
+}

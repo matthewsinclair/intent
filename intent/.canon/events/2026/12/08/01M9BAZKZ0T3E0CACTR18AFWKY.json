@@ -1,0 +1,14 @@
+{
+  "id": "01M9BAZKZ0T3E0CACTR18AFWKY",
+  "ts": "2026-12-08T17:24:52.322Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST4ef9a52eb2147594/AC-8d3b94c2.5"
+  },
+  "payload": {
+    "text": "In a project that declares no language, a def question by a name that a script with no extension holds, with the script in its reach, names the script under index.unindexed (issue I5296638, case 1). A question by a name that the script's text does not hold leaves the script out."
+  }
+}
