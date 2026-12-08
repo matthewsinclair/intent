@@ -1,0 +1,15 @@
+{
+  "id": "01M9AFRZ8EGTEBZD6AHRW6MVKH",
+  "ts": "2026-12-08T09:29:22.958Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Pre-cut, releasing.md step 2, on vc's word: regenerate both reference halves at the final HEAD, after the page commit, against --baseline of the last tag. Read the diff and commit both halves together, as at 3.6.3 (d92b1f76d). With main still."
+  }
+}
