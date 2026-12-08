@@ -25,7 +25,7 @@ Thin coordinator that loads the right coding skills for the current project. Inv
 
 ## Procedure
 
-**After a `/compact`, invoke only the skills the compact did not carry whole.** The compact's summary carries each skill invoked before it, and a skill it carries in full is still active, so invoking it again loads it twice. Invoke a skill the summary marks as truncated or does not carry at all. When nothing in the summary says which skills it carried, invoke them all. Steps 4 to 6 run either way.
+**After a `/compact`, invoke only the skills the compact did not carry whole.** The compact's summary carries each skill invoked before it, and a skill it carries in full is still active, so invoking it again loads it twice. Invoke a skill the summary marks as truncated or does not carry at all. When nothing in the summary says which skills it carried, invoke them all. Steps 4 to 7 run either way.
 
 ### 1. Load the universal skill
 
@@ -41,7 +41,7 @@ Languages-in-use is a configuration decision, not a filesystem detection. Ask th
 intent lang declared
 ```
 
-**NOT AN INTENT PROJECT IS NOT A FAILURE.** When that command fails with `no Intent project found`, or when there is no `intent` on PATH at all, this session is outside an Intent project. Say `Not an Intent project, reestablishing context`, keep the skills step 1 loaded, skip the rest of this step and steps 3 and 5, run step 4, and continue with what the user was already asking for, from the context the compact carried. **Never run `intent init`, and never install Intent or anything else**, whatever the error's remedy suggests: a remedy that names `intent init` is for someone making a project, and nobody here asked for one. Key on the text, not the exit code: `lang declared` exits 4 for that refusal and also for a config this binary cannot read inside a real project, which is a fault to report, not a reason to skip.
+**NOT AN INTENT PROJECT IS NOT A FAILURE.** When that command fails with `no Intent project found`, or when there is no `intent` on PATH at all, this session is outside an Intent project. Say `Not an Intent project, reestablishing context`, keep the skills step 1 loaded, skip the rest of this step and steps 3, 5 and 6, run step 4, and continue with what the user was already asking for, from the context the compact carried. **Never run `intent init`, and never install Intent or anything else**, whatever the error's remedy suggests: a remedy that names `intent init` is for someone making a project, and nobody here asked for one. Key on the text, not the exit code: `lang declared` exits 4 for that refusal and also for a config this binary cannot read inside a real project, which is a fault to report, not a reason to skip.
 
 For each language listed, invoke the matching essentials skill if one exists. Elixir, `author` and `content` have an essentials skill; the other languages get their coding rules via the rule library served by the installed Intent tool (`intent claude rules list --lang <lang>`, `intent claude rules show <id>`) plus the `critic-<lang>` subagent applied on demand.
 
@@ -82,7 +82,14 @@ If `intent/whiteboard/` exists in the project root, invoke `/in-whiteboard picku
 
 The whiteboard is the live cross-session coordination channel; `wip.md` is the post-session snapshot. See `/in-whiteboard` for protocol details.
 
-### 6. Confirm and proceed
+### 6. Load Intent's index tool
+
+Claude Code defers each MCP tool until a ToolSearch call loads it, and a compact unloads the tools that were loaded. Load Intent's index tool now, so that a search for code by name goes to the index before grep:
+
+- If `mcp__intent__intent_search` is deferred, load it with ToolSearch: `select:mcp__intent__intent_search`.
+- If the session has no `mcp__intent__` tools, the project declares no `intent` server in `.mcp.json`, or the user has not approved it. Ask the CLI the same questions through Bash: `intent search --kind def --lang <lang> <name> --json`, `intent search --context <name> --lang <lang> --json` or `intent search --outline <path> --json`. The CLI gives the same answer as the tool.
+
+### 7. Confirm and proceed
 
 Report the skill set loaded in one line so the user can spot an unexpected match. Name only the skills for the declared languages, and report nothing as failed for a language the project does not declare. Do not wait for further instructions; proceed with whatever the user was already asking for.
 
@@ -98,6 +105,7 @@ Hold these regardless of which language skills get loaded above. They do not exp
 | Rationalisation                                | Reality                                                                   |
 | ---------------------------------------------- | ------------------------------------------------------------------------- |
 | "The skills loaded once already this session." | Only a skill the compact carried whole is active. Invoke the rest.        |
+| "I loaded the index tool before the compact."  | A compact unloads it. Step 6 loads it again.                              |
 | "I can read each rule file on demand."         | Skills carry procedural orchestration, not just rule prose. Load them.    |
 | "Not a project, so run `intent init`."         | Never. Say `Not an Intent project, reestablishing context` and go on.     |
 | "Elixir-only -- no need for agnostic rules."   | Every language concretises the agnostic Rules of the Road in `AGENTS.md`. |
