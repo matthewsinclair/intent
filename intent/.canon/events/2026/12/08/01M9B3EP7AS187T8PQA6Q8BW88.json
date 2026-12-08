@@ -1,0 +1,15 @@
+{
+  "id": "01M9B3EP7AS187T8PQA6Q8BW88",
+  "ts": "2026-12-08T15:13:17.555Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I4a3fa1648d7ff348"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "A slot request that a session asked before a bounce cannot be started or released by the node's next session"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M9B3EP2ST6X6VR161FMGR090",
+  "ts": "2026-12-08T15:13:17.409Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I592f3ccaf56930b9"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "A store refusal from an older intent says to upgrade, when a newer intent is installed and the shell runs a hashed older copy"
+  }
+}

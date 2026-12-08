@@ -1,0 +1,15 @@
+{
+  "id": "01M9B3HM1G62VP6CDST2NEDAFM",
+  "ts": "2026-12-08T15:14:53.625Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I86c276862b7e0e84"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The estate status control row shows the name and pid stored at the take, so a live holder that restarted shows a dead pid"
+  }
+}

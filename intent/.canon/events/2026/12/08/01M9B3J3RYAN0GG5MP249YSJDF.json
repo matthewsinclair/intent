@@ -1,0 +1,16 @@
+{
+  "id": "01M9B3J3RYAN0GG5MP249YSJDF",
+  "ts": "2026-12-08T15:15:09.726Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 80,
+    "text": "ST4ef9a52 trial on the dev pair, built at f8cfa924b35f (hv decisions 158 to 161). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). Since the bounce (15:08Z by the Desk's date -u), in parallel: hv's tries (~/Devel/scratch/intent-vc/hv-trial-plan-dc.md, put to hv in vc's window); dc's D1 drives on slot MXY32 (vc's go 15:14Z); cc closes I5296638 and satisfies AC-00.2 and AC-00.1 (vc's go 15:14Z); vc's AC-00.3 and AC-00.5, with D1 on hv's trial session and the team's sessions; then hv's ruling on 9f8c7406. Trial findings, fixed before the cut: I592f3cc and I86c2768 (ic, XS each, one bank, its check in one light slot with todo 115's option 1 after hv answers); I00da1a4 and I4a3fa16 (cc sends each cause, fix and size). Then releasing.md step 2, the dry run and the cut. Main 10e734a7c is pushed; the next push meets the hook."
+  }
+}

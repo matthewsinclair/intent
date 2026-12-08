@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: 822575a8-b2b6-40b5-a82d-83257393e9f4
-heartbeat_at: 2026-12-08 13:57Z
+session_id: eb771649-afed-4a82-96cb-9a714975193e
+heartbeat_at: 2026-12-08 15:15Z
 status: active
-focus: "2026-12-08 13:52Z by date -u: folded for the Desk's fold order 49 (hv's move). ST4ef9a52 (doing 80) is on the dev pair at f8cfa924b35f. After the move: hv's tries, dc's D1 drives (5NB7FN), cc's AC-00.1 answers and the I5296638 close, vc's AC-00.3 and AC-00.5, hv's ruling on 9f8c7406, and issue I00da1a4 (cc). Waits on hv: AC-00.4's TUI part (todo 115) and the prod remote (todo 114)."
+focus: "2026-12-08 15:15Z by date -u: after the bounce. ST4ef9a52 (doing 80) trial on the dev pair f8cfa924b35f. Go given: dc's D1 drives (MXY32), cc's doing 141 and todos 116 and 117, ic's CHANGELOG steps 1 and 2. New trial findings: I592f3cc and I86c2768 (ic), I4a3fa16 (cc). Waits on hv: the tries, todo 115 (AC-00.4's TUI part), todo 114 (prod remote)."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST4ef9a52 trial on the dev pair, built at f8cfa924b35f (hv decisions 158 to 161). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). After the move, in this order: hv's tries (vc's list to hv after d5a6a3d9b, and ~/Devel/scratch/intent-vc/hv-trial-plan-dc.md); dc's D1 drives (Desk request 5NB7FN); cc closes I5296638 and satisfies AC-00.1 and AC-00.2, on answers that vc read and accepted; vc's AC-00.3 and AC-00.5, with D1 on hv's trial session and the team's sessions; hv's ruling on 9f8c7406; issue I00da1a4 and todo 117 (cc). Then releasing.md step 2, the dry run and the cut. Main 10e734a7c is pushed; the next push meets the hook. (edited)
+- ST4ef9a52 trial on the dev pair, built at f8cfa924b35f (hv decisions 158 to 161). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). Since the bounce (15:08Z by the Desk's date -u), in parallel: hv's tries (~/Devel/scratch/intent-vc/hv-trial-plan-dc.md, put to hv in vc's window); dc's D1 drives on slot MXY32 (vc's go 15:14Z); cc closes I5296638 and satisfies AC-00.2 and AC-00.1 (vc's go 15:14Z); vc's AC-00.3 and AC-00.5, with D1 on hv's trial session and the team's sessions; then hv's ruling on 9f8c7406. Trial findings, fixed before the cut: I592f3cc and I86c2768 (ic, XS each, one bank, its check in one light slot with todo 115's option 1 after hv answers); I00da1a4 and I4a3fa16 (cc sends each cause, fix and size). Then releasing.md step 2, the dry run and the cut. Main 10e734a7c is pushed; the next push meets the hook. (edited)
 
 ## TODO
 
