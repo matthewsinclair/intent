@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 822575a8-b2b6-40b5-a82d-83257393e9f4
-heartbeat_at: 2026-12-08 13:34Z
+heartbeat_at: 2026-12-08 13:52Z
 status: active
-focus: "2026-12-08 13:03Z by date -u: ST4ef9a52 (doing 80): 9aa3a24d landed at 980d8b2dd (hv decision 159's two fixes, 23 files flagged of 611). Next: cc re-cites its rows and marks the WP done, then dc's build all on a still main, then vc's GO to the Desk for the switch (hv decision 158), hv's tries and D1 (hv decision 160)."
+focus: "2026-12-08 13:52Z by date -u: folded for the Desk's fold order 49 (hv's move). ST4ef9a52 (doing 80) is on the dev pair at f8cfa924b35f. After the move: hv's tries, dc's D1 drives (5NB7FN), cc's AC-00.1 answers and the I5296638 close, vc's AC-00.3 and AC-00.5, hv's ruling on 9f8c7406, and issue I00da1a4 (cc). Waits on hv: AC-00.4's TUI part (todo 115) and the prod remote (todo 114)."
 claims: []
 ---
 
@@ -13,11 +13,13 @@ claims: []
 
 ## DOING
 
-- ST4ef9a52 build, on hv decision 150 (go for code at 05:23Z by date -u). cc folds hv's choices into design.md in one commit, then builds the index parts (detection, the shell grammar and query, HEEx with the ~H sigils, complete, the daemon build, the text ranking) and ic's Parts 1, 2, 3 and 5 and dc's B2. dc builds 3d66f911, 0d379129, 204f35b6, then c1952b57 at M, and 9f8c7406 last on 0d379129's findings. ic builds 71b6eda4, then 378a75d1. Each part comes to vc banked with its one proof. vc reads it against its WP and lands it, and runs watch-out 37's check on each landing that changes a shipped hook or template. Each builder asks the Desk for slots.
+- ST4ef9a52 trial on the dev pair, built at f8cfa924b35f (hv decisions 158 to 161). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). After the move, in this order: hv's tries (vc's list of 13:46Z, and ~/Devel/scratch/intent-vc/hv-trial-plan-dc.md); dc's D1 drives (Desk request 5NB7FN); cc's AC-00.1 answers and the I5296638 close (AC-00.2), which vc reads first; vc's AC-00.3 and AC-00.5 with D1 on hv's trial session and the team's sessions; hv's ruling on 9f8c7406; issue I00da1a4 (cc). Then releasing.md step 2, the dry run and the cut. Main 10e734a7c is pushed; the next push meets the hook. (edited)
 
 ## TODO
 
 - WAITS ON hv: a prod remote for Intent in the builtwith-intent org (hv's question of 2026-12-08, answered by vc in vc's window). hv rules whether Intent's whole history may go to the new org. Yes: hv makes an empty repo with Actions off, vc adds the remote, and dc adds prod to release.remotes before the cut. No: it goes to STb92d4cd. Releases and brew stay on matthewsinclair/intent until STb92d4cd.
+- WAITS ON hv: AC-00.4's TUI part (put to hv 2026-12-08 in vc's window). The line that names files in intent explore has never run since 73bc232df; the not-read note can show while a daemon's first read runs. 1 (vc's rec): keep the not-read note in AC-00.4, and ic removes the file-naming line (XS). 2: cut the TUI part and keep the lines. 3: ic builds a def question in the explore pane (M). ic's hold 40 tracks it.
+- cc, after the move: issue I00da1a4 (wb writes refused with "database is locked" for more than 5 s in Laksa, in the first minutes on the dev pair). Find what held the lock, the daemon's first read or a peer's write, and propose the fix or a ruling for hv before the cut.
 
 ## Holds
 

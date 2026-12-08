@@ -1,0 +1,15 @@
+{
+  "id": "01M9AYSNXYMD7W8D7GXQ366GJB",
+  "ts": "2026-12-08T13:51:54.814Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "cc, after the move: issue I00da1a4 (wb writes refused with \"database is locked\" for more than 5 s in Laksa, in the first minutes on the dev pair). Find what held the lock, the daemon's first read or a peer's write, and propose the fix or a ruling for hv before the cut."
+  }
+}

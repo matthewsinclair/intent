@@ -1,0 +1,15 @@
+{
+  "id": "01M9AYRVS8JGVXV1X8NA6GXFPF",
+  "ts": "2026-12-08T13:51:28.054Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I00da1a459531a2b5"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "A wb write is refused with database is locked while the store's write lock is held for more than 5 s, in the first minutes on the dev pair"
+  }
+}

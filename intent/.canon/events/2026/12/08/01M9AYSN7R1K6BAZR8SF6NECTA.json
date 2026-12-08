@@ -1,0 +1,15 @@
+{
+  "id": "01M9AYSN7R1K6BAZR8SF6NECTA",
+  "ts": "2026-12-08T13:51:54.104Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "WAITS ON hv: AC-00.4's TUI part (put to hv 2026-12-08 in vc's window). The line that names files in intent explore has never run since 73bc232df; the not-read note can show while a daemon's first read runs. 1 (vc's rec): keep the not-read note in AC-00.4, and ic removes the file-naming line (XS). 2: cut the TUI part and keep the lines. 3: ic builds a def question in the explore pane (M). ic's hold 40 tracks it."
+  }
+}
