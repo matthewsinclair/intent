@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 0a3b71a6-c3db-4a60-b760-9b92a14ba418
-heartbeat_at: 2026-12-08 17:08Z
+heartbeat_at: 2026-12-08 17:30Z
 status: active
-focus: "2026-12-08 17:08Z by date -u: ic has no open work. It holds the CHANGELOG entry for the name filter until hv rules on todo 118 and any widening lands, then stands by for faults from hv's tries."
+focus: "2026-12-08 17:30Z by date -u: the bank for the widened name filter (chlog/v3: CHANGELOG, design.md item 8, four facade.rs comments) waits for vc to land it before dc's pair build. cc's surface words stand."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- The bank for the widened name filter (hv decision 166), on vc's message of 17:24Z: refs/bank/ic/st4ef9a52/chlog/v3 (patch-id 681ab657d5c0ab38), base main 23b94bdb8, applies at 60a518682, in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog2. It rewrites the CHANGELOG's name-filter entry and design.md section 4 item 8, and fixes four facade.rs doc comments that named the old reach or cited only hv decision 162. format and clippy passed in slot 01M9BB6ZJE5HW37KX13N61Z1BW. cc's surface words stand. vc lands it before dc's pair build. After it lands: remove wt-ic-chlog2 by the fold's checks, then stand by for faults from hv's tries on the rebuilt pair. (edited)
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- The CHANGELOG entry for the name filter, and design.md section 4 item 8. hv widened the filter to every unindexed reason (todo 118), and named the release 3.7.0, a minor (vc's message of 17:09Z). cc builds the widening. This hold releases when cc's change lands on main. Then, at main's tip: rewrite the CHANGELOG entry (line 29) to match the landing; rewrite design.md item 8 if it still names the old reach, with its canon record; leave the heading [X.Y.Z] - in progress; bank with no run, and send vc the bank. ic sent cc the texts that name the old reach at 17:10Z: search.rs docs, the sentence in both MCP texts, and AC-8d3b94c2.1 go with cc's bank unless cc answers with another split. After that, ic stands by for faults from hv's tries on the rebuilt pair. (edited)
+_(none)_
 
 ## Watch-outs
 

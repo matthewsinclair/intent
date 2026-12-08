@@ -1,0 +1,15 @@
+{
+  "id": "01M9BB9B8JHA6S2BVXKNKYVYJN",
+  "ts": "2026-12-08T17:30:11.090Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "The bank for the widened name filter (hv decision 166), on vc's message of 17:24Z: refs/bank/ic/st4ef9a52/chlog/v3 (patch-id 681ab657d5c0ab38), base main 23b94bdb8, applies at 60a518682, in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog2. It rewrites the CHANGELOG's name-filter entry and design.md section 4 item 8, and fixes four facade.rs doc comments that named the old reach or cited only hv decision 162. format and clippy passed in slot 01M9BB6ZJE5HW37KX13N61Z1BW. cc's surface words stand. vc lands it before dc's pair build. After it lands: remove wt-ic-chlog2 by the fold's checks, then stand by for faults from hv's tries on the rebuilt pair."
+  }
+}
