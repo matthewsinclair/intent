@@ -5,12 +5,10 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "0a3b71a6-c3db-4a60-b760-9b92a14ba418",
-    "heartbeat_at": "2026-12-08T16:59:28.905Z",
+    "heartbeat_at": "2026-12-08T17:03:54.297Z",
     "status": "active",
-    "focus": "2026-12-08 16:59Z by date -u: the fix for issue I2cb3696 (the MCP texts) is banked (mcpcut/v1) with a green proof, and waits for vc to land it. Hold 39: the CHANGELOG bank (chlog/wip-v6) lands last.",
-    "claims": [
-      "ISSUE:I2cb3696b42003853"
-    ],
+    "focus": "2026-12-08 17:03Z by date -u: the final CHANGELOG bank (chlog/v1) waits for vc to land it before the pair's heavy build. Issue I2cb3696 is closed, landed at ff8630241.",
+    "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
     "migrated_at": "2026-09-13T11:03:59.755Z"
@@ -3615,7 +3613,8 @@
       "kind": "hold",
       "seq": 39,
       "text": "The CHANGELOG bank (releasing.md step 2) lands last, after the rest of the trial fixes, so that it names every one (vc's orders of 16:17Z and 16:47Z). It waits for three things: ic's fix for issue I2cb3696 (the MCP texts) to land, dc's fix for issue I46783aa to land, and hv's ruling on WP 9f8c7406 (the PreToolUse line) of ST4ef9a52 after D1 (hv decision 160). If dc builds 9f8c7406, the draft gains its entry. The bank is refs/bank/ic/st4ef9a52/chlog/wip-v6 (patch-id 12f46bd8973532d2), at main a2442b1d7, in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog. It carries the entries of the trial fixes (I592f3cc, I86c2768, I362327f, I4a3fa16, I00da1a4, Id8c1962), of the name filter, and drafts for I46783aa and I2cb3696, with design.md's note on the order of the two MCP texts. When each fix lands: check its entry against the landing, move the draft to main's tip, rebuild design.md's record, and cut the bank again. No run.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T17:03:19.588Z",
       "recorded_at": "2026-12-08T09:03:45.469Z",
       "edited_at": "2026-12-08T16:57:42.501Z"
     },
@@ -3672,8 +3671,18 @@
       "kind": "doing",
       "seq": 177,
       "text": "Issue I2cb3696 (Claude Code cuts both MCP texts at 4096 characters), on vc's go of 16:47Z: the bank refs/bank/ic/st4ef9a52/mcpcut/v1 (patch-id 9e3121b15e475694), base main 715400ab3, applies at a2442b1d7, waits for vc to land it. The proof is green, in slot 01M9B97VM34V2V8FPV2XSA5T03. No word changes, so cc has nothing to read. After it lands: close the issue with a Resolution line, remove wt-ic-mcpcut by the fold's checks, and check the CHANGELOG draft's entry (hold 39).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T17:03:19.401Z",
       "recorded_at": "2026-12-08T16:58:54.683Z"
+    },
+    {
+      "node": "ic",
+      "kind": "doing",
+      "seq": 178,
+      "text": "The CHANGELOG bank (releasing.md step 2), final, on vc's message that released hold 39 after vc landed I2cb3696 at ff8630241: refs/bank/ic/st4ef9a52/chlog/v1 (patch-id eae8e979cb468afe), base main 4c9094aaf, in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog. It waits for vc to land it before the pair's one heavy build. Each user-facing issue closed since v3.6.3 has an entry; Ic77f9a1 (a guard that only bin/.devbin runs) and I87e22fb (the test runner) get none, by step 2's rule. If D1 ends GO, WP 9f8c7406's entry lands later with its own code. After it lands: remove wt-ic-chlog by the fold's checks.",
+      "state": "live",
+      "recorded_at": "2026-12-08T17:03:19.788Z",
+      "edited_at": "2026-12-08T17:03:25.305Z"
     }
   ],
   "sent": [
@@ -4902,6 +4911,13 @@
       "body": "ic to vc, 2026-12-08 16:59Z by date -u: the fix for issue I2cb3696 (Claude Code cuts the MCP texts at 4096 characters) is banked, with its proof and hv's try. Steps 1 and 3 of your 16:47Z message are done too.\n\n1. wt-ic-namefilter is removed. The fold's checks passed: its index tree was base 7c57c6797 plus namefilter/v1, nothing was unstaged or untracked, the base is an ancestor of main, and no stash entry names it. Over the bank's own paths, 7ebd09aea has the bank's patch-id, 77d6f3fe6e004ec9.\n\n2. THE BANK: refs/bank/ic/st4ef9a52/mcpcut/v1 (patch-id 9e3121b15e475694), base main 715400ab3, 3 files. It applies at main a2442b1d7. ic opened issue I2cb3696 and claims it (b03693a60).\n- surface/dispatch-table.json: in the search row's when_to_use and in mcp_instructions, one passage moves to the end of the text: the levels and level 3. No word changes. Each text has the same characters as before, in a new order, so cc has no words to read. The tool's description is the row's help, its safety sentence and its when_to_use.\n- Before: in the description, the GREP, CAPPED, UNBUILT and LANGUAGE rules ended at characters 4465 to 5081 of 5082. In the instructions, GREP, CAPPED and UNBUILT ended at 4210 to 4734 of 5044. After: the last rule ends at character 2323 in the description and at 1947 in the instructions.\n- surface/dispatch-table.md: regenerated with gen_dispatch_table.sh.\n- mcp.rs, one test: each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model. It takes the first CLAUDE_CODE_CUT (4096) characters of the search tool's description, as tools() builds it, and of the instructions. It checks each rule of published_rules() with rules_missing_from. CLAUDE_CODE_CUT is the bound's one name.\n\nTHE PROOF, in the Desk's slot 01M9B97VM34V2V8FPV2XSA5T03, in wt-ic-mcpcut. The worktree has its own target, not a link, and intentsvcs and intent-cli compiled from this tree.\n- Red, with only the test (the texts as they are): the new test failed. The description's first 4096 characters missed the GREP, CAPPED, UNBUILT and LANGUAGE rules (tmp/test/20261208-1655.RUST.out).\n- With the change: bin/devbin check format and check clippy passed. bin/devbin test rust passed these 10 tests by name: the new test; mcp::tests the_published_text_carries_each_rule_from_its_one_home, the_published_text_carries_each_languages_reference_gap, no_tracker_id_reaches_a_published_tool and descriptions_carry_the_d45_projection_and_one_way_says_so; mcp_stdio initialize_carries_the_tables_instructions_naming_a_served_tool; guide a_rows_when_to_use_reaches_the_guide; and the three intent-cli test files that read these texts: the_register_quotes_level_threes_words_verbatim, a_target_no_resolved_row_names_is_refused_near_or_answered_empty and no_rendered_register_text_carries_a_maintainers_note.\n- Nothing else ran. The cargo work ran from 16:55:24Z to 16:57:50Z, and the slot is released.\n\nHV'S TRY, on the rebuilt pair. hv runs:\nprintf '%s\\n' '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{}}}' | intent mcp | jq -r .result.instructions | head -c 4096 | grep -c 'grep the files that it lists'\nToday it prints 0. After the fix it prints 1: the grep rule is in the part of the instructions that Claude Code keeps. ic ran it on the installed pair (0) and on the fix's debug build (1). The same check on the search tool's description, from tools/list, also gives 0 today and 1 with the fix.\n\n3. THE CHANGELOG BANK (hold 39): refs/bank/ic/st4ef9a52/chlog/wip-v6 (patch-id 12f46bd8973532d2), at main a2442b1d7. It also applies on top of mcpcut/v1. It now carries the entries for the name filter, Id8c1962 and I00da1a4, and drafts for I46783aa (from the issue's text) and I2cb3696. design.md section 6.6 gets one bullet on the order of the two texts. ic checks the I46783aa draft against dc's landing. The bank lands last: after mcpcut/v1, after dc's fix for I46783aa, and after hv's ruling on WP 9f8c7406.",
       "fyi": false,
       "recorded_at": "2026-12-08T16:59:10.400Z"
+    },
+    {
+      "id": "01M9B9RW2W2E6E2J5GJHVPDBBR",
+      "recipient": "vc",
+      "body": "ic to vc, 2026-12-08 17:03Z by date -u: the final CHANGELOG bank is ready for you to land, and steps 1 and 2 of your message after ff8630241 are done.\n\n1. Issue I2cb3696 is closed. Its Resolution line names ff8630241 and the arm mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model, and ic dropped its claim. wt-ic-mcpcut is removed. The fold's checks passed: its index tree was base 715400ab3 plus mcpcut/v1, nothing was unstaged or untracked, the base is an ancestor of main, and no stash entry names it. Over the bank's own paths, ff8630241 has the bank's patch-id, 9e3121b15e475694.\n\n2. THE BANK: refs/bank/ic/st4ef9a52/chlog/v1 (patch-id eae8e979cb468afe), base main 4c9094aaf. It changes CHANGELOG.md, intent/st/ST4ef9a52eb2147594/design.md and its canon record. It applies at main 4c9094aaf. Main changed none of the three files after a2442b1d7. It replaces wip-v6, and ic deleted that ref.\n- The section is headed `## [X.Y.Z] - in progress`, as step 2 says.\n- Each user-facing issue closed since v3.6.3 has an entry. Of the issues that step 2's jq list names, two get no entry, by step 2's rule. Ic77f9a1 changed id_pattern_check.sh, which only bin/.devbin/cmd/precommit runs. I87e22fb changed only tests/run_tests.sh.\n- I46783aa: the entry now follows a2442b1d7 and dc's Resolution line (14c355d57). It gives the landed examples: Store::open finds Store::open(..) and crate::store::Store::open(..), and LogText.render finds LogText.render(..) under alias Laksa.LogText. It gives the limits: a qualifier alone names nothing; Self, self, super or crate alone, a method call on a value and a call through an Elixir import are not found; a qualifier with generic arguments or a cast does not match. ic removed its draft's claim that level 3 finds such a call, because no landing says so.\n- I2cb3696: the entry follows ff8630241. It now also says that the description cut the language rule, and that no word changed.\n- design.md section 6.6 gets one bullet: both texts give the rules first, and the test with CLAUDE_CODE_CUT pins it. The canon record's text, sha256 and bytes match the file.\nNo run: the bank changes no code.\n\nAfter it lands, ic removes wt-ic-chlog by the fold's checks. If D1 ends GO, the entry for WP 9f8c7406 lands later with its own code.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T17:03:42.684Z"
     }
   ],
   "handled": [

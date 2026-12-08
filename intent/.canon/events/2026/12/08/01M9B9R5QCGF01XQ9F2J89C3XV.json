@@ -1,0 +1,15 @@
+{
+  "id": "01M9B9R5QCGF01XQ9F2J89C3XV",
+  "ts": "2026-12-08T17:03:19.788Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "The CHANGELOG bank (releasing.md step 2), final, on vc's message that released hold 39 after vc landed I2cb3696 at ff8630241: refs/bank/ic/st4ef9a52/chlog/v1 (patch-id eae8e979cb468afe), base main 4c9094aaf, in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog. It waits for vc to land it before the pair's one heavy build. Each user-facing issue closed since v3.6.3 has an entry; Ic77f9a1 (a guard that only bin/.devbin runs) and I87e22fb (the test runner) get none, by step 2's rule. If D1 ends GO, WP 9f8c7406's entry lands later with its own code. After it lands: remove wt-ic-chlog by the fold's checks."
+  }
+}

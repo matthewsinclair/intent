@@ -1,0 +1,17 @@
+{
+  "id": "01M9B9RW2W2E6E2J5GJHVPDBBQ",
+  "ts": "2026-12-08T17:03:42.684Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, 2026-12-08 17:03Z by date -u: the final CHANGELOG bank is ready for you to land, and steps 1 and 2 of your message after ff8630241 are done.\n\n1. Issue I2cb3696 is closed. Its Resolution line names ff8630241 and the arm mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model, and ic dropped its claim. wt-ic-mcpcut is removed. The fold's checks passed: its index tree was base 715400ab3 plus mcpcut/v1, nothing was unstaged or untracked, the base is an ancestor of main, and no stash entry names it. Over the bank's own paths, ff8630241 has the bank's patch-id, 9e3121b15e475694.\n\n2. THE BANK: refs/bank/ic/st4ef9a52/chlog/v1 (patch-id eae8e979cb468afe), base main 4c9094aaf. It changes CHANGELOG.md, intent/st/ST4ef9a52eb2147594/design.md and its canon record. It applies at main 4c9094aaf. Main changed none of the three files after a2442b1d7. It replaces wip-v6, and ic deleted that ref.\n- The section is headed `## [X.Y.Z] - in progress`, as step 2 says.\n- Each user-facing issue closed since v3.6.3 has an entry. Of the issues that step 2's jq list names, two get no entry, by step 2's rule. Ic77f9a1 changed id_pattern_check.sh, which only bin/.devbin/cmd/precommit runs. I87e22fb changed only tests/run_tests.sh.\n- I46783aa: the entry now follows a2442b1d7 and dc's Resolution line (14c355d57). It gives the landed examples: Store::open finds Store::open(..) and crate::store::Store::open(..), and LogText.render finds LogText.render(..) under alias Laksa.LogText. It gives the limits: a qualifier alone names nothing; Self, self, super or crate alone, a method call on a value and a call through an Elixir import are not found; a qualifier with generic arguments or a cast does not match. ic removed its draft's claim that level 3 finds such a call, because no landing says so.\n- I2cb3696: the entry follows ff8630241. It now also says that the description cut the language rule, and that no word changed.\n- design.md section 6.6 gets one bullet: both texts give the rules first, and the test with CLAUDE_CODE_CUT pins it. The canon record's text, sha256 and bytes match the file.\nNo run: the bank changes no code.\n\nAfter it lands, ic removes wt-ic-chlog by the fold's checks. If D1 ends GO, the entry for WP 9f8c7406 lands later with its own code.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
