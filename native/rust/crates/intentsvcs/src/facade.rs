@@ -6003,13 +6003,14 @@ pub struct EventPage {
 }
 
 /// What a structural door asks by, which decides the files that its answer
-/// could not see (issue 0548; hv decision 162). One value, so a door cannot
+/// could not see (issue 0548; hv decisions 162 and 166). One value, so a door cannot
 /// give both a path and a name.
 #[derive(Debug, Clone, Copy)]
 enum Asked<'a> {
   /// An outline of this file, judged by the file's own language.
   Outline(&'a str),
-  /// A name: a file with parse errors counts only when its text can hold it.
+  /// A name: a file that the index cannot read whole counts only when its
+  /// text can hold it.
   Name(&'a str),
   /// Filters alone, with no name: each file in the reach counts.
   Filters,
@@ -7272,7 +7273,7 @@ impl Facade {
   /// Issue 0548: mark the files a structural answer could not see. The rule
   /// is [`crate::search::unindexed_for`]'s. This reads the declaration and the
   /// rows it judges, and for a question by `name`, the bytes of each file that
-  /// the rule asks about (hv decision 162).
+  /// the rule asks about (hv decisions 162 and 166).
   ///
   /// **A FILE THAT CANNOT BE READ STAYS IN THE ANSWER.** Only a text that does
   /// not hold the name drops a file, so a failed read keeps the file listed,
@@ -7567,8 +7568,9 @@ impl Facade {
   ///
   /// `asked` is what the door asks by. Issue 0548: an outline is judged by
   /// its file's own language, and every other door by the languages its whole
-  /// question could reach. A door that asks by a name counts a file with parse
-  /// errors only when the file's text can hold the name (hv decision 162).
+  /// question could reach. A door that asks by a name counts a file that the
+  /// index cannot read whole only when the file's text can hold the name (hv
+  /// decisions 162 and 166).
   fn structural_answer(
     &self,
     query: &str,
