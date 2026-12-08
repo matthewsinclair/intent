@@ -2,7 +2,7 @@
 wp_id: WP-c858
 title: intent doctor finds a project that declares no intent MCP server
 scope: S
-status: Not Started
+status: Done
 ---
 
 # WP-c858: intent doctor finds a project that declares no intent MCP server

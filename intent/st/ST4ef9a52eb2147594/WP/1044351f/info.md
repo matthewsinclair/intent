@@ -2,7 +2,7 @@
 wp_id: WP-1044
 title: Canon adds the intent server to a .mcp.json that lacks it
 scope: S
-status: Not Started
+status: Done
 ---
 
 # WP-1044: Canon adds the intent server to a .mcp.json that lacks it
