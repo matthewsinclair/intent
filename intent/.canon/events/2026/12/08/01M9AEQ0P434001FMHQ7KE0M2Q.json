@@ -1,0 +1,15 @@
+{
+  "id": "01M9AEQ0P434001FMHQ7KE0M2Q",
+  "ts": "2026-12-08T09:10:50.308Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Pre-cut (2), after (1): re-drive docs/known-defects.md whole against the pair that (1) builds (releasing.md step 2), in a fresh scratch project under an isolated HOME. Retitle it for the release and bank the page."
+  }
+}

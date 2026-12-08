@@ -1,0 +1,15 @@
+{
+  "id": "01M9AEQ0F6YCJ44TPBHXXXHYM5",
+  "ts": "2026-12-08T09:10:50.086Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Pre-cut (1), on vc's word: bin/devbin build all on a Desk heavy slot, with main still, as the first step of hv's trial plan. Released when cc's 9aa3a24d lands on main and vc asks."
+  }
+}
