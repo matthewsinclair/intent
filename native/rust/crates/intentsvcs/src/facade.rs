@@ -6002,6 +6002,19 @@ pub struct EventPage {
   pub total: usize,
 }
 
+/// What a structural door asks by, which decides the files that its answer
+/// could not see (issue 0548; hv decision 162). One value, so a door cannot
+/// give both a path and a name.
+#[derive(Debug, Clone, Copy)]
+enum Asked<'a> {
+  /// An outline of this file, judged by the file's own language.
+  Outline(&'a str),
+  /// A name: a file with parse errors counts only when its text can hold it.
+  Name(&'a str),
+  /// Filters alone, with no name: each file in the reach counts.
+  Filters,
+}
+
 impl Facade {
   /// Open a project, loading and validating its whole canon.
   pub fn open(project: Project, ctx: FacadeContext) -> Result<Self, FacadeError> {
@@ -6974,9 +6987,10 @@ impl Facade {
     };
     let structural = self.structural_hits(symbols, ask, &level_three, &mut index)?;
     // Issue 0548: a question only the structural tier answers names the
-    // languages it could not see.
+    // languages it could not see. That tier reads the symbols named by the
+    // query, so the query is the name (hv decision 162).
     if ask.needs_symbols() {
-      self.mark_unindexed(&mut index, ask)?;
+      self.mark_unindexed(&mut index, ask, Some(query))?;
     }
     // Issue 0356: a semantic tier asked for BY NAME that cannot answer says why,
     // rather than leaving an absent group to be read as "found nothing".
@@ -7256,15 +7270,28 @@ impl Facade {
   }
 
   /// Issue 0548: mark the files a structural answer could not see. The rule
-  /// is [`crate::search::unindexed_for`]'s; this reads the declaration and the
-  /// rows it judges.
+  /// is [`crate::search::unindexed_for`]'s. This reads the declaration and the
+  /// rows it judges, and for a question by `name`, the bytes of each file that
+  /// the rule asks about (hv decision 162).
+  ///
+  /// **A FILE THAT CANNOT BE READ STAYS IN THE ANSWER.** Only a text that does
+  /// not hold the name drops a file, so a failed read keeps the file listed,
+  /// and the reader's grep of it meets the same fault.
   fn mark_unindexed(
     &self,
     index: &mut crate::search::IndexFreshness,
     ask: &crate::search::SearchQuery,
+    name: Option<&str>,
   ) -> Result<(), FacadeError> {
     let rows = self.store.index_files().map_err(FacadeError::Store)?;
-    for unindexed in crate::search::unindexed_for(&self.project.config().languages, &rows, ask) {
+    let root = self.project.root();
+    let holds_name = |path: &str| {
+      name.is_none_or(|name| {
+        crate::search::may_hold(std::fs::read(root.join(path)).ok().as_deref(), name)
+      })
+    };
+    let declared = &self.project.config().languages;
+    for unindexed in crate::search::unindexed_for(declared, &rows, ask, holds_name) {
       index.mark_unindexed(unindexed);
     }
     Ok(())
@@ -7465,7 +7492,7 @@ impl Facade {
       .into_iter()
       .filter(|s| refs || s.kind == crate::index::symbols::SymbolKind::Def)
       .collect();
-    self.structural_answer(path, symbols, &narrowing, Some(path))
+    self.structural_answer(path, symbols, &narrowing, Asked::Outline(path))
   }
 
   /// `intent search --context <name>` -- a definition and its name-matched
@@ -7489,7 +7516,7 @@ impl Facade {
     ask: &crate::search::SearchQuery,
   ) -> Result<crate::search::SearchAnswer, FacadeError> {
     let symbols = self.store.symbols_named(name).map_err(FacadeError::Store)?;
-    self.structural_answer(name, symbols, ask, None)
+    self.structural_answer(name, symbols, ask, Asked::Name(name))
   }
 
   /// `intent search --subkind <subkind>` or `--in <container>` with nothing
@@ -7528,7 +7555,7 @@ impl Facade {
     if let Some(container) = &ask.container {
       asked.push(format!("in {container}"));
     }
-    self.structural_answer(&asked.join(", "), symbols, ask, None)
+    self.structural_answer(&asked.join(", "), symbols, ask, Asked::Filters)
   }
 
   /// The envelope for a question only the structural tier answers.
@@ -7538,15 +7565,16 @@ impl Facade {
   /// rather than ignored: answering would hand back a tier nobody asked for,
   /// and an empty answer would claim a search ran that this door cannot run.
   ///
-  /// `outlined` is the file an outline asks about. Issue 0548: an outline is
-  /// judged by that file's own language, and every other door by the languages
-  /// its whole question could reach.
+  /// `asked` is what the door asks by. Issue 0548: an outline is judged by
+  /// its file's own language, and every other door by the languages its whole
+  /// question could reach. A door that asks by a name counts a file with parse
+  /// errors only when the file's text can hold the name (hv decision 162).
   fn structural_answer(
     &self,
     query: &str,
     symbols: Vec<crate::index::symbols::Symbol>,
     ask: &crate::search::SearchQuery,
-    outlined: Option<&str>,
+    asked: Asked<'_>,
   ) -> Result<crate::search::SearchAnswer, FacadeError> {
     use crate::search::{SearchAnswer, Tier, TierGroup};
     if !Tier::Structural.asked(&ask.tiers) {
@@ -7560,8 +7588,8 @@ impl Facade {
     let mut index = self.index_freshness()?;
     index.resolution = level_three.states.clone();
     let hits = self.structural_hits(symbols, ask, &level_three, &mut index)?;
-    match outlined {
-      Some(path) => {
+    match asked {
+      Asked::Outline(path) => {
         let declared = &self.project.config().languages;
         // ST4ef9a52: the language that the index recorded, which a script's
         // first line can give (WP f2b25cd5), and the reason its last read
@@ -7581,7 +7609,8 @@ impl Facade {
           index.mark_unindexed(unindexed);
         }
       }
-      None => self.mark_unindexed(&mut index, ask)?,
+      Asked::Name(name) => self.mark_unindexed(&mut index, ask, Some(name))?,
+      Asked::Filters => self.mark_unindexed(&mut index, ask, None)?,
     }
     let mut groups = vec![TierGroup {
       tier: Tier::Structural,

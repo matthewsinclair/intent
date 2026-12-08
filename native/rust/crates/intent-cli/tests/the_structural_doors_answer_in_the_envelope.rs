@@ -411,6 +411,26 @@ fn a_structural_answer_that_leaves_the_unparsed_language_out_stays_complete() {
   );
 }
 
+/// hv decision 162: **A DEF OR CONTEXT QUESTION COUNTS A FILE WITH PARSE
+/// ERRORS ONLY WHEN THE FILE'S TEXT HOLDS THE NAME.** The script does not
+/// parse whole, and its text does not hold `parse_disabled`, so the script
+/// cannot hide a symbol of that name, and a question by it is complete for
+/// shell. A question by a name that the script holds still names the script
+/// (`a_def_query_over_an_unparsed_script_is_incomplete_and_names_the_language`).
+#[test]
+fn a_question_by_a_name_that_no_unparsed_file_holds_is_complete() {
+  let dir = unparsed_estate();
+  let root = dir.path();
+  for question in [
+    &["search", "parse_disabled", "--kind", "def"][..],
+    &["search", "--context", "parse_disabled"][..],
+  ] {
+    let answer = envelope(&[question, &["--lang", "shell", "--json"]].concat(), root);
+    assert_eq!(answer["index"]["complete"], true, "{question:?}: {answer}");
+    assert!(unindexed(&answer).is_empty(), "{question:?}: {answer}");
+  }
+}
+
 /// A Rust file that the grammar parses with an error node: it names what it
 /// can, and the tree is not whole.
 const BROKEN: &str = "pub fn half(text: &str) -> usize {\n  text.len(\n";
@@ -424,8 +444,9 @@ fn unindexed(answer: &serde_json::Value) -> Vec<serde_json::Value> {
 }
 
 /// ST4ef9a52 AT-8d3b94c2.1: a def question whose reach holds a declared
-/// file that did not parse whole is not complete, and names the file with its
-/// language and the reason.
+/// file that did not parse whole, and whose text holds the asked name (hv
+/// decision 162), is not complete, and names the file with its language and
+/// the reason. The question asks for the broken file's own function.
 #[cfg(feature = "lang-rust")]
 #[test]
 fn a_def_question_names_a_declared_file_that_did_not_parse_whole() {
@@ -434,10 +455,7 @@ fn a_def_question_names_a_declared_file_that_did_not_parse_whole() {
     &["rust"],
     &[("src/lib.rs", SOURCE), ("src/broken.rs", BROKEN)],
   );
-  let answer = envelope(
-    &["search", "parse_disabled", "--kind", "def", "--json"],
-    dir.path(),
-  );
+  let answer = envelope(&["search", "half", "--kind", "def", "--json"], dir.path());
   assert_eq!(answer["index"]["complete"], false, "{answer}");
   assert!(
     unindexed(&answer).iter().any(|u| u["lang"] == "rust"

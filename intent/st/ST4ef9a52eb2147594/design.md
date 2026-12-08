@@ -172,6 +172,7 @@ cc rules the meaning of the contract, and ic rules its shape (the team brief).
 5. The reasons are `no-grammar`, `no-tags-query`, `not-declared`, `unparsable` (no tree) and `parse-errors` (a tree with an error node). `no-language` stays for an outline of a file with no source language.
 6. The declared half of `unindexed_for` goes. Detection gives each script its language, so the held half is the whole verdict, and `path`, `lang` and the kind of question scope all of it.
 7. An entry names up to 20 paths, a constant of its own beside `STALE_NAMED`. `paths_total` counts them all, and `intent index status` lists them all.
+8. A question by a name is a def, ref or context question, or a text question that only the structural tier answers (hv decision 162). For such a question, a file that fails the last test of item 3 only because its tree holds an error node counts only when the file's text holds the name's last segment (`search::last_segment`), in the same case. Each symbol that the question can match holds that segment in its own name, and the index takes each name from the file's text, so a file whose text does not hold the segment cannot hide a match. The answer reads the file's bytes on disk. A file that cannot be read, or that is not UTF-8, counts. An empty last segment narrows nothing. An outline and a listing by filter keep item 3 as it is.
 
 These answer ic's three questions: (1) yes, `path` scopes the whole verdict; (2) no file with no source language counts, and no project-declared paths are needed in this thread; (3) 20.
 

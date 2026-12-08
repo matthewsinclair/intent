@@ -629,7 +629,9 @@ impl IndexFreshness {
   /// Whether this index answered the whole question it was asked: it has read
   /// the whole tree, nothing is stale, no skip left a gap, and no file the
   /// question needed symbols from was one the index did not parse (issue
-  /// 0548, ST4ef9a52).
+  /// 0548, ST4ef9a52). A question by a name needs symbols from a file with
+  /// parse errors only when the file's text can hold the name (hv decision
+  /// 162, [`unindexed_for`]).
   ///
   /// **A SKIP BY POLICY IS NOT INCOMPLETENESS** (issue 0430). Every whole-tree
   /// query on this repository answered `complete: false` for its binaries and
@@ -750,15 +752,18 @@ pub struct Unindexed {
   /// A [`crate::index::symbols::reason`] spelling, or
   /// [`Unindexed::NO_LANGUAGE`].
   pub reason: String,
-  /// The files in the question's reach with this language and this reason,
-  /// in path order, up to [`UNINDEXED_NAMED`] of them.
+  /// The files that the question counts ([`unindexed_for`]) with this
+  /// language and this reason, in path order, up to [`UNINDEXED_NAMED`] of
+  /// them.
   ///
   /// **DEFAULTED ON THE WIRE**, so an answer from an older daemon, which
   /// named no files, reads as it did then.
   #[serde(default)]
   pub paths: Vec<String>,
-  /// How many files in all have this language and this reason, of which
-  /// `paths` names the first. `intent index status` lists them all.
+  /// How many files the question counts with this language and this reason,
+  /// of which `paths` names the first. `intent index status` lists them all,
+  /// with each file of this language and reason that the question does not
+  /// count.
   #[serde(default)]
   pub paths_total: usize,
 }
@@ -845,6 +850,14 @@ fn lang_asked(ask: &SearchQuery, lang: Option<&str>) -> bool {
 /// not all of them (`reason_for`). A file with no source language never
 /// counts: no grammar could name its symbols.
 ///
+/// **A QUESTION BY A NAME COUNTS A FILE ONLY WHEN THE FILE CAN HOLD THE NAME**
+/// (hv decision 162). A question by a name is a def, ref or context
+/// question, or a text question that only the structural tier answers. For
+/// it, a file whose reason `narrowed_by_name` takes counts only when
+/// `holds_name` says that its text can hold the name ([`may_hold`]). A
+/// question with no name gives `|_| true`, and every file in the reach
+/// counts.
+///
 /// **NO DECLARED HALF.** One stood for scripts with no extension, which the
 /// index gave no language, and so it could name no file and did not read the
 /// `path` filter (issue I5296638, cases 2 and 5). Detection now gives such a
@@ -854,6 +867,7 @@ pub fn unindexed_for<'a>(
   declared: &[String],
   held: impl IntoIterator<Item = &'a crate::index::Row>,
   ask: &SearchQuery,
+  holds_name: impl Fn(&str) -> bool,
 ) -> Vec<Unindexed> {
   let mut files: BTreeMap<(&str, &str), Vec<&str>> = BTreeMap::new();
   for row in held {
@@ -870,6 +884,7 @@ pub fn unindexed_for<'a>(
     }
     if let Some(reason) =
       crate::index::symbols::reason_for(lang, row.unindexed_reason.as_deref(), declared)
+      && (!narrowed_by_name(reason) || holds_name(&row.path))
     {
       files.entry((lang, reason)).or_default().push(&row.path);
     }
@@ -890,6 +905,37 @@ pub fn unindexed_for<'a>(
       }
     })
     .collect()
+}
+
+/// The reasons for which a question by a name counts a file only when the
+/// file can hold the name ([`unindexed_for`]). hv chose `parse-errors` alone
+/// (decision 162). **THIS IS THE ONE CONDITION**, so a wider reach changes
+/// this function and nothing else.
+fn narrowed_by_name(reason: &str) -> bool {
+  reason == crate::index::symbols::reason::PARSE_ERRORS
+}
+
+/// Whether a file's text can hold a symbol that a question by `name` matches
+/// (hv decision 162): the text holds the name's [`last_segment`], in the same
+/// case. `text` is the file's bytes, or `None` when the read failed.
+///
+/// **IT RESTS ON ONE FACT: THE INDEX TAKES EACH NAME FROM THE FILE'S TEXT.**
+/// Each symbol that the question can match holds that segment in its own
+/// name, and the index takes each name from the file's text, so a file whose
+/// text does not hold the segment cannot hide a match. An extractor that
+/// builds a name, eg from a string literal, breaks this rule for its
+/// language.
+///
+/// **IT KEEPS A FILE IT CANNOT JUDGE.** A failed read, or bytes that are not
+/// UTF-8, keep the file, because nothing shows that the name is absent. An
+/// empty segment, from a name that ends in a separator, is in every text. A
+/// segment inside a longer word keeps the file too: the test may keep too
+/// much, and it never drops a file that a match could be in.
+pub fn may_hold(text: Option<&[u8]>, name: &str) -> bool {
+  match text.map(std::str::from_utf8) {
+    Some(Ok(text)) => text.contains(last_segment(name)),
+    None | Some(Err(_)) => true,
+  }
 }
 
 /// Why an outline of `path` names no symbols, or not all of them, or `None`
@@ -1877,7 +1923,7 @@ mod tests {
     ];
     let every = SearchQuery::default();
     let found = |declared: &[String], ask: &SearchQuery| -> Vec<(String, Vec<String>)> {
-      unindexed_for(declared, &rows, ask)
+      unindexed_for(declared, &rows, ask, |_| true)
         .into_iter()
         .map(|u| {
           (
@@ -1903,7 +1949,7 @@ mod tests {
       "a file with no source language never counts: {entries:?}"
     );
     assert!(
-      unindexed_for(&declared, &[], &every).is_empty(),
+      unindexed_for(&declared, &[], &every, |_| true).is_empty(),
       "no declared half: a declared language with no file held counts for nothing"
     );
 
@@ -1944,7 +1990,7 @@ mod tests {
       .iter()
       .map(|path| held(path, Some("rust"), Some(PARSE_ERRORS)))
       .collect();
-    let entries = unindexed_for(&declared, &rows, &SearchQuery::default());
+    let entries = unindexed_for(&declared, &rows, &SearchQuery::default(), |_| true);
     let [entry] = entries.as_slice() else {
       panic!("one language and one reason make one entry: {entries:?}");
     };
@@ -1952,6 +1998,60 @@ mod tests {
     sorted.sort();
     assert_eq!(entry.paths, sorted[..UNINDEXED_NAMED].to_vec());
     assert_eq!(entry.paths_total, paths.len());
+  }
+
+  /// hv decision 162: a question by a name counts a file with parse errors
+  /// only when the file can hold the name, and `paths_total` counts the files
+  /// it keeps. A file with any other reason counts, whatever the predicate
+  /// says.
+  #[cfg(feature = "lang-rust")]
+  #[test]
+  fn a_file_with_parse_errors_counts_for_a_name_only_when_it_can_hold_the_name() {
+    use crate::index::symbols::reason::PARSE_ERRORS;
+    let declared = ["rust".to_string()];
+    let rows = [
+      held("src/holds.rs", Some("rust"), Some(PARSE_ERRORS)),
+      held("src/lacks.rs", Some("rust"), Some(PARSE_ERRORS)),
+      held("lib/tool", Some("shell"), None),
+    ];
+    let every = SearchQuery::default();
+    let entries = unindexed_for(&declared, &rows, &every, |path| path == "src/holds.rs");
+    let broken = entries
+      .iter()
+      .find(|u| u.reason == PARSE_ERRORS)
+      .expect("the file that can hold the name counts");
+    assert_eq!(broken.paths, vec!["src/holds.rs".to_string()]);
+    assert_eq!(broken.paths_total, 1, "the dropped file is not counted");
+    assert!(
+      entries
+        .iter()
+        .any(|u| u.reason != PARSE_ERRORS && u.paths == vec!["lib/tool".to_string()]),
+      "a file with another reason is not narrowed by the name: {entries:?}"
+    );
+    assert!(
+      unindexed_for(&declared, &rows[..2], &every, |_| false).is_empty(),
+      "when no file can hold the name, the entry is gone"
+    );
+  }
+
+  /// hv decision 162: a text can hold a name when it holds the name's last
+  /// segment, in the same case. A file that the test cannot judge is kept.
+  #[test]
+  fn a_text_can_hold_a_name_by_its_last_segment_and_an_unjudged_file_is_kept() {
+    let text = b"defmodule ModuleHighlander.BadExample do\nend\n".as_slice();
+    let cases = [
+      (Some(text), "ModuleHighlander.BadExample", true),
+      (Some(text), "Other.BadExample", true),
+      (Some(text), "Example", true),
+      (Some(text), "badexample", false),
+      (Some(text), "Accounts", false),
+      (Some(text), "ModuleHighlander.", true),
+      (Some(b"\xff\xfe Accounts".as_slice()), "Missing", true),
+      (None, "Missing", true),
+    ];
+    for (text, name, held) in cases {
+      assert_eq!(may_hold(text, name), held, "{name} in {text:?}");
+    }
   }
 
   /// ST4ef9a52 AT-dce065c6.1: the words name the files, in the words of
