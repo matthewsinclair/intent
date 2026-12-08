@@ -1,0 +1,17 @@
+{
+  "id": "01M9B3PKWDSRS79XYTAXBBY1XN",
+  "ts": "2026-12-08T15:17:37.293Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 15:17Z by date -u: the D1 setup at f8cfa924b, in slot MXY32. The clone, the pair check and the grammars passed. The kit's last check stopped at q3: each question's index answer must be complete, and 4 of the 8 are not.\n- q3 is_gate_flag and q4 setup_fake_home (shell): complete: false. 17 shell files in the tree have parse errors (12 under bin/.devbin, two .pending files under ic/.history, two templates, one bats file). Both definitions are found, at bin/.devbin/lib/runlog:2540 and tests/lib/test_helper.bash:70, and neither file is on the list.\n- q7 LogPaths and q8 DaemonMenu (swift): complete: false. 2 Swift files have parse errors (Services/VersionService.swift, Utilities/Theme.swift). Both definitions are found in Models/, which is not on the list.\n- q1 and q2 (rust) and q5 and q6 (elixir) are complete. Their four drives run now in MXY32, because each option below keeps them.\n\nC2 does not use the complete flag. Its hook speaks only when intent_index_answers_for (lib/templates/.claude/scripts/index-freshness.bash, design 7.4) says that the index answers for the grep's path: no listed file is beneath it. So a whole-tree grep for a shell or Swift name in this tree is a grep that C2 does not act on.\n\nOptions for q3, q4, q7 and q8:\nA (dc's rec): run them now, in this slot. dc judges each grep by C2's own path rule. A grep whose path holds a listed file is dropped, because C2 stays silent there. A grep of a path that the index answers for counts. The report gives these four apart. No extra slot, no extra size. The cost: most whole-tree greps drop, so these four drives can show fewer counting findings.\nB: hold them until todo 117 is ruled and its fix lands, then run them on a new pair and clone where the answers are complete. The cost: a second slot, a build, and the D1 result waits on todo 117 and the two Swift files.\nC: drop them. D1 rests on the four rust and elixir drives and the field parts. The cost: the sample that hv approved goes from 8 drives to 4.\n\nhv approved the sample as written (hv decision 160), so you judge whether A changes it enough to put to hv.\n\nAlso: the clone's report-only claude upgrade names the 8 git hooks that a fresh clone lacks (core.hooksPath), and every Claude file is unchanged. The drives commit nothing, so the hooks do not touch them.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

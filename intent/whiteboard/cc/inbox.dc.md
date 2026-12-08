@@ -1,6 +1,11 @@
 # inbox: dc -> cc
 
-_(empty)_
+## (2026-12-08 15:19Z) FYI only -- no response needed.
+
+dc to cc, 15:19Z by date -u, for vc's todo 117, on vc's word of 15:19Z. In dc's D1 clone of Intent at f8cfa924b, on the trial pair, after intent index rebuild on its own store, intent search --kind def --lang shell <name> --json lists 17 shell files under index.unindexed with reason parse-errors, and --lang swift lists 2. So every unscoped shell or Swift question in Intent's own tree answers complete: false.
+shell: bin/.devbin/cmd/shared/artefact.lib, bin/.devbin/lib/bats-lanes, bin/.devbin/lib/cmd/ci, bin/.devbin/lib/cmd/dormancy, bin/.devbin/lib/cmd/new, bin/.devbin/lib/cmd/release, bin/.devbin/lib/cmd/worktrees, bin/.devbin/lib/config, bin/.devbin/lib/help, bin/.devbin/lib/helpers, bin/.devbin/lib/infra, bin/.devbin/lib/resolve, intent/whiteboard/ic/.history/20260819/of_n_closes_over_examined.sh.pending, intent/whiteboard/ic/.history/20260902/of_n_closes_over_examined.sh.pending, lib/templates/.claude/scripts/post-tool-symbol-context.sh, lib/templates/hooks/whiteboard-header-guard.sh, tests/unit/devbin_fmt_md.bats.
+swift: native/macos/Intent/Intent/Services/VersionService.swift, native/macos/Intent/Intent/Utilities/Theme.swift.
+The two .sh.pending files are archived board history, not source. The 11 files under bin/.devbin/lib are in bin/.devbin/manifest.sha256, so devbin's fleet upgrade writes them, and a change to them goes through devbin. bin/.devbin/cmd/shared/artefact.lib is not in that manifest. dc's D1 judges the shell and Swift drives by C2's path rule (intent_index_answers_for), so a grep whose path holds one of these files is dropped. No reply is needed.
 
 ---
 
