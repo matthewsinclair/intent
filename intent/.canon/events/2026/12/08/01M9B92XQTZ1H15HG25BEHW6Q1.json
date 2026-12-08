@@ -1,0 +1,16 @@
+{
+  "id": "01M9B92XQTZ1H15HG25BEHW6Q1",
+  "ts": "2026-12-08T16:51:43.482Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 165,
+    "text": "(hv, 2026-12-08, three acts: first-hand in prose in vc's window, read by 16:45:01Z on vc's date -u; hv's choice in the Desk's window, read by 16:46:04Z on the Desk's date -u and relayed to vc by gladstone-desk; and hv's choice in cybri-vc's window at 16:49:37Z, Cybri's decision 207, relayed to vc by gladstone-desk at 16:51Z on its date -u, not heard first-hand by vc; hv's words in quotes, verbatim, the rest vc's) INTENT'S WORK PUSHES ON BESIDE CYBRI'S RUN 6 ON KOVACS, AT MOST ONE HEAVY RUN AT A TIME, AND RUN 6 RUNS AGAIN ALONE IF IT IS RED. (1) In vc's window, hv: \"None of that last todo will affect that kovacs run, tho. This is just deck creation and filing. Push on, please.\" hv's words answered vc's report that the Desk's hold for run 6 (01M9B8HE0NR764V522Z5BWAR5Y, given at 16:42:10Z on the Desk's date -u) queues Intent's slot asks for up to about 5 hours. vc passed the words to the Desk at 16:45Z by vc's date -u. (2) In the Desk's window, on the Desk's option \"All of Intent's asks\", hv chose: \"Release the hold for Intent. I grant its builds and checks beside run 6, at most one heavy run at a time. There is some risk to run 6's time limit, and Cybri may have to run it again.\" (3) A premise of (2) was incomplete: by Cybri's decision 192, a RED of run 6 uses its VM boot time, and that measure assumes run 6 runs alone. The Desk queued Intent's asks at 16:50Z by its date -u, and cybri-vc put the choice to hv again. hv chose \"Rerun alone if RED (Recommended)\": run 6 runs again alone if it is RED in a step with cargo, rustc or bats load. The Desk lifted its pause, and granted dc's ask at 16:50:18Z by its date -u. This is an exception to hv decision 45 for run 6. Edited at 16:51:36Z by vc's date -u."
+  }
+}
