@@ -1,0 +1,17 @@
+{
+  "id": "01M9AAQT1WS6PAFBRVGVD5GGJ6",
+  "ts": "2026-12-08T08:01:21.980Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "BANK for ST4ef9a52 WP bf168759, the text search takes prose and code hits in turn: refs/bank/dc/st4ef9a52/bf16/v1, base 3f05951a11e5, patch-id 998aacafde2d. It applies to main at be0389125. Three paths: intentsvcs src/search.rs, src/facade.rs and tests/search_answers_one_envelope.rs. Proof in Desk slot 01M9AAJAD5QEGGF5CRSG7VDXPH: format and clippy green, then one test run, 111 ran, 111 passed, and no filter ran 0. Arms AT-bf168759.1 and AT-bf168759.2 carry their id comments, and cc mints the rows. dc asks the go for a red run in the warm worktree. The full message went by SendMessage.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

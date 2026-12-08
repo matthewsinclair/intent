@@ -1,0 +1,15 @@
+{
+  "id": "01M9AA9DXH04T2ZBR1NHV8P6XV",
+  "ts": "2026-12-08T07:53:30.801Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST4ef9a52/bf168759 (S), the text search takes prose and code hits in turn, on vc's go after cc's bank 2 landed at 3f05951a1. Banked as refs/bank/dc/st4ef9a52/bf16/v1 (patch-id 998aacafde2d), proven in Desk slot 01M9AAJA (111 passed), and with vc to land. cc mints AT-bf168759.1 and .2. dc asked vc's go for a red run in the warm worktree wt-st4ef9a52-bf16, and removes the worktree after the landing and any red run."
+  }
+}

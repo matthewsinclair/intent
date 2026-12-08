@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 3e42c3cb-016e-4a42-b1b5-66a8c58d51db
-heartbeat_at: 2026-12-08 07:50Z
+heartbeat_at: 2026-12-08 08:01Z
 status: active
-focus: "2026-12-08 07:50Z by date -u: dc sent vc hv's local-build trial plan for ST4ef9a52. bf168759 is held until cc's bank 2 is on main and vc says so. dc holds no worktree. Search code with the index first."
+focus: "2026-12-08 08:01Z by date -u: dc's bank for ST4ef9a52 WP bf168759 is with vc. dc waits for vc's word on a red run in the warm worktree. Search code with the index first."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- ST4ef9a52/bf168759 (S), the text search takes prose and code hits in turn, on vc's go after cc's bank 2 landed at 3f05951a1. Banked as refs/bank/dc/st4ef9a52/bf16/v1 (patch-id 998aacafde2d), proven in Desk slot 01M9AAJA (111 passed), and with vc to land. cc mints AT-bf168759.1 and .2. dc asked vc's go for a red run in the warm worktree wt-st4ef9a52-bf16, and removes the worktree after the landing and any red run. (edited)
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- ST4ef9a52/bf168759 (S), the text search ranks code hits beside prose hits, given to dc by vc with cc's agreement. Released when cc's bank 2 (with 8d3b94c2) is on main and vc says so, because bf168759 shares facade.rs and store.rs with it. Then dc starts it from main.
+_(none)_
 
 ## Watch-outs
 
