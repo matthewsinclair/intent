@@ -8226,10 +8226,11 @@ impl Store {
   }
 
   /// Every symbol this name names: the symbol's own name, whole or by its last
-  /// segments after `::` or `.`, or a definition's container and name joined
-  /// (issue Id8c1962). Elixir writes a module's whole dotted name as its
-  /// symbol's name, and a reader asks for it by the last segment, so `LogText`
-  /// finds the module `Laksa.LogText`.
+  /// segments after `::` or `.`, or a definition's container or a reference's
+  /// qualifier joined with its name (issues Id8c1962 and I46783aa). Elixir
+  /// writes a module's whole dotted name as its symbol's name, and a reader
+  /// asks for it by the last segment, so `LogText` finds the module
+  /// `Laksa.LogText`, and `LogText.render` finds the calls written through it.
   ///
   /// **A SYMBOL WHOSE OWN NAME IS THE ASKED TEXT COMES FIRST**, then the rest,
   /// each part ordered by path then line. A short name also finds the longer

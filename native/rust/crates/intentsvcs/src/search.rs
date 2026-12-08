@@ -1471,36 +1471,58 @@ impl SearchQuery {
   }
 }
 
-/// Whether a question by `asked` names this symbol (issue Id8c1962): its own
-/// name matches by [`name_matches`], or, for a definition, its container and
-/// its name joined with its language's separator do. So
+/// Whether a question by `asked` names this symbol (issues Id8c1962 and
+/// I46783aa): its own name matches by [`name_matches`], or its path and its
+/// name, joined with its language's separator, do. A definition's path is its
+/// container, and a reference's path is its qualifier. So
 /// `ModuleHighlander.BadExample.Accounts` finds the module `Accounts` nested
-/// in `ModuleHighlander.BadExample`, and `AddressError::new` finds the method
-/// `new` in `impl errors::AddressError`.
+/// in `ModuleHighlander.BadExample`, `AddressError::new` finds the method `new`
+/// in `impl errors::AddressError`, and `Store::open` finds the calls written
+/// `Store::open(..)` and `crate::store::Store::open(..)`.
 ///
-/// **A REFERENCE IS NAMED BY ITS OWN NAME ALONE.** Its container is where it
-/// is written, not what it names: a call to a free function inside
-/// `impl SearchQuery` sits in `SearchQuery`, and `SearchQuery::` joined to the
-/// function's name names nothing. So a context question by `Laksa.LogText`
-/// finds the alias written with that name, and not a call written
-/// `LogText.render(..)`, whose own name is `render`.
+/// **A REFERENCE IS NAMED THROUGH ITS QUALIFIER, NEVER THROUGH ITS
+/// CONTAINER.** Its container is where it is written, not what it names: a
+/// call to a free function inside `impl SearchQuery` sits in `SearchQuery`,
+/// and `SearchQuery::` joined to the function's name names nothing. Its
+/// qualifier is the path the index holds for it: a Rust path as written, or an
+/// Elixir module with the file's aliases and `__MODULE__` expanded. So
+/// `LogText.render` finds a call written `LogText.render(..)` under
+/// `alias Laksa.LogText`.
+///
+/// **A QUALIFIER ALONE NAMES NOTHING.** At a call through a module or a type,
+/// the index also writes a reference named for the module or the type. A
+/// question by `LogText` finds that reference and not the call beside it, so
+/// no line comes twice.
+///
+/// **WHAT A QUALIFIED QUESTION DOES NOT FIND.** A call whose qualifier is only
+/// `Self`, `self`, `super` or `crate`, eg `Self::open()`, a method call on a
+/// value, and a call through an Elixir import have no qualifier that names the
+/// module or the type. Some calls have no reference named for their module:
+/// an Erlang call (`:ets.new(..)`), a `__MODULE__.f(..)` call and a HEEx
+/// component tag. A question by the module's name alone does not find them,
+/// and a question by the qualified name does.
 pub fn symbol_named(asked: &str, symbol: &crate::index::symbols::Symbol) -> bool {
+  use crate::index::symbols::SymbolKind;
+  let through = match symbol.kind {
+    SymbolKind::Def => symbol.container.as_deref(),
+    SymbolKind::Ref => symbol.qualifier.as_deref(),
+  };
   name_matches(asked, &symbol.name)
-    || (symbol.kind == crate::index::symbols::SymbolKind::Def
-      && symbol.container.as_deref().is_some_and(|container| {
-        name_matches(
-          asked,
-          &[container, separator(symbol.lang), &symbol.name].concat(),
-        )
-      }))
+    || through.is_some_and(|path| {
+      name_matches(
+        asked,
+        &[path, separator(symbol.lang), &symbol.name].concat(),
+      )
+    })
 }
 
 /// Whether a name is the one a caller asked for: the whole of it, or its last
-/// segments after `::` or `.`, in the same case. It judges a symbol's own name
-/// ([`symbol_named`]) and the `container` it sits in. So `LogText` finds the
-/// module `Laksa.LogText`, and `AddressError` finds a method whose container
-/// is `errors::AddressError`. `Error` finds neither, because it is only a part
-/// of a segment. The empty text names nothing.
+/// segments after `::` or `.`, in the same case. [`symbol_named`] judges each
+/// name it reads by it, and so does the `in` filter, on the container a symbol
+/// sits in. So `LogText` finds the module `Laksa.LogText`, and `AddressError`
+/// finds a method whose container is `errors::AddressError`. `Error` finds
+/// neither, because it is only a part of a segment. The empty text names
+/// nothing.
 pub fn name_matches(asked: &str, name: &str) -> bool {
   !asked.is_empty()
     && name
@@ -2546,12 +2568,53 @@ mod tests {
     assert!(!symbol_named("AddressError.new", &method));
   }
 
+  /// A reference written through `qualifier`, inside `container`.
+  fn qualified(
+    lang: &'static str,
+    name: &str,
+    qualifier: &str,
+    container: &str,
+  ) -> crate::index::symbols::Symbol {
+    crate::index::symbols::Symbol {
+      qualifier: Some(qualifier.to_string()),
+      ..written(
+        lang,
+        name,
+        crate::index::symbols::SymbolKind::Ref,
+        container,
+      )
+    }
+  }
+
   #[test]
-  fn a_reference_is_named_by_its_own_name_alone() {
+  fn a_reference_is_not_named_through_its_container() {
     use crate::index::symbols::SymbolKind;
     let call = written("rust", "name_matches", SymbolKind::Ref, "SearchQuery");
     assert!(symbol_named("name_matches", &call));
     assert!(!symbol_named("SearchQuery::name_matches", &call));
+  }
+
+  #[test]
+  fn a_reference_is_named_by_its_qualifier_and_name_joined() {
+    let call = qualified("rust", "open", "crate::store::Store", "second");
+    assert!(symbol_named("Store::open", &call));
+    assert!(symbol_named("store::Store::open", &call));
+    assert!(symbol_named("open", &call), "its own name still names it");
+    assert!(!symbol_named("Store.open", &call), "rust joins with ::");
+    assert!(
+      !symbol_named("Store", &call),
+      "a qualifier alone names nothing"
+    );
+    let through_alias = qualified("elixir", "render", "Laksa.LogText", "Laksa.Page");
+    assert!(symbol_named("LogText.render", &through_alias));
+    assert!(symbol_named("Laksa.LogText.render", &through_alias));
+    assert!(!symbol_named("LogText::render", &through_alias));
+    assert!(!symbol_named("LogText", &through_alias));
+    let through_self = qualified("rust", "open", "Self", "Store");
+    assert!(
+      !symbol_named("Store::open", &through_self),
+      "Self is the qualifier as written, and the container is not read"
+    );
   }
 
   #[test]

@@ -457,3 +457,243 @@ fn an_exact_name_is_answered_before_the_names_that_end_with_it() {
     "the exact name first, though its path sorts after the other's: {hits:?}"
   );
 }
+
+/// Issue I46783aa, on the rows the real extractors write: a context question
+/// by a qualified name finds the calls written with that qualifier and name,
+/// and a question by a module's name alone finds each call's line once.
+///
+/// **THE ROWS ARE PARSED, NOT PLANTED**, because each arm is about what a
+/// parser writes at a call: the call, with the path it was written through,
+/// and beside it a reference named for the module or the type.
+#[cfg(all(feature = "lang-rust", feature = "lang-elixir"))]
+mod written_through {
+  use super::*;
+
+  /// A type, a method on it, and calls to the method through the imported
+  /// type and through the crate's path, beside a call to another type's
+  /// method of the same name.
+  const STORE_RS: &str = "\
+pub mod store {
+  pub struct Store;
+
+  impl Store {
+    pub fn open() -> Self {
+      Store
+    }
+  }
+}
+
+use store::Store;
+
+pub struct Other;
+
+impl Other {
+  pub fn open() {}
+}
+
+pub fn first() {
+  Store::open();
+}
+
+pub fn second() {
+  crate::store::Store::open();
+}
+
+pub fn third() {
+  Other::open();
+}
+";
+
+  /// A module with one function.
+  const LOG_TEXT_EX: &str = "\
+defmodule Laksa.LogText do
+  def render(text), do: text
+end
+";
+
+  /// Calls to `render` through an alias and through the whole module name,
+  /// beside a call to the `render` of another module.
+  const PAGE_EX: &str = "\
+defmodule Laksa.Page do
+  alias Laksa.LogText
+
+  def show(text) do
+    LogText.render(text)
+  end
+
+  def whole(text), do: Laksa.LogText.render(text)
+
+  def other(text), do: Laksa.Other.render(text)
+end
+";
+
+  /// One hit of a context question: its kind, path, first line and name.
+  type Row = (HitKind, String, u32, String);
+
+  /// A project that declares rust and elixir, with `files` read by the real
+  /// extractors.
+  fn indexed(files: &[(&str, &str)]) -> Fixture {
+    let fx = Fixture::new();
+    let ok = std::process::Command::new("git")
+      .args(["init", "-q"])
+      .current_dir(fx.root())
+      .status()
+      .expect("run git")
+      .success();
+    assert!(ok, "git init failed");
+    fx.write_file(".gitignore", "");
+    fx.write_file(
+      "intent/.config/config.json",
+      "{\n  \"intent_version\": \"3.0.0\",\n  \"project_name\": \"Fixture\",\n  \"author\": \"dc\",\n  \"intent_dir\": \"intent\",\n  \"languages\": [\"rust\", \"elixir\"]\n}\n",
+    );
+    for (path, text) in files {
+      fx.write_file(path, text);
+    }
+    fx.facade_on_disk().index_rebuild().expect("rebuild");
+    fx
+  }
+
+  /// The number of the line of `text` that reads `written` once trimmed, so
+  /// an arm names a line by what is written on it.
+  fn line_of(text: &str, written: &str) -> u32 {
+    let at = text
+      .lines()
+      .position(|line| line.trim() == written)
+      .expect("the fixture holds the line");
+    u32::try_from(at + 1).expect("a fixture's line number fits a u32")
+  }
+
+  /// The row for the line of `text` that reads `written`.
+  fn row(kind: HitKind, path: &str, text: &str, written: &str, name: &str) -> Row {
+    (
+      kind,
+      path.to_string(),
+      line_of(text, written),
+      name.to_string(),
+    )
+  }
+
+  /// Each hit of a context question by `name`, in the answer's order.
+  fn context_rows(fx: &Fixture, name: &str) -> Vec<Row> {
+    fx.facade_on_disk()
+      .context(name, &SearchQuery::default())
+      .expect("the context question answered")
+      .groups
+      .into_iter()
+      .flat_map(|group| group.hits)
+      .map(|hit| {
+        let line = hit.span.expect("a symbol's hit has a span").start_line;
+        (hit.kind, hit.path, line, hit.name)
+      })
+      .collect()
+  }
+
+  /// cc's Rust arm: `Store::open` finds the method, the call through the
+  /// imported type and the call through the crate's path, and not the method
+  /// of another type.
+  #[test]
+  fn a_context_question_by_a_rust_path_finds_the_calls_written_through_it() {
+    let fx = indexed(&[("src/lib.rs", STORE_RS)]);
+    assert_eq!(
+      context_rows(&fx, "Store::open"),
+      vec![
+        row(
+          HitKind::Def,
+          "src/lib.rs",
+          STORE_RS,
+          "pub fn open() -> Self {",
+          "open"
+        ),
+        row(
+          HitKind::Ref,
+          "src/lib.rs",
+          STORE_RS,
+          "Store::open();",
+          "open"
+        ),
+        row(
+          HitKind::Ref,
+          "src/lib.rs",
+          STORE_RS,
+          "crate::store::Store::open();",
+          "open"
+        ),
+      ]
+    );
+  }
+
+  /// cc's Elixir arm: `LogText.render` finds the function, the call written
+  /// through the alias and the call written with the whole name, and not the
+  /// `render` of another module.
+  #[test]
+  fn a_context_question_by_an_elixir_qualified_name_finds_the_call_through_its_alias() {
+    let fx = indexed(&[("lib/log_text.ex", LOG_TEXT_EX), ("lib/page.ex", PAGE_EX)]);
+    assert_eq!(
+      context_rows(&fx, "LogText.render"),
+      vec![
+        row(
+          HitKind::Def,
+          "lib/log_text.ex",
+          LOG_TEXT_EX,
+          "def render(text), do: text",
+          "render"
+        ),
+        row(
+          HitKind::Ref,
+          "lib/page.ex",
+          PAGE_EX,
+          "LogText.render(text)",
+          "render"
+        ),
+        row(
+          HitKind::Ref,
+          "lib/page.ex",
+          PAGE_EX,
+          "def whole(text), do: Laksa.LogText.render(text)",
+          "render"
+        ),
+      ]
+    );
+  }
+
+  /// cc's guard: a question by the module's name alone finds the reference
+  /// the index writes for the module at each call, and not the call beside
+  /// it, so no line comes twice.
+  #[test]
+  fn a_context_question_by_a_module_name_finds_each_call_line_once() {
+    let fx = indexed(&[("lib/log_text.ex", LOG_TEXT_EX), ("lib/page.ex", PAGE_EX)]);
+    assert_eq!(
+      context_rows(&fx, "LogText"),
+      vec![
+        row(
+          HitKind::Def,
+          "lib/log_text.ex",
+          LOG_TEXT_EX,
+          "defmodule Laksa.LogText do",
+          "Laksa.LogText"
+        ),
+        row(
+          HitKind::Ref,
+          "lib/page.ex",
+          PAGE_EX,
+          "alias Laksa.LogText",
+          "Laksa.LogText"
+        ),
+        row(
+          HitKind::Ref,
+          "lib/page.ex",
+          PAGE_EX,
+          "LogText.render(text)",
+          "Laksa.LogText"
+        ),
+        row(
+          HitKind::Ref,
+          "lib/page.ex",
+          PAGE_EX,
+          "def whole(text), do: Laksa.LogText.render(text)",
+          "Laksa.LogText"
+        ),
+      ]
+    );
+  }
+}
