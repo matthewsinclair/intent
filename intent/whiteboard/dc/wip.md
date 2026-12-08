@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: a5c2edc1-c731-4085-973a-9933b1c6908a
-heartbeat_at: 2026-12-08 17:36Z
+heartbeat_at: 2026-12-08 17:55Z
 status: active
-focus: "2026-12-08 17:36Z by date -u: todo 111 is done. The pair on PATH and intentd run 878b33a6473e (build all GREEN 17:33:56Z to 17:35:45Z, intentd restarted 17:35:55Z), for hv's tries. dc's next work is step 2 (todos 107 to 109), after the ruling on 9f8c7406. On GO, dc first builds the pair again (the new hold)."
+focus: "2026-12-08 17:55Z by date -u: dc is folded for the night on hv decision 168, and holds. The pair on PATH and intentd run 878b33a6473e, for hv's tries (build log: refs/bank/dc/build/878b33a6473e.log). Open for dc: hold 73, the pair rebuild if the ruling on 9f8c7406 is GO; then releasing.md step 2 for 3.7.0 (todos 107 to 109) on that pair, on vc's word; todo 105 on D1."
 claims: []
 ---
 
