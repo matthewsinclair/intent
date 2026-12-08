@@ -6,5 +6,5 @@
     "AC-9aa3a24d.1"
   ],
   "status": "n-a",
-  "note": "cc sent the measure to vc on 2026-12-08, and vc put it to hv. hv ruled on it in decision 155, which records that each release binary grows 16,960 bytes (0.07%) and that 3 of the fleet's 68 .heex files have parse errors, all of them layouts. The record exists, so the row is n/a."
+  "note": "cc sent the measure to vc on 2026-12-08, and vc put it to hv. hv ruled on it in decision 155, which records that each release binary grows 16,960 bytes (0.07%) and that 3 of the fleet's 68 .heex files have parse errors, all of them layouts. The record exists, so the row is n/a. Then, with HEEx on, cc measured the store and recounted after hv decision 159's two fixes, on the same 611 git-tracked files: 129 .heex files, and 482 .ex and .exs files with a ~H sigil. With both fixes, 23 of them record parse-errors (6 .heex, 17 .ex), against 47 before the fixes. hv decision 159 keeps those files flagged, so that a Claude greps only them. The recount ran in the Desk's slot 01M9ASJ7Z6E0MK4C75G3GMFKV9, and the fixes landed on main at 980d8b2dd."
 }

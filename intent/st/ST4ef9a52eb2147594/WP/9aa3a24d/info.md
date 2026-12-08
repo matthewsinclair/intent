@@ -2,7 +2,7 @@
 wp_id: WP-9aa3
 title: The HEEx grammar, with Intent's own HEEx query
 scope: L
-status: WIP
+status: Done
 ---
 
 # WP-9aa3: The HEEx grammar, with Intent's own HEEx query

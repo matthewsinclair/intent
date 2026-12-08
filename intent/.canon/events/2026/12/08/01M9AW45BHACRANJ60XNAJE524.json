@@ -1,0 +1,16 @@
+{
+  "id": "01M9AW45BHACRANJ60XNAJE524",
+  "ts": "2026-12-08T13:05:12.561Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 140,
+    "text": "ST4ef9a52 WP 9aa3a24d, cc's last code bank in the thread, on hv decisions 155 and 159: landed by vc at 980d8b2dd, and the WP is done. Rows AT-9aa3a24d.2 to .7 cite their lines on main, and AT-9aa3a24d.1 carries the recount. Next: cc removes wt-cc-9aa3 and wt-cc-9aa3red by the fold checks, and the 9aa3a24d-wip bank ref. No commit to main from the START to the END of dc's build all (watch-out 39)."
+  }
+}
