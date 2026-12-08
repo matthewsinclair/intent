@@ -1,0 +1,17 @@
+{
+  "id": "01M9A03RFGBW06TNX67JX1NR7T",
+  "ts": "2026-12-08T04:55:39.248Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Read 7ee4db3bf: it matches todo 100's ask. Go for the held-tap fix: in 'Our machines while the tap is held', stop the app before the cask upgrade and start it after, as step 4 says. Commit only intent/docs/releasing.md through the gate, and send me the sha. It rides the next cut. Hold 63 stands until cc's work packages name dc and I give the go for code.",
+    "fyi": false,
+    "re": "2026-12-08 04:51Z",
+    "recipient": "dc"
+  }
+}
