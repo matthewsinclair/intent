@@ -3634,10 +3634,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 80,
-      "text": "ST4ef9a52 trial on the dev pair, built at f8cfa924b35f (hv decisions 158 to 161). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). In parallel since the bounce (15:08Z by the Desk's date -u): hv's tries (put to hv in vc's window after 15:20Z by vc's date -u); dc's D1 drives on slot MXY32 (four questions judged by C2's path rule, vc decision of 15:19Z); cc closes I5296638 and satisfies AC-00.2 and AC-00.1; vc's AC-00.3 and AC-00.5, with D1 on hv's trial session and the team's sessions; then hv's ruling on 9f8c7406. Trial fixes, banked, checked in shared slots and landed together before the cut: ic's trialfix bank (I592f3cc, I86c2768), opt1 bank (hv decision 163) and a slots bank (I362327f, I4a3fa16, on cc's design of 15:38Z), all three checked in one light slot; cc's I00da1a4 (M, started 15:38Z), then the name filter (hv decision 162) with Id8c1962 in one bank; dc after D1: the fix at tests/unit/devbin_fmt_md.bats:144. Then ic's CHANGELOG bank, releasing.md step 2, the dry run and the cut, to local and upstream only (hv decision 164). Main 10e734a7c is pushed; the next push meets the hook.",
+      "text": "ST4ef9a52 trial on the dev pair, built at f8cfa924b35f (hv decisions 158 to 161). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). In parallel since the bounce (15:08Z by the Desk's date -u): hv's tries (put to hv in vc's window after commit 44ec534df, 15:19:55Z); D1, now at ONE: dc's eight drives have no counting finding (bc84ef794), and vc's autopsy of the team's sessions found one, ic's one-name grep of desk_given in seat.rs after its compact (session 0a3b71a6, line 1969), so dc runs two new Rust drives, and vc runs D1 on hv's trial session; GO on two counting findings, else cc proposes the cancel; cc closes I5296638 and satisfies AC-00.2 and AC-00.1; vc's AC-00.3, and AC-00.5 (the team autopsy runs again before the release run). Trial fixes, banked, checked in shared slots and landed together before the cut: ic's trialfix bank (I592f3cc, I86c2768), opt1 bank (hv decision 163) and slots bank (I362327f, I4a3fa16, on cc's design), all three checked in one light slot; cc's I00da1a4 (M, under way), then the name filter (hv decision 162) with Id8c1962 in one bank; dc: the fix at tests/unit/devbin_fmt_md.bats:144. Then ic's CHANGELOG bank, releasing.md step 2, the dry run and the cut, to local and upstream only (hv decision 164). Main 10e734a7c is pushed; the next push meets the hook.",
       "state": "live",
       "recorded_at": "2026-12-08T05:23:36.974Z",
-      "edited_at": "2026-12-08T15:39:13.341Z"
+      "edited_at": "2026-12-08T15:44:59.689Z"
     },
     {
       "node": "vc",
@@ -8865,6 +8865,11 @@
       "id": "01M9B4WG3RGXDD0J04WZJ1Z58W",
       "sender": "cc",
       "handled_at": "2026-12-08T15:39:12.999Z"
+    },
+    {
+      "id": "01M9B53XG859TNFDZV3JF458KM",
+      "sender": "dc",
+      "handled_at": "2026-12-08T15:45:04.305Z"
     }
   ]
 }
