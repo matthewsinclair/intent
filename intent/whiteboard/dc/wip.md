@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: a5c2edc1-c731-4085-973a-9933b1c6908a
-heartbeat_at: 2026-12-08 15:42Z
+heartbeat_at: 2026-12-08 15:54Z
 status: active
-focus: "2026-12-08 15:42Z by date -u: dc sent vc the D1 report (no counting finding in eight valid drives). Next: todo 110, the bats quoting fix, in a private worktree and a check slot. Todo 105 waits on vc's field parts and hv's ruling on 9f8c7406. Todos 107 to 109 run once at the final HEAD."
+focus: "2026-12-08 15:54Z by date -u: dc handed vc the bank for todo 110 (refs/bank/dc/st4ef9a52/fmtmd-quote/v1, proved green in a light slot). Hold 70 removes its worktree after the landing. D1 stands at one counting finding until hv's trial session. Todo 105 waits on hv's ruling on 9f8c7406. Todos 107 to 109 run once at the final HEAD."
 claims: []
 ---
 
@@ -21,11 +21,10 @@ _(none)_
 - Pre-cut, releasing.md step 2, once at the final HEAD, after hv's trial and the ruling on 9f8c7406 (vc's order): re-drive docs/known-defects.md whole against the pair built at that HEAD, in a fresh scratch project under an isolated HOME. Retitle it for the release and bank the page. Bank with it the fix to step 2's pointer to earlier kits: git for-each-ref 'refs/bank/*/kd*/**' lists the nested ones (vc's yes). The kit is ready and self-tested: refs/bank/dc/kd/next-notes.md. Until then: no drive. (edited)
 - Pre-cut, releasing.md step 2, from ic's todo 91 on vc's word: the explorer's screenshots (gen_explorer_shots.sh) once at the final HEAD, after hv's trial and the ruling on 9f8c7406, because WP dce065c6 changed the TUI's info row and the trial may change it again. Judge each changed PNG with magick compare and commit only one that differs. In the slot it needs, with main still.
 - Pre-cut, releasing.md step 2, on vc's word: regenerate both reference halves at the final HEAD, after the page commit, against --baseline of the last tag. Read the diff and commit both halves together, as at 3.6.3 (d92b1f76d). With main still.
-- After the D1 report, on vc's word of 15:34Z (XS): tests/unit/devbin_fmt_md.bats:144, the skip_no_witness message is double-quoted and holds triple backticks, so bash runs `bash has no formatter, the one ` as a command substitution (cc's todo 117 report). Quote the message so that bash takes the backticks as text, bank it, and prove it by running that one bats file in dc's next check slot. vc lands it with the other trial fixes.
 
 ## Holds
 
-_(none)_
+- Remove dc's worktree ~/Devel/scratch/intent-dc/wt-dc-fmtmd by the fold's checks, after refs/attic/dc/wt-dc-fmtmd points at its HEAD (vc decision 98). Released when main carries the change of refs/bank/dc/st4ef9a52/fmtmd-quote/v1 (patch-id db4c1ed83cab): vc lands it with the trial fixes.
 
 ## Watch-outs
 

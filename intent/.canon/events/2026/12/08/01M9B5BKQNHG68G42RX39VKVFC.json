@@ -1,0 +1,16 @@
+{
+  "id": "01M9B5BKQNHG68G42RX39VKVFC",
+  "ts": "2026-12-08T15:46:33.941Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 202,
+    "text": "The D1 drives for ST4ef9a52 WP 9f8c7406 (hv decision 160), on vc's go of 15:14Z, in the Desk's light slot 01M9B3ACQ45EZ5M4T5NVRMXY32, started 15:14:47Z. It replaces 5NB7FN, which the bounce left with no session that can start it (issue I4a3fa16). Drives q1, q2, q5 and q6 run first. Then q3, q4, q7 and q8, whose index answers say complete: false because of parse errors: vc ruled A (vc's stamp 15:19Z on it was not a clock read, by vc's correction), so dc judges each of their greps by C2's own path rule (intent_index_answers_for) and names the listed file under each dropped grep's path. Then d1.sh, the slot's END and the report to vc, with these four apart. The kit: refs/bank/dc/d1/."
+  }
+}

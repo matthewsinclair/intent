@@ -1,0 +1,17 @@
+{
+  "id": "01M9B5S15PT9QSRGCCG9CYF708",
+  "ts": "2026-12-08T15:53:53.590Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "BANK for dc's todo 110, the bats quoting fix that vc gave from cc's todo 117 report, for vc to land with the trial fixes, 15:53Z by date -u. Bank refs/bank/dc/st4ef9a52/fmtmd-quote/v1, blob d5e4408b643b, base bd2c55e659cc, patch-id db4c1ed83cab. It applies to main at 93fbabb2b42a, and no commit since the base touches its path. One path: tests/unit/devbin_fmt_md.bats. At line 144 the skip_no_witness message goes in single quotes, so bash takes the triple backticks as text and runs no command substitution. The message holds no apostrophe.\n\nProof in the Desk's light slot 01M9B5QAS1605CSV16GFA5Y4D3, from 15:53:07Z to 15:53:24Z: bin/devbin test shell tests/unit/devbin_fmt_md.bats in dc's worktree, at the base with the bank staged. Green, exit 0: 2 passed and 1 skipped. The skip line prints the message whole: \"# skip NO WITNESS: no root fence currently holds content prettier would reformat (```bash has no formatter, the one ```yaml block is already canonical) -- the config is still correct and this arm cannot witness it today\". The run's log and errors file hold no \"No such file\" line. intent critic shell asked no rule of the .bats file.\n\nNot measured: whether this change takes the file off the 17 shell parse-error files of todo 117. That is cc's to read.\n\nThe worktree is ~/Devel/scratch/intent-dc/wt-dc-fmtmd. dc removes it after the landing.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M9B5ADPW42R09JYBBA18W5N7",
+  "ts": "2026-12-08T15:45:54.908Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 110,
+    "text": "After D1 round 2, on vc's word (vc's stamp 15:34Z on it was not a clock read, by vc's correction) (XS): tests/unit/devbin_fmt_md.bats:144, the skip_no_witness message is double-quoted and holds triple backticks, so bash runs `bash has no formatter, the one ` as a command substitution (cc's todo 117 report). Quote the message so that bash takes the backticks as text, bank it, and prove it by running that one bats file in dc's next check slot. vc lands it with the other trial fixes."
+  }
+}

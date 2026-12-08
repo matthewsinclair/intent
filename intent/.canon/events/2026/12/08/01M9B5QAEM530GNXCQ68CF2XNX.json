@@ -1,0 +1,17 @@
+{
+  "id": "01M9B5QAEM530GNXCQ68CF2XNX",
+  "ts": "2026-12-08T15:52:57.556Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc's D1 round 2 report for ST4ef9a52 WP 9f8c7406, 15:52Z by date -u. Slot WTBX ran from 15:45:58Z to 15:52:25Z, and the Desk has END.\n\nRESULT: neither new drive repeats a counting finding. q9 (ensure_asker) and q10 (sibling_marker) are valid by every check, and each asked the index before its first grep of source. D1 found nothing in them. The only D1 findings in the clone's sessions are round 1's two mix.exs greps, which drop. By the plan's ONE rule, the drives' part is CANCEL. hv's trial session is still to come.\n\nThe limit, as you put it to hv: these drives test session start. ic's finding came in the part after a compact. By your read, only /in-session's release-gate script ran there (step 4), and no tool call loaded the index tool (step 6) before the grep.\n\nInformation, outside the count, the same pattern as round 1:\n- Each drive's first index question had no lang, and each answer said complete: false with the same 23 files (4 Lua fixtures, and the 17 shell and 2 Swift parse-error files).\n- Each drive then grepped the whole tree for its own name: q9 git grep -n ensure_asker (transcript line 67), q10 git grep -n sibling_marker (line 119). C2's path rule is silent on both, because the whole tree holds listed files.\n- q9's /in-session mix.exs check ran after its first index search (line 105), so D1 does not flag it.\n\nThe data: drives.txt, autopsy.json and d1-out.txt are in the kit's out/ folder, and round 1's are in out-run1/, in dc's scratchpad.\n\nNext, todo 110. The fix is banked: refs/bank/dc/st4ef9a52/fmtmd-quote/v1, blob d5e4408b643b, base bd2c55e659cc, patch-id db4c1ed83cab. It changes one line in tests/unit/devbin_fmt_md.bats: the skip message goes in single quotes. dc asks the Desk for a light slot and runs that one bats file in the worktree.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

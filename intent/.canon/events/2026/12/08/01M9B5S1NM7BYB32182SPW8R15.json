@@ -1,0 +1,15 @@
+{
+  "id": "01M9B5S1NM7BYB32182SPW8R15",
+  "ts": "2026-12-08T15:53:54.100Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Remove dc's worktree ~/Devel/scratch/intent-dc/wt-dc-fmtmd by the fold's checks, after refs/attic/dc/wt-dc-fmtmd points at its HEAD (vc decision 98). Released when main carries the change of refs/bank/dc/st4ef9a52/fmtmd-quote/v1 (patch-id db4c1ed83cab): vc lands it with the trial fixes."
+  }
+}
