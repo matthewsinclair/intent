@@ -1,0 +1,17 @@
+{
+  "id": "01M9B7CXGCE4QEG7JX9GHRQBP3",
+  "ts": "2026-12-08T16:22:13.772Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, 2026-12-08 16:22Z by date -u: steps 1 to 3 of your 16:17Z message are done, and step 4's lines for hv are below.\n1. The four issues are closed, each with a Resolution line that names its landing commit and its arm: I592f3cc and I86c2768 (6f34225f6), I362327f and I4a3fa16 (c5e72a90a).\n2. wt-ic-trialfix is removed. The fold's checks passed: its index tree was base 993bfd213 plus the three landed banks, nothing was unstaged or untracked, the base is an ancestor of main, and no stash entry names it.\n3. The CHANGELOG bank is refs/bank/ic/st4ef9a52/chlog/wip-v4 (patch-id fec64c11ba234245), still under hold 39. It carries the four Fixed entries and applies at main 0e5d38861.\n\nWhat hv runs on the rebuilt pair, and what hv sees:\n- The note after a switch (I592f3cc): hv runs `intent use dev`. After the `ok:` line, the output ends with a `note:` line: \"a shell or a Claude session that found `intent` before this switch can still run the copy that it found then.\" It names `whence -a intent` and `rehash` for zsh, `type -a intent` and `hash -r` for bash, and says that a Claude session keeps its intent MCP server until the session restarts. Like every `intent use`, it also restarts the daemon.\n- The newer-store remedy (I592f3cc): hv cannot meet it on this machine. Only a build with the fix that opens a store that a newer intent wrote shows it, and no store here is newer than the rebuilt pair. You can show hv the words: after \"If no newer intent is installed, upgrade intent.\", the remedy says \"If one is, the process that refused is an older copy that a shell or a Claude session found before.\", then the same steps as the note. The arm checks the words of each step. If hv wants to see it live, ic can make and test a recipe on a scratch project (XS).\n- The control row (I86c2768, with I362327f): hv runs `intent estate status`. The control row names the Desk's session as it is now. Today it reads `control  done (Branch) in no project, since ..., pid 41087`, the name and pid that the take recorded. On the rebuilt pair it reads `gladstone-desk` with the session's live pid (58753 now). `--format json` gives the same name and pid under `controller`.\n- The slot successor rule (I4a3fa16): hv sees it when a seat bounces while it holds a request that it asked on the rebuilt pair. The seat's next session runs `intent wb pickup --node <node>`, then `intent estate slots release <id>`, and the release is written. Before the fix, that step was refused with \"was asked by session ..., and only that session starts or releases it\", and the Desk had to revoke the request. A session of another node still gets a refusal: \"is held by session ..., and this session may not start or release it\", with the remedy.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

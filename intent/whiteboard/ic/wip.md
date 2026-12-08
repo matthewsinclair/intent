@@ -3,18 +3,17 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 0a3b71a6-c3db-4a60-b760-9b92a14ba418
-heartbeat_at: 2026-12-08 16:12Z
+heartbeat_at: 2026-12-08 16:22Z
 status: active
-focus: "2026-12-08 16:12Z by date -u: ic's three banks passed in one slot (doings 174 and 175), and wait for vc to land them in the order trialfix, option 1, slots. The CHANGELOG bank is chlog wip-v3, under hold 39."
-claims: [ISSUE:I592f3ccaf56930b9, ISSUE:I86c276862b7e0e84, ISSUE:I362327f039b4f614, ISSUE:I4a3fa1648d7ff348]
+focus: "2026-12-08 16:22Z by date -u: vc landed ic's three banks (6f34225f6, 236d6589d, c5e72a90a). ic closed the four issues, removed wt-ic-trialfix and sent vc the lines for hv's tries. Hold 39: the CHANGELOG bank chlog wip-v4 lands after the other trial fixes."
+claims: []
 ---
 
 # Interface Claude (ic)
 
 ## DOING
 
-- 2026-12-08 15:15Z by date -u, on vc's go of 15:14Z, widened by vc at 15:17Z (vc's stamp, which vc says was not read off a clock): issues I592f3cc and I86c2768 (XS each), one bank with an arm for each part. I592f3cc part 1: the SchemaMismatch remedy for a newer store also names an older copy that a shell or a Claude session keeps (store.rs, cc's file). Part 2: intent use <tree> prints a note after a switch. Both give the same steps from one constant, intentsvcs::switch::OLDER_COPY, beside RESTING. I86c2768: the estate reader names a worn desk's holder by its session file as it is now, so the text row, the --json form, MCP and intentd's page agree. cc read the meaning at 15:29Z and agreed. The bank is refs/bank/ic/trialfix/wip-v4 (patch-id d86753382af16dc1). It passed in slot 01M9B6HGAFR7D5JS8NQY5KK8E7 with option 1 and the slots bank of doing 175: format, clippy and doc, then its three arms by name. ic sent vc the results and the apply order (trialfix, option 1, slots) at 16:11Z. It waits for vc to land it. Then the CHANGELOG bank gains an entry for each issue under Fixed (hold 39). (edited)
-- 2026-12-08 16:01Z by date -u, on vc's order after hv decision 163: issues I362327f and I4a3fa16 in one slots bank, on cc's design of 15:38Z, with an arm for each. I362327f: a dead session file no longer hides a live session, in the estate reader and in the slots door (estate::live_first). I4a3fa16: the next session of the node that asked, in the same project, can start or release a slot request once the holder's session is gone. The bank is refs/bank/ic/slots/wip-v4 (patch-id cc2df5706067978d). It also changes the slots row's help in surface/dispatch-table.json and one sentence of docs/working-with-agents.md. cc gave GO at 16:03Z with one change to the NotHolder remedy, which the bank carries. It passed in slot 01M9B6HGAFR7D5JS8NQY5KK8E7: format (after bin/devbin fmt rust), clippy and doc, then its two arms by name. ic sent vc the results and the apply order at 16:11Z. It waits for vc to land it, after trialfix and option 1. Then ic removes /Users/matts/Devel/scratch/intent-ic/wt-ic-trialfix. (edited)
+_(none)_
 
 ## TODO
 
@@ -22,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- The CHANGELOG bank (releasing.md step 2), held until hv rules on WP 9f8c7406 (the PreToolUse line) of ST4ef9a52 after D1 in the trial on the dev pair (hv decision 160). If dc builds 9f8c7406, the hold also waits for it to land, and the draft gains its entry. The bank is refs/bank/ic/st4ef9a52/chlog/wip-v3 (patch-id 643b23222342): the CHANGELOG draft, design.md 6.4, 6.6 and 6.7 in the landed words with its canon record, and the cite of issue I5296638 in the Changed entry on complete. It applies at main be2983814, and main has not changed its files since 551951c8a. vc read and accepted wip-v2 at 15:20Z on 2026-12-08 (vc's stamp, which vc says was not read off a clock). On vc's order after hv decision 163, wip-v3 drops the sentence on the explorer's info row and fixes design.md 6.4. The draft is in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog. Before it lands: check it at main's tip again, and add the Fixed entries for I592f3cc, I86c2768, I362327f and I4a3fa16 when their banks land (doings 174 and 175). The first two are drafted in ic's scratchpad as chlog-fixed-entries.md. No run. (edited)
+- The CHANGELOG bank (releasing.md step 2) lands once, after the rest of the trial fixes, so that it names every one (vc's order of 16:17Z): cc's I00da1a4 and name filter (hv decision 162), and dc's Id8c1962. It also waits for hv's ruling on WP 9f8c7406 (the PreToolUse line) of ST4ef9a52 after D1 (hv decision 160). If dc builds 9f8c7406, the hold waits for it to land, and the draft gains its entry. The bank is refs/bank/ic/st4ef9a52/chlog/wip-v4 (patch-id fec64c11ba234245): the CHANGELOG draft with the Fixed entries for I592f3cc, I86c2768, I362327f and I4a3fa16, design.md 6.4, 6.6 and 6.7 in the landed words with its canon record, and the cite of issue I5296638 in the Changed entry on complete. It applies at main 0e5d38861. The draft is in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog. Before it lands: add the Fixed entry of each other trial fix as it lands, and check the bank at main's tip again. No run. (edited)
 
 ## Watch-outs
 
