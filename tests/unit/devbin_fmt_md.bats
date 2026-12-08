@@ -141,5 +141,5 @@ fenced_root_md() {
     return 1
   fi
   [ -n "$demonstrable" ] ||
-    skip_no_witness "no root fence currently holds content prettier would reformat (```bash has no formatter, the one ```yaml block is already canonical) -- the config is still correct and this arm cannot witness it today"
+    skip_no_witness 'no root fence currently holds content prettier would reformat (```bash has no formatter, the one ```yaml block is already canonical) -- the config is still correct and this arm cannot witness it today'
 }
