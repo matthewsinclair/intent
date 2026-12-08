@@ -20,6 +20,7 @@
 
 use intentsvcs::project::Config;
 use intentsvcs::rootfiles::{self, Fault};
+use intentsvcs::search::{UNINDEXED_NAMED, rule, rules_missing_from};
 use intentsvcs::sync::ROOT_FILES;
 use intentsvcs::views::RenderContext;
 use testkit::repo_root;
@@ -612,5 +613,61 @@ fn declared_commands_render_between_devbin_and_none() {
   assert!(
     page.contains(none_line) && !page.contains(declared_line),
     "a project declaring nothing lost the none line:\n{page}"
+  );
+}
+
+/// The "Finding code" section of one template: the lines after its heading, up
+/// to the next heading of the same level.
+fn finding_code(template: &str) -> &str {
+  let heading = "## Finding code\n";
+  let start = template
+    .find(heading)
+    .map(|at| at + heading.len())
+    .expect("the template has a Finding code section");
+  let rest = &template[start..];
+  rest.find("\n## ").map_or(rest, |end| &rest[..end])
+}
+
+// ST4ef9a52 AT-f0ff58b9.1: the Finding code rule in each template carries the words of its one
+// home, `intentsvcs::search::rule`, so a template that drops a rule or words it differently fails.
+#[test]
+fn each_template_carries_the_finding_code_rule_from_its_one_home() {
+  let home = repo_root();
+  let section_of = |name: &str| {
+    let path = rootfiles::template_path(&home, name);
+    let template = std::fs::read_to_string(&path)
+      .unwrap_or_else(|err| panic!("{} is unreadable: {err}", path.display()));
+    finding_code(&template).to_string()
+  };
+
+  // AGENTS.md holds the rule for any agent, so it carries each rule that names no face. CAPPED
+  // names the MCP answer's `paths_total`, so the CLI text says the cap in its own words, with the
+  // number that the cap is.
+  let agents = section_of("AGENTS.md");
+  let missing = rules_missing_from(
+    &agents,
+    &[rule::REACH, rule::GREP, rule::UNBUILT, rule::LANGUAGE],
+  );
+  assert!(
+    missing.is_empty(),
+    "_AGENTS.md's Finding code section does not carry {missing:?}:\n{agents}"
+  );
+  let cap = format!("up to {UNINDEXED_NAMED} files");
+  assert!(
+    agents.contains(&cap),
+    "_AGENTS.md's Finding code section does not say `{cap}`:\n{agents}"
+  );
+
+  // CLAUDE.md points to AGENTS.md for the rule, and keeps Claude's part: the MCP tool, how it is
+  // loaded, and the two rules that a caller of the tool acts on.
+  let claude = section_of("CLAUDE.md");
+  let missing = rules_missing_from(&claude, &[rule::REACH, rule::GREP]);
+  assert!(
+    missing.is_empty(),
+    "_CLAUDE.md's Finding code section does not carry {missing:?}:\n{claude}"
+  );
+  assert!(
+    claude.contains("\"Finding code\" section of AGENTS.md"),
+    "_CLAUDE.md's Finding code section does not point to AGENTS.md:\n{claude}"
   );
 }

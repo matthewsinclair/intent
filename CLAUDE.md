@@ -10,7 +10,7 @@ Run `/in-session` immediately after session start and after every `/compact` or 
 
 ## Finding code
 
-To find where a symbol is defined or where a name is used, ask Intent's index before grep: load `mcp__intent__intent_search` through ToolSearch, then call it with `kind` set to `def` and the name as `query`, or with `context` set to the name. Fall back to grep only when its answer says the index is not complete for the paths involved. The index knows a file's language only by its extension, so a script without one has no symbols whatever it is written in, and it names symbols only in the languages the project declares and this build can parse (`intent index status` shows each declared language's grammar); a def, outline or context answer that could reach such files says it is not complete and names the language under `unindexed`.
+The "Finding code" section of AGENTS.md is the rule. In Claude Code, use the MCP tool `mcp__intent__intent_search` in place of the CLI. Claude Code loads it at session start, because the server marks it to load. Where it is deferred, `/in-session` loads it through ToolSearch. Where the project has no `intent` server, use the CLI. Call the tool with `kind` set to `def` and the name as `query`, with `context` set to the name, or with `outline` set to a path. Set `lang` to the language of the code: `lang` and `path` narrow what the answer must cover, and `complete` is judged for that reach alone. When the answer says `complete: false`, grep the files that it lists, and trust the index for every other file. It lists them under `index.unindexed[].paths`, under `index.stale`, and under `index.skipped` where the reason is `too-large` or `unreadable`.
 
 ## Persistent memory
 

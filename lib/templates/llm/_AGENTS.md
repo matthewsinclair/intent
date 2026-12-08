@@ -88,6 +88,20 @@ intent st list      # list steel threads
 - Markdown: no manual line wrapping; verblock frontmatter (`IN-PR-STYLE-005`) on hand-authored persistent docs such as `intent/wip.md` (generated views such as a thread's `info.md` carry none).
 - Where the project keeps one, `usage-rules.md` carries the terse "DO / NEVER" contract.
 
+## Finding code
+
+Search source code with Intent's index first, and fall back to grep only where its answer is not complete. Ask the index with these commands:
+
+- `intent search --kind def --lang <lang> <name>` finds where a name is defined.
+- `intent search --context <name> --lang <lang>` finds a definition and the places that call it.
+- `intent search --outline <path>` lists the symbols in a file, with their lines.
+
+Set `--lang` to the language of the code: `--lang` and `--path` narrow what the answer must cover, and `complete` is judged for that reach alone. When the answer is not complete, grep the files that it lists, and trust the index for every other file. Its notes and warnings list them. In `--json` they are under `index.unindexed[].paths`, under `index.stale`, and under `index.skipped` where the reason is `too-large` or `unreadable`. A note on a language names up to 20 files and counts all of them, and `intent index status` lists them all.
+
+The index names symbols only in the languages that the project declares and this build can parse, and `intent index status` shows each declared language's grammar. The index finds a file's language by its extension, and for a file whose extension names none, by a `#!` line or a `# shellcheck shell=` line on its first line. An index that has not read the whole tree answers not complete. When a note says that the index has not read this tree: grep, and tell the person that `intent index rebuild` reads it.
+
+Grep is also the tool for a regular expression, for each literal occurrence of a text, and for text that is not source code.
+
 ## Steel Thread + Work Package Process
 
 Work is organised into **steel threads**, each containing **work packages** (`WP`). Threads live in the project store. A thread's directory, `intent/st/<ID>/` with `info.md` as the entry point, is on disk while the thread is realised (`intent st hydrate` / `intent st dehydrate`).
@@ -171,7 +185,7 @@ In the Intent source repository (https://github.com/matthewsinclair/intent), not
 
 In this project:
 
-- `intent/llm/MODULES.md`: OPTIONAL module registry (Highlander enforcement). To check for prior art, ask the index first: `intent search --kind def <name>` answers whether a thing with that name already exists anywhere in the tree, and the answer carries the index's own freshness. When it says the index is not complete for the paths that matter, fall back to grep. Where the project keeps a registry, `intent modules find <name>` searches that as well. `intent init` does not create a registry, so for most projects the index is the whole answer.
+- `intent/llm/MODULES.md`: OPTIONAL module registry (Highlander enforcement). To check for prior art, search with Intent's index first, as the "Finding code" section of AGENTS.md says. Where the project keeps a registry, `intent modules find <name>` searches that as well. `intent init` does not create a registry, so for most projects the index is the whole answer.
 - `intent/llm/DECISION_TREE.md`: OPTIONAL code-placement flow chart. `intent init` does not create one; where a project has one, it was chosen for that project and describes that project's own stack.
 - `intent/llm/RULES.md`, `intent/llm/ARCHITECTURE.md`: this project's own rules and architecture, seeded empty by `intent init` for the project to author.
 - `intent/`: steel threads (`st/`), project docs (`docs/`), work tracking (`wip.md`, `restart.md`); `intent/.config/`: configuration.
