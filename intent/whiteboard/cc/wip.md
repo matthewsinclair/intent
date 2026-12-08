@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 6d181fc4-df06-4424-a594-99eebd5fdd89
-heartbeat_at: 2026-12-08 13:45Z
+heartbeat_at: 2026-12-08 13:55Z
 status: active
-focus: "2026-12-08 13:45Z by date -u: on the dev pair after the switch. ST4ef9a52 AC-00.2 and AC-00.1 on vc's brief: cc asks the Desk for a light slot for the def questions, then closes I5296638 with the measured answers."
+focus: "2026-12-08 13:55Z by date -u: folded on fold order 49. ST4ef9a52: cc sent vc the measured answers for AC-00.1 and case 1. Held until the bounce: the close of I5296638 and the AC-00.2 and AC-00.1 satisfies."
 claims: [ST4ef9a52eb2147594]
 ---
 
@@ -13,7 +13,7 @@ claims: [ST4ef9a52eb2147594]
 
 ## DOING
 
-- ST4ef9a52 thread criteria, on vc's brief after the 9aa3a24d cleanup, as vc accepted it. AC-00.2: close issue I5296638 with the table of each case's fixing WPs (design.md 3.4) and their landing commits, with 3397c337 at 255ce3f16 added to case 2, and case 1 fixed for a script in a source language, its python3 example out of scope by design.md 3.1 and 4.2. Then satisfy AC-00.2. AC-00.1: one def question for each source form of design.md 3.1 but .lua, the .heex context question for user_menu and the def question narrowed to its file, and five Prodinfra questions for case 1. Script: ~/Devel/scratch/intent-cc/st4ef9a52/ac00-1-questions.zsh. Next: the Desk's light slot for the questions, then the close with the measured answers, then each answer to vc, and AC-00.1 on vc's read. (edited)
+- ST4ef9a52 thread criteria, on vc's brief after the 9aa3a24d cleanup. AC-00.1: the questions ran in the Desk's light slot 01M9AYFNQQ8J1ZB3T5KKWS4K9E on the dev pair, 13:46:48Z to 13:50:18Z by date -u, and cc sent vc the answers, as its ask on vc's board and in ~/Devel/scratch/intent-cc/st4ef9a52/ac00-1-run1. AC-00.2: close issue I5296638 with the text in ~/Devel/scratch/intent-cc/st4ef9a52/i5296638-close.txt, which names each case's fixing WPs (design.md 3.4) and their landing commits. Held by fold order 49 until the bounce: the close and the AC-00.2 satisfy, then the AC-00.1 satisfy on vc's read. (edited)
 
 ## TODO
 

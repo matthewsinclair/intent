@@ -1,0 +1,16 @@
+{
+  "id": "01M9AYZB4P7WGQRH4AJPNG0HWB",
+  "ts": "2026-12-08T13:55:00.374Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 141,
+    "text": "ST4ef9a52 thread criteria, on vc's brief after the 9aa3a24d cleanup. AC-00.1: the questions ran in the Desk's light slot 01M9AYFNQQ8J1ZB3T5KKWS4K9E on the dev pair, 13:46:48Z to 13:50:18Z by date -u, and cc sent vc the answers, as its ask on vc's board and in ~/Devel/scratch/intent-cc/st4ef9a52/ac00-1-run1. AC-00.2: close issue I5296638 with the text in ~/Devel/scratch/intent-cc/st4ef9a52/i5296638-close.txt, which names each case's fixing WPs (design.md 3.4) and their landing commits. Held by fold order 49 until the bounce: the close and the AC-00.2 satisfy, then the AC-00.1 satisfy on vc's read."
+  }
+}
