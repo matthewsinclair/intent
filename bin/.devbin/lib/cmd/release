@@ -4601,9 +4601,12 @@ cut_tail() {
 # and what it MAY have written: a write cut off at its bound, and a --clobber
 # that failed, which deletes before it uploads. ATTACH_WROTE says whether it
 # wrote anything. EVERY CALL TO GITHUB IS BOUNDED, at
-# RELEASE_CALL_SECONDS (attach_call) or the ask floor (release_wait): from step
-# 9 on the release is public, and a call that hangs would hold it with nothing
-# reporting it.
+# RELEASE_CALL_SECONDS (attach_call) or the ask floor (release_wait), and a
+# call that moves an asset's bytes, a download or an upload, at assets.wait,
+# never below RELEASE_CALL_SECONDS (attach_move): from step 9 on the release
+# is public, and a call that hangs would hold it with nothing reporting it.
+# A transfer takes longer than a listing: a run's 31 MB of artifacts took 108s
+# to download, near RELEASE_CALL_SECONDS' 120s.
 # ---------------------------------------------------------------------------
 ATTACH_STAGE=""
 ATTACH_DETAIL=""
@@ -4611,6 +4614,8 @@ ATTACH_OUTWARD=""
 ATTACH_WROTE=no
 ATTACH_CALL=""
 ATTACH_CUT_OFF=no
+ATTACH_WAIT_SECONDS=""
+ATTACH_MOVE_SECONDS="$RELEASE_CALL_SECONDS"
 ASSET_LIST=""
 HELD_SHA=""
 
@@ -4627,24 +4632,50 @@ attach_fail() {
   attach_row "$1" FAILED "$2"
 }
 
-# attach_call <what> <cmd>... -- one gh call, bounded, its output kept in this
-# run's scratch (attach.out); on failure ATTACH_CALL says why, naming <what>,
-# and a call cut off at its bound says its effect is unknown and sets
-# ATTACH_CUT_OFF, so a write cut off is named as one that may have happened.
-attach_call() {
-  local what="$1" rc=0
-  shift
+# attach_bounded <seconds> <what> <cmd>... -- one gh call, bounded at
+# <seconds>, its output kept in this run's scratch (attach.out); on failure
+# ATTACH_CALL says why, naming <what>, and a call cut off at its bound says its
+# effect is unknown and sets ATTACH_CUT_OFF, so a write cut off is named as one
+# that may have happened. attach_call and attach_move choose the bound.
+attach_bounded() {
+  local secs="$1" what="$2" rc=0
+  shift 2
   ATTACH_CUT_OFF=no
-  release_run_bounded "$RELEASE_CALL_SECONDS" "$SCRATCH/attach.out" "$SCRATCH/attach.err" "$@" || rc=$?
+  release_run_bounded "$secs" "$SCRATCH/attach.out" "$SCRATCH/attach.err" "$@" || rc=$?
   case "$rc" in
     0) return 0 ;;
     124)
       ATTACH_CUT_OFF=yes
-      ATTACH_CALL="$what did not finish within ${RELEASE_CALL_SECONDS}s and was stopped -- whether it took effect is unknown"
+      ATTACH_CALL="$what did not finish within ${secs}s and was stopped -- whether it took effect is unknown"
       ;;
     *) ATTACH_CALL="$what failed (exit $rc): $(one_line "$(cat "$SCRATCH/attach.err")")" ;;
   esac
   return 1
+}
+
+# attach_call <what> <cmd>... -- a gh call that moves no asset's bytes, a
+# listing, bounded at RELEASE_CALL_SECONDS.
+attach_call() { attach_bounded "$RELEASE_CALL_SECONDS" "$@"; }
+
+# attach_move <what> <cmd>... -- a gh call that moves an asset's bytes, a
+# download or an upload, bounded at ATTACH_MOVE_SECONDS (attach_bounds).
+attach_move() { attach_bounded "$ATTACH_MOVE_SECONDS" "$@"; }
+
+# attach_bounds <stage> <wait> -- <wait>, assets.wait, in seconds: into
+# ATTACH_WAIT_SECONDS, the run stage's one wait, and into ATTACH_MOVE_SECONDS,
+# the bound of each call that moves an asset's bytes, never below
+# RELEASE_CALL_SECONDS, so a short assets.wait never cuts a download or an
+# upload off sooner than any other call. A <wait> that is not a duration is
+# <stage>'s FAILED row and 1.
+attach_bounds() {
+  local secs
+  if ! secs="$(release_seconds "$2" 2>&1)"; then
+    attach_fail "$1" "$(one_line "$secs")"
+    return 1
+  fi
+  ATTACH_WAIT_SECONDS="$secs"
+  ATTACH_MOVE_SECONDS="$secs"
+  if [ "$secs" -lt "$RELEASE_CALL_SECONDS" ]; then ATTACH_MOVE_SECONDS="$RELEASE_CALL_SECONDS"; fi
 }
 
 # attach_listing <repo> <tag> -- the release object's assets
@@ -4679,7 +4710,7 @@ attach_held() {
     ATTACH_CALL="no directory to download $3 into"
     return 1
   }
-  attach_call "gh release download $3" release_gh "$1" release download "$2" --pattern "$3" --dir "$4" || return 1
+  attach_move "gh release download $3" release_gh "$1" release download "$2" --pattern "$3" --dir "$4" || return 1
   if [ ! -f "$4/$3" ]; then
     ATTACH_CALL="gh release download $3 wrote no file named $3"
     return 1
@@ -4778,7 +4809,7 @@ attach_take() {
 # cut would. 0 when every stage holds, 1 when one FAILED.
 attach_assets() {
   local tag="$1" commit="$2" repo="$3" wf="$4" wait_for="$5" from="${6:-}" cand="${7:-}"
-  local answer state rest id secs dl f rel name sha why i j digest sums_state n arts expired a source files_of
+  local answer state rest id dl f rel name sha why i j digest sums_state n arts expired a source files_of
   local -a files=() names=() shas=() dirs=() order=() todo=() uploaded=() already=()
   local conflicts="" others="" pairs="" upl_pairs="" upl_sha=""
   ATTACH_STAGE="" ATTACH_DETAIL="" ATTACH_OUTWARD="" ATTACH_WROTE=no
@@ -4819,6 +4850,8 @@ attach_assets() {
     fi
 
     # --- files ------------------------------------------------------------------
+    # Their uploads are bounded at assets.wait, as a run's are.
+    attach_bounds files "$wait_for" || return 1
     if ! find_list files "$from" ! -type d -print0; then
       attach_fail files "the files under $from could not be listed (above)"
       return 1
@@ -4848,11 +4881,8 @@ attach_assets() {
     # THE RUN ON THE CANDIDATE (ST0011 WP07): where one is in effect, the
     # commit CI tested is on the candidate's branch, and the run there is read
     # beside one at the tag.
-    if ! secs="$(release_seconds "$wait_for" 2>&1)"; then
-      attach_fail run "$(one_line "$secs")"
-      return 1
-    fi
-    answer="$(release_wait "$secs" "pending UNREADABLE" UNREADABLE release_read_assets_run "$repo" "$wf" "$tag" "$commit" "$cand")"
+    attach_bounds run "$wait_for" || return 1
+    answer="$(release_wait "$ATTACH_WAIT_SECONDS" "pending UNREADABLE" UNREADABLE release_read_assets_run "$repo" "$wf" "$tag" "$commit" "$cand")"
     state="${answer%%$'\t'*}"
     rest="${answer#*$'\t'}"
     case "$state" in
@@ -4899,7 +4929,7 @@ attach_assets() {
       attach_fail download "run $id, the earliest successful run, has expired artifacts ($expired), and the attach ships that run's files alone -- a rerun of it (gh run rerun $id) is the one way that might give them back, and whether it does is not measured"
       return 1
     fi
-    if ! attach_call "gh run download $id" release_gh "$repo" run download "$id" --dir "$dl"; then
+    if ! attach_move "gh run download $id" release_gh "$repo" run download "$id" --dir "$dl"; then
       attach_fail download "$ATTACH_CALL"
       return 1
     fi
@@ -4963,7 +4993,7 @@ attach_assets() {
     return 1
   fi
   for i in "${todo[@]}"; do
-    if ! attach_call "gh release upload ${names[$i]}" attach_upload "$repo" "$tag" "${dirs[$i]}" "${names[$i]}"; then
+    if ! attach_move "gh release upload ${names[$i]}" attach_upload "$repo" "$tag" "${dirs[$i]}" "${names[$i]}"; then
       [ "$ATTACH_CUT_OFF" = no ] || attach_outward "may have uploaded ${names[$i]}, whose upload was cut off at its bound"
       attach_fail upload "$ATTACH_CALL${uploaded[*]:+; uploaded before it: ${uploaded[*]}}"
       return 1
@@ -5020,7 +5050,7 @@ attach_assets() {
     fi
     if cmp -s "$SCRATCH/assets/current/SHA256SUMS" "$SCRATCH/assets/sums/SHA256SUMS"; then
       sums_state=already
-    elif ! attach_call "gh release upload SHA256SUMS --clobber" attach_upload "$repo" "$tag" "$SCRATCH/assets/sums" SHA256SUMS --clobber; then
+    elif ! attach_move "gh release upload SHA256SUMS --clobber" attach_upload "$repo" "$tag" "$SCRATCH/assets/sums" SHA256SUMS --clobber; then
       # THE ONE ASSET THE ATTACH REPLACES: its own, and only on other text.
       # --clobber deletes the old one before it uploads the new, so a failure
       # here may already have deleted it.
@@ -5028,7 +5058,7 @@ attach_assets() {
       attach_fail sums "$ATTACH_CALL -- gh's --clobber deletes the old SHA256SUMS before it uploads the new one, so the object may now carry none; a re-run writes it"
       return 1
     fi
-  elif ! attach_call "gh release upload SHA256SUMS" attach_upload "$repo" "$tag" "$SCRATCH/assets/sums" SHA256SUMS; then
+  elif ! attach_move "gh release upload SHA256SUMS" attach_upload "$repo" "$tag" "$SCRATCH/assets/sums" SHA256SUMS; then
     [ "$ATTACH_CUT_OFF" = no ] || attach_outward "may have written SHA256SUMS, whose upload was cut off at its bound"
     attach_fail sums "$ATTACH_CALL"
     return 1

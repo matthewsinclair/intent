@@ -1602,6 +1602,145 @@ purge_only_run_logs() {
 }
 
 # ============================================================================
+# TEST PURGE
+# ============================================================================
+
+# run_log_gate <name> -- the gate in a run file's name, <GATE> in
+# <stamp>.<GATE>.out or <stamp>.<GATE>.errors, printed, rc 0; nothing, rc 1,
+# for any other name. <stamp> is open_run_log's: the minute, YYYYMMDD-HHMM, and
+# each rung that its collision ladder adds, a dash and digits. THE ONE READING
+# of a run file's name: `test purge` removes no file with another name. Pure.
+run_log_gate() {
+  [[ "$1" =~ ^[0-9]{8}-[0-9]{4}(-[0-9]+)*\.(.+)\.(out|errors)$ ]] || return 1
+  printf '%s\n' "${BASH_REMATCH[2]}"
+}
+
+# purge_cutoff <spec> <now> -- the epoch second that `test purge --prior-to
+# <spec>` names, read at the epoch second <now>: a day, YYYY-MM-DD, is 00:00
+# UTC that day (epoch_of_utc_day), and <n>d is n whole days before <now>, n of
+# at most five digits. rc 1, having printed nothing, for any other text. Pure.
+purge_cutoff() {
+  if [[ "$1" =~ ^([0-9]{1,5})d$ ]]; then
+    printf '%s\n' "$(($2 - 10#${BASH_REMATCH[1]} * 86400))"
+  else
+    epoch_of_utc_day "$1"
+  fi
+}
+
+# purge_plan <dir> <cutoff> <head> -- what `test purge` removes from the run
+# directory <dir>, a physical path: one path under <dir> a line, each run file
+# and then each LATEST_* pointer. It reads the directory and the runs' logs,
+# and removes nothing. <cutoff> is an epoch second, or empty for none; <head>
+# is the whole sha of the commit the tree stands on, or empty for none.
+#
+# A GATE KEEPS A PREFIX OF ITS RUNS, newest first by mtime (newest_run_stems),
+# back to the oldest of its anchors: its newest run, each run that a LATEST
+# pointer names, and the run that seal_verdict decides for <head>. Every older
+# run goes. A PREFIX, AND NOT THE ANCHORS ALONE, because seal_verdict reads a
+# commit's newest run: keep an older green of a commit and remove a newer red
+# of the same commit, and the commit reads green. Over a prefix, each commit
+# reads as it did, or reads none and runs again. <cutoff> ends the prefix at
+# the first run whose .out was last written before it, so the rest is still a
+# prefix. A run in flight, with its .progress file beside its .out, stays
+# wherever it falls, and reads pending at worst.
+#
+# A RUN FILE IS A REGULAR FILE IN <dir> ITSELF whose name run_log_gate reads,
+# so a link is never one, and no directory is entered. An .errors with no .out
+# is a run file of no run, and goes unless a run in flight has that stem. A
+# LATEST_* link goes when its target goes or is gone already, since a dangling
+# .errors reads green to [ -s ]. The link itself goes, never a file through it.
+purge_plan() {
+  local dir="$1" cutoff="$2" head="$3" f t tdir gate
+  local -A _pp_gates=() _pp_planned=()
+  local -a _pp_order=() _pp_gone=()
+  for f in "$dir"/*; do
+    [ -L "$f" ] && continue
+    [ -f "$f" ] || continue
+    gate="$(run_log_gate "${f##*/}")" || continue
+    _pp_gates["$gate"]=1
+  done
+  [ "${#_pp_gates[@]}" -eq 0 ] || mapfile -t _pp_order < <(printf '%s\n' "${!_pp_gates[@]}" | LC_ALL=C sort)
+  for gate in ${_pp_order[@]+"${_pp_order[@]}"}; do
+    mapfile -t _pp_gone < <(_purge_plan_gate "$dir" "$gate" "$cutoff" "$head")
+    for f in ${_pp_gone[@]+"${_pp_gone[@]}"}; do
+      [ -n "$f" ] || continue
+      _pp_planned["${f##*/}"]=1
+      printf '%s\n' "$f"
+    done
+  done
+  # The pointers, after every run file: each LATEST_* link that names nothing,
+  # or names a file in <dir> that the plan removes.
+  for f in "$dir"/LATEST_*; do
+    [ -L "$f" ] || continue
+    case "${f##*/}" in *.out | *.errors) ;; *) continue ;; esac
+    if [ ! -e "$f" ]; then
+      printf '%s\n' "$f"
+      continue
+    fi
+    t="$(readlink "$f")" || continue
+    case "$t" in /*) ;; *) t="$dir/$t" ;; esac
+    [ -n "${_pp_planned[${t##*/}]:-}" ] || continue
+    physical_dir "${t%/*}" tdir || continue
+    [ "$tdir" != "$dir" ] || printf '%s\n' "$f"
+  done
+  return 0
+}
+
+# _purge_plan_gate <dir> <gate> <cutoff> <head> -- purge_plan's run files for
+# one gate, one path a line.
+_purge_plan_gate() {
+  local dir="$1" gate="$2" cutoff="$3" head="$4" latest verdict decided="" stem f t i last=-1
+  local -a _ppg_stems=()
+  local -A _ppg_kept=()
+  mapfile -t _ppg_stems < <(newest_run_stems "$dir" "$gate")
+  latest="$(latest_pointer_keepset "$dir" "$gate")"
+  if [ -n "$head" ]; then
+    verdict="$(seal_verdict "$dir" "$gate" "$head" "")"
+    case "${verdict%%$'\t'*}" in
+      green | failed | pending)
+        decided="${verdict#*$'\t'}"
+        decided="${decided##*/}"
+        decided="${decided%.errors}"
+        ;;
+    esac
+  fi
+  for i in "${!_ppg_stems[@]}"; do
+    stem="${_ppg_stems[i]}"
+    if [ "$i" -eq 0 ] || in_keepset "$stem.out" "$latest" || [ "${stem##*/}" = "$decided" ]; then
+      last="$i"
+    fi
+  done
+  # A run as new as the oldest anchor stays with it: seal_verdict reads two
+  # runs of one commit with one mtime as no verdict, and keeping one of the
+  # two would give it one.
+  while [ "$last" -ge 0 ] && [ $((last + 1)) -lt "${#_ppg_stems[@]}" ] &&
+    ! [ "${_ppg_stems[last]}.out" -nt "${_ppg_stems[last + 1]}.out" ]; do
+    last=$((last + 1))
+  done
+  for i in "${!_ppg_stems[@]}"; do
+    [ "$i" -le "$last" ] || break
+    stem="${_ppg_stems[i]}"
+    # The prefix ends at the first run written before <cutoff>. A run whose
+    # time cannot be read stays: the plan removes what it read.
+    if [ -n "$cutoff" ] && t="$(mtime_epoch "$stem.out")" && [ "$t" -lt "$cutoff" ]; then
+      break
+    fi
+    _ppg_kept["$stem"]=1
+  done
+  for f in "$dir"/*."$gate".out "$dir"/*."$gate".errors; do
+    [ -L "$f" ] && continue
+    [ -f "$f" ] || continue
+    [ "$(run_log_gate "${f##*/}")" = "$gate" ] || continue
+    stem="${f%.*}"
+    [ -z "${_ppg_kept[$stem]:-}" ] || continue
+    # THE ONE TEST OF A RUN IN FLIGHT: its .progress file (run_gate), kept
+    # wherever the run falls, for its .out and its .errors alike.
+    [ ! -e "$(gate_progress_file "$stem.out")" ] || continue
+    printf '%s\n' "$f"
+  done | LC_ALL=C sort
+}
+
+# ============================================================================
 # VERDICT
 # ============================================================================
 

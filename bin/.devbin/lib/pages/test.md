@@ -67,6 +67,18 @@ A line is the verdict of one gate, and devbin's exit is the verdict of the whole
 
 `bin/devbin test all` runs every active option not marked `in_all: false`, those named in config first and then the rest in the order above, and does not stop at the first failure. It ends with a count of the options that ran, were inactive here and were skipped, then `FAILED:` naming each failed option and its seal, or `all test options passed`. The summary is a convenience; the seals are the record. It exits non-zero if any option failed, and refuses a verdict if no option ran.
 
+## purge
+
+    bin/devbin test purge [--prior-to <date>] [--dry-run]
+
+`purge` removes old runs from `tmp/test`. One run is a `<stamp>.<SUFFIX>.out` and its `.errors`, and one gate is every run with one `<SUFFIX>`. For each gate, newest first by the time each log was last written, `purge` keeps the newest run, each run that a `LATEST_<SUFFIX>` file names, and the run that gives the gate's verdict on the commit the tree stands on, and every run newer than these. It removes each older run. So the verdict that a gate's runs give on a commit is the same after a purge, or the gate has no run of that commit and runs again: a purge never keeps a green of a commit and removes a later failed run of the same commit. A run still in flight, whose `.progress` file is beside its log, stays.
+
+`--prior-to <date>` also removes each kept run whose log was last written before `<date>`, with each `LATEST_<SUFFIX>` file that names it. `<date>` is a day, `YYYY-MM-DD`, read as 00:00 UTC, or `<n>d`, n whole days before now: `--prior-to 7d` keeps no run that is more than a week old. Any other form is refused with the usage, and exits 1.
+
+`--dry-run` prints each file that `purge` would remove, and removes nothing.
+
+`purge` removes only run files, and each `LATEST_<SUFFIX>` file whose run is gone. It never removes another file, never enters a directory under `tmp/test`, and never follows a link: it refuses a `tmp/test` that is a link or is reached through one. It is not an option of `test`, so `test all` never runs it. In a project that declares a `test` option named `purge`, or that runs `test` through a handler or a `run:` of its own, the project's own runs in its place.
+
 ## Adding, replacing and dropping options
 
 In `bin/.devbin/config.yaml`:

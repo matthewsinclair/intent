@@ -1,0 +1,150 @@
+#!/usr/bin/env bash
+#
+# `test purge` -- remove old runs from the project's tmp/test.
+#
+# A SUB-HANDLER OF devbin'S OWN `test`, AND NO OPTION OF IT. `test all` runs
+# the options of `test`, so it never runs this. A project that declares a test
+# option named purge, or a `test` of its own, has the dispatcher run its own
+# for the word, as for every word a project declares.
+#
+# What a gate keeps is purge_plan's (lib/runlog). This reads the arguments,
+# finds the directory, then prints what the plan names, or removes it.
+#
+set -euo pipefail
+
+: "${DEVBIN_LIB:?run me through the devbin dispatcher}"
+# shellcheck source=lib/helpers
+. "$DEVBIN_LIB/helpers"
+# shellcheck source=lib/runlog
+. "$DEVBIN_LIB/runlog"
+
+usage() {
+  cat <<USAGE
+usage: ${DEVBIN_INVOKE:-bin/devbin} test purge [--prior-to <date>] [--dry-run]
+
+Remove old runs from tmp/test. Each gate keeps its newest run, each run that a
+LATEST_<SUFFIX> file names, and the run that gives its verdict on the commit
+the tree stands on, with every run newer than these.
+
+  --prior-to <date>  also remove each of those runs whose log was last written
+                     before <date>: YYYY-MM-DD, read as 00:00 UTC, or <n>d,
+                     n whole days before now
+  --dry-run          print what would be removed, and remove nothing
+USAGE
+}
+
+# refuse <reason> -- a usage error: the reason and the usage on stderr, exit 1.
+refuse() {
+  warn "test purge: $1"
+  usage >&2
+  exit 1
+}
+
+# --help first, over every argument, so that no other word can refuse first.
+for a in "$@"; do
+  case "$a" in
+    -h | --help)
+      usage
+      exit 0
+      ;;
+  esac
+done
+
+prior="" given=0 dry=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --dry-run) dry=1 ;;
+    --prior-to | --prior-to=*)
+      [ "$given" = 0 ] || refuse "--prior-to is given twice"
+      given=1
+      if [ "$1" = --prior-to ]; then
+        [ $# -ge 2 ] || refuse "--prior-to needs a date: YYYY-MM-DD or <n>d"
+        prior="$2"
+        shift
+      else
+        prior="${1#--prior-to=}"
+      fi
+      ;;
+    *) refuse "'$1' is not an argument of test purge" ;;
+  esac
+  shift
+done
+
+cutoff=""
+if [ "$given" = 1 ]; then
+  cutoff="$(purge_cutoff "$prior" "$(date +%s)")" ||
+    refuse "--prior-to takes a day, YYYY-MM-DD, read as 00:00 UTC, or <n>d, n whole days before now, and '$prior' is neither"
+fi
+
+root="" phys=""
+[ -n "${PROJECT_ROOT:-}" ] || die "test purge: no project root -- run me through bin/devbin"
+physical_dir "$PROJECT_ROOT" root || die "test purge: cannot enter the project root, $PROJECT_ROOT"
+rel="$(gate_out_dir test)"
+dir="$root/$rel"
+if [ ! -e "$dir" ] && [ ! -L "$dir" ]; then
+  printf 'test purge: there is no %s, so there is nothing to remove\n' "$rel"
+  exit 0
+fi
+[ -d "$dir" ] || die "test purge: $rel is not a directory; nothing was removed"
+# THE PROJECT'S OWN tmp/test, AND ONLY IT. The root is physical, so tmp/test
+# resolves to itself unless tmp or tmp/test is a link, which leads elsewhere,
+# maybe out of the tree: it is refused, and never followed.
+if ! physical_dir "$dir" phys || [ "$phys" != "$dir" ]; then
+  die "test purge: $rel is a link, or is reached through one, so it may not be this project's own; nothing was removed"
+fi
+! dir_unreadable "$dir" || die "test purge: $rel cannot be read; nothing was removed"
+
+head="$(git_head_sha "$root" full)"
+[ "$head" != unknown ] || head=""
+
+# The runs there before, for the count of those kept.
+before=0
+for f in "$dir"/*.out; do
+  [ -L "$f" ] && continue
+  [ -f "$f" ] || continue
+  run_log_gate "${f##*/}" >/dev/null || continue
+  before=$((before + 1))
+done
+
+plan="$(purge_plan "$dir" "$cutoff" "$head")" ||
+  die "test purge: the plan of what to remove failed (above); nothing was removed"
+
+n_files=0 n_runs=0 n_pointers=0 n_failed=0
+while IFS= read -r p; do
+  [ -n "$p" ] || continue
+  name="${p##*/}"
+  if [ "$dry" = 1 ]; then
+    printf 'would remove %s\n' "$rel/$name"
+  else
+    # The plan names the run files first, so a pointer comes after its run
+    # has gone. A pointer goes only if it still names nothing: a run that
+    # ended since the plan was read can have pointed it at itself.
+    case "$name" in
+      LATEST_*) if [ ! -L "$p" ] || [ -e "$p" ]; then continue; fi ;;
+    esac
+    if rm -f -- "$p" && [ ! -e "$p" ] && [ ! -L "$p" ]; then
+      printf 'removed %s\n' "$rel/$name"
+    else
+      warn "test purge: could not remove $rel/$name"
+      n_failed=$((n_failed + 1))
+      continue
+    fi
+  fi
+  case "$name" in
+    LATEST_*) n_pointers=$((n_pointers + 1)) ;;
+    *.out)
+      n_files=$((n_files + 1))
+      n_runs=$((n_runs + 1))
+      ;;
+    *) n_files=$((n_files + 1)) ;;
+  esac
+done <<<"$plan"
+
+if [ "$dry" = 1 ]; then
+  printf 'test purge --dry-run: would remove %s file(s) of %s run(s) and %s pointer(s) from %s, and keep %s run(s); nothing was removed\n' \
+    "$n_files" "$n_runs" "$n_pointers" "$rel" "$((before - n_runs))"
+else
+  printf 'test purge: removed %s file(s) of %s run(s) and %s pointer(s) from %s, and kept %s run(s)\n' \
+    "$n_files" "$n_runs" "$n_pointers" "$rel" "$((before - n_runs))"
+fi
+[ "$n_failed" -eq 0 ] || die "test purge: $n_failed file(s) could not be removed (above)"

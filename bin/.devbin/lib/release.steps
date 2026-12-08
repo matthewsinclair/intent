@@ -2677,7 +2677,9 @@ release_run_bounded() {
 # the environment FOR THE ARMS, which drive a hang in seconds rather than
 # minutes; it is not a project setting. A value that is not a whole number is
 # named on stderr and the default is used, never the value read as something
-# else.
+# else. A call that moves an asset's bytes is bounded at the project's
+# assets.wait instead, never below the call bound (lib/cmd/release's
+# attach_bounds).
 release_bound() {
   local name="$1" value="$2"
   if [[ ! "$value" =~ ^[0-9]+$ ]]; then

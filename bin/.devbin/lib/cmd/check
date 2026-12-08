@@ -379,6 +379,38 @@ _check_format_swift() {
   swift-format lint --strict "${files[@]}"
 }
 
+# _toolchain_shellcheck_pin -- warns when the shellcheck on PATH is not the
+# version that .github/install-shellcheck.sh pins for CI (issue Ia1c22e3).
+#
+# CI installs the pinned shellcheck, and `check lint` runs the one first on
+# PATH, which a package manager can move at any upgrade. When the two differ,
+# the local gate and CI's gate run different analysers, and a finding that
+# only one of them makes shows first at a release's gates. This names both
+# versions, so the skew is seen before then.
+#
+# It warns and goes on: it never changes the gate's verdict. The pin is read
+# from the install script, its one home, and no copy of it is kept here. A
+# project with no such script prints nothing, and so does a PATH that has the
+# pinned version. A pin or a version that cannot be read is said, not skipped.
+_toolchain_shellcheck_pin() {
+  local rel=".github/install-shellcheck.sh" want got
+  [ -f "$PROJECT_ROOT/$rel" ] || return 0
+  want="$(awk -F'"' '/^SHELLCHECK_VERSION=/ && !w { w = $2 } END { print w }' "$PROJECT_ROOT/$rel")" || want=""
+  want="${want#v}"
+  if [ -z "$want" ]; then
+    warn "shellcheck: could not read SHELLCHECK_VERSION=\"v<version>\" from $rel -- the shellcheck on PATH is not compared with CI's pin"
+    return 0
+  fi
+  if ! command -v shellcheck >/dev/null 2>&1; then
+    got="none"
+  elif ! got="$(shellcheck --version | awk '/^version:/ && !v { v = $2 } END { print v }')" || [ -z "$got" ]; then
+    got="unknown (shellcheck --version gave no version line)"
+  fi
+  [ "$got" != "$want" ] || return 0
+  warn "shellcheck: $rel pins $want for CI, and the shellcheck on PATH is $got -- a lint here and CI's lint run different analysers"
+  return 0
+}
+
 # builtin_check_toolchain -- the pinned toolchain must match what is running.
 #
 # Ported from projects that had substantially the same function. CI resolves its
@@ -392,6 +424,9 @@ builtin_check_toolchain() {
   [ $# -eq 0 ] ||
     die "check toolchain takes no arguments (got: $*)
        It compares .tool-versions against the running toolchain, whole-project."
+  # First, and before the .tool-versions return below: the shellcheck pin is
+  # a pin of its own, and a project can have it with no .tool-versions.
+  _toolchain_shellcheck_pin
   # A MISSING .tool-versions IS THE SAME DETERMINATE FACT AS A PRESENT ONE THAT
   # PINS NOTHING, AND THIS FUNCTION ALREADY REPORT-AND-PASSES ON THE SECOND.
   # Further down, a file with no elixir/erlang pin warns "nothing to

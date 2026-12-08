@@ -1424,7 +1424,7 @@ cmd_doctor() {
     # A real test-sign: an identity can be listed and still not sign (expired,
     # revoked, its private key gone), and a release is too late to learn it.
     local tmp
-    tmp="$(mktemp -d)"
+    tmp="$(mktemp -d "${TMPDIR:-/tmp}/devbin-macos-testsign.XXXXXX")"
     if cp /bin/echo "$tmp/probe" 2>/dev/null &&
       devid_sign "$tmp/probe" >/dev/null 2>&1 &&
       codesign --verify --strict "$tmp/probe" >/dev/null 2>&1; then
@@ -1557,7 +1557,7 @@ cmd_app_notarize() {
   arm_drops " -- nothing submitted"
   step "checking the bundle is the signed one"
   app_signature_readback "$dist"
-  staging="$(mktemp -d)"
+  staging="$(mktemp -d "${TMPDIR:-/tmp}/devbin-macos-notarize.XXXXXX")"
   zip="$staging/submission.zip"
   # ditto, never zip(1): it keeps the signature and the extended attributes
   # notarisation reads.
@@ -1618,7 +1618,7 @@ cmd_publish() {
   refuse_blockers "macos: $APP_NAME cannot ship with release $APP_TAG -- nothing uploaded" "$(app_ship_blockers "$dist" "$APP_RELEASE_COMMIT" tagged)"
   launcher="$ROOT/bin/devbin"
   [ -x "$launcher" ] || die "macos: no launcher at $launcher -- publish attaches through this project's release command"
-  if ! staging="$(mktemp -d)" || [ -z "$staging" ] || ! path_place "$staging" staging getcwd; then
+  if ! staging="$(mktemp -d "${TMPDIR:-/tmp}/devbin-macos-publish.XXXXXX")" || [ -z "$staging" ] || ! path_place "$staging" staging getcwd; then
     die "macos: could not make a staging dir -- nothing uploaded"
   fi
   _PUBLISH_STAGING="$staging"
@@ -1710,7 +1710,7 @@ cmd_bin_notarize() {
     bin_check "$label" no
   done <<<"$(bin_labels)"
   project="$(cfg_get project.name)"
-  staging="$(mktemp -d)" || die "macos: could not make a dir to build the submission in -- nothing submitted"
+  staging="$(mktemp -d "${TMPDIR:-/tmp}/devbin-macos-bin-notarize.XXXXXX")" || die "macos: could not make a dir to build the submission in -- nothing submitted"
   payload="$staging/${project:-binaries}-notary"
   mkdir "$payload" || {
     rm -rf "$staging"
@@ -1822,7 +1822,7 @@ cmd_bin_publish() {
   done <<<"$(bin_labels)"
   launcher="$ROOT/bin/devbin"
   [ -x "$launcher" ] || die "macos: no launcher at $launcher -- bin-publish attaches through this project's release command"
-  staging="$(mktemp -d)" || die "macos: could not make a staging dir -- nothing uploaded"
+  staging="$(mktemp -d "${TMPDIR:-/tmp}/devbin-macos-bin-publish.XXXXXX")" || die "macos: could not make a staging dir -- nothing uploaded"
   # Removed on every way out, a refusal's included: no app path's drops run
   # here, so this command's EXIT is its own.
   _BIN_STAGING="$staging"
@@ -1893,7 +1893,7 @@ cmd_leg() {
     die "macos: $(config_shown) declares no macos.app, and no macos.binaries under release.object local -- the macOS stage has nothing to sign"
   if [ "$app" = yes ]; then "$launcher" macos app-sign || exit; fi
   if [ "$bins" = yes ]; then "$launcher" macos bin-sign || exit; fi
-  out="$(mktemp -d)" || die "macos: could not make a dir for the notarisations' output -- nothing submitted"
+  out="$(mktemp -d "${TMPDIR:-/tmp}/devbin-macos-leg.XXXXXX")" || die "macos: could not make a dir for the notarisations' output -- nothing submitted"
   if [ "$app" = yes ]; then
     "$launcher" macos app-notarize >"$out/app" 2>&1 &
     app_pid=$!

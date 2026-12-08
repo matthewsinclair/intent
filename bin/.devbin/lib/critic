@@ -58,7 +58,7 @@ critic_require_armed() {
   lang="$1"
   shift
   require_tool jq "brew install jq, or apt-get install jq"
-  census_err="$(mktemp)" || die "critic: could not make a file for the runner's stderr"
+  census_err="$(mktemp "${TMPDIR:-/tmp}/devbin-critic-census.XXXXXX")" || die "critic: could not make a file for the runner's stderr"
   census="$(intent critic "$lang" "$@" --format json 2>"$census_err")" || census_rc=$?
   armed="$(printf '%s' "$census" | jq -r 'if type == "object" then (.armed // empty) else empty end' 2>/dev/null || true)"
   said="$(grep -m1 . "$census_err" || true)"
