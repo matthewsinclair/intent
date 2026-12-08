@@ -1768,6 +1768,49 @@ fn a_desk_whose_controllers_session_is_gone_reads_orphaned_and_shows_on_no_board
   assert!(!pickup.contains("wears the desk"), "{pickup}");
 }
 
+/// Issue I86c2768: **a live holder that restarted is named by its session as
+/// it is now.** The Desk took control under one name and pid, then restarted
+/// with the same session id, a new pid and its own name, and `control take`
+/// said that it already held control. The control row and the json still gave
+/// the take's name and its dead pid, and two seats read the row as orphaned.
+#[test]
+fn a_live_holder_that_restarted_is_named_as_its_session_is_now() {
+  let host = Host::new();
+  let then = dead_pid();
+  host.session(then, "s-desk", "done (Branch)", &host.project, "idle");
+  ok_out(&slot(&host, "s-desk", &["control", "take"]));
+
+  // The restart: the same session, a new pid and its own name.
+  std::fs::remove_file(host.claude.join("sessions").join(format!("{then}.json")))
+    .expect("remove the session file of the take");
+  let me = std::process::id();
+  host.session(me, "s-desk", "gladstone-desk", &host.project, "idle");
+
+  let status = host.status_json();
+  assert!(status["controller_orphaned"].is_null(), "{status}");
+  assert_eq!(status["controller"]["name"], "gladstone-desk", "{status}");
+  assert_eq!(status["controller"]["pid"], me, "{status}");
+  let text = ok_out(
+    &host
+      .cmd()
+      .args(["estate", "status"])
+      .output()
+      .expect("estate status"),
+  );
+  let row = text
+    .lines()
+    .find(|l| l.starts_with("control"))
+    .unwrap_or_else(|| panic!("no control row: {text}"));
+  assert!(
+    row["control".len()..]
+      .trim_start()
+      .starts_with("gladstone-desk in "),
+    "{row}"
+  );
+  assert!(row.ends_with(&format!(", pid {me}")), "{row}");
+  assert!(!text.contains("done (Branch)"), "{text}");
+}
+
 /// One MCP tool call on the host's project, its answer's text parsed as JSON.
 fn mcp_tool(host: &Host, tool: &str, arguments: serde_json::Value) -> serde_json::Value {
   let call = serde_json::json!({

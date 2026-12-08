@@ -6474,6 +6474,7 @@ fn use_verb(m: &ArgMatches) -> Result<(), Failure> {
     )));
   }
   println!("ok: {}", restarted.version);
+  println!("note: {} {}", switch::AFTER_SWITCH, switch::OLDER_COPY);
   Ok(())
 }
 

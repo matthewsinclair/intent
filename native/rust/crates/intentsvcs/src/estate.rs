@@ -285,6 +285,9 @@ pub struct EstateStatus {
   pub version: String,
   pub taken_at: String,
   pub census: census::Census,
+  /// Null, or the controller. While the desk is worn and the reader finds its
+  /// session file, `name` and `pid` are that session's as it is now, not the
+  /// take's (issue I86c2768).
   pub controller: Value,
   /// Null, or the path and reason of a `controller.json` that will not parse
   /// (ST0086 WP-04 Part B).
@@ -601,6 +604,16 @@ pub fn join(gathered: Gathered, now: OffsetDateTime) -> EstateStatus {
         .is_some_and(|s| alive(s, starts)),
     )
   });
+  // **THE HOLDER IS NAMED BY ITS SESSION AS IT IS NOW** (issue I86c2768): the
+  // session file that made the desk worn gives `controller` its name and pid,
+  // so every face names the session that `control take` knows by its id.
+  let holder = match &desk {
+    crate::seat::Desk::Worn(record) => sessions
+      .iter()
+      .find(|s| s.session_id == record.session_id)
+      .map(|s| (s.name.clone(), s.pid)),
+    crate::seat::Desk::Free | crate::seat::Desk::Orphaned(_) => None,
+  };
   let running_idle = slots::running_idle_value(&slots, |by| {
     sessions
       .iter()
@@ -677,7 +690,10 @@ pub fn join(gathered: Gathered, now: OffsetDateTime) -> EstateStatus {
     version: crate::VERSION.to_string(),
     taken_at: iso(now).unwrap_or_default(),
     census,
-    controller: slots::controller_value(&slots),
+    controller: slots::controller_value(
+      &slots,
+      holder.as_ref().map(|(name, pid)| (name.as_str(), *pid)),
+    ),
     controller_unreadable: slots::controller_unreadable_value(&slots),
     controller_orphaned: crate::seat::orphaned_value(&desk),
     running_idle,

@@ -120,6 +120,22 @@ pub struct Report {
 /// of 2026-10-25, decision 80): brew is the resting state.
 pub const RESTING: &str = "brew is the resting state; `intent use brew` puts it back";
 
+/// The line `intent use <tree>` adds after a switch, before [`OLDER_COPY`]
+/// (issue I592f3cc). The switch moves the links, and a process that found
+/// intent before it keeps what it found: a shell keeps the path that it
+/// hashed, and a Claude session keeps its MCP server. So a try in such a shell
+/// or session can give the old tree's answer, with no error.
+pub const AFTER_SWITCH: &str = "a shell or a Claude session that found `intent` before this switch \
+  can still run the copy that it found then.";
+
+/// How to find and drop an older copy that a shell or a Claude session keeps
+/// (issue I592f3cc). The one home for the words that the switch's note and a
+/// newer store's refusal both give.
+pub const OLDER_COPY: &str = "In a shell, `whence -a intent` (zsh) or `type -a intent` (bash) \
+  lists each copy, and `rehash` (zsh) or `hash -r` (bash) makes the shell look up the path again. \
+  A Claude session keeps its intent MCP server, and the copy that the server runs, until the \
+  session restarts";
+
 impl Report {
   /// [`RESTING`] while the set serves dev or opt, and nothing otherwise.
   pub fn resting_note(&self) -> Option<&'static str> {

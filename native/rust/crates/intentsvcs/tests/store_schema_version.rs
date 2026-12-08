@@ -223,6 +223,38 @@ fn the_mismatch_remedy_points_at_the_end_that_can_actually_move() {
   );
 }
 
+/// Issue I592f3cc: **a newer store's remedy also names an older copy that a
+/// shell or a Claude session runs.** After `intent use dev`, a zsh that ran
+/// brew's intent before the switch still ran it by its hashed path, and brew
+/// refused the store that the dev build had moved on. The remedy said only
+/// "upgrade intent", and the newer intent was already installed. So the remedy
+/// names the command that lists each copy and the command that makes the shell
+/// look up the path again, for zsh and for bash. A Claude session's intent MCP
+/// server is the other holder of an older copy, and only a restart of the
+/// session drops it, so the remedy says that too.
+#[test]
+fn a_newer_stores_remedy_names_an_older_copy_that_the_shell_runs() {
+  let remedy = StoreError::SchemaMismatch {
+    store: "/tmp/a/intent.db".to_string(),
+    found: SCHEMA_VERSION + 1,
+    expected: SCHEMA_VERSION,
+  }
+  .remedy();
+
+  for step in [
+    "upgrade intent",
+    "the process that refused",
+    "`whence -a intent` (zsh)",
+    "`type -a intent` (bash)",
+    "`rehash` (zsh)",
+    "`hash -r` (bash)",
+    "intent MCP server",
+    "until the session restarts",
+  ] {
+    assert!(remedy.contains(step), "the remedy names {step}: {remedy}");
+  }
+}
+
 /// **The stamp cannot be left behind.**
 ///
 /// A hash of the DDL, pinned here beside the version it describes. Change the

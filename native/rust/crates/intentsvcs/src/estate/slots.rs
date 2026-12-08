@@ -2004,12 +2004,20 @@ fn stamp(at: Option<OffsetDateTime>) -> Value {
 }
 
 /// The reader's `controller`: null when no session holds control.
-pub fn controller_value(slots: &Slots) -> Value {
+///
+/// **A LIVE HOLDER IS NAMED AS IT IS NOW** (issue I86c2768). `holder` is the
+/// name and pid of the holder's session file, given when the reader finds the
+/// desk worn and finds that file. They replace the name and pid that the record
+/// stored at the take: a session that restarts keeps its id and gets a new pid
+/// and name, and `control take` knows it by its id. With no `holder`, the
+/// record's name and pid stand, as for an orphaned desk.
+pub fn controller_value(slots: &Slots, holder: Option<(&str, u32)>) -> Value {
   slots.live_controller().map_or(Value::Null, |c| {
+    let (name, pid) = holder.unwrap_or((c.record.name.as_str(), c.record.pid));
     json!({
       "session_id": c.record.session_id,
-      "name": c.record.name,
-      "pid": c.record.pid,
+      "name": name,
+      "pid": pid,
       "node": c.record.node,
       "taken_at": stamp(c.at),
       "predecessor": c.record.predecessor,
@@ -2829,13 +2837,13 @@ mod tests {
     }
 
     control_release(&h.dirs, &fresh).expect("release");
-    assert_eq!(controller_value(&read_strict(&h.dirs)), Value::Null);
+    assert_eq!(controller_value(&read_strict(&h.dirs), None), Value::Null);
     assert!(matches!(
       control_take(&h.dirs, &h.claude, &peer, None),
       Err(SlotError::NeedsHv { .. })
     ));
     control_take(&h.dirs, &h.claude, &peer, Some("hv: dc takes the desk")).expect("hv's words");
-    let ctl = controller_value(&read_strict(&h.dirs));
+    let ctl = controller_value(&read_strict(&h.dirs), None);
     assert_eq!(ctl["name"], "intent-dc");
     assert_eq!(ctl["hv"], "hv: dc takes the desk");
     assert_eq!(ctl["predecessor"]["name"], "molt-vc");
@@ -2856,7 +2864,7 @@ mod tests {
     let fresh = who("fresh", "intent-dc", std::process::id());
     session_file(&h, fresh.pid, "fresh", "intent-dc");
     control_take(&h.dirs, &h.claude, &fresh, None).expect("same name over a gone controller");
-    let ctl = controller_value(&read_strict(&h.dirs));
+    let ctl = controller_value(&read_strict(&h.dirs), None);
     assert_eq!(ctl["predecessor"]["session_id"], "old");
     assert_eq!(ctl["hv"], words);
 
@@ -2919,7 +2927,7 @@ mod tests {
     release(&h.dirs, &me, &running, None, false).expect("end the run");
     revoke(&h.dirs, &ctl, &granted, "the desk is closing").expect("revoke the grant");
     control_release(&h.dirs, &ctl).expect("an idle desk releases");
-    assert_eq!(controller_value(&read_strict(&h.dirs)), Value::Null);
+    assert_eq!(controller_value(&read_strict(&h.dirs), None), Value::Null);
   }
 
   /// A hand-back keeps its place: `--place-of` re-asks from a request granted

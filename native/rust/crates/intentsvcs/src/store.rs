@@ -2656,14 +2656,25 @@ impl crate::remedy::Remedy for StoreError {
       // `intent --version` names the commit the running binary was built from,
       // which is the question, and it now has exactly one home. Inlining the
       // commit here would be a second.
+      //
+      // **IT NAMES BOTH CAUSES OF AN OLDER BUILD** (issue I592f3cc). A newer
+      // intent can be installed and first on PATH while the process that
+      // refused is an older copy: a shell ran it by the path that it hashed
+      // before, or a Claude session's MCP server started with it. "Upgrade
+      // intent" alone then sends the operator to upgrade what is already
+      // there. The steps are `switch::OLDER_COPY`, which the switch's note
+      // gives too.
       Self::SchemaMismatch {
         store,
         found,
         expected,
       } if found > expected => format!(
-        "{store} was written by a NEWER intent than the one you are running -- upgrade intent \
-         rather than migrating the store down; it holds version {found} and this build speaks \
-         {expected}. `intent --version` names the build you are on"
+        "{store} was written by a NEWER intent than the one you are running: it holds version \
+         {found}, and this build speaks {expected}. `intent --version` names the build you are \
+         on. A store does not migrate down. If no newer intent is installed, upgrade intent. If \
+         one is, the process that refused is an older copy that a shell or a Claude session \
+         found before. {}",
+        crate::switch::OLDER_COPY
       ),
       // **IT NAMES THE CONDITION, NOT A COMMAND, because there is no command
       // that turns an in-memory store into a file.** A remedy proposing one
