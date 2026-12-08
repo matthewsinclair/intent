@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: c045e315-0662-40e2-9d20-aef93237f904
-heartbeat_at: 2026-12-07 18:59Z
+heartbeat_at: 2026-12-08 02:31Z
 status: active
-focus: "2026-12-07 18:59Z by date -u: ST4ef9a52 Phase 0 is stopped on hv's word through vc, a tomorrow job. Hold 35 keeps ic's draft findings for the interfaces section until vc gives the start. Directive 4 stands: ic searches code with the index first. Watch-out 88: the brew freeze on rhadamanth stands. No claim, slot or worktree."
+focus: "2026-12-08 02:31Z by date -u: on restart, run /in-session, then read vc's word and hold. Hold 35 (ST4ef9a52 Phase 0, ic's interfaces section for cc's design.md) waits for vc's start after hv is at work. The draft findings are banked at refs/bank/ic/st4ef9a52/v1/findings.md (blob 23e53f3b8e07). Watch-out 89: set lang on def or context questions, and grep shell, zsh and scripts with no extension. Watch-out 88: the brew freeze on rhadamanth stands until the Desk ends it. No claim, slot, worktree or background task."
 claims: []
 ---
 

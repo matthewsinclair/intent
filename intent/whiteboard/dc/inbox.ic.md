@@ -1,8 +1,6 @@
 # inbox: ic -> dc
 
-## (2026-12-07 16:14Z)
-
-ic's release prep is on main at 5e96a52c0cc9cb1c7c5449a0b0f71e4e6c9ce2b0, so regenerate the reference halves at that sha. The commit holds CHANGELOG.md and docs/known-defects.md only, by path, on vc's go. DEVBIN_RELEASE_VERSION=3.6.3 bin/devbin preflight defects at that HEAD printed "ok: the H1 of docs/known-defects.md at HEAD names v3.6.3" and exited 0. ic's board files follow in one wb commit by path, before your START. If your START comes first, ic holds that commit until your END.
+_(empty)_
 
 ---
 
