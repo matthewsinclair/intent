@@ -278,6 +278,16 @@ pub struct Entry {
   /// an agent tier gates safety on, and an absent value defaulting to `read`
   /// would present an unclassified command as safe to call unattended.
   pub read_or_mutate: String,
+  /// Whether an MCP client loads this row's tool at session start, before
+  /// any tool search (ST4ef9a52, WP 71b6eda4). The tool list marks the tool
+  /// with `_meta: {"anthropic/alwaysLoad": true}`.
+  ///
+  /// An absent field means false, so `default` is correct here. Each tool
+  /// that loads at session start adds to the context of every session.
+  /// `gen_dispatch_table.sh` refuses the field on a row that is not exposed
+  /// on MCP, that is not `read`, or that has a verb slot.
+  #[serde(default)]
+  pub mcp_always_load: bool,
   /// `reversible` / `idempotent` / `one-way` -- **can this surface put the
   /// estate back?** Declared on MUTATIONS only; `None` on a `read`, where the
   /// question is vacuous.
@@ -1978,6 +1988,7 @@ mod tests {
       aliases: vec![],
       exposed_on_mcp: false,
       read_or_mutate: "read".to_string(),
+      mcp_always_load: false,
       recoverability: None,
       facade: None,
       flags_of: None,
@@ -2036,6 +2047,7 @@ mod tests {
       aliases: vec![],
       exposed_on_mcp: false,
       read_or_mutate: "read".to_string(),
+      mcp_always_load: false,
       recoverability: None,
       facade: None,
       flags_of: None,

@@ -266,12 +266,20 @@ fn initialize_result(params: &Value, instructions: &str) -> Value {
 }
 
 /// One tool as the wire advertises it.
+///
+/// A tool whose row sets `mcp_always_load` also carries `_meta` with
+/// `anthropic/alwaysLoad`, so that Claude Code loads it at session start
+/// (ST4ef9a52, WP 71b6eda4). No other entry carries `_meta`.
 fn tool_frame(tool: &Tool) -> Value {
-  json!({
+  let mut frame = json!({
     "name": tool.name,
     "description": tool.description,
     "inputSchema": tool.input_schema,
-  })
+  });
+  if tool.always_load {
+    frame["_meta"] = json!({ "anthropic/alwaysLoad": true });
+  }
+  frame
 }
 
 /// `tools/call`: find the tool, run the closure, wrap the answer.
@@ -511,6 +519,35 @@ mod tests {
       assert!(t["inputSchema"]["properties"].is_object());
       assert!(!t["description"].as_str().unwrap_or("").is_empty());
     }
+  }
+
+  /// The rows come from the table, and the marks come from the wire. The
+  /// generator refuses the field on a row with a verb slot, so each marked
+  /// row publishes one tool, named from its path.
+  #[test]
+  fn tools_list_marks_to_load_at_session_start_the_rows_the_table_marks_and_no_other() {
+    let table = crate::dispatch::table();
+    let marked: std::collections::BTreeSet<String> = crate::dispatch::shipped_entries(&table)
+      .into_iter()
+      .filter(|entry| entry.mcp_always_load)
+      .map(|entry| crate::mcp::tool_name(&entry.path))
+      .collect();
+    assert!(
+      !marked.is_empty(),
+      "no row of the table sets mcp_always_load, so this test checks nothing"
+    );
+    let out = drive(
+      &[r#"{"jsonrpc":"2.0","id":8,"method":"tools/list"}"#],
+      &mut never,
+    );
+    let carried: std::collections::BTreeSet<String> = out[0]["result"]["tools"]
+      .as_array()
+      .expect("tools array")
+      .iter()
+      .filter(|t| t["_meta"]["anthropic/alwaysLoad"] == Value::Bool(true))
+      .map(|t| t["name"].as_str().expect("a tool has a name").to_string())
+      .collect();
+    assert_eq!(carried, marked);
   }
 
   #[test]

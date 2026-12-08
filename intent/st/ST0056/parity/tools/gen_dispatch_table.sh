@@ -520,6 +520,29 @@ MCP_ON_DEAD="$(jq -r '
 [ -z "$MCP_ON_DEAD" ] || die "rows are exposed on MCP but do not ship -- an agent would be offered a tool for a command that does not exist. Retire the exposure with the command, or the row is not really retired. Offending paths:
 $(printf '%s' "$MCP_ON_DEAD" | sed 's/^/  /')"
 
+# `mcp_always_load` makes an MCP client load the row's tool at session start,
+# before any tool search (ST4ef9a52, WP 71b6eda4). The tool is then in the
+# context of every session, and an agent can call it with no step first. So
+# the field is only for a tool that the surface publishes and that only reads.
+# A row with a verb slot publishes one tool for each verb, and each verb has
+# its own class, so one mark on the row cannot say which tool loads. An absent
+# field means false, so the one value to write is `true`.
+MCP_LOAD_REFUSED="$(jq -r '
+  [.families[].entries[], .new_surface[]]
+  | map(select(has("mcp_always_load"))
+        | ((.args // []) | any(.type == "subcommand" and (((.values // []) | length) > 0))) as $slot
+        | select(.mcp_always_load != true
+                 or .exposed_on_mcp != true
+                 or .read_or_mutate != "read"
+                 or $slot)
+        | .path + " (mcp_always_load=" + (.mcp_always_load | tostring)
+          + ", exposed_on_mcp=" + (.exposed_on_mcp | tostring)
+          + ", read_or_mutate=" + (.read_or_mutate // "(absent)")
+          + ", verb slot=" + ($slot | tostring) + ")")
+  | join("\n")' "$IN")"
+[ -z "$MCP_LOAD_REFUSED" ] || die "rows set \`mcp_always_load\` and do not meet its conditions. The field makes a client load the tool at session start, so the row must be exposed on MCP, be \`read\` and have no verb slot, and the value must be \`true\`. Remove the field, or fix the row. Offending paths:
+$(printf '%s' "$MCP_LOAD_REFUSED" | sed 's/^/  /')"
+
 # A DECLARED VALUE RESTING SOLELY ON A RETIRED DISPOSITION (vc's generalisation,
 # 2026-08-16, of a finding on `doctor`).
 #

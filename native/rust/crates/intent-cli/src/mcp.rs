@@ -78,6 +78,9 @@ pub struct Tool {
   pub read_or_mutate: String,
   pub description: String,
   pub input_schema: Value,
+  /// The row's `mcp_always_load`: the tool list marks this tool to load at
+  /// session start.
+  pub always_load: bool,
 }
 
 /// Why a row that asked to be a tool could not become one.
@@ -133,6 +136,7 @@ pub fn tools(table: &Table) -> Result<Vec<Tool>, Undeclarable> {
           read_or_mutate: entry.read_or_mutate_of(Some(verb.as_str())).to_string(),
           description: description(entry, Some(verb)),
           input_schema: schema(entry, Some(verb))?,
+          always_load: entry.mcp_always_load,
         });
       }
       continue;
@@ -150,6 +154,7 @@ pub fn tools(table: &Table) -> Result<Vec<Tool>, Undeclarable> {
       read_or_mutate: entry.read_or_mutate_of(None).to_string(),
       description: description(entry, None),
       input_schema: schema(entry, None)?,
+      always_load: entry.mcp_always_load,
     });
   }
   Ok(out)

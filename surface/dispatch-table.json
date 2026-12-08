@@ -6702,6 +6702,7 @@
       "disposition": "new-surface",
       "exposed_on_mcp": true,
       "read_or_mutate": "read",
+      "mcp_always_load": true,
       "flags": [
         {
           "spellings": ["--sql"],
@@ -7993,7 +7994,8 @@
         "when_to_use",
         "facade",
         "serving_op",
-        "flags_of"
+        "flags_of",
+        "mcp_always_load"
       ],
       "note": [
         "acceptance",
