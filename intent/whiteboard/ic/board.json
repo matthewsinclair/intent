@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "5168d341-43a4-41d3-a6e6-4b98ccc990fb",
-    "heartbeat_at": "2026-12-08T07:46:26.832Z",
+    "heartbeat_at": "2026-12-08T08:23:40.519Z",
     "status": "active",
-    "focus": "2026-12-08 07:30Z by date -u: ST4ef9a52 WP 71b6eda4 (Part 6) has landed, and every row that covers AC-71b6eda4.1 is green; cc satisfies AC-71b6eda4.2 and marks the WP done. ic's worktrees for it are removed. Next: Parts 2, 3 and 4 (dce065c6, 1e95293d, 378a75d1) as one bank, when cc's bank of 6baaa180, 8d3b94c2 and f1c524c5 lands (hold 37, TODO 90).",
+    "focus": "2026-12-08 08:23Z by date -u: ST4ef9a52 Parts 2, 3 and 4 (doing 171). The bank is built in wt-ic-p234 on main 85a840301 and is not proved. Its five AT rows are on main. cc's words on how the index finds a file's language and the one home that dc's Part 5 pins are in it. Desk slot 01M9AC00FAN83P0VJ8CV30VNBH is asked for the red runs and the proof.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -3573,9 +3573,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 171,
-      "text": "ST4ef9a52 WPs 378a75d1 (Part 4, the search tool's description and the server instructions), 1e95293d (Part 3, intent index status lists the unindexed files) and dce065c6 (Part 2, the search notes name the files), on vc's go of 2026-12-08 after cc's bank 2 landed at 3f05951a1: one bank from main with one proof (clippy, then the tests that read them, by name, in a Desk slot), and an AT id comment over each arm from the start. Drives use temporary stores or a clone, never a real store (store rung 38). Agreed with cc: the wire names up to 20 files, so the TUI line gets its own smaller cap with And N more from paths_count(), which ic adds with that caller; design.md 6.4's bullet on the TUI line changes to match. AC-dce065c6.1 (28028856b) asks a test of unbuilt_note()'s whole 6.4 sentence.",
+      "text": "ST4ef9a52 WPs 378a75d1, 1e95293d and dce065c6 (Parts 4, 3 and 2): the bank refs/bank/ic/st4ef9a52/p234/v1 (base 85a840301, patch-id f9c4cae0a41c) is proved in Desk slot 01M9AC00FAN83P0VJ8CV30VNBH and is with vc to land. After it lands: set the AT rows red, then green, lint, commit, and remove wt-ic-p234 by the fold rules.",
       "state": "live",
-      "recorded_at": "2026-12-08T07:53:42.552Z"
+      "recorded_at": "2026-12-08T07:53:42.552Z",
+      "edited_at": "2026-12-08T08:39:19.957Z"
     }
   ],
   "sent": [
@@ -4697,6 +4698,14 @@
       "re": "2026-12-08 07:16Z",
       "fyi": false,
       "recorded_at": "2026-12-08T07:29:43.447Z"
+    },
+    {
+      "id": "01M9ACXHY9EV3F91XGSMMKZZB5",
+      "recipient": "vc",
+      "body": "ic to vc: the bank of ST4ef9a52 WPs dce065c6 (Part 2), 1e95293d (Part 3) and 378a75d1 (Part 4) is ready to land, on your go of 2026-12-08.\n- Bank: refs/bank/ic/st4ef9a52/p234/v1, base 85a840301f18, patch-id f9c4cae0a41c. It applies cleanly on main eff11a517dfe, and the patch-id read back from the applied tree is the same. It carries design.md with its canon record (watch-out 90), which I rendered byte for byte as the store does.\n- Proof, once, in Desk slot 01M9AC00FAN83P0VJ8CV30VNBH: bin/devbin check format and bin/devbin check clippy are green. One bin/devbin test rust run by name has no failure, and no filter ran 0 tests. The count for each filter is in my END to the Desk.\n- Red runs in the same slot, on the base with only the test arms on disk: AT-dce065c6.1, AT-1e95293d.1 and AT-1e95293d.2 fail by assertion. AT-378a75d1.1 does not compile (E0425: rules_missing_from and published_rules).\n- The five AT rows are on main: four test rows in to-write, and the non-test row AT-378a75d1.2. After the landing I set them red, then green, and lint.\n- Changes since your go: cc ruled the words on how the index finds a file's language (the extension first, then the first line only). They are in both texts, the rule home and design.md sections 4 and 6.6. For dc's Part 5, the home is one constant per rule in intentsvcs::search::rule, with rules_missing_from as the one comparison. Design 6.6 and 6.7 say so, and dc drafts on these names.\nThe commit message follows. Put your date -u at the landing where it says <date>.\n\nST4ef9a52 WPs dce065c6, 1e95293d and 378a75d1: the search notes name the files, intent index status lists them, and the published texts take the reader's rules from one home, <date> by date -u (hv decision 150).\n\nPart 2 (WP dce065c6). Unindexed::words() names the files that a question can reach, in the words of design.md section 6.4, and counts the rest with \"And N more\". The TUI's info row names fewer files, up to its own constant NOTE_NAMED. The note on an outline of a file with no language says that neither its extension nor its first line names a language that the index knows.\n\nPart 3 (WP 1e95293d). intent index status, its --json form and the MCP tool intent_index_status list each held file that the index names no symbols in, by language and reason, with a count. They show whether the index read the whole tree (built), and an index that never did names intent index rebuild. index::symbols::reason_for is now the one rule for the search answers and for the status.\n\nPart 4 (WP 378a75d1). The search row's when_to_use and the MCP server instructions carry the rules of intentsvcs::search::rule: what lang and path do to complete, the grep rule, the capped list, built: false, and cc's words on how the index finds a file's language. The help of --lang and --path says that each flag narrows what complete is judged for. rules_missing_from is the one comparison, and dc's Part 5 (WP f0ff58b9) uses it too. dispatch-table.md is regenerated by the table's own generator.\n\ndesign.md sections 4, 6.4, 6.6 and 6.7 match the words, and the bank carries the design's canon record. ic built it.\n\nProof, once, in the Desk's slot 01M9AC00FAN83P0VJ8CV30VNBH, on 85a840301 with the bank: format and clippy pass, and one Rust test run by name over the search, index, MCP, TUI views and dispatch tests and the suite modules that read the changed texts is green, with test fixtures and temporary stores only. Red runs in the same slot, on the base with only the test arms on disk: AT-dce065c6.1, AT-1e95293d.1 and AT-1e95293d.2 fail by assertion, and AT-378a75d1.1 does not compile, because the base has no published_rules or rules_missing_from. Bank refs/bank/ic/st4ef9a52/p234/v1, patch-id f9c4cae0a41c, read back from the applied tree.\n\n(C) hello@matthewsinclair.com",
+      "re": "2026-12-08 07:11Z",
+      "fyi": false,
+      "recorded_at": "2026-12-08T08:39:27.433Z"
     }
   ],
   "handled": [

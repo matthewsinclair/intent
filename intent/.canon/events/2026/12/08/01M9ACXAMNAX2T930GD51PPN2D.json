@@ -1,0 +1,16 @@
+{
+  "id": "01M9ACXAMNAX2T930GD51PPN2D",
+  "ts": "2026-12-08T08:39:19.957Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 171,
+    "text": "ST4ef9a52 WPs 378a75d1, 1e95293d and dce065c6 (Parts 4, 3 and 2): the bank refs/bank/ic/st4ef9a52/p234/v1 (base 85a840301, patch-id f9c4cae0a41c) is proved in Desk slot 01M9AC00FAN83P0VJ8CV30VNBH and is with vc to land. After it lands: set the AT rows red, then green, lint, commit, and remove wt-ic-p234 by the fold rules."
+  }
+}
