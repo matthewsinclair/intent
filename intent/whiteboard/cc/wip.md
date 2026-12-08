@@ -13,7 +13,7 @@ claims: [ST4ef9a52eb2147594]
 
 ## DOING
 
-_(none)_
+- Iedc5a6c (vc's GO; this cut; size S): a structural answer judges each symbol with the question's filters before any read for it, and reads each kept file once (FileClaim). Worktree wt-cc-iedc5a6c at c18b4bef9; slot 01M9BCJ0BA7VEQZMWTPQ83HE9C asked (cargo lane). Proof in the slot: clippy, panics, doc, the structural tests by name, and the Conflab measure of a debug build of the base against one of the fix, with their answers compared byte for byte. Then the bank and the handover to vc. vc lands it, and it rides the one rebuild of the pair after the ruling on 9f8c7406.
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Iedc5a6c (a structural answer reads every index row once for each symbol; size S; 3.6.3 had it): cc builds the fix in its issue only when vc gives the word. Released when vc's word comes, or when vc moves the issue out of this cut.
+_(none)_
 
 ## Watch-outs
 
