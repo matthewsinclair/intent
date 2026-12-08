@@ -1,0 +1,16 @@
+{
+  "id": "01M9A56XRZF6DFJY9D60EF9YD3",
+  "ts": "2026-12-08T06:24:45.855Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 170,
+    "text": "ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): vc landed it at f19241706, and AC-71b6eda4.2 is green in Desk slot 01M9A48WY6Q60W8A9SHAJBN57V. On vc's choice, ic banked the test for AC .1's generator half at refs/bank/ic/st4ef9a52/wp71b6/gen-v1 and sent it to vc, with its reds and green (slots 01M9A51Y1SGGM45CWEGZ4S6T2B and 01M9A54MM8J85TQNX37M5MW2CQ). After vc lands it, ic removes its worktrees ~/Devel/scratch/intent-ic/wt-ic-71b6 and wt-ic-71b6-red by the fold rules, and cc marks the WP done when its AT rows are green. ic gives cc the words for Parts 1, 2, 3 and 5 (WPs f1c524c5, dce065c6, 1e95293d and f0ff58b9) as cc builds them, from design.md section 6."
+  }
+}

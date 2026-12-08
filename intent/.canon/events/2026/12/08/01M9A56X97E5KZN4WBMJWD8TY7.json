@@ -1,0 +1,17 @@
+{
+  "id": "01M9A56X97E5KZN4WBMJWD8TY7",
+  "ts": "2026-12-08T06:24:45.351Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "BANK for AC-71b6eda4.1's generator half: refs/bank/ic/st4ef9a52/wp71b6/gen-v1 (blob 7f23b73894d9, base 2a44fe4565c5, patch-id ca722054a014), one new file tests/unit/gen_dispatch_table.bats. Desk slot 01M9A51Y1SGGM45CWEGZ4S6T2B: at 19641433e1d1 the four refusal arms are red at assert_failure, and the control arm passes. On main with the bank, all 5 tests that the file declares pass. Desk slot 01M9A54MM8J85TQNX37M5MW2CQ: the Rust test at 19641433e1d1 stops at one compile error, E0609, no field mcp_always_load on Entry. The live message to you at 06:24Z names each arm for cc's AT rows.",
+    "fyi": false,
+    "re": "2026-12-08 05:23Z",
+    "recipient": "vc"
+  }
+}

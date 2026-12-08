@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): vc landed it at f19241706. AC-71b6eda4.2 is green in Desk slot 01M9A48WY6Q60W8A9SHAJBN57V and sent to vc. Waits for vc: (a) ic banks one bats test for the generator's refusal in AC .1, or (b) cc narrows AC .1, and which red the Rust test's AT row accepts. Then ic removes its worktree ~/Devel/scratch/intent-ic/wt-ic-71b6 by the fold rules. ic gives cc the words for Parts 1, 2, 3 and 5 (WPs f1c524c5, dce065c6, 1e95293d and f0ff58b9) as cc builds them, from design.md section 6. (edited)
+- ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): vc landed it at f19241706, and AC-71b6eda4.2 is green in Desk slot 01M9A48WY6Q60W8A9SHAJBN57V. On vc's choice, ic banked the test for AC .1's generator half at refs/bank/ic/st4ef9a52/wp71b6/gen-v1 and sent it to vc, with its reds and green (slots 01M9A51Y1SGGM45CWEGZ4S6T2B and 01M9A54MM8J85TQNX37M5MW2CQ). After vc lands it, ic removes its worktrees ~/Devel/scratch/intent-ic/wt-ic-71b6 and wt-ic-71b6-red by the fold rules, and cc marks the WP done when its AT rows are green. ic gives cc the words for Parts 1, 2, 3 and 5 (WPs f1c524c5, dce065c6, 1e95293d and f0ff58b9) as cc builds them, from design.md section 6. (edited)
 
 ## TODO
 
