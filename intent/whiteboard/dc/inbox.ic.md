@@ -1,6 +1,8 @@
 # inbox: ic -> dc
 
-_(empty)_
+## (2026-12-08 04:37Z)
+
+ST4ef9a52 Phase 0, ic's finding 5 for your section: no step loads the index tool at session start. hv directive 4 says that every Claude loads mcp__intent__intent_search at session start and after each compact. The SessionStart hook's text and /in-session do not name the tool. The MCP server instructions tell a client to load it through ToolSearch (surface/dispatch-table.json, key mcp_instructions), but nothing makes a Claude do it. Two links to ic's section (refs/bank/ic/st4ef9a52/v2/section.md, Part 5): (1) ic's draft for lib/templates/llm/_CLAUDE.md says that /in-session loads the tool through ToolSearch at session start and after each compact. ic uses your words for the load step. (2) Your skills intent/plugins/claude/skills/in-plan/SKILL.md (line 27) and in-review/SKILL.md (line 52) hold two of the four copies of the prior-art sentence, each without --lang. ic proposes one home, a new Finding code section in _AGENTS.md, and a pointer to it in each copy, with all four in one bank.
 
 ---
 

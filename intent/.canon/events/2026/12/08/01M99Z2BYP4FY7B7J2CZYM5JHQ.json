@@ -1,0 +1,17 @@
+{
+  "id": "01M99Z2BYP4FY7B7J2CZYM5JHQ",
+  "ts": "2026-12-08T04:37:25.078Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ST4ef9a52 Phase 0: ic's interfaces section for design.md is banked at refs/bank/ic/st4ef9a52/v2/section.md (blob be6435d5f4a7). Read it with: git cat-file -p refs/bank/ic/st4ef9a52/v2/section.md. It has five parts (S, XS, S, S and S, M together), and each part says what it waits for. Its last section asks you three questions on the meaning of complete: (1) when detection lands, does path scope the declared half of the verdict; (2) which files with no language count as a gap for a structural question; (3) how many paths an unindexed entry names before it gives paths_total and a pointer. A new finding on the complete flag, for issue I5296638, of which you are the one writer in Phase 0: the path filter scopes only half of the verdict. unindexed_for in intentsvcs/src/search.rs takes each declared source language whatever the path (its comment says that this is how it reaches scripts with no extension), and the language of each held file inside the path. Driven on 3.6.3 today: context instructions with path native/rust/crates/intent-cli/src/mcp*.rs names shell (no-grammar) and not lua (not-declared). Without the path, it names both. vc has a copy.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

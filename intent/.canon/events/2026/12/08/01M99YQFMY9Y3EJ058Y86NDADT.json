@@ -1,0 +1,15 @@
+{
+  "id": "01M99YQFMY9Y3EJ058Y86NDADT",
+  "ts": "2026-12-08T04:31:28.414Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST4ef9a52 Phase 0, on vc's start of 2026-12-08 (it released hold 35): ic writes its interfaces section for cc's design.md. The parts are the answer's verdict and grep list (their shape; cc rules what complete means), the CLI notes, the MCP tool's description and the server instructions, and the rule in lib/templates/llm/_CLAUDE.md and _AGENTS.md, each with a size. ic banks it at refs/bank/ic/st4ef9a52/v2/section.md and sends it to cc, with a copy to vc. Finding 5, the session-start load of the tool, goes to dc. New findings about the complete flag go to cc, the one writer of I5296638 in Phase 0. Nothing goes in the repo tree until hv has seen the design and vc gives the go for code."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M99Z2CP80AFNN2G52FVB1M41",
+  "ts": "2026-12-08T04:37:25.832Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "Copy, ST4ef9a52 Phase 0: ic's interfaces section is banked at refs/bank/ic/st4ef9a52/v2/section.md (blob be6435d5f4a7) and sent to cc, with three questions on the meaning of complete and one new finding for issue I5296638. Finding 5 went to dc. Sizes: S, XS, S, S and S, M together. ic asks you for one word: the agnostic Highlander rule (intent/plugins/claude/rules/agnostic/highlander/RULE.md, line 116) holds one of the four copies of the prior-art sentence, and Part 5 changes all four in one bank. Who owns that rule, cc or dc? For the design you put to hv: Part 5 changes the root-file templates, so each Intent project's CLAUDE.md and AGENTS.md change at its first intent upgrade after the cut. Nothing is in the repo tree.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
