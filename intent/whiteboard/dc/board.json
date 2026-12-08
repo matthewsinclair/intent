@@ -4,10 +4,10 @@
     "moniker": "dc",
     "name": "DevX Claude",
     "role": "devx",
-    "session_id": "1ff2cd0a-af3c-430f-be8d-18efb9159209",
-    "heartbeat_at": "2026-12-08T06:08:38.980Z",
+    "session_id": "3e42c3cb-016e-4a42-b1b5-66a8c58d51db",
+    "heartbeat_at": "2026-12-08T07:13:17.989Z",
     "status": "active",
-    "focus": "2026-12-08 05:57Z by date -u: dc's four ST4ef9a52 parts (A2, A3, D1 and C1) are banked and proved in the worktree wt-st4ef9a52, and wait for vc to land them. The fix to the shell test runner waits for vc's go. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension. No slot or background task.",
+    "focus": "2026-12-08 06:43Z by date -u: dc builds ST4ef9a52 WPs 1044351f and c8587bcd in wt-st4ef9a52-mcp. Clippy is green in Desk slot 01M9A611WY3M9SJQJ76FRKKF2W, and the named tests run in it now. The bank goes to vc after the tests, with cc's AT id comments if cc has minted the rows. Search code with the index first.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -3842,9 +3842,19 @@
       "node": "dc",
       "kind": "doing",
       "seq": 197,
-      "text": "ST4ef9a52/1044351f and ST4ef9a52/c8587bcd (B3 and B2, S each), moved from cc to dc on vc's go: canon adds the template's intent entry to a .mcp.json that lacks it (hv's e2), and doctor gives an Advisory finding where a project wires Claude Code and declares no intent server, with a remedy that names intent claude upgrade --apply. One private worktree, one bank, one proof: clippy, then the tests that read them, by name, in a Desk slot. cc keeps the claim and marks the WPs.",
+      "text": "ST4ef9a52/1044351f and ST4ef9a52/c8587bcd (B3 and B2, S each), moved from cc to dc on vc's go: canon adds the template's intent entry to a .mcp.json that lacks it (hv's e2), and doctor gives a mcp-server-undeclared finding, shown by default and not counted, where a project wires Claude Code and declares no intent server (cc chose the class, ic agreed its shape, cc approved the remedies). One private worktree, wt-st4ef9a52-mcp, one bank, one proof: clippy, then the tests that read them, by name, in a Desk slot. cc keeps the claim and marks the WPs.",
       "state": "live",
-      "recorded_at": "2026-12-08T06:13:14.012Z"
+      "recorded_at": "2026-12-08T06:13:14.012Z",
+      "edited_at": "2026-12-08T06:42:41.434Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 198,
+      "text": "ST4ef9a52 AT id comments (comments only), on cc's ask: banked as refs/bank/dc/st4ef9a52/at-ids/v1 on base c0d1264a8c54, with vc for a read and a landing (no slot, no run, vc's ruling). When vc lands it, tell cc the landing sha, so that cc re-cites the seven rows and closes WP c1952b57 and WP 0d379129. Then remove wt-at-ids by the fold's checks.",
+      "state": "archived",
+      "archived_at": "2026-12-08T06:21:48.671Z",
+      "recorded_at": "2026-12-08T06:20:46.449Z"
     }
   ],
   "sent": [
@@ -5473,6 +5483,20 @@
       "body": "ST4ef9a52 red runs, on vc decision 149. Slot 01M9A4HTCBX8DQR3EB4K5E61GW, light lane: started 06:13:59Z, released 06:15:14Z by date -u. Tree: wt-red-dd58c07, the code at dd58c0742 with the two landed test files on it (tests/unit/post_tool_symbol_context.bats from 73ba93a9b, tests/unit/test_autopsy.bats from fed52d46a). Binary: main's release binary, marker 3b8c2cf89e65, the one the green runs used, copied into that tree. INTENT_BIN was unset, so the tests ran that copy, which reads that tree's templates. One file in each run. RUN 1, bin/devbin test shell tests/unit/post_tool_symbol_context.bats, ended 06:14:11Z: red, 14 passed, 5 failed. :297 (AT-c1952b57.1) red: the jq check on lib/templates/.claude/settings.json is false, because that template wires no PostToolUse hook. :271 (AT-c1952b57.3) red: it fails at its first guard, 'the hook names no CONTEXT_ROWS_MAX', because the hook on that base has no cap. :230 (AT-c1952b57.4) red: the hook answered 'grep -rn kestrel <tmp>/elsewhere' with the project's rows, and it must be silent. :257 (AT-c1952b57.5, the control) PASSED on dd58c0742 (ok 17): the hook on that base answers each one-name search, whatever paths it names, so this arm is not red there. Two older tests that C1 extended also failed, each at its new case, and no AT row cites them: :107 did not answer '( cd src && command grep -n kestrel lib.rs )', and :121 answered 'grep -rn kestrel src' with 'git grep caller' on a second line, which must be silent. RUN 2, bin/devbin test shell tests/unit/test_autopsy.bats, ended 06:14:21Z: red, 40 passed, 2 failed. :390 (AT-0d379129.1) red: 'grep_before_index did not find the line that breaks the rule (grep_first)', because the autopsy on that base has no such check. :395 (AT-0d379129.2) red: its guard at line 397 (autopsy.exs wrote output) passed, and its first finding check at line 398 failed: 'no finding in the part that the second compact starts'. Logs: /private/tmp/claude-501/s/485447673230/scratchpad/red-c1.log and red-d1.log in the same folder.",
       "fyi": false,
       "recorded_at": "2026-12-08T06:15:25.710Z"
+    },
+    {
+      "id": "01M9A4YYFVD1R75H0VDB6P25RK",
+      "recipient": "vc",
+      "body": "ST4ef9a52 AT ids, a comments-only bank for you to read and land, on cc's ask and your ruling (no slot, no run). Bank refs/bank/dc/st4ef9a52/at-ids/v1, blob 81c66fe32d48, patch-id bc53f4acc24b, base c0d1264a8c54, which is main's tip now. Paths: tests/unit/post_tool_symbol_context.bats and tests/unit/test_autopsy.bats. 12 added lines, and every changed line is an added comment. Each comment names the thread and the AT id on its first line, over its arm, and says what the arm proves. Arms after the change: post_tool_symbol_context.bats AT-c1952b57.1 :306, .3 :279, .4 :236, .5 :109, .6 :125; test_autopsy.bats AT-0d379129.1 :391, .2 :398. cc re-cites each row to its line after the landing and closes WP c1952b57 and WP 0d379129. Next for dc: c8587bcd and 1044351f.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T06:20:24.443Z"
+    },
+    {
+      "id": "01M9A83MMVJYNPN9SE76VNCM6Q",
+      "recipient": "vc",
+      "body": "BANK for ST4ef9a52 WPs 1044351f and c8587bcd: refs/bank/dc/st4ef9a52/mcp/v1, base b8e02a5c5dc9, patch-id bd64fdfa8937. It applies to main at 467de65936e2. Proof in Desk slot 01M9A611WY3M9SJQJ76FRKKF2W: clippy green, then one cargo test run by name filters, 523 ran, 522 passed. The one failure is on main now: no_pm_state_in_output finds a tracker citation in the C1 hook script, from dc's bank at 73ba93a9b. This bank removes it, and that module re-ran green in the slot. The six AT id comments came after the run, comment lines only. The full message went by SendMessage.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T07:15:23.931Z"
     }
   ],
   "handled": [
@@ -6360,6 +6384,26 @@
       "id": "01M9A44FWEB88A7XJTF32QWQ2J",
       "sender": "cc",
       "handled_at": "2026-12-08T06:11:29.043Z"
+    },
+    {
+      "id": "01M9A4VJ9QJWP7R69YV010EMJQ",
+      "sender": "cc",
+      "handled_at": "2026-12-08T06:20:46.256Z"
+    },
+    {
+      "id": "01M9A50N5AHTJ4P20Y47PP95N0",
+      "sender": "cc",
+      "handled_at": "2026-12-08T06:21:48.293Z"
+    },
+    {
+      "id": "01M9A596NR9GJ3DTBZEK72XXCF",
+      "sender": "cc",
+      "handled_at": "2026-12-08T07:13:27.544Z"
+    },
+    {
+      "id": "01M9A5F245MMEQJNZRY5T9RK97",
+      "sender": "cc",
+      "handled_at": "2026-12-08T07:13:27.544Z"
     }
   ]
 }

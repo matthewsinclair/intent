@@ -2,10 +2,10 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: 1ff2cd0a-af3c-430f-be8d-18efb9159209
-heartbeat_at: 2026-12-08 06:08Z
+session_id: 3e42c3cb-016e-4a42-b1b5-66a8c58d51db
+heartbeat_at: 2026-12-08 07:13Z
 status: active
-focus: "2026-12-08 05:57Z by date -u: dc's four ST4ef9a52 parts (A2, A3, D1 and C1) are banked and proved in the worktree wt-st4ef9a52, and wait for vc to land them. The fix to the shell test runner waits for vc's go. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension. No slot or background task."
+focus: "2026-12-08 06:43Z by date -u: dc builds ST4ef9a52 WPs 1044351f and c8587bcd in wt-st4ef9a52-mcp. Clippy is green in Desk slot 01M9A611WY3M9SJQJ76FRKKF2W, and the named tests run in it now. The bank goes to vc after the tests, with cc's AT id comments if cc has minted the rows. Search code with the index first."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST4ef9a52/1044351f and ST4ef9a52/c8587bcd (B3 and B2, S each), moved from cc to dc on vc's go: canon adds the template's intent entry to a .mcp.json that lacks it (hv's e2), and doctor gives an Advisory finding where a project wires Claude Code and declares no intent server, with a remedy that names intent claude upgrade --apply. One private worktree, one bank, one proof: clippy, then the tests that read them, by name, in a Desk slot. cc keeps the claim and marks the WPs.
+- ST4ef9a52/1044351f and ST4ef9a52/c8587bcd (B3 and B2, S each), moved from cc to dc on vc's go: canon adds the template's intent entry to a .mcp.json that lacks it (hv's e2), and doctor gives a mcp-server-undeclared finding, shown by default and not counted, where a project wires Claude Code and declares no intent server (cc chose the class, ic agreed its shape, cc approved the remedies). One private worktree, wt-st4ef9a52-mcp, one bank, one proof: clippy, then the tests that read them, by name, in a Desk slot. cc keeps the claim and marks the WPs. (edited)
 
 ## TODO
 

@@ -1,0 +1,17 @@
+{
+  "id": "01M9A83MMVJYNPN9SE76VNCM6P",
+  "ts": "2026-12-08T07:15:23.931Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "BANK for ST4ef9a52 WPs 1044351f and c8587bcd: refs/bank/dc/st4ef9a52/mcp/v1, base b8e02a5c5dc9, patch-id bd64fdfa8937. It applies to main at 467de65936e2. Proof in Desk slot 01M9A611WY3M9SJQJ76FRKKF2W: clippy green, then one cargo test run by name filters, 523 ran, 522 passed. The one failure is on main now: no_pm_state_in_output finds a tracker citation in the C1 hook script, from dc's bank at 73ba93a9b. This bank removes it, and that module re-ran green in the slot. The six AT id comments came after the run, comment lines only. The full message went by SendMessage.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

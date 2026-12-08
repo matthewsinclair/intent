@@ -1,0 +1,16 @@
+{
+  "id": "01M9A67R4SX369PKFJ2D2DZ25A",
+  "ts": "2026-12-08T06:42:41.434Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 197,
+    "text": "ST4ef9a52/1044351f and ST4ef9a52/c8587bcd (B3 and B2, S each), moved from cc to dc on vc's go: canon adds the template's intent entry to a .mcp.json that lacks it (hv's e2), and doctor gives a mcp-server-undeclared finding, shown by default and not counted, where a project wires Claude Code and declares no intent server (cc chose the class, ic agreed its shape, cc approved the remedies). One private worktree, wt-st4ef9a52-mcp, one bank, one proof: clippy, then the tests that read them, by name, in a Desk slot. cc keeps the claim and marks the WPs."
+  }
+}

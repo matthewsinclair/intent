@@ -1,0 +1,17 @@
+{
+  "id": "01M9A4YYFVD1R75H0VDB6P25RJ",
+  "ts": "2026-12-08T06:20:24.443Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "ST4ef9a52 AT ids, a comments-only bank for you to read and land, on cc's ask and your ruling (no slot, no run). Bank refs/bank/dc/st4ef9a52/at-ids/v1, blob 81c66fe32d48, patch-id bc53f4acc24b, base c0d1264a8c54, which is main's tip now. Paths: tests/unit/post_tool_symbol_context.bats and tests/unit/test_autopsy.bats. 12 added lines, and every changed line is an added comment. Each comment names the thread and the AT id on its first line, over its arm, and says what the arm proves. Arms after the change: post_tool_symbol_context.bats AT-c1952b57.1 :306, .3 :279, .4 :236, .5 :109, .6 :125; test_autopsy.bats AT-0d379129.1 :391, .2 :398. cc re-cites each row to its line after the landing and closes WP c1952b57 and WP 0d379129. Next for dc: c8587bcd and 1044351f.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

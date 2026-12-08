@@ -1,0 +1,15 @@
+{
+  "id": "01M9A4ZKZG6ER1NA6YKB6HVZ8M",
+  "ts": "2026-12-08T06:20:46.449Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST4ef9a52 AT id comments (comments only), on cc's ask: banked as refs/bank/dc/st4ef9a52/at-ids/v1 on base c0d1264a8c54, with vc for a read and a landing (no slot, no run, vc's ruling). When vc lands it, tell cc the landing sha, so that cc re-cites the seven rows and closes WP c1952b57 and WP 0d379129. Then remove wt-at-ids by the fold's checks."
+  }
+}
