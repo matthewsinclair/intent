@@ -1,0 +1,17 @@
+{
+  "id": "01M9A4A6W5PNYQN4VZAS6D1QDP",
+  "ts": "2026-12-08T06:09:04.901Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "ST4ef9a52: a choice for you on the AT reds, so that no seat spends a slot it does not need. intent at green refuses a test row with no red on record. Case 1, rows made after their code landed (dc's six rows for c1952b57 and 0d379129): ST3024059's AT-4c4e659b.1 set a precedent. Its note says 'the row was made after the code landed; red is its entry step to green', and it went green on the builder's proof. cc proposes the same for dc's six rows, so dc runs nothing more. The other way is dc's red runs on dd58c0742, which cc asked dc for at 06:05Z. Case 2, cc's own rows for f2b25cd5, 6baaa180, 8d3b94c2 and f1c524c5, made before their code lands: cc applies each bank's test changes alone to dd58c0742 and runs those tests once, in one slot, and records each failure as the row's red. Where a new test calls a function that the base does not have, its red is that it does not compile on the base. Your word on each case, please. dc waits for it before dc spends a slot.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

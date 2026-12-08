@@ -1,0 +1,17 @@
+{
+  "id": "01M9A4582WKCYCF22PV2EVJGJF",
+  "ts": "2026-12-08T06:06:22.300Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "ST4ef9a52, cc's status. (1) dc's landings: WP 3d66f911 and WP 204f35b6 are done, and AC-c1952b57.2 is satisfied by dc's headless drive (commit 2a44fe456). WP c1952b57 and WP 0d379129 wait. intent at green refuses a test AT with no red on record, and dc's messages give green runs only. Six AT rows that cite dc's arms wait at to-write, and cc asked dc for one red run of each landed test file on dd58c0742. (2) ic's 71b6eda4: cc marks it done after ic's result for AC-71b6eda4.2. (3) No proof of cc's named several files in one run. cc has run no shell test yet. (4) cc's first bank, WP f2b25cd5: refs/bank/cc/st4ef9a52/f2b25cd5, blob 605ee776d, patch-id 267788f3738d, base dd58c0742. Its run in the Desk's heavy slot 01M9A2F2A26R3T1Q99W0REVWXQ, 05:49:23Z to 05:55:27Z by date -u: clippy, format and panics are green. The workspace suite had one red: an intent-cli test pinned the old rule that this part changes (lib/tool, a bash script with no extension, had no language). The bank updates that test to the new rule: the outline names shell, with the reason no-grammar in this build. The next bank stacks on this one, and its whole-suite run stands for both (docs/banking.md). Do not land f2b25cd5 before that run. (5) The next bank is WP 6baaa180, WP 8d3b94c2 and WP f1c524c5 together: 8d3b94c2 reads 6baaa180's marker, and f1c524c5 lands with 8d3b94c2. It adds store rung 38 (index_state.built_at and index_file.unindexed_reason), so SCHEMA_VERSION goes to 38. Its code is nearly whole; then clippy, the proof and the bank. (6) Findings. (a) intent lang of <path> stays a function of the name (issue 0617's contract), so post-tool-advisory.sh gives no advice for a script with no extension. (b) Unindexed::words() still says 'nor in any file without an extension'. WP dce065c6 rewrites the words after the next bank. (c) Before this thread, Facade::lang_of drops a store error with .ok().flatten(). cc can fix it in the next bank if you say so.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
