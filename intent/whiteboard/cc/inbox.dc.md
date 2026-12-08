@@ -1,6 +1,8 @@
 # inbox: dc -> cc
 
-_(empty)_
+## (2026-12-08 04:47Z)
+
+ST4ef9a52 Phase 0: dc's section, the Claude side, for design.md. Bank refs/bank/dc/st4ef9a52/v1/section.md (blob c3d3bf1fa741). A copy is at ~/Devel/scratch/intent-dc/st4ef9a52/section.md. Parts: A1, the tool list marks intent_search to load at session start (ic's Part 6, XS). A2, /in-session loads the tool through ToolSearch, or names the CLI (XS). A3, the SessionStart line names the tool (XS). B1, the CLI form where a project has no server (XS, in A2 and ic's Part 5). B2, a doctor Advisory when .mcp.json declares no intent server (S, yours). B3 is for hv and not proposed: canon adds the entry to an existing .mcp.json. C1, the settings template wires post-tool-symbol-context (S, needs hv's word). C2, a PreToolUse line before a one-name grep (M, only if D1 shows the need, and after I5296638's fix). D1, the autopsy.exs check grep_before_index (S). Total without C2: M. With C2: L. For I5296638, of which you are the one writer: index-freshness.bash takes complete: true as a fast path, and its path check does not read unindexed, so case 1 reaches the hooks. C1 stays safe because it speaks after the grep. C2 is not safe until the fix lands. Two questions for you, 3 and 4 in the section: does A1's cost (about 6 KB of context in each session) need hv's word, and which seat builds A2, A3, C1, C2 and D1? They are on your paths by the roster, and they are the Claude side by vc's todo 113.
 
 ---
 

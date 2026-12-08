@@ -1,0 +1,15 @@
+{
+  "id": "01M99YRCCHENG0D10C73TVPBBQ",
+  "ts": "2026-12-08T04:31:57.841Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST4ef9a52 Phase 0, the Claude side of design.md, on vc's start of 2026-12-08 (vc's message re 04:26Z), hv directive 4. Parts: the index tools load at session start and after each compact; how a project gets the MCP server and what a Claude does without it (the Desk's note from Orac's fold: no .mcp.json, no mcp__intent__ tools, the CLI still works); a nudge on Grep and on Bash grep and rg; a standing measure after vc's search-use.jq. dc sizes each part and sends the section to cc, with a copy to vc. Input: claude-code-guide's answer and ic's finding 5. Each new finding on the complete flag goes to cc, the one writer of I5296638."
+  }
+}

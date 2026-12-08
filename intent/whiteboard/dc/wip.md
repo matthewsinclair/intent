@@ -2,10 +2,10 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: 94cfe5ee-cda7-4815-991c-18f4ca2c57de
-heartbeat_at: 2026-12-08 02:31Z
+session_id: 1ff2cd0a-af3c-430f-be8d-18efb9159209
+heartbeat_at: 2026-12-08 04:51Z
 status: active
-focus: "2026-12-08 02:31Z by date -u: RESTART NOTE. On restart, run /in-session, which picks up dc's board, and read vc's inbox. Then hold: hold 62 waits for vc's start of ST4ef9a52 Phase 0, after hv is at work. Todo 100 rides the next cut. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension. vc's brew-freeze message stays live until the Desk ends the freeze."
+focus: "2026-12-08 04:51Z by date -u: dc has no open work. Hold 63: dc's parts of the ST4ef9a52 build wait for cc's work packages to name dc and for vc's go for code. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension. No claim, slot, worktree or background task."
 claims: []
 ---
 
@@ -17,11 +17,11 @@ _(none)_
 
 ## TODO
 
-- releasing.md step 4's app block gives the manual swap from native/rust/target/dist/Intent.app.zip. Change it to the cask path that the v3.6.3 cut used: intent app stop, brew upgrade --cask matthewsinclair/intent/intent-app, intent app start, then spctl, stapler validate, intent app status and the plist check. Make the step's text agree with the section that already names intent-app. It rides the next cut, on vc's word of 2026-12-07; no edit tonight.
+_(none)_
 
 ## Holds
 
-- ST4ef9a52 Phase 0, the Claude side of design.md (hv directive 4): stopped on hv's word through vc, "we're not going to get this done tonight, its a tomorrow job". hv decision 148 starts it on 2026-12-08, with shell in scope. Releases when vc's start for ST4ef9a52 Phase 0 is in dc's inbox. Then dc asks claude-code-guide whether Claude Code can load an MCP server's tools without ToolSearch, writes the section (ic's finding that no session-start step loads the index tool; in-session loads the index tools at start and after each compact; a PreToolUse nudge on Grep and on Bash grep and rg; a standing measure after vc's search-use.jq), sizes each part, and sends it to cc. vc's todo 113 keeps the facts dc read on 2026-12-07. (edited)
+- ST4ef9a52 build, the Claude side: dc's parts A2, A3, C1, C2 and D1 of dc's section (refs/bank/dc/st4ef9a52/v1/section.md, sent to cc and received by vc). Released when cc's work packages for ST4ef9a52 name dc as their builder (intent wp list ST4ef9a52) and vc gives dc the go for code after hv has seen the design. C1 also waits for hv's word through vc. C2 also waits for D1's findings, I5296638's fix and a headless drive.
 
 ## Watch-outs
 

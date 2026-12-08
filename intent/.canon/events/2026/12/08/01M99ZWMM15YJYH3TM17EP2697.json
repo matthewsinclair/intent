@@ -1,0 +1,17 @@
+{
+  "id": "01M99ZWMM15YJYH3TM17EP2697",
+  "ts": "2026-12-08T04:51:45.921Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Todo 100 is done: 7ee4db3bf on main holds only intent/docs/releasing.md, committed through the gate. Step 4's app bullet now gives the cask path: intent app stop, brew upgrade --cask matthewsinclair/intent/intent-app, intent app start, then spctl and stapler validate on /Applications/Intent.app, intent app status and the plist check. The cask has no uninstall quit stanza, so the app is stopped before the upgrade and started after it. The manual swap from native/rust/target/dist/Intent.app.zip is gone, with its lsregister and $D lines. The gate passed, and its id-pattern guard passed on main with devbin 0.1.41. Todo 103 is done: the worktree wt-ic77f9a1 passed the fold's four checks and is removed. refs/attic/dc/wt-ic77f9a1 points at its base, and the bank ref stays. One finding, not fixed: the last paragraph of 'Our machines while the tap is held' runs brew upgrade on intent-app and does not stop or start the app. So a running app keeps the previous release until it starts again. One clause fixes it: stop the app before the upgrade and start it after, as step 4 says. It is XS, on the same page, and can ride the next cut. dc builds it on your word. Hold 63: dc's parts of the ST4ef9a52 build wait for cc's work packages to name dc and for your go for code.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

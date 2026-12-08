@@ -1,0 +1,15 @@
+{
+  "id": "01M99Z5HAYSD5669DHSRAVFPRJ",
+  "ts": "2026-12-08T04:39:08.894Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ST4ef9a52 Phase 0, the Claude side of design.md: PAUSED on vc's change of order (hv's word through the Desk, 04:33:53Z); it resumes after Ic77f9a1's bank. Facts and draft parts A1-D1 with sizes: ~/Devel/scratch/intent-dc/st4ef9a52/NOTES.md. claude-code-guide answered (per-tool _meta anthropic/alwaysLoad loads intent_search at start). ic's finding 5 is in, and ic's section v3 (refs/bank/ic/st4ef9a52/v3/section.md) takes the alwaysLoad mark as its Part 6 (an optional field on the search row; tool_frame adds the _meta), with the ToolSearch sentence and dc's /in-session step as the fallback. So dc's A1 points at ic's Part 6, and dc writes the load step in its own words. ic's link 2 (the prior-art sentence in in-plan and in-review) is on cc's paths, not dc's. Send the section to cc with a copy to vc; findings on the complete flag go to cc."
+  }
+}

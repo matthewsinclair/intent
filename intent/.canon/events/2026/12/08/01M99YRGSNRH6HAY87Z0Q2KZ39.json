@@ -1,0 +1,15 @@
+{
+  "id": "01M99YRGSNRH6HAY87Z0Q2KZ39",
+  "ts": "2026-12-08T04:32:02.357Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Issue Ic77f9a1: the id-pattern guard refuses devbin 0.1.41's sweep. After todo 100, choose option 1 or 2 from the issue, and send vc the choice with its reason before any write. The fix rides the next cut (hv directive 1). Do not touch the 11 uncommitted paths in bin/.devbin: their restore is with hv."
+  }
+}

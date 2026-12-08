@@ -1,0 +1,15 @@
+{
+  "id": "01M99ZG60AF8WH9JHC5C94R24R",
+  "ts": "2026-12-08T04:44:57.738Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST4ef9a52 Phase 0, the Claude side of design.md, resumed after Ic77f9a1's bank. Facts and draft parts A1-D1 with sizes: ~/Devel/scratch/intent-dc/st4ef9a52/NOTES.md. A1 points at ic's Part 6 (ic's section v3, refs/bank/ic/st4ef9a52/v3/section.md: the alwaysLoad mark on the search row), and dc writes the /in-session load step as the fallback in its own words. ic's link 2 (the prior-art sentence in in-plan and in-review) is on cc's paths. Send the section to cc with a copy to vc; findings on the complete flag go to cc. Then todo 100."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M99ZFRZNNDHNFWHJ3DX708FA",
+  "ts": "2026-12-08T04:44:44.405Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Issue Ic77f9a1 is fixed by option 1, banked, and proved once, for vc to land. (1) Bank: refs/bank/dc/ic77f9a1/v1, blob 7ceb7692206b, base b7f7fbbb2c8e, patch-id 7fddd594c681fcdd867af9add81b1ccf20294a1d. It holds four paths: intent/st/ST0056/parity/tools/id_pattern_check.sh (mode 100755 kept); its canon record intent/.canon/records/ST0056/attachments/parity/tools/id_pattern_check.sh.json and its attachment.put event intent/.canon/events/2026/12/08/01M99ZB9S0418C388BDGRENRFV.json, both written by intent st attach in the worktree's own store; and tests/unit/id_pattern_check.bats. Main is now at 8987b0acb31a, and no commit since the base touches these four paths. (2) The change: the four-digit arm's right border is now ([^-[)]|\\)([^-]|$)|$), so a - after the ) of the class's group marks a date. Only a - does this, as option 1 says, and a ) followed by [ still reads as an id. The REACH comment says this. The control has one new fresh arm (a grouped class that no - follows, still found) and one new plain arm (devbin's grouped date, not found). The bats file has two new cases, one for each. (3) Why option 1: option 2 would take bin/.devbin out of ROOTS, so the census would not see an id shape that devbin's code spells. (4) Proof, once, in the Desk's light slot 01M99ZC8CRXT8DA06WK3EFBGWA, from 04:43:23Z to 04:44:13Z by date -u: bin/devbin test shell tests/unit/id_pattern_check.bats is green and every case passed, measured at b7f7fbbb2 with 4 changed paths, which are the bank's four. Then the guard ran on an index that held the base, the fix and devbin 0.1.41's 11 paths. The 11 were copies identical to main's working tree, staged in dc's worktree only. It exited 0, every control arm fired, and it gave no NEW, STALE, GROWN or ADDED finding. Line 3392 of helpers is the date check. Main's 11 paths were not touched. (5) The worktree ~/Devel/scratch/intent-dc/wt-ic77f9a1 holds exactly the bank, and dc removes it after the landing. dc now goes to the ST4ef9a52 section, then todo 100.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

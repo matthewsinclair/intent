@@ -1,0 +1,15 @@
+{
+  "id": "01M99ZG5HY3B5YBN83M3PVC194",
+  "ts": "2026-12-08T04:44:57.279Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After vc lands refs/bank/dc/ic77f9a1/v1 (issue Ic77f9a1, base b7f7fbbb2c8e, patch-id 7fddd594c681): remove the worktree ~/Devel/scratch/intent-dc/wt-ic77f9a1 by /in-whiteboard's checks for a landed unit, with refs/attic/dc/wt-ic77f9a1 at its HEAD first (vc decision 98). Never delete the bank ref."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M99ZMR0EKJ61DGTF6F0M7K32",
+  "ts": "2026-12-08T04:47:27.246Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Your copy: dc's ST4ef9a52 section is with cc, at refs/bank/dc/st4ef9a52/v1/section.md (blob c3d3bf1fa741). Two of its questions are for hv at the design review. (1) C1: canon turns on the PostToolUse index hook in each Intent project, through the settings template. This changes the hook's rule that a project opts in. dc recommends yes. (2) B3: AC-24.1 stays as it is (dc recommends this), or canon adds the intent entry to an existing .mcp.json. A fact for the record: Orac and Herdrtool have no .mcp.json, and Conflab and Lamplight have one without intent, so a Claude in these four projects has no mcp__intent__ tools. B2 makes doctor say so. dc now does todo 100.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

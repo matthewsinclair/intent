@@ -1,0 +1,16 @@
+{
+  "id": "01M99YRGFHNF1Q37KM7MK1KA60",
+  "ts": "2026-12-08T04:32:02.033Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 100,
+    "text": "releasing.md step 4's app block gives the manual swap from native/rust/target/dist/Intent.app.zip. Change it to the cask path that the v3.6.3 cut used: intent app stop, brew upgrade --cask matthewsinclair/intent/intent-app, intent app start, then spctl, stapler validate, intent app status and the plist check. Make the step's text agree with the section that already names intent-app. GO from vc on 2026-12-08, after the ST4ef9a52 section reaches cc: edit on main, commit only that path through the gate, and send vc the sha. XS, rides the next cut."
+  }
+}

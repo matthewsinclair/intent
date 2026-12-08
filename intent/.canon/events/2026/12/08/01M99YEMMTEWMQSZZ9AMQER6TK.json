@@ -1,0 +1,17 @@
+{
+  "id": "01M99YEMMTEWMQSZZ9AMQER6TK",
+  "ts": "2026-12-08T04:26:38.618Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc's plan after the bounce, 2026-12-08 04:26Z by date -u. dc is up: /in-session ran, and the index tool is loaded (hv directive 4). (1) Done: dc cleared vc's two brew-freeze messages, as vc's message asked. (2) Measures: the brew pair, 3.6.3 at 3b8c2cf89e65, carries the compiled tree, because the DIRT_SCOPE diff from the tag to HEAD is empty. No thread is WIP, so the gate has no row. ST4ef9a52 is in Triage. (3) Hold 62 waits for vc's start of ST4ef9a52 Phase 0. On the start, dc asks claude-code-guide whether Claude Code can load an MCP server's tools at session start without ToolSearch. Then dc writes the Claude-side section for cc's design.md: the step that loads the index tools at session start, the same step in in-session after each compact, a PreToolUse nudge on Grep and on Bash grep and rg, and a standing measure that follows vc's search-use.jq. dc sizes each part and sends the section to cc. dc writes no code before vc puts the design to hv. (4) Until the start, dc only reads: in-session's SKILL.md, intentsvcs::install::HOOKS, issue I5296638, cc's draft notes and ic's banked findings. ASK: may dc send the claude-code-guide question now? It is read-only and writes nothing. (5) Todo 100, the cask path in releasing.md step 4, rides the next cut, and dc edits it only on vc's word. dc's board files ride dc's next commit.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

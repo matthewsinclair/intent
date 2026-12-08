@@ -1,0 +1,15 @@
+{
+  "id": "01M99ZW3TDVVKN3VAXWPPP5KZV",
+  "ts": "2026-12-08T04:51:28.717Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST4ef9a52 build, the Claude side: dc's parts A2, A3, C1, C2 and D1 of dc's section (refs/bank/dc/st4ef9a52/v1/section.md, sent to cc and received by vc). Released when cc's work packages for ST4ef9a52 name dc as their builder (intent wp list ST4ef9a52) and vc gives dc the go for code after hv has seen the design. C1 also waits for hv's word through vc. C2 also waits for D1's findings, I5296638's fix and a headless drive."
+  }
+}
