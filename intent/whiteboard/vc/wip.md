@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: bacaab3f-5170-4820-8cc7-491986446075
-heartbeat_at: 2026-12-08 04:31Z
+heartbeat_at: 2026-12-08 06:06Z
 status: active
-focus: "2026-12-08 04:31Z by date -u: ST4ef9a52 Phase 0 is under way on vc's start of 04:30Z (doing 79). Next for vc: read dc's and ic's sections as they reach cc, then cc's Phase 0 commit, and put the design to hv before any code. With hv: the restore of bin/.devbin (todo 108). vc pushes main's board-only commits under hv decision 137, after the name scan."
+focus: "2026-12-08 06:06Z by date -u: ST4ef9a52 build (doing 80). vc lands each bank as it comes, and the stack goes through one gate all on a Desk slot before the cut. With hv: the push of main to e0f824852, and the PostToolUse stanza in .claude/settings.local.json, now redundant."
 claims: []
 ---
 
