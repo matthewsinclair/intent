@@ -1,0 +1,10 @@
+{
+  "id": "3397c337",
+  "origin": "01M99ZCNM7PX49Q31VPH8NS5C5",
+  "title": "The shell grammar, with Intent's own shell query",
+  "scope": "M",
+  "status": "not-started",
+  "objective": "The index names the functions and the top-level variables that each shell file defines, and the commands that it calls, through the bash grammar and a tags query that Intent writes.",
+  "body": "## Deliverables\n\n- The measure, first: for each dialect, the files whose tree has an error node; the functions that the query finds against the `name() {` and `function name` lines; the binary's size with and without the grammar, by AC-20.4's method; and the growth of the store. It is a record for vc and hv.\n- `index/queries/shell.scm`. A definition is a function's name, or a variable that the file declares or assigns at its top level. A reference is a command's name, as a call.\n- The bats mask: each `@test \"...\"` header becomes spaces of the same length before the parse.\n- zsh, as hv rules in decision (b), and an AC for it.\n- `lang-bash` joins the default features. The comments in `intentsvcs/Cargo.toml` and `index/symbols.rs` cite hv's ruling.\n\n## Approach\n\ndesign.md, section 5.2. The query takes the form of `rust.scm` and `elixir.scm` (ST0076). Phase 0 did not run the measure: the session's permission check refused a scratch install of the grammar's Python bindings, so the measure runs on Intent's own build.\n\n## Dependencies\n\nWP f2b25cd5, for the dialect. hv's decisions (a) and (b), for the default change and the zsh path. The measure waits for neither.\n\n## Risks\n\n- Error nodes in much of the fleet's bash or zsh make many answers say `complete: false` (design.md, section 11).\n- The grammar's node names can move. The workspace pins the grammar, and a test fails when a name moves.\n- References to every command call make the store larger.\n\n## Verification\n\nThe measure's record. One test for each capture of the query, on a fixture of each dialect. One test that a bats file's spans and lines stay true after the mask.\n\n## Builder\n\ncc.\n",
+  "preamble": ""
+}

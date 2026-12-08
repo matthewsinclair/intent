@@ -1,0 +1,8 @@
+{
+  "id": "AC-f1c524c5.3",
+  "text": "The path check of index-freshness.bash does not take an answer as covering a path that an unindexed entry names (issue I5296638, case 8).",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

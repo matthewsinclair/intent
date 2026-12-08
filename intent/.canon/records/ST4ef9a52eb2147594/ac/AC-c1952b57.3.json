@@ -1,0 +1,8 @@
+{
+  "id": "AC-c1952b57.3",
+  "text": "The hook adds at most the rows that a named constant allows, and adds nothing when the grep reads only paths outside the project.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

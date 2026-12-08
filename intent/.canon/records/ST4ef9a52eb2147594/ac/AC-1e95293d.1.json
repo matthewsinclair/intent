@@ -1,0 +1,8 @@
+{
+  "id": "AC-1e95293d.1",
+  "text": "intent index status lists each held file that the index did not parse, under its language and reason with a count for each, and intent_index_status answers the same.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

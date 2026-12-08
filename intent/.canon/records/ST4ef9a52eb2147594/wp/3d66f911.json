@@ -1,0 +1,10 @@
+{
+  "id": "3d66f911",
+  "origin": "01M99ZP560TBYCD78675X2Z59E",
+  "title": "/in-session loads the index tool, or names the CLI",
+  "scope": "XS",
+  "status": "not-started",
+  "objective": "Each session loads Intent's index tool at `/in-session`, after start and after each compact, or learns the CLI form where it has no `mcp__intent__` tools.",
+  "body": "## Deliverables\n\nA new step in `intent/plugins/claude/skills/in-session/SKILL.md`, after step 1, in dc's words (design.md, section 7.2, A2), with the CLI form of B1 (section 7.3).\n\n## Approach\n\ndesign.md, sections 7.2 and 7.3. The step reaches each machine through `intent claude skills sync`.\n\n## Dependencies\n\nNone.\n\n## Risks\n\nNone known.\n\n## Verification\n\nA read of the skill.\n\n## Builder\n\ndc.\n",
+  "preamble": ""
+}

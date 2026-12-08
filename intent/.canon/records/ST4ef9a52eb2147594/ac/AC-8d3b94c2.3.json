@@ -1,0 +1,8 @@
+{
+  "id": "AC-8d3b94c2.3",
+  "text": "An answer over an index with no whole-tree reconcile on record says built: false and complete: false, for a text question too (issue I5296638, case 4).",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

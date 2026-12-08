@@ -1,0 +1,8 @@
+{
+  "id": "AC-dce065c6.1",
+  "text": "Unindexed::words() gives the words of design.md section 6.4 for each reason, for an entry with more files than it names, for the unbuilt state, and for an outline of a file with no language.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M99ZCQAMT6WQRZ2RETNVETPA",
+  "ts": "2026-12-08T04:43:04.538Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST4ef9a52eb2147594/1e95293d"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "intent index status lists the files the index did not parse"
+  }
+}

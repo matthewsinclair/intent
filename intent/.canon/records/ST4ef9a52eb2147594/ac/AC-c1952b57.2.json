@@ -1,0 +1,8 @@
+{
+  "id": "AC-c1952b57.2",
+  "text": "A headless session in an Intent project shows the hook's text after a git grep for a Rust name, and the hook runs once where the project also wired it in .claude/settings.local.json.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

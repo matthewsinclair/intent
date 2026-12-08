@@ -1,0 +1,8 @@
+{
+  "id": "AC-00.1",
+  "text": "For each source form that design.md section 3.1 brings into the index, a def question in a fleet project finds a name that a file of that form defines, or names the file under index.unindexed.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

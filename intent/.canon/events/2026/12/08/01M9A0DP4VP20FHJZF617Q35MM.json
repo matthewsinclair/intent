@@ -1,0 +1,15 @@
+{
+  "id": "01M9A0DP4VP20FHJZF617Q35MM",
+  "ts": "2026-12-08T05:01:04.539Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST4ef9a52 build, cc's parts: WPs f2b25cd5, 3397c337, 8d3b94c2, 6baaa180, bf168759, f1c524c5, dce065c6, 1e95293d, f0ff58b9 and c8587bcd (intent wp list ST4ef9a52). Released when vc gives cc the go for code after hv has seen design.md. Within it, WP 3397c337's default change also waits for hv's decisions (a) and (b), f2b25cd5's .heex row for (c), c8587bcd for (e) and f0ff58b9 for (f). WP 3397c337's measure waits for the go only."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-f1c524c5.2",
+  "text": "An answer from a daemon that sends no paths reads with an empty list and a total of zero.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

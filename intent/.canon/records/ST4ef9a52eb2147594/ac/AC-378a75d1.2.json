@@ -1,0 +1,8 @@
+{
+  "id": "AC-378a75d1.2",
+  "text": "The help of the lang and path flags says that each one narrows what complete is judged for.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

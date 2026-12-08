@@ -1,0 +1,8 @@
+{
+  "id": "AC-6baaa180.2",
+  "text": "When intentd starts to watch a project with no marker on record, it runs a whole-tree reconcile off the request path, and the marker is then on record.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-f2b25cd5.3",
+  "text": "A file whose first line names no language keeps no language, and a known extension decides before the first line.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

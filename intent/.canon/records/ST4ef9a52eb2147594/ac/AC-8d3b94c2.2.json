@@ -1,0 +1,8 @@
+{
+  "id": "AC-8d3b94c2.2",
+  "text": "path and lang scope the whole verdict: a path that reaches only Rust files, in a project that declares shell, answers complete: true (issue I5296638, case 5).",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

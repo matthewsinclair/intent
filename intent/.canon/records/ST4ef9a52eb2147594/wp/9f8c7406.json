@@ -1,0 +1,10 @@
+{
+  "id": "9f8c7406",
+  "origin": "01M99ZP76V7K3ND9EQ3M9B4C24",
+  "title": "A PreToolUse line names the index question before a one-name grep",
+  "scope": "M",
+  "status": "not-started",
+  "objective": "Before a Grep or a Bash grep for one name, the Claude reads the index question to ask in its place, where the index answers for that name.",
+  "body": "## Deliverables\n\n- The hook `pre-tool-index-first`, with the matcher `Grep|Bash`. It returns `additionalContext` and no `permissionDecision`, so it changes no permission.\n- `bash_search_pattern` moves from `post-tool-symbol-context.sh` to a sourced `.bash` file beside `index-freshness.bash`, which both hooks use.\n- An `install::HOOKS` entry and a template entry.\n\n## Approach\n\ndesign.md, section 7.4 (dc's C2). The hook speaks only when the index answers for the name. The recogniser declines a command with no grep word at once, and does not read a command over 512 bytes.\n\n## Dependencies\n\n- The findings of WP 0d379129 show that Claudes still grep first after the other parts land.\n- WPs 8d3b94c2 and f1c524c5: the hook speaks before the grep, so `complete` must be true only when it is.\n- A headless drive proves that `additionalContext` with no `permissionDecision` reaches the model on PreToolUse.\n\nIf the findings do not show the need before the cut, cc proposes to vc that this WP is cancelled, with its reason.\n\n## Risks\n\nOne more hook run before each Bash call.\n\n## Verification\n\nThe headless drive before it ships, and a test of the shared recogniser.\n\n## Builder\n\ndc.\n",
+  "preamble": ""
+}

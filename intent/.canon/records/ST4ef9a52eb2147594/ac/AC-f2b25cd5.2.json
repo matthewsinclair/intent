@@ -1,0 +1,8 @@
+{
+  "id": "AC-f2b25cd5.2",
+  "text": "A file with no #! line whose first line is \"# shellcheck shell=<dialect>\" is held as shell.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

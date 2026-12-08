@@ -1,0 +1,10 @@
+{
+  "id": "8d3b94c2",
+  "origin": "01M99ZCNXKDTY19BW8KSATBCPD",
+  "title": "complete covers the question's reach and names each file the index did not parse",
+  "scope": "M",
+  "status": "not-started",
+  "objective": "An answer says `complete: true` only when the index has read the whole tree and parsed each file in the question's reach. A `false` answer names each file that the index did not parse, with its language and its reason.",
+  "body": "## Deliverables\n\n- The verdict of design.md, section 4: the reach under `path`, `lang` and the kind of question. The declared half of `unindexed_for` goes.\n- A column on `index_file` for why a file named no symbols, which the reconcile writes from `Content.unparsed`, and `parse-errors` for a tree with an error node. A store migration adds it.\n- The answer's `built` field (ic's shape, design.md section 6.2). It is true when the whole-tree marker of WP 6baaa180 is on record, and `complete` reads it. The empty-index note becomes the unbuilt note.\n\n## Approach\n\ndesign.md, sections 4 and 5.3. `IndexFreshness::complete()` stays a computed value.\n\n## Dependencies\n\nWP f2b25cd5, so that each script has its language. WP 6baaa180, for the marker. It lands in one bank with WP f1c524c5.\n\n## Risks\n\n- The store migration runs on open, so the work drives it on a clone.\n- The `parse-errors` rate, which WP 3397c337 measures first.\n\n## Verification\n\nUnit tests on `unindexed_for` and `complete()`. One migration test. One reconcile test that stores each reason.\n\n## Builder\n\ncc.\n",
+  "preamble": ""
+}

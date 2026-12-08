@@ -1,0 +1,8 @@
+{
+  "id": "AC-f2b25cd5.4",
+  "text": "The reconcile writes the detected language to index_file.lang, and the raised EXTRACTOR_VERSION makes it read each held file again.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

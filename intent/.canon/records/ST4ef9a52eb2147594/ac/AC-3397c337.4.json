@@ -1,0 +1,8 @@
+{
+  "id": "AC-3397c337.4",
+  "text": "In a bats file, the body of each test parses as bash, and each span and line number stays true after the mask.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

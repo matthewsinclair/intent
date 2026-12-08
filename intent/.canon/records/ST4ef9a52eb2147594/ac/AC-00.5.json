@@ -1,0 +1,8 @@
+{
+  "id": "AC-00.5",
+  "text": "Before the release run, vc runs the autopsy check grep_before_index across the team's sessions, and each finding is judged.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

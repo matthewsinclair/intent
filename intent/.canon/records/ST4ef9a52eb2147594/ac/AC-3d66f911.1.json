@@ -1,0 +1,8 @@
+{
+  "id": "AC-3d66f911.1",
+  "text": "/in-session has a step that loads mcp__intent__intent_search through ToolSearch where it is deferred, and names the intent search CLI form where the session has no mcp__intent__ tools.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

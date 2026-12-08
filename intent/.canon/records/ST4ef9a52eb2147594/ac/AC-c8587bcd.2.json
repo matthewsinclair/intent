@@ -1,0 +1,8 @@
+{
+  "id": "AC-c8587bcd.2",
+  "text": "A project that declined with --skip-settings, or that declares the intent server, gets no finding.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

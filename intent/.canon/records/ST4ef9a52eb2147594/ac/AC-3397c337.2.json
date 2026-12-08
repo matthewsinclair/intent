@@ -1,0 +1,8 @@
+{
+  "id": "AC-3397c337.2",
+  "text": "A def question finds each function that a bash, sh or bats fixture defines, and each variable that the fixture declares or assigns at its top level.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

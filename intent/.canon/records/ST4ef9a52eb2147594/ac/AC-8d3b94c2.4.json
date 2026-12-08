@@ -1,0 +1,8 @@
+{
+  "id": "AC-8d3b94c2.4",
+  "text": "The reconcile stores why a file named no symbols (no-grammar, no-tags-query, not-declared, unparsable or parse-errors), and a store migration adds the column.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

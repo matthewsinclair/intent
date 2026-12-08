@@ -1,0 +1,10 @@
+{
+  "id": "c8587bcd",
+  "origin": "01M99ZP69AH0377T5JF8EE7DZ9",
+  "title": "intent doctor finds a project that declares no intent MCP server",
+  "scope": "S",
+  "status": "not-started",
+  "objective": "`intent doctor` tells a project that wires Claude Code and declares no `intent` MCP server how to add it.",
+  "body": "## Deliverables\n\nA new Advisory finding in `native/rust/crates/intentsvcs/src/doctor.rs`. Its remedy names both cases, an absent `.mcp.json` and one that names other servers only, in the words that hv's decision (e) sets.\n\n## Approach\n\ndesign.md, section 7.3 (dc's B2). A project that declined with `--skip-settings` carries no Intent hook door, so it gets no finding.\n\n## Dependencies\n\nhv's decision (e).\n\n## Risks\n\nAn Advisory finding does not refuse a commit, so a project can leave it.\n\n## Verification\n\nOne doctor test for each case: no file, a file with other servers only, and a project that declined.\n\n## Builder\n\ncc.\n",
+  "preamble": ""
+}

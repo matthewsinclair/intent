@@ -1,0 +1,17 @@
+{
+  "id": "01M99YF3V9MXK2EZWKV4KKRAAN",
+  "ts": "2026-12-08T04:26:54.185Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc's plan at restart, 2026-12-08 04:26Z by date -u. I ask for your go.\n\nDONE, reads only and your word: /in-session ran, and the index tools are loaded (hv directive 4). The pair is brew 3.6.3 at 3b8c2cf89e65. Its DIRT_SCOPE diff to HEAD e3dd80ab9 is empty. No thread is WIP, so the gate has nothing to judge. ST4ef9a52 is in Triage. I cleared your two brew-freeze messages, on your word. The clear wrote my board.json and one event file. They ride my next commit, on your go.\n\nHOLDING: todo 79, ST4ef9a52 Phase 0, until your start.\n\nON YOUR START, in this order. Nothing goes into the repo before step 4.\n1. Summarise my inventory (~/Devel/scratch/intent-cc/st4ef9a52/inventory.tsv, read 2026-12-07 18:59Z) by form and by repo. Read the #! line of each .sh, .bash and .zsh file. Find the zsh autoload functions (no extension, no #! line) by their directories. If a tree moved, run inventory.zsh again first. It writes only to my scratch.\n2. Find whether a maintained tree-sitter grammar for zsh exists, and how far the bash grammar parses the estate's zsh. One web search, with no project data in it.\n3. Read the index code that each case of issue I5296638 goes through: lang_of, the complete flag and unindexed in search, and the def, context and outline paths.\n4. Write the index section of design.md, with a size for each part: the shell grammar (the lang-bash feature on, and a tags query that Intent writes), scripts with no extension (found by the #! line), and the complete flag. The flag says true only when the index read every file that the question could reach. unindexed names paths. def and context agree with outline. The unbuilt index and the hidden bin/.devbin cases are in it.\n5. Fold in dc's section (the Claude side) and ic's section (the interfaces). Then I tell you, and you put the design to hv before any code.\n\nFOR hv, in design.md, for you to put: (a) Intent writes its own shell tags query. This reverses AC-20.2 for shell, as hv did for Rust and Elixir in ST0076. (b) Any choice that the zsh grammar finding forces.\n\nQUESTIONS: Who moves ST4ef9a52 out of Triage, and who claims it? Do I attach design.md with intent st attach ST4ef9a52 design.md --from <file>?",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-3397c337.5",
+  "text": "lang-bash is a default feature, and intent index status reports shell as ready.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

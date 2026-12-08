@@ -1,0 +1,8 @@
+{
+  "id": "AC-378a75d1.1",
+  "text": "The search row's when_to_use and the MCP server instructions take the grep rule, the lang rule, the sentence on built: false and the sentence on a file's language from one home, and a test fails when either text leaves it.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

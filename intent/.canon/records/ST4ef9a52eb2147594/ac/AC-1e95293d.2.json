@@ -1,0 +1,8 @@
+{
+  "id": "AC-1e95293d.2",
+  "text": "Over an index that was never built, intent index status shows built: no and names intent index rebuild.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

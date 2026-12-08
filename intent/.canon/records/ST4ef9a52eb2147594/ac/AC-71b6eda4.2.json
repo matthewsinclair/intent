@@ -1,0 +1,8 @@
+{
+  "id": "AC-71b6eda4.2",
+  "text": "A headless Claude Code session in an Intent project calls mcp__intent__intent_search with no ToolSearch call.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

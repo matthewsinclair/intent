@@ -1,0 +1,8 @@
+{
+  "id": "AC-9f8c7406.2",
+  "text": "The shared recogniser finds the one name of a Grep call and of a Bash grep, rg or git grep, declines a command with no grep word, and does not read a command over 512 bytes.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

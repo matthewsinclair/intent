@@ -1,0 +1,8 @@
+{
+  "id": "AC-bf168759.1",
+  "text": "A text answer takes hits from the prose and canon table and from the code table in turn, by rank within each, so a limit of 2 or more returns a code hit when one matches (issue I5296638, case 6).",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-f1c524c5.1",
+  "text": "Each unindexed entry carries paths, sorted and cut at UNINDEXED_NAMED, and paths_total, the count of all its files.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

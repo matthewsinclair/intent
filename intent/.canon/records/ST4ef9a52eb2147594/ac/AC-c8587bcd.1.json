@@ -1,0 +1,8 @@
+{
+  "id": "AC-c8587bcd.1",
+  "text": "intent doctor gives an Advisory finding with a remedy where a project's .claude/settings.json carries Intent's hook door and its .mcp.json is absent or declares no intent server.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

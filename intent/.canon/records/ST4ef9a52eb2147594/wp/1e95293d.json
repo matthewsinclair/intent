@@ -1,0 +1,10 @@
+{
+  "id": "1e95293d",
+  "origin": "01M99ZCQAMT6WQRZ2RETNVETPA",
+  "title": "intent index status lists the files the index did not parse",
+  "scope": "S",
+  "status": "not-started",
+  "objective": "`intent index status` and the MCP tool `intent_index_status` list each file that the index holds and did not parse, by language and reason, and say when the index was never built.",
+  "body": "## Deliverables\n\n- An `unindexed:` block in the form of the `skipped:` block: one line for each language and reason with its count, then each path. It lists the reasons of design.md, section 4, the two new ones included.\n- `built: no` for an index that was never built, with the remedy `intent index rebuild`.\n- The MCP tool `intent_index_status` answers the same.\n\n## Approach\n\ndesign.md, section 6.5.\n\n## Dependencies\n\nWP f1c524c5, and the reasons that WP 8d3b94c2 stores.\n\n## Risks\n\nThe block lists the whole index, so it can list more files than a question reached. A grep over more files gives no false absence.\n\n## Verification\n\nOne test on the status report's `unindexed:` block and its `built` line.\n\n## Builder\n\ncc, with ic's shape.\n",
+  "preamble": ""
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-3397c337.3",
+  "text": "A context question for a shell function finds each command line that calls it.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

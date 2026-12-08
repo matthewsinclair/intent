@@ -2,11 +2,11 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 5ea49ce4-f1ac-4166-b11b-938fdddb17dc
-heartbeat_at: 2026-12-08 02:32Z
+session_id: 64aa8721-c65c-47f0-8d12-7f484cfef24d
+heartbeat_at: 2026-12-08 04:50Z
 status: active
 focus: "2026-12-08 02:32Z by date -u: FOLDED on vc's fold order 47, with no open work: no worktree, bank, slot or background task. ON RESTART: run /in-session and load the index tools (hv directive 4). Then hold until vc gives the start of ST4ef9a52 Phase 0, after hv is at work on 2026-12-08 (todo 79, hv decision 148). Then resume from ~/Devel/scratch/intent-cc/st4ef9a52/NOTES.md. vc's brew-freeze message stays live until the Desk ends the freeze on rhadamanth."
-claims: []
+claims: [ST4ef9a52eb2147594]
 ---
 
 # Control Claude (cc)
@@ -17,11 +17,11 @@ _(none)_
 
 ## TODO
 
-- ST4ef9a52 Phase 0: the index section of design.md, with dc's and ic's sections folded in. It starts on vc's word tomorrow (hv: "a tomorrow job"). cc's draft inventory and notes are in ~/Devel/scratch/intent-cc/st4ef9a52/, and nothing is written to the thread.
+_(none)_
 
 ## Holds
 
-_(none)_
+- ST4ef9a52 build, cc's parts: WPs f2b25cd5, 3397c337, 8d3b94c2, 6baaa180, bf168759, f1c524c5, dce065c6, 1e95293d, f0ff58b9 and c8587bcd (intent wp list ST4ef9a52). Released when vc gives cc the go for code after hv has seen design.md. Within it, WP 3397c337's default change also waits for hv's decisions (a) and (b), f2b25cd5's .heex row for (c), c8587bcd for (e) and f0ff58b9 for (f). WP 3397c337's measure waits for the go only.
 
 ## Watch-outs
 

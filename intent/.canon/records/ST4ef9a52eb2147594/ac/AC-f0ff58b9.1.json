@@ -1,0 +1,8 @@
+{
+  "id": "AC-f0ff58b9.1",
+  "text": "The rule's text in _AGENTS.md and _CLAUDE.md comes from one home, and a test fails when a template leaves it.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

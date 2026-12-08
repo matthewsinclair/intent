@@ -1,0 +1,8 @@
+{
+  "id": "AC-6baaa180.1",
+  "text": "Only a whole-tree reconcile writes the marker on index_state. A refresh of changed paths leaves it as it was.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-71b6eda4.1",
+  "text": "The tools/list entry of each row marked mcp_always_load carries _meta {\"anthropic/alwaysLoad\": true}, no other entry carries it, and the generator refuses the mark on a row that is not exposed_on_mcp or not read.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-00.4",
+  "text": "hv tries the CLI and TUI search notes on the local build before the release run (hv directive 3).",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

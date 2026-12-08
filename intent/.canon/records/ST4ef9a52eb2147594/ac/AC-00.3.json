@@ -1,0 +1,8 @@
+{
+  "id": "AC-00.3",
+  "text": "A Claude session in an Intent project has mcp__intent__intent_search loaded after start and after each compact, or is told the intent search CLI form where the session has no mcp__intent__ tools.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

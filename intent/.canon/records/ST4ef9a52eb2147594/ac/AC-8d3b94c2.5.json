@@ -1,0 +1,8 @@
+{
+  "id": "AC-8d3b94c2.5",
+  "text": "In a project that declares no language, a def question whose reach holds a script with no extension names the script under index.unindexed (issue I5296638, case 1).",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

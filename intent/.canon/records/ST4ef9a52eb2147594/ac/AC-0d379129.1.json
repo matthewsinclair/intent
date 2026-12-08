@@ -1,0 +1,8 @@
+{
+  "id": "AC-0d379129.1",
+  "text": "The check gives one finding for a grep-class search before any index-class search in a part of a session, none when an index search comes first, and one in each part when a compact falls between the two.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

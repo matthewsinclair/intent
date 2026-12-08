@@ -1,0 +1,10 @@
+{
+  "id": "dce065c6",
+  "origin": "01M99ZCQ0XTY2DBABTD3JS6J0R",
+  "title": "The search notes name the files",
+  "scope": "S",
+  "status": "not-started",
+  "objective": "The CLI and TUI notes of a search name the files that the index did not read, and say when the index was never built, in ic's words.",
+  "body": "## Deliverables\n\n`Unindexed::words()` gives the words of design.md, section 6.4: for each reason, for an entry with more files than it names, for the unbuilt state, and for an outline of a file with no language. The clause \"nor in any file without an extension\" goes.\n\n## Approach\n\ndesign.md, section 6.4. `Unindexed::words()` stays the one home of the CLI and TUI words. The constant of WP f1c524c5 also limits the length of the TUI's note line.\n\n## Dependencies\n\nWP f1c524c5.\n\n## Risks\n\nIt is a UI change: hv tries the notes on the local build before the release run (hv directive 3, AC-00.4).\n\n## Verification\n\nUnit tests on `Unindexed::words()`, one for each case of design.md, section 6.4.\n\n## Builder\n\ncc, with ic's words.\n",
+  "preamble": ""
+}

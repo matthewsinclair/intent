@@ -1,0 +1,8 @@
+{
+  "id": "AC-00.2",
+  "text": "Issue I5296638 is closed, and its close names the work package that fixes each case.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

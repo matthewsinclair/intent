@@ -1,0 +1,8 @@
+{
+  "id": "AC-c1952b57.1",
+  "text": "The settings template wires post-tool-symbol-context on PostToolUse with the matcher Grep|Bash, and the merge keeps the owner's entries.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-f2b25cd5.1",
+  "text": "A file with no extension whose #! line names bash, sh, dash, ksh, zsh or bats is held as shell, and one that names elixir, lua or swift is held as that language. env and its flags are skipped.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}
