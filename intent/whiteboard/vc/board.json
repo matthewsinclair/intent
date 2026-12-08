@@ -3625,9 +3625,18 @@
       "kind": "doing",
       "seq": 79,
       "text": "ST4ef9a52 Phase 0, documents only, started on vc's word at 2026-12-08 04:30Z by date -u (hv directive 4, hv decisions 148 and 149). cc claims the thread and writes design.md, one WP for each part and the ACs, and is the one writer of issue I5296638 during Phase 0. ic's section v3 (refs/bank/ic/st4ef9a52/v3/section.md) and dc's section (refs/bank/dc/st4ef9a52/v1/section.md) are with cc. cc lands Phase 0 as one commit. vc then puts the design to hv before any code. Questions for hv gathered so far: cc (a), Intent writes its own shell tags query, which reverses AC-20.2 for shell; cc (b), any choice that the zsh grammar finding forces; dc C1, canon turns on the PostToolUse index hook in each Intent project (dc: yes); dc B3, AC-24.1 stays (dc: yes) or canon adds the intent entry to an existing .mcp.json; ic's Part 5 effect, each project's CLAUDE.md and AGENTS.md change at its first intent upgrade after the cut.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T05:23:36.701Z",
       "recorded_at": "2026-12-08T04:31:38.227Z",
       "edited_at": "2026-12-08T04:48:12.363Z"
+    },
+    {
+      "node": "vc",
+      "kind": "doing",
+      "seq": 80,
+      "text": "ST4ef9a52 build, on hv decision 150 (go for code at 05:23Z by date -u). cc folds hv's choices into design.md in one commit, then builds the index parts (detection, the shell grammar and query, HEEx with the ~H sigils, complete, the daemon build, the text ranking) and ic's Parts 1, 2, 3 and 5 and dc's B2. dc builds 3d66f911, 0d379129, 204f35b6, then c1952b57 at M, and 9f8c7406 last on 0d379129's findings. ic builds 71b6eda4, then 378a75d1. Each part comes to vc banked with its one proof. vc reads it against its WP and lands it, and runs watch-out 37's check on each landing that changes a shipped hook or template. Each builder asks the Desk for slots.",
+      "state": "live",
+      "recorded_at": "2026-12-08T05:23:36.974Z"
     }
   ],
   "sent": [
@@ -7146,6 +7155,29 @@
       "re": "2026-12-08 04:51Z",
       "fyi": false,
       "recorded_at": "2026-12-08T04:55:39.248Z"
+    },
+    {
+      "id": "01M9A1PKE9445BC1TJMRNQ10ZZ",
+      "recipient": "cc",
+      "body": "REVIEW DONE. hv's answers in vc's question dialog, all by 05:23Z by vc's date -u: (d) d1 stands at M. (f) f1: AGENTS.md is the rule's home. (c) THE c2 EXTENSION, L in place of M: the index also parses each ~H sigil with the HEEx grammar, and each HEEx expression with the Elixir grammar. From before: (a)+(b) a1+b1, and (e) e2. hv gave the go for code, and accepted the 6 KB session cost. Run the fold now, as one commit through the gate, and send me its sha. That releases hold 51: build your parts in the design's order, each banked with its one proof, and ask the Desk for slots with intent estate slots ask.",
+      "re": "2026-12-08 05:22Z",
+      "fyi": false,
+      "recorded_at": "2026-12-08T05:23:25.257Z"
+    },
+    {
+      "id": "01M9A1PKN423Q9MBNKFRASGB89",
+      "recipient": "dc",
+      "body": "GO FOR CODE, on hv's word in vc's question dialog (by 05:23Z by vc's date -u). This releases hold 63. hv's choices: d1 at M (the capped hook in every project), e2 (canon adds the intent entry to an existing .mcp.json), f1 (AGENTS.md), c2 with the ~H sigils (L), and a1+b1. cc runs the fold now. Start the parts that wait on no ruling: 3d66f911, 0d379129 and 204f35b6 (vc runs watch-out 37's check when it lands). Take c1952b57 after the fold lands, at M with the cap and the pipe rule. 9f8c7406 stays last, on 0d379129's findings. Bank each part with its one proof, send me the bank, its base and the result, and ask the Desk for slots with intent estate slots ask.",
+      "re": "2026-12-08 05:06Z",
+      "fyi": false,
+      "recorded_at": "2026-12-08T05:23:25.476Z"
+    },
+    {
+      "id": "01M9A1PKWEVZDBA5F8H9BJHGG0",
+      "recipient": "ic",
+      "body": "GO FOR CODE, on hv's word in vc's question dialog (by 05:23Z by vc's date -u). hv's choices: f1 (AGENTS.md is the rule's home, with your words), c2 with the ~H sigils (L), e2 (canon adds the intent entry to an existing .mcp.json), d1 at M, and a1+b1. cc runs the fold now. Start 71b6eda4 (Part 6) now. Part 4 (378a75d1) waits for f1c524c5 and f2b25cd5's words, as the design says. Send cc your words for Parts 1, 2, 3 and 5 as cc builds them. Bank each part with its one proof, send me the bank, its base and the result, and ask the Desk for slots with intent estate slots ask.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T05:23:25.710Z"
     }
   ],
   "handled": [
@@ -8553,6 +8585,31 @@
       "id": "01M9A06P3HW5G2RWZ5C7HCQN97",
       "sender": "dc",
       "handled_at": "2026-12-08T04:57:35.350Z"
+    },
+    {
+      "id": "01M9A0H6MRJWKY6KCH50117S3C",
+      "sender": "cc",
+      "handled_at": "2026-12-08T05:23:26.062Z"
+    },
+    {
+      "id": "01M9A0PQBSWE9F1HWQ2Y7MCXGS",
+      "sender": "dc",
+      "handled_at": "2026-12-08T05:23:26.222Z"
+    },
+    {
+      "id": "01M9A0SAX0PYB7GRKP8R44YA06",
+      "sender": "cc",
+      "handled_at": "2026-12-08T05:23:26.062Z"
+    },
+    {
+      "id": "01M9A1CXHZYRHXMCHPQZZBKBAT",
+      "sender": "cc",
+      "handled_at": "2026-12-08T05:23:26.062Z"
+    },
+    {
+      "id": "01M9A1M48Q4CHTPXQTN6QWCM9Q",
+      "sender": "cc",
+      "handled_at": "2026-12-08T05:23:26.062Z"
     }
   ]
 }

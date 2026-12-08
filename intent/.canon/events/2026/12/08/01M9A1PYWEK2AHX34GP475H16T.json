@@ -1,0 +1,15 @@
+{
+  "id": "01M9A1PYWEK2AHX34GP475H16T",
+  "ts": "2026-12-08T05:23:36.974Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST4ef9a52 build, on hv decision 150 (go for code at 05:23Z by date -u). cc folds hv's choices into design.md in one commit, then builds the index parts (detection, the shell grammar and query, HEEx with the ~H sigils, complete, the daemon build, the text ranking) and ic's Parts 1, 2, 3 and 5 and dc's B2. dc builds 3d66f911, 0d379129, 204f35b6, then c1952b57 at M, and 9f8c7406 last on 0d379129's findings. ic builds 71b6eda4, then 378a75d1. Each part comes to vc banked with its one proof. vc reads it against its WP and lands it, and runs watch-out 37's check on each landing that changes a shipped hook or template. Each builder asks the Desk for slots."
+  }
+}

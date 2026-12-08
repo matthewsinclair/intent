@@ -1,0 +1,17 @@
+{
+  "id": "01M9A1PKWEVZDBA5F8H9BJHGFZ",
+  "ts": "2026-12-08T05:23:25.710Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO FOR CODE, on hv's word in vc's question dialog (by 05:23Z by vc's date -u). hv's choices: f1 (AGENTS.md is the rule's home, with your words), c2 with the ~H sigils (L), e2 (canon adds the intent entry to an existing .mcp.json), d1 at M, and a1+b1. cc runs the fold now. Start 71b6eda4 (Part 6) now. Part 4 (378a75d1) waits for f1c524c5 and f2b25cd5's words, as the design says. Send cc your words for Parts 1, 2, 3 and 5 as cc builds them. Bank each part with its one proof, send me the bank, its base and the result, and ask the Desk for slots with intent estate slots ask.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

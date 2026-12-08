@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST4ef9a52 Phase 0, documents only, started on vc's word at 2026-12-08 04:30Z by date -u (hv directive 4, hv decisions 148 and 149). cc claims the thread and writes design.md, one WP for each part and the ACs, and is the one writer of issue I5296638 during Phase 0. ic's section v3 (refs/bank/ic/st4ef9a52/v3/section.md) and dc's section (refs/bank/dc/st4ef9a52/v1/section.md) are with cc. cc lands Phase 0 as one commit. vc then puts the design to hv before any code. Questions for hv gathered so far: cc (a), Intent writes its own shell tags query, which reverses AC-20.2 for shell; cc (b), any choice that the zsh grammar finding forces; dc C1, canon turns on the PostToolUse index hook in each Intent project (dc: yes); dc B3, AC-24.1 stays (dc: yes) or canon adds the intent entry to an existing .mcp.json; ic's Part 5 effect, each project's CLAUDE.md and AGENTS.md change at its first intent upgrade after the cut. (edited)
+- ST4ef9a52 build, on hv decision 150 (go for code at 05:23Z by date -u). cc folds hv's choices into design.md in one commit, then builds the index parts (detection, the shell grammar and query, HEEx with the ~H sigils, complete, the daemon build, the text ranking) and ic's Parts 1, 2, 3 and 5 and dc's B2. dc builds 3d66f911, 0d379129, 204f35b6, then c1952b57 at M, and 9f8c7406 last on 0d379129's findings. ic builds 71b6eda4, then 378a75d1. Each part comes to vc banked with its one proof. vc reads it against its WP and lands it, and runs watch-out 37's check on each landing that changes a shipped hook or template. Each builder asks the Desk for slots.
 
 ## TODO
 

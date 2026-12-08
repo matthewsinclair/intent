@@ -1,5 +1,5 @@
 ---
-verblock: "08 Dec 2026:v4.75: vc - DOING and TODO only"
+verblock: "08 Dec 2026:v4.76: vc - DOING and TODO only"
 intent_version: 3.6.3
 ---
 
@@ -7,7 +7,7 @@ intent_version: 3.6.3
 
 ## DOING
 
-- ST4ef9a52 Phase 0, documents only (hv directive 4, hv decision 148): cc writes design.md, the WPs and the ACs with dc's and ic's sections, and vc puts the design to hv before any code.
+- ST4ef9a52 build, on hv decision 150: cc folds hv's choices into design.md, then cc, dc and ic build in the design's order, and vc lands each bank (vc's doing 80).
 
 ## TODO
 
