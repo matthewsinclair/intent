@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 5168d341-43a4-41d3-a6e6-4b98ccc990fb
-heartbeat_at: 2026-12-08 08:54Z
+heartbeat_at: 2026-12-08 09:03Z
 status: active
-focus: "2026-12-08 08:45Z by date -u: ST4ef9a52 WPs dce065c6, 1e95293d and 378a75d1 are on main at 0d2388b43 and done. Their rows are green or satisfied, and wt-ic-p234 is removed. Now: one read of the shape of dc's f0ff58b9 diff, which pins ic's rule home. Then hold for vc's word."
+focus: "ST4ef9a52: the CHANGELOG draft is read by vc. The bank waits for the last three WPs to land. dc's f0ff58b9 bank carries ic's when_to_use fix (refs/bank/ic/st4ef9a52/wtu/v1)."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- The CHANGELOG section of the next release (releasing.md step 2), on vc's NEXT of 2026-12-08: the issues closed since v3.6.3, read from their landing commits, and the changes of ST4ef9a52 that a user can see, in STE, headed for X.Y.Z. Draft now. Bank it after the last part of ST4ef9a52 lands. vc reads it once, with no run.
+_(none)_
 
 ## TODO
 
@@ -21,7 +21,7 @@ claims: []
 
 ## Holds
 
-_(none)_
+- The CHANGELOG bank (releasing.md step 2), held until WPs 3397c337 (shell), 9aa3a24d (HEEx) and f0ff58b9 (Finding code) of ST4ef9a52 land on main. The draft is in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog, and vc read it once and found it right. At the bank: check the shell, HEEx and Finding code entries against their landing commits. Fix design.md 6.6 (the when_to_use sentence) and 6.7 (the two template drafts, in the landed words), with the canon record. No run.
 
 ## Watch-outs
 

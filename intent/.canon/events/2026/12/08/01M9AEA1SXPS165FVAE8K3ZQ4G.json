@@ -1,0 +1,15 @@
+{
+  "id": "01M9AEA1SXPS165FVAE8K3ZQ4G",
+  "ts": "2026-12-08T09:03:45.469Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The CHANGELOG bank (releasing.md step 2), held until WPs 3397c337 (shell), 9aa3a24d (HEEx) and f0ff58b9 (Finding code) of ST4ef9a52 land on main. The draft is in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog, and vc read it once and found it right. At the bank: check the shell, HEEx and Finding code entries against their landing commits. Fix design.md 6.6 (the when_to_use sentence) and 6.7 (the two template drafts, in the landed words), with the canon record. No run."
+  }
+}
