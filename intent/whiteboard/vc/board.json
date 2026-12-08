@@ -8701,6 +8701,11 @@
       "id": "01M9A856NJPJE6EYKXQ2JK5PKN",
       "sender": "cc",
       "handled_at": "2026-12-08T07:18:14.707Z"
+    },
+    {
+      "id": "01M9A8NY0Z4FHQRT93HP43ZCE2",
+      "sender": "ic",
+      "handled_at": "2026-12-08T07:27:29.843Z"
     }
   ]
 }
