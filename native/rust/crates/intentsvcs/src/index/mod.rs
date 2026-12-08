@@ -44,6 +44,12 @@ pub struct Row {
   /// where no pass that reads files has recorded one, which includes every
   /// file an older extractor wrote.
   pub symbols_version: Option<i64>,
+  /// Why the index names no symbols, or not all of them, in this file, as a
+  /// [`symbols::reason`] spelling (ST4ef9a52, WP 8d3b94c2). `None` for a
+  /// file that a ready grammar parsed into a tree with no error node, and for
+  /// a file with no source language. Only a pass that read the file writes
+  /// it.
+  pub unindexed_reason: Option<String>,
 }
 
 /// What one incremental pass did.

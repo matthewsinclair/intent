@@ -6812,8 +6812,7 @@ impl Facade {
     ask: &crate::search::SearchQuery,
   ) -> Result<crate::search::SearchAnswer, FacadeError> {
     use crate::search::{
-      Hit, HitKind, IndexFreshness, Located, SearchAnswer, Span, Tier, TierGroup, Unanswered,
-      snippet,
+      Hit, HitKind, Located, SearchAnswer, Span, Tier, TierGroup, Unanswered, snippet,
     };
 
     // ST0076 WP-07: a search by target is refused here, before any tier runs,
@@ -6847,10 +6846,7 @@ impl Facade {
       }
     })?;
 
-    let mut index = IndexFreshness::new(self.corpora()?);
-    // Issue 0369: the age of the index this answer read, as its reconcile
-    // stamped it.
-    index.reconciled_at = self.store.reconciled_at().map_err(FacadeError::Store)?;
+    let mut index = self.index_freshness()?;
     index.resolution = level_three.states.clone();
 
     // Issue 0370: a file the index holds as skipped is part of the answer's
@@ -6936,7 +6932,7 @@ impl Facade {
         name: section.path.clone(),
         // A file's owner is its path, which is already in `path`.
         owner: None,
-        lang: self.lang_of(&section.path),
+        lang: self.lang_of(&section.path)?,
         path: section.path.clone(),
         span: match located {
           Located::At(line) => Some(Span::line(line)),
@@ -7212,29 +7208,31 @@ impl Facade {
       ));
     }
 
-    let mut hits: Vec<Hit> = stored
-      .into_iter()
-      .filter_map(|row| {
-        // **AN INCOMPARABLE VECTOR IS DROPPED, NOT SCORED AT ZERO.** Zero is a
-        // real cosine, so a row of the wrong width would land mid-ranking.
-        let score = f64::from(cosine(asked, &row.vector)?);
-        Some(Hit {
-          kind: HitKind::File,
-          name: row.chunk_id.clone(),
-          owner: None,
-          lang: self.lang_of(&row.chunk_id),
-          path: row.chunk_id,
-          // A vector covers a unit, and nothing chunks yet, so there is no span
-          // to claim and no line to show. Both arrive with the chunker.
-          span: None,
-          score,
-          snippet: String::new(),
-          stale: false,
-          symbol: None,
-        })
-      })
-      .filter(|hit| ask.keeps(hit))
-      .collect();
+    let mut hits: Vec<Hit> = Vec::new();
+    for row in stored {
+      // **AN INCOMPARABLE VECTOR IS DROPPED, NOT SCORED AT ZERO.** Zero is a
+      // real cosine, so a row of the wrong width would land mid-ranking.
+      let Some(score) = cosine(asked, &row.vector).map(f64::from) else {
+        continue;
+      };
+      let hit = Hit {
+        kind: HitKind::File,
+        name: row.chunk_id.clone(),
+        owner: None,
+        lang: self.lang_of(&row.chunk_id)?,
+        path: row.chunk_id,
+        // A vector covers a unit, and nothing chunks yet, so there is no span
+        // to claim and no line to show. Both arrive with the chunker.
+        span: None,
+        score,
+        snippet: String::new(),
+        stale: false,
+        symbol: None,
+      };
+      if ask.keeps(&hit) {
+        hits.push(hit);
+      }
+    }
     // **RANKED WITHIN THE TIER, HIGH COSINE FIRST**, and comparable only here:
     // the lexical tier publishes FTS5's rank, where lower is better, which is
     // why the envelope never blends tiers.
@@ -7242,27 +7240,43 @@ impl Facade {
     Ok(Ok(hits))
   }
 
-  /// The language the index recorded for a path.
-  fn lang_of(&self, path: &str) -> Option<String> {
-    self.store.index_lang(path).ok().flatten()
+  /// The language the index recorded for a path. **A STORE THAT FAILS IS AN
+  /// ERROR, NEVER A HIT WITH NO LANGUAGE** (issue I3f9aa86,
+  /// IN-AG-NO-SILENT-001): read as `None`, the failure became an answer that
+  /// looked whole.
+  fn lang_of(&self, path: &str) -> Result<Option<String>, FacadeError> {
+    self.store.index_lang(path).map_err(FacadeError::Store)
   }
 
-  /// Issue 0548: mark the languages a structural answer could not see. The
-  /// rule is [`crate::search::unindexed_for`]'s; this reads the declaration
-  /// and the rows it judges.
+  /// Issue 0548: mark the files a structural answer could not see. The rule
+  /// is [`crate::search::unindexed_for`]'s; this reads the declaration and the
+  /// rows it judges.
   fn mark_unindexed(
     &self,
     index: &mut crate::search::IndexFreshness,
     ask: &crate::search::SearchQuery,
   ) -> Result<(), FacadeError> {
     let rows = self.store.index_files().map_err(FacadeError::Store)?;
-    let held = rows
-      .iter()
-      .filter_map(|row| row.lang.as_deref().map(|lang| (row.path.as_str(), lang)));
-    for unindexed in crate::search::unindexed_for(&self.project.config().languages, held, ask) {
+    for unindexed in crate::search::unindexed_for(&self.project.config().languages, &rows, ask) {
       index.mark_unindexed(unindexed);
     }
     Ok(())
+  }
+
+  /// The freshness block that every search answer starts from: what the
+  /// index holds, when it was last reconciled (issue 0369), and whether it
+  /// has read the whole tree (ST4ef9a52, WP 6baaa180).
+  fn index_freshness(&self) -> Result<crate::search::IndexFreshness, FacadeError> {
+    let mut index =
+      crate::search::IndexFreshness::new(self.corpora()?, self.index_built_at()?.is_some());
+    index.reconciled_at = self.store.reconciled_at().map_err(FacadeError::Store)?;
+    Ok(index)
+  }
+
+  /// When the index last read the whole tree, or `None` when it never has
+  /// (ST4ef9a52, WP 6baaa180).
+  pub fn index_built_at(&self) -> Result<Option<String>, FacadeError> {
+    self.store.built_at().map_err(FacadeError::Store)
   }
 
   /// Every corpus the index holds, with how its freshness is decided and how
@@ -7527,7 +7541,7 @@ impl Facade {
     ask: &crate::search::SearchQuery,
     outlined: Option<&str>,
   ) -> Result<crate::search::SearchAnswer, FacadeError> {
-    use crate::search::{IndexFreshness, SearchAnswer, Tier, TierGroup};
+    use crate::search::{SearchAnswer, Tier, TierGroup};
     if !Tier::Structural.asked(&ask.tiers) {
       return Err(FacadeError::StructuralTierNotAsked);
     }
@@ -7536,24 +7550,27 @@ impl Facade {
     // the same block as `freshness()` in the same hour; two methods answering
     // "what does this index hold" is the duplication the extraction was for, so
     // mine went and this calls theirs.
-    let mut index = IndexFreshness::new(self.corpora()?);
-    index.reconciled_at = self.store.reconciled_at().map_err(FacadeError::Store)?;
+    let mut index = self.index_freshness()?;
     index.resolution = level_three.states.clone();
     let hits = self.structural_hits(symbols, ask, &level_three, &mut index)?;
     match outlined {
       Some(path) => {
         let declared = &self.project.config().languages;
-        // ST4ef9a52 (WP f2b25cd5): the language that the index recorded,
-        // which a script's first line can give. A path that the index does
-        // not hold has only its extension.
-        let lang = self
-          .store
-          .index_lang(path)
-          .map_err(FacadeError::Store)?
-          .or_else(|| {
-            crate::index::corpus::lang_of(std::path::Path::new(path)).map(str::to_string)
-          });
-        if let Some(unindexed) = crate::search::unindexed_outline(lang.as_deref(), declared, ask) {
+        // ST4ef9a52: the language that the index recorded, which a script's
+        // first line can give (WP f2b25cd5), and the reason its last read
+        // wrote (WP 8d3b94c2). A path that the index does not hold has only
+        // its extension, and no read.
+        let held = self.store.index_row(path).map_err(FacadeError::Store)?;
+        let (lang, recorded) = match &held {
+          Some(row) => (row.lang.clone(), row.unindexed_reason.as_deref()),
+          None => (
+            crate::index::corpus::lang_of(std::path::Path::new(path)).map(str::to_string),
+            None,
+          ),
+        };
+        if let Some(unindexed) =
+          crate::search::unindexed_outline(path, lang.as_deref(), recorded, declared, ask)
+        {
           index.mark_unindexed(unindexed);
         }
       }
@@ -16441,8 +16458,9 @@ impl Facade {
         &content.symbols,
       )
       .map_err(FacadeError::Store)?;
-    // Issue 0369: a rebuild is a whole-scope reconcile, and stamps.
-    self.store.stamp_reconciled().map_err(FacadeError::Store)?;
+    // Issue 0369: a rebuild is a whole-scope reconcile, and stamps. It read the
+    // whole tree, so the stamp records the build too (ST4ef9a52).
+    self.store.stamp_built().map_err(FacadeError::Store)?;
     self.index_report(&rows)
   }
 
@@ -16481,8 +16499,10 @@ impl Facade {
       // says so. A scoped one that found nothing writes nothing: the daemon's
       // watcher hands over `intent/` when the OS coalesces the store's own
       // writes, and a stamp there would be the next event (issues 0354, 0355).
+      // A whole-scope one found the index current over the whole tree, so its
+      // stamp records the build (ST4ef9a52).
       if under.is_none() {
-        self.store.stamp_reconciled().map_err(FacadeError::Store)?;
+        self.store.stamp_built().map_err(FacadeError::Store)?;
       }
       return Ok(crate::index::Refreshed::default());
     }
@@ -16516,7 +16536,13 @@ impl Facade {
       .replace_symbols_for(&touched, &content.symbols)
       .map_err(FacadeError::Store)?;
 
-    self.store.stamp_reconciled().map_err(FacadeError::Store)?;
+    // ST4ef9a52 (WP 6baaa180): only the whole scope records the build. A
+    // refresh of the paths one batch named read only those.
+    match under {
+      None => self.store.stamp_built(),
+      Some(_) => self.store.stamp_reconciled(),
+    }
+    .map_err(FacadeError::Store)?;
     Ok(crate::index::Refreshed {
       updated: upserts.into_iter().map(|r| r.path).collect(),
       removed: change.removed,

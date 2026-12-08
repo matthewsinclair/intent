@@ -412,7 +412,8 @@ mod tests {
 
   #[test]
   fn a_hash_bang_line_names_the_language_by_path_and_through_env() {
-    // AC-f2b25cd5.1.
+    // ST4ef9a52 AT-f2b25cd5.1: a #! line names the language, by path and
+    // through env.
     for (program, lang) in INTERPRETERS {
       for line in [
         format!("#!/bin/{program}\necho\n"),
@@ -425,8 +426,9 @@ mod tests {
 
   #[test]
   fn env_and_its_flags_are_skipped() {
-    // AC-f2b25cd5.1: the flags of `env`, a flag with a value, a `NAME=value`
-    // word, a space after `#!`, the interpreter's own flags and a CRLF end.
+    // ST4ef9a52 AT-f2b25cd5.2: the flags of `env`, a flag with a value, a
+    // `NAME=value` word, a space after `#!`, the interpreter's own flags and a
+    // CRLF end.
     // The value of `-u` is not the program, and the words after `-S` are.
     for (line, lang) in [
       ("#!/usr/bin/env -S bash -e\n", "shell"),
@@ -441,7 +443,7 @@ mod tests {
 
   #[test]
   fn a_shellcheck_line_names_shell() {
-    // AC-f2b25cd5.2.
+    // ST4ef9a52 AT-f2b25cd5.3: a shellcheck directive names shell.
     for line in [
       "# shellcheck shell=bash\n",
       "# shellcheck disable=SC2034 shell=sh\n",
@@ -462,7 +464,7 @@ mod tests {
 
   #[test]
   fn a_first_line_that_names_no_language_gives_none() {
-    // AC-f2b25cd5.3, the first half.
+    // ST4ef9a52 AT-f2b25cd5.4: a first line that names no language gives none.
     for head in [
       &b"#!/usr/bin/env python3\n"[..],
       b"#!/usr/bin/perl -w\n",
@@ -484,7 +486,7 @@ mod tests {
 
   #[test]
   fn a_known_extension_decides_before_the_first_line() {
-    // AC-f2b25cd5.3, the second half.
+    // ST4ef9a52 AT-f2b25cd5.5: a known extension decides before the first line.
     let bash = Some(&b"#!/bin/bash\n"[..]);
     assert_eq!(lang_of_file(Path::new("src/lib.rs"), bash), Some("rust"));
     assert_eq!(lang_of_file(Path::new("bin/deploy"), bash), Some("shell"));

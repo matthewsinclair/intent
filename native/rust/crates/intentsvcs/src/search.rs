@@ -428,6 +428,15 @@ pub struct IndexFreshness {
   /// until WP-18's reconcile exists to write it. A time read at render would
   /// be a plausible value that no event produced.
   pub reconciled_at: Option<String>,
+  /// Whether the index has read the whole tree: a whole-tree reconcile is on
+  /// record (ST4ef9a52, WP 6baaa180 and WP 8d3b94c2).
+  ///
+  /// **A FACT ABOUT THE WHOLE INDEX, AND A TEXT ANSWER READS IT TOO.** An
+  /// index that a watcher filled one change at a time holds only what changed,
+  /// so no answer over it is complete, whatever its tier. On the wire it
+  /// defaults to `true`, so an answer from an older daemon reads as it did
+  /// then.
+  pub built: bool,
   /// Whether THIS answer's search reconciled the index against the tree before
   /// it queried (issue 0484).
   ///
@@ -470,17 +479,18 @@ pub struct IndexFreshness {
 }
 
 /// **`complete` IS COMPUTED AT SERIALISATION AND IS NOT A FIELD.** It is
-/// [`IndexFreshness::complete`] over `skipped`, `stale` and `unindexed`, and holding it as a
-/// field beside the lists that determine it would be a second home for one fact whose
+/// [`IndexFreshness::complete`] over `built`, `skipped`, `stale` and `unindexed`, and holding
+/// it as a field beside the facts that determine it would be a second home for one fact whose
 /// failure mode is the flag saying complete while the lists say otherwise.
 /// This is the whole reason `IndexFreshness` writes its own `Serialize` rather
 /// than deriving one.
 impl Serialize for IndexFreshness {
   fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
     use serde::ser::SerializeStruct;
-    let fields = 7 + usize::from(self.reconciled_at.is_some());
+    let fields = 8 + usize::from(self.reconciled_at.is_some());
     let mut out = serializer.serialize_struct("IndexFreshness", fields)?;
     out.serialize_field("complete", &self.complete())?;
+    out.serialize_field("built", &self.built)?;
     out.serialize_field("reconciled", &self.reconciled)?;
     if let Some(at) = &self.reconciled_at {
       out.serialize_field("reconciled_at", at)?;
@@ -508,6 +518,10 @@ impl<'de> Deserialize<'de> for IndexFreshness {
     struct Carried {
       #[serde(default)]
       reconciled_at: Option<String>,
+      // ST4ef9a52: a daemon built before the marker sends no `built`, and its
+      // answer reads as it did then.
+      #[serde(default = "built_on_an_older_wire")]
+      built: bool,
       #[serde(default)]
       reconciled: bool,
       corpora: BTreeMap<String, CorpusState>,
@@ -523,6 +537,7 @@ impl<'de> Deserialize<'de> for IndexFreshness {
     let carried = Carried::deserialize(deserializer)?;
     Ok(Self {
       reconciled_at: carried.reconciled_at,
+      built: carried.built,
       reconciled: carried.reconciled,
       corpora: carried.corpora,
       skipped: carried.skipped,
@@ -533,12 +548,21 @@ impl<'de> Deserialize<'de> for IndexFreshness {
   }
 }
 
+/// `built` for an answer whose sender wrote none: a daemon built before the
+/// marker existed, whose answer reads as it did then.
+fn built_on_an_older_wire() -> bool {
+  true
+}
+
 impl IndexFreshness {
   /// The freshness of an index holding the given corpora, with nothing skipped,
-  /// nothing stale, and no language's level 3 to report.
-  pub fn new(corpora: BTreeMap<String, CorpusState>) -> Self {
+  /// nothing stale, and no language's level 3 to report. `built` says whether
+  /// a whole-tree reconcile is on record (ST4ef9a52), and every caller states
+  /// it, because no default is safe in both directions.
+  pub fn new(corpora: BTreeMap<String, CorpusState>, built: bool) -> Self {
     Self {
       reconciled_at: None,
+      built,
       reconciled: false,
       corpora,
       skipped: Vec::new(),
@@ -548,9 +572,10 @@ impl IndexFreshness {
     }
   }
 
-  /// Whether this index answered the whole question it was asked: nothing is
-  /// stale, no skip left a gap, and no language the question needed symbols
-  /// from was one the index could not see (issue 0548).
+  /// Whether this index answered the whole question it was asked: it has read
+  /// the whole tree, nothing is stale, no skip left a gap, and no file the
+  /// question needed symbols from was one the index did not parse (issue
+  /// 0548, ST4ef9a52).
   ///
   /// **A SKIP BY POLICY IS NOT INCOMPLETENESS** (issue 0430). Every whole-tree
   /// query on this repository answered `complete: false` for its binaries and
@@ -558,7 +583,16 @@ impl IndexFreshness {
   /// sends a reader of `complete: false` to grep -- so the flag sent every
   /// query to grep while meaning nothing.
   pub fn complete(&self) -> bool {
-    self.stale.is_empty() && self.gaps().next().is_none() && self.unindexed.is_empty()
+    self.built && self.stale.is_empty() && self.gaps().next().is_none() && self.unindexed.is_empty()
+  }
+
+  /// What a reader is owed when the index has never read the whole tree, or
+  /// `None` when it has (ST4ef9a52, WP 8d3b94c2, in ic's words). Every face
+  /// prints this one sentence.
+  pub fn unbuilt_note(&self) -> Option<&'static str> {
+    (!self.built).then_some(
+      "the index has not read this tree yet, so this answer is not complete. Run intent index rebuild to read it.",
+    )
   }
 
   /// The skips that make this answer partial.
@@ -605,19 +639,12 @@ impl IndexFreshness {
     });
   }
 
-  /// Record a language a structural answer could not see (issue 0548).
+  /// Record files of one language that a structural answer could not see,
+  /// with the reason (issue 0548, ST4ef9a52).
   pub fn mark_unindexed(&mut self, unindexed: Unindexed) {
     if !self.unindexed.contains(&unindexed) {
       self.unindexed.push(unindexed);
     }
-  }
-
-  /// **AN INDEX THAT HOLDS NOTHING IS NOT A COMPLETE INDEX.** Without this an
-  /// unpopulated store answers every query the way a genuine miss does --
-  /// exit 0, zero hits -- which is the confident wrong answer AC-19.3 forbids,
-  /// in the one case where it is most believable.
-  pub fn is_empty(&self) -> bool {
-    self.corpora.values().all(|corpus| corpus.files == 0)
   }
 }
 
@@ -650,7 +677,8 @@ impl Skipped {
   }
 }
 
-/// A language a structural answer could not see, and why (issue 0548).
+/// Files of one language that a structural answer could not see, and why
+/// (issue 0548; ST4ef9a52, WP 8d3b94c2 and WP f1c524c5).
 ///
 /// **A FILE NO GRAMMAR PARSES IS A GAP IN A STRUCTURAL ANSWER, NOT AN EMPTY
 /// FILE.** A def, outline or context question finds nothing in it, and until
@@ -659,25 +687,36 @@ impl Skipped {
 /// definition" as the answer, which is also how a Highlander check concludes
 /// that a name is free.
 ///
-/// `lang` is `None` for an outline of a file the index gives no language: it
-/// knows a language only by a file's extension
-/// ([`crate::index::corpus::lang_of`]), so a script without one is unparsed
-/// whatever it is written in.
+/// `lang` is `None` only for an outline of a file with no source language:
+/// no extension, `#!` line or `# shellcheck shell=` line names one
+/// ([`crate::index::corpus::lang_of_file`]).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Unindexed {
   pub lang: Option<String>,
-  /// [`crate::index::symbols::Readiness`]'s spelling for a build with no
-  /// working grammar, [`Unindexed::NOT_DECLARED`], or
+  /// A [`crate::index::symbols::reason`] spelling, or
   /// [`Unindexed::NO_LANGUAGE`].
   pub reason: String,
+  /// The files in the question's reach with this language and this reason,
+  /// in path order, up to [`UNINDEXED_NAMED`] of them.
+  ///
+  /// **DEFAULTED ON THE WIRE**, so an answer from an older daemon, which
+  /// named no files, reads as it did then.
+  #[serde(default)]
+  pub paths: Vec<String>,
+  /// How many files in all have this language and this reason, of which
+  /// `paths` names the first. `intent index status` lists them all.
+  #[serde(default)]
+  pub paths_total: usize,
 }
 
+/// How many files an unindexed entry names before it counts the rest (cc's
+/// ruling, the design's section 4). A bound on the answer, not a
+/// measurement: `intent index status` lists every one.
+pub const UNINDEXED_NAMED: usize = 20;
+
 impl Unindexed {
-  /// A file whose extension names no language the index parses.
+  /// A file with no source language, for an outline of it.
   pub const NO_LANGUAGE: &'static str = "no-language";
-  /// A language this build has a grammar for and the project does not declare:
-  /// the reconcile extracts symbols for declared languages only.
-  pub const NOT_DECLARED: &'static str = "not-declared";
 
   /// What a reader is owed, in the one wording every face prints.
   pub fn words(&self) -> String {
@@ -691,90 +730,107 @@ impl Unindexed {
   }
 }
 
-/// Why the index names no symbols in `lang`'s files, or `None` when it does.
-fn blind_to(lang: &str, declared: &[String]) -> Option<String> {
-  use crate::index::symbols::{Readiness, readiness};
-  match readiness(lang) {
-    Readiness::Ready if declared.iter().any(|d| d == lang) => None,
-    Readiness::Ready => Some(Unindexed::NOT_DECLARED.to_string()),
-    other => Some(other.as_str().to_string()),
-  }
+/// Why the index names no symbols, or not all of them, in one file of
+/// `lang`, or `None` when it names them all (ST4ef9a52, the design's section
+/// 4).
+///
+/// **THE BUILD AND THE DECLARATION ARE READ NOW, AND THE PARSE IS READ FROM
+/// THE RECORD.** This build's grammar and the project's `languages` can change
+/// after the read, so they are judged at the answer. Whether a tree had an
+/// error node is known only to the read, so `recorded` is what the read wrote
+/// ([`crate::index::Row::unindexed_reason`]).
+fn reason_for<'a>(lang: &str, recorded: Option<&'a str>, declared: &[String]) -> Option<&'a str> {
+  crate::index::symbols::blind_to(lang, declared.iter().any(|d| d == lang)).or(recorded)
 }
 
-/// The languages a structural answer could not see (issue 0548, on the rule
-/// vc ruled on 2026-09-24 and recorded in the issue).
+/// Whether a `--lang` filter lets a file of `lang` through. A file with no
+/// language is left out by any filter.
+fn lang_asked(ask: &SearchQuery, lang: Option<&str>) -> bool {
+  ask.langs.is_empty() || lang.is_some_and(|lang| ask.langs.iter().any(|asked| asked == lang))
+}
+
+/// The files a structural answer could not see, one entry for each language
+/// and reason (issue 0548; ST4ef9a52, cc's ruling in the design's section 4).
 ///
-/// A language counts when the index names no symbols in it and EITHER the
-/// project declares it OR the index holds a file of it within the answer's
-/// path. **THE DECLARED HALF IS WHAT REACHES A SCRIPT WITHOUT AN EXTENSION**:
-/// the index gives such a file no language, so no file of the language is ever
-/// held for it, and a project that writes its shell that way -- Devbin's `lib/`
-/// and `cmd/`, this repository's `bin/` and `.githooks/` -- would otherwise
-/// answer complete over every one. The declared half reads only the names the
-/// index gives files, so `author` and `content`, disciplines rather than source
-/// languages, never count. A `--lang` filter that leaves a language out drops
-/// it from both halves.
+/// **THE REACH IS THE FILES THE QUESTION'S FILTERS LET THROUGH.** A file
+/// counts when the index holds it with a source language, the `path` glob and
+/// the `lang` filter let it through, and the index names no symbols in it, or
+/// not all of them (`reason_for`). A file with no source language never
+/// counts: no grammar could name its symbols.
+///
+/// **NO DECLARED HALF.** One stood for scripts with no extension, which the
+/// index gave no language, and so it could name no file and did not read the
+/// `path` filter (issue I5296638, cases 2 and 5). Detection now gives such a
+/// script the language its first line names (WP f2b25cd5), so the script is
+/// in the reach in its own right.
 pub fn unindexed_for<'a>(
   declared: &[String],
-  held: impl IntoIterator<Item = (&'a str, &'a str)>,
+  held: impl IntoIterator<Item = &'a crate::index::Row>,
   ask: &SearchQuery,
 ) -> Vec<Unindexed> {
-  let mut langs: BTreeSet<String> = declared
-    .iter()
-    .filter(|lang| crate::critic::HEADLESS_LANGUAGES.contains(&lang.as_str()))
-    .cloned()
-    .collect();
-  langs.extend(
-    held
-      .into_iter()
-      .filter(|(path, _)| {
-        ask
-          .path
-          .as_deref()
-          .is_none_or(|glob| glob_matches(glob, path))
-      })
-      .map(|(_, lang)| lang.to_string()),
-  );
-  langs
+  let mut files: BTreeMap<(&str, &str), Vec<&str>> = BTreeMap::new();
+  for row in held {
+    let Some(lang) = row.lang.as_deref() else {
+      continue;
+    };
+    let in_reach = lang_asked(ask, Some(lang))
+      && ask
+        .path
+        .as_deref()
+        .is_none_or(|glob| glob_matches(glob, &row.path));
+    if !in_reach {
+      continue;
+    }
+    if let Some(reason) = reason_for(lang, row.unindexed_reason.as_deref(), declared) {
+      files.entry((lang, reason)).or_default().push(&row.path);
+    }
+  }
+  files
     .into_iter()
-    .filter(|lang| ask.langs.is_empty() || ask.langs.contains(lang))
-    .filter_map(|lang| {
-      blind_to(&lang, declared).map(|reason| Unindexed {
-        lang: Some(lang),
-        reason,
-      })
+    .map(|((lang, reason), mut paths)| {
+      paths.sort_unstable();
+      Unindexed {
+        lang: Some(lang.to_string()),
+        reason: reason.to_string(),
+        paths_total: paths.len(),
+        paths: paths
+          .into_iter()
+          .take(UNINDEXED_NAMED)
+          .map(str::to_string)
+          .collect(),
+      }
     })
     .collect()
 }
 
-/// Why an outline of a file in `lang` names no symbols, or `None` when the
-/// index parses it (issue 0548, vc's outline rule): the file has no language
-/// the index parses, or one it names no symbols in. **AN EMPTY OUTLINE OF AN
-/// UNPARSED FILE IS NOT AN ANSWER.** A `--lang` filter that leaves the file out
-/// asks nothing of it, and a file with no language is left out by any.
+/// Why an outline of `path` names no symbols, or not all of them, or `None`
+/// when the index names them all (issue 0548, vc's outline rule): the file has
+/// no source language, or `reason_for` gives a reason. **AN EMPTY OUTLINE OF
+/// AN UNPARSED FILE IS NOT AN ANSWER.** A `--lang` filter that leaves the file
+/// out asks nothing of it.
 ///
-/// `lang` is the language that the index recorded for the file, which the
-/// first line of a script with no extension can give (ST4ef9a52, WP
-/// f2b25cd5).
+/// `lang` and `recorded` are what the index holds for the file: the language
+/// that detection gave it (WP f2b25cd5) and the reason its last read wrote.
 pub fn unindexed_outline(
+  path: &str,
   lang: Option<&str>,
+  recorded: Option<&str>,
   declared: &[String],
   ask: &SearchQuery,
 ) -> Option<Unindexed> {
-  if !ask.langs.is_empty() && !lang.is_some_and(|lang| ask.langs.iter().any(|asked| asked == lang))
-  {
+  if !lang_asked(ask, lang) {
     return None;
   }
-  match lang {
-    None => Some(Unindexed {
-      lang: None,
-      reason: Unindexed::NO_LANGUAGE.to_string(),
-    }),
-    Some(lang) => blind_to(lang, declared).map(|reason| Unindexed {
-      lang: Some(lang.to_string()),
-      reason,
-    }),
-  }
+  let reason = match lang {
+    None => Unindexed::NO_LANGUAGE,
+    Some(lang) => reason_for(lang, recorded, declared)?,
+  };
+  Some(Unindexed {
+    lang: lang.map(str::to_string),
+    reason: reason.to_string(),
+    paths: vec![path.to_string()],
+    paths_total: 1,
+  })
 }
 
 /// The hits of one tier, ranked within it.
@@ -1557,103 +1613,226 @@ mod tests {
 
   #[test]
   fn complete_is_derived_from_the_lists_beside_it() {
-    let mut freshness = IndexFreshness::new(BTreeMap::from([(
-      corpus_key(&Corpus::Canon).to_string(),
-      CorpusState {
-        policy: CANON_POLICY.to_string(),
-        files: 3,
-      },
-    )]));
+    let mut freshness = IndexFreshness::new(
+      BTreeMap::from([(
+        corpus_key(&Corpus::Canon).to_string(),
+        CorpusState {
+          policy: CANON_POLICY.to_string(),
+          files: 3,
+        },
+      )]),
+      true,
+    );
     assert!(freshness.complete());
     freshness.mark_stale("intent/wip.md");
     assert!(!freshness.complete(), "a stale path means incomplete");
     assert_eq!(freshness.stale, vec!["intent/wip.md".to_string()]);
   }
 
-  /// Issue 0548: a language a structural answer could not see makes it
-  /// incomplete, the list crosses the wire, and an envelope from a daemon built
-  /// before the list existed still reads.
+  /// ST4ef9a52 (WP 6baaa180, WP 8d3b94c2): an index with no whole-tree
+  /// reconcile on record answers nothing whole, whatever the lists say, and
+  /// says why in one sentence. An answer from a daemon built before the
+  /// marker reads as it did then.
   #[test]
-  fn a_language_the_answer_could_not_see_makes_it_incomplete() {
-    let mut freshness = IndexFreshness::new(BTreeMap::new());
+  fn an_index_that_never_read_the_whole_tree_is_not_complete() {
+    let unbuilt = IndexFreshness::new(BTreeMap::new(), false);
+    assert!(!unbuilt.complete(), "nothing stale, skipped or unindexed");
+    assert!(
+      unbuilt
+        .unbuilt_note()
+        .is_some_and(|note| note.contains("intent index rebuild")),
+      "the note names the remedy: {:?}",
+      unbuilt.unbuilt_note()
+    );
+    let wire = serde_json::to_string(&unbuilt).expect("serialise");
+    let back: IndexFreshness = serde_json::from_str(&wire).expect("deserialise");
+    assert!(!back.built && !back.complete(), "the fact crosses the wire");
+
+    let built = IndexFreshness::new(BTreeMap::new(), true);
+    assert_eq!(built.unbuilt_note(), None);
+    let older = r#"{"complete":true,"reconciled":false,"corpora":{},"skipped":[],"stale":[],"resolution":{}}"#;
+    let read: IndexFreshness = serde_json::from_str(older).expect("an envelope with no `built`");
+    assert!(read.built && read.complete());
+  }
+
+  /// Issue 0548: a file a structural answer could not see makes it
+  /// incomplete, and the list and its paths cross the wire.
+  ///
+  /// ST4ef9a52 AT-f1c524c5.2: an entry from a daemon that sends no paths reads
+  /// with an empty list and a total of zero.
+  #[test]
+  fn a_file_the_answer_could_not_see_makes_it_incomplete() {
+    let mut freshness = IndexFreshness::new(BTreeMap::new(), true);
     freshness.mark_unindexed(Unindexed {
       lang: Some("shell".to_string()),
-      reason: "no-grammar".to_string(),
+      reason: crate::index::symbols::reason::NO_GRAMMAR.to_string(),
+      paths: vec!["bin/deploy".to_string()],
+      paths_total: 1,
     });
     assert!(!freshness.complete());
     let wire = serde_json::to_string(&freshness).expect("serialise");
     let back: IndexFreshness = serde_json::from_str(&wire).expect("deserialise");
     assert_eq!(back.unindexed, freshness.unindexed);
     assert!(!back.complete());
-    let older = r#"{"complete":true,"reconciled":false,"corpora":{},"skipped":[],"stale":[],"resolution":{}}"#;
-    let read: IndexFreshness = serde_json::from_str(older).expect("an envelope from before 0548");
-    assert!(read.unindexed.is_empty() && read.complete());
+    let older = r#"{"lang":"shell","reason":"no-grammar"}"#;
+    let read: Unindexed = serde_json::from_str(older).expect("an entry from before the paths");
+    assert!(read.paths.is_empty() && read.paths_total == 0);
   }
 
-  /// Issue 0548's rule as vc ruled it: a language counts when it is declared or
-  /// held in the question's path, never when it is a discipline, and never
-  /// when `--lang` leaves it out; an outline is judged by its own file.
+  /// A row the index holds, as [`unindexed_for`] reads one.
+  fn held(path: &str, lang: Option<&str>, recorded: Option<&str>) -> crate::index::Row {
+    crate::index::Row {
+      path: path.to_string(),
+      corpus: "code".to_string(),
+      lang: lang.map(str::to_string),
+      size: 0,
+      mtime: String::new(),
+      indexed_sha256: None,
+      skipped_reason: None,
+      symbols_version: None,
+      unindexed_reason: recorded.map(str::to_string),
+    }
+  }
+
+  /// cc's ruling, the design's section 4: the reach is the files the filters
+  /// let through, a file counts by its own reason, a file with no source
+  /// language never counts, and there is no declared half.
   #[cfg(feature = "lang-rust")]
   #[test]
-  fn the_languages_a_structural_answer_cannot_see_follow_the_ruling() {
-    let declared = ["rust", "shell", "author", "content"]
-      .map(String::from)
-      .to_vec();
+  fn the_files_a_structural_answer_cannot_see_follow_the_ruling() {
+    use crate::index::symbols::reason::{NOT_DECLARED, PARSE_ERRORS};
+    let declared = ["rust", "shell"].map(String::from).to_vec();
+    let rows = [
+      held("README", None, None),
+      held("bin/deploy", Some("shell"), None),
+      held("src/broken.rs", Some("rust"), Some(PARSE_ERRORS)),
+      held("src/lib.rs", Some("rust"), None),
+    ];
     let every = SearchQuery::default();
-    let langs =
-      |found: Vec<Unindexed>| -> Vec<String> { found.into_iter().filter_map(|u| u.lang).collect() };
-    assert_eq!(
-      langs(unindexed_for(&declared, [], &every)),
-      ["shell"],
-      "declared shell counts with no file of it held, because its scripts may \
-       carry no extension; author and content never count"
+    let found = |declared: &[String], ask: &SearchQuery| -> Vec<(String, Vec<String>)> {
+      unindexed_for(declared, &rows, ask)
+        .into_iter()
+        .map(|u| {
+          (
+            format!("{}:{}", u.lang.unwrap_or_default(), u.reason),
+            u.paths,
+          )
+        })
+        .collect()
+    };
+    let broken = (
+      format!("rust:{PARSE_ERRORS}"),
+      vec!["src/broken.rs".to_string()],
     );
-    let held = [("tools/gen.lua", "lua"), ("src/lib.rs", "rust")];
+    let entries = found(&declared, &every);
+    assert!(entries.contains(&broken), "{entries:?}");
     assert_eq!(
-      langs(unindexed_for(&declared, held, &every)),
-      ["lua", "shell"],
-      "a lua file the project does not declare is parsed by nothing"
+      entries.iter().any(|(key, _)| key.starts_with("shell:")),
+      crate::index::symbols::blind_to("shell", true).is_some(),
+      "the script is in the reach by the language its first line gave it: {entries:?}"
     );
+    assert!(
+      entries.iter().all(|(key, _)| !key.starts_with(':')),
+      "a file with no source language never counts: {entries:?}"
+    );
+    assert!(
+      unindexed_for(&declared, &[], &every).is_empty(),
+      "no declared half: a declared language with no file held counts for nothing"
+    );
+
     let under_src = SearchQuery {
       path: Some("src/**".to_string()),
       ..SearchQuery::default()
     };
-    assert_eq!(
-      langs(unindexed_for(&declared, held, &under_src)),
-      ["shell"],
-      "a held file outside the path is out of the question; the declared half \
-       has no path to judge"
-    );
+    assert_eq!(found(&declared, &under_src), vec![broken.clone()]);
     let rust_only = SearchQuery {
       langs: vec!["rust".to_string()],
       ..SearchQuery::default()
     };
-    assert!(
-      unindexed_for(&declared, held, &rust_only).is_empty(),
-      "`--lang rust` leaves both halves out"
-    );
+    assert_eq!(found(&declared, &rust_only), vec![broken.clone()]);
 
+    let undeclared = ["shell"].map(String::from).to_vec();
     assert_eq!(
-      unindexed_outline(None, &declared, &every).map(|u| u.reason),
-      Some(Unindexed::NO_LANGUAGE.to_string())
+      found(&undeclared, &rust_only),
+      vec![(
+        format!("rust:{NOT_DECLARED}"),
+        vec!["src/broken.rs".to_string(), "src/lib.rs".to_string()]
+      )],
+      "the declaration is read at the answer, and it decides before the record"
+    );
+  }
+
+  /// ST4ef9a52 AT-f1c524c5.1: an entry names its first [`UNINDEXED_NAMED`]
+  /// files, in path order, and counts them all.
+  #[cfg(feature = "lang-rust")]
+  #[test]
+  fn an_entry_names_its_first_files_and_counts_them_all() {
+    use crate::index::symbols::reason::PARSE_ERRORS;
+    let declared = ["rust".to_string()];
+    let paths: Vec<String> = (0..=UNINDEXED_NAMED)
+      .rev()
+      .map(|n| format!("src/f{n:03}.rs"))
+      .collect();
+    let rows: Vec<crate::index::Row> = paths
+      .iter()
+      .map(|path| held(path, Some("rust"), Some(PARSE_ERRORS)))
+      .collect();
+    let entries = unindexed_for(&declared, &rows, &SearchQuery::default());
+    let [entry] = entries.as_slice() else {
+      panic!("one language and one reason make one entry: {entries:?}");
+    };
+    let mut sorted = paths.clone();
+    sorted.sort();
+    assert_eq!(entry.paths, sorted[..UNINDEXED_NAMED].to_vec());
+    assert_eq!(entry.paths_total, paths.len());
+  }
+
+  /// An outline is judged by its own file: no source language, or the reason
+  /// [`unindexed_for`] would give it, and a `--lang` that leaves it out asks
+  /// nothing of it.
+  #[cfg(feature = "lang-rust")]
+  #[test]
+  fn an_outline_is_judged_by_its_own_file() {
+    use crate::index::symbols::reason::PARSE_ERRORS;
+    let declared = ["rust".to_string()];
+    let every = SearchQuery::default();
+    let rust_only = SearchQuery {
+      langs: vec!["rust".to_string()],
+      ..SearchQuery::default()
+    };
+    let none = unindexed_outline("README", None, None, &declared, &every)
+      .expect("a file with no source language is not outlined");
+    assert_eq!(
+      (none.lang, none.reason.as_str(), none.paths),
+      (None, Unindexed::NO_LANGUAGE, vec!["README".to_string()])
     );
     assert_eq!(
-      unindexed_outline(None, &declared, &rust_only),
+      unindexed_outline("README", None, None, &declared, &rust_only),
       None,
       "a file with no language is left out by any `--lang`"
     );
     assert_eq!(
-      unindexed_outline(Some("shell"), &declared, &every).and_then(|u| u.lang),
-      Some("shell".to_string())
+      unindexed_outline(
+        "src/broken.rs",
+        Some("rust"),
+        Some(PARSE_ERRORS),
+        &declared,
+        &every
+      )
+      .map(|u| u.reason),
+      Some(PARSE_ERRORS.to_string())
     );
-    assert_eq!(unindexed_outline(Some("rust"), &declared, &every), None);
+    assert_eq!(
+      unindexed_outline("src/lib.rs", Some("rust"), None, &declared, &every),
+      None
+    );
   }
 
   /// Issue 0430: a skip by policy is listed and leaves the answer whole; a
   /// skip that hid text, or a reason this build does not know, does not.
   #[test]
   fn only_a_skip_that_hid_text_makes_the_answer_incomplete() {
-    let mut freshness = IndexFreshness::new(BTreeMap::new());
+    let mut freshness = IndexFreshness::new(BTreeMap::new(), true);
     freshness.mark_skipped("assets/logo.png", SkipReason::Binary.as_str());
     freshness.mark_skipped("bin/int", SkipReason::Symlink.as_str());
     assert!(
@@ -1984,21 +2163,6 @@ mod tests {
     assert!(container_matches("Store", "Intent.Store"));
     assert!(!container_matches("Error", "errors::AddressError"));
     assert!(!container_matches("errors", "errors::AddressError"));
-  }
-
-  #[test]
-  fn an_empty_corpus_is_reported_as_empty() {
-    let freshness = IndexFreshness::new(BTreeMap::from([(
-      corpus_key(&Corpus::Canon).to_string(),
-      CorpusState {
-        policy: CANON_POLICY.to_string(),
-        files: 0,
-      },
-    )]));
-    assert!(
-      freshness.is_empty(),
-      "nothing indexed is not a genuine miss"
-    );
   }
 
   #[test]

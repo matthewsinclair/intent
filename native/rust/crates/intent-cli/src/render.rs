@@ -4242,48 +4242,6 @@ fn report_search(m: &ArgMatches, answer: &intentsvcs::search::SearchAnswer) -> R
       gap.reason
     );
   }
-  // **An unpopulated index answers every query exactly the way a genuine miss
-  // does**: exit 0, zero bytes, byte-identical. So a user whose prose has never
-  // been indexed is told, in the tool's own voice, that their phrase is not
-  // there -- when the truth is that the question was never asked. AC-06.4 was
-  // written for this shape rather than for the hits, and it is the AC-10.7
-  // silent-empty class in another command.
-  //
-  // Asked ONLY on the empty path, and as a COUNT: a search that found
-  // something has already answered the question, and paying for the check on
-  // the common path would tax every successful search to inform the empty one.
-  //
-  // stdout stays empty in both cases on purpose -- a grep-shaped caller keeps
-  // its contract and a miss is still exit 0 -- so the distinction is drawn on
-  // stderr, where a diagnosis belongs and where it cannot corrupt a pipe.
-  if answer.matched == 0 && answer.index.is_empty() {
-    let query = &answer.query;
-    eprintln!(
-      "note: nothing is indexed, so this search could not have matched -- an empty result here does NOT mean `{query}` is absent"
-    );
-    // **It NAMES THE FACT AND NOT A COMMAND, on vc's ruling** (2026-08-15).
-    //
-    // This used to say `intent sync --to-store`. That reading was right about
-    // the direction -- authored prose is disk-native under D02, so disk -> db
-    // is not a recovery path for prose but the only path it has -- and wrong
-    // about the command, on a ground the direction argument cannot reach:
-    // **a remedy must not propose an operation whose blast radius exceeds the
-    // fault it repairs.** The fault is an unpopulated prose index.
-    // `--to-store` replaces the ENTIRE store, and `event_log` is the one table
-    // that is durable truth and not reconstructible from the files -- so an
-    // operator following that remedy to fix a search result could lose history
-    // that exists nowhere else. "The direction is routine for this data" is
-    // not the same claim as "this command is routine for this data".
-    //
-    // **There is no command whose blast radius matches this fault**, which is
-    // why this states a condition rather than an action: a narrow re-index of
-    // prose alone does not exist yet. Naming the too-large command anyway
-    // would be trading a search result for a history nobody could get back.
-    eprintln!(
-      "  note: authored prose reaches the index only when the working tree is read into the store, and that has not happened in this project yet"
-    );
-    return Ok(());
-  }
   // **`path:N` IS PRINTED ONLY WHERE N IS A LINE IN THAT FILE** (issue 0195).
   // This printed the section's `seq` in the line's place, so every attachment
   // hit read `:0` and an editor jumping to it landed at the top of the file.
@@ -4294,6 +4252,16 @@ fn report_search(m: &ArgMatches, answer: &intentsvcs::search::SearchAnswer) -> R
   // and the one thing a reader cannot derive from the rows -- that the answer
   // is a subset -- is stated where a diagnosis belongs.
   if !answer.index.complete() {
+    // **AN INDEX THAT HAS NOT READ THE WHOLE TREE SAYS SO FIRST** (AC-06.4;
+    // ST4ef9a52, WP 8d3b94c2). It answers a miss the way a genuine miss is
+    // answered, exit 0 and an empty stdout, so the distinction is drawn here
+    // on stderr. It keys on the build marker, not on an empty corpus: an
+    // index that a watcher filled one change at a time is not empty and is
+    // not whole. `intent index rebuild` is the remedy, and its reach is the
+    // index alone, which is the fault.
+    if let Some(note) = answer.index.unbuilt_note() {
+      eprintln!("note: {note}");
+    }
     for stale in &answer.index.stale {
       eprintln!("warning: {stale} has changed since it was indexed -- its hits carry no line");
     }

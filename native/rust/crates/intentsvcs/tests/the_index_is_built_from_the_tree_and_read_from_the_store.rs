@@ -198,6 +198,7 @@ fn a_writer_that_does_not_know_what_was_indexed_does_not_say_it_was_nothing() {
     indexed_sha256: sha.map(str::to_string),
     skipped_reason: None,
     symbols_version: None,
+    unindexed_reason: None,
   };
 
   store
@@ -665,7 +666,7 @@ fn a_declared_language_that_names_no_symbols_says_why() {
   );
 }
 
-/// ST4ef9a52, AC-f2b25cd5.4: the reconcile writes the language that a
+/// ST4ef9a52 AT-f2b25cd5.6: the reconcile writes the language that a
 /// script's first line names to `index_file.lang`, and an outline of the
 /// script is judged by that language.
 #[test]
@@ -713,5 +714,114 @@ fn a_script_with_no_extension_is_held_in_the_language_its_first_line_names() {
       .iter()
       .any(|u| u.reason == intentsvcs::search::Unindexed::NO_LANGUAGE),
     "the index gives this file a language: {unindexed:?}"
+  );
+}
+
+/// ST4ef9a52 AT-8d3b94c2.4: the reconcile records why a file names no
+/// symbols, or not all of them, on the file's row. A refresh keeps the reason
+/// of a file it did not read again, and reads it again once the file changes.
+/// The fixture declares rust alone. The reason for a language this build does
+/// not parse is the build's, so it is read from the same rule the reconcile
+/// uses.
+#[cfg(feature = "lang-rust")]
+#[test]
+fn the_reconcile_records_why_a_file_names_no_symbols() {
+  use intentsvcs::index::symbols::{blind_to, reason::PARSE_ERRORS};
+  let fx = Fixture::new();
+  git_init(&fx, "");
+  write(&fx, "src/lib.rs", b"fn assemble_widget() {}\n");
+  write(
+    &fx,
+    "src/broken.rs",
+    b"pub fn half(text: &str) -> usize {\n  text.len(\n",
+  );
+  write(&fx, "bin/deploy", b"#!/bin/sh\necho deployed\n");
+  write(&fx, "tools/build.lua", b"local function build() end\n");
+
+  let mut facade = fx.facade();
+  facade.index_rebuild().expect("rebuild");
+  let reason = |facade: &intentsvcs::facade::Facade, rel: &str| {
+    facade
+      .store()
+      .index_row(rel)
+      .expect("read the row")
+      .unwrap_or_else(|| panic!("no row for `{rel}`"))
+      .unindexed_reason
+  };
+  assert_eq!(reason(&facade, "src/lib.rs"), None, "a whole parse");
+  assert_eq!(
+    reason(&facade, "src/broken.rs").as_deref(),
+    Some(PARSE_ERRORS)
+  );
+  assert_eq!(
+    reason(&facade, "bin/deploy").as_deref(),
+    blind_to("shell", false)
+  );
+  assert_eq!(
+    reason(&facade, "tools/build.lua").as_deref(),
+    blind_to("lua", false)
+  );
+
+  write(
+    &fx,
+    "src/lib.rs",
+    b"fn assemble_widget() {}\nfn assemble_gadget() {}\n",
+  );
+  facade
+    .index_refresh(Some(&[fx.root().join("src")]))
+    .expect("refresh under src");
+  assert_eq!(
+    reason(&facade, "src/broken.rs").as_deref(),
+    Some(PARSE_ERRORS),
+    "a refresh that did not read the file again keeps its reason"
+  );
+
+  write(
+    &fx,
+    "src/broken.rs",
+    b"pub fn half(text: &str) -> usize {\n  text.len()\n}\n",
+  );
+  facade
+    .index_refresh(Some(&[fx.root().join("src")]))
+    .expect("refresh under src");
+  assert_eq!(
+    reason(&facade, "src/broken.rs"),
+    None,
+    "a file read again after its fix has no reason"
+  );
+}
+
+/// ST4ef9a52 AT-6baaa180.1: only a reconcile of the whole tree records that
+/// the index has read it. A refresh of changed paths leaves the record as it
+/// was, before the first whole read and after it.
+#[test]
+fn only_a_whole_tree_reconcile_records_that_the_index_read_the_tree() {
+  let fx = Fixture::new();
+  git_init(&fx, "");
+  write(&fx, "src/lib.rs", b"fn assemble_widget() {}\n");
+  let mut facade = fx.facade();
+  let under_src = [fx.root().join("src")];
+
+  facade
+    .index_refresh(Some(&under_src))
+    .expect("refresh under src");
+  assert_eq!(
+    facade.index_built_at().expect("read the record"),
+    None,
+    "a refresh of one subtree has not read the tree"
+  );
+
+  facade.index_refresh(None).expect("refresh the whole tree");
+  let first = facade.index_built_at().expect("read the record");
+  assert!(first.is_some(), "a refresh of the whole tree records it");
+
+  write(&fx, "src/lib.rs", b"fn assemble_gadget() {}\n");
+  facade
+    .index_refresh(Some(&under_src))
+    .expect("refresh under src");
+  assert_eq!(
+    facade.index_built_at().expect("read the record"),
+    first,
+    "a later refresh of changed paths leaves the record as it was"
   );
 }

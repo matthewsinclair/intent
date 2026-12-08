@@ -34,6 +34,9 @@ fn fixture_with_an_attachment() -> Fixture {
 /// AT-19.3: **an index holding nothing is reported as holding nothing**, in the
 /// envelope, where every surface can read it -- rather than each surface asking
 /// a second question it has to know to ask.
+///
+/// ST4ef9a52 AT-8d3b94c2.3: the envelope says it with `built`, for a text
+/// question too: the index has not read the tree.
 #[test]
 fn an_empty_index_is_named_in_the_envelope_and_is_not_a_miss() {
   let fx = Fixture::new();
@@ -44,9 +47,9 @@ fn an_empty_index_is_named_in_the_envelope_and_is_not_a_miss() {
 
   assert_eq!(answer.matched, 0, "nothing is indexed, so nothing matched");
   assert!(
-    answer.index.is_empty(),
-    "the envelope must say the corpus is empty: {:?}",
-    answer.index.corpora
+    !answer.index.built && !answer.index.complete(),
+    "the envelope must say the index has not read the tree: {:?}",
+    answer.index
   );
   let canon = answer
     .index
@@ -85,7 +88,7 @@ fn a_line_is_reported_only_where_the_indexed_bytes_are_still_on_the_disk() {
     "an unrealised file is not a stale file -- marking it stale turns `complete` false for a healthy project"
   );
   assert!(
-    answer.index.complete(),
+    answer.index.stale.is_empty() && answer.index.gaps().next().is_none(),
     "nothing is stale and nothing was skipped: {:?}",
     answer.index.stale
   );

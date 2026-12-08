@@ -310,19 +310,20 @@ fn an_unpopulated_index_is_not_the_same_answer_as_a_genuine_miss() {
   assert_eq!(unindexed.status.code(), Some(0));
   let said = String::from_utf8_lossy(&unindexed.stderr).to_string();
   assert!(
-    said.contains("nothing is indexed"),
-    "an empty index says so rather than answering like a miss: {said:?}"
+    said.contains("the index has not read this tree yet"),
+    "an unbuilt index says so rather than answering like a miss: {said:?}"
   );
   assert!(
-    said.contains("read into the store"),
-    "and names the CONDITION that would populate it: {said:?}"
+    said.contains("intent index rebuild"),
+    "and names the remedy, whose reach is the index alone (ST4ef9a52): {said:?}"
   );
   // **The blast-radius rule, made testable** (vc, 2026-08-15): a remedy must
   // not propose an operation whose blast radius exceeds the fault it repairs.
-  // The fault is an unpopulated prose index; `--to-store` replaces the entire
-  // store, and `event_log` is durable truth that no file can reconstruct -- so
-  // an operator following that advice to fix a search result could lose
-  // history that exists nowhere else. This once named that command.
+  // The fault is an index that has not read the tree; `--to-store` replaces
+  // the entire store, and `event_log` is durable truth that no file can
+  // reconstruct -- so an operator following that advice to fix a search
+  // result could lose history that exists nowhere else. This once named that
+  // command.
   assert!(
     !said.contains("--to-store"),
     "and does NOT send the operator to an operation broader than the fault: {said:?}"
@@ -344,6 +345,9 @@ fn an_unpopulated_index_is_not_the_same_answer_as_a_genuine_miss() {
   )
   .expect("author prose");
   restore_from_disk(root);
+  // Prose read into the store is not a read of the tree. A reconcile of the
+  // whole tree records one, and `intent index rebuild` is that reconcile.
+  ok(root, &["index", "rebuild"]);
   let missed = run(
     root,
     &["search", "nothingwhatsoevermatchesthis", "--no-reconcile"],

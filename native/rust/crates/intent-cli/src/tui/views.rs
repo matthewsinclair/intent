@@ -505,15 +505,12 @@ pub fn search_rows(answer: &intentsvcs::search::SearchAnswer) -> Vec<Row> {
 /// hit down by one, so the first thing the eye lands on would not be the best
 /// match.
 ///
-/// **AN EMPTY CORPUS IS SAID DIFFERENTLY FROM AN INCOMPLETE ONE**, because they
-/// are different facts and the estate's dominant defect is reading the first as
-/// a miss.
+/// **AN INDEX THAT HAS NOT READ THE WHOLE TREE IS SAID DIFFERENTLY FROM AN
+/// INCOMPLETE ONE**, because they are different facts and the estate's
+/// dominant defect is reading the first as a miss (ST4ef9a52, WP 8d3b94c2).
 pub fn freshness_note(answer: &intentsvcs::search::SearchAnswer) -> Option<String> {
-  if answer.index.is_empty() {
-    return Some(
-      "nothing is indexed, so this search could not have matched -- an empty result does NOT mean the phrase is absent"
-        .to_string(),
-    );
+  if let Some(note) = answer.index.unbuilt_note() {
+    return Some(note.to_string());
   }
   if answer.index.complete() {
     // **WITH NOTHING PARTIAL TO SAY, THE SYMBOL HITS' LEVEL IS SAID** (ST0076

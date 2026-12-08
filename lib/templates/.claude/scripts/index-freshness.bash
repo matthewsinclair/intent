@@ -9,22 +9,24 @@
 # reached. Same rule, and one implementation, so the two cannot drift.
 #
 # AND THE FIELD NAMED `complete` IS NOT THAT RULE, WHICH IS THE WHOLE REASON
-# THIS FILE EXISTS. `index.complete` is `stale` being empty, no `skipped` entry
-# leaving a gap (an oversized or unreadable file leaves one; a binary or a
-# symlink does not) and, for a structural answer, no language listed under
-# `unindexed` -- a claim about the WHOLE index -- so ONE unreadable file
-# anywhere in the tree makes it false for a query about a path nowhere near it.
-# Read as the rule, it silences a hook that had a perfectly good answer, and the
-# failure is invisible: a hook that says nothing looks exactly like a hook with
-# nothing to say.
+# THIS FILE EXISTS. `index.complete` is the index having read the whole tree
+# (`built`), `stale` being empty, no `skipped` entry leaving a gap (an oversized
+# or unreadable file leaves one; a binary or a symlink does not) and, for a
+# structural answer, no file listed under `unindexed` -- a claim about the
+# question's WHOLE reach -- so ONE unreadable file anywhere in it makes it false
+# for a query about a path nowhere near it. Read as the rule, it silences a hook
+# that had a perfectly good answer, and the failure is invisible: a hook that
+# says nothing looks exactly like a hook with nothing to say.
 #
-# The envelope already carries what the criteria actually ask for. `skipped` and
-# `stale` are lists of PATHS, so complete FOR THESE PATHS means no entry in
-# either list beneath them. `complete` is kept as a fast path -- when it is true
-# nothing is stale, no skip leaves a gap and nothing is unindexed -- and never as
-# the rule. `unindexed` names LANGUAGES rather than paths, so the rule below
-# cannot read it: an answer whose only gap is a language the index names no
-# symbols in passes this check.
+# The envelope already carries what the criteria actually ask for. `skipped`,
+# `stale` and each `unindexed` entry's `paths` are lists of PATHS, so complete
+# FOR THESE PATHS means no entry in any of them beneath them. Two
+# facts refuse for every path, because no path list can clear them: an index
+# that has not read the whole tree (`built: false`), and an `unindexed` entry
+# that names fewer files than it counts (`paths_total`), whose other files could
+# be anywhere. `complete` is kept as a fast path -- when it is true the index is
+# built, nothing is stale, no skip leaves a gap and nothing is unindexed -- and
+# never as the rule.
 #
 # NOT A HOOK, AND THE EXTENSION IS WHY. Every `*.sh` in this directory is a hook
 # `intent claude hook <name>` can run. That rule is right and this file is not a
@@ -51,9 +53,15 @@ intent_index_answers_for() {
 
   printf '%s' "$envelope" | jq -e 'has("index") and (.index | has("skipped") and has("stale"))' >/dev/null 2>&1 || return 1
 
+  # An index that has not read the whole tree answers for no path. An envelope
+  # from an Intent older than the field reads as built, as Intent's own wire
+  # does. Not `.built // true`: jq's `//` replaces a `false` too.
+  printf '%s' "$envelope" | jq -e '.index | (has("built") | not) or .built == true' >/dev/null 2>&1 || return 1
+
   # The fast path, and it is only ever a shortcut for the rule below: `complete`
-  # is true exactly when nothing is stale, no skip leaves a gap and nothing is
-  # unindexed, so nothing the index should hold is missing beneath any prefix.
+  # is true exactly when the index is built, nothing is stale, no skip leaves a
+  # gap and nothing is unindexed, so nothing the index should hold is missing
+  # beneath any prefix.
   if printf '%s' "$envelope" | jq -e '.index.complete == true' >/dev/null 2>&1; then
     return 0
   fi
@@ -65,11 +73,15 @@ intent_index_answers_for() {
 
   # A path is BENEATH the prefix when it equals it or continues it after a `/`.
   # Compared as strings after both are normalised, so `src` does not match
-  # `srcfoo` -- the trap a bare `startswith` walks into.
+  # `srcfoo` -- the trap a bare `startswith` walks into. An `unindexed` entry
+  # with no `paths`, or with fewer than its `paths_total`, refuses whatever the
+  # prefix: the files it does not name could be beneath it.
   printf '%s' "$envelope" | jq -e --arg p "$prefix" '
     def beneath($path): $p == "" or $path == $p or ($path | startswith($p + "/"));
-    [ (.index.skipped // [] | .[] | .path), (.index.stale // [] | .[]) ]
-    | map(select(beneath(.)))
-    | length == 0
+    (.index.unindexed // []) as $unindexed
+    | ($unindexed | all(((.paths // []) | length) as $named | $named > 0 and (.paths_total // 0) <= $named))
+      and ([ (.index.skipped // [] | .[] | .path), (.index.stale // [] | .[]), ($unindexed | .[] | (.paths // [])[]) ]
+        | map(select(beneath(.)))
+        | length == 0)
   ' >/dev/null 2>&1
 }

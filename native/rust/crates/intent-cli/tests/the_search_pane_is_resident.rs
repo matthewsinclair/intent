@@ -50,13 +50,16 @@ fn typed(app: &mut App, text: &str) {
 fn answer() -> SearchAnswer {
   SearchAnswer {
     query: "quokka".to_string(),
-    index: IndexFreshness::new(std::collections::BTreeMap::from([(
-      corpus_key(&Corpus::Canon).to_string(),
-      CorpusState {
-        policy: "hash".to_string(),
-        files: 2,
-      },
-    )])),
+    index: IndexFreshness::new(
+      std::collections::BTreeMap::from([(
+        corpus_key(&Corpus::Canon).to_string(),
+        CorpusState {
+          policy: "hash".to_string(),
+          files: 2,
+        },
+      )]),
+      true,
+    ),
     groups: vec![TierGroup {
       tier: Tier::Lexical,
       hits: vec![
@@ -152,18 +155,12 @@ fn the_freshness_line_says_which_kind_of_incomplete_this_is() {
     "the note must say what happened: {note:?}"
   );
 
-  let mut empty = answer();
-  empty.index = IndexFreshness::new(std::collections::BTreeMap::from([(
-    corpus_key(&Corpus::Canon).to_string(),
-    CorpusState {
-      policy: "hash".to_string(),
-      files: 0,
-    },
-  )]));
-  let note = views::freshness_note(&empty).expect("an empty index is never a miss");
+  let mut unbuilt = answer();
+  unbuilt.index.built = false;
+  let note = views::freshness_note(&unbuilt).expect("an unbuilt index is never a miss");
   assert!(
-    note.contains("nothing is indexed"),
-    "an empty corpus is a different fact from a stale one: {note:?}"
+    note.contains("has not read this tree"),
+    "an index that has not read the tree is a different fact from a stale one: {note:?}"
   );
 }
 

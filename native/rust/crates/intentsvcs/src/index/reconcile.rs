@@ -147,6 +147,7 @@ pub fn changed_under(
     let before = previous.iter().find(|p| p.path == row.path);
     row.indexed_sha256 = before.and_then(|b| b.indexed_sha256.clone());
     row.symbols_version = before.and_then(|b| b.symbols_version);
+    row.unindexed_reason = before.and_then(|b| b.unindexed_reason.clone());
     // **A SOURCE FILE AN OLDER EXTRACTOR WROTE IS CHANGED** (ST0076), so the
     // next reconcile re-reads it instead of leaving its rows in the old shape
     // beside rows in the new one. Only a file some pass has READ is stale: one
@@ -255,6 +256,7 @@ fn rows_under(
       indexed_sha256: None,
       skipped_reason: sample.err().map(|r| r.as_str().to_string()),
       symbols_version: None,
+      unindexed_reason: None,
     });
   }
   Ok(out)
@@ -272,6 +274,13 @@ pub fn mark_read(rows: &mut [Row], content: &Content) {
       row.indexed_sha256 = Some(sha.clone());
       if row.corpus == "code" {
         row.symbols_version = Some(super::symbols::EXTRACTOR_VERSION);
+        // ST4ef9a52 (WP 8d3b94c2): this pass read the file, so its reason is
+        // this pass's, and `None` here says that the parse was whole.
+        row.unindexed_reason = content
+          .unindexed
+          .iter()
+          .find(|(unindexed, _)| unindexed == path)
+          .map(|(_, reason)| reason.to_string());
       }
     }
   }
@@ -294,19 +303,17 @@ pub struct Content {
   pub symbols: Vec<super::symbols::Symbol>,
   /// `(path, sha256)` for every file actually read.
   pub indexed: Vec<(String, String)>,
-  /// **WHY A SOURCE FILE NAMED NO SYMBOLS, WHERE IT IS NOT BECAUSE IT HAS
-  /// NONE.** A grammar that is not compiled in, bytes that will not parse, and
-  /// a grammar that ships no tags query are three different answers, and all
-  /// three produce an empty vector -- so carrying the reason is the only thing
-  /// that keeps `tree-sitter-bash`, which ships no tags query at all, from
-  /// being recorded as a file that was read and found to contain nothing.
+  /// **WHY A SOURCE FILE NAMED NO SYMBOLS, OR NOT ALL OF THEM, WHERE IT IS NOT
+  /// BECAUSE IT HAS NONE.** A grammar that is not compiled in, bytes that will
+  /// not parse, a grammar that ships no tags query, a language the project
+  /// does not declare, and a tree with an error node are five different
+  /// answers, and none of them is a file that holds nothing.
   ///
-  /// **NOTHING SURFACES THESE YET AND THAT IS DELIBERATE.** They are not
-  /// stored, so a status read back from the store could not report them and
-  /// would disagree with the one a rebuild returns; when an AC asks for them on
-  /// a surface they get a column first. What matters here is that the
-  /// distinction is not thrown away at the point it is known.
-  pub unparsed: Vec<(String, super::symbols::NoSymbols)>,
+  /// `(path, reason)`, with a [`super::symbols::reason`] spelling, for each
+  /// file read that has one. [`mark_read`] writes it to
+  /// `index_file.unindexed_reason` (ST4ef9a52, WP 8d3b94c2), where every
+  /// answer reads it.
+  pub unindexed: Vec<(String, &'static str)>,
 }
 
 /// Read every row the index says it holds, and turn the bytes into rows.
@@ -358,26 +365,36 @@ pub fn read_content(root: &Path, rows: &[Row], declared: &[String]) -> Content {
     // carries files in languages nobody works in, and parsing them costs the
     // grammar's time for rows no surface of this project asks about. The
     // declaration is the same one `intent lang` writes and the critics read.
-    if let Some(lang) = row.lang.as_deref()
-      && declared.iter().any(|d| d == lang)
-    {
-      match super::symbols::symbols_of(lang, &row.path, &bytes) {
-        Ok(symbols) => {
-          // Issue 0371: the words inside the names this file defines, so a
-          // part of a CamelCase or snake_case name finds the file.
-          if let Some(section) = out.source.last_mut()
-            && section.path == row.path
-          {
-            section.name_parts = super::source::name_parts(
-              symbols
-                .iter()
-                .filter(|s| s.kind == super::symbols::SymbolKind::Def)
-                .map(|s| s.name.as_str()),
-            );
+    // A file that is not parsed, or not parsed whole, records why.
+    if let Some(lang) = row.lang.as_deref() {
+      let declared = declared.iter().any(|d| d == lang);
+      let reason = match super::symbols::blind_to(lang, declared) {
+        Some(reason) => Some(reason),
+        None => match super::symbols::extract_symbols(lang, &row.path, &bytes) {
+          Ok(extracted) => {
+            // Issue 0371: the words inside the names this file defines, so a
+            // part of a CamelCase or snake_case name finds the file.
+            if let Some(section) = out.source.last_mut()
+              && section.path == row.path
+            {
+              section.name_parts = super::source::name_parts(
+                extracted
+                  .symbols
+                  .iter()
+                  .filter(|s| s.kind == super::symbols::SymbolKind::Def)
+                  .map(|s| s.name.as_str()),
+              );
+            }
+            out.symbols.extend(extracted.symbols);
+            extracted
+              .parse_errors
+              .then_some(super::symbols::reason::PARSE_ERRORS)
           }
-          out.symbols.extend(symbols)
-        }
-        Err(why) => out.unparsed.push((row.path.clone(), why)),
+          Err(why) => Some(why.reason()),
+        },
+      };
+      if let Some(reason) = reason {
+        out.unindexed.push((row.path.clone(), reason));
       }
     }
     out

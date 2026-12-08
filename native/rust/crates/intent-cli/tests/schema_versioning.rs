@@ -351,7 +351,10 @@ fn a_face_whose_contract_moves_must_bump_that_faces_version() {
     // 31: git-style ids (ST0095 WP-06, schema rung 36): `wps.seq` and
     // `issues.number` become TEXT, `origin` on threads, wps and issues, and
     // `project.canon_schema`, the canon's format. All three faces move for it.
-    ("SCHEMA_DDL_VER", 31, 0x7ffb_2eb7_d381_4b64),
+    // 32: `index_file.unindexed_reason` and `index_state.built_at` (ST4ef9a52
+    // WP 8d3b94c2 and WP 6baaa180, schema rung 38), the DDL face alone:
+    // derived per-machine state has no wire or JSON form.
+    ("SCHEMA_DDL_VER", 32, 0xe333_b2f5_da81_cff3),
     // SDL and JSON move together, as they did for the AC kind: `AtStatus`
     // gained a `Fiat` variant and `AcceptanceTest` gained the optional record
     // beside it, so the wire contract now says an acceptance test can be closed

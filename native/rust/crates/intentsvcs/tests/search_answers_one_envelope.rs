@@ -181,7 +181,11 @@ fn a_filter_is_part_of_the_question_so_the_denominator_counts_what_survives_it()
   );
   assert!(filtered.groups.iter().all(|g| g.hits.is_empty()));
   assert!(
-    !filtered.index.is_empty(),
+    filtered
+      .index
+      .corpora
+      .values()
+      .any(|corpus| corpus.files > 0),
     "an empty ANSWER over a populated index must not read as an empty index"
   );
 }
@@ -252,7 +256,7 @@ fn a_tier_filter_and_a_language_filter_each_narrow_the_answer() {
     "no hit is in a language nothing in the fixture is written in: {ruby:?}"
   );
   assert!(
-    !ruby.index.is_empty(),
+    ruby.index.corpora.values().any(|corpus| corpus.files > 0),
     "an empty ANSWER over a populated index must not read as an empty index"
   );
 }

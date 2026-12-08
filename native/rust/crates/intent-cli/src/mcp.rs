@@ -1470,15 +1470,10 @@ fn tool_answer(
         crate::render::answered_after_reconcile(f, SearchDoor::Text(query), &ask, true)
           .map_err(ServeError::Refused)?;
       // The AC-06.4 distinction travels, and it is now READ OFF THE ENVELOPE
-      // rather than asked as a second question: an empty result over an
-      // unpopulated index is not a miss, and the envelope already says so.
-      let note = if answer.matched == 0 && answer.index.is_empty() {
-        Some(
-          "nothing is indexed, so this search could not have matched -- an empty result here does NOT mean the phrase is absent",
-        )
-      } else {
-        None
-      };
+      // rather than asked as a second question: an answer over an index that
+      // has not read the whole tree is not whole, and the envelope's `built`
+      // already says so (ST4ef9a52, WP 8d3b94c2). The note carries the remedy.
+      let note = answer.index.unbuilt_note();
       let mut envelope = search_json(path, &answer)?;
       if let (Some(object), Some(note)) = (envelope.as_object_mut(), note) {
         object.insert("note".to_string(), json!(note));

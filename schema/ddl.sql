@@ -1,5 +1,5 @@
 -- INTENT_VER: 3.6.3
--- SCHEMA_DDL_VER: 31
+-- SCHEMA_DDL_VER: 32
 -- Intent v3 runtime store (GENERATED FACE -- the master is
 -- native/rust/crates/intentsvcs/src/store.rs; regenerate via INTENT_BLESS, never edit).
 -- The durable source of truth for a project, not an index of its files.
@@ -319,6 +319,10 @@ CREATE TABLE IF NOT EXISTS file_index (
 -- skipped row, because nothing hashes a file a skip reason excludes.
 -- `skipped_reason` is NULL for a file the index holds.
 --
+-- `unindexed_reason` says why the index names no
+-- symbols, or not all of them, in a source file the last read parsed: NULL
+-- for a whole parse and for a file with no source language.
+--
 -- `size` and `mtime` are the FILE's, carried so the stat-then-hash policy can
 -- compare them without a second table; `created_at` / `updated_at` are the
 -- row's own.
@@ -334,7 +338,8 @@ CREATE TABLE IF NOT EXISTS index_file (
   skipped_reason TEXT,
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
   updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
-  symbols_version INTEGER
+  symbols_version INTEGER,
+  unindexed_reason TEXT
 );
 -- Prose ingest (data-model.md): bodies stored VERBATIM, never modelled, and
 -- FTS5-indexed to power `intent search`. One table, not an external-content
@@ -508,12 +513,16 @@ CREATE TABLE IF NOT EXISTS resolved_file (
 -- When the search index was last reconciled. One row, id 1.
 -- `reconciled_at` is written by the database clock in the statement that
 -- records a reconcile; nothing reads a clock at render.
+-- `built_at` is the last reconcile of the WHOLE tree,
+-- by the same clock. A refresh of changed paths does not write it, so NULL
+-- says that the index has never read the whole tree.
 -- openness: DERIVED -- a fact about this store's own last reconcile.
 CREATE TABLE IF NOT EXISTS index_state (
   id INTEGER PRIMARY KEY CHECK (id = 1),
   reconciled_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
-  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  built_at TEXT
 );
 -- The semantic tier's vectors. One row per indexed unit per model.
 --

@@ -128,6 +128,38 @@ impl std::fmt::Display for NoSymbols {
   }
 }
 
+impl NoSymbols {
+  /// The stored and reported spelling of this reason, from [`reason`].
+  pub fn reason(&self) -> &'static str {
+    match self {
+      NoSymbols::NoGrammar { .. } => reason::NO_GRAMMAR,
+      NoSymbols::Unparsable { .. } => reason::UNPARSABLE,
+      NoSymbols::NoTagsQuery { .. } => reason::NO_TAGS_QUERY,
+    }
+  }
+}
+
+/// Why the index names no symbols, or not all of them, in a file of a source
+/// language (issue 0548, ST4ef9a52 WP 8d3b94c2).
+///
+/// **ONE HOME FOR EACH SPELLING.** `index_file.unindexed_reason` stores them,
+/// [`Readiness::as_str`] reports the two that are facts about the build, and
+/// each answer's `unindexed` entries carry them.
+pub mod reason {
+  /// This build carries no grammar for the language.
+  pub const NO_GRAMMAR: &str = "no-grammar";
+  /// The grammar ships no tags query, so it names nothing.
+  pub const NO_TAGS_QUERY: &str = "no-tags-query";
+  /// The project does not declare the language, so the reconcile did not
+  /// parse the file.
+  pub const NOT_DECLARED: &str = "not-declared";
+  /// The grammar gave no tree for the bytes.
+  pub const UNPARSABLE: &str = "unparsable";
+  /// The tree has an error node, so the index holds only part of the file's
+  /// symbols.
+  pub const PARSE_ERRORS: &str = "parse-errors";
+}
+
 /// Every language this module knows a NAME for, and the feature that carries
 /// its grammar.
 ///
@@ -182,12 +214,28 @@ impl Readiness {
   pub fn as_str(&self) -> &'static str {
     match self {
       Readiness::Ready => "ready",
-      Readiness::NoGrammar { .. } => "no-grammar",
-      Readiness::NoTagsQuery => "no-tags-query",
+      Readiness::NoGrammar { .. } => reason::NO_GRAMMAR,
+      Readiness::NoTagsQuery => reason::NO_TAGS_QUERY,
       // Issue 0359: no grammar is declared for it, which is `no-grammar`;
       // `unknown` read as a lookup that failed.
-      Readiness::Unknown => "no-grammar",
+      Readiness::Unknown => reason::NO_GRAMMAR,
     }
+  }
+}
+
+/// Why the index names no symbols in any file of `lang`, whatever its bytes:
+/// what this build lacks for the language, or that the project does not
+/// declare it. `None` when the index parses the language's files.
+///
+/// **ONE RULE FOR THE RECONCILE AND FOR EACH ANSWER** (ST4ef9a52, WP
+/// 8d3b94c2). The reconcile parses a file only where this is `None`, and an
+/// answer asks it again, because the build and the declaration can change
+/// after the file was read.
+pub fn blind_to(lang: &str, declared: bool) -> Option<&'static str> {
+  match readiness(lang) {
+    Readiness::Ready if declared => None,
+    Readiness::Ready => Some(reason::NOT_DECLARED),
+    other => Some(other.as_str()),
   }
 }
 
@@ -208,13 +256,29 @@ pub fn readiness(lang: &str) -> Readiness {
 /// by the next reconcile rather than left to mix silently with rows of another
 /// shape. Raise it in the same change as anything that alters what a query or
 /// this module emits.
-pub const EXTRACTOR_VERSION: i64 = 4;
+pub const EXTRACTOR_VERSION: i64 = 5;
 
 /// The symbols in `bytes`, as the query for `lang` names them.
 ///
 /// `path` is carried onto every row untouched: this module never interprets a
 /// path, and the caller's spelling is the one every surface shows.
 pub fn symbols_of(lang: &str, path: &str, bytes: &[u8]) -> Result<Vec<Symbol>, NoSymbols> {
+  extract_symbols(lang, path, bytes).map(|extracted| extracted.symbols)
+}
+
+/// What one parse of a file named, and whether its tree has an error node.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Extracted {
+  pub symbols: Vec<Symbol>,
+  /// **A TREE WITH AN ERROR NODE STILL NAMES SYMBOLS, BUT NOT ALL OF THEM**
+  /// (ST4ef9a52, WP 8d3b94c2). The rows outside the error are real, so they
+  /// are kept, and the reconcile records [`reason::PARSE_ERRORS`] so that an
+  /// answer does not call the file whole.
+  pub parse_errors: bool,
+}
+
+/// [`symbols_of`], with whether the tree has an error node.
+pub fn extract_symbols(lang: &str, path: &str, bytes: &[u8]) -> Result<Extracted, NoSymbols> {
   let Some(grammar) = grammar(lang) else {
     return Err(match feature_of(lang) {
       Some(feature) => NoSymbols::NoGrammar {
@@ -242,7 +306,7 @@ fn extract(
   source: Option<&str>,
   path: &str,
   bytes: &[u8],
-) -> Result<Vec<Symbol>, NoSymbols> {
+) -> Result<Extracted, NoSymbols> {
   let lang = grammar.lang;
 
   let mut parser = tree_sitter::Parser::new();
@@ -271,7 +335,10 @@ fn extract(
     });
   };
   let read = read_matches(&query, &tree, bytes);
-  Ok(rows_of(path, lang, grammar.module_separator, bytes, read))
+  Ok(Extracted {
+    symbols: rows_of(path, lang, grammar.module_separator, bytes, read),
+    parse_errors: tree.root_node().has_error(),
+  })
 }
 
 /// What a reference row in `lang` does not yet cover, in the words every
@@ -994,7 +1061,9 @@ mod tests {
 
   fn elixir(src: &str) -> Vec<Symbol> {
     let grammar = grammar("elixir").expect("the elixir grammar is in the default build");
-    extract(&grammar, Some(QUERY), "lib/web.ex", src.as_bytes()).expect("the arms' query compiles")
+    extract(&grammar, Some(QUERY), "lib/web.ex", src.as_bytes())
+      .expect("the arms' query compiles")
+      .symbols
   }
 
   /// (name, subkind, qualifier, arity, line) for one reference.

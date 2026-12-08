@@ -404,8 +404,13 @@ fn the_schema_version_is_bumped_whenever_the_ddl_changes() {
   //
   // 37 is realisation on the record (ST0096 WP-01): `threads.realised` and
   // `issues.realised`, added where absent by the rung's step, starting 0.
-  const PINNED_SCHEMA_HASH: u64 = 0xc61b_fd10_b2b4_38a2;
-  const PINNED_FOR_VERSION: i32 = 37;
+  //
+  // 38 is the index's build state (ST4ef9a52): `index_state.built_at`, the
+  // last whole-tree reconcile, and `index_file.unindexed_reason`, why a source
+  // file named no symbols. Both are added where absent by the rung's step, and
+  // both start NULL.
+  const PINNED_SCHEMA_HASH: u64 = 0xf206_e75b_7ace_0b5b;
+  const PINNED_FOR_VERSION: i32 = 38;
 
   assert_eq!(
     SCHEMA_VERSION, PINNED_FOR_VERSION,
@@ -500,6 +505,75 @@ fn rung_33_carries_every_message_and_archives_none() {
       "the kestrel".to_string(),
       None
     )
+  );
+}
+
+/// ST4ef9a52 AT-8d3b94c2.6: **RUNG 38 ADDS THE INDEX'S BUILD STATE AND CLAIMS
+/// NONE.** A store at 37 holds `index_file` and `index_state` without the new
+/// columns. The rung adds `unindexed_reason` and `built_at`, each NULL
+/// on the rows already there, because no store before the rung recorded either
+/// fact.
+#[test]
+fn rung_38_adds_the_index_build_state_and_claims_none() {
+  let dir = tempfile::tempdir().expect("tempdir");
+  let path = dir.path().join("intent.db");
+  {
+    let conn = Connection::open(&path).expect("create");
+    conn.execute_batch(DDL).expect("apply the current DDL");
+    conn
+      .execute_batch(
+        "DROP TABLE index_file;
+         CREATE TABLE index_file (
+           path TEXT PRIMARY KEY,
+           corpus TEXT NOT NULL,
+           lang TEXT,
+           size INTEGER NOT NULL,
+           mtime TEXT NOT NULL,
+           indexed_sha256 TEXT,
+           skipped_reason TEXT,
+           created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+           updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+           symbols_version INTEGER
+         );
+         INSERT INTO index_file (path, corpus, lang, size, mtime, symbols_version)
+           VALUES ('bin/deploy', 'code', 'shell', 12, '2026-10-23T12:00:00.000Z', 4);
+         DROP TABLE index_state;
+         CREATE TABLE index_state (
+           id INTEGER PRIMARY KEY CHECK (id = 1),
+           reconciled_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+           created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+           updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+         );
+         INSERT INTO index_state (id) VALUES (1);",
+      )
+      .expect("lay down the shape at 37");
+    conn.pragma_update(None, "user_version", 37).expect("stamp");
+  }
+
+  drop(Store::open(&path).expect("a store at 37 opens and is walked forward"));
+  assert_eq!(
+    version_of(&path),
+    SCHEMA_VERSION,
+    "walked all the way forward"
+  );
+
+  let conn = Connection::open(&path).expect("reopen");
+  let reason: Option<String> = conn
+    .query_row(
+      "SELECT unindexed_reason FROM index_file WHERE path = 'bin/deploy'",
+      [],
+      |r| r.get(0),
+    )
+    .expect("the row is carried, and the new column exists");
+  assert_eq!(reason, None);
+  let built: Option<String> = conn
+    .query_row("SELECT built_at FROM index_state WHERE id = 1", [], |r| {
+      r.get(0)
+    })
+    .expect("the row is carried, and the new column exists");
+  assert_eq!(
+    built, None,
+    "no store before the rung has a whole-tree reconcile on record"
   );
 }
 

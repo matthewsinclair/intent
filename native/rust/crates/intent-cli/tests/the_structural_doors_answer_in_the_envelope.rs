@@ -42,10 +42,12 @@ const SOURCE: &str = "pub enum Severity {\n  \
                       }\n\
                       }\n";
 
-fn estate() -> tempfile::TempDir {
+/// A project named `name` that declares `langs`, holds `files` as
+/// `(path, text)`, and has had its index rebuilt.
+fn estate_of(name: &str, langs: &[&str], files: &[(&str, &str)]) -> tempfile::TempDir {
   let dir = tempfile::tempdir().expect("tempdir");
   let root = dir.path();
-  let (_, err, code) = run(&["init", "structural-doors-fixture"], root);
+  let (_, err, code) = run(&["init", name], root);
   assert_eq!(code, 0, "fixture init failed: {err}");
   // **THE PROJECT MUST DECLARE THE LANGUAGE, THROUGH THE VERB THAT DECLARES
   // IT.** A language absent from `languages` parses nothing (AC-20.1), so a
@@ -53,13 +55,27 @@ fn estate() -> tempfile::TempDir {
   // fail for a reason that has nothing to do with the doors. Driven through
   // `lang init` rather than by writing the config, because the config's shape
   // is that verb's to own.
-  let (_, err, code) = run(&["lang", "init", "rust"], root);
-  assert_eq!(code, 0, "fixture lang init failed: {err}");
-  std::fs::create_dir_all(root.join("src")).expect("mkdir src");
-  std::fs::write(root.join("src/lib.rs"), SOURCE).expect("write the fixture source");
+  for lang in langs {
+    let (_, err, code) = run(&["lang", "init", lang], root);
+    assert_eq!(code, 0, "fixture lang init {lang} failed: {err}");
+  }
+  for (rel, text) in files {
+    let path = root.join(rel);
+    std::fs::create_dir_all(path.parent().expect("a file has a directory"))
+      .expect("mkdir for a fixture file");
+    std::fs::write(&path, text).expect("write a fixture file");
+  }
   let (_, err, code) = run(&["index", "rebuild"], root);
   assert_eq!(code, 0, "fixture index failed: {err}");
   dir
+}
+
+fn estate() -> tempfile::TempDir {
+  estate_of(
+    "structural-doors-fixture",
+    &["rust"],
+    &[("src/lib.rs", SOURCE)],
+  )
 }
 
 /// **EXACTLY ONE QUESTION PER CALL**, and the refusal names the pair it found.
@@ -280,21 +296,11 @@ const SCRIPT: &str =
 /// A project that declares shell, whose grammar this build does not carry, and
 /// rust, whose grammar it does.
 fn unparsed_estate() -> tempfile::TempDir {
-  let dir = tempfile::tempdir().expect("tempdir");
-  let root = dir.path();
-  let (_, err, code) = run(&["init", "unparsed-script-fixture"], root);
-  assert_eq!(code, 0, "fixture init failed: {err}");
-  for lang in ["rust", "shell"] {
-    let (_, err, code) = run(&["lang", "init", lang], root);
-    assert_eq!(code, 0, "fixture lang init {lang} failed: {err}");
-  }
-  std::fs::create_dir_all(root.join("lib")).expect("mkdir lib");
-  std::fs::write(root.join("lib/tool"), SCRIPT).expect("write the fixture script");
-  std::fs::create_dir_all(root.join("src")).expect("mkdir src");
-  std::fs::write(root.join("src/lib.rs"), SOURCE).expect("write the fixture source");
-  let (_, err, code) = run(&["index", "rebuild"], root);
-  assert_eq!(code, 0, "fixture index failed: {err}");
-  dir
+  estate_of(
+    "unparsed-script-fixture",
+    &["rust", "shell"],
+    &[("lib/tool", SCRIPT), ("src/lib.rs", SOURCE)],
+  )
 }
 
 fn envelope(args: &[&str], root: &Path) -> serde_json::Value {
@@ -398,5 +404,85 @@ fn a_structural_answer_that_leaves_the_unparsed_language_out_stays_complete() {
   assert_eq!(
     answer["index"]["complete"], true,
     "`--lang rust` asks nothing of shell: {answer}"
+  );
+}
+
+/// A Rust file that the grammar parses with an error node: it names what it
+/// can, and the tree is not whole.
+const BROKEN: &str = "pub fn half(text: &str) -> usize {\n  text.len(\n";
+
+/// The entries of an answer's `index.unindexed`.
+fn unindexed(answer: &serde_json::Value) -> Vec<serde_json::Value> {
+  answer["index"]["unindexed"]
+    .as_array()
+    .cloned()
+    .unwrap_or_default()
+}
+
+/// ST4ef9a52 AT-8d3b94c2.1: a def question whose reach holds a declared
+/// file that did not parse whole is not complete, and names the file with its
+/// language and the reason.
+#[cfg(feature = "lang-rust")]
+#[test]
+fn a_def_question_names_a_declared_file_that_did_not_parse_whole() {
+  let dir = estate_of(
+    "parse-errors-fixture",
+    &["rust"],
+    &[("src/lib.rs", SOURCE), ("src/broken.rs", BROKEN)],
+  );
+  let answer = envelope(
+    &["search", "parse_disabled", "--kind", "def", "--json"],
+    dir.path(),
+  );
+  assert_eq!(answer["index"]["complete"], false, "{answer}");
+  assert!(
+    unindexed(&answer).iter().any(|u| u["lang"] == "rust"
+      && u["reason"] == "parse-errors"
+      && u["paths"] == serde_json::json!(["src/broken.rs"])),
+    "the file is named, with its language and the reason: {answer}"
+  );
+}
+
+/// ST4ef9a52 AT-8d3b94c2.2: `--path` scopes the whole verdict, as `--lang`
+/// does. A def question under a path that holds only parsed Rust files is
+/// whole, in a project that also declares shell (issue I5296638, case 5).
+#[cfg(feature = "lang-rust")]
+#[test]
+fn a_def_question_under_a_path_with_only_parsed_files_stays_complete() {
+  let dir = unparsed_estate();
+  let answer = envelope(
+    &[
+      "search",
+      "parse_disabled",
+      "--kind",
+      "def",
+      "--path",
+      "src/**",
+      "--json",
+    ],
+    dir.path(),
+  );
+  assert_eq!(
+    answer["index"]["complete"], true,
+    "the script is outside `src/`, so the question cannot reach it: {answer}"
+  );
+}
+
+/// ST4ef9a52 AT-8d3b94c2.5: in a project that declares no language, a def
+/// question whose reach holds a script with no extension names the script
+/// under `index.unindexed` (issue I5296638, case 1).
+#[test]
+fn a_def_question_in_a_project_that_declares_no_language_names_the_script() {
+  let dir = estate_of("undeclared-script-fixture", &[], &[("lib/tool", SCRIPT)]);
+  let answer = envelope(
+    &["search", "vendored_paths", "--kind", "def", "--json"],
+    dir.path(),
+  );
+  assert_eq!(answer["index"]["complete"], false, "{answer}");
+  assert!(
+    unindexed(&answer)
+      .iter()
+      .any(|u| u["lang"] == "shell" && u["paths"] == serde_json::json!(["lib/tool"])),
+    "the script is named, in the language its first line gives it: {answer}"
   );
 }

@@ -294,8 +294,24 @@ impl ProjectHandle {
       // no client op is waiting: a whole-scope refresh is one transaction, and
       // on a fresh clone every client would queue behind all of it.
       // Issue 0366.
-      let mut unbuilt: VecDeque<PathBuf> = match facade.index_stale_roots() {
-        Ok(roots) => roots.into(),
+      let mut unbuilt: VecDeque<Piece> = match facade.index_stale_roots() {
+        Ok(roots) => {
+          let mut pieces: VecDeque<Piece> = roots.into_iter().map(Piece::Under).collect();
+          // **AN INDEX WITH NO BUILD ON RECORD ENDS WITH ONE PASS OVER THE
+          // WHOLE TREE** (ST4ef9a52, WP 6baaa180). After the pieces it is a
+          // stat pass that finds nothing, and its stamp is what records the
+          // build: no other door claims one. Until it ends, a search answers
+          // `built: false`, which is true.
+          match facade.index_built_at() {
+            Ok(Some(_)) => {}
+            Ok(None) => pieces.push_back(Piece::Whole),
+            Err(error) => elogln!(
+              "warning: intentd: could not read whether the index of `{}` was ever built: {error}\n  remedy: a search may say that the index is not built. Run `intent index rebuild` to build it.",
+              thread_root.display()
+            ),
+          }
+          pieces
+        }
         Err(error) => {
           elogln!(
             "warning: intentd: could not survey the index of `{}` when opening it: {error}\n  remedy: files nobody has edited since the daemon started may not be reaching `intent search`. Run `intent index rebuild` to catch it up.",
@@ -349,7 +365,7 @@ impl ProjectHandle {
             // on every source edit in the repository, which is a behaviour
             // change well past what this package was asked for. Reported to vc
             // as a question rather than decided here.
-            refresh_index(&mut facade, &under);
+            refresh_index(&mut facade, Some(&under));
           }
           Work::FileIndex { reply } => {
             // **AN UNREADABLE INDEX ANSWERS EMPTY RATHER THAN REFUSING, AND
@@ -597,7 +613,7 @@ impl ProjectHandle {
 /// worker, it is a thread whose entire job is to block.
 fn next_work(
   rx: &mut mpsc::Receiver<Work>,
-  unbuilt: &mut VecDeque<PathBuf>,
+  unbuilt: &mut VecDeque<Piece>,
   facade: &mut Facade,
 ) -> Option<Work> {
   loop {
@@ -607,13 +623,23 @@ fn next_work(
     match rx.try_recv() {
       Ok(work) => return Some(work),
       Err(mpsc::error::TryRecvError::Disconnected) => return None,
-      Err(mpsc::error::TryRecvError::Empty) => {
-        if let Some(under) = unbuilt.pop_front() {
-          refresh_index(facade, std::slice::from_ref(&under));
-        }
-      }
+      Err(mpsc::error::TryRecvError::Empty) => match unbuilt.pop_front() {
+        Some(Piece::Under(under)) => refresh_index(facade, Some(std::slice::from_ref(&under))),
+        Some(Piece::Whole) => refresh_index(facade, None),
+        None => {}
+      },
     }
   }
+}
+
+/// One piece of the index build that a daemon runs when it opens a project
+/// (issue 0366).
+enum Piece {
+  /// A directory that the survey at open named as stale.
+  Under(PathBuf),
+  /// The whole tree, after the pieces, for an index with no build on record
+  /// (ST4ef9a52, WP 6baaa180).
+  Whole,
 }
 
 /// Drive `future` to completion on THIS thread, parked on the standard
@@ -658,28 +684,33 @@ impl std::task::Wake for ThreadWaker {
 /// cannot re-read is a subtree whose files stop reaching `intent search`, and
 /// silence there is indistinguishable from nobody editing.
 ///
-/// `Some(under)` because the door also takes `None` for the whole scope, which
-/// is the daemonless query's case and not this one: a watch batch names its
-/// paths, and each piece of the build at open names one directory.
-fn refresh_index(facade: &mut Facade, under: &[PathBuf]) {
+/// A watch batch names its paths, and each piece of the build at open names
+/// one directory. `None` is the whole tree, which only the last piece of the
+/// build at open asks for, and only for an index with no build on record.
+fn refresh_index(facade: &mut Facade, under: Option<&[PathBuf]>) {
   let named = || -> String {
-    let named: Vec<String> = under.iter().map(|p| p.display().to_string()).collect();
-    named.join("`, `")
+    match under {
+      Some(under) => {
+        let named: Vec<String> = under.iter().map(|p| p.display().to_string()).collect();
+        format!("under `{}`", named.join("`, `"))
+      }
+      None => "of the whole tree".to_string(),
+    }
   };
-  match facade.index_refresh(Some(under)) {
+  match facade.index_refresh(under) {
     // A repair is a fault that happened, so it is logged even though the
     // refresh succeeded.
     Ok(refreshed) => {
       if let Some(repair) = refreshed.repaired {
         elogln!(
-          "note: intentd: refreshing the index under `{}`: {}",
+          "note: intentd: refreshing the index {}: {}",
           named(),
           repair.sentence()
         );
       }
     }
     Err(error) => elogln!(
-      "warning: intentd: could not refresh the index under `{}`: {error}\n  remedy: files under those paths may not be reaching `intent search`. Run `intent index rebuild` to catch it up.",
+      "warning: intentd: could not refresh the index {}: {error}\n  remedy: files there may not be reaching `intent search`. Run `intent index rebuild` to catch it up.",
       named()
     ),
   }

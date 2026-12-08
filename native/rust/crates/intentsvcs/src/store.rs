@@ -403,6 +403,10 @@ CREATE TABLE IF NOT EXISTS file_index (
 -- skipped row, because nothing hashes a file a skip reason excludes.
 -- `skipped_reason` is NULL for a file the index holds.
 --
+-- `unindexed_reason` says why the index names no
+-- symbols, or not all of them, in a source file the last read parsed: NULL
+-- for a whole parse and for a file with no source language.
+--
 -- `size` and `mtime` are the FILE's, carried so the stat-then-hash policy can
 -- compare them without a second table; `created_at` / `updated_at` are the
 -- row's own.
@@ -418,7 +422,8 @@ CREATE TABLE IF NOT EXISTS index_file (
   skipped_reason TEXT,
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
   updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
-  symbols_version INTEGER
+  symbols_version INTEGER,
+  unindexed_reason TEXT
 );
 -- Prose ingest (data-model.md): bodies stored VERBATIM, never modelled, and
 -- FTS5-indexed to power `intent search`. One table, not an external-content
@@ -592,12 +597,16 @@ CREATE TABLE IF NOT EXISTS resolved_file (
 -- When the search index was last reconciled. One row, id 1.
 -- `reconciled_at` is written by the database clock in the statement that
 -- records a reconcile; nothing reads a clock at render.
+-- `built_at` is the last reconcile of the WHOLE tree,
+-- by the same clock. A refresh of changed paths does not write it, so NULL
+-- says that the index has never read the whole tree.
 -- openness: DERIVED -- a fact about this store's own last reconcile.
 CREATE TABLE IF NOT EXISTS index_state (
   id INTEGER PRIMARY KEY CHECK (id = 1),
   reconciled_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
-  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+  updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+  built_at TEXT
 );
 -- The semantic tier's vectors. One row per indexed unit per model.
 --
@@ -880,7 +889,7 @@ CREATE INDEX IF NOT EXISTS wb_mark_by_recipient ON wb_mark (recipient, mid);
 /// carry `user_version = 0` and no record of which of the day's several shapes
 /// they hold, so there is no state to migrate FROM. They are refused, by name,
 /// rather than migrated on a guess -- see [`StoreError::SchemaUnstamped`].
-pub const SCHEMA_VERSION: i32 = 37;
+pub const SCHEMA_VERSION: i32 = 38;
 
 /// What opening a store does to it, decided once (issue 0717).
 ///
@@ -2328,6 +2337,18 @@ const MIGRATIONS: &[(i32, &str)] = &[(
     // the current DDL laid down already has both.
     "",
   ),
+  (
+    38,
+    // 37 -> 38: ST4ef9a52 WP 6baaa180 and WP 8d3b94c2. `index_state.built_at`
+    // records the last reconcile of the whole tree, and
+    // `index_file.unindexed_reason` records why a source file named no
+    // symbols. Both start NULL, added by the rung's step where absent: no store
+    // before this rung recorded either fact, so an existing index reads as
+    // never built until its next whole-tree reconcile, and the extractor
+    // version that rises with this rung makes that reconcile read each source
+    // file again.
+    "",
+  ),
 ];
 
 /// The Rust step of a migration rung, run in the rung's own transaction ahead
@@ -2961,10 +2982,30 @@ fn stage_gone(tx: &rusqlite::Transaction<'_>, paths: &[String]) -> Result<(), St
 /// THE ONE PLACE AN INDEX ROW BECOMES A ROW, so the full rebuild and the
 /// incremental pass cannot disagree about what a column holds -- including the
 /// `COALESCE` that keeps a hash a writer did not supply.
+/// The `index_file` columns that [`index_row_of`] reads, in its order.
+const INDEX_FILE_COLUMNS: &str = "path, corpus, lang, size, mtime, indexed_sha256, \
+  skipped_reason, symbols_version, unindexed_reason";
+
+/// THE ONE PLACE AN `index_file` ROW BECOMES A [`crate::index::Row`], from a
+/// statement that selects [`INDEX_FILE_COLUMNS`].
+fn index_row_of(row: &rusqlite::Row<'_>) -> rusqlite::Result<crate::index::Row> {
+  Ok(crate::index::Row {
+    path: row.get(0)?,
+    corpus: row.get(1)?,
+    lang: row.get(2)?,
+    size: row.get::<_, i64>(3)? as u64,
+    mtime: row.get(4)?,
+    indexed_sha256: row.get(5)?,
+    skipped_reason: row.get(6)?,
+    symbols_version: row.get(7)?,
+    unindexed_reason: row.get(8)?,
+  })
+}
+
 fn upsert_index_row(conn: &rusqlite::Connection, r: &crate::index::Row) -> Result<(), StoreError> {
   conn.execute(
-    "INSERT INTO index_file (path, corpus, lang, size, mtime, indexed_sha256, skipped_reason, symbols_version)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)
+    "INSERT INTO index_file (path, corpus, lang, size, mtime, indexed_sha256, skipped_reason, symbols_version, unindexed_reason)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
      ON CONFLICT (path) DO UPDATE SET
        corpus = excluded.corpus,
        lang = excluded.lang,
@@ -2982,6 +3023,12 @@ fn upsert_index_row(conn: &rusqlite::Connection, r: &crate::index::Row) -> Resul
        -- Preserved for the same reason: only a pass that read the file knows
        -- which extractor wrote its symbols.
        symbols_version = COALESCE(excluded.symbols_version, index_file.symbols_version),
+       -- **NOT A COALESCE, BECAUSE NULL HERE CAN BE AN ANSWER**:
+       -- from a pass that read the file, NULL says that its parse was whole.
+       -- A writer that read the file sends its extractor version, so that
+       -- version says which of the two a NULL means.
+       unindexed_reason = CASE WHEN excluded.symbols_version IS NULL
+         THEN index_file.unindexed_reason ELSE excluded.unindexed_reason END,
        updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')",
     params![
       r.path,
@@ -2992,6 +3039,7 @@ fn upsert_index_row(conn: &rusqlite::Connection, r: &crate::index::Row) -> Resul
       r.indexed_sha256,
       r.skipped_reason,
       r.symbols_version,
+      r.unindexed_reason,
     ],
   )?;
   Ok(())
@@ -4640,8 +4688,28 @@ impl Store {
       32 => Some(Self::message_ids_for_rung_32),
       36 => Some(Self::columns_for_rung_36),
       37 => Some(Self::columns_for_rung_37),
+      38 => Some(Self::columns_for_rung_38),
       _ => None,
     }
+  }
+
+  /// Rung 38's two added columns (ST4ef9a52), `index_state.built_at` and
+  /// `index_file.unindexed_reason`, each added only where its table lacks it.
+  fn columns_for_rung_38(tx: &rusqlite::Transaction<'_>) -> Result<(), StoreError> {
+    for (table, column) in [
+      ("index_state", "built_at"),
+      ("index_file", "unindexed_reason"),
+    ] {
+      let present: i64 = tx.query_row(
+        "SELECT count(*) FROM pragma_table_info(?1) WHERE name = ?2",
+        params![table, column],
+        |row| row.get(0),
+      )?;
+      if present == 0 {
+        tx.execute_batch(&format!("ALTER TABLE {table} ADD COLUMN {column} TEXT"))?;
+      }
+    }
+    Ok(())
   }
 
   /// Rung 36's two added columns (ST0095 WP-06), `threads.origin` and
@@ -7433,27 +7501,32 @@ impl Store {
 
   /// Every row the index holds, in path order.
   pub fn index_files(&self) -> Result<Vec<crate::index::Row>, StoreError> {
-    let mut stmt = self.conn.prepare(
-      "SELECT path, corpus, lang, size, mtime, indexed_sha256, skipped_reason, symbols_version
-         FROM index_file ORDER BY path",
-    )?;
-    let rows = stmt.query_map([], |row| {
-      Ok(crate::index::Row {
-        path: row.get(0)?,
-        corpus: row.get(1)?,
-        lang: row.get(2)?,
-        size: row.get::<_, i64>(3)? as u64,
-        mtime: row.get(4)?,
-        indexed_sha256: row.get(5)?,
-        skipped_reason: row.get(6)?,
-        symbols_version: row.get(7)?,
-      })
-    })?;
+    let mut stmt = self.conn.prepare(&format!(
+      "SELECT {INDEX_FILE_COLUMNS} FROM index_file ORDER BY path"
+    ))?;
+    let rows = stmt.query_map([], index_row_of)?;
     let mut out = Vec::new();
     for row in rows {
       out.push(row?);
     }
     Ok(out)
+  }
+
+  /// The row the index holds for one path, or `None` when it holds none: a
+  /// search may name a file the index has never read (ST4ef9a52, for an
+  /// outline's verdict).
+  pub fn index_row(&self, path: &str) -> Result<Option<crate::index::Row>, StoreError> {
+    use rusqlite::OptionalExtension;
+    Ok(
+      self
+        .conn
+        .query_row(
+          &format!("SELECT {INDEX_FILE_COLUMNS} FROM index_file WHERE path = ?1"),
+          params![path],
+          index_row_of,
+        )
+        .optional()?,
+    )
   }
 
   /// Record the files a projection just LANDED, leaving every other row alone
@@ -7902,11 +7975,6 @@ impl Store {
     Ok(())
   }
 
-  /// The language the index recorded for a path, if it recorded one.
-  ///
-  /// **ONE HOME FOR A PATH'S LANGUAGE.** `src_sections` deliberately does not
-  /// carry it: a fact in two tables disagrees the first time a file is
-  /// reclassified, and this is a lookup on a primary key.
   /// Record that the search index was reconciled, by the database clock
   /// (issue 0369, D42). A reconcile that found nothing still ran, so it stamps.
   pub fn stamp_reconciled(&mut self) -> Result<(), StoreError> {
@@ -7917,6 +7985,39 @@ impl Store {
       [],
     )?;
     Ok(())
+  }
+
+  /// Record a reconcile of the WHOLE tree, by the database clock (ST4ef9a52,
+  /// WP 6baaa180): it is a reconcile, so it stamps `reconciled_at` as
+  /// [`Store::stamp_reconciled`] does, and it stamps `built_at` with the same
+  /// read of the clock. **ONLY A WHOLE-TREE RECONCILE CALLS THIS.** A refresh
+  /// of changed paths does not, so an index that a watcher filled one change
+  /// at a time never reads as built.
+  pub fn stamp_built(&mut self) -> Result<(), StoreError> {
+    self.conn.execute(
+      "INSERT INTO index_state (id, built_at) VALUES (1, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) \
+       ON CONFLICT (id) DO UPDATE SET \
+       reconciled_at = excluded.built_at, \
+       built_at = excluded.built_at, \
+       updated_at = excluded.built_at",
+      [],
+    )?;
+    Ok(())
+  }
+
+  /// When the search index last read the whole tree, or `None` when it never
+  /// has.
+  pub fn built_at(&self) -> Result<Option<String>, StoreError> {
+    use rusqlite::OptionalExtension;
+    Ok(
+      self
+        .conn
+        .query_row("SELECT built_at FROM index_state WHERE id = 1", [], |row| {
+          row.get(0)
+        })
+        .optional()?
+        .flatten(),
+    )
   }
 
   /// When the search index was last reconciled, as that reconcile stamped it.
@@ -7969,6 +8070,11 @@ impl Store {
     Ok(sizes)
   }
 
+  /// The language the index recorded for a path, if it recorded one.
+  ///
+  /// **ONE HOME FOR A PATH'S LANGUAGE.** `src_sections` deliberately does not
+  /// carry it: a fact in two tables disagrees the first time a file is
+  /// reclassified, and this is a lookup on a primary key.
   pub fn index_lang(&self, path: &str) -> Result<Option<String>, StoreError> {
     match self.conn.query_row(
       "SELECT lang FROM index_file WHERE path = ?1",
