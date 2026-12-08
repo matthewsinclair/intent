@@ -44,7 +44,8 @@ All generated content (AGENTS.md, CLAUDE.md, settings.json, hook scripts) comes 
 `intent claude upgrade` reports what canon would change, and `--apply` writes it. `--force` overwrites user-edited canon: `CLAUDE.md` without its marker, `.claude/settings.json` without Intent's hook door, and `.intent_critic.yml`. `--skip-settings` leaves `.claude/settings.json` and `.mcp.json` alone. The artefacts it owns (`canon.rs`):
 
 - `.claude/settings.json`, and `CLAUDE.md` / `AGENTS.md` rendered from `lib/templates/llm/_*`.
-- `usage-rules.md`, `.mcp.json` and `.intent_critic.yml`, seeded only when absent.
+- `usage-rules.md` and `.intent_critic.yml`, seeded only when absent.
+- `.mcp.json`, seeded when absent. One that names no `intent` server gets the template's entry, and keeps every other server and key.
 - In the hooks directory that `git rev-parse --git-path hooks` names: the `pre-commit.intent` carrier with the `pre-commit` chain block, and the `post-merge`, `post-checkout` and `post-rewrite` carriers with theirs.
 
 A chain block sits between the markers `# intent-chain-block:start` and `# intent-chain-block:end`. Re-application rewrites only the lines between them to canon's block, writes nothing when the block is already canon's, and passes every line outside the markers through byte for byte. A hook whose block is doubled, unclosed or carries the retired marker is held and named.

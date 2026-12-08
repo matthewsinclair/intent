@@ -715,6 +715,8 @@ fn examine(
   // a `CLAUDE.md` worth comparing (issue `0496`).
   report.findings.extend(root_file_findings(project, ctx));
   report.findings.extend(gate_release_findings(project));
+  // ST4ef9a52 WP c8587bcd, beside the root files and for their reason.
+  report.findings.extend(mcp_server_finding(project));
   // ST0083 WP-04, beside the root files and for their reason: each is a fact
   // about files at the project root, and a store that will not open has them.
   report.findings.extend(contracts_doubled_findings(project));
@@ -3112,6 +3114,12 @@ pub fn gate_not_running_detail(state: &GateState, at: GateAt<'_>) -> Option<Stri
 /// **THE PRE-COMMIT CARRIER IS LEFT TO [`hook_findings`]**, which already
 /// reports it behind its template and knows which template it is compared
 /// with. Reporting it here too would be one fact under two classes.
+///
+/// **`.mcp.json` IS LEFT TO [`mcp_server_finding`]** (ST4ef9a52), for the same
+/// reason. Report mode lists it as written when canon would add the `intent`
+/// server to it, and that is the other check's fact. This comparison does not
+/// read `.claude/settings.json`, so it would also report a project that
+/// declined the server with `--skip-settings` (AC-c8587bcd.2).
 fn root_file_findings(project: &Project, ctx: &RenderContext<'_>) -> Vec<Finding> {
   let root = project.root();
   let unchecked = |cause: String| {
@@ -3158,12 +3166,15 @@ fn root_file_findings(project: &Project, ctx: &RenderContext<'_>) -> Vec<Finding
     Err(e) => return unchecked(e.to_string()),
   };
   let carrier = hooks.map(|h| h.join("pre-commit.intent"));
+  let mcp = root.join(".mcp.json");
   // Each written file with what its write keeps, which the write itself
   // recorded (issue 0706): the line says whether the remedy costs an edit.
   applied
     .written
     .iter()
-    .filter(|w| w.path.exists() && Some(w.path.as_path()) != carrier.as_deref())
+    .filter(|w| {
+      w.path.exists() && Some(w.path.as_path()) != carrier.as_deref() && w.path != mcp
+    })
     .map(|w| {
       Finding::new(
         project.relative(&w.path),
@@ -3181,6 +3192,60 @@ fn root_file_findings(project: &Project, ctx: &RenderContext<'_>) -> Vec<Finding
       ))
     })
     .collect()
+}
+
+/// A project that wires Claude Code and declares no `intent` MCP server for it
+/// (ST4ef9a52 WP c8587bcd): one [`FindingClass::McpServerUndeclared`] finding
+/// on `.mcp.json`, which a default run shows and does not count
+/// (AC-c8587bcd.1).
+///
+/// **ONLY WHERE `.claude/settings.json` CARRIES INTENT'S HOOK DOOR**, the mark
+/// that `claude upgrade --apply` leaves on a project it wired. A project that
+/// declined with `--skip-settings` carries no door, so it gets no finding
+/// (AC-c8587bcd.2).
+///
+/// **ONE READER OF THE FILE.** [`crate::canon::mcp_declaration`] is also the
+/// reader of canon's upgrade step, so this check and the step that clears it
+/// agree about every file. A file whose bytes cannot be read is said as an
+/// advisory, and never read as one that declares the server.
+fn mcp_server_finding(project: &Project) -> Option<Finding> {
+  use crate::canon::McpDeclaration;
+  let root = project.root();
+  let wired = std::fs::read_to_string(root.join(".claude/settings.json"))
+    .is_ok_and(|text| crate::canon::carries_hook_door(&text));
+  if !wired {
+    return None;
+  }
+  let rel = ".mcp.json";
+  let (detail, remedy) = match std::fs::read(root.join(rel)) {
+    Err(e) if e.kind() == std::io::ErrorKind::NotFound => (
+      "is absent, so the project declares no `intent` server for Claude Code".to_string(),
+      None,
+    ),
+    Err(e) => {
+      return Some(Finding::new(
+        rel,
+        FindingClass::Advisory,
+        format!("its servers were not read: {e}"),
+      ));
+    }
+    Ok(bytes) => match crate::canon::mcp_declaration(&bytes) {
+      McpDeclaration::NamesIntent => return None,
+      McpDeclaration::LacksIntent { .. } => (
+        "names no `intent` server, so the project declares none for Claude Code".to_string(),
+        None,
+      ),
+      McpDeclaration::Unreadable(fault) => (
+        format!("{fault}, so Claude Code reads no `intent` server from it"),
+        Some(crate::canon::MCP_FAULT_REMEDY),
+      ),
+    },
+  };
+  let finding = Finding::new(rel, FindingClass::McpServerUndeclared, detail);
+  Some(match remedy {
+    Some(remedy) => finding.with_remedy(remedy),
+    None => finding,
+  })
 }
 
 /// The prompt gate wired with nothing on this machine to release it (issue

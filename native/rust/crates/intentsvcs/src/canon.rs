@@ -15,7 +15,8 @@
 //! - `.claude/settings.json` -- three hooks, every one dispatching the CLI door
 //! - `CLAUDE.md` / `AGENTS.md` -- generated from `lib/templates/llm/_*`
 //! - `usage-rules.md` -- seeded only when absent; user-owned after that
-//! - `.mcp.json` -- seeded only when absent; declares `intent mcp` to Claude Code
+//! - `.mcp.json` -- declares `intent mcp` to Claude Code: seeded when absent,
+//!   and given the `intent` server when it names none (AC-1044351f.1)
 //! - `.git/hooks/pre-commit` -- the chain block, REGION-EDITED
 //! - `.intent_critic.yml` -- seeded only when absent
 //!
@@ -396,13 +397,14 @@ pub struct Options {
   /// `.intent_critic.yml`.
   pub force: bool,
   /// Leave the Claude Code harness wiring alone -- `.claude/settings.json`
-  /// (issue `0143`) and `.mcp.json` (AC-24.1).
+  /// (issue `0143`) and `.mcp.json` (AC-1044351f.1).
   ///
   /// **ONE FLAG FOR THE CLASS, BECAUSE BOTH FILES EXIST ONLY TO WIRE CLAUDE
   /// CODE.** A project that declines the lifecycle hooks and then finds an MCP
   /// server declared in its editor anyway has been told no by a flag that only
-  /// half meant it. And seeded-when-absent is not a way to decline: deleting
-  /// the file only means the next `--apply` seeds it again, so without this
+  /// half meant it. And removing the server is not a way to decline: the next
+  /// `--apply` seeds an absent file again, and adds the `intent` server again
+  /// to a file that names none (hv's decision (e) of 2026-12-08). Without this
   /// flag there is no way to say no at all.
   pub skip_settings: bool,
   /// Compute every verdict and write NOTHING -- `claude upgrade` without
@@ -434,6 +436,9 @@ pub enum Keeps {
   /// Every line outside Intent's marked block: a git hook's chain block, and
   /// the export-ignore block in `.gitattributes`.
   LinesOutsideBlock,
+  /// Every server and key of `.mcp.json`. The write adds the `intent` server to
+  /// a file that names none, and changes nothing else (AC-1044351f.1).
+  OtherServers,
 }
 
 impl Keeps {
@@ -451,6 +456,7 @@ impl Keeps {
       Self::LinesOutsideBlock => {
         "replaces Intent's marked block in it, and keeps every line outside that block"
       }
+      Self::OtherServers => "adds the `intent` server to it, and keeps every other server and key",
     }
   }
 }
@@ -483,8 +489,13 @@ pub struct Applied {
   /// as JSON, so Intent's entries in it could not be merged (issue 0606). Held
   /// like [`Applied::held`], and named apart because its reason differs.
   pub unparseable: Vec<PathBuf>,
+  /// A `.mcp.json` in which no reader can find a server, with its fault
+  /// (AC-1044351f.3). Its bytes were not touched, and the rest of canon ran.
+  /// Named apart from [`Applied::unparseable`], whose remedy offers `--force`:
+  /// `--force` does not reach `.mcp.json`.
+  pub mcp_held: Option<(PathBuf, McpFault)>,
   /// Paths the caller told canon not to examine at all -- `.claude/settings.json`
-  /// (issue `0143`) and `.mcp.json` (AC-24.1) under `--skip-settings`. Not
+  /// (issue `0143`) and `.mcp.json` (AC-1044351f.1) under `--skip-settings`. Not
   /// `preserved`: nothing here was read, so nothing can be said about whose it is.
   pub skipped: Vec<PathBuf>,
   /// Hooks whose chain block this run could not bring to canon's, each with the
@@ -518,6 +529,16 @@ impl Applied {
       .iter()
       .find(|w| w.path == path)
       .map(|w| w.keeps)
+  }
+
+  /// Every file this run held back, whatever the reason: the number that the
+  /// report's summary line gives as held. One home for the sum, which the
+  /// apply line and the dry-run line both print.
+  pub fn held_count(&self) -> usize {
+    self.held.len()
+      + self.unparseable.len()
+      + self.blocks_held.len()
+      + usize::from(self.mcp_held.is_some())
   }
 }
 
@@ -920,6 +941,97 @@ fn in_one_order(settings: &Value) -> Value {
   out
 }
 
+/// What a person does about a `.mcp.json` in which no reader can find a server
+/// (AC-1044351f.3). The upgrade's held line and doctor's finding both give it.
+/// It names no `--force`, because `--force` does not reach `.mcp.json`.
+pub const MCP_FAULT_REMEDY: &str =
+  "fix the JSON, then run `intent claude upgrade --apply`, which adds the `intent` server";
+
+/// Why no reader can find a server in a `.mcp.json` (AC-1044351f.3). Claude
+/// Code starts no server from such a file, and canon adds none to it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum McpFault {
+  /// The bytes do not parse as JSON. The text is the parser's message.
+  NotJson(String),
+  /// The bytes parse as JSON, and the value is not an object.
+  NotAnObject,
+  /// The file is an object, and its `mcpServers` is not an object.
+  ServersNotAnObject,
+}
+
+impl std::fmt::Display for McpFault {
+  fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+    match self {
+      Self::NotJson(why) => write!(f, "it does not parse as JSON ({why})"),
+      Self::NotAnObject => write!(f, "it parses as JSON, and is not an object"),
+      Self::ServersNotAnObject => write!(f, "its `mcpServers` is not an object"),
+    }
+  }
+}
+
+/// What a project's `.mcp.json` says about Intent's server, as
+/// [`mcp_declaration`] reads it from the file's bytes.
+///
+/// **ONE READER OF THE FILE.** Canon's step adds the server from this answer
+/// (AC-1044351f.1), and doctor's `mcp-server-undeclared` finding reports from
+/// it (ST4ef9a52 WP c8587bcd), so the two cannot disagree about the file.
+#[derive(Debug, Clone, PartialEq)]
+pub enum McpDeclaration {
+  /// `mcpServers` names an `intent` server, whatever its command.
+  NamesIntent,
+  /// The file names no `intent` server.
+  LacksIntent {
+    /// The file's top-level object, as it parsed.
+    top: serde_json::Map<String, Value>,
+    /// Its `mcpServers`, or an empty map where the file has none.
+    servers: serde_json::Map<String, Value>,
+  },
+  /// No reader can find a server in the file.
+  Unreadable(McpFault),
+}
+
+/// Read `bytes`, the contents of a `.mcp.json`, as a [`McpDeclaration`].
+///
+/// **A FILE WITH NO `mcpServers` LACKS THE SERVER, AND IS NOT A FAULT.** Claude
+/// Code reads it as a declaration of no servers, and canon adds the key.
+pub fn mcp_declaration(bytes: &[u8]) -> McpDeclaration {
+  let top = match serde_json::from_slice(bytes) {
+    Ok(Value::Object(top)) => top,
+    Ok(_) => return McpDeclaration::Unreadable(McpFault::NotAnObject),
+    Err(e) => return McpDeclaration::Unreadable(McpFault::NotJson(e.to_string())),
+  };
+  let servers = match top.get("mcpServers") {
+    None => serde_json::Map::new(),
+    Some(Value::Object(servers)) if servers.contains_key("intent") => {
+      return McpDeclaration::NamesIntent;
+    }
+    Some(Value::Object(servers)) => servers.clone(),
+    Some(_) => return McpDeclaration::Unreadable(McpFault::ServersNotAnObject),
+  };
+  McpDeclaration::LacksIntent { top, servers }
+}
+
+/// What `claude upgrade --apply` writes to an existing `.mcp.json`, in the form
+/// of `settings_merged`: `Ok(None)` when the file names an `intent` server, so
+/// that it stays byte for byte (AC-1044351f.2), and the file's fault when no
+/// reader can find a server in it (AC-1044351f.3). Otherwise the file with
+/// `entry`, the template's `intent` server, added to its `mcpServers`, as
+/// 2-space JSON, and every other server and key as it was (AC-1044351f.1).
+fn mcp_merged(bytes: &[u8], entry: &Value) -> Result<Option<String>, McpFault> {
+  match mcp_declaration(bytes) {
+    McpDeclaration::NamesIntent => Ok(None),
+    McpDeclaration::Unreadable(fault) => Err(fault),
+    McpDeclaration::LacksIntent {
+      mut top,
+      mut servers,
+    } => {
+      servers.insert("intent".to_string(), entry.clone());
+      top.insert("mcpServers".to_string(), Value::Object(servers));
+      Ok(Some(render_json(&Value::Object(top))))
+    }
+  }
+}
+
 /// Whether a trimmed hook line is preamble: the shebang, a blank line, or shell
 /// discipline (`set -e`). The chain block goes after it, and a hook that is
 /// nothing else once its block is cut carries nothing of the project's.
@@ -1177,7 +1289,8 @@ pub enum Artefact {
   /// `.claude/settings.json`: written whole when absent, and merged into one
   /// that carries Intent's hook door (issue 0606).
   Settings,
-  /// `.mcp.json`, seeded when absent.
+  /// `.mcp.json`: seeded when absent, and given the template's `intent` server
+  /// when it names none (AC-1044351f.1).
   Mcp,
   /// `usage-rules.md`, seeded when absent.
   UsageRules,
@@ -1265,6 +1378,74 @@ fn seed_if_absent(
     return Ok(());
   }
   write_if_changed(dest, &body, Keeps::Nothing, report, applied)
+}
+
+/// Make the project's `.mcp.json` at `dest` declare Intent's server, as
+/// `template` renders it (hv's decision (e) of 2026-12-08, ST4ef9a52).
+///
+/// - Absent: seeded from the template.
+/// - The seed's own bytes: `unchanged`.
+/// - Names an `intent` server, whatever its command: `preserved`, byte for
+///   byte (AC-1044351f.2).
+/// - Names other servers only, or none: the template's `intent` entry is
+///   added, and every other server and key stays (AC-1044351f.1).
+/// - No reader can find a server in it: held with its fault in
+///   [`Applied::mcp_held`], and its bytes stay (AC-1044351f.3).
+///
+/// **SEEDED-WHEN-ABSENT ALONE LEFT A PROJECT WITH ITS OWN SERVERS WITHOUT
+/// INTENT'S** (ST4ef9a52). Such a project kept its file, and its Claudes had
+/// no `mcp__intent__` tools, while the upgrade reported the file as the
+/// project's own. A file that names an `intent` server keeps its own command,
+/// because that is a choice the project made.
+fn mcp_declare(
+  template: &Template<'_>,
+  dest: &Path,
+  report: bool,
+  applied: &mut Applied,
+) -> Result<(), CanonError> {
+  let seed = seed_body(template)?;
+  let current = match std::fs::read(dest) {
+    Ok(bytes) => bytes,
+    Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+      return write_if_changed(dest, &seed, Keeps::Nothing, report, applied);
+    }
+    Err(source) => {
+      return Err(CanonError::Unreadable {
+        path: dest.to_path_buf(),
+        source,
+      });
+    }
+  };
+  if current == seed.as_bytes() {
+    applied.unchanged.push(dest.to_path_buf());
+    return Ok(());
+  }
+  match mcp_merged(&current, &mcp_intent_entry(&seed, template.rel)?) {
+    Ok(None) => applied.preserved.push(dest.to_path_buf()),
+    Ok(Some(body)) => write_if_changed(dest, &body, Keeps::OtherServers, report, applied)?,
+    Err(fault) => applied.mcp_held = Some((dest.to_path_buf(), fault)),
+  }
+  Ok(())
+}
+
+/// The `intent` server that the rendered `seed` declares: the one entry canon
+/// adds to a `.mcp.json` that names none. The template is its one home, so the
+/// entry canon adds is the entry canon seeds.
+fn mcp_intent_entry(seed: &str, rel: &str) -> Result<Value, CanonError> {
+  let doc: Value = serde_json::from_str(seed).map_err(|e| {
+    CanonError::RootFile(format!(
+      "{rel}: the install's template does not parse as JSON: {e}"
+    ))
+  })?;
+  doc
+    .get("mcpServers")
+    .and_then(|servers| servers.get("intent"))
+    .cloned()
+    .ok_or_else(|| {
+      CanonError::RootFile(format!(
+        "{rel}: the install's template declares no `intent` server under `mcpServers`"
+      ))
+    })
 }
 
 /// What canon would seed for `template`, rendered for this project.
@@ -1546,14 +1727,12 @@ pub fn apply(
     }
   }
 
-  // 1b. `.mcp.json`, which declares `intent mcp` to Claude Code (AC-24.1).
+  // 1b. `.mcp.json`, which declares `intent mcp` to Claude Code
+  //    (AC-1044351f.1). [`mcp_declare`] says what each state of the file gets.
   //
-  //    **SEEDED WHEN ABSENT AND NEVER OVERWRITTEN, THROUGH THE SAME DOOR
-  //    `usage-rules.md` USES.** A project that has hand-edited it -- a second
-  //    server, an env var, a different command -- keeps it, and `--force` does
-  //    NOT reach it: that flag's own help names `CLAUDE.md` without the
-  //    marker, `.claude/settings.json` without Intent's hook door, and
-  //    `.intent_critic.yml`, and stops there.
+  //    **`--force` DOES NOT REACH IT.** That flag's own help names `CLAUDE.md`
+  //    without the marker, `.claude/settings.json` without Intent's hook door,
+  //    and `.intent_critic.yml`, and stops there.
   //
   //    **IT CARRIES NO TOOL LIST, DELIBERATELY.** What is exposed on MCP is the
   //    register's `exposed_on_mcp` rows; a list here would be a second place
@@ -1562,15 +1741,14 @@ pub fn apply(
   if opts.skip_settings {
     applied.skipped.push(mcp_path);
   } else {
-    seed_if_absent(
-      Template {
+    mcp_declare(
+      &Template {
         home,
         rel: Artefact::Mcp.rel(),
         cfg,
         ctx,
       },
       &mcp_path,
-      false,
       opts.report,
       &mut applied,
     )?;

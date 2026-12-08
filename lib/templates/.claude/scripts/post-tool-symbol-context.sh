@@ -12,8 +12,8 @@
 # Status:
 #   ON IN EACH INTENT PROJECT. The settings template wires it on PostToolUse
 #   with the matcher `Grep|Bash`, so a project runs it from its next
-#   `intent claude upgrade --apply` (ST4ef9a52, 2026-12-08). Before that, it
-#   was off by default, and a project turned it on in its own settings. A
+#   `intent claude upgrade --apply`. Until 2026-12-08 it was off by default,
+#   and a project turned it on in its own settings. A
 #   Claude must search source code with the index first, and this hook puts
 #   the index's answer beside the answer of each grep for a name. A project
 #   that also wires it in `.claude/settings.local.json` can remove that

@@ -245,6 +245,17 @@ pub enum FindingClass {
   /// **SHOWN AND NOT COUNTED, FOR `RootFileBehind`'s REASON**: the project
   /// carries it from v2 rather than from anything done since.
   HookScriptOrphaned,
+  /// A project whose `.claude/settings.json` carries Intent's hook door, and
+  /// whose `.mcp.json` declares no `intent` server for Claude Code: the file is
+  /// absent, names other servers only, or has a form in which no reader finds
+  /// a server (ST4ef9a52 WP c8587bcd). Its Claudes have no `mcp__intent__`
+  /// tools, so they search code without Intent's index.
+  ///
+  /// **SHOWN AND NOT COUNTED.** The server helps a Claude find code, and no
+  /// commit depends on it. It is not an `Advisory`, because only `--verbose`
+  /// shows an `Advisory`, and a finding that a default run hides cannot tell a
+  /// project how to add the server.
+  McpServerUndeclared,
   /// A sentence of the project's `CLAUDE.md`, `AGENTS.md` or a Claude Code
   /// memory note that a global Claude file already says (issue Ia87820b,
   /// [`crate::restated`]): a second copy of one rule, which drifts when the
@@ -742,6 +753,11 @@ impl FindingClass {
         "hook-script-orphaned",
         "remove each file the finding names with the command it gives: v2 wrote these hook scripts into every project, v3 serves its hooks from the installed Intent and reads none of them, and no hook command here runs them. Not counted: the project carries them from v2 rather than from anything done since",
       ),
+      Self::McpServerUndeclared => (
+        6,
+        "mcp-server-undeclared",
+        "run `intent claude upgrade --apply`, which seeds an absent `.mcp.json` with the `intent` server and adds that server to one that names other servers only. Not counted: the server helps a Claude find code, and no commit depends on it",
+      ),
       Self::RestatedGlobalRule => (
         6,
         "restated-global-rule",
@@ -1084,6 +1100,7 @@ impl FindingClass {
         | Self::SettingsHookMissing
         | Self::AuthorPlaceholder
         | Self::HookScriptOrphaned
+        | Self::McpServerUndeclared
         | Self::RestatedGlobalRule
         | Self::InstallLinkShadowed
         | Self::InstallLinkSplit
@@ -1130,6 +1147,7 @@ impl FindingClass {
           | Self::SettingsHookMissing
           | Self::AuthorPlaceholder
           | Self::HookScriptOrphaned
+          | Self::McpServerUndeclared
           | Self::RestatedGlobalRule
       )
   }

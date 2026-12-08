@@ -210,9 +210,11 @@ upgrade_apply_scope() {
 ' "$i"
   printf '%spre-commit.intent carrier, and region-edits the pre-commit chain block. Seeded only if absent:
 ' "$i"
-  printf '%susage-rules.md, .mcp.json and .intent_critic.yml. `intent claude upgrade` with no --apply
+  printf '%susage-rules.md and .intent_critic.yml. It seeds .mcp.json if absent, or adds the intent server
 ' "$i"
-  printf '%sreports what it would do without writing.
+  printf '%sto one that names none. `intent claude upgrade` with no --apply reports what it would do
+' "$i"
+  printf '%swithout writing.
 ' "$i"
 }
 
