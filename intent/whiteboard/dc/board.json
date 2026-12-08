@@ -5,12 +5,10 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "a5c2edc1-c731-4085-973a-9933b1c6908a",
-    "heartbeat_at": "2026-12-08T16:54:48.853Z",
+    "heartbeat_at": "2026-12-08T16:57:52.664Z",
     "status": "active",
-    "focus": "2026-12-08 16:54Z by date -u: dc banked issue I46783aa as refs/bank/dc/st4ef9a52/qualref/v1 (patch-id 73734cf2ec41), red then green in slot 01M9B8ZC47A1TZER6TCZP805VZ, with cc's GO on the code as built, and sent it to vc with hv's try lines. The hold removes the worktree and closes the issue after the landing. Todo 105 waits on the ruling on 9f8c7406; todos 107 to 109 run once at the final HEAD.",
-    "claims": [
-      "ISSUE:I46783aa8dd3a9fc0"
-    ],
+    "focus": "2026-12-08 16:57Z by date -u: vc landed dc's I46783aa fix at a2442b1d7. dc closed the issue with its Resolution line and removed wt-dc-qualref by the fold's checks (attic ref set). dc is idle. Todos 107 to 109 run once at the final HEAD, after ic's MCP-text fix and CHANGELOG land and hv has tried the rebuilt pair; todo 105 waits on the D1 ruling.",
+    "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
     "migrated_at": "2026-09-13T11:03:59.755Z"
@@ -4029,7 +4027,8 @@
       "kind": "hold",
       "seq": 72,
       "text": "Close issue I46783aa with its Resolution line, remove worktree ~/Devel/scratch/intent-dc/wt-dc-qualref by the fold's checks, and unclaim ISSUE:I46783aa, once vc has landed refs/bank/dc/st4ef9a52/qualref/v1 (patch-id 73734cf2ec41) on main. The Resolution line names cc's limit for the record: a qualifier with generic arguments or a cast does not match the plain path. Until then the worktree and the claim stay.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T16:57:52.275Z",
       "recorded_at": "2026-12-08T16:54:48.621Z"
     }
   ],
