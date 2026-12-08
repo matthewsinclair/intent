@@ -1,6 +1,6 @@
 {
   "id": "AC-c1952b57.3",
-  "text": "The hook adds at most the rows that a named constant allows, and adds nothing when the grep reads only paths outside the project.",
+  "text": "The hook adds at most the rows that a named constant allows, and when it leaves rows out, its text says how many and names the command that lists them all. It adds nothing when the search reads no path inside the project: each path that it names is outside the project, or a pipe feeds it.",
   "kind": "test",
   "state": {
     "is": "computed"

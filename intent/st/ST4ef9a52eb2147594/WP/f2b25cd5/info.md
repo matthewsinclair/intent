@@ -18,7 +18,6 @@ The index gives each source file its language from its extension, its `#!` line 
 - The reconcile applies the function to each code file whose extension the map does not know, and writes `index_file.lang`.
 - The shell dialect (bash, sh, zsh or bats), for the parse of WP 3397c337.
 - `EXTRACTOR_VERSION` goes up, so the next reconcile reads each held file again.
-- If hv chooses c1 in decision (c), the `.heex` row and an AC for it.
 
 ## Approach
 
@@ -26,7 +25,7 @@ design.md, section 5.1. `lang_of` keeps the extension map, and a known extension
 
 ## Dependencies
 
-None. hv's decision (c) for the `.heex` row only.
+None. The `.heex` row is in WP 9aa3a24d.
 
 ## Risks
 

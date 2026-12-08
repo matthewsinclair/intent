@@ -1,0 +1,8 @@
+{
+  "id": "AC-1044351f.4",
+  "text": "Under --skip-settings, .mcp.json stays as it was.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

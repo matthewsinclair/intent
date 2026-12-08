@@ -1,7 +1,7 @@
 ---
 wp_id: WP-c195
 title: The settings template wires the PostToolUse index hook
-scope: S
+scope: M
 status: Not Started
 ---
 
@@ -15,7 +15,8 @@ Each Intent project runs the PostToolUse index hook after a Grep or a Bash grep,
 
 - The `post-tool-symbol-context` entry, with the matcher `Grep|Bash`, in `lib/templates/.claude/settings.json`.
 - The hook's header and its "Opt in" text change with it.
-- A cap on the rows that the hook adds, and no text when the grep reads only paths outside the project (cc's addition, design.md section 7.4).
+- A cap on the rows that the hook adds. When it leaves rows out, its text says how many and names the command that lists them all.
+- No text when the search reads no path inside the project: each path that it names is outside the project, or a pipe feeds it. The recogniser returns each path operand and whether a pipe feeds the search, and the hook resolves each path against the payload's cwd (cc's and dc's additions, design.md section 7.4).
 
 ## Approach
 
@@ -23,11 +24,11 @@ design.md, section 7.4 (dc's C1). Canon merges the template into each project's 
 
 ## Dependencies
 
-hv's decision (d). It does not wait for WP 8d3b94c2, because it speaks after the grep.
+hv chose d1 at M on 2026-12-08. It does not wait for WP 8d3b94c2, because it speaks after the grep.
 
 ## Risks
 
-The hook runs after each Bash and Grep call. Without the cap, a grep for a common word, eg `commit`, adds a long answer. A project that also wired it in `.claude/settings.local.json` must run it once.
+The hook runs after each Bash and Grep call. Without the cap, a grep for a common word, eg `commit`, adds a long answer, and so does a grep that a pipe feeds. A project that also wired it in `.claude/settings.local.json` must run it once.
 
 ## Verification
 

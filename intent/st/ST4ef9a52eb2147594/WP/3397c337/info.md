@@ -16,7 +16,7 @@ The index names the functions and the top-level variables that each shell file d
 - The measure, first: for each dialect, the files whose tree has an error node; the functions that the query finds against the `name() {` and `function name` lines; the binary's size with and without the grammar, by AC-20.4's method; and the growth of the store. It is a record for vc and hv.
 - `index/queries/shell.scm`. A definition is a function's name, or a variable that the file declares or assigns at its top level. A reference is a command's name, as a call.
 - The bats mask: each `@test "..."` header becomes spaces of the same length before the parse.
-- zsh, as hv rules in decision (b), and an AC for it.
+- zsh files parse with the bash grammar (hv's b1). A tree with an error node is named `parse-errors` (WP 8d3b94c2).
 - `lang-bash` joins the default features. The comments in `intentsvcs/Cargo.toml` and `index/symbols.rs` cite hv's ruling.
 
 ## Approach
@@ -25,7 +25,7 @@ design.md, section 5.2. The query takes the form of `rust.scm` and `elixir.scm` 
 
 ## Dependencies
 
-WP f2b25cd5, for the dialect. hv's decisions (a) and (b), for the default change and the zsh path. The measure waits for neither.
+WP f2b25cd5, for the dialect. hv chose a1 and b1 on 2026-12-08.
 
 ## Risks
 

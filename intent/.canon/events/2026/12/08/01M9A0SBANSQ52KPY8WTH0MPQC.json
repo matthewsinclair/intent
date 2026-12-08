@@ -1,0 +1,15 @@
+{
+  "id": "01M9A0SBANSQ52KPY8WTH0MPQC",
+  "ts": "2026-12-08T05:07:26.677Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Fold hv's choices on ST4ef9a52's decisions and dc's C1 amendment into the thread as one commit, on vc's word (vc, 2026-12-08, by live message: fold after the review, in one commit with hv's choices). Prepared out of the tree: ~/Devel/scratch/intent-cc/st4ef9a52/fold.zsh, with --ext if hv extends c2. Released when vc relays hv's answers on (d) at M, on (f) and on the c2 extension, and says that the review is done."
+  }
+}

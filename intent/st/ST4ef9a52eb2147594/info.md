@@ -38,6 +38,8 @@ On 2026-12-07 hv put shell, and scripts with no extension, in this thread's scop
 
 Phase 0, 2026-12-08: design.md holds the facts that the seats measured, the meaning of `complete`, each part with its work package, and six decisions for hv. Issue I5296638 holds each case with its evidence.
 
+hv's choices on the decisions are in design.md, section 2.
+
 ## Work Packages
 
 Each work package is a record of its own: `intent wp list ST4ef9a52` lists them, and `intent wp show ST4ef9a52/<id>` shows one. A realised package's cover is `WP/<id>/info.md` beside this file. This cover carries the thread's own fields only.

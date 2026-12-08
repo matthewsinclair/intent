@@ -26,6 +26,8 @@ ST0069's AC-20.2 says: "Symbols come from each grammar's own tags query; adding 
 
 Waits for it: the default change in WP 3397c337.
 
+**hv's choice:** a1 (2026-12-08, relayed by vc, read by 05:09Z on vc's clock).
+
 ### (b) The forms that the bash grammar does not fully parse: zsh and bats
 
 The fleet holds 31 zsh files and 277 bats files (section 3.1). bats is bash with `@test "name" {` blocks, which are not bash. zsh shares most of bash's syntax, and has its own forms, eg `${(k)map}`, glob qualifiers and `print -r --`. The official tree-sitter-zsh repository is archived. A maintained zsh grammar exists, reworked from the bash grammar (georgeharker/tree-sitter-zsh, published to PyPI and npm; cc did not check crates.io). cc raises this item.
@@ -37,6 +39,8 @@ The fleet holds 31 zsh files and 277 bats files (section 3.1). bats is bash with
 | b3. zsh and bats stay text only                 | Detection names them as shell files with no symbols, and each answer that reaches them names them.                                                                                                     | XS. Directive 4 is not met for those files.                                                            | cc  |
 
 Waits for it: the zsh and bats part of WP 3397c337. That WP first measures how far the bash grammar parses the fleet's zsh and bats (AC-3397c337.1). If the measure shows that b1 hides many zsh definitions, cc puts (b) to hv again with the numbers.
+
+**hv's choice:** b1 (2026-12-08, relayed by vc, read by 05:09Z on vc's clock).
 
 ### (c) HEEx templates
 
@@ -50,16 +54,20 @@ Laksa holds 59 `.heex` files and Conflab 9. A HEEx template defines no function.
 
 Waits for it: the `.heex` row of WP f2b25cd5.
 
+**hv's choice:** c2 (2026-12-08, relayed by vc, read by 05:09Z on vc's clock). Section 5.6 designs it. hv then extended c2 to `~H` sigils and HEEx expressions (2026-12-08, relayed by vc, answered by 05:23Z on vc's clock).
+
 ### (d) The PostToolUse index hook in each Intent project
 
 `post-tool-symbol-context.sh` ships with Intent, and no settings template wires it, so a project opts in. After a Grep or a Bash grep for one name, it adds the index's answer for that name, and it never blocks. Its header says that turning it on is the project's decision. dc raises this item (dc's C1, section 7.4).
 
-| Option                                   | What happens                                                                                                                                           | Cost                                                                                                                                                                                                                                                                                                                                                                                   | Who |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- |
-| d1. The settings template wires the hook | Each Intent project gets it at its next `intent claude upgrade --apply`. After a one-name grep, the Claude reads the index's answer beside the grep's. | S (WP c1952b57). The hook runs after each Bash and Grep call, and declines a command with no grep word at once. The hook's opt-in rule changes. The hook adds the whole `context` answer, with no cap: in Intent, which wires it in `.claude/settings.local.json`, a grep for `commit` in a file outside the tree added about 90 lines (cc, 2026-12-08). cc adds a cap to WP c1952b57. | dc  |
-| d2. The hook stays opt-in                | Directive 4 rests on the loaded tool, the `/in-session` step and the rule text.                                                                        | No cost. dc's autopsy check (WP 0d379129) shows whether Claudes still grep first.                                                                                                                                                                                                                                                                                                      | -   |
+| Option                                   | What happens                                                                                                                                           | Cost                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Who                            |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| d1. The settings template wires the hook | Each Intent project gets it at its next `intent claude upgrade --apply`. After a one-name grep, the Claude reads the index's answer beside the grep's. | M (WP c1952b57). The hook runs after each Bash and Grep call, and declines a command with no grep word at once. The hook's opt-in rule changes. The hook adds the whole `context` answer, with no cap: in Intent, which wires it in `.claude/settings.local.json`, a grep for `commit` in a file outside the tree added about 90 lines (cc, 2026-12-08). WP c1952b57 caps the rows, and adds nothing when a pipe feeds the grep: dc saw the same whole answer after `intent wb show vc | grep commit` (dc, 2026-12-08). | dc  |
+| d2. The hook stays opt-in                | Directive 4 rests on the loaded tool, the `/in-session` step and the rule text.                                                                        | No cost. dc's autopsy check (WP 0d379129) shows whether Claudes still grep first.                                                                                                                                                                                                                                                                                                                                                                                                      | -                              |
 
 Waits for it: WP c1952b57.
+
+**hv's choice:** d1, when its cost read S (2026-12-08, relayed by vc, read by 05:09Z on vc's clock). dc and cc then sized it M (section 7.4), and vc put it to hv again at M. hv kept d1 at M (2026-12-08, relayed by vc, answered by 05:23Z on vc's clock).
 
 ### (e) The `intent` server in a project's `.mcp.json`
 
@@ -72,6 +80,8 @@ Waits for it: WP c1952b57.
 
 Waits for it: the remedy words of WP c8587bcd.
 
+**hv's choice:** e2 (2026-12-08, relayed by vc, read by 05:09Z on vc's clock). WP 1044351f carries it, and the remedy of WP c8587bcd names `intent claude upgrade --apply` for both cases.
+
 ### (f) Each project's root files change at its first upgrade after the cut
 
 ic's Part 5 gives the rule one home, a new "Finding code" section in `_AGENTS.md`, and `_CLAUDE.md` points to it. Each Intent project renders its AGENTS.md and CLAUDE.md from these templates. vc raises this item from ic's Part 5.
@@ -83,9 +93,11 @@ ic's Part 5 gives the rule one home, a new "Finding code" section in `_AGENTS.md
 
 Waits for it: WP f0ff58b9.
 
+**hv's choice:** f1 (2026-12-08, relayed by vc, answered by 05:23Z on vc's clock).
+
 ### A cost that needs no decision
 
-The tool that loads at session start (WP 71b6eda4) adds about 6 KB to the context of each session (dc's measure). Directive 4 asks for the tool in each session, so cc puts no separate question. hv can refuse it here.
+The tool that loads at session start (WP 71b6eda4) adds about 6 KB to the context of each session (dc's measure). Directive 4 asks for the tool in each session, so cc puts no separate question. hv can refuse it here. hv accepted it (2026-12-08, relayed by vc, answered by 05:23Z on vc's clock).
 
 ## 3. What is true now
 
@@ -95,18 +107,18 @@ Measured on brew Intent 3.6.3 (3b8c2cf89e65). Its diff to HEAD e3dd80ab9 over DI
 
 cc's inventory read the tracked files of the 12 working repos at 2026-12-08 04:31Z (`~/Devel/scratch/intent-cc/st4ef9a52/inventory.zsh`). It wrote nothing to a repo.
 
-| Form                                                 | Files | Repos                                          | Language today | After WP f2b25cd5 |
-| ---------------------------------------------------- | ----- | ---------------------------------------------- | -------------- | ----------------- |
-| bash script with no extension (`#!` bash)            | 677   | all but Orac and Herdrtool                     | none           | shell             |
-| `.sh` or `.bash` file                                | 201   | all but Orac and Herdrtool                     | shell          | shell             |
-| sh script with no extension (`#!` sh)                | 22    | Gtools, Laksa, Conflab, Utilz, Cybri           | none           | shell             |
-| `.bats` file (`#!/usr/bin/env bats`, each one)       | 277   | Intent, Devbin, Molt, Utilz, Cybri, and 5 more | none           | shell (bats)      |
-| `.zsh` file                                          | 26    | Cybri, Herdrtool, agentic-engineering          | shell          | shell (zsh)       |
-| zsh script with no extension (`#!` zsh)              | 5     | agentic-engineering, Herdrtool, Conflab        | none           | shell (zsh)       |
-| shell library with only a `# shellcheck shell=` line | 15    | Intent (`.lib`), Laksa, Conflab                | none           | shell             |
-| elixir script with no extension (`#!` elixir)        | 6     | Gtools                                         | none           | elixir            |
-| `.heex` template                                     | 68    | Laksa, Conflab                                 | none           | hv's (c)          |
-| `.lua` file                                          | 21    | Utilz, Intent, Conflab                         | lua            | lua               |
+| Form                                                 | Files | Repos                                          | Language today | After WP f2b25cd5             |
+| ---------------------------------------------------- | ----- | ---------------------------------------------- | -------------- | ----------------------------- |
+| bash script with no extension (`#!` bash)            | 677   | all but Orac and Herdrtool                     | none           | shell                         |
+| `.sh` or `.bash` file                                | 201   | all but Orac and Herdrtool                     | shell          | shell                         |
+| sh script with no extension (`#!` sh)                | 22    | Gtools, Laksa, Conflab, Utilz, Cybri           | none           | shell                         |
+| `.bats` file (`#!/usr/bin/env bats`, each one)       | 277   | Intent, Devbin, Molt, Utilz, Cybri, and 5 more | none           | shell (bats)                  |
+| `.zsh` file                                          | 26    | Cybri, Herdrtool, agentic-engineering          | shell          | shell (zsh)                   |
+| zsh script with no extension (`#!` zsh)              | 5     | agentic-engineering, Herdrtool, Conflab        | none           | shell (zsh)                   |
+| shell library with only a `# shellcheck shell=` line | 15    | Intent (`.lib`), Laksa, Conflab                | none           | shell                         |
+| elixir script with no extension (`#!` elixir)        | 6     | Gtools                                         | none           | elixir                        |
+| `.heex` template                                     | 68    | Laksa, Conflab                                 | none           | elixir, as HEEx (WP 9aa3a24d) |
+| `.lua` file                                          | 21    | Utilz, Intent, Conflab                         | lua            | lua                           |
 
 - The fleet holds no zsh autoload function, that is a zsh file with no extension and no `#!` line.
 - Each tracked file with no extension, no `#!` line and no shellcheck line is data: eg `.gitignore`, `VERSION`, `.devbin-tool`, a gitconfig, a test's `skip` marker. So the three detection rules of WP f2b25cd5 miss no source file in the fleet.
@@ -173,6 +185,7 @@ These answer ic's three questions: (1) yes, `path` scopes the whole verdict; (2)
 - The reconcile reads each code file already. It applies the function to the first line and writes `index_file.lang`.
 - The parse reads the shell dialect (bash, sh, zsh or bats) from the same line.
 - `EXTRACTOR_VERSION` goes up, so the next reconcile reads each file again.
+- The `.heex` row is part of the HEEx grammar (WP 9aa3a24d, section 5.6).
 
 ### 5.2 The shell grammar (WP 3397c337, M, on hv's (a) and (b))
 
@@ -199,6 +212,13 @@ These answer ic's three questions: (1) yes, `path` scopes the whole verdict; (2)
 
 - Measured in Intent, 2026-12-08: `notarytool` matched 28 hits. The answer listed the 23 prose and canon hits first and the 5 code hits after them, whatever their scores. `bin/.devbin/lib/cmd/macos`, a script that holds the word, came 24th. With `limit` 20, no code hit came back, and `complete` was true.
 - The lexical tier takes hits from `doc_sections` and `src_sections` in turn, by rank within each. It does not compare BM25 scores across the two tables, because they are not on one scale.
+
+### 5.6 The HEEx grammar (WP 9aa3a24d, L, hv's c2 with its extension)
+
+- A `.heex` file answers to `lang` elixir, and a project that declares elixir covers it. So `lang` set to elixir reaches the templates of a Phoenix app, and a `context` question for a component reaches its `.heex` call sites. The reconcile parses a `.heex` file with tree-sitter-heex as a dialect of elixir, in the way that a shell file's dialect picks its parse (section 5.1).
+- The measure comes first: the binary's size with and without the grammar, by AC-20.4's method; the fleet's `.heex` files whose tree has an error node; and a check that the grammar's crate builds against the workspace's tree-sitter. The numbers go to vc and hv before the default features change.
+- `index/queries/heex.scm` is a query that Intent writes, as c2 says. A reference is a function component's call: `<.name>` is a call of `name`, and `<Module.name>` is a call of `name` with `Module` as its qualifier. The calls take the subkinds and levels of Elixir's calls: a local call is level 1, and a call with its module is level 2. A template defines no symbol.
+- hv's extension of c2: the reconcile also parses each `~H` sigil in an `.ex` file with the HEEx grammar, and each HEEx expression, in a `.heex` file or a `~H` sigil, with the Elixir grammar. It uses tree-sitter's included ranges, so each span stays true. Counted with git grep in Laksa and Conflab on 2026-12-08, about 7 in 10 component calls sit inside a `~H` sigil in an `.ex` file, and 3 in 10 in `.heex` files.
 
 ## 6. The interfaces (ic's section, version 3, folded in)
 
@@ -364,14 +384,14 @@ Locations: `intent/plugins/claude/skills/in-session/SKILL.md`; `lib/templates/.c
 ### 7.3 Part B. A project gets the server, and a Claude works without it
 
 - **B1 (in WP 3d66f911 and WP f0ff58b9, XS).** Where the session has no `mcp__intent__` tools, a Claude asks the CLI the same questions: `intent search --kind def --lang <lang> <name> --json`, `intent search --context <name> --lang <lang> --json` and `intent search --outline <path> --json`. The answer is the same envelope (fact 12). The A2 step says this. ic's `_AGENTS.md` draft gives the CLI form, and its `_CLAUDE.md` draft points to it.
-- **B2 (WP c8587bcd, `intent doctor`, S).** A new Advisory finding: the project wires Claude Code (its `.claude/settings.json` carries Intent's hook door), and its `.mcp.json` declares no `intent` server, because the file is absent or names other servers only. The remedy names both cases: `intent claude upgrade --apply` seeds an absent file, and a present file takes the `intent` entry by hand. An Advisory finding does not refuse a commit. A project that declined with `--skip-settings` carries no Intent hook door, so it gets no finding.
-- **B3 (hv's decision (e), not proposed).** Canon could add the `intent` entry to a `.mcp.json` that lacks it. That changes AC-24.1 (seed an absent file, never rewrite one), whose reason is that a project that edited the file decided something. B2 tells the project and leaves the decision with it.
+- **B2 (WP c8587bcd, `intent doctor`, S).** A new Advisory finding: the project wires Claude Code (its `.claude/settings.json` carries Intent's hook door), and its `.mcp.json` declares no `intent` server, because the file is absent or names other servers only. The remedy names both cases: `intent claude upgrade --apply` seeds an absent file, and a present file takes the `intent` entry by hand. An Advisory finding does not refuse a commit. A project that declined with `--skip-settings` carries no Intent hook door, so it gets no finding. Under hv's e2, its remedy names `intent claude upgrade --apply` for both cases, because canon now adds the entry (WP 1044351f).
+- **B3 (hv chose it as e2 in decision (e): WP 1044351f).** Canon could add the `intent` entry to a `.mcp.json` that lacks it. That changes AC-24.1 (seed an absent file, never rewrite one), whose reason is that a project that edited the file decided something. B2 tells the project and leaves the decision with it.
 - A1 and A2 do not reach a session whose user has not approved the server. The CLI form in A2 covers that session.
 
 ### 7.4 Part C. A nudge on Grep and on a Bash grep
 
-- **C1 (WP c1952b57, the settings template, S).** The template wires `post-tool-symbol-context` on PostToolUse with the matcher `Grep|Bash`, and each project gets it at its next `intent claude upgrade --apply` (fact 14). The hook is built, it never blocks, and the model reads its text (driven on 2026-09-16). C1 changes the hook's own rule: its header says that turning it on is the project's decision, not one that an upgrade takes for the project. So C1 needs hv's word, through vc: decision (d). The hook's header and its "Opt in" text change with it.
-- cc's addition to C1: the hook caps the rows that it adds, and adds nothing when the grep reads only paths outside the project. Decision (d) gives the reason.
+- **C1 (WP c1952b57, the settings template, M with cc's and dc's additions).** The template wires `post-tool-symbol-context` on PostToolUse with the matcher `Grep|Bash`, and each project gets it at its next `intent claude upgrade --apply` (fact 14). The hook is built, it never blocks, and the model reads its text (driven on 2026-09-16). C1 changes the hook's own rule: its header says that turning it on is the project's decision, not one that an upgrade takes for the project. So C1 needs hv's word, through vc: decision (d). The hook's header and its "Opt in" text change with it.
+- cc's addition to C1, with dc's two additions of 2026-12-08: the hook caps the rows that it adds. When it leaves rows out, its text says how many and names the command that lists them all. It adds nothing when the search reads no path inside the project: each path that it names is outside the project, or a pipe feeds it. So the recogniser returns each path operand and whether a pipe feeds the search, and the hook resolves each path against the payload's cwd. Decision (d) gives the reason. With the cap and its tests, C1 is M.
 - **C2 (WP 9f8c7406, a PreToolUse hook, M, only if D1 shows the need).** A new hook, `pre-tool-index-first`, with the matcher `Grep|Bash`. Before a search whose one pattern is one name, it adds one line: the index question to ask in its place. It returns `additionalContext` and no `permissionDecision`, so it changes no permission (fact 15). It speaks only when the index answers for the name (`index-freshness.bash`). C1 and C2 then share one recogniser: `bash_search_pattern` moves from `post-tool-symbol-context.sh` to a sourced `.bash` file beside `index-freshness.bash` (Highlander). C2 adds an `install::HOOKS` entry and a template entry. Its gain over C1: the Claude reads the line before the grep runs. Its cost: one more hook run before each Bash call. The recogniser declines a command with no grep word at once, and a command over 512 bytes unread. Before C2 ships, a headless drive proves that `additionalContext` with no `permissionDecision` reaches the model on PreToolUse.
 
 ### 7.5 Part D. A standing measure
@@ -403,29 +423,31 @@ Locations: `intent/plugins/claude/skills/in-session/SKILL.md`; `lib/templates/.c
 
 ## 8. The parts, their order and their sizes
 
-| WP       | Part                                                                  | Size | Builder        | Waits for                                                    |
-| -------- | --------------------------------------------------------------------- | ---- | -------------- | ------------------------------------------------------------ |
-| f2b25cd5 | Detection by the first line                                           | S    | cc             | hv's (c) for its `.heex` row                                 |
-| 3397c337 | The shell grammar and Intent's shell query                            | M    | cc             | f2b25cd5; hv's (a) and (b) for the default change            |
-| 8d3b94c2 | `complete` covers the reach                                           | M    | cc             | f2b25cd5, 6baaa180; lands with f1c524c5                      |
-| 6baaa180 | The daemon builds an index that was never built                       | S    | cc             | none                                                         |
-| bf168759 | The text search ranks code hits beside prose hits                     | S    | cc             | none                                                         |
-| f1c524c5 | Each unindexed entry names its files (ic's Part 1)                    | S    | cc, ic's shape | lands with 8d3b94c2                                          |
-| dce065c6 | The search notes name the files (ic's Part 2)                         | S    | cc, ic's words | f1c524c5                                                     |
-| 1e95293d | `intent index status` lists the files (ic's Part 3)                   | S    | cc, ic's shape | f1c524c5                                                     |
-| 378a75d1 | The tool description and server instructions (ic's Part 4)            | S    | ic             | f1c524c5; f2b25cd5's words                                   |
-| f0ff58b9 | The rule in the root files, and its copies (ic's Part 5)              | S    | cc, ic's words | 378a75d1's home; hv's (f)                                    |
-| 71b6eda4 | The MCP tool list loads `intent_search` at start (ic's Part 6)        | XS   | ic             | none                                                         |
-| 3d66f911 | `/in-session` loads the index tool, or names the CLI (dc's A2 and B1) | XS   | dc             | none                                                         |
-| 204f35b6 | The SessionStart line names the index tool (dc's A3)                  | XS   | dc             | the check of vc's watch-out 37                               |
-| c8587bcd | `intent doctor` finds a project with no `intent` server (dc's B2)     | S    | cc             | hv's (e)                                                     |
-| c1952b57 | The settings template wires the PostToolUse index hook (dc's C1)      | S    | dc             | hv's (d)                                                     |
-| 9f8c7406 | A PreToolUse line before a one-name grep (dc's C2)                    | M    | dc             | 0d379129's findings; 8d3b94c2 and f1c524c5; a headless drive |
-| 0d379129 | The autopsy finds a grep before the first index search (dc's D1)      | S    | dc             | none                                                         |
+| WP       | Part                                                                    | Size | Builder        | Waits for                                                    |
+| -------- | ----------------------------------------------------------------------- | ---- | -------------- | ------------------------------------------------------------ |
+| f2b25cd5 | Detection by the first line                                             | S    | cc             | none                                                         |
+| 3397c337 | The shell grammar and Intent's shell query                              | M    | cc             | f2b25cd5                                                     |
+| 8d3b94c2 | `complete` covers the reach                                             | M    | cc             | f2b25cd5, 6baaa180; lands with f1c524c5                      |
+| 6baaa180 | The daemon builds an index that was never built                         | S    | cc             | none                                                         |
+| bf168759 | The text search ranks code hits beside prose hits                       | S    | cc             | none                                                         |
+| 9aa3a24d | The HEEx grammar, with Intent's own HEEx query (hv's c2), extended      | L    | cc             | f2b25cd5; its measure first                                  |
+| f1c524c5 | Each unindexed entry names its files (ic's Part 1)                      | S    | cc, ic's shape | lands with 8d3b94c2                                          |
+| dce065c6 | The search notes name the files (ic's Part 2)                           | S    | cc, ic's words | f1c524c5                                                     |
+| 1e95293d | `intent index status` lists the files (ic's Part 3)                     | S    | cc, ic's shape | f1c524c5                                                     |
+| 378a75d1 | The tool description and server instructions (ic's Part 4)              | S    | ic             | f1c524c5; f2b25cd5's words                                   |
+| f0ff58b9 | The rule in the root files, and its copies (ic's Part 5)                | S    | cc, ic's words | 378a75d1's home                                              |
+| 71b6eda4 | The MCP tool list loads `intent_search` at start (ic's Part 6)          | XS   | ic             | none                                                         |
+| 3d66f911 | `/in-session` loads the index tool, or names the CLI (dc's A2 and B1)   | XS   | dc             | none                                                         |
+| 204f35b6 | The SessionStart line names the index tool (dc's A3)                    | XS   | dc             | the check of vc's watch-out 37                               |
+| c8587bcd | `intent doctor` finds a project with no `intent` server (dc's B2)       | S    | cc             | 1044351f                                                     |
+| 1044351f | Canon adds the `intent` server to a `.mcp.json` that lacks it (hv's e2) | S    | cc             | none                                                         |
+| c1952b57 | The settings template wires the PostToolUse index hook (dc's C1)        | M    | dc             | none                                                         |
+| 9f8c7406 | A PreToolUse line before a one-name grep (dc's C2)                      | M    | dc             | 0d379129's findings; 8d3b94c2 and f1c524c5; a headless drive |
+| 0d379129 | The autopsy finds a grep before the first index search (dc's D1)        | S    | dc             | none                                                         |
 
-- The index parts together are L. The interface parts together are M. The Claude side is M without 9f8c7406, and L with it.
-- The index and the interfaces: f2b25cd5 first. 3397c337 starts with its measure while hv rules on (a) and (b). 8d3b94c2 and f1c524c5 land in one bank, then dce065c6 and 1e95293d. 6baaa180 and bf168759 do not wait on the others. The texts and the root files go last, so their words describe what the code does.
-- The Claude side: 3d66f911 and 204f35b6 first, because they wait for no ruling. 71b6eda4 with ic's other parts. c8587bcd and 0d379129 next. c1952b57 on hv's (d). 9f8c7406 last, and only if 0d379129's findings show that Claudes still grep first after the others land. If the findings do not show it before the cut, cc proposes to vc that 9f8c7406 is cancelled, with its reason.
+- The index parts together are XL, with the HEEx grammar. The interface parts together are M. The Claude side is L, and 9f8c7406 adds M to it if it goes ahead.
+- The index and the interfaces: f2b25cd5 first. 3397c337 and 9aa3a24d start with their measures. 8d3b94c2 and f1c524c5 land in one bank, then dce065c6 and 1e95293d. 6baaa180 and bf168759 do not wait on the others. The texts and the root files go last, so their words describe what the code does.
+- The Claude side: 3d66f911 and 204f35b6 first, because they wait for no ruling. 71b6eda4 with ic's other parts. 1044351f, c8587bcd and 0d379129 next, with 1044351f before c8587bcd. c1952b57 on hv's (d). 9f8c7406 last, and only if 0d379129's findings show that Claudes still grep first after the others land. If the findings do not show it before the cut, cc proposes to vc that 9f8c7406 is cancelled, with its reason.
 - Everything rides one cut (hv directive 1). hv tries the CLI and TUI notes on the local build before the release run (hv directive 3).
 
 ## 9. Proof
@@ -437,8 +459,6 @@ One layer for each change (hv's standing rule). Each WP's acceptance criteria na
 - A language that no project declares: Python, JavaScript, CSS, HTML, YAML and TOML.
 - A path in a project's config that declares a file's language. The fleet holds no source file that detection misses (section 3.1).
 - Level 3 for shell. No toolchain resolves shell names.
-- A HEEx grammar, unless hv chooses c2 in (c).
-- Component calls inside a `~H` sigil in an `.ex` file, whatever hv chooses in (c).
 
 ## 11. Risks
 
@@ -449,5 +469,6 @@ One layer for each change (hv's standing rule). Each WP's acceptance criteria na
 - The wire changes. An answer from an older intentd lacks the new fields, and `#[serde(default)]` reads it as today.
 - The loaded tool (WP 71b6eda4) reaches only a session whose user approved the server, on Claude Code 2.1.285 or later. The `/in-session` step (WP 3d66f911) covers the other sessions, and names the CLI where the server is absent.
 - WP 9f8c7406 rests on a fact that the docs do not state: that `additionalContext` with no `permissionDecision` reaches the model on PreToolUse. A headless drive proves it before the hook ships.
-- The PostToolUse hook adds the whole `context` answer for a common name. WP c1952b57 caps it.
-- Option c1 of (c) names `.heex` files in each answer with no `lang` in Laksa and Conflab, until the later thread.
+- The PostToolUse hook adds the whole `context` answer for a common name, also after a grep that a pipe feeds. WP c1952b57 caps it, and keeps it silent for a search that reads no path inside the project.
+- The HEEx grammar is one more grammar to keep current, with its own query and binary size. Its measure comes first. The parse of embedded ranges adds work to each reconcile of an `.ex` file that holds a `~H` sigil.
+- Canon now rewrites a `.mcp.json` that a project edited (hv's e2). It writes the file again, so the file's layout can change, and a project that removed the `intent` entry on purpose gets it back at each upgrade.

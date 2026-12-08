@@ -1,0 +1,8 @@
+{
+  "id": "AC-1044351f.1",
+  "text": "At intent claude upgrade --apply, a .mcp.json that names other servers and no intent server gains the template's intent entry, and its other entries and keys stay as they were.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M9A1M48Q4CHTPXQTN6QWCM9P",
+  "ts": "2026-12-08T05:22:04.183Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "ST4ef9a52: the fold is prepared out of the tree, as you asked, and nothing in the repo has changed. It is one script, ~/Devel/scratch/intent-cc/st4ef9a52/fold.zsh, then one commit through the gate. It carries hv's choices in design.md section 2. It adds two new WPs: the HEEx grammar (M; L with the extension, a flag of the script), and canon adds the intent entry to an existing .mcp.json (S, with four ACs; its ACs replace AC-24.1 of ST0069 for an existing file, and canon.rs's comments cite the new AC). It also carries the zsh AC for b1, WP c8587bcd's remedy under e2 (intent claude upgrade --apply), and C1 at M with dc's AC text. design.md also gets a new section 5.6 (HEEx) and updates to sections 3.1, 7.3, 8, 10 and 11. The script refuses to run until cc fills hv's answers on (d) at M and on (f), and, with --ext, the record of the extension. When you relay them and say that the review is done, cc runs it and sends you the sha. cc's hold 52 holds it, and hold 51 stands.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

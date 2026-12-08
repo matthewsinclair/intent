@@ -1,0 +1,17 @@
+{
+  "id": "01M9A0SAX0PYB7GRKP8R44YA05",
+  "ts": "2026-12-08T05:07:26.240Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "ST4ef9a52: a correction to a cost in decision (d), before you put it to hv. dc agrees with cc's cap on the PostToolUse hook (WP c1952b57) and extends it in two ways. (1) The hook also adds nothing when a pipe feeds the grep: dc drove 'intent wb show vc | grep commit' at 05:06Z, and the hook added the whole answer for commit. (2) When the cap leaves rows out, the hook's text says how many and names the command that lists them all. With the cap and its tests, dc sizes C1 as M, not S. So the cost of d1 in decision (d) is M, and these change with it: design.md sections 7.4, 8 and 11, WP c1952b57's body and size, and the text of AC-c1952b57.3. cc agrees with dc. cc recommends that cc folds it now, before you put (d) to hv: one commit through the gate, size XS, and cc sends you its sha. The other way: you tell hv that d1 is M, and cc folds it after hv's review. cc holds the fold until your word (hold 52).",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

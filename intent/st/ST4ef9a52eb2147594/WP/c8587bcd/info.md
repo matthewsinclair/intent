@@ -13,7 +13,7 @@ status: Not Started
 
 ## Deliverables
 
-A new Advisory finding in `native/rust/crates/intentsvcs/src/doctor.rs`. Its remedy names both cases, an absent `.mcp.json` and one that names other servers only, in the words that hv's decision (e) sets.
+A new Advisory finding in `native/rust/crates/intentsvcs/src/doctor.rs`, for an absent `.mcp.json` and for one that names other servers only. Its remedy names `intent claude upgrade --apply` for both cases, because canon adds the entry under hv's decision (e) (WP 1044351f).
 
 ## Approach
 
@@ -21,7 +21,7 @@ design.md, section 7.3 (dc's B2). A project that declined with `--skip-settings`
 
 ## Dependencies
 
-hv's decision (e).
+WP 1044351f, so that the remedy is true.
 
 ## Risks
 

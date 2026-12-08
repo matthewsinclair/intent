@@ -1,0 +1,8 @@
+{
+  "id": "AC-9aa3a24d.4",
+  "text": "A context question for a function component finds each call inside a ~H sigil of an .ex fixture, with the span of the call in that file.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

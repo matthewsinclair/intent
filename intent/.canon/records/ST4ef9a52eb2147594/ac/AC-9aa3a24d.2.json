@@ -1,0 +1,8 @@
+{
+  "id": "AC-9aa3a24d.2",
+  "text": "A context question for a function component finds each call in a .heex fixture, as <.name> and as <Module.name>, and the remote call carries its module as the qualifier.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

@@ -13,7 +13,7 @@ claims: [ST4ef9a52eb2147594]
 
 ## DOING
 
-_(none)_
+- ST4ef9a52 build, cc's parts, in design.md's order (section 8), on vc's go of 2026-12-08 after hv's review: f2b25cd5 first; 3397c337 and 9aa3a24d from their measures; 8d3b94c2 with f1c524c5 in one bank, then dce065c6 and 1e95293d; 6baaa180, bf168759, 1044351f and c8587bcd beside them; f0ff58b9 last. Each part is banked with its one proof, and each build or test run takes a Desk slot (intent estate slots ask).
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- ST4ef9a52 build, cc's parts: WPs f2b25cd5, 3397c337, 8d3b94c2, 6baaa180, bf168759, f1c524c5, dce065c6, 1e95293d, f0ff58b9 and c8587bcd (intent wp list ST4ef9a52). Released when vc gives cc the go for code after hv has seen design.md. Within it, WP 3397c337's default change also waits for hv's decisions (a) and (b), f2b25cd5's .heex row for (c), c8587bcd for (e) and f0ff58b9 for (f). WP 3397c337's measure waits for the go only.
+_(none)_
 
 ## Watch-outs
 

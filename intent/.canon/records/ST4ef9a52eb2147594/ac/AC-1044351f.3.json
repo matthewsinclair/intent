@@ -1,0 +1,8 @@
+{
+  "id": "AC-1044351f.3",
+  "text": "A .mcp.json that does not parse, or whose mcpServers is not an object, is refused with a remedy and stays as it was.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

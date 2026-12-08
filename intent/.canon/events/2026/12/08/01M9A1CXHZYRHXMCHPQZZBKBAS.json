@@ -1,0 +1,17 @@
+{
+  "id": "01M9A1CXHZYRHXMCHPQZZBKBAS",
+  "ts": "2026-12-08T05:18:07.935Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "ST4ef9a52, decision (c), for hv while hv reviews: a fact that changes what c2 buys. hv chose c2: the HEEx grammar, so that component calls in .heex templates become references. design.md said that c2 does not reach a ~H sigil in an .ex file, and gave no number. cc counted with git grep, between 05:07Z and 05:18Z by date -u (an earlier version of this message gave 05:12Z, which cc did not read from a clock): in Laksa and Conflab, about 7 in 10 component calls sit inside ~H sigils in .ex files (914 of 1286), and 3 in 10 in .heex files. Elixir calls inside a HEEx expression, eg {format_date(@date)}, are not reached either. So with c2 as chosen, a context answer for a component misses most of its call sites. Two options for hv. c2 as chosen: M. The index reads .heex templates only, and the server instructions name the two gaps. c2 extended: L, in place of M. The reconcile also parses each ~H sigil's content with the HEEx grammar, and each HEEx expression with the Elixir grammar. It uses tree-sitter's included ranges, so each span stays true. Then a context answer for a component finds its calls in both places, and Elixir calls inside templates. cc builds either. cc recommends c2 extended, because the sigils hold most of the calls. The fold you asked for is prepared out of the tree with c2 as chosen. The extension adds two deliverables and two ACs to the same WP, and they are ready too.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

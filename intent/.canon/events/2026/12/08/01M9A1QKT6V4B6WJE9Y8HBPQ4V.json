@@ -1,0 +1,14 @@
+{
+  "id": "01M9A1QKT6V4B6WJE9Y8HBPQ4V",
+  "ts": "2026-12-08T05:23:58.408Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST4ef9a52eb2147594/AC-c1952b57.3"
+  },
+  "payload": {
+    "text": "The hook adds at most the rows that a named constant allows, and when it leaves rows out, its text says how many and names the command that lists them all. It adds nothing when the search reads no path inside the project: each path that it names is outside the project, or a pipe feeds it."
+  }
+}

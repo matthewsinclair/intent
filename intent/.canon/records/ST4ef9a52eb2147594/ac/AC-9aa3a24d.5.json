@@ -1,0 +1,8 @@
+{
+  "id": "AC-9aa3a24d.5",
+  "text": "A context question for an Elixir function finds each call inside a HEEx expression, in a .heex fixture and in a ~H sigil.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

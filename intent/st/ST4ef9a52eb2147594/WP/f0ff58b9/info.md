@@ -13,7 +13,7 @@ The rule to search source code with the index first has one home in the root-fil
 
 ## Deliverables
 
-- The home of the rule, as hv rules in decision (f): a "Finding code" section in `lib/templates/llm/_AGENTS.md` (f1), with `_CLAUDE.md`'s "Finding code" pointing to it and keeping the MCP tool and its load step.
+- The home of the rule, as hv chose in decision (f) (f1): a "Finding code" section in `lib/templates/llm/_AGENTS.md`, with `_CLAUDE.md`'s "Finding code" pointing to it and keeping the MCP tool and its load step.
 - The `_AGENTS.md` MODULES bullet, `intent/plugins/claude/rules/agnostic/highlander/RULE.md`, and the skills `in-plan` and `in-review` point to the home.
 - The sibling test of WP 378a75d1 pins the two templates to the one home.
 
@@ -23,7 +23,7 @@ design.md, section 6.7, with its drafts. All four copies change in one bank, so 
 
 ## Dependencies
 
-WP 378a75d1, for the one home of the words. WP 3d66f911, for the words of the load step. hv's decision (f).
+WP 378a75d1, for the one home of the words. WP 3d66f911, for the words of the load step. hv chose f1 on 2026-12-08.
 
 ## Risks
 

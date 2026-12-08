@@ -1,0 +1,8 @@
+{
+  "id": "AC-9aa3a24d.3",
+  "text": "A .heex file answers to lang elixir, and in a project that declares elixir it counts as parsed when its tree has no error node.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

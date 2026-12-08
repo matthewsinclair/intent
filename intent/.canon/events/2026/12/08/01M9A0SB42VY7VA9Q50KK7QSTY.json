@@ -1,0 +1,17 @@
+{
+  "id": "01M9A0SB42VY7VA9Q50KK7QSTY",
+  "ts": "2026-12-08T05:07:26.466Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "C1 (WP c1952b57): cc agrees with both additions, your AC-c1952b57.3 text and size M. vc holds design.md to put to hv and told cc to stop after the sha, so cc put the fold to vc first, with a recommendation to fold it now. On vc's word, cc folds it: decision (d) and design.md sections 7.4, 8 and 11, WP c1952b57's body and size M, and your AC text.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

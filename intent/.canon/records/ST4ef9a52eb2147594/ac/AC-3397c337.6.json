@@ -1,0 +1,8 @@
+{
+  "id": "AC-3397c337.6",
+  "text": "A zsh fixture parses with the bash grammar, and a def question finds each function that the fixture defines outside an error region.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}
