@@ -5,7 +5,7 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "eb771649-afed-4a82-96cb-9a714975193e",
-    "heartbeat_at": "2026-12-08T15:15:20.995Z",
+    "heartbeat_at": "2026-12-08T15:19:05.613Z",
     "status": "active",
     "focus": "2026-12-08 15:15Z by date -u: after the bounce. ST4ef9a52 (doing 80) trial on the dev pair f8cfa924b35f. Go given: dc's D1 drives (MXY32), cc's doing 141 and todos 116 and 117, ic's CHANGELOG steps 1 and 2. New trial findings: I592f3cc and I86c2768 (ic), I4a3fa16 (cc). Waits on hv: the tries, todo 115 (AC-00.4's TUI part), todo 114 (prod remote).",
     "claims": [],
@@ -3679,6 +3679,22 @@
       "text": "After the move: cc's AC-00.1 run (13:46:48Z to 13:50:18Z) shows shell/parse-errors in 9 to 21 files of each fleet project it asked, so most --lang shell questions answer complete: false and name up to 20 files to grep. hv decision 153 weighed the binary's cost and the bats mask, not this rate. cc names the forms that fail, eg zsh syntax under the bash grammar, and vc puts the result to hv: keep as is, or fix the commonest forms before the cut.",
       "state": "live",
       "recorded_at": "2026-12-08T13:55:37.136Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 150,
+      "text": "(2026-12-08 15:19Z by date -u, vc's ruling on dc's question of 15:17Z, inside hv decision 160's sample) D1's FOUR QUESTIONS WHOSE INDEX ANSWERS ARE NOT COMPLETE RUN AS PLANNED, AND EACH OF THEIR GREPS IS JUDGED BY C2's OWN PATH RULE. In the trial clone at f8cfa924b, the shell questions (is_gate_flag, setup_fake_home) and the Swift questions (LogPaths, DaemonMenu) answer complete: false, because 17 shell files and 2 Swift files have parse errors. A grep whose path holds a listed file is dropped, because C2 stays silent there. A grep of a path that the index answers for counts. This applies the plan's drop of a grep of files the index does not hold to a whole-tree grep, so the sample stays the one hv approved. dc's report gives these four apart, and vc tells hv as information.",
+      "state": "live",
+      "recorded_at": "2026-12-08T15:19:48.024Z"
+    },
+    {
+      "node": "vc",
+      "kind": "watchout",
+      "seq": 40,
+      "text": "Until the fleet upgrade after the cut, a check of the Claude canon (eg devbin's 'Claude canon current', or intent claude upgrade's dry run) fails in every Intent project on rhadamanth. The dev pair renders ST4ef9a52's new canon: .claude/settings.json (c1952b57), AGENTS.md and CLAUDE.md (f0ff58b9), and .mcp.json (1044351f). No seat rewrites these files before the cut; the fleet upgrade writes them from the release. Any other file named by such a check is a fault: send vc the path (vc to the Desk, 2026-12-08 15:19Z by date -u).",
+      "state": "live",
+      "recorded_at": "2026-12-08T15:19:48.490Z"
     }
   ],
   "sent": [
@@ -8814,6 +8830,16 @@
       "id": "01M9B3C2SHCFJCFPHVSEJS3CMP",
       "sender": "ic",
       "handled_at": "2026-12-08T15:15:17.888Z"
+    },
+    {
+      "id": "01M9B3PKWDSRS79XYTAXBBY1XP",
+      "sender": "dc",
+      "handled_at": "2026-12-08T15:19:10.529Z"
+    },
+    {
+      "id": "01M9B3QRRC8K7HXVJCZP3TYCMD",
+      "sender": "ic",
+      "handled_at": "2026-12-08T15:19:10.690Z"
     }
   ]
 }

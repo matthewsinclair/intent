@@ -1,0 +1,15 @@
+{
+  "id": "01M9B3TKHRCCC71KAQ4PNHG63S",
+  "ts": "2026-12-08T15:19:48.024Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(2026-12-08 15:19Z by date -u, vc's ruling on dc's question of 15:17Z, inside hv decision 160's sample) D1's FOUR QUESTIONS WHOSE INDEX ANSWERS ARE NOT COMPLETE RUN AS PLANNED, AND EACH OF THEIR GREPS IS JUDGED BY C2's OWN PATH RULE. In the trial clone at f8cfa924b, the shell questions (is_gate_flag, setup_fake_home) and the Swift questions (LogPaths, DaemonMenu) answer complete: false, because 17 shell files and 2 Swift files have parse errors. A grep whose path holds a listed file is dropped, because C2 stays silent there. A grep of a path that the index answers for counts. This applies the plan's drop of a grep of files the index does not hold to a whole-tree grep, so the sample stays the one hv approved. dc's report gives these four apart, and vc tells hv as information."
+  }
+}

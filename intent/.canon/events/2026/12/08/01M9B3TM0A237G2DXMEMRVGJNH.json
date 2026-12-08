@@ -1,0 +1,15 @@
+{
+  "id": "01M9B3TM0A237G2DXMEMRVGJNH",
+  "ts": "2026-12-08T15:19:48.490Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "Until the fleet upgrade after the cut, a check of the Claude canon (eg devbin's 'Claude canon current', or intent claude upgrade's dry run) fails in every Intent project on rhadamanth. The dev pair renders ST4ef9a52's new canon: .claude/settings.json (c1952b57), AGENTS.md and CLAUDE.md (f0ff58b9), and .mcp.json (1044351f). No seat rewrites these files before the cut; the fleet upgrade writes them from the release. Any other file named by such a check is a fault: send vc the path (vc to the Desk, 2026-12-08 15:19Z by date -u)."
+  }
+}
