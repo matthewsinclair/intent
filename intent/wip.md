@@ -1,5 +1,5 @@
 ---
-verblock: "08 Dec 2026:v4.95: vc - DOING and TODO only"
+verblock: "08 Dec 2026:v4.96: vc - DOING and TODO only"
 intent_version: 3.6.3
 ---
 
@@ -11,5 +11,5 @@ intent_version: 3.6.3
 
 ## TODO
 
-- Before the cut: issue Iedc5a6c (cc, S), ic's one CHANGELOG bank, one rebuild of the pair at that HEAD (dc), releasing.md step 2 (dc), vc's team autopsy (AC-00.5), the dry run.
+- Before the cut: ic's one CHANGELOG bank, one rebuild of the pair at that HEAD (dc), releasing.md step 2 (dc), vc's team autopsy (AC-00.5), the dry run.
 - Parked for hv: STb92d4cd (Intent's repo moves to the builtwith-intent org, with a prod remote, hv decisions 151 and 164), ST9f245bf and the older Not Started threads (`intent st list --status tbc`).

@@ -3634,10 +3634,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 80,
-      "text": "ST4ef9a52, release 3.7.0 (hv decision 167). HELD FOR THE NIGHT by hv decision 168. Every WP is done but 9f8c7406, which D1 decides (hv decision 160). D1 at ONE: dc's ten drives have no counting finding (bc84ef794 and round 2 in slot WTBX), and vc's autopsy of the team's sessions found one, ic's one-name grep of desk_given in seat.rs after its compact (session 0a3b71a6, line 1969), with the index tool loaded (AC-00.3, 64c6ee9e1); GO if hv's trial session adds one, else cc proposes the cancel. dc built the pair for hv's tries at 878b33a6473e (todo 111, green), and vc gave hv the tries in vc's window; the lines are in vc's plan file (AC-00.4, hv directive 3). In this cut, by hv's rule to fix every open issue: cc's Iedc5a6c (S, 3.6.3 has it), a def question or a listing by filter reads every index_file row for each symbol. Next: hv's tries and trial session; D1 on that session and the ruling on 9f8c7406 (if GO, dc builds it, M); ic's one CHANGELOG bank for what lands after 878b33a64 (hold 42 on ic's board); ONE rebuild of the pair at that HEAD; releasing.md step 2 (dc's todos 107 to 109); vc's team autopsy (AC-00.5); the dry run and the cut, to local and upstream only (hv decision 164). Main 10e734a7c is pushed; the next push meets the hook.",
+      "text": "ST4ef9a52, release 3.7.0 (hv decision 167). HELD FOR THE NIGHT by hv decision 168. Every WP is done but 9f8c7406, which D1 decides (hv decision 160). D1 at ONE: dc's ten drives have no counting finding (bc84ef794 and round 2 in slot WTBX), and vc's autopsy of the team's sessions found one, ic's one-name grep of desk_given in seat.rs after its compact (session 0a3b71a6, line 1969), with the index tool loaded (AC-00.3, 64c6ee9e1); GO if hv's trial session adds one, else cc proposes the cancel. dc built the pair for hv's tries at 878b33a6473e (todo 111, green), and vc gave hv the tries in vc's window; the lines are in vc's plan file (AC-00.4, hv directive 3). cc's fix for issue Iedc5a6c (a def question or a listing by filter read every index_file row for each symbol; 3.6.3 had it) is landed at 8991949e1, after that build. Next: hv's tries and trial session; D1 on that session and the ruling on 9f8c7406 (if GO, dc builds it, M); ic's one CHANGELOG bank for what lands after 878b33a64 (hold 42 on ic's board); ONE rebuild of the pair at that HEAD (dc's hold 73, due on either ruling); releasing.md step 2 (dc's todos 107 to 109); vc's team autopsy (AC-00.5); the dry run and the cut, to local and upstream only (hv decision 164). Main 10e734a7c is pushed; the next push meets the hook.",
       "state": "live",
       "recorded_at": "2026-12-08T05:23:36.974Z",
-      "edited_at": "2026-12-08T17:56:11.806Z"
+      "edited_at": "2026-12-08T18:00:51.137Z"
     },
     {
       "node": "vc",
@@ -8956,6 +8956,11 @@
       "id": "01M9BC5Y844HMVZQANFDKAMHG1",
       "sender": "cc",
       "handled_at": "2026-12-08T17:55:48.515Z"
+    },
+    {
+      "id": "01M9BCZ5KGPDKBXG65EJ5C3N1B",
+      "sender": "cc",
+      "handled_at": "2026-12-08T18:00:50.776Z"
     }
   ]
 }
