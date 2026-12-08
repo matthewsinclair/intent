@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 191dbabd-be3a-4b97-a7ca-e8a7864c619d
-heartbeat_at: 2026-12-08 16:46Z
+heartbeat_at: 2026-12-08 17:20Z
 status: active
-focus: "2026-12-08 16:46Z by date -u: I00da1a4 landed at 7b7d508ae and is closed; cc removed its two worktrees and the measure copy. ic's name filter landed at 7ebd09aea with cc's words. Next: the meaning read of dc's I46783aa bank (hold 57)."
+focus: "2026-12-08 17:20Z by date -u: cc runs the red and the green of todo 118 (doing 144) in slot 01M9BAPJN8QV71HNBGBMVEB9NF, cargo lane. Then cc banks it and sends vc the handover."
 claims: [ST4ef9a52eb2147594]
 ---
 
@@ -13,7 +13,7 @@ claims: [ST4ef9a52eb2147594]
 
 ## DOING
 
-_(none)_
+- todo 118 (hv decision 166, vc's order of 17:09Z): cc widens the name filter to every reason under index.unindexed (no-grammar, no-tags-query, not-declared, unparsable, parse-errors). A file that is not UTF-8 text stays listed, and skipped files keep today's rule. Worktree wt-cc-widen at e97d315d0: search.rs (the condition, narrowed_by_name removed, the docs, the unit arm), a door arm, and the sentence in surface/dispatch-table.json and .md. Slot 01M9BAPJN8QV71HNBGBMVEB9NF (cargo lane): the red on the base code, then clippy, panics, doc and the touched tests by name, once. Then the bank, and the handover to vc with the red, the green, and new words for AC-8d3b94c2.1 and AC-8d3b94c2.5. After the landing, ic changes design.md section 4 item 8 and CHANGELOG.md (ic's message of 17:10Z).
 
 ## TODO
 

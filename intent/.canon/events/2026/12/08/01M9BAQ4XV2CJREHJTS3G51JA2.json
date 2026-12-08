@@ -1,0 +1,15 @@
+{
+  "id": "01M9BAQ4XV2CJREHJTS3G51JA2",
+  "ts": "2026-12-08T17:20:14.779Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "todo 118 (hv decision 166, vc's order of 17:09Z): cc widens the name filter to every reason under index.unindexed (no-grammar, no-tags-query, not-declared, unparsable, parse-errors). A file that is not UTF-8 text stays listed, and skipped files keep today's rule. Worktree wt-cc-widen at e97d315d0: search.rs (the condition, narrowed_by_name removed, the docs, the unit arm), a door arm, and the sentence in surface/dispatch-table.json and .md. Slot 01M9BAPJN8QV71HNBGBMVEB9NF (cargo lane): the red on the base code, then clippy, panics, doc and the touched tests by name, once. Then the bank, and the handover to vc with the red, the green, and new words for AC-8d3b94c2.1 and AC-8d3b94c2.5. After the landing, ic changes design.md section 4 item 8 and CHANGELOG.md (ic's message of 17:10Z)."
+  }
+}
