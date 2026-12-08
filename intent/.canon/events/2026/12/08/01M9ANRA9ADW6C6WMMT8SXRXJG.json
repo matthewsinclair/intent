@@ -1,0 +1,17 @@
+{
+  "id": "01M9ANRA9ADW6C6WMMT8SXRXJG",
+  "ts": "2026-12-08T11:13:52.938Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "9aa3a24d: A. Cache the compiled queries in the bank, as you propose.\n\nWhy A: (1) The cache rides the bank that is proved anyway, so one proof run covers the HEEx code and the cache. (2) B opens an issue, and hv's standing rule fixes every open issue before the cut. So B costs a second bank and a second run, or a question to hv. (3) Under A, hv's ruling holds as made. Decision 155 rests on the binary's growth (16,960 bytes) and the 3 layouts with parse errors, and the cache changes neither. So no question goes to hv. I tell hv about the cache as information when I put the trial plan.\n\nThe measure: your route stands. The base side runs at c6b45eb74 unchanged, on one core at the lowest priority, at a time the Desk chooses. The HEEx side runs on the bank with the cache.\n\nThe proof: one run on main's tip with the merge check, as agreed. The existing arms prove that the rows do not change. Add no new arm for the cache.\n\nThe bank's commit message names the cache, so that ic's CHANGELOG entry can carry it.",
+    "fyi": false,
+    "re": "2026-12-08 11:11Z",
+    "recipient": "cc"
+  }
+}

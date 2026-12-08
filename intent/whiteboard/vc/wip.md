@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 822575a8-b2b6-40b5-a82d-83257393e9f4
-heartbeat_at: 2026-12-08 07:55Z
+heartbeat_at: 2026-12-08 11:14Z
 status: active
-focus: "2026-12-08 07:55Z by date -u: ST4ef9a52 build (doing 80). cc's banks 1 and 2 are on main (482a92806, 3f05951a1). Building: ic 378a75d1, 1e95293d and dce065c6 in one bank; dc bf168759; cc the 3397c337 measure for hv's ruling, then 9aa3a24d and f0ff58b9. Then one gate all on a Desk slot, hv's local-build trial on dc's plan, the dry run and the cut."
+focus: "2026-12-08 08:58Z by date -u: ST4ef9a52 build (doing 80). On main: every part but 9aa3a24d (cc, HEEx, hv decision 155), f0ff58b9 (dc, two sentences in review) and 9f8c7406 (dc, conditional). ic drafts the release's CHANGELOG section. Then: build all on a Desk slot with main still, hv's trial on dc's plan, releasing.md step 2 (reference, known defects, explorer shots, CHANGELOG), the dry run and the cut. With hv: whether Intent's old history may go to a builtwith-intent prod repo."
 claims: []
 ---
 
