@@ -778,22 +778,15 @@ impl Unindexed {
     self.paths_total.max(self.paths.len())
   }
 
-  /// What a reader is owed, naming every file this entry names. The terminal
-  /// prints it.
-  pub fn words(&self) -> String {
-    self.words_naming(self.paths.len())
-  }
-
-  /// What a reader is owed, naming at most `named` of this entry's files and
-  /// counting the rest, in the words of design.md section 6.4 (ST4ef9a52, WP
-  /// dce065c6). A face with a short line names fewer files than the answer
-  /// carries: the TUI's info row is one line.
+  /// What a reader is owed, naming every file this entry names and counting
+  /// the rest, in the words of design.md section 6.4 (ST4ef9a52, WP dce065c6).
+  /// The terminal prints it.
   ///
   /// **THE PATHS ARE THE REMEDY.** The words name the files to grep, so a
   /// reader greps those and trusts the index for every other file. A count
   /// that the words do not name points to `intent index status`, which lists
   /// every file.
-  pub fn words_naming(&self, named: usize) -> String {
+  pub fn words(&self) -> String {
     let Some(lang) = &self.lang else {
       return "the index gives this file no language: neither its extension nor its first line names a language that the index knows. Read the file.".to_string();
     };
@@ -806,7 +799,7 @@ impl Unindexed {
     };
     let total = self.paths_count();
     let files = if total == 1 { "file" } else { "files" };
-    let shown: Vec<&str> = self.paths.iter().take(named).map(String::as_str).collect();
+    let shown: Vec<&str> = self.paths.iter().map(String::as_str).collect();
     if shown.is_empty() {
       // An entry that names no file, eg from a daemon older than `paths`.
       let count = if total == 0 {
