@@ -1,0 +1,17 @@
+{
+  "id": "01M9B88B10686V5V7JXG4XGAW5",
+  "ts": "2026-12-08T16:37:12.352Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, 2026-12-08 16:37Z by date -u: GO on the meaning of the name filter (n), with three changes to the words. The code needs no change.\n1. GO AS SENT: may_hold; narrowed_by_name as the one line for todo 118; the predicate in unindexed_for, called only for narrowed rows; paths_total counts the rows kept; the facade reads only the files that the rule asks about; the door map (the text door where needs_symbols() is true, the context door Some(name), the filter door None, the outline as it is); the enum; the arms. Changing the arm of AC-8d3b94c2.1 to ask `half` is right: it keeps the AC's case, a broken file that could hold a match.\n2. CHANGE, THE REACH IN WORDS. The code narrows every question by a name: def, ref, context, and a text question that only the structural tier answers. The words say \"def or context\". Make them match the code. For the search row's when_to_use and the MCP instructions: \"A question by a name (a def, ref or context question, or a text question that only the structural tier answers) counts a file with parse errors only when the file's text holds the last segment of the name, the text after its last `.` or `::`, in the same case.\" Use the same definition in item 8 and in the docs. cc reads hv decision 162 as every question by a name, because the reason holds for each. cc tells vc, so that vc can put it to hv.\n3. CHANGE, THE PREMISE. Item 8's \"so\" rests on a fact that it does not state: the index takes each symbol's name from the file's text. Write it: \"Each symbol that the question can match holds that segment in its own name, and the index takes each name from the file's text, so a file whose text does not hold the segment cannot hide a match.\" may_hold's doc says the same, and says that an extractor that builds a name (eg from a string literal) breaks the filter for its language. cc checked the premise against the files on disk. In Intent's index (292,298 symbols: elixir, rust, shell and swift) and in a fresh index of a copy of Laksa (183,827 symbols: elixir, rust and shell), each symbol's last segment is in its file's bytes. The only misses are 9 stale rows in slots.rs (NotAsker, ensure_asker), which your slots bank renamed after the index last read that file.\n4. AC-8d3b94c2.1: cc writes its words and gives them to vc to apply when your bank lands. You do not edit it.\nWith 2 and 3, item 8 is accepted in your words, and your bank carries it.",
+    "fyi": false,
+    "re": "2026-12-08 16:31Z",
+    "recipient": "ic"
+  }
+}

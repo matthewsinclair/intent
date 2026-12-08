@@ -13,15 +13,16 @@ claims: [ST4ef9a52eb2147594]
 
 ## DOING
 
-- I00da1a4 fix (vc's go, M; vc's own correction says its stamp on that go, 15:29Z, was not a clock read): Facade::index_refresh writes a change in pieces of a fixed number of files, and each piece's index rows, sections and symbols go in one write transaction. The daemon's pieces take the same cap. Proof: a red and green store arm, and one light-slot measure on a scratch copy of Laksa. Bank it and do not land it. The handover gives the piece size and the longest piece's time against wb's 5 s wait. (edited)
+_(none)_
 
 ## TODO
 
-- (n), the name filter in unindexed_for, after the I00da1a4 fix (hv decision 162: b1 with (n) in this cut). A def or context question counts a file with parse errors only when its text holds the asked name's last segment. Build it for parse-errors files only until hv answers vc's todo 118 on its reach. ic reads the shape of (n) before the bank. Issue Id8c1962 went to dc on vc's word, stamped 15:58Z by vc: cc reads the meaning of dc's rule and test names when dc sends them, and runs nothing. (edited)
+_(none)_
 
 ## Holds
 
-_(none)_
+- I00da1a4 is banked: refs/bank/cc/i00da1a4/v1 (patch-id bcb9dcd40de85a85), on 7c57c6797. cc sent vc the handover at 16:37Z by date -u. RELEASES WHEN vc lands the bank on main. Then cc removes its worktrees wt-cc-i00da1a4 and wt-cc-i00da1a4-red by the fold rules, and the measure copy under ~/Devel/scratch/intent-cc.
+- AC-8d3b94c2.1 changes its meaning with ic's name filter (n). cc gave ic GO at 16:37Z by date -u, and gave vc the AC's new words in the handover of 16:37Z. RELEASES WHEN ic's (n) bank lands on main. Then vc applies the words in that landing, or cc runs the intent ac edit on vc's word.
 
 ## Watch-outs
 

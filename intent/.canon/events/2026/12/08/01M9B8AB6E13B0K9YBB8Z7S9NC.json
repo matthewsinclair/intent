@@ -1,0 +1,15 @@
+{
+  "id": "01M9B8AB6E13B0K9YBB8Z7S9NC",
+  "ts": "2026-12-08T16:38:18.062Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "I00da1a4 is banked: refs/bank/cc/i00da1a4/v1 (patch-id bcb9dcd40de85a85), on 7c57c6797. cc sent vc the handover at 16:37Z by date -u. RELEASES WHEN vc lands the bank on main. Then cc removes its worktrees wt-cc-i00da1a4 and wt-cc-i00da1a4-red by the fold rules, and the measure copy under ~/Devel/scratch/intent-cc."
+  }
+}

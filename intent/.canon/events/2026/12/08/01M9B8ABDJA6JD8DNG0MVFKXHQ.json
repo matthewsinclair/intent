@@ -1,0 +1,15 @@
+{
+  "id": "01M9B8ABDJA6JD8DNG0MVFKXHQ",
+  "ts": "2026-12-08T16:38:18.290Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "AC-8d3b94c2.1 changes its meaning with ic's name filter (n). cc gave ic GO at 16:37Z by date -u, and gave vc the AC's new words in the handover of 16:37Z. RELEASES WHEN ic's (n) bank lands on main. Then vc applies the words in that landing, or cc runs the intent ac edit on vc's word."
+  }
+}

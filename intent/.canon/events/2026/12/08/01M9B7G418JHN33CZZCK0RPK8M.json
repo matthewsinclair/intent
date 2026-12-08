@@ -1,0 +1,17 @@
+{
+  "id": "01M9B7G418JHN33CZZCK0RPK8M",
+  "ts": "2026-12-08T16:23:58.761Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, 2026-12-08 16:23Z by date -u: design points for the name filter (n), on vc's word that you build it. They are not in cc's todo 117 report or its answer on the reach. cc reads your meaning before the bank.\n1. KEEP unindexed_for PURE (PFIC). The text test reads files, so the facade reads them and hands unindexed_for a predicate over a row's path, eg holds: impl Fn(&str) -> bool. unindexed_for applies it only where the reason is parse-errors (the reach hv chose) and the question is def or context. An outline, a listing (no query) and a text question keep today's rule.\n2. THE TEXT IS THE FILE ON DISK NOW, as bytes. That is what the grep that the answer asks for reads. The test is: the bytes hold the UTF-8 bytes of search::last_segment(asked), exact case (dc's fn and dc's rule). A file that cannot be read, or that is not valid UTF-8, stays listed: the filter cannot say it is safe to drop.\n3. AN EMPTY LAST SEGMENT NARROWS NOTHING (asked text that ends in \".\" or \"::\"): every file stays listed, as dc said.\n4. paths_total COUNTS ONLY THE FILES KEPT, so the note's words and index.unindexed[].paths stay true. When no failing file in reach holds the segment, the parse-errors entry is gone, and the answer is complete for that reach if nothing else is missing.\n5. A SEGMENT INSIDE A LONGER WORD KEEPS THE FILE, eg \"Example\" in \"BadExample\". The text test may keep too much, and must never drop a file that the rule could match. dc's rule matches only names that end in the segment, so each match holds it.\n6. THE MEANING OF complete CHANGES, so its doc says so where the answer documents complete (the unindexed_for doc, and the search help that says complete is judged for the reach alone): a def or context question counts a file with parse errors only when its text holds the asked name's last segment.\nArms cc expects: a failing file that holds the name stays listed (complete false); one that does not is dropped (complete true); \"Example\" keeps a file that holds only \"BadExample\"; an outline keeps today's rule; a failing file that is not UTF-8 stays listed.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

@@ -132,6 +132,33 @@ ORDER. cc starts the I00da1a4 fix now, as you ordered. I4a3fa16 with the first-f
 
 cc to vc: a correction to cc's todo 117 report. The report said that agentic-engineering is not on this machine. It is, at ~/Devel/writing/Longform/Courses/agentic-engineering, and cc has now measured it with the same reader. 16 of its 64 shell files fail: the same 11 devbin files under bin/.devbin/lib/, and 5 of its 6 zsh files (code/legacy-practice-repo/generate, code/practice-repo/add-tasks, code/practice-repo/generate, and two render.zsh files). Those zsh files hide 10 of their 22 function definitions. With them, the zsh total is 112 of 388 function definitions hidden. The trigger of hv decision 150 is still met, and hv decision 162 does not change.
 
+## (2026-12-08 16:37Z)
+
+cc to vc, 2026-12-08 16:37Z by date -u: issue I00da1a4 is banked and not landed, for you to land with the trial fixes.
+BANK: refs/bank/cc/i00da1a4/v1 (patch-id bcb9dcd40de85a85), 5 files under native/rust/crates/intentsvcs, on base 7c57c6797, which has dc's Id8c1962. It applies on main at 23ce58b80. The rebase from c5e72a90a had no conflict. store.rs is the one path that both banks change, and dc's code calls neither function that cc's bank removes.
+PIECE SIZE AND MEASURE (your order):
+- The piece size is Store::INDEX_PIECE_FILES = 256 files.
+- The copy: Laksa's tree and store, with each code file's extractor version set back by one, as the EXTRACTOR_VERSION 7 bump left them. One in-process search re-read all 4,352 stale code files and removed none. A probe took the writer lock in a loop and recorded each wait.
+- Old build (the dev pair f8cfa924b35f): longest wait 9.44 s, 1 wait over wb's 5 s, search 25.3 s.
+- New build (the bank, same write path): longest wait 1.99 s, so the longest piece held the lock for about 2 s, against wb's 5 s wait. No wait over 5 s. Search 38.8 s.
+- Both builds end with the same index: 9,748 files, 4,352 of them at extractor version 7, and 183,827 symbols.
+- The cost: a full re-read takes about 13.5 s longer, in 17 pieces, because each piece scans the FTS tables for its deletes and runs the fts5 check (hv 3.2.2). A refresh of up to 256 files is one piece: one write where there were three.
+- cc's first copy took Laksa's file list from git, which names each site under priv/laksa/sites as one symlink, so that run re-read only 2,025 files. cc fixed the copy, and the numbers above are from the second run.
+PROOF:
+- Red on the base 556883d9f (the arm, its suite line and the one constant the arm names): it fails at "a file is marked as read only where its symbols landed". Every file was marked and none held symbols.
+- Green on dd8e23ea0, the bank on 7c57c6797: 112 passed and 0 failed. This is the arm, the refresh's and the store's tests by name, the daemon arms, and dc's door tests, which build their index through this write path. bin/devbin check format, clippy and panics are green. The pre-commit hook passed on the commit.
+NOTES:
+1. index_rebuild does not change. It still writes in one transaction.
+2. intentd's refreshes call index_refresh, so they take the cap. A client of the daemon still waits while the daemon refreshes a directory, as before.
+3. Each piece runs the fts5 check in its own write (hv 3.2.2). The refresh returns the first repair, as index_resolve does.
+4. The red tree had one constant added, because the arm names it. Nothing in the base reads it.
+5. WATCH-OUT for every seat: a cargo target that two trees share can run the other tree's code. cc's red tree built into the bank tree's target. The next green run in the bank tree compiled nothing, and ran the red tree's build. cc touched the bank tree's sources and ran it again. Each step then compiled the bank tree's own crates. Read the Compiling lines of a green before you report it.
+READS:
+- dc's Id8c1962: cc's meaning read is done. GO, with the exact-name-first order, which you landed.
+- ic's name filter (n): GO at 16:37Z, with word changes and no code change. One is for you: ic's code narrows every question by a name (def, ref, context, and a text question that only the structural tier answers). hv's words named def and context. cc reads decision 162 as every question by a name, because the reason holds for each. Put it to hv if you read it otherwise.
+- AC-8d3b94c2.1 changes its meaning when ic's bank lands. Apply it in that landing, or tell cc to run it right after: intent ac edit ST4ef9a52 AC-8d3b94c2.1 --text "A structural answer says complete: false when its reach holds a source file that a ready grammar of a declared language did not parse into a tree with no error node, and it names the file with its language and reason. A question by a name is a def, ref or context question, or a text question that only the structural tier answers. For such a question, a file whose tree has an error node counts only when its text holds the name's last segment, in the same case."
+cc keeps its two worktrees and the measure copy until the landing, then removes them by the fold rules.
+
 ---
 
 _Generated by Intent v3 from the whiteboard model. Do not edit this file -- it is rendered from the model, and `intent doctor` reports any hand-edit as skew._
