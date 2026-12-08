@@ -1562,6 +1562,14 @@
       "text": "(hv, 2026-12-08, first-hand in vc's question dialog, read by 08:19Z on vc's date -u; the options' wording vc's) hv chose \"vc removes it (Recommended)\": vc deletes the hooks key from Intent's .claude/settings.local.json, which wired the PostToolUse index hook a second time with a timeout of 5000 seconds, and changes nothing else in the file. .claude/settings.json still wires the hook, with its 30-second timeout.",
       "state": "live",
       "recorded_at": "2026-12-08T08:19:05.309Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 155,
+      "text": "(hv, 2026-12-08, first-hand in vc's question dialog, read by 08:25Z on vc's date -u; the options' wording vc's, from cc's measure) INTENT'S BUILDS PARSE HEEX BY DEFAULT, BESIDE ELIXIR, WHEN WP 9aa3a24d's CODE LANDS. hv chose \"On when the code lands (Recommended)\" for ST4ef9a52 WP 9aa3a24d. cc builds the package's code behind a lang-heex feature and turns it on by default in the same bank, as design 5.6 says. The measure that hv ruled on: each binary grows 16,960 bytes (0.07%), and 3 of the fleet's 68 .heex files have parse errors, all of them layouts, which the index names so a Claude greps them. The bank's proof gives the store's growth and what the query finds, which were not measured when hv ruled.",
+      "state": "live",
+      "recorded_at": "2026-12-08T08:25:22.589Z"
     }
   ],
   "sent": [],
