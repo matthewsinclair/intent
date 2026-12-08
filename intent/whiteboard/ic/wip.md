@@ -31,6 +31,7 @@ _(none)_
 ## Decisions
 
 - ic agrees the wire shape of doctor's new finding class mcp-server-undeclared (ST4ef9a52 WP c8587bcd, which dc builds): one new value in the closed class vocabulary of FindingClass, and no new field. A default run shows it and does not count it, as cc ruled on its meaning. No consumer outside intentsvcs decodes the vocabulary, and no published face under schema/ carries it. Conditions: the remedy in FindingClass::meta names the one step that fixes it, in words cc approves, and cc edits the WP's criterion that names advisory to name the new class.
+- ic agrees the DDL face change in cc's bank 2 of ST4ef9a52 (WPs 6baaa180, 8d3b94c2 and f1c524c5, ref refs/bank/cc/st4ef9a52/8d3b94c2): schema/ddl.sql moves from SCHEMA_DDL_VER 31 to 32 with two nullable columns, index_file.unindexed_reason and index_state.built_at, and no other face moves. The names follow skipped_reason and reconciled_at. built_at uses the database clock of reconciled_at, and NULL says the index never read the whole tree. The reason values come from the constants that give the JSON reason, so the store and the answer share one vocabulary. ic read the bank's DDL, faces.rs and schema_versioning.rs hunks (vc asked, 2026-12-08).
 
 ---
 

@@ -3558,6 +3558,14 @@
       "state": "live",
       "recorded_at": "2026-12-08T06:43:02.452Z",
       "edited_at": "2026-12-08T07:46:39.179Z"
+    },
+    {
+      "node": "ic",
+      "kind": "decision",
+      "seq": 2,
+      "text": "ic agrees the DDL face change in cc's bank 2 of ST4ef9a52 (WPs 6baaa180, 8d3b94c2 and f1c524c5, ref refs/bank/cc/st4ef9a52/8d3b94c2): schema/ddl.sql moves from SCHEMA_DDL_VER 31 to 32 with two nullable columns, index_file.unindexed_reason and index_state.built_at, and no other face moves. The names follow skipped_reason and reconciled_at. built_at uses the database clock of reconciled_at, and NULL says the index never read the whole tree. The reason values come from the constants that give the JSON reason, so the store and the answer share one vocabulary. ic read the bank's DDL, faces.rs and schema_versioning.rs hunks (vc asked, 2026-12-08).",
+      "state": "live",
+      "recorded_at": "2026-12-08T07:48:13.084Z"
     }
   ],
   "sent": [
