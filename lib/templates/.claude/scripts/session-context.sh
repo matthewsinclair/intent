@@ -74,10 +74,10 @@ fi
 # The same releaser path require-in-session.sh checks: with it absent the
 # gate fails open, so naming /in-session as the gate's release would be false.
 if [ -f "${CLAUDE_CONFIG_DIR:-${HOME:-}/.claude}/skills/in-session/scripts/release-gate.sh" ]; then
-  printf 'Next: run /in-session to load coding skills and release the UserPromptSubmit gate.\n'
+  printf 'Next: run /in-session to load coding skills and the Intent index tool, and release the UserPromptSubmit gate.\n'
 else
   # shellcheck disable=SC2016 # the backticks are the line's own markdown
-  printf 'Next: the in-session skill is not installed, so the Intent prompt gate is off on this machine; `intent claude skills install in-session` installs it, then /in-session loads coding skills.\n'
+  printf 'Next: the in-session skill is not installed, so the Intent prompt gate is off on this machine; `intent claude skills install in-session` installs it, then /in-session loads coding skills and the Intent index tool.\n'
 fi
 
 exit 0
