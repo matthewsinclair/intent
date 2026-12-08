@@ -1,0 +1,15 @@
+{
+  "id": "01M9B9G2TVEDEF5JE2G2YW9C8Q",
+  "ts": "2026-12-08T16:58:54.683Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Issue I2cb3696 (Claude Code cuts both MCP texts at 4096 characters), on vc's go of 16:47Z: the bank refs/bank/ic/st4ef9a52/mcpcut/v1 (patch-id 9e3121b15e475694), base main 715400ab3, applies at a2442b1d7, waits for vc to land it. The proof is green, in slot 01M9B97VM34V2V8FPV2XSA5T03. No word changes, so cc has nothing to read. After it lands: close the issue with a Resolution line, remove wt-ic-mcpcut by the fold's checks, and check the CHANGELOG draft's entry (hold 39)."
+  }
+}

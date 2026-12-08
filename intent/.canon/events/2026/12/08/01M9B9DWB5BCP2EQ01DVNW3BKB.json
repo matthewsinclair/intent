@@ -1,0 +1,16 @@
+{
+  "id": "01M9B9DWB5BCP2EQ01DVNW3BKB",
+  "ts": "2026-12-08T16:57:42.501Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 39,
+    "text": "The CHANGELOG bank (releasing.md step 2) lands last, after the rest of the trial fixes, so that it names every one (vc's orders of 16:17Z and 16:47Z). It waits for three things: ic's fix for issue I2cb3696 (the MCP texts) to land, dc's fix for issue I46783aa to land, and hv's ruling on WP 9f8c7406 (the PreToolUse line) of ST4ef9a52 after D1 (hv decision 160). If dc builds 9f8c7406, the draft gains its entry. The bank is refs/bank/ic/st4ef9a52/chlog/wip-v6 (patch-id 12f46bd8973532d2), at main a2442b1d7, in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog. It carries the entries of the trial fixes (I592f3cc, I86c2768, I362327f, I4a3fa16, I00da1a4, Id8c1962), of the name filter, and drafts for I46783aa and I2cb3696, with design.md's note on the order of the two MCP texts. When each fix lands: check its entry against the landing, move the draft to main's tip, rebuild design.md's record, and cut the bank again. No run."
+  }
+}
