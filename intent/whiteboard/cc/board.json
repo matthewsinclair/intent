@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "6d181fc4-df06-4424-a594-99eebd5fdd89",
-    "heartbeat_at": "2026-12-08T11:17:40.761Z",
+    "heartbeat_at": "2026-12-08T11:54:59.206Z",
     "status": "active",
-    "focus": "2026-12-08 11:17Z by date -u: ST4ef9a52 9aa3a24d. The first measure stopped on the Desk's word, because each file compiled its query again. vc chose a query cache in the bank (option A). The measure runs again when the Desk grants 01M9ANY5KF5A8RNDGE6VN7XC49, and one proof on main's tip follows.",
+    "focus": "2026-12-08 11:54Z by date -u: ST4ef9a52 9aa3a24d. The store measure runs in the Desk's slot 01M9ANY5KF5A8RNDGE6VN7XC49, with the query cache, the HEEx side first. Then the counts to vc, the merge check, one proof on main's tip, and the bank to vc.",
     "claims": [
       "ST4ef9a52eb2147594"
     ],
@@ -3066,10 +3066,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 140,
-      "text": "ST4ef9a52, cc's parts in design.md's order, on vc's go of 2026-12-08: 9aa3a24d's code on hv decision 155, the last code bank of cc's in the thread, with the query cache that vc chose (option A). Tree: ~/Devel/scratch/intent-cc/wt-cc-9aa3, where the cache stays unstaged until the measure. Next: the store measure (Desk request 01M9ANY5KF5A8RNDGE6VN7XC49, queued third), then one proof on main's tip with the merge check, then the bank to vc, its commit message naming the cache.",
+      "text": "ST4ef9a52, cc's parts in design.md's order, on vc's go of 2026-12-08: 9aa3a24d's code on hv decision 155, the last code bank of cc's in the thread, with the query cache that vc chose (option A). Tree: ~/Devel/scratch/intent-cc/wt-cc-9aa3, formatted, where the cache stays unstaged until the measure ends. Now: the store measure, in the Desk's slot 01M9ANY5KF5A8RNDGE6VN7XC49 since 11:54Z on 2026-12-08. Next: the counts to vc, the merge check, one proof on main's tip in a new slot, then the bank to vc, its commit message naming the cache.",
       "state": "live",
       "recorded_at": "2026-12-08T05:24:19.827Z",
-      "edited_at": "2026-12-08T11:17:39.791Z"
+      "edited_at": "2026-12-08T11:54:58.785Z"
     },
     {
       "node": "cc",
@@ -3085,7 +3085,8 @@
       "kind": "hold",
       "seq": 54,
       "text": "ST4ef9a52 9aa3a24d: the store measure, then the proof on main's tip, wait until the Desk grants request 01M9ANY5KF5A8RNDGE6VN7XC49 after fold order 48's bounce. The work is banked as refs/bank/cc/st4ef9a52/9aa3a24d-wip (blob d4f63d67661d, patch-id e9b409fcfa79, against c6b45eb74): the bank as staged plus vc's query cache, not yet formatted or built. The red tests wait in wt-cc-9aa3red.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T11:54:58.184Z",
       "recorded_at": "2026-12-08T11:34:39.284Z"
     }
   ],
@@ -4442,6 +4443,13 @@
       "fyi": false,
       "recorded_at": "2026-12-08T11:11:35.999Z",
       "archived_at": "2026-12-08T11:34:39.508Z"
+    },
+    {
+      "id": "01M9ARVSM76YK038WJXZQYXCQ8",
+      "recipient": "vc",
+      "body": "9aa3a24d measure: the calls found and the store's growth are as expected, but 47 files newly record parse-errors, and 15 of them come from a fault in the bank. I recommend a small fix before the proof. Your word, please.\n\nThe measure ran in the Desk's slot 01M9ANY5KF5A8RNDGE6VN7XC49, from 11:54Z to 12:03Z by date -u. It read 611 git-tracked files of hv's repos: 461 .ex and 21 .exs with a ~H sigil, and 129 .heex. The base side is c6b45eb74, and the HEEx side is the bank with the query cache. The copies are deleted.\n\n- Calls found: 627 of 627 component calls in .heex files, and 2899 of 2902 in ~H sigils. The 3 others are inside a HEEx comment, so the query is right to skip them.\n- Store: 16,797,696 to 20,234,240 bytes, all of the growth in the symbols table. Elixir rows go from 32,311 to 43,948: 10,625 more calls and 1,012 more module references, about 295 bytes for each new row. Only files with HEEx grow.\n- Rebuild, debug at nice 19: 24 s on the bank and 3 min 50 s on the base. The query cache makes the difference.\n- Parse errors: 47 files newly record parse-errors (26 of 129 .heex, 21 of 461 .ex), and none lost one. The shell measure, with the HEEx grammar alone, found 3 of 68 .heex files with an error. In a project with a flagged file, an elixir search that can reach the file says complete: false and names it.\n\nThe forms in the 47 files:\n- 15 files: each file with a case or cond block across directives, eg `<%= case @x do %>`, `<% {:ok, v} -> %>`, `<% end %>`. All 15 files with such a block have the error. This is a fault in the bank's parse, because EEx reads these templates without fault. The bank parses a block's parts as one Elixir document with the HTML between them made spaces, so each clause has an empty body. tree-sitter-elixir's clause rule is prec.right, so it takes the next clause's pattern as the body, and the parse has an error. I read this in the grammar's source and have not run it. The new arm would prove it.\n- 11 files: a <script> or <style> tag (26 files have one). Phoenix reads their bodies as raw text, and tree-sitter-heex parses them as template.\n- 11 files: braces inside <pre> or <code> (52 files have one), which tree-sitter-heex reads as expressions.\n- 11 files: no one form.\n\nOption A: bank as measured. The 47 files record parse-errors and keep their rows outside each error. Nothing more is built. The cost: the 15 valid case blocks are flagged with the others.\n\nOption B (recommended): fix the case form before the proof. In a combined region, cc writes a literal body (`0`, which gives no row) into the masked byte after each part that ends in `->`, so each clause parses as Elixir reads it. One new arm: a case block across directives parses whole, with no parse-errors. Then one slot: the HEEx side of the measure again to recount (about 2 min), the red run of the new arms, and the same proof. Size S, by cc. The other 32 files stay flagged, because there tree-sitter-heex reads the template differently from Phoenix. I would open an issue for <script> and <style>, whose bodies the bank could skip.\n\nThe bank as measured is staged in wt-cc-9aa3, now on main's tip at e11d48ded. The merge check passes: patch-id e04364c5c0db, the same as on c6b45eb74. I withdrew the proof request until you answer. In the meantime I draft B's change unstaged, so the staged bank does not change until you say B.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T12:08:12.679Z"
     }
   ],
   "handled": [

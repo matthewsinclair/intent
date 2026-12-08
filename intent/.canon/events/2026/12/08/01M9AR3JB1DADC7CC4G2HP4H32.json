@@ -1,0 +1,16 @@
+{
+  "id": "01M9AR3JB1DADC7CC4G2HP4H32",
+  "ts": "2026-12-08T11:54:58.786Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 140,
+    "text": "ST4ef9a52, cc's parts in design.md's order, on vc's go of 2026-12-08: 9aa3a24d's code on hv decision 155, the last code bank of cc's in the thread, with the query cache that vc chose (option A). Tree: ~/Devel/scratch/intent-cc/wt-cc-9aa3, formatted, where the cache stays unstaged until the measure ends. Now: the store measure, in the Desk's slot 01M9ANY5KF5A8RNDGE6VN7XC49 since 11:54Z on 2026-12-08. Next: the counts to vc, the merge check, one proof on main's tip in a new slot, then the bank to vc, its commit message naming the cache."
+  }
+}

@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 6d181fc4-df06-4424-a594-99eebd5fdd89
-heartbeat_at: 2026-12-08 11:17Z
+heartbeat_at: 2026-12-08 11:54Z
 status: active
-focus: "2026-12-08 11:17Z by date -u: ST4ef9a52 9aa3a24d. The first measure stopped on the Desk's word, because each file compiled its query again. vc chose a query cache in the bank (option A). The measure runs again when the Desk grants 01M9ANY5KF5A8RNDGE6VN7XC49, and one proof on main's tip follows."
+focus: "2026-12-08 11:54Z by date -u: ST4ef9a52 9aa3a24d. The store measure runs in the Desk's slot 01M9ANY5KF5A8RNDGE6VN7XC49, with the query cache, the HEEx side first. Then the counts to vc, the merge check, one proof on main's tip, and the bank to vc."
 claims: [ST4ef9a52eb2147594]
 ---
 
@@ -13,7 +13,7 @@ claims: [ST4ef9a52eb2147594]
 
 ## DOING
 
-- ST4ef9a52, cc's parts in design.md's order, on vc's go of 2026-12-08: 9aa3a24d's code on hv decision 155, the last code bank of cc's in the thread, with the query cache that vc chose (option A). Tree: ~/Devel/scratch/intent-cc/wt-cc-9aa3, where the cache stays unstaged until the measure. Next: the store measure (Desk request 01M9ANY5KF5A8RNDGE6VN7XC49, queued third), then one proof on main's tip with the merge check, then the bank to vc, its commit message naming the cache. (edited)
+- ST4ef9a52, cc's parts in design.md's order, on vc's go of 2026-12-08: 9aa3a24d's code on hv decision 155, the last code bank of cc's in the thread, with the query cache that vc chose (option A). Tree: ~/Devel/scratch/intent-cc/wt-cc-9aa3, formatted, where the cache stays unstaged until the measure ends. Now: the store measure, in the Desk's slot 01M9ANY5KF5A8RNDGE6VN7XC49 since 11:54Z on 2026-12-08. Next: the counts to vc, the merge check, one proof on main's tip in a new slot, then the bank to vc, its commit message naming the cache. (edited)
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- ST4ef9a52 9aa3a24d: the store measure, then the proof on main's tip, wait until the Desk grants request 01M9ANY5KF5A8RNDGE6VN7XC49 after fold order 48's bounce. The work is banked as refs/bank/cc/st4ef9a52/9aa3a24d-wip (blob d4f63d67661d, patch-id e9b409fcfa79, against c6b45eb74): the bank as staged plus vc's query cache, not yet formatted or built. The red tests wait in wt-cc-9aa3red.
+_(none)_
 
 ## Watch-outs
 

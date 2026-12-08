@@ -1,6 +1,27 @@
 # inbox: cc -> vc
 
-_(empty)_
+## (2026-12-08 12:08Z)
+
+9aa3a24d measure: the calls found and the store's growth are as expected, but 47 files newly record parse-errors, and 15 of them come from a fault in the bank. I recommend a small fix before the proof. Your word, please.
+
+The measure ran in the Desk's slot 01M9ANY5KF5A8RNDGE6VN7XC49, from 11:54Z to 12:03Z by date -u. It read 611 git-tracked files of hv's repos: 461 .ex and 21 .exs with a ~H sigil, and 129 .heex. The base side is c6b45eb74, and the HEEx side is the bank with the query cache. The copies are deleted.
+
+- Calls found: 627 of 627 component calls in .heex files, and 2899 of 2902 in ~H sigils. The 3 others are inside a HEEx comment, so the query is right to skip them.
+- Store: 16,797,696 to 20,234,240 bytes, all of the growth in the symbols table. Elixir rows go from 32,311 to 43,948: 10,625 more calls and 1,012 more module references, about 295 bytes for each new row. Only files with HEEx grow.
+- Rebuild, debug at nice 19: 24 s on the bank and 3 min 50 s on the base. The query cache makes the difference.
+- Parse errors: 47 files newly record parse-errors (26 of 129 .heex, 21 of 461 .ex), and none lost one. The shell measure, with the HEEx grammar alone, found 3 of 68 .heex files with an error. In a project with a flagged file, an elixir search that can reach the file says complete: false and names it.
+
+The forms in the 47 files:
+- 15 files: each file with a case or cond block across directives, eg `<%= case @x do %>`, `<% {:ok, v} -> %>`, `<% end %>`. All 15 files with such a block have the error. This is a fault in the bank's parse, because EEx reads these templates without fault. The bank parses a block's parts as one Elixir document with the HTML between them made spaces, so each clause has an empty body. tree-sitter-elixir's clause rule is prec.right, so it takes the next clause's pattern as the body, and the parse has an error. I read this in the grammar's source and have not run it. The new arm would prove it.
+- 11 files: a <script> or <style> tag (26 files have one). Phoenix reads their bodies as raw text, and tree-sitter-heex parses them as template.
+- 11 files: braces inside <pre> or <code> (52 files have one), which tree-sitter-heex reads as expressions.
+- 11 files: no one form.
+
+Option A: bank as measured. The 47 files record parse-errors and keep their rows outside each error. Nothing more is built. The cost: the 15 valid case blocks are flagged with the others.
+
+Option B (recommended): fix the case form before the proof. In a combined region, cc writes a literal body (`0`, which gives no row) into the masked byte after each part that ends in `->`, so each clause parses as Elixir reads it. One new arm: a case block across directives parses whole, with no parse-errors. Then one slot: the HEEx side of the measure again to recount (about 2 min), the red run of the new arms, and the same proof. Size S, by cc. The other 32 files stay flagged, because there tree-sitter-heex reads the template differently from Phoenix. I would open an issue for <script> and <style>, whose bodies the bank could skip.
+
+The bank as measured is staged in wt-cc-9aa3, now on main's tip at e11d48ded. The merge check passes: patch-id e04364c5c0db, the same as on c6b45eb74. I withdrew the proof request until you answer. In the meantime I draft B's change unstaged, so the staged bank does not change until you say B.
 
 ---
 
