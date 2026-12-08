@@ -110,7 +110,9 @@ pub fn lang_of(path: &Path) -> Option<&'static str> {
   let ext = path.extension()?.to_str()?;
   Some(match ext {
     "rs" => "rust",
-    "ex" | "exs" => "elixir",
+    // A HEEx template is elixir to the index (ST4ef9a52, WP 9aa3a24d): its
+    // dialect picks its parse, as [`elixir_dialect`] says.
+    "ex" | "exs" | "heex" => "elixir",
     "swift" => "swift",
     "lua" => "lua",
     "sh" | "bash" | "zsh" => "shell",
@@ -151,6 +153,24 @@ pub fn shell_dialect(path: &Path, head: &[u8]) -> Option<ShellDialect> {
   named_on_first_line(head)
     .and_then(|named| dialect_of(named.program()))
     .or_else(|| dialect_of(path.extension()?.to_str()?))
+}
+
+/// An elixir file's dialect, which the parse reads (ST4ef9a52, WP 9aa3a24d).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ElixirDialect {
+  /// Elixir source: `.ex`, `.exs`, or a script whose first line names elixir.
+  Elixir,
+  /// A HEEx template: `.heex`.
+  Heex,
+}
+
+/// The dialect of an elixir file, by its extension: a `.heex` file is a HEEx
+/// template, and every other elixir file is Elixir source.
+pub fn elixir_dialect(path: &Path) -> ElixirDialect {
+  match path.extension().and_then(|ext| ext.to_str()) {
+    Some("heex") => ElixirDialect::Heex,
+    _ => ElixirDialect::Elixir,
+  }
 }
 
 /// The language that a file's first line names, or `None`.
@@ -393,7 +413,9 @@ mod tests {
 
   #[test]
   fn every_language_this_map_names_is_one_the_estate_declares() {
-    for ext in ["rs", "ex", "exs", "swift", "lua", "sh", "bash", "zsh"] {
+    for ext in [
+      "rs", "ex", "exs", "heex", "swift", "lua", "sh", "bash", "zsh",
+    ] {
       let lang = lang_of(&PathBuf::from(format!("a.{ext}"))).expect("a language");
       assert!(
         crate::critic::HEADLESS_LANGUAGES.contains(&lang),

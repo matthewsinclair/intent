@@ -56,9 +56,10 @@ tree-sitter-elixir = { workspace = true, optional = true }
 tree-sitter-swift = { workspace = true, optional = true }
 tree-sitter-lua = { workspace = true, optional = true }
 tree-sitter-bash = { workspace = true, optional = true }
+tree-sitter-heex = { workspace = true, optional = true }
 
 [features]
-# **THE FIVE GRAMMARS ARE ON BY DEFAULT.** The cost of each grammar in the
+# **THE SIX GRAMMARS ARE ON BY DEFAULT.** The cost of each grammar in the
 # binary was measured before it shipped, against a baseline from the same HEAD
 # with the grammar referenced behind an opaque condition so fat LTO could not
 # drop it (AC-20.4; the table is in ST0069's design). The default set is this
@@ -68,11 +69,20 @@ tree-sitter-bash = { workspace = true, optional = true }
 # its measure: 1,378,576 bytes in a release binary. `tree-sitter-bash` ships no
 # tags query, so Intent writes its own (`index/queries/shell.scm`).
 #
+# **heex CAME ON BY hv's RULING OF 2026-12-08** (ST4ef9a52 WP 9aa3a24d), after
+# its measure: 16,960 bytes in a release binary. HEEx is a dialect of elixir,
+# so `lang-elixir` turns it on: a build that reads Elixir also reads each `~H`
+# sigil, and no call in one is missed without a word.
+#
 # **A LANGUAGE THE BINARY WAS NOT BUILT WITH PARSES NOTHING, AND SAYS SO**
 # rather than silently returning no symbols -- see `index::symbols::symbols_of`.
-default = ["lang-rust", "lang-elixir", "lang-swift", "lang-lua", "lang-bash"]
+default = ["lang-rust", "lang-elixir", "lang-heex", "lang-swift", "lang-lua", "lang-bash"]
 lang-rust = ["dep:tree-sitter-rust"]
-lang-elixir = ["dep:tree-sitter-elixir"]
+lang-elixir = ["dep:tree-sitter-elixir", "lang-heex"]
+# HEEx templates: each `.heex` file, and each `~H` sigil in an Elixir file. It
+# reads nothing without `lang-elixir`, because each of its files is elixir to
+# the index.
+lang-heex = ["dep:tree-sitter-heex"]
 lang-swift = ["dep:tree-sitter-swift"]
 lang-lua = ["dep:tree-sitter-lua"]
 # `shell` in a project's `languages` maps here: bash is the syntax the shell

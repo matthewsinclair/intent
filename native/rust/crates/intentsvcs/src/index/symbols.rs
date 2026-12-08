@@ -278,7 +278,7 @@ pub fn readiness(lang: &str) -> Readiness {
 /// by the next reconcile rather than left to mix silently with rows of another
 /// shape. Raise it in the same change as anything that alters what a query or
 /// this module emits.
-pub const EXTRACTOR_VERSION: i64 = 6;
+pub const EXTRACTOR_VERSION: i64 = 7;
 
 /// The symbols in `bytes`, as the query for `lang` names them.
 ///
@@ -329,7 +329,31 @@ pub fn extract_symbols(lang: &str, path: &str, bytes: &[u8]) -> Result<Extracted
   } else {
     bytes
   };
+  // **A `.heex` FILE IS ELIXIR, AND IT PARSES WITH THE HEEx GRAMMAR** (hv's
+  // choice c2, ST4ef9a52 design 5.6), as a bats file parses as bash.
+  let grammar = match grammar.lang {
+    "elixir"
+      if crate::index::corpus::elixir_dialect(std::path::Path::new(path))
+        == crate::index::corpus::ElixirDialect::Heex =>
+    {
+      heex_grammar()?
+    }
+    _ => grammar,
+  };
   extract(&grammar, grammar.query, path, bytes)
+}
+
+/// The HEEx grammar, which reads a `.heex` file and each `~H` sigil as a
+/// dialect of elixir.
+///
+/// **`lang-elixir` TURNS `lang-heex` ON** (Cargo.toml), so a build that reads
+/// Elixir always has it. A build without it says so for the file rather than
+/// read a template as Elixir source.
+fn heex_grammar() -> Result<Grammar, NoSymbols> {
+  grammar("heex").ok_or_else(|| NoSymbols::NoGrammar {
+    lang: "elixir".to_string(),
+    feature: "lang-heex".to_string(),
+  })
 }
 
 /// A bats file with each `@test "..."` header masked to spaces, up to the `{`
@@ -361,9 +385,17 @@ fn bats_as_bash(bytes: &[u8]) -> Vec<u8> {
 /// The rows `source` names in `bytes`, parsed with `grammar`. One home for the
 /// parse and the read, so a test's own query takes exactly the path a shipped
 /// query takes.
+///
+/// **THE CODE THAT A FILE EMBEDS IN ANOTHER DIALECT OF ITS LANGUAGE IS READ
+/// TOO** (ST4ef9a52 design 5.6, hv's extension of choice c2): the HEEx in an
+/// Elixir `~H` sigil, and the Elixir in a HEEx expression. Each region parses
+/// with its own grammar and reads with that grammar's own query. Every parse
+/// reads the file's own bytes at the file's own offsets, so the rows of all of
+/// them are one file's rows: each span is a span of this file, and a name in a
+/// template expands by the aliases in scope where the template is.
 fn extract(
   grammar: &Grammar,
-  source: Option<&str>,
+  source: Option<&'static str>,
   path: &str,
   bytes: &[u8],
 ) -> Result<Extracted, NoSymbols> {
@@ -389,16 +421,263 @@ fn extract(
       lang: lang.to_string(),
     });
   };
-  let Ok(query) = tree_sitter::Query::new(&grammar.language, source) else {
+  let Some(query) = compiled(grammar, source) else {
     return Err(NoSymbols::NoTagsQuery {
       lang: lang.to_string(),
     });
   };
-  let read = read_matches(&query, &tree, bytes);
+
+  let mut embedded = Embedded::default();
+  embedded.parse(&mut parser, grammar, &tree, bytes, bytes.len());
+  let mut read = read_matches(&query, &tree, bytes);
+  for (inner, region) in &embedded.trees {
+    match inner.query.and_then(|source| compiled(inner, source)) {
+      Some(query) => read.absorb(read_matches(&query, region, bytes)),
+      None => embedded.faults = true,
+    }
+  }
   Ok(Extracted {
     symbols: rows_of(path, lang, grammar.module_separator, bytes, read),
-    parse_errors: tree.root_node().has_error(),
+    parse_errors: faulted(grammar, &tree, bytes) || embedded.faults,
   })
+}
+
+/// The parses of the code that a file embeds in another dialect of its
+/// language, and whether any part of it was not read whole.
+#[derive(Default)]
+struct Embedded {
+  /// Each region's grammar and tree, in the order they were parsed.
+  trees: Vec<(Grammar, tree_sitter::Tree)>,
+  /// **A REGION THAT IS NOT READ WHOLE MAKES THE FILE NOT WHOLE**: a tree with
+  /// an error node, a region no grammar of the file's language can parse, or a
+  /// query that does not compile. The rows outside it are kept, as for a file
+  /// whose own tree has an error node.
+  faults: bool,
+}
+
+impl Embedded {
+  /// Parse each region that `tree`, a parse of `extent` bytes, embeds, and each
+  /// region that those embed.
+  ///
+  /// **A REGION IS SMALLER THAN THE PARSE IT IS IN, AND THAT ENDS THE
+  /// DESCENT.** A HEEx expression can hold a `~H` sigil, which can hold an
+  /// expression, but each is inside the one before it. A region that is not
+  /// smaller is a fault in a query, and it is not parsed.
+  fn parse(
+    &mut self,
+    parser: &mut tree_sitter::Parser,
+    host: &Grammar,
+    tree: &tree_sitter::Tree,
+    bytes: &[u8],
+    extent: usize,
+  ) {
+    let Some(source) = host.injections else {
+      return;
+    };
+    let found = compiled(host, source).map(|query| regions(&query, tree, bytes));
+    let Some(found) = found else {
+      self.faults = true;
+      return;
+    };
+    for region in found {
+      // **ONLY A DIALECT OF THE HOST'S LANGUAGE IS READ**, because every row of
+      // the file carries the file's language.
+      let Some(inner) = grammar(&region.language).filter(|inner| inner.lang == host.lang) else {
+        self.faults = true;
+        continue;
+      };
+      let size = region.size();
+      if size >= extent {
+        self.faults = true;
+        continue;
+      }
+      let Some(sub) = region.parse(parser, &inner, bytes) else {
+        self.faults = true;
+        continue;
+      };
+      self.faults |= faulted(&inner, &sub, bytes);
+      self.parse(parser, &inner, &sub, bytes, size);
+      self.trees.push((inner, sub));
+    }
+  }
+}
+
+/// Code in one dialect inside a file: the grammar that an injection names, and
+/// the byte ranges that hold the code.
+struct Region {
+  language: String,
+  ranges: Vec<tree_sitter::Range>,
+  /// The ranges are parts of one document, eg the parts of an `if` that spans
+  /// several HEEx directives. Otherwise there is one range.
+  combined: bool,
+}
+
+impl Region {
+  /// How many bytes of the file the region holds.
+  fn size(&self) -> usize {
+    self
+      .ranges
+      .iter()
+      .map(|range| range.end_byte - range.start_byte)
+      .sum()
+  }
+
+  /// The region's tree, with the file's own offsets, or `None` when the
+  /// grammar does not take the region.
+  ///
+  /// **A COMBINED REGION PARSES A COPY OF THE FILE WITH EACH BYTE OUTSIDE ITS
+  /// RANGES MADE A SPACE**, and each newline kept. Included ranges would join
+  /// the parts with nothing between them, so a `do` at the end of one part and
+  /// an `else` at the start of the next would read as one word.
+  ///
+  /// **A PART THAT OPENS A CLAUSE GETS A BODY** (ST4ef9a52, WP 9aa3a24d): the
+  /// first space after a part that ends in `->`, eg `<% {:ok, item} -> %>`,
+  /// becomes `0`, a literal that gives no row. The body of the clause is
+  /// template, so the copy holds no Elixir there. A clause in the Elixir grammar
+  /// takes the body that follows it, so it would take the next clause's pattern,
+  /// and that is an error that EEx does not see.
+  fn parse(
+    &self,
+    parser: &mut tree_sitter::Parser,
+    grammar: &Grammar,
+    bytes: &[u8],
+  ) -> Option<tree_sitter::Tree> {
+    parser.set_language(&grammar.language).ok()?;
+    if !self.combined {
+      parser.set_included_ranges(&self.ranges).ok()?;
+      return parser.parse(bytes, None);
+    }
+    let mut masked: Vec<u8> = bytes
+      .iter()
+      .map(|byte| if *byte == b'\n' { b'\n' } else { b' ' })
+      .collect();
+    for range in &self.ranges {
+      let at = range.start_byte..range.end_byte;
+      if let (Some(part), Some(code)) = (masked.get_mut(at.clone()), bytes.get(at)) {
+        part.copy_from_slice(code);
+      }
+    }
+    for (at, range) in self.ranges.iter().enumerate() {
+      let opens_clause = bytes
+        .get(range.start_byte..range.end_byte)
+        .is_some_and(|code| code.trim_ascii_end().ends_with(b"->"));
+      if !opens_clause {
+        continue;
+      }
+      let next = self
+        .ranges
+        .get(at + 1)
+        .map_or(masked.len(), |next| next.start_byte);
+      if let Some(space) = masked
+        .get_mut(range.end_byte..next)
+        .and_then(|gap| gap.iter_mut().find(|byte| **byte == b' '))
+      {
+        *space = b'0';
+      }
+    }
+    parser.set_included_ranges(&[]).ok()?;
+    parser.parse(&masked, None)
+  }
+}
+
+/// The regions that an injection query finds in `tree`: one for each range,
+/// and one for all the ranges of a language that the query's patterns combine.
+///
+/// **THE COMBINED PARTS ARE GROUPED BY LANGUAGE, NOT BY PATTERN**, so that two
+/// patterns can name the parts of one document: a HEEx block opens and closes
+/// in parts the grammar names, and an `else` between them is a whole directive
+/// to the grammar.
+fn regions(query: &tree_sitter::Query, tree: &tree_sitter::Tree, bytes: &[u8]) -> Vec<Region> {
+  use tree_sitter::StreamingIterator;
+  let content = query.capture_index_for_name("injection.content");
+  let mut cursor = tree_sitter::QueryCursor::new();
+  let mut matches = cursor.matches(query, tree.root_node(), bytes);
+  let mut found = Vec::new();
+  let mut combined: std::collections::BTreeMap<String, Region> = std::collections::BTreeMap::new();
+  while let Some(m) = matches.next() {
+    let settings = query.property_settings(m.pattern_index);
+    // A pattern that names no language names one no grammar has, so its
+    // region is a fault rather than skipped.
+    let language = settings
+      .iter()
+      .find(|setting| &*setting.key == "injection.language")
+      .and_then(|setting| setting.value.as_deref())
+      .unwrap_or_default();
+    let joined = settings
+      .iter()
+      .any(|setting| &*setting.key == "injection.combined");
+    for capture in m.captures().iter().filter(|c| Some(c.index) == content) {
+      let range = capture.node.range();
+      if joined {
+        combined
+          .entry(language.to_string())
+          .or_insert_with(|| Region {
+            language: language.to_string(),
+            ranges: Vec::new(),
+            combined: true,
+          })
+          .ranges
+          .push(range);
+      } else {
+        found.push(Region {
+          language: language.to_string(),
+          ranges: vec![range],
+          combined: false,
+        });
+      }
+    }
+  }
+  found.extend(combined.into_values().map(|mut region| {
+    region.ranges.sort_by_key(|range| range.start_byte);
+    region
+  }));
+  found
+}
+
+/// Whether `tree`, a parse with `grammar`, has an error node that makes the
+/// file not whole.
+///
+/// **AN ERROR NODE IN THE BODY OF A HEEx `<script>` OR `<style>` TAG DOES NOT
+/// COUNT** (ST4ef9a52, WP 9aa3a24d, hv decision 159). Phoenix reads each body
+/// as raw text, but the HEEx grammar parses it as template, so JavaScript such
+/// as `(n) => n < 3` gives an error node where the file has no fault. An error
+/// node anywhere else counts, the tag's own start and end included. So does an
+/// error in the Elixir of a directive in one of those bodies, because that
+/// Elixir parses in a region of its own.
+fn faulted(grammar: &Grammar, tree: &tree_sitter::Tree, bytes: &[u8]) -> bool {
+  let root = tree.root_node();
+  if grammar.name != "heex" {
+    return root.has_error();
+  }
+  let mut cursor = root.walk();
+  let mut pending = vec![root];
+  while let Some(node) = pending.pop() {
+    if node.is_error() || node.is_missing() {
+      return true;
+    }
+    if !node.has_error() {
+      continue;
+    }
+    let raw = raw_text(node, bytes);
+    pending.extend(
+      node
+        .children(&mut cursor)
+        .filter(|child| !raw || matches!(child.kind(), "start_tag" | "end_tag")),
+    );
+  }
+  false
+}
+
+/// Whether `node` is a HEEx `<script>` or `<style>` tag, whose body Phoenix
+/// reads as raw text.
+fn raw_text(node: tree_sitter::Node<'_>, bytes: &[u8]) -> bool {
+  node.kind() == "tag"
+    && node
+      .named_child(0)
+      .filter(|start| start.kind() == "start_tag")
+      .and_then(|start| start.named_child(0))
+      .and_then(|name| name.utf8_text(bytes).ok())
+      .is_some_and(|name| matches!(name, "script" | "style"))
 }
 
 /// What a reference row in `lang` does not yet cover, in the words every
@@ -444,7 +723,7 @@ pub fn subkinds(lang: &str) -> Vec<String> {
   let Some(source) = grammar.query else {
     return Vec::new();
   };
-  let Ok(query) = tree_sitter::Query::new(&grammar.language, source) else {
+  let Some(query) = compiled(&grammar, source) else {
     return Vec::new();
   };
   let names = query.capture_names();
@@ -563,6 +842,24 @@ struct Read<'t> {
   /// `@qualifier.self` and `@self` nodes: each stands for its enclosing
   /// container's name. `@self` registers the node and qualifies nothing.
   selves: Vec<tree_sitter::Node<'t>>,
+}
+
+impl<'t> Read<'t> {
+  /// Take in the read of another parse of the same file (WP 9aa3a24d).
+  ///
+  /// **[`rows_of`] PLACES EACH PART BY ITS BYTES IN THE FILE**: a container by
+  /// the range it encloses, an alias by the range it holds over, and a name by
+  /// its own range. The trees of one file share its offsets, so a call in a
+  /// template takes the container around the template and the aliases in scope
+  /// there, as a call beside the template does.
+  fn absorb(&mut self, other: Read<'t>) {
+    self.candidates.extend(other.candidates);
+    self.containers.extend(other.containers);
+    self.params.extend(other.params);
+    self.ignored.extend(other.ignored);
+    self.aliases.extend(other.aliases);
+    self.selves.extend(other.selves);
+  }
 }
 
 /// Every match of the query, sorted into the capture vocabulary the query
@@ -999,11 +1296,18 @@ fn qualified(containers: &[Container<'_>], at: usize, separator: &str) -> String
 
 /// A compiled grammar and the query that names its symbols.
 struct Grammar {
+  /// The grammar's own name: the language's, or a dialect's (`heex`).
+  name: &'static str,
+  /// The language of the rows that it reads: a dialect's rows are its
+  /// language's.
   lang: &'static str,
   language: tree_sitter::Language,
   query: Option<&'static str>,
   /// What joins a module to the module inside it.
   module_separator: &'static str,
+  /// Intent's query for the code that the grammar's files embed in another
+  /// dialect of their language (WP 9aa3a24d), eg the HEEx in a `~H` sigil.
+  injections: Option<&'static str>,
 }
 
 /// The compiled grammar for a language, when this build carries one.
@@ -1021,44 +1325,103 @@ fn grammar(lang: &str) -> Option<Grammar> {
   match lang {
     #[cfg(feature = "lang-rust")]
     "rust" => Some(Grammar {
+      name: "rust",
       lang: "rust",
       language: tree_sitter_rust::LANGUAGE.into(),
       query: Some(include_str!("queries/rust.scm")),
       module_separator: "::",
+      injections: None,
     }),
     #[cfg(feature = "lang-elixir")]
     "elixir" => Some(Grammar {
+      name: "elixir",
       lang: "elixir",
       language: tree_sitter_elixir::LANGUAGE.into(),
       query: Some(include_str!("queries/elixir.scm")),
       module_separator: ".",
+      injections: Some(include_str!("queries/elixir.injections.scm")),
+    }),
+    // **HEEx IS A DIALECT OF ELIXIR, NAMED BY INTENT'S OWN QUERY** (hv's
+    // choice c2, ST4ef9a52 design 5.6): `tree-sitter-heex` 0.8.1 ships no tags
+    // query. Its rows are elixir rows, and the Elixir in its expressions reads
+    // with the elixir grammar.
+    #[cfg(feature = "lang-heex")]
+    "heex" => Some(Grammar {
+      name: "heex",
+      lang: "elixir",
+      language: tree_sitter_heex::LANGUAGE.into(),
+      query: Some(include_str!("queries/heex.scm")),
+      module_separator: ".",
+      injections: Some(include_str!("queries/heex.injections.scm")),
     }),
     #[cfg(feature = "lang-swift")]
     "swift" => Some(Grammar {
+      name: "swift",
       lang: "swift",
       language: tree_sitter_swift::LANGUAGE.into(),
       query: Some(tree_sitter_swift::TAGS_QUERY),
       module_separator: ".",
+      injections: None,
     }),
     #[cfg(feature = "lang-lua")]
     "lua" => Some(Grammar {
+      name: "lua",
       lang: "lua",
       language: tree_sitter_lua::LANGUAGE.into(),
       query: Some(tree_sitter_lua::TAGS_QUERY),
       module_separator: ".",
+      injections: None,
     }),
     #[cfg(feature = "lang-bash")]
     // **SHELL IS NAMED BY INTENT'S OWN QUERY** (hv's ruling of 2026-12-08,
     // ST4ef9a52 decision (a), choice a1): `tree-sitter-bash` 0.25.1 ships
     // `HIGHLIGHT_QUERY` alone, so it names nothing without one.
     "shell" => Some(Grammar {
+      name: "shell",
       lang: "shell",
       language: tree_sitter_bash::LANGUAGE.into(),
       query: Some(include_str!("queries/shell.scm")),
       module_separator: ".",
+      injections: None,
     }),
     _ => None,
   }
+}
+
+/// A grammar's query, compiled once for the process (ST4ef9a52, WP 9aa3a24d),
+/// or `None` when it does not compile.
+///
+/// **A QUERY IS COMPILED ONCE, NOT ONCE FOR EACH FILE.** The compile is most of
+/// what a file costs to read: on 2026-12-08, `tree_sitter::Query::new` held 97%
+/// of the samples of a debug rebuild of Elixir files. A file with a `~H` sigil
+/// reads with the elixir query, the HEEx query and the elixir query again, so a
+/// compile for each file doubled the cost of each such file.
+///
+/// **THE KEY IS THE GRAMMAR AND THE QUERY'S TEXT**, because a query compiles
+/// against one grammar, and an arm can read a grammar with a query of its own.
+/// A query that does not compile is held as `None`, so it is compiled once and
+/// each caller reports it as before.
+fn compiled(grammar: &Grammar, source: &'static str) -> Option<std::sync::Arc<tree_sitter::Query>> {
+  type Held = std::collections::BTreeMap<
+    (&'static str, &'static str),
+    Option<std::sync::Arc<tree_sitter::Query>>,
+  >;
+  static HELD: std::sync::Mutex<Held> = std::sync::Mutex::new(Held::new());
+  let mut held = match HELD.lock() {
+    Ok(held) => held,
+    // A poisoned lock means another thread panicked while it held the lock.
+    // Each entry is whole, because an entry goes in only after its compile
+    // returns, so the queries are still good.
+    Err(poisoned) => poisoned.into_inner(),
+  };
+  held
+    .entry((grammar.name, source))
+    .or_insert_with(|| {
+      tree_sitter::Query::new(&grammar.language, source)
+        .ok()
+        .map(std::sync::Arc::new)
+    })
+    .clone()
 }
 
 #[cfg(all(test, feature = "lang-elixir"))]
@@ -1367,5 +1730,209 @@ Repo.all()
       .map(|(name, _, _)| name)
       .collect();
     assert_eq!(functions, vec!["farewell", "greet"]);
+  }
+
+  /// A HEEx template: function components as `<.name>` and as `<Module.name>`,
+  /// slots, a block that spans three directives, Elixir in an attribute, in a
+  /// slot and in a tag, and a `<script>` whose braces are JavaScript.
+  const HEEX: &str = r#"<.header class="top">
+  Listing
+  <:actions>
+    <.button phx-click="new">New</.button>
+  </:actions>
+</.header>
+<MyAppWeb.CoreComponents.table id="rows" rows={visible(@rows)}>
+  <:col :let={row} label="Name">{MyAppWeb.Names.full(row)}</:col>
+</MyAppWeb.CoreComponents.table>
+<%= if allowed?(@user) do %>
+  <.modal id="m" />
+<% else %>
+  <p>{gettext("Closed")}</p>
+<% end %>
+<.footer />
+<script>
+  let n = 0;
+  if (ready) { n++ }
+</script>
+"#;
+
+  /// A component module: a `~H` template with function components as `<.name>`
+  /// and as `<Module.name>`, and a call by an alias in an attribute.
+  const SIGIL: &str = r#"defmodule MyAppWeb.Cards do
+  use Phoenix.Component
+  alias MyApp.Formats
+
+  def card(assigns) do
+    ~H"""
+    <.panel title={Formats.title(@card)}>
+      <MyAppWeb.Layouts.flash kind={:info} />
+      <.item :for={item <- @items} item={item} />
+    </.panel>
+    """
+  end
+end
+"#;
+
+  /// ST4ef9a52 AT-9aa3a24d.2: a context question for a function component
+  /// finds each call in a `.heex` file, as `<.name>` and as `<Module.name>`,
+  /// and the remote call carries its module as the qualifier.
+  #[test]
+  fn a_heex_template_names_each_function_component_it_calls() {
+    let heex = extract_symbols("elixir", "lib/web/page.html.heex", HEEX.as_bytes())
+      .expect("a template is read");
+    let got = refs(&heex.symbols);
+    has(&got, ("header", "call", None, None, 1));
+    has(&got, ("button", "call", None, None, 4));
+    has(
+      &got,
+      ("table", "call", Some("MyAppWeb.CoreComponents"), None, 7),
+    );
+    has(&got, ("modal", "call", None, None, 11));
+    has(&got, ("footer", "call", None, None, 15));
+    let table = heex
+      .symbols
+      .iter()
+      .find(|row| row.name == "table")
+      .expect("the remote call is a row");
+    assert_eq!(table.level, 2, "a call with its module is level 2");
+    // A closing tag names the call again, so it is not a row of its own.
+    assert_eq!(calls(&heex.symbols, "header"), vec![1]);
+    assert_eq!(calls(&heex.symbols, "button"), vec![4]);
+    assert_eq!(calls(&heex.symbols, "table"), vec![7]);
+    assert!(
+      !heex.parse_errors,
+      "the template and the Elixir in it parse whole, and the braces in <script> are not Elixir"
+    );
+    // The control: in a <div>, the same braces are an expression, and `n++` is
+    // not Elixir.
+    let in_a_div = HEEX
+      .replace("<script>", "<div>")
+      .replace("</script>", "</div>");
+    let control = extract_symbols("elixir", "lib/web/page.html.heex", in_a_div.as_bytes())
+      .expect("a template is read");
+    assert!(
+      control.parse_errors,
+      "the control: outside <script>, `{{ n++ }}` is read as Elixir"
+    );
+  }
+
+  /// ST4ef9a52 AT-9aa3a24d.4: a context question for a function component
+  /// finds each call inside a `~H` sigil of an `.ex` file, at the line of the
+  /// call in that file.
+  #[test]
+  fn a_sigil_template_names_each_function_component_at_its_line_in_the_file() {
+    let ex = extract_symbols("elixir", "lib/my_app_web/cards.ex", SIGIL.as_bytes())
+      .expect("the module is read");
+    let got = refs(&ex.symbols);
+    has(&got, ("panel", "call", None, None, 7));
+    has(&got, ("flash", "call", Some("MyAppWeb.Layouts"), None, 8));
+    has(&got, ("item", "call", None, None, 9));
+    assert_eq!(
+      calls(&ex.symbols, "panel"),
+      vec![7],
+      "the closing tag is not a row"
+    );
+    let flash = ex
+      .symbols
+      .iter()
+      .find(|row| row.name == "flash")
+      .expect("the remote call is a row");
+    assert_eq!(
+      flash.container.as_deref(),
+      Some("MyAppWeb.Cards"),
+      "a call in the template is in the module around it"
+    );
+    assert!(!ex.parse_errors, "the module and its template parse whole");
+  }
+
+  /// ST4ef9a52 AT-9aa3a24d.5: a context question for an Elixir function finds
+  /// each call inside a HEEx expression, in a `.heex` file and in a `~H` sigil.
+  #[test]
+  fn an_elixir_call_in_a_template_expression_is_named() {
+    let heex = extract_symbols("elixir", "lib/web/page.html.heex", HEEX.as_bytes())
+      .expect("a template is read");
+    let got = refs(&heex.symbols);
+    has(&got, ("visible", "call", None, None, 7));
+    has(&got, ("full", "call", Some("MyAppWeb.Names"), Some(1), 8));
+    has(&got, ("allowed?", "call", None, None, 10));
+    has(&got, ("gettext", "call", None, None, 13));
+    assert!(
+      !heex.parse_errors,
+      "each expression, and the block across its three directives, parses whole"
+    );
+    let ex = extract_symbols("elixir", "lib/my_app_web/cards.ex", SIGIL.as_bytes())
+      .expect("the module is read");
+    // The alias before the template expands the module that the call names.
+    has(
+      &refs(&ex.symbols),
+      ("title", "call", Some("MyApp.Formats"), Some(1), 7),
+    );
+  }
+
+  /// A HEEx template with a `case` block across directives: each clause opens
+  /// in a directive of its own, and the body of each clause is template.
+  const CASE: &str = r#"<%= case fetch(@id) do %>
+  <% {:ok, item} -> %>
+    <.item item={item} />
+  <% {:error, reason} -> %>
+    <p>{explain(reason)}</p>
+<% end %>
+"#;
+
+  /// ST4ef9a52 AT-9aa3a24d.6: a `case` block whose clauses open in directives
+  /// of their own parses whole, as EEx reads it, and the calls in it are named.
+  #[test]
+  fn a_case_block_across_directives_parses_whole() {
+    let heex = extract_symbols("elixir", "lib/web/show.html.heex", CASE.as_bytes())
+      .expect("a template is read");
+    assert!(
+      !heex.parse_errors,
+      "the body of each clause is template, and the block parses whole"
+    );
+    let got = refs(&heex.symbols);
+    has(&got, ("fetch", "call", None, None, 1));
+    has(&got, ("item", "call", None, None, 3));
+    has(&got, ("explain", "call", None, None, 5));
+  }
+
+  /// A HEEx template whose `<script>` and `<style>` hold text that the HEEx
+  /// grammar cannot read as template: an arrow function, a `<` comparison and a
+  /// child selector.
+  const RAW: &str = r#"<.panel>
+  <p>{greet(@user)}</p>
+</.panel>
+<script>
+  const ready = (n) => n < 3;
+</script>
+<style>
+  .panel > p { margin: 0; }
+</style>
+"#;
+
+  /// ST4ef9a52 AT-9aa3a24d.7: the body of a `<script>` or a `<style>` is raw
+  /// text, as Phoenix reads it, so an error node inside one does not make the
+  /// template not whole, and the same text outside one does.
+  #[test]
+  fn a_script_or_style_body_is_raw_text() {
+    let heex = extract_symbols("elixir", "lib/web/panel.html.heex", RAW.as_bytes())
+      .expect("a template is read");
+    assert!(
+      !heex.parse_errors,
+      "the JavaScript and the CSS are raw text, so the template parses whole"
+    );
+    let got = refs(&heex.symbols);
+    has(&got, ("panel", "call", None, None, 1));
+    has(&got, ("greet", "call", None, None, 2));
+    // The control: in a <div>, the same JavaScript is template, and neither
+    // `=>` nor `n < 3` is.
+    let in_a_div = RAW
+      .replace("<script>", "<div>")
+      .replace("</script>", "</div>");
+    let control = extract_symbols("elixir", "lib/web/panel.html.heex", in_a_div.as_bytes())
+      .expect("a template is read");
+    assert!(
+      control.parse_errors,
+      "the control: outside <script>, the JavaScript is read as template"
+    );
   }
 }

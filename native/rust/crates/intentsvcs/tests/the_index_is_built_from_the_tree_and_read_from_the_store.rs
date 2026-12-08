@@ -792,6 +792,45 @@ fn the_reconcile_records_why_a_file_names_no_symbols() {
   );
 }
 
+/// ST4ef9a52 AT-9aa3a24d.3: a `.heex` template is held as elixir. In a
+/// project that declares elixir, the reconcile records no reason for a
+/// template that parses whole, with a block that spans its directives, and the
+/// parse-error reason for one whose tree has an error node.
+#[cfg(feature = "lang-elixir")]
+#[test]
+fn a_heex_template_is_held_as_elixir_and_parsed_where_elixir_is_declared() {
+  use intentsvcs::index::symbols::reason::PARSE_ERRORS;
+  let fx = Fixture::new();
+  git_init(&fx, "");
+  let mut config = fx.project().config().clone();
+  config.declare_language("elixir");
+  intentsvcs::project::write_config(fx.root(), &config).expect("declare elixir");
+  write(
+    &fx,
+    "lib/page.html.heex",
+    b"<.header>\n  <%= if @open do %>\n    {@title}\n  <% else %>\n    <.empty />\n  <% end %>\n</.header>\n",
+  );
+  write(&fx, "lib/broken.html.heex", b"<.header>\n  <%= @title\n");
+
+  let mut facade = fx.facade();
+  facade.index_rebuild().expect("rebuild");
+  let row = |rel: &str| {
+    facade
+      .store()
+      .index_row(rel)
+      .expect("read the row")
+      .unwrap_or_else(|| panic!("no row for `{rel}`"))
+  };
+  let page = row("lib/page.html.heex");
+  assert_eq!(page.lang.as_deref(), Some("elixir"));
+  assert_eq!(page.unindexed_reason, None, "a template that parses whole");
+  assert_eq!(
+    row("lib/broken.html.heex").unindexed_reason.as_deref(),
+    Some(PARSE_ERRORS),
+    "the control: a directive with no `%>` is an error node"
+  );
+}
+
 /// ST4ef9a52 AT-6baaa180.1: only a reconcile of the whole tree records that
 /// the index has read it. A refresh of changed paths leaves the record as it
 /// was, before the first whole read and after it.
