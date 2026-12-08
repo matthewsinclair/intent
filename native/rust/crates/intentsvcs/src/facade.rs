@@ -5521,6 +5521,49 @@ struct LevelThree {
   target: Option<crate::search::TargetAsked>,
 }
 
+/// What one file lets its symbols claim in one answer: their spans, whether
+/// they are stale, and the lines to show (issue Iedc5a6c). The file is read
+/// once for the answer, and each kept symbol of the file takes the same claim.
+///
+/// **THE SPAN IS A CLAIM ABOUT THE DISK AND IS KEPT ONLY WHERE THE BYTES ARE
+/// THE BYTES THAT WERE PARSED** (issue 0195, the same rule the prose tier
+/// takes). A symbol's line came from a parse; if the file has moved since, the
+/// line names something else, and a wrong line is worse than none because it
+/// is believed. The comparison is against the hash the index recorded when it
+/// read the file, which is what that column is for.
+enum FileClaim {
+  /// The file cannot be read, so it makes no claim either way: it is not
+  /// evidence that a symbol is stale, and `NoClaim` is what the prose tier
+  /// returns in the same situation.
+  Unread,
+  /// The bytes on disk are not the bytes the index parsed: no span and no
+  /// line, and the hit is stale.
+  Moved,
+  /// The bytes are the bytes the index parsed: each symbol claims its span and
+  /// shows its first line.
+  Lines(Vec<String>),
+}
+
+impl FileClaim {
+  /// Give one symbol's hit what its file claims.
+  fn give(&self, symbol: &crate::index::symbols::Symbol, hit: &mut crate::search::Hit) {
+    match self {
+      FileClaim::Unread => {}
+      FileClaim::Moved => hit.stale = true,
+      FileClaim::Lines(lines) => {
+        hit.span = Some(crate::search::Span {
+          start_line: symbol.span.start_line,
+          end_line: symbol.span.end_line,
+        });
+        hit.snippet = lines
+          .get(symbol.span.start_line.saturating_sub(1) as usize)
+          .map(|line| line.trim().to_string())
+          .unwrap_or_default();
+      }
+    }
+  }
+}
+
 /// How many near targets a refusal names before it counts the rest: a bound on
 /// the message, which a trait method with many impls would otherwise run on.
 const NEAR_TARGETS_NAMED: usize = 10;
@@ -7138,6 +7181,18 @@ impl Facade {
   /// NAMED** (AC-07.2): its reference joins the target in the index, so leaving
   /// it out without a word would be a silent subset. A file whose resolved rows
   /// went stale is named by `index.resolution` already.
+  ///
+  /// **A ROW IS JUDGED BEFORE ANYTHING IS READ FOR IT** (issue Iedc5a6c). The
+  /// question without its target judges each row first, by its kind, its
+  /// facts, its language and its path, which need no read. A row it drops
+  /// costs nothing more, so a listing pays for the rows it keeps and not for
+  /// every row of its subkind. The target is judged last, because it reads
+  /// what level 3 says, and level 3 reads whether the file moved.
+  ///
+  /// **EACH FILE IS READ ONCE FOR AN ANSWER** ([`FileClaim`]), and its
+  /// resolved rows are read once, for a file that holds a kept row. As before,
+  /// a file has resolved rows only when a reference of the file is among the
+  /// rows given.
   fn structural_hits(
     &self,
     symbols: Vec<crate::index::symbols::Symbol>,
@@ -7145,28 +7200,45 @@ impl Facade {
     level_three: &LevelThree,
     index: &mut crate::search::IndexFreshness,
   ) -> Result<Vec<crate::search::Hit>, FacadeError> {
-    let mut rows: std::collections::BTreeMap<String, Vec<crate::index::resolved::Row>> =
-      std::collections::BTreeMap::new();
-    if level_three.stored {
-      for symbol in &symbols {
-        if symbol.kind == crate::index::symbols::SymbolKind::Ref && !rows.contains_key(&symbol.path)
-        {
-          let read = self
-            .store
-            .resolved_in(&symbol.path)
-            .map_err(FacadeError::Store)?;
-          rows.insert(symbol.path.clone(), read);
-        }
-      }
-    }
+    use std::collections::{BTreeMap, BTreeSet};
+    let referenced: BTreeSet<&str> = if level_three.stored {
+      symbols
+        .iter()
+        .filter(|symbol| symbol.kind == crate::index::symbols::SymbolKind::Ref)
+        .map(|symbol| symbol.path.as_str())
+        .collect()
+    } else {
+      BTreeSet::new()
+    };
     let untargeted = crate::search::SearchQuery {
       target: None,
       ..ask.clone()
     };
+    let (kept, mut hits_of): (Vec<&crate::index::symbols::Symbol>, Vec<crate::search::Hit>) =
+      symbols
+        .iter()
+        .map(|symbol| (symbol, Self::structural_hit(symbol)))
+        .filter(|(_, hit)| untargeted.keeps(hit))
+        .unzip();
+    let mut of_file: BTreeMap<&str, Vec<usize>> = BTreeMap::new();
+    for (at, symbol) in kept.iter().enumerate() {
+      of_file.entry(symbol.path.as_str()).or_default().push(at);
+    }
+    for (path, ats) in &of_file {
+      let claim = self.file_claim(path)?;
+      for &at in ats {
+        claim.give(kept[at], &mut hits_of[at]);
+      }
+    }
+    let mut resolved: BTreeMap<&str, Vec<crate::index::resolved::Row>> = BTreeMap::new();
     let mut hits = Vec::new();
-    for symbol in symbols {
-      let mut hit = self.structural_hit(&symbol);
-      let rows = rows.get(&symbol.path).map_or(&[][..], Vec::as_slice);
+    for (symbol, mut hit) in kept.into_iter().zip(hits_of) {
+      let path = symbol.path.as_str();
+      if referenced.contains(path) && !resolved.contains_key(path) {
+        let read = self.store.resolved_in(path).map_err(FacadeError::Store)?;
+        resolved.insert(path, read);
+      }
+      let rows = resolved.get(path).map_or(&[][..], Vec::as_slice);
       crate::search::resolve_hit(&mut hit, symbol.span.start_line, rows, &level_three.stale);
       if ask.keeps(&hit) {
         if hit.stale {
@@ -7174,15 +7246,8 @@ impl Facade {
         }
         hits.push(hit);
       } else if hit.stale
-        && untargeted.keeps(&hit)
         && ask.target.as_deref().is_some_and(|target| {
-          crate::search::joins_target(
-            rows,
-            &symbol.path,
-            symbol.span.start_line,
-            &symbol.name,
-            target,
-          )
+          crate::search::joins_target(rows, path, symbol.span.start_line, &symbol.name, target)
         })
       {
         index.mark_stale(hit.path.clone());
@@ -7369,46 +7434,27 @@ impl Facade {
     Ok(out)
   }
 
-  /// What a symbol row may still claim about the file it came from: its span,
-  /// whether it is stale, and the line to show.
+  /// What `path` lets its symbols claim in this answer ([`FileClaim`]): one
+  /// read of the file, one hash, and one look-up of the hash that the index
+  /// recorded for the path (issue Iedc5a6c). It read every row of the index
+  /// for each symbol until then.
   ///
-  /// **THE SPAN IS A CLAIM ABOUT THE DISK AND IS KEPT ONLY WHERE THE BYTES ARE
-  /// THE BYTES THAT WERE PARSED** (issue 0195, the same rule the prose tier
-  /// takes). A symbol's line came from a parse; if the file has moved since, the
-  /// line names something else, and a wrong line is worse than none because it
-  /// is believed. The comparison is against the hash the index recorded when it
-  /// read the file, which is what that column is for.
-  ///
-  /// A file that cannot be read makes no claim either way: it is not evidence
-  /// the symbol is stale, and `NoClaim` is what the prose tier returns in the
-  /// same situation.
-  fn symbol_claim(
-    &self,
-    symbol: &crate::index::symbols::Symbol,
-  ) -> (Option<crate::search::Span>, bool, String) {
-    let span = crate::search::Span {
-      start_line: symbol.span.start_line,
-      end_line: symbol.span.end_line,
+  /// **A STORE THAT FAILS IS AN ERROR** (IN-AG-NO-SILENT-001). Read as no
+  /// recorded hash, the failure would give a moved file's symbols the lines of
+  /// bytes that the index never parsed.
+  fn file_claim(&self, path: &str) -> Result<FileClaim, FacadeError> {
+    let Ok(text) = std::fs::read_to_string(self.project.root().join(path)) else {
+      return Ok(FileClaim::Unread);
     };
-    let Ok(text) = std::fs::read_to_string(self.project.root().join(&symbol.path)) else {
-      return (None, false, String::new());
-    };
-    let recorded = self.store.index_files().ok().and_then(|rows| {
-      rows
-        .into_iter()
-        .find(|r| r.path == symbol.path)
-        .and_then(|r| r.indexed_sha256)
-    });
+    let recorded = self
+      .store
+      .index_row(path)
+      .map_err(FacadeError::Store)?
+      .and_then(|row| row.indexed_sha256);
     if recorded.is_some_and(|sha| sha != crate::sync::sha256_of(text.as_bytes())) {
-      return (None, true, String::new());
+      return Ok(FileClaim::Moved);
     }
-    let line = text
-      .lines()
-      .nth(symbol.span.start_line.saturating_sub(1) as usize)
-      .unwrap_or_default()
-      .trim()
-      .to_string();
-    (Some(span), false, line)
+    Ok(FileClaim::Lines(text.lines().map(str::to_string).collect()))
   }
 
   /// One `symbols` row as a hit in the envelope.
@@ -7418,9 +7464,12 @@ impl Facade {
   /// other two arrived; three copies of a mapping that carries decisions (a
   /// symbol has no owner because its path already says where it is; the score
   /// is not a rank and says so) is three places for those decisions to drift.
-  fn structural_hit(&self, symbol: &crate::index::symbols::Symbol) -> crate::search::Hit {
+  ///
+  /// **THE HIT CARRIES NO CLAIM ABOUT THE DISK YET** (issue Iedc5a6c): no
+  /// span, no line, and not stale. [`Self::structural_hits`] judges it first,
+  /// and a kept hit takes its file's [`FileClaim`].
+  fn structural_hit(symbol: &crate::index::symbols::Symbol) -> crate::search::Hit {
     use crate::search::{Hit, HitKind};
-    let (span, stale, snippet_line) = self.symbol_claim(symbol);
     Hit {
       kind: match symbol.kind {
         crate::index::symbols::SymbolKind::Def => HitKind::Def,
@@ -7431,14 +7480,14 @@ impl Facade {
       owner: None,
       lang: Some(symbol.lang.to_string()).filter(|l| !l.is_empty()),
       path: symbol.path.clone(),
-      span,
+      span: None,
       // **NOT A RANK, AND SAYING SO.** FTS5 ranks the lexical tier and lower is
       // better; an exact name match has no gradation to report, so every
       // structural hit carries the same best score rather than an invented
       // ordering.
       score: 0.0,
-      snippet: snippet_line,
-      stale,
+      snippet: String::new(),
+      stale: false,
       symbol: Some(crate::search::SymbolFacts {
         subkind: symbol.subkind.clone(),
         container: symbol.container.clone(),
