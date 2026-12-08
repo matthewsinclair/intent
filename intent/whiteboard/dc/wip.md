@@ -18,11 +18,12 @@ _(none)_
 ## TODO
 
 - ST4ef9a52/9f8c7406 (C2, M) last, and only if 0d379129's findings show that Claudes still grep first after the other parts land. If they do not show it before the cut, cc proposes its cancel to vc.
-- Pre-cut (2), after (1): re-drive docs/known-defects.md whole against the pair that (1) builds (releasing.md step 2), in a fresh scratch project under an isolated HOME. Retitle it for the release and bank the page.
+- Pre-cut (2), after hold 68 and after the ruling on 9f8c7406 (vc's order: a code landing after it would make the page run again): re-drive docs/known-defects.md whole against hold 68's pair (releasing.md step 2), in a fresh scratch project under an isolated HOME. Retitle it for the release and bank the page. Until then: reading and preparation only. (edited)
 
 ## Holds
 
 - Pre-cut (1), on vc's word: bin/devbin build all on a Desk heavy slot, with main still, as the first step of hv's trial plan. Released when cc's 9aa3a24d lands on main and vc asks.
+- The D1 drives for 9f8c7406 (dc's sample plan, sent to vc 2026-12-08): eight claude -p drives in a scratch clone, then D1 on their transcripts. Released when hv approves the sample and the trial pair from hold 68 is in use.
 
 ## Watch-outs
 

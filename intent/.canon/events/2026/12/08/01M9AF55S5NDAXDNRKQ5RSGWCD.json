@@ -1,0 +1,15 @@
+{
+  "id": "01M9AF55S5NDAXDNRKQ5RSGWCD",
+  "ts": "2026-12-08T09:18:34.277Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The D1 drives for 9f8c7406 (dc's sample plan, sent to vc 2026-12-08): eight claude -p drives in a scratch clone, then D1 on their transcripts. Released when hv approves the sample and the trial pair from hold 68 is in use."
+  }
+}
