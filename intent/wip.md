@@ -1,5 +1,5 @@
 ---
-verblock: "08 Dec 2026:v4.92: vc - DOING and TODO only"
+verblock: "08 Dec 2026:v4.93: vc - DOING and TODO only"
 intent_version: 3.6.3
 ---
 
@@ -11,5 +11,5 @@ intent_version: 3.6.3
 
 ## TODO
 
-- Trial fix to land before the cut: the MCP texts' rules under Claude Code's 4 KB cut (ic). Then ic's CHANGELOG bank, and hv's tries on the pair rebuilt at that HEAD.
+- Before the cut: ic's CHANGELOG bank, one build of the pair at that HEAD (dc), hv's tries on it, the ruling on 9f8c7406, releasing.md step 2 (dc), the dry run.
 - Parked for hv: STb92d4cd (Intent's repo moves to the builtwith-intent org, with a prod remote, hv decisions 151 and 164), ST9f245bf and the older Not Started threads (`intent st list --status tbc`).
