@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 191dbabd-be3a-4b97-a7ca-e8a7864c619d
-heartbeat_at: 2026-12-08 17:23Z
+heartbeat_at: 2026-12-08 17:27Z
 status: active
-focus: "2026-12-08 17:23Z by date -u: cc banked todo 118 (doing 144) as refs/bank/cc/todo118-widen/v1 and sent vc the handover. cc waits for vc to land it, then removes wt-cc-widen."
+focus: "2026-12-08 17:27Z by date -u: cc stands by, with no open item. todo 118 landed at dacc859b9, and vc applied cc's words to AC-8d3b94c2.1 and .5 at c342852ae. wt-cc-widen is removed. Next items, when vc sends them: faults from hv's tries, and the cancel proposal for 9f8c7406 if D1 ends at one."
 claims: [ST4ef9a52eb2147594]
 ---
 
@@ -13,7 +13,7 @@ claims: [ST4ef9a52eb2147594]
 
 ## DOING
 
-- todo 118 (hv decision 166, vc's order of 17:09Z): cc widens the name filter to every reason under index.unindexed (no-grammar, no-tags-query, not-declared, unparsable, parse-errors). A file that is not UTF-8 text stays listed, and skipped files keep today's rule. Worktree wt-cc-widen at e97d315d0: search.rs (the condition, narrowed_by_name removed, the docs, the unit arm), a door arm, and the sentence in surface/dispatch-table.json and .md. Slot 01M9BAPJN8QV71HNBGBMVEB9NF (cargo lane): the red on the base code, then clippy, panics, doc and the touched tests by name, once. Then the bank, and the handover to vc with the red, the green, and new words for AC-8d3b94c2.1 and AC-8d3b94c2.5. After the landing, ic changes design.md section 4 item 8 and CHANGELOG.md (ic's message of 17:10Z).
+_(none)_
 
 ## TODO
 
