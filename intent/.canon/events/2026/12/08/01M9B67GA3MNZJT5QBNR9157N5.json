@@ -1,0 +1,16 @@
+{
+  "id": "01M9B67GA3MNZJT5QBNR9157N5",
+  "ts": "2026-12-08T16:01:47.844Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 174,
+    "text": "2026-12-08 15:15Z by date -u, on vc's go of 15:14Z, widened by vc at 15:17Z (vc's stamp, which vc says was not read off a clock): issues I592f3cc and I86c2768 (XS each), one bank with an arm for each part. I592f3cc part 1: the SchemaMismatch remedy for a newer store also names an older copy that a shell or a Claude session keeps (store.rs, cc's file). Part 2: intent use <tree> prints a note after a switch. Both give the same steps from one constant, intentsvcs::switch::OLDER_COPY, beside RESTING. I86c2768: the estate reader names a worn desk's holder by its session file as it is now, so the text row, the --json form, MCP and intentd's page agree. cc read the meaning at 15:29Z and agreed, and ic made its two additions. The code and the arms are written, with no run, as refs/bank/ic/trialfix/wip-v3, in /Users/matts/Devel/scratch/intent-ic/wt-ic-trialfix on main 551951c8a. wip-v3 replaces wip-v2: its one change is a doc comment rewrap in a test file. hv chose option 1 (hv decision 163), so the check runs in one light slot with refs/bank/ic/st4ef9a52/opt1/wip-v2 and the slots bank of doing 175. The CHANGELOG bank gains an entry for each issue under Fixed when this bank lands (hold 39)."
+  }
+}

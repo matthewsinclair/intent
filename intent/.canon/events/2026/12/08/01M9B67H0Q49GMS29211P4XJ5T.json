@@ -1,0 +1,16 @@
+{
+  "id": "01M9B67H0Q49GMS29211P4XJ5T",
+  "ts": "2026-12-08T16:01:48.567Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 39,
+    "text": "The CHANGELOG bank (releasing.md step 2), held until hv rules on WP 9f8c7406 (the PreToolUse line) of ST4ef9a52 after D1 in the trial on the dev pair (hv decision 160). If dc builds 9f8c7406, the hold also waits for it to land, and the draft gains its entry. The bank is refs/bank/ic/st4ef9a52/chlog/wip-v3 (patch-id 643b23222342): the CHANGELOG draft, design.md 6.4, 6.6 and 6.7 in the landed words with its canon record, and the cite of issue I5296638 in the Changed entry on complete. It applies at main be2983814, and main has not changed its files since 551951c8a. vc read and accepted wip-v2 at 15:20Z on 2026-12-08 (vc's stamp, which vc says was not read off a clock). On vc's order after hv decision 163, wip-v3 drops the sentence on the explorer's info row and fixes design.md 6.4. The draft is in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog. Before it lands: check it at main's tip again, and add the Fixed entries for I592f3cc, I86c2768, I362327f and I4a3fa16 when their banks land (doings 174 and 175). The first two are drafted in ic's scratchpad as chlog-fixed-entries.md. No run."
+  }
+}

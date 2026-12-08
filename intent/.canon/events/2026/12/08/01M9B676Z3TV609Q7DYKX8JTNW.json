@@ -1,0 +1,15 @@
+{
+  "id": "01M9B676Z3TV609Q7DYKX8JTNW",
+  "ts": "2026-12-08T16:01:38.275Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "2026-12-08 16:01Z by date -u, on vc's order after hv decision 163: issues I362327f and I4a3fa16 in one slots bank, on cc's design of 15:38Z, with an arm for each. I362327f: a dead session file no longer hides a live session, in the estate reader and in the slots door (estate::live_first). I4a3fa16: the next session of the node that asked, in the same project, can start or release a slot request once the holder's session is gone. The draft is refs/bank/ic/slots/wip-v2 (patch-id 431fdc1ec04e), unstaged in /Users/matts/Devel/scratch/intent-ic/wt-ic-trialfix on top of trialfix and option 1. It also changes the slots row's help in surface/dispatch-table.json and one sentence of docs/working-with-agents.md. ic asked cc to read the meaning at 15:58Z. After cc's GO, one light slot checks the three banks: fmt, clippy and doc first, then each arm by name, once. ic fixes a failure and banks it again in the same slot. vc gets the banks that passed, with the apply order trialfix, option 1, slots."
+  }
+}
