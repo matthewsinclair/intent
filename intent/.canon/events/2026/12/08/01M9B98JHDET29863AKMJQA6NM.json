@@ -1,0 +1,15 @@
+{
+  "id": "01M9B98JHDET29863AKMJQA6NM",
+  "ts": "2026-12-08T16:54:48.621Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Close issue I46783aa with its Resolution line, remove worktree ~/Devel/scratch/intent-dc/wt-dc-qualref by the fold's checks, and unclaim ISSUE:I46783aa, once vc has landed refs/bank/dc/st4ef9a52/qualref/v1 (patch-id 73734cf2ec41) on main. The Resolution line names cc's limit for the record: a qualifier with generic arguments or a cast does not match the plain path. Until then the worktree and the claim stay."
+  }
+}

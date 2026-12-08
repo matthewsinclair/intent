@@ -1,0 +1,15 @@
+{
+  "id": "01M9B8P26Q9VJAF0FA1GZZNMPV",
+  "ts": "2026-12-08T16:44:42.071Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Issue I46783aa (medium), size S on cc's read at 16:42Z, which is vc's go by vc's rule. A reference with a qualifier is also named by its qualifier and own name, joined with :: for rust and . for the rest: one arm in search::symbol_named, no store change. Self is out, and there is no match by the qualifier alone. Arms: Elixir LogText.render through an alias, Rust Store::open and a crate:: path call, and a guard that LogText alone gives the module ref and not the call row. Proof as for Id8c1962, in a fresh worktree with its own target, then the bank and hv's try lines to vc."
+  }
+}

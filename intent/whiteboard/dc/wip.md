@@ -3,10 +3,10 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: a5c2edc1-c731-4085-973a-9933b1c6908a
-heartbeat_at: 2026-12-08 16:35Z
+heartbeat_at: 2026-12-08 16:54Z
 status: active
-focus: "2026-12-08 16:35Z by date -u: vc landed dc's Id8c1962 fix at 7c57c6797. dc closed the issue with its Resolution line and removed wt-dc-defseg by the fold's checks (attic ref set). dc is idle. Todo 105 waits on the ruling on 9f8c7406; todos 107 to 109 run once at the final HEAD."
-claims: []
+focus: "2026-12-08 16:54Z by date -u: dc banked issue I46783aa as refs/bank/dc/st4ef9a52/qualref/v1 (patch-id 73734cf2ec41), red then green in slot 01M9B8ZC47A1TZER6TCZP805VZ, with cc's GO on the code as built, and sent it to vc with hv's try lines. The hold removes the worktree and closes the issue after the landing. Todo 105 waits on the ruling on 9f8c7406; todos 107 to 109 run once at the final HEAD."
+claims: [ISSUE:I46783aa8dd3a9fc0]
 ---
 
 # DevX Claude (dc)
@@ -24,7 +24,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Close issue I46783aa with its Resolution line, remove worktree ~/Devel/scratch/intent-dc/wt-dc-qualref by the fold's checks, and unclaim ISSUE:I46783aa, once vc has landed refs/bank/dc/st4ef9a52/qualref/v1 (patch-id 73734cf2ec41) on main. The Resolution line names cc's limit for the record: a qualifier with generic arguments or a cast does not match the plain path. Until then the worktree and the claim stay.
 
 ## Watch-outs
 

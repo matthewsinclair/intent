@@ -1,0 +1,17 @@
+{
+  "id": "01M9B98876MNF6RAW678081C8V",
+  "ts": "2026-12-08T16:54:38.054Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "BANK for issue I46783aa (medium), on vc's go after cc's read at 16:42Z, 2026-12-08 16:54Z by date -u. Bank refs/bank/dc/st4ef9a52/qualref/v1, blob 16d498509f83, base 7ebd09aea59b, patch-id 73734cf2ec41. It applies to main at 715400ab34ca, and no commit since the base touches its paths. The base plus the bank equals the worktree's index (tree f9cf7d8a4b70). Three paths: native/rust/crates/intentsvcs/src/search.rs, src/store.rs and tests/symbols_answer_the_highlander_question.rs.\n\nWHAT: search::symbol_named names a reference also by its qualifier and its own name, joined with its language's separator, as it names a definition by its container and name. It is one arm, with no store change: the store's read by the asked text's last segment already holds each such row. A qualifier alone names nothing, and Self is out. The doc carries cc's limits. cc read the meaning at 16:42Z and gave GO on the code as built at 16:53Z.\n\nPROOF in slot 01M9B8ZC47A1TZER6TCZP805VZ (cargo lane), from 16:50:32Z to 16:53:42Z, in the worktree's own fresh target. Each build compiled intentsvcs and intent-cli from wt-dc-qualref.\n- Red, at the base with only the new door tests: bin/devbin test rust --exclude intent-cli --exclude intentd --exclude testkit -- symbols_answer_the_highlander_question:: failed the two new arms and nothing else. Each found only the definition. The new guard and the module's 8 other tests passed. The new door tests parse real files with the Rust and Elixir extractors, so their rows are the ones a parse writes.\n- With the fix: bin/devbin check format, clippy and doc green.\n- Green: bin/devbin test rust --exclude intentd --exclude testkit, filtered as for Id8c1962, plus the_search_tool_and_json_are_one_envelope, which also asks the search verb. 134 passed, 0 failed. Each of the seven intent-cli files ran (46 tests between them).\n\nFOR hv's TRIES on the rebuilt pair. No index rebuild is needed: the stored rows do not change.\n1. In Laksa: intent search --context LogText.brief --lang elixir. hv sees the two clauses of brief in Laksa.LogText, in lib/laksa/log_text.ex, and the calls written through the module, eg LogText.brief(..) under alias Laksa.LogText. Without this fix, it gives the two clauses and no call.\n2. In Intent: intent search --context Store::open --lang rust. hv sees the method open in impl Store, in native/rust/crates/intentsvcs/src/store.rs, and the calls written Store::open(..), eg in native/rust/crates/intentsvcs/src/backup.rs.\n3. In Intent: intent search --context Shell.segments --lang elixir. hv sees three hits in intent/plugins/claude/skills/in-autopsy/scripts/autopsy.exs: the two clauses of segments in Autopsy.Shell, and the call |> Shell.segments() written through alias Autopsy.Shell.\n\nThe worktree is ~/Devel/scratch/intent-dc/wt-dc-qualref. dc closes the issue and removes the worktree after the landing.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
