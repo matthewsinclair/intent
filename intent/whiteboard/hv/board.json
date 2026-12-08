@@ -1578,6 +1578,14 @@
       "text": "(hv, 2026-12-08, two acts: the word \"They can all be pushed.\" in the Desk's window, read by 08:25:10Z on the Desk's date -u and relayed to vc by gladstone-desk; then first-hand in vc's question dialog, read by 08:31Z on vc's date -u, the options' wording vc's) INTENT MAIN IS PUSHED PAST THE PRE-PUSH HOOK, THIS PUSH ONLY. The hook refused, because the build in native/rust/target/release was behind HEAD. hv chose \"--no-verify, this push (Recommended)\". vc pushed dcd1afb73 to upstream and local with no force, after a client-name scan of e0f824852..dcd1afb73 with 0 hits, and read both remotes back. The next push meets the hook again.",
       "state": "live",
       "recorded_at": "2026-12-08T08:31:13.915Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 157,
+      "text": "(hv, 2026-12-08, three acts: the word \"push intent\" in the Desk's window, read by 11:40:12Z on the Desk's date -u and relayed to vc by gladstone-desk; hv's words \"Yes, push what we can.\" first-hand in vc's window, read by 11:41:03Z on vc's date -u; then first-hand in vc's question dialog, read by 11:43:48Z on vc's date -u, the options' wording vc's) INTENT MAIN IS PUSHED PAST THE PRE-PUSH HOOK, THIS PUSH ONLY. The hook refused, because the build in native/rust/target/release was behind HEAD, and its check covers every remote. hv chose \"Skip the hook once (Recommended)\". vc pushed 10e734a7c to upstream and local with no force, after a client-name scan of dcd1afb73..10e734a7c with 0 hits, and read both remotes back. The next push meets the hook again.",
+      "state": "live",
+      "recorded_at": "2026-12-08T11:44:47.065Z"
     }
   ],
   "sent": [],
