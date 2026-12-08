@@ -1,0 +1,15 @@
+{
+  "id": "01M9ABATDTC7CHFV7D6CWGQV63",
+  "ts": "2026-12-08T08:11:44.955Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ST4ef9a52, after bf168759 (cc found it): correct one sentence in the header of intentsvcs tests/search_answers_one_envelope.rs, lines 12 and 13. The scores are in order within each table of a group, not down the whole group. It needs no bank of its own: it rides f0ff58b9's bank if vc gives f0ff58b9 to dc, else dc's next bank."
+  }
+}

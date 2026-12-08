@@ -18,6 +18,7 @@ _(none)_
 ## TODO
 
 - ST4ef9a52/9f8c7406 (C2, M) last, and only if 0d379129's findings show that Claudes still grep first after the other parts land. If they do not show it before the cut, cc proposes its cancel to vc.
+- ST4ef9a52, after bf168759 (cc found it): correct one sentence in the header of intentsvcs tests/search_answers_one_envelope.rs, lines 12 and 13. The scores are in order within each table of a group, not down the whole group. It needs no bank of its own: it rides f0ff58b9's bank if vc gives f0ff58b9 to dc, else dc's next bank.
 
 ## Holds
 
