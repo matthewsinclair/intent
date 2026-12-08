@@ -3,7 +3,7 @@
   "origin": "01M99ZCSC611JC1FY6Y6A5ASQH",
   "title": "The Finding code rule in the root files, and its four copies",
   "scope": "S",
-  "status": "not-started",
+  "status": "done",
   "objective": "The rule to search source code with the index first has one home in the root-file templates, and each copy of the prior-art sentence points to it.",
   "body": "## Deliverables\n\n- The home of the rule, as hv chose in decision (f) (f1): a \"Finding code\" section in `lib/templates/llm/_AGENTS.md`, with `_CLAUDE.md`'s \"Finding code\" pointing to it and keeping the MCP tool and its load step.\n- The `_AGENTS.md` MODULES bullet, `intent/plugins/claude/rules/agnostic/highlander/RULE.md`, and the skills `in-plan` and `in-review` point to the home.\n- The sibling test of WP 378a75d1 pins the two templates to the one home.\n\n## Approach\n\ndesign.md, section 6.7, with its drafts. All four copies change in one bank, so no copy says something different.\n\n## Dependencies\n\nWP 378a75d1, for the one home of the words. WP 3d66f911, for the words of the load step. hv chose f1 on 2026-12-08.\n\n## Risks\n\nEach Intent project's root files change at its first `intent upgrade` after the cut (decision (f)). `agents_sync_parity.rs` lists no sections, so a new section passes it.\n\n## Verification\n\nThe sibling test, and a read of Intent's own rendered AGENTS.md and CLAUDE.md.\n\n## Builder\n\ncc, with ic's words.\n",
   "preamble": ""

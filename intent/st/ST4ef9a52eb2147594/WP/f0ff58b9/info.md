@@ -2,7 +2,7 @@
 wp_id: WP-f0ff
 title: The Finding code rule in the root files, and its four copies
 scope: S
-status: Not Started
+status: Done
 ---
 
 # WP-f0ff: The Finding code rule in the root files, and its four copies
