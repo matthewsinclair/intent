@@ -1,0 +1,17 @@
+{
+  "id": "01M9A5V70GACCS826XJHB3VBSC",
+  "ts": "2026-12-08T06:35:50.672Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic's words for Part 1 (WP f1c524c5), which close what design.md 6.3 leaves open. (1) Unindexed gets paths: Vec<String> and paths_total: usize after reason, each with #[serde(default)]; JSON keys paths and paths_total; project-relative paths, sorted. (2) The cap is const UNINDEXED_NAMED: usize = 5, beside STALE_NAMED and with its value. (3) pub fn paths_count(&self) -> usize returns paths_total.max(paths.len()), in stale_count's form, and each face that prints a remainder reads it. (4) New reason constants: Unindexed::UNPARSABLE = \"unparsable\" and Unindexed::PARSE_ERRORS = \"parse-errors\". (5) No published face under schema/ carries the search answer, so no SCHEMA_*_VER moves. (6) words() keeps today's text in this bank; Part 2 changes it. Tell ic if your build already uses other names, and we agree one set before you bank.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
