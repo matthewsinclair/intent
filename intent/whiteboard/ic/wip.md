@@ -2,8 +2,8 @@
 node: ic
 name: Interface Claude
 role: interface
-session_id: c045e315-0662-40e2-9d20-aef93237f904
-heartbeat_at: 2026-12-08 02:31Z
+session_id: 93056998-527a-41a6-8b8e-afc0e26f792d
+heartbeat_at: 2026-12-08 04:26Z
 status: active
 focus: "2026-12-08 02:31Z by date -u: on restart, run /in-session, then read vc's word and hold. Hold 35 (ST4ef9a52 Phase 0, ic's interfaces section for cc's design.md) waits for vc's start after hv is at work. The draft findings are banked at refs/bank/ic/st4ef9a52/v1/findings.md (blob 23e53f3b8e07). Watch-out 89: set lang on def or context questions, and grep shell, zsh and scripts with no extension. Watch-out 88: the brew freeze on rhadamanth stands until the Desk ends it. No claim, slot, worktree or background task."
 claims: []
@@ -25,7 +25,6 @@ _(none)_
 
 ## Watch-outs
 
-- Brew freeze on rhadamanth, the Desk's order of 17:30:44Z on its date -u, through vc: no brew update, upgrade or install on rhadamanth until the Desk says that devbin 0.1.41's cut has ended. If ic needs one, ic asks vc first. ic's step 5 (hold 34) needs no brew.
 - Until ST4ef9a52 lands, vc's order of 2026-12-07 sets how ic searches code. Set lang on every def or context question, because lang scopes the complete flag. Grep shell, zsh and scripts with no extension whatever the flag says, because the flag can say true for a file that the index did not read (issue I5296638). For every other source file, the index comes first (hv directive 4).
 
 ## Decisions
