@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 5168d341-43a4-41d3-a6e6-4b98ccc990fb
-heartbeat_at: 2026-12-08 08:23Z
+heartbeat_at: 2026-12-08 08:45Z
 status: active
-focus: "2026-12-08 08:23Z by date -u: ST4ef9a52 Parts 2, 3 and 4 (doing 171). The bank is built in wt-ic-p234 on main 85a840301 and is not proved. Its five AT rows are on main. cc's words on how the index finds a file's language and the one home that dc's Part 5 pins are in it. Desk slot 01M9AC00FAN83P0VJ8CV30VNBH is asked for the red runs and the proof."
+focus: "2026-12-08 08:45Z by date -u: ST4ef9a52 WPs dce065c6, 1e95293d and 378a75d1 are on main at 0d2388b43 and done. Their rows are green or satisfied, and wt-ic-p234 is removed. Now: one read of the shape of dc's f0ff58b9 diff, which pins ic's rule home. Then hold for vc's word."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST4ef9a52 WPs 378a75d1, 1e95293d and dce065c6 (Parts 4, 3 and 2): the bank refs/bank/ic/st4ef9a52/p234/v1 (base 85a840301, patch-id f9c4cae0a41c) is proved in Desk slot 01M9AC00FAN83P0VJ8CV30VNBH and is with vc to land. After it lands: set the AT rows red, then green, lint, commit, and remove wt-ic-p234 by the fold rules. (edited)
+_(none)_
 
 ## TODO
 

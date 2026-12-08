@@ -3,7 +3,7 @@
   "origin": "01M99ZCRD0R8XE17A5GP61AVH1",
   "title": "The search tool's description and the server instructions",
   "scope": "S",
-  "status": "not-started",
+  "status": "done",
   "objective": "The search tool's description, its flag help and the MCP server instructions tell a Claude to set `lang`, to grep only the files that `index.unindexed` lists, and what to do when the index was never built, from one home.",
   "body": "## Deliverables\n\n- The changes to `surface/dispatch-table.json` of design.md, section 6.6: the `search` row's `when_to_use`, the help of its `lang` and `path` flags, and `mcp_instructions`.\n- One home for the shared words: a pure function in `intentsvcs::search`, as `level_words` is for the reference levels.\n- A sibling test of `the_published_text_carries_each_languages_reference_gap` that pins both texts to that home.\n\n## Approach\n\ndesign.md, section 6.6. `dispatch-table.md` and `intent llm guide` render from the table.\n\n## Dependencies\n\nWP f1c524c5, for the field names. WP f2b25cd5, for the words on a file's language.\n\n## Risks\n\nThe texts describe code that lands in the same cut, so they go last in the order.\n\n## Verification\n\nThe sibling test.\n\n## Builder\n\nic.\n",
   "preamble": ""

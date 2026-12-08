@@ -5,6 +5,6 @@
   "covers": [
     "AC-dce065c6.1"
   ],
-  "status": "to-write",
-  "note": "The arm is in ic's bank of WPs 378a75d1, 1e95293d and dce065c6, which is not landed yet."
+  "status": "green",
+  "note": "The arm is in ic's bank of WPs 378a75d1, 1e95293d and dce065c6, which is not landed yet. It landed at 0d2388b43. Red in Desk slot 01M9AC00FAN83P0VJ8CV30VNBH, run (a), on base 85a840301 with only the test arms on disk: the arm failed by assertion, because the base's words() gave the old words for a no-grammar entry of three files (\"nor in any file without an extension\"). Green in the same slot, in ic's proof of the bank (patch-id f9c4cae0a41c): the arm passed by name in one bin/devbin test rust run, after bin/devbin check format and bin/devbin check clippy passed."
 }

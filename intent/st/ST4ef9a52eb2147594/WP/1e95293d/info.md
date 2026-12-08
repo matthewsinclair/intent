@@ -2,7 +2,7 @@
 wp_id: WP-1e95
 title: intent index status lists the files the index did not parse
 scope: S
-status: Not Started
+status: Done
 ---
 
 # WP-1e95: intent index status lists the files the index did not parse

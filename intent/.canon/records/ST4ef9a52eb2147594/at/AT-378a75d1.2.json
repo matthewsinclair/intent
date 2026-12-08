@@ -6,5 +6,5 @@
     "AC-378a75d1.2"
   ],
   "status": "n-a",
-  "note": "The help is in ic's bank of WPs 378a75d1, 1e95293d and dce065c6, which is not landed yet."
+  "note": "The help is in ic's bank of WPs 378a75d1, 1e95293d and dce065c6, which is not landed yet. It landed at 0d2388b43. Read, not run as a test: surface/dispatch-table.md at 0d2388b43, generated from surface/dispatch-table.json. Line 3833 gives the help of --lang as \"Keep only hits in this language, and judge `complete` for it alone; repeatable\". Line 3851 gives the help of --path, which ends \"and judge `complete` for these paths alone\"."
 }

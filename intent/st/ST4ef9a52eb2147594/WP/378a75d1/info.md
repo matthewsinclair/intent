@@ -2,7 +2,7 @@
 wp_id: WP-378a
 title: The search tool's description and the server instructions
 scope: S
-status: Not Started
+status: Done
 ---
 
 # WP-378a: The search tool's description and the server instructions

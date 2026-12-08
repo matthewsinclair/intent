@@ -3,6 +3,7 @@
   "text": "The help of the lang and path flags says that each one narrows what complete is judged for.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "AT-378a75d1.2, read by ic: Read, not run as a test: surface/dispatch-table.md at 0d2388b43, generated from surface/dispatch-table.json. Line 3833 gives the help of --lang as \"Keep only hits in this language, and judge `complete` for it alone; repeatable\". Line 3851 gives the help of --path, which ends \"and judge `complete` for these paths alone\"."
   }
 }
