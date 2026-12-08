@@ -1668,6 +1668,14 @@
       "text": "(hv, 2026-12-08, first-hand in vc's question dialog in vc's window, answered by 17:09:34Z on vc's date -u; the options' wording vc's; the choice hv's) THIS RELEASE IS 3.7.0, A MINOR. hv chose '3.7.0, a minor (Recommended)': 'The release adds behaviour that existing projects see, as 3.6.0 did. ic's CHANGELOG heading becomes [3.7.0] at the cut.' The other option was '3.6.4, a patch', whose premise was that the additions are fixes or opt-in. The question named the new behaviour that projects see: shell and HEEx files indexed by default, a new finding in a default doctor run, a new hook and the intent server in .mcp.json from upgrade, and the store's one-way move to schema rung 38.",
       "state": "live",
       "recorded_at": "2026-12-08T17:10:06.553Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 168,
+      "text": "(hv, 2026-12-08, in gladstone-desk's window, read by 17:53:47Z on the Desk's date -u; relayed to vc by gladstone-desk as its fold order 50, not heard first-hand by vc; hv's words verbatim in quotes, the rest vc's) THE TEAM FOLDS FOR THE NIGHT, AND INTENT ALONE TAKES THE NEW CLAUDE CANON NOW, AS A TEST FOR THE MORNING. hv: \"ok, then, lets bank/fold/hold the remaining open Claudes, then exit them back to shell, and then run that claude uograde in one first (eg intent), restart it and check that it works. if it does, then we know when we start everything else in the morning, theyll all be on the new index code. does that work?\" The Desk's order: after cc's check slot for issue Iedc5a6c ends, vc runs intent claude upgrade --apply in Intent's main checkout and commits the paths that it prints. Every seat banks, localfolds without wb release, commits its own paths, stops its background tasks and holds. Then the Desk exits the four sessions, starts one Intent seat with intent claude start, and checks that the new hook fires. No push. This lifts watchout 40's hold for Intent only: every other project keeps it until the fleet upgrade after the cut.",
+      "state": "live",
+      "recorded_at": "2026-12-08T17:54:44.839Z"
     }
   ],
   "sent": [],

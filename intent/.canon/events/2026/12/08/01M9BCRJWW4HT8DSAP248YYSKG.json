@@ -1,0 +1,16 @@
+{
+  "id": "01M9BCRJWW4HT8DSAP248YYSKG",
+  "ts": "2026-12-08T17:55:59.004Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "seq": 40,
+    "text": "Until the fleet upgrade after the cut, a check of the Claude canon (eg devbin's 'Claude canon current', or intent claude upgrade's dry run) fails in every Intent project on rhadamanth but Intent. The dev pair renders ST4ef9a52's new canon: .claude/settings.json (c1952b57), AGENTS.md and CLAUDE.md (f0ff58b9), and .mcp.json (1044351f). Intent's own files are current: by 17:55Z on 2026-12-08 by vc's date -u, intent claude upgrade's dry run in Intent said 0 would be written and 13 already canonical, and the PostToolUse index hook fired in vc's session on the pair at 878b33a6473e (hv decision 168). No seat rewrites these files in another project before the cut; the fleet upgrade writes them from the release. Any other file named by such a check is a fault: send vc the path (vc to the Desk, 2026-12-08 15:19Z by date -u)."
+  }
+}

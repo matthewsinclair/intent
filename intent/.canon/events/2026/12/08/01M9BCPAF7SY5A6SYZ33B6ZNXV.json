@@ -1,0 +1,15 @@
+{
+  "id": "01M9BCPAF7SY5A6SYZ33B6ZNXV",
+  "ts": "2026-12-08T17:54:44.839Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-08, in gladstone-desk's window, read by 17:53:47Z on the Desk's date -u; relayed to vc by gladstone-desk as its fold order 50, not heard first-hand by vc; hv's words verbatim in quotes, the rest vc's) THE TEAM FOLDS FOR THE NIGHT, AND INTENT ALONE TAKES THE NEW CLAUDE CANON NOW, AS A TEST FOR THE MORNING. hv: \"ok, then, lets bank/fold/hold the remaining open Claudes, then exit them back to shell, and then run that claude uograde in one first (eg intent), restart it and check that it works. if it does, then we know when we start everything else in the morning, theyll all be on the new index code. does that work?\" The Desk's order: after cc's check slot for issue Iedc5a6c ends, vc runs intent claude upgrade --apply in Intent's main checkout and commits the paths that it prints. Every seat banks, localfolds without wb release, commits its own paths, stops its background tasks and holds. Then the Desk exits the four sessions, starts one Intent seat with intent claude start, and checks that the new hook fires. No push. This lifts watchout 40's hold for Intent only: every other project keeps it until the fleet upgrade after the cut."
+  }
+}
