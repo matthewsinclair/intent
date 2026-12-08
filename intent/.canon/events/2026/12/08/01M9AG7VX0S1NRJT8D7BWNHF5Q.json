@@ -1,0 +1,16 @@
+{
+  "id": "01M9AG7VX0S1NRJT8D7BWNHF5Q",
+  "ts": "2026-12-08T09:37:31.040Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 140,
+    "text": "ST4ef9a52, cc's parts in design.md's order, on vc's go of 2026-12-08: 9aa3a24d's code on hv decision 155, the last code bank of cc's in the thread. Tree: ~/Devel/scratch/intent-cc/wt-cc-9aa3. Next: the store measure, then one proof on main's tip with the merge check, then the bank to vc."
+  }
+}
