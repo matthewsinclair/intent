@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- The CHANGELOG bank (releasing.md step 2), held until WPs 3397c337 (shell), 9aa3a24d (HEEx) and f0ff58b9 (Finding code) of ST4ef9a52 land on main. The draft is in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog, and vc read it once and found it right. At the bank: check the shell, HEEx and Finding code entries against their landing commits. Fix design.md 6.6 (the when_to_use sentence) and 6.7 (the two template drafts, in the landed words), with the canon record. No run.
+- The CHANGELOG bank (releasing.md step 2), held until WP 9aa3a24d (HEEx) of ST4ef9a52 lands on main, and hv rules on WP 9f8c7406 (the PreToolUse line) after the trial on the dev pair. If dc builds 9f8c7406, the hold also waits for it to land, and the draft gains its entry. The draft is in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog, and vc read it and each change since. At the bank: check the HEEx entry against its landing commit. Fix design.md 6.6 (the when_to_use sentence) and 6.7 (the two template drafts, in the landed words), with the canon record. No run. (edited)
 
 ## Watch-outs
 

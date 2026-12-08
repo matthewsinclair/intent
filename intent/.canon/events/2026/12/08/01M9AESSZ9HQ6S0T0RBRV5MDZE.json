@@ -1,0 +1,16 @@
+{
+  "id": "01M9AESSZ9HQ6S0T0RBRV5MDZE",
+  "ts": "2026-12-08T09:12:21.738Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 39,
+    "text": "The CHANGELOG bank (releasing.md step 2), held until WP 9aa3a24d (HEEx) of ST4ef9a52 lands on main, and hv rules on WP 9f8c7406 (the PreToolUse line) after the trial on the dev pair. If dc builds 9f8c7406, the hold also waits for it to land, and the draft gains its entry. The draft is in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog, and vc read it and each change since. At the bank: check the HEEx entry against its landing commit. Fix design.md 6.6 (the when_to_use sentence) and 6.7 (the two template drafts, in the landed words), with the canon record. No run."
+  }
+}
