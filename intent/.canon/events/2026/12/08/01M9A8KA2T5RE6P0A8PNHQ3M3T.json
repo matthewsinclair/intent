@@ -1,0 +1,16 @@
+{
+  "id": "01M9A8KA2T5RE6P0A8PNHQ3M3T",
+  "ts": "2026-12-08T07:23:57.402Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 197,
+    "text": "ST4ef9a52/1044351f and ST4ef9a52/c8587bcd (B3 and B2, S each), moved from cc to dc on vc's go: canon adds the template's intent entry to a .mcp.json that lacks it (hv's e2), and doctor gives a mcp-server-undeclared finding, shown by default and not counted. vc landed dc's bank mcp/v1 at 7fec89973, and its worktree is removed. The red run is done in Desk slot 01M9A8AC (released): 3 rows red by a compile failure in their own code, and 3 rows green on the base (AT-1044351f.2 as written, AT-1044351f.4 and AT-c8587bcd.2 by base reading). cc records each row's red and marks the WPs. dc keeps the red tree wt-st4ef9a52-mcp-red until cc records the rows, then removes it by the fold checks."
+  }
+}

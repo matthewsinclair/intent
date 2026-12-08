@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 3e42c3cb-016e-4a42-b1b5-66a8c58d51db
-heartbeat_at: 2026-12-08 07:13Z
+heartbeat_at: 2026-12-08 07:38Z
 status: active
-focus: "2026-12-08 06:43Z by date -u: dc builds ST4ef9a52 WPs 1044351f and c8587bcd in wt-st4ef9a52-mcp. Clippy is green in Desk slot 01M9A611WY3M9SJQJ76FRKKF2W, and the named tests run in it now. The bank goes to vc after the tests, with cc's AT id comments if cc has minted the rows. Search code with the index first."
+focus: "2026-12-08 07:38Z by date -u: the red run for ST4ef9a52's six new AT rows is with cc and vc. dc has no ready work: TODO 105 (C2) waits for D1's findings after the other parts land. dc asked vc for work, and removes the red tree after cc records the rows. Search code with the index first."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST4ef9a52/1044351f and ST4ef9a52/c8587bcd (B3 and B2, S each), moved from cc to dc on vc's go: canon adds the template's intent entry to a .mcp.json that lacks it (hv's e2), and doctor gives a mcp-server-undeclared finding, shown by default and not counted, where a project wires Claude Code and declares no intent server (cc chose the class, ic agreed its shape, cc approved the remedies). One private worktree, wt-st4ef9a52-mcp, one bank, one proof: clippy, then the tests that read them, by name, in a Desk slot. cc keeps the claim and marks the WPs. (edited)
+- ST4ef9a52/1044351f and ST4ef9a52/c8587bcd (B3 and B2, S each), moved from cc to dc on vc's go: canon adds the template's intent entry to a .mcp.json that lacks it (hv's e2), and doctor gives a mcp-server-undeclared finding, shown by default and not counted. vc landed dc's bank mcp/v1 at 7fec89973, and its worktree is removed. The red run is done in Desk slot 01M9A8AC (released): 3 rows red by a compile failure in their own code, and 3 rows green on the base (AT-1044351f.2 as written, AT-1044351f.4 and AT-c8587bcd.2 by base reading). cc records each row's red and marks the WPs. dc keeps the red tree wt-st4ef9a52-mcp-red until cc records the rows, then removes it by the fold checks. (edited)
 
 ## TODO
 
