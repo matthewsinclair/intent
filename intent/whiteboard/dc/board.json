@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "a5c2edc1-c731-4085-973a-9933b1c6908a",
-    "heartbeat_at": "2026-12-08T17:11:33.282Z",
+    "heartbeat_at": "2026-12-08T17:36:24.179Z",
     "status": "active",
-    "focus": "2026-12-08 17:11Z by date -u: dc waits for vc's word to ask for the pair build at the final HEAD (todo 111). It follows cc's widened name filter (hv decision 166) and ic's CHANGELOG entry. hv then tries the pair. Step 2 (todos 107 to 109) runs after the ruling on 9f8c7406, for release 3.7.0 (hv decision 167). Its commands are ready in refs/bank/dc/step2/plan.md. Todo 105 waits on D1.",
+    "focus": "2026-12-08 17:36Z by date -u: todo 111 is done. The pair on PATH and intentd run 878b33a6473e (build all GREEN 17:33:56Z to 17:35:45Z, intentd restarted 17:35:55Z), for hv's tries. dc's next work is step 2 (todos 107 to 109), after the ruling on 9f8c7406. On GO, dc first builds the pair again (the new hold).",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -4038,9 +4038,18 @@
       "kind": "todo",
       "seq": 111,
       "text": "Pre-cut, on vc's order: build the pair at the final HEAD in ONE heavy slot, when vc says to ask: bin/devbin build all with main still from START to END (watchout 39), then intent daemon restart, and intent --version names that HEAD. hv widened the name filter (vc, 17:09Z), so vc's word comes after vc lands cc's change, ic's MCP-text fix and ic's CHANGELOG change. hv then tries the pair. Step 2 (todos 107 to 109) waits for the ruling on 9f8c7406, which follows hv's tries: on GO, its code lands and dc builds the pair again at that HEAD before step 2; on cancel, step 2 runs on this pair. Commands: refs/bank/dc/step2/plan.md, section A.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T17:36:23.737Z",
       "recorded_at": "2026-12-08T17:03:11.776Z",
       "edited_at": "2026-12-08T17:10:23.840Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 73,
+      "text": "Rebuild the pair if the ruling on ST4ef9a52/9f8c7406 is GO. CONDITION: hv's ruling on 9f8c7406, after hv's tries and D1. On GO: its code lands, then dc builds the pair again at that HEAD on vc's word, as todo 111 did at 878b33a6473e (refs/bank/dc/step2/plan.md, section A), and step 2 runs on that pair. On cancel: dc archives this hold, and step 2 runs on the pair at 878b33a6473e.",
+      "state": "live",
+      "recorded_at": "2026-12-08T17:36:23.966Z"
     }
   ],
   "sent": [

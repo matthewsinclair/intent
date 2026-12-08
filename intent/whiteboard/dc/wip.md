@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: a5c2edc1-c731-4085-973a-9933b1c6908a
-heartbeat_at: 2026-12-08 17:11Z
+heartbeat_at: 2026-12-08 17:36Z
 status: active
-focus: "2026-12-08 17:11Z by date -u: dc waits for vc's word to ask for the pair build at the final HEAD (todo 111). It follows cc's widened name filter (hv decision 166) and ic's CHANGELOG entry. hv then tries the pair. Step 2 (todos 107 to 109) runs after the ruling on 9f8c7406, for release 3.7.0 (hv decision 167). Its commands are ready in refs/bank/dc/step2/plan.md. Todo 105 waits on D1."
+focus: "2026-12-08 17:36Z by date -u: todo 111 is done. The pair on PATH and intentd run 878b33a6473e (build all GREEN 17:33:56Z to 17:35:45Z, intentd restarted 17:35:55Z), for hv's tries. dc's next work is step 2 (todos 107 to 109), after the ruling on 9f8c7406. On GO, dc first builds the pair again (the new hold)."
 claims: []
 ---
 
@@ -21,11 +21,10 @@ _(none)_
 - Pre-cut, releasing.md step 2, once at the final HEAD, after hv's trial and the ruling on 9f8c7406 (vc's order): re-drive docs/known-defects.md whole against the pair built at that HEAD, in a fresh scratch project under an isolated HOME. Retitle it for the release and bank the page. The release is 3.7.0 (hv, through vc at 17:09Z): page.sh takes v3.7.0, and the check is DEVBIN_RELEASE_VERSION=3.7.0 bin/devbin preflight defects. Bank with it the fix to step 2's pointer to earlier kits: git for-each-ref 'refs/bank/*/kd*/**' lists the nested ones (vc's yes). The kit is ready and self-tested: refs/bank/dc/kd/next-notes.md. Until then: no drive. (edited)
 - Pre-cut, releasing.md step 2, from ic's todo 91 on vc's word: the explorer's screenshots (gen_explorer_shots.sh) once at the final HEAD, after hv's trial and the ruling on 9f8c7406, because WP dce065c6 changed the TUI's info row and the trial may change it again. Judge each changed PNG with magick compare and commit only one that differs. In the slot it needs, with main still. The judge is refs/bank/dc/step2/judge_shots.zsh, self-tested in a scratch repository, and the commands are in refs/bank/dc/step2/plan.md, section B2. (edited)
 - Pre-cut, releasing.md step 2, on vc's word: regenerate both reference halves at the final HEAD, after the page commit, against --baseline of the last tag. Read the diff and commit both halves together, as at 3.6.3 (d92b1f76d). With main still. The commands are in refs/bank/dc/step2/plan.md, section B3. The baseline is v3.6.3 and reads, and each committed page reports against v3.6.2, so each page's baseline row moves. (edited)
-- Pre-cut, on vc's order: build the pair at the final HEAD in ONE heavy slot, when vc says to ask: bin/devbin build all with main still from START to END (watchout 39), then intent daemon restart, and intent --version names that HEAD. hv widened the name filter (vc, 17:09Z), so vc's word comes after vc lands cc's change, ic's MCP-text fix and ic's CHANGELOG change. hv then tries the pair. Step 2 (todos 107 to 109) waits for the ruling on 9f8c7406, which follows hv's tries: on GO, its code lands and dc builds the pair again at that HEAD before step 2; on cancel, step 2 runs on this pair. Commands: refs/bank/dc/step2/plan.md, section A. (edited)
 
 ## Holds
 
-_(none)_
+- Rebuild the pair if the ruling on ST4ef9a52/9f8c7406 is GO. CONDITION: hv's ruling on 9f8c7406, after hv's tries and D1. On GO: its code lands, then dc builds the pair again at that HEAD on vc's word, as todo 111 did at 878b33a6473e (refs/bank/dc/step2/plan.md, section A), and step 2 runs on that pair. On cancel: dc archives this hold, and step 2 runs on the pair at 878b33a6473e.
 
 ## Watch-outs
 

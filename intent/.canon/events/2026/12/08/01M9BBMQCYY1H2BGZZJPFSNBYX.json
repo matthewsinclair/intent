@@ -1,0 +1,15 @@
+{
+  "id": "01M9BBMQCYY1H2BGZZJPFSNBYX",
+  "ts": "2026-12-08T17:36:23.966Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Rebuild the pair if the ruling on ST4ef9a52/9f8c7406 is GO. CONDITION: hv's ruling on 9f8c7406, after hv's tries and D1. On GO: its code lands, then dc builds the pair again at that HEAD on vc's word, as todo 111 did at 878b33a6473e (refs/bank/dc/step2/plan.md, section A), and step 2 runs on that pair. On cancel: dc archives this hold, and step 2 runs on the pair at 878b33a6473e."
+  }
+}
