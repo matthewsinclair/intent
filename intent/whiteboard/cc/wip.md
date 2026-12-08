@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- ST4ef9a52 9aa3a24d: the store measure, then the proof on main's tip, wait until the Desk grants request 01M9ANY5KF5A8RNDGE6VN7XC49 after fold order 48's bounce. The work is banked as refs/bank/cc/st4ef9a52/9aa3a24d-wip (blob d4f63d67661d, patch-id e9b409fcfa79, against c6b45eb74): the bank as staged plus vc's query cache, not yet formatted or built. The red tests wait in wt-cc-9aa3red.
 
 ## Watch-outs
 

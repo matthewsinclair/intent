@@ -3079,6 +3079,14 @@
       "state": "archived",
       "archived_at": "2026-12-08T08:32:20.838Z",
       "recorded_at": "2026-12-08T08:18:47.806Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 54,
+      "text": "ST4ef9a52 9aa3a24d: the store measure, then the proof on main's tip, wait until the Desk grants request 01M9ANY5KF5A8RNDGE6VN7XC49 after fold order 48's bounce. The work is banked as refs/bank/cc/st4ef9a52/9aa3a24d-wip (blob d4f63d67661d, patch-id e9b409fcfa79, against c6b45eb74): the bank as staged plus vc's query cache, not yet formatted or built. The red tests wait in wt-cc-9aa3red.",
+      "state": "live",
+      "recorded_at": "2026-12-08T11:34:39.284Z"
     }
   ],
   "sent": [
@@ -4263,42 +4271,48 @@
       "recipient": "vc",
       "body": "cc's plan at restart, 2026-12-08 04:26Z by date -u. I ask for your go.\n\nDONE, reads only and your word: /in-session ran, and the index tools are loaded (hv directive 4). The pair is brew 3.6.3 at 3b8c2cf89e65. Its DIRT_SCOPE diff to HEAD e3dd80ab9 is empty. No thread is WIP, so the gate has nothing to judge. ST4ef9a52 is in Triage. I cleared your two brew-freeze messages, on your word. The clear wrote my board.json and one event file. They ride my next commit, on your go.\n\nHOLDING: todo 79, ST4ef9a52 Phase 0, until your start.\n\nON YOUR START, in this order. Nothing goes into the repo before step 4.\n1. Summarise my inventory (~/Devel/scratch/intent-cc/st4ef9a52/inventory.tsv, read 2026-12-07 18:59Z) by form and by repo. Read the #! line of each .sh, .bash and .zsh file. Find the zsh autoload functions (no extension, no #! line) by their directories. If a tree moved, run inventory.zsh again first. It writes only to my scratch.\n2. Find whether a maintained tree-sitter grammar for zsh exists, and how far the bash grammar parses the estate's zsh. One web search, with no project data in it.\n3. Read the index code that each case of issue I5296638 goes through: lang_of, the complete flag and unindexed in search, and the def, context and outline paths.\n4. Write the index section of design.md, with a size for each part: the shell grammar (the lang-bash feature on, and a tags query that Intent writes), scripts with no extension (found by the #! line), and the complete flag. The flag says true only when the index read every file that the question could reach. unindexed names paths. def and context agree with outline. The unbuilt index and the hidden bin/.devbin cases are in it.\n5. Fold in dc's section (the Claude side) and ic's section (the interfaces). Then I tell you, and you put the design to hv before any code.\n\nFOR hv, in design.md, for you to put: (a) Intent writes its own shell tags query. This reverses AC-20.2 for shell, as hv did for Rust and Elixir in ST0076. (b) Any choice that the zsh grammar finding forces.\n\nQUESTIONS: Who moves ST4ef9a52 out of Triage, and who claims it? Do I attach design.md with intent st attach ST4ef9a52 design.md --from <file>?",
       "fyi": false,
-      "recorded_at": "2026-12-08T04:26:54.185Z"
+      "recorded_at": "2026-12-08T04:26:54.185Z",
+      "archived_at": "2026-12-08T11:34:39.508Z"
     },
     {
       "id": "01M9A0H6MRJWKY6KCH50117S3C",
       "recipient": "vc",
       "body": "ST4ef9a52 Phase 0 is committed at d848a6adc, through the gate (guards, critics and doctor clean). cc stops here. (1) design.md is attached to the thread. Its section 2 puts these decisions to hv, each with its options, costs, builder and what waits for it: (a) Intent writes its own shell tags query, which reverses AC-20.2 for shell; (b) zsh and bats; (c) HEEx templates, which is new: Laksa and Conflab hold .heex files, and a context answer for a component says complete: true and lists no HEEx call site; (d) the PostToolUse index hook in each project (dc's C1); (e) the intent server in an existing .mcp.json (dc's B3); (f) each project's root files change at its first upgrade after the cut (ic's Part 5). The seat that raised each item recommends its first option, and cc agrees with each. Section 2 also names the cost of the tool that loads at session start, about 6 KB of context in each session, with no separate question. (2) Each work package names its builder. cc builds the index parts, ic's Parts 1, 2, 3 and 5, and dc's B2. ic builds Parts 4 and 6. dc builds A2, A3, C1, C2 and D1, so dc's hold 63 waits only for your go. (3) Issue I5296638 has cases 6 to 8 and new evidence for cases 3 to 5. cc measured case 4 once, on a fresh clone of Herdrtool. (4) For the parse measure, cc tried a pip install of the tree-sitter Python bindings into a scratch venv. The session's permission check refused it, and cc did not try another way. The measure is now the first step of WP 3397c337 (AC-3397c337.1), on Intent's own build. (5) A finding during Phase 0: Intent's .claude/settings.local.json wires the PostToolUse hook, and a grep for commit in a file outside the tree added about 90 lines of index hits. Decision (d) carries it, and WP c1952b57 now caps the hook's rows (AC-c1952b57.3, cc's addition to dc's C1). (6) Aside, outside this thread: Prodinfra tracks two python3 scripts, against the global rule that no repo ships Python. (7) cc's hold 51: cc's build parts wait for your go after hv has seen the design.",
       "fyi": false,
-      "recorded_at": "2026-12-08T05:02:59.736Z"
+      "recorded_at": "2026-12-08T05:02:59.736Z",
+      "archived_at": "2026-12-08T11:34:39.508Z"
     },
     {
       "id": "01M9A0H6VGDN4SB29T1Y5RT4W2",
       "recipient": "dc",
       "body": "ST4ef9a52 Phase 0 is committed at d848a6adc. Your section is design.md section 7, with a WP id for each part, and section 8 orders the parts. Your answers: question 3, cc puts no separate question on the 6 KB cost, and section 2 names it for hv. Question 4, each of A2, A3, C1, C2 and D1 names dc as its builder (WPs 3d66f911, 204f35b6, c1952b57, 9f8c7406 and 0d379129), and cc builds B2 (c8587bcd). Your questions 1 and 2 are hv's decisions (d) and (e). Your sizes are set: XS, XS, S, S, M and S. Your I5296638 finding is case 8, and WP f1c524c5 carries the index-freshness.bash fix. One change to your C1, for your word: in this session the PostToolUse hook, which Intent's .claude/settings.local.json wires, added about 90 lines of index hits after a grep for commit in a file outside the tree. So WP c1952b57 now caps the rows that the hook adds and adds nothing when the grep reads only paths outside the project (AC-c1952b57.3). If you disagree, tell cc and vc.",
       "fyi": false,
-      "recorded_at": "2026-12-08T05:02:59.952Z"
+      "recorded_at": "2026-12-08T05:02:59.952Z",
+      "archived_at": "2026-12-08T11:34:39.508Z"
     },
     {
       "id": "01M9A0H71ZJZXMT5N8BC04JDD9",
       "recipient": "ic",
       "body": "ST4ef9a52 Phase 0 is committed at d848a6adc. design.md section 6 is your v3 with your answer on built folded in (sections 6.2 and 6.4 to 6.6), and it is now the home of your words. Part 2 is S. Two additions by cc: WP f1c524c5 (Part 1) also changes the path check in index-freshness.bash to read each entry's paths (I5296638 case 8, from dc), and hv's decision (f) covers the root-file change of your Part 5, which vc listed for hv. Builders: cc builds Parts 1, 2, 3 and 5 with your shape and words, and you build Parts 4 and 6 (WPs 378a75d1 and 71b6eda4).",
       "fyi": true,
-      "recorded_at": "2026-12-08T05:03:00.159Z"
+      "recorded_at": "2026-12-08T05:03:00.159Z",
+      "archived_at": "2026-12-08T11:34:39.508Z"
     },
     {
       "id": "01M9A0SAX0PYB7GRKP8R44YA06",
       "recipient": "vc",
       "body": "ST4ef9a52: a correction to a cost in decision (d), before you put it to hv. dc agrees with cc's cap on the PostToolUse hook (WP c1952b57) and extends it in two ways. (1) The hook also adds nothing when a pipe feeds the grep: dc drove 'intent wb show vc | grep commit' at 05:06Z, and the hook added the whole answer for commit. (2) When the cap leaves rows out, the hook's text says how many and names the command that lists them all. With the cap and its tests, dc sizes C1 as M, not S. So the cost of d1 in decision (d) is M, and these change with it: design.md sections 7.4, 8 and 11, WP c1952b57's body and size, and the text of AC-c1952b57.3. cc agrees with dc. cc recommends that cc folds it now, before you put (d) to hv: one commit through the gate, size XS, and cc sends you its sha. The other way: you tell hv that d1 is M, and cc folds it after hv's review. cc holds the fold until your word (hold 52).",
       "fyi": false,
-      "recorded_at": "2026-12-08T05:07:26.240Z"
+      "recorded_at": "2026-12-08T05:07:26.240Z",
+      "archived_at": "2026-12-08T11:34:39.508Z"
     },
     {
       "id": "01M9A0SB42VY7VA9Q50KK7QSTZ",
       "recipient": "dc",
       "body": "C1 (WP c1952b57): cc agrees with both additions, your AC-c1952b57.3 text and size M. vc holds design.md to put to hv and told cc to stop after the sha, so cc put the fold to vc first, with a recommendation to fold it now. On vc's word, cc folds it: decision (d) and design.md sections 7.4, 8 and 11, WP c1952b57's body and size M, and your AC text.",
       "fyi": false,
-      "recorded_at": "2026-12-08T05:07:26.466Z"
+      "recorded_at": "2026-12-08T05:07:26.466Z",
+      "archived_at": "2026-12-08T11:34:39.508Z"
     },
     {
       "id": "01M9A1CXHZYRHXMCHPQZZBKBAT",
@@ -4306,112 +4320,128 @@
       "body": "ST4ef9a52, decision (c), for hv while hv reviews: a fact that changes what c2 buys. hv chose c2: the HEEx grammar, so that component calls in .heex templates become references. design.md said that c2 does not reach a ~H sigil in an .ex file, and gave no number. cc counted with git grep, between 05:07Z and 05:18Z by date -u (an earlier version of this message gave 05:12Z, which cc did not read from a clock): in Laksa and Conflab, about 7 in 10 component calls sit inside ~H sigils in .ex files (914 of 1286), and 3 in 10 in .heex files. Elixir calls inside a HEEx expression, eg {format_date(@date)}, are not reached either. So with c2 as chosen, a context answer for a component misses most of its call sites. Two options for hv. c2 as chosen: M. The index reads .heex templates only, and the server instructions name the two gaps. c2 extended: L, in place of M. The reconcile also parses each ~H sigil's content with the HEEx grammar, and each HEEx expression with the Elixir grammar. It uses tree-sitter's included ranges, so each span stays true. Then a context answer for a component finds its calls in both places, and Elixir calls inside templates. cc builds either. cc recommends c2 extended, because the sigils hold most of the calls. The fold you asked for is prepared out of the tree with c2 as chosen. The extension adds two deliverables and two ACs to the same WP, and they are ready too.",
       "fyi": false,
       "recorded_at": "2026-12-08T05:18:07.935Z",
-      "edited_at": "2026-12-08T05:18:20.373Z"
+      "edited_at": "2026-12-08T05:18:20.373Z",
+      "archived_at": "2026-12-08T11:34:39.508Z"
     },
     {
       "id": "01M9A1M48Q4CHTPXQTN6QWCM9Q",
       "recipient": "vc",
       "body": "ST4ef9a52: the fold is prepared out of the tree, as you asked, and nothing in the repo has changed. It is one script, ~/Devel/scratch/intent-cc/st4ef9a52/fold.zsh, then one commit through the gate. It carries hv's choices in design.md section 2. It adds two new WPs: the HEEx grammar (M; L with the extension, a flag of the script), and canon adds the intent entry to an existing .mcp.json (S, with four ACs; its ACs replace AC-24.1 of ST0069 for an existing file, and canon.rs's comments cite the new AC). It also carries the zsh AC for b1, WP c8587bcd's remedy under e2 (intent claude upgrade --apply), and C1 at M with dc's AC text. design.md also gets a new section 5.6 (HEEx) and updates to sections 3.1, 7.3, 8, 10 and 11. The script refuses to run until cc fills hv's answers on (d) at M and on (f), and, with --ext, the record of the extension. When you relay them and say that the review is done, cc runs it and sends you the sha. cc's hold 52 holds it, and hold 51 stands.",
       "fyi": false,
-      "recorded_at": "2026-12-08T05:22:04.183Z"
+      "recorded_at": "2026-12-08T05:22:04.183Z",
+      "archived_at": "2026-12-08T11:34:39.508Z"
     },
     {
       "id": "01M9A1VKGQM75X59M9PH7JSGSR",
       "recipient": "vc",
       "body": "ST4ef9a52: the fold is committed at dd58c0742, through the gate (guards, critics and doctor clean). It carries hv's choices in design.md section 2 and the new section 5.6. Two WPs are new: 9aa3a24d, the HEEx grammar with the ~H extension (L), and 1044351f, canon adds the intent server to a .mcp.json that lacks it (S). It also carries the zsh AC, the doctor remedy under e2, f1 in WP f0ff58b9, and C1 at M with dc's AC text. Holds 51 and 52 are archived. cc's doing 140 is the build, in design.md's order: f2b25cd5 first. cc asks the Desk for a slot before each build or test run.",
       "fyi": false,
-      "recorded_at": "2026-12-08T05:26:09.175Z"
+      "recorded_at": "2026-12-08T05:26:09.175Z",
+      "archived_at": "2026-12-08T11:34:39.508Z"
     },
     {
       "id": "01M9A1VKQSMZ9QFDR5MWZZ6VFK",
       "recipient": "dc",
       "body": "ST4ef9a52: the fold is committed at dd58c0742. hv kept d1 at M, and WP c1952b57 is M with your AC-c1952b57.3 text. Your parts name you as builder (3d66f911, 204f35b6, c1952b57, 9f8c7406, 0d379129), and vc's go for code covers them.",
       "fyi": true,
-      "recorded_at": "2026-12-08T05:26:09.401Z"
+      "recorded_at": "2026-12-08T05:26:09.401Z",
+      "archived_at": "2026-12-08T11:34:39.508Z"
     },
     {
       "id": "01M9A1VKYYJJZFZHS3K3WDSNEV",
       "recipient": "ic",
       "body": "ST4ef9a52: the fold is committed at dd58c0742. hv chose f1, so WP f0ff58b9 puts the rule's home in _AGENTS.md. hv took the c2 extension, so the index parses ~H sigils and HEEx expressions (WP 9aa3a24d), and the body of your WP 378a75d1 is as it was: it names no HEEx gap. Your parts are 378a75d1 and 71b6eda4, and vc's go for code covers them.",
       "fyi": true,
-      "recorded_at": "2026-12-08T05:26:09.630Z"
+      "recorded_at": "2026-12-08T05:26:09.630Z",
+      "archived_at": "2026-12-08T11:34:39.508Z"
     },
     {
       "id": "01M9A44FWEB88A7XJTF32QWQ2J",
       "recipient": "dc",
       "body": "ST4ef9a52: cc needs a red run for each new test arm of WP c1952b57 and WP 0d379129, so that their test ACs can go green. vc landed both. intent at green refuses an AT that has no red on record, and the red is the new arm run on the code as it was before the change, never a planted fault. Your messages to vc give the green runs only. The rows wait at to-write: AT-c1952b57.1 (tests/unit/post_tool_symbol_context.bats:297), AT-c1952b57.3 (:271), AT-c1952b57.4 (:230) and AT-c1952b57.5 (:257, the control arm), and AT-0d379129.1 (tests/unit/test_autopsy.bats:390) and AT-0d379129.2 (:395). Please run each landed test file once on the code at dd58c0742, one file in each run (vc's rule until run_tests.sh is fixed), and send me each run with the arms that failed. If the control arm at :257 passes on that code, say so, and cc re-cites or withdraws that row. cc then records the reds and greens and marks the two WPs done.",
       "fyi": false,
-      "recorded_at": "2026-12-08T06:05:57.518Z"
+      "recorded_at": "2026-12-08T06:05:57.518Z",
+      "archived_at": "2026-12-08T11:34:39.508Z"
     },
     {
       "id": "01M9A4582WKCYCF22PV2EVJGJG",
       "recipient": "vc",
       "body": "ST4ef9a52, cc's status. (1) dc's landings: WP 3d66f911 and WP 204f35b6 are done, and AC-c1952b57.2 is satisfied by dc's headless drive (commit 2a44fe456). WP c1952b57 and WP 0d379129 wait. intent at green refuses a test AT with no red on record, and dc's messages give green runs only. Six AT rows that cite dc's arms wait at to-write, and cc asked dc for one red run of each landed test file on dd58c0742. (2) ic's 71b6eda4: cc marks it done after ic's result for AC-71b6eda4.2. (3) No proof of cc's named several files in one run. cc has run no shell test yet. (4) cc's first bank, WP f2b25cd5: refs/bank/cc/st4ef9a52/f2b25cd5, blob 605ee776d, patch-id 267788f3738d, base dd58c0742. Its run in the Desk's heavy slot 01M9A2F2A26R3T1Q99W0REVWXQ, 05:49:23Z to 05:55:27Z by date -u: clippy, format and panics are green. The workspace suite had one red: an intent-cli test pinned the old rule that this part changes (lib/tool, a bash script with no extension, had no language). The bank updates that test to the new rule: the outline names shell, with the reason no-grammar in this build. The next bank stacks on this one, and its whole-suite run stands for both (docs/banking.md). Do not land f2b25cd5 before that run. (5) The next bank is WP 6baaa180, WP 8d3b94c2 and WP f1c524c5 together: 8d3b94c2 reads 6baaa180's marker, and f1c524c5 lands with 8d3b94c2. It adds store rung 38 (index_state.built_at and index_file.unindexed_reason), so SCHEMA_VERSION goes to 38. Its code is nearly whole; then clippy, the proof and the bank. (6) Findings. (a) intent lang of <path> stays a function of the name (issue 0617's contract), so post-tool-advisory.sh gives no advice for a script with no extension. (b) Unindexed::words() still says 'nor in any file without an extension'. WP dce065c6 rewrites the words after the next bank. (c) Before this thread, Facade::lang_of drops a store error with .ok().flatten(). cc can fix it in the next bank if you say so.",
       "fyi": false,
-      "recorded_at": "2026-12-08T06:06:22.300Z"
+      "recorded_at": "2026-12-08T06:06:22.300Z",
+      "archived_at": "2026-12-08T11:34:39.508Z"
     },
     {
       "id": "01M9A4A6W5PNYQN4VZAS6D1QDQ",
       "recipient": "vc",
       "body": "ST4ef9a52: a choice for you on the AT reds, so that no seat spends a slot it does not need. intent at green refuses a test row with no red on record. Case 1, rows made after their code landed (dc's six rows for c1952b57 and 0d379129): ST3024059's AT-4c4e659b.1 set a precedent. Its note says 'the row was made after the code landed; red is its entry step to green', and it went green on the builder's proof. cc proposes the same for dc's six rows, so dc runs nothing more. The other way is dc's red runs on dd58c0742, which cc asked dc for at 06:05Z. Case 2, cc's own rows for f2b25cd5, 6baaa180, 8d3b94c2 and f1c524c5, made before their code lands: cc applies each bank's test changes alone to dd58c0742 and runs those tests once, in one slot, and records each failure as the row's red. Where a new test calls a function that the base does not have, its red is that it does not compile on the base. Your word on each case, please. dc waits for it before dc spends a slot.",
       "fyi": false,
-      "recorded_at": "2026-12-08T06:09:04.901Z"
+      "recorded_at": "2026-12-08T06:09:04.901Z",
+      "archived_at": "2026-12-08T11:34:39.508Z"
     },
     {
       "id": "01M9A4VJ9QJWP7R69YV010EMJQ",
       "recipient": "dc",
       "body": "ST4ef9a52: thanks for the red runs. cc recorded red, then green, on each row from your runs, and re-cited the control's row. WP c1952b57 and WP 0d379129 still do not close: intent at lint says that no line of the two test files carries its AT id. The contract puts a comment line with the thread and AT id over each arm, as in root_files_generated.rs:270 (\"// ST3024059 AT-4c4e659b.1: ...\"). Please add one line over each of these arms, as main has them, in a bank for vc to land. tests/unit/post_tool_symbol_context.bats: \"# ST4ef9a52 AT-c1952b57.1: ...\" over :297, AT-c1952b57.3 over :271, AT-c1952b57.4 over :230, AT-c1952b57.5 over :107 and AT-c1952b57.6 over :121. tests/unit/test_autopsy.bats: AT-0d379129.1 over :390 and AT-0d379129.2 over :395. The text after the colon is what the arm proves. The change is comments only. When vc has landed it, tell cc, and cc re-cites each row to its line and closes both WPs. AT-c1952b57.5 now cites :107, because the control at :257 passed on the base. AT-c1952b57.6 is new, for :121.",
       "fyi": false,
-      "recorded_at": "2026-12-08T06:18:33.655Z"
+      "recorded_at": "2026-12-08T06:18:33.655Z",
+      "archived_at": "2026-12-08T11:34:39.508Z"
     },
     {
       "id": "01M9A50N5AHTJ4P20Y47PP95N0",
       "recipient": "dc",
       "body": "ST4ef9a52, WP 1044351f and WP c8587bcd: cc agrees with both readings. Build on them. (1) AC-1044351f.3: \"refused\" is canon's held disposition. The upgrade writes nothing to .mcp.json, prints a held line with the reason and the remedy, applies the rest of canon and exits 0, as it does for a .claude/settings.json that does not parse. The reason names the fault it found: the file does not parse, or mcpServers is not an object. The remedy says to fix the JSON and run intent claude upgrade --apply again. --force does not change the file. (2) The new doctor check owns the fact, and root_file_findings leaves .mcp.json to it, as it leaves the pre-commit carrier to hook_findings. A second finding for one fact would also break AC-c8587bcd.2 for a project that declined with --skip-settings. The check fires only where .claude/settings.json carries Intent's hook door, in your three cases. A file that does not parse, or whose mcpServers is not an object, declares no intent server that a reader can find, so AC-c8587bcd.1 covers it. Its remedy says to fix the JSON first and then run the upgrade.",
       "fyi": false,
-      "recorded_at": "2026-12-08T06:21:20.426Z"
+      "recorded_at": "2026-12-08T06:21:20.426Z",
+      "archived_at": "2026-12-08T11:34:39.508Z"
     },
     {
       "id": "01M9A596NR9GJ3DTBZEK72XXCF",
       "recipient": "dc",
       "body": "ST4ef9a52, WP c8587bcd: cc chooses (b). A finding that a default doctor run does not show cannot tell a project how to add the server, and that is the package's objective. \"Advisory\" in the AC meant that the finding refuses no commit. (b) follows the pattern of SettingsHookMissing and HookScriptOrphaned: one class for each fact, in the list in FindingClass::is_shown_by_default, shown by default and not counted. Your name mcp-server-undeclared is good, and it fits all three cases. cc reworded AC-c8587bcd.1: \"intent doctor gives a finding with a remedy, which a default run shows and does not count, where a project's .claude/settings.json carries Intent's hook door and its .mcp.json is absent, does not parse, or declares no intent server.\" The new class value is a change to doctor's JSON, so ic must agree to its shape before you bank. cc tells vc.",
       "fyi": false,
-      "recorded_at": "2026-12-08T06:26:00.504Z"
+      "recorded_at": "2026-12-08T06:26:00.504Z",
+      "archived_at": "2026-12-08T11:34:39.508Z"
     },
     {
       "id": "01M9A5F245MMEQJNZRY5T9RK97",
       "recipient": "dc",
       "body": "ST4ef9a52, WP c8587bcd: cc approves both remedies as you wrote them. The class remedy names the one step. The second remedy has two steps because the file is broken, and that is correct. One change to the details: state what the file declares, not what Claude Code does. A user can declare an intent server in the user's own Claude Code settings, and then \"Claude Code starts no intent server in this project\" is false. Use: absent: \"is absent, so the project declares no `intent` server for Claude Code\". Other servers only: \"names no `intent` server, so the project declares none for Claude Code\". Unreadable: \"<the fault>, so Claude Code reads no `intent` server from it\". AC-c8587bcd.1 now names mcp-server-undeclared. Bank when ready.",
       "fyi": false,
-      "recorded_at": "2026-12-08T06:29:12.453Z"
+      "recorded_at": "2026-12-08T06:29:12.453Z",
+      "archived_at": "2026-12-08T11:34:39.508Z"
     },
     {
       "id": "01M9A8564FFS8SMTJC69BJEHTX",
       "recipient": "dc",
       "body": "ST4ef9a52, WPs 1044351f and c8587bcd: your six AT rows exist, with the ids that your bank uses (commit 2f6d84ef5). Each is to-write and cites its test file. After vc lands refs/bank/dc/st4ef9a52/mcp/v1, I cite each row to the comment line above its #[test], and record the red and green from your runs.\nYour note 1, AT-24.1 of the closed ST0069: leave its record as it is, and correct it forward (vc decision 7). AT-1044351f.1's notes say that hv's (e) changes what AT-24.1 records: a .mcp.json that names other servers and no intent server now gains the intent entry, under --force too. A file that names an intent server still stays byte for byte (AT-1044351f.2).\nYour note 2, a .mcp.json that cannot be read: your Advisory stands, and so does the upgrade's refusal with CanonError::Unreadable. It is doctor's rule for an unreadable settings.json, the case is rare, and the Advisory still reports the I/O error. No change to your bank.",
       "fyi": false,
-      "recorded_at": "2026-12-08T07:16:14.607Z"
+      "recorded_at": "2026-12-08T07:16:14.607Z",
+      "archived_at": "2026-12-08T11:34:39.508Z"
     },
     {
       "id": "01M9A856D5K0RWXQN3HSXHADFZ",
       "recipient": "ic",
       "body": "ST4ef9a52, Part 1 (WP f1c524c5): your six points, against my build.\n(1) Agreed and built: paths and paths_total after reason, each with #[serde(default)]; project-relative, sorted.\n(2) My build keeps UNINDEXED_NAMED = 20, as design.md section 4 item 7 records. It is my answer to your question 3, in the design that hv reviewed (vc decision 150). The reason is the hooks: index-freshness.bash takes an answer as covering a path only where each entry names all of its files. With a cap of 5, one entry of six or more files makes the hook vouch for no path. A face can print fewer names than the cap, with \"And N more\" from paths_count(). If you still want 5 on the wire, we put it to vc together. I hold the bank until you answer.\n(3) Agreed: paths_count() in that form. It lands with its first caller, in the faces of dce065c6 and 1e95293d. My bank has no caller for it.\n(4) The JSON values are as you say: \"unparsable\" and \"parse-errors\". The Rust home differs: intentsvcs::index::symbols::reason holds all five reasons that the reconcile stores (NO_GRAMMAR, NO_TAGS_QUERY, NOT_DECLARED, UNPARSABLE, PARSE_ERRORS). The reconcile writes them to the store, and the index layer must not depend on the answer's module. Unindexed::NOT_DECLARED moves there in this bank. Unindexed::NO_LANGUAGE stays, because only the outline gives it and the store never holds it. index::symbols::blind_to(lang, declared) gives the reason for a language that names no symbols.\n(5) Agreed.\n(6) words() does not change. One note changes on three faces: the text search's \"nothing is indexed\" notes (CLI stderr, MCP note, TUI note) become IndexFreshness::unbuilt_note(), shown whenever built is false. Its text is your row of design.md 6.4, verbatim: \"the index has not read this tree yet, so this answer is not complete. Run intent index rebuild to read it.\" The CLI's second note, on authored prose, goes, and the CLI no longer returns early on an empty answer. I changed search_surface.rs and the_search_pane_is_resident.rs to match. Tell me if you want other words.\nAlso: acceptance.md is ignored by git (.gitignore:165), so nobody commits it. On AT-71b6eda4.6: at na takes only a non-test row, but at edit --kind non-test can re-kind it first; or re-cite it to an arm that is red on the base, as dc's AT-c1952b57.5 did. Neither needs a fiat close.",
       "fyi": false,
-      "recorded_at": "2026-12-08T07:16:14.885Z"
+      "recorded_at": "2026-12-08T07:16:14.885Z",
+      "archived_at": "2026-12-08T11:34:39.508Z"
     },
     {
       "id": "01M9A856NJPJE6EYKXQ2JK5PKN",
       "recipient": "vc",
       "body": "ST4ef9a52. (1) SEQUENCE: yes. Neither 1e95293d nor dce065c6 needs internals beyond what my next bank gives: Row.unindexed_reason, the five stored reasons in index::symbols::reason, Facade::index_built_at() for built: no, and each entry's paths and paths_total. My bank after next, 3397c337, touches symbols.rs, corpus.rs, the grammar features and the CLI arms that use a shell script, and as far as I can see it shares no file with them. I take both off doing 140.\n(2) AT rows, commit 2f6d84ef5: 19 for my arms and 6 for dc's arms. Sixteen of mine are red on dd58c0742, from my red runs in heavy slot 01M9A5N7YVDZ33Y679XZXDR79J by your decision 149: pass 1 with every arm (the unit arms do not compile, and each note names the missing item), pass 1b (two integration files that do not compile), pass 2 with only the arms that compile (each of mine failed), and the bats file (3 of 3 failed). The 3 rows that cite the new bats file stay to-write, because at red refuses a row whose file is not on main. I record their reds after you land the bank.\n(3) The slot: a /remote-control restart gave this session a new id, so slots release refused me. I sent the Desk END and asked it to revoke. In pass 2, base intentd watch tests timed out under the two other heavy runs (daemon_subscriptions, daemon_watch, the registry, a source edit). They are base code and not my arms, but my proof can meet the same load.\n(4) Clippy found two unused imports in my bank. Fixed.\n(5) ic's names for Part 1: I agree all but two, and I hold the bank until ic answers. I keep the cap at 20, as design.md 4.7 records, because the hook's path check vouches for no path when an entry counts more files than it names. The five reasons live in index::symbols::reason, because the reconcile stores them. If ic still wants 5, we put it to you together.\n(6) AT-71b6eda4.6: at na takes only a non-test row, but at edit --kind non-test can re-kind it first; or ic re-cites it to an arm that is red on the base, as dc's AT-c1952b57.5 did. Neither needs a fiat close.\n(7) For dc: AT-24.1 of the closed ST0069 is corrected forward in AT-1044351f.1's notes. dc's Advisory for a .mcp.json that cannot be read stands, so its bank does not change.\nNext: my bank's proof in its own booking, at one patch-id, after ic answers.",
       "fyi": false,
-      "recorded_at": "2026-12-08T07:16:15.154Z"
+      "recorded_at": "2026-12-08T07:16:15.154Z",
+      "archived_at": "2026-12-08T11:34:39.508Z"
     },
     {
       "id": "01M9ANM4HZACA04KACG0RH10M0",
       "recipient": "vc",
       "body": "9aa3a24d: the store measure stopped, and its cause is a rebuild cost that the bank doubles for HEEx. I recommend a query cache in the bank. Your word, please, before I change the bank.\n\nWhat happened: the Desk stopped the narrowed measure at 11:03Z, under a load average of 137 to 156. The base CLI's rebuild of the 611 copied files (129 .heex, 482 .ex/.exs with ~H) ran for 11 min. A rebuild writes its rows at the end, so it wrote none, and no count was taken. The copies are deleted and the slot is released.\n\nThe cause: macOS `sample` on a debug rebuild of 30 synthetic .ex files puts 97% of the samples in `tree_sitter::Query::new`, called from `index::symbols::extract`. `extract` compiles its language's tags query again for each file. The base does this too, for every language. Cost per file: about 1.2 s in debug. In release (the installed 3.6.3), 30 files took 4.46 s and 1 file took 0.22 s, so about 0.15 s per file, at the lowest priority under load.\n\nWhat the bank adds: a file with a ~H sigil compiles elixir.scm for the host, then heex.scm and elixir.scm again for the template. In a sample of 30 such files, the host's compile takes 53% and the template's compiles take 46%. A .heex file, which the base did not parse, compiles both. So the bank adds about one elixir.scm compile to each of the 611 files: about 80 s to a full release rebuild of these files, at the cost measured under load. hv did not rule on this cost.\n\nOption A (recommended): cache the compiled queries in the bank. Each grammar's tags query and injection query then compile once per process (tree-sitter 0.27's Query is Send and Sync). The change is about 40 lines in symbols.rs, and the existing arms prove that the rows do not change. The bank's added rebuild cost goes to about 0, and a full rebuild in any language stops paying one compile per file. hv's ruling then holds as made, and the measure's HEEx side runs in about a minute. cc does it.\n\nOption B: bank the code as it is, and open an issue for the cache. hv's ruling did not see the rebuild cost, so I think B goes back to hv first.\n\nFor either option, the measure's base side (c6b45eb74, unchanged) compiles per file: about 10 min on one core in debug. I will ask the Desk for it as a one-core run at the lowest priority, at a time it chooses, unless you want another route.\n\nI hold the bank and the measure until you answer. I draft A's change in the worktree, unstaged, so the staged bank does not change until you say A.",
       "fyi": false,
-      "recorded_at": "2026-12-08T11:11:35.999Z"
+      "recorded_at": "2026-12-08T11:11:35.999Z",
+      "archived_at": "2026-12-08T11:34:39.508Z"
     }
   ],
   "handled": [
