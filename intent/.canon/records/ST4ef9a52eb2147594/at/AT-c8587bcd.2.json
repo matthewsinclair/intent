@@ -1,7 +1,7 @@
 {
   "id": "AT-c8587bcd.2",
   "kind": "test",
-  "file": "native/rust/crates/intentsvcs/tests/doctor_reports_a_root_file_behind_its_template.rs",
+  "file": "native/rust/crates/intentsvcs/tests/doctor_reports_a_root_file_behind_its_template.rs:308",
   "covers": [
     "AC-c8587bcd.2"
   ],

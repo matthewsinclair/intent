@@ -1,7 +1,7 @@
 {
   "id": "AT-1044351f.1",
   "kind": "test",
-  "file": "native/rust/crates/intentsvcs/tests/canon_seeds_the_mcp_declaration_once.rs",
+  "file": "native/rust/crates/intentsvcs/tests/canon_seeds_the_mcp_declaration_once.rs:109",
   "covers": [
     "AC-1044351f.1"
   ],
