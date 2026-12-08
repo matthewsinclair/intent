@@ -1530,6 +1530,14 @@
       "text": "(hv, 2026-12-08, first-hand in vc's question dialog in vc's window, in three rounds, answered by 05:23Z on vc's date -u; the options' wording vc's, from cc's design.md section 2; the choices hv's) ST4ef9a52's DESIGN IS REVIEWED, AND THE SEATS BUILD IT. (a)+(b) 'Own query, bash parses all': Intent writes queries/shell.scm, which reverses ST0069's AC-20.2 for shell, and the bash grammar also parses zsh and bats. A file with a parse error is named as not fully read. cc puts (b) to hv again if its first measure shows many hidden zsh definitions. (c) 'HEEx plus ~H sigils', L: the index parses .heex files and each ~H sigil in an .ex file with the HEEx grammar, and each HEEx expression with the Elixir grammar. hv first chose 'Add the HEEx grammar now' (M). vc put it again when cc measured that about 7 in 10 component calls in Laksa and Conflab sit in ~H sigils (914 of 1286). (d) 'Yes, wire it at M': the settings template wires the capped PostToolUse index hook in every Intent project. hv first chose it at S, and vc put it again when cc and dc sized the cap at M. (e) 'Yes, canon adds it': canon adds the intent server to an existing .mcp.json, which changes AC-24.1. (f) 'AGENTS.md': the rule's home is a Finding code section in AGENTS.md, and CLAUDE.md points to it. Go: 'Go for code', with about 6 KB more context in each session for the search tool that loads at session start. cc folds the choices into design.md in one commit, then cc, dc and ic build in the design's order. Everything rides the next cut (directive 1). hv tries the CLI and TUI notes on the local build before the release run (directive 3).",
       "state": "live",
       "recorded_at": "2026-12-08T05:23:36.465Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 151,
+      "text": "(hv, 2026-12-08, first-hand in prose in vc's window, read by 06:42Z on vc's date -u; hv's words in quotes, the rest vc's) INTENT'S GITHUB ORG IS builtwith-intent, IN THE SAME builtwith- FORM AS hv's OTHER ORGS. hv: \"I need them all to work now ... I'll go with that for now.\" The name builtwithintent is a personal account with no public repositories, created 2025-03-17 (vc read it with gh api). This changes the premise of hv decision 140: the org for STb92d4cd's move exists, as builtwith-intent. Intent's repo stays at github.com/matthewsinclair/intent, and STb92d4cd stays parked until hv says when.",
+      "state": "live",
+      "recorded_at": "2026-12-08T06:42:08.847Z"
     }
   ],
   "sent": [],

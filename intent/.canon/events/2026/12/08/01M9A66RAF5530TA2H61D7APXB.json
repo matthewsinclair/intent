@@ -1,0 +1,15 @@
+{
+  "id": "01M9A66RAF5530TA2H61D7APXB",
+  "ts": "2026-12-08T06:42:08.847Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-08, first-hand in prose in vc's window, read by 06:42Z on vc's date -u; hv's words in quotes, the rest vc's) INTENT'S GITHUB ORG IS builtwith-intent, IN THE SAME builtwith- FORM AS hv's OTHER ORGS. hv: \"I need them all to work now ... I'll go with that for now.\" The name builtwithintent is a personal account with no public repositories, created 2025-03-17 (vc read it with gh api). This changes the premise of hv decision 140: the org for STb92d4cd's move exists, as builtwith-intent. Intent's repo stays at github.com/matthewsinclair/intent, and STb92d4cd stays parked until hv says when."
+  }
+}
