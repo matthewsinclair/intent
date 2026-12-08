@@ -1,0 +1,16 @@
+{
+  "id": "01M9B65NM762KHKK5JBSQ4X4N6",
+  "ts": "2026-12-08T16:00:47.751Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 82,
+    "text": "(n), the name filter in unindexed_for, after the I00da1a4 fix (hv decision 162: b1 with (n) in this cut). A def or context question counts a file with parse errors only when its text holds the asked name's last segment. Build it for parse-errors files only until hv answers vc's todo 118 on its reach. ic reads the shape of (n) before the bank. Issue Id8c1962 went to dc on vc's word, stamped 15:58Z by vc: cc reads the meaning of dc's rule and test names when dc sends them, and runs nothing."
+  }
+}

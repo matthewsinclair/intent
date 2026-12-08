@@ -3,7 +3,7 @@ node: cc
 name: Control Claude
 role: control
 session_id: 191dbabd-be3a-4b97-a7ca-e8a7864c619d
-heartbeat_at: 2026-12-08 15:08Z
+heartbeat_at: 2026-12-08 15:58Z
 status: active
 focus: "2026-12-08 13:55Z by date -u: folded on fold order 49. ST4ef9a52: cc sent vc the measured answers for AC-00.1 and case 1. Held until the bounce: the close of I5296638 and the AC-00.2 and AC-00.1 satisfies."
 claims: [ST4ef9a52eb2147594]
@@ -13,12 +13,12 @@ claims: [ST4ef9a52eb2147594]
 
 ## DOING
 
-- I00da1a4 fix (vc's go at 15:29Z, M): Facade::index_refresh writes a change in pieces of a fixed number of files, and each piece's index rows, sections and symbols go in one write transaction. The daemon's pieces take the same cap. Proof: a red and green store arm, and one light-slot measure on a scratch copy of Laksa. Bank it and do not land it. The handover gives the piece size and the longest piece's time against wb's 5 s wait. (edited)
+- I00da1a4 fix (vc's go, M; vc's own correction says its stamp on that go, 15:29Z, was not a clock read): Facade::index_refresh writes a change in pieces of a fixed number of files, and each piece's index rows, sections and symbols go in one write transaction. The daemon's pieces take the same cap. Proof: a red and green store arm, and one light-slot measure on a scratch copy of Laksa. Bank it and do not land it. The handover gives the piece size and the longest piece's time against wb's 5 s wait. (edited)
 
 ## TODO
 
-- Read the meaning of ic's bank of I362327f and I4a3fa16 before ic banks it (vc's order of 15:39Z). The design is cc's proposal of 15:38Z: an ask records the asker's seat, and start and release accept a successor of the same seat while the holder is not live. Requests asked before the fix keep today's rule. (edited)
-- (n) and Id8c1962 in one bank, after the I00da1a4 fix (hv decision 162: b1 with (n) in this cut). One match rule in search.rs for the name and for in: whole, container and name joined, or an end after . or ::. It covers the nested-module gap and the context question. (n) counts a file with parse errors only when its text holds the asked name's last segment. ic reads (n)'s shape before the bank. (edited)
+- Read the meaning of ic's bank of I362327f and I4a3fa16 before ic checks it (vc's order; vc's own correction says its stamp on that order, 15:39Z, was not a clock read). The draft is refs/bank/ic/slots/wip-v2. The design is cc's proposal of 15:38Z: an ask records the asker's seat, and start and release accept a successor of the same seat while the holder is not live. Requests asked before the fix keep today's rule. (edited)
+- (n), the name filter in unindexed_for, after the I00da1a4 fix (hv decision 162: b1 with (n) in this cut). A def or context question counts a file with parse errors only when its text holds the asked name's last segment. Build it for parse-errors files only until hv answers vc's todo 118 on its reach. ic reads the shape of (n) before the bank. Issue Id8c1962 went to dc on vc's word, stamped 15:58Z by vc: cc reads the meaning of dc's rule and test names when dc sends them, and runs nothing. (edited)
 
 ## Holds
 

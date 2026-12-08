@@ -1,0 +1,16 @@
+{
+  "id": "01M9B65MJ4P8VFH9WE3HB41DEZ",
+  "ts": "2026-12-08T16:00:46.660Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 142,
+    "text": "I00da1a4 fix (vc's go, M; vc's own correction says its stamp on that go, 15:29Z, was not a clock read): Facade::index_refresh writes a change in pieces of a fixed number of files, and each piece's index rows, sections and symbols go in one write transaction. The daemon's pieces take the same cap. Proof: a red and green store arm, and one light-slot measure on a scratch copy of Laksa. Bank it and do not land it. The handover gives the piece size and the longest piece's time against wb's 5 s wait."
+  }
+}

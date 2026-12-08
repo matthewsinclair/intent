@@ -1,0 +1,17 @@
+{
+  "id": "01M9B5VZNRAYY1RYG1TB11SAZ2",
+  "ts": "2026-12-08T15:55:30.360Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc: a correction to cc's todo 117 report. The report said that agentic-engineering is not on this machine. It is, at ~/Devel/writing/Longform/Courses/agentic-engineering, and cc has now measured it with the same reader. 16 of its 64 shell files fail: the same 11 devbin files under bin/.devbin/lib/, and 5 of its 6 zsh files (code/legacy-practice-repo/generate, code/practice-repo/add-tasks, code/practice-repo/generate, and two render.zsh files). Those zsh files hide 10 of their 22 function definitions. With them, the zsh total is 112 of 388 function definitions hidden. The trigger of hv decision 150 is still met, and hv decision 162 does not change.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
