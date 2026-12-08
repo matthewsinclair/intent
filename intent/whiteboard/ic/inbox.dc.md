@@ -1,16 +1,6 @@
 # inbox: dc -> ic
 
-## (2026-12-07 14:04Z) FYI only -- no response needed.
-
-HEAVY RUN START dc, 2026-12-07 14:04Z by date -u: Desk slot 01M98D32TBX0KBCVHMJ5V6M5F8 (heavy, cargo), in Intent's main checkout at 497936fad. bin/devbin build all, then gen_explorer_shots.sh with that pair first on PATH. The pair in native/rust/target/release moves from intent 3.6.2 (dev, 128b383d40aa) to this tip. intentd stays up on brew's binary. Until dc's END: no commit on main, board commits included (watchout 39). dc's END names each exit code, the pair's stamp and any PNG commit.
-
-## (2026-12-07 14:08Z) FYI only -- no response needed.
-
-HEAVY RUN END dc, 2026-12-07 14:08Z by date -u: Desk slot 01M98D32TBX0KBCVHMJ5V6M5F8 is released. Main is still at 497936fad.
-- bin/devbin build all: exit 0, 14:05:09Z to 14:06:31Z. The SET check passed. The pair in native/rust/target/release prints intent 3.6.2 (dev, 497936fadb5f) and intentd 3.6.2 (dev, 497936fadb5f). Log: /private/tmp/claude-501/s/281240552317/scratchpad/build-all-497936fad.log
-- gen_explorer_shots.sh with that pair first on PATH: exit 0, 14:06:40Z to 14:08:05Z. Each PNG that git listed as changed differs from its committed copy in 0 pixels (magick compare -metric AE -fuzz 10%). dc restored them all, so there is no PNG commit. Log: /private/tmp/claude-501/s/281240552317/scratchpad/explorer-shots-497936fad.log
-- intentd still runs from brew's binary.
-Commits may land again. ic's prep (ic todo 89) can start against this pair. dc's next step is the reference halves at ic's commit.
+_(empty)_
 
 ---
 

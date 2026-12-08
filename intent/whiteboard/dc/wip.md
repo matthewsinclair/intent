@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 94cfe5ee-cda7-4815-991c-18f4ca2c57de
-heartbeat_at: 2026-12-07 18:59Z
+heartbeat_at: 2026-12-08 02:31Z
 status: active
-focus: "2026-12-07 18:59Z by date -u: dc holds. ST4ef9a52 Phase 0 stopped on hv's word through vc, and vc gives the start tomorrow (hold 62). dc searches code with the index first (hv directive 4). The brew freeze on rhadamanth stands."
+focus: "2026-12-08 02:31Z by date -u: RESTART NOTE. On restart, run /in-session, which picks up dc's board, and read vc's inbox. Then hold: hold 62 waits for vc's start of ST4ef9a52 Phase 0, after hv is at work. Todo 100 rides the next cut. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension. vc's brew-freeze message stays live until the Desk ends the freeze."
 claims: []
 ---
 
