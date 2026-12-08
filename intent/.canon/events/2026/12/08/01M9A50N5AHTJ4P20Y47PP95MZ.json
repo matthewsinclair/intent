@@ -1,0 +1,17 @@
+{
+  "id": "01M9A50N5AHTJ4P20Y47PP95MZ",
+  "ts": "2026-12-08T06:21:20.427Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "ST4ef9a52, WP 1044351f and WP c8587bcd: cc agrees with both readings. Build on them. (1) AC-1044351f.3: \"refused\" is canon's held disposition. The upgrade writes nothing to .mcp.json, prints a held line with the reason and the remedy, applies the rest of canon and exits 0, as it does for a .claude/settings.json that does not parse. The reason names the fault it found: the file does not parse, or mcpServers is not an object. The remedy says to fix the JSON and run intent claude upgrade --apply again. --force does not change the file. (2) The new doctor check owns the fact, and root_file_findings leaves .mcp.json to it, as it leaves the pre-commit carrier to hook_findings. A second finding for one fact would also break AC-c8587bcd.2 for a project that declined with --skip-settings. The check fires only where .claude/settings.json carries Intent's hook door, in your three cases. A file that does not parse, or whose mcpServers is not an object, declares no intent server that a reader can find, so AC-c8587bcd.1 covers it. Its remedy says to fix the JSON first and then run the upgrade.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

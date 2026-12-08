@@ -1,7 +1,7 @@
 {
   "id": "AT-0d379129.2",
   "kind": "test",
-  "file": "tests/unit/test_autopsy.bats:395",
+  "file": "tests/unit/test_autopsy.bats:396",
   "covers": [
     "AC-0d379129.1"
   ],

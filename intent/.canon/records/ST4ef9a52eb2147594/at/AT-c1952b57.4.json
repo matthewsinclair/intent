@@ -1,7 +1,7 @@
 {
   "id": "AT-c1952b57.4",
   "kind": "test",
-  "file": "tests/unit/post_tool_symbol_context.bats:230",
+  "file": "tests/unit/post_tool_symbol_context.bats:234",
   "covers": [
     "AC-c1952b57.3"
   ],

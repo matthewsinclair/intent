@@ -3,7 +3,7 @@
   "origin": "01M99ZP7N1NF7YF7MNHHYJT08E",
   "title": "The autopsy finds a grep before the first index search",
   "scope": "S",
-  "status": "wip",
+  "status": "done",
   "objective": "`/in-autopsy` shows, for each part of a session, a source search that went to grep before any search went to the index.",
   "body": "## Deliverables\n\nThe check `grep_before_index` in `Autopsy.Checks.all/0` (`intent/plugins/claude/skills/in-autopsy/scripts/autopsy.exs`), with the source \"hv directive 4 (`intent wb show hv`)\". Its two classes are those of vc's `search-use.jq`, which it replaces.\n\n## Approach\n\ndesign.md, section 7.5 (dc's D1). A compact starts a new part. The check gives at most one finding in each part, and no total. The judge drops a finding whose grep searched text that is not source code, or a shell file while shell has no grammar.\n\n## Dependencies\n\nNone.\n\n## Risks\n\nA grep for text that is not source code gives a finding until the judge drops it.\n\n## Verification\n\nCases in `tests/unit/test_autopsy.bats`, with transcript fixtures.\n\n## Builder\n\ndc.\n",
   "preamble": ""

@@ -2,7 +2,7 @@
 wp_id: WP-c195
 title: The settings template wires the PostToolUse index hook
 scope: M
-status: WIP
+status: Done
 ---
 
 # WP-c195: The settings template wires the PostToolUse index hook
