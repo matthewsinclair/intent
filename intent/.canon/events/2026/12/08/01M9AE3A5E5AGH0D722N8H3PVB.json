@@ -1,0 +1,14 @@
+{
+  "id": "01M9AE3A5E5AGH0D722N8H3PVB",
+  "ts": "2026-12-08T09:00:04.656Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST4ef9a52eb2147594/AC-3397c337.5"
+  },
+  "payload": {
+    "evidence": "AT-3397c337.5, read: main 255ce3f16, the default lines at intentsvcs/Cargo.toml:73 and intent-cli/Cargo.toml:83, and the arm a_declared_language_that_names_no_symbols_says_why, green in Desk slots 01M9ACG10QFWX7P4261D53V8AR and 01M9ADMC2WG4FRYD6SJ1XXG4H8."
+  }
+}

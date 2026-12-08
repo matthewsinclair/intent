@@ -1,10 +1,10 @@
 {
   "id": "AT-3397c337.2",
   "kind": "test",
-  "file": "native/rust/crates/intentsvcs/src/index/symbols.rs:1242",
+  "file": "native/rust/crates/intentsvcs/src/index/symbols.rs:1262",
   "covers": [
     "AC-3397c337.2"
   ],
-  "status": "red",
-  "note": "The arm and its comment line are in cc's bank refs/bank/cc/st4ef9a52/3397c337 (blob daf76c8fbfa4, patch-id 5fba7724e071), not on main yet. Red on the bank's base ffce9bd1f with only the four new arms, with lang-bash, in Desk slot 01M9ACG10QFWX7P4261D53V8AR at 08:37Z to 08:38Z by date -u: the arm panics at its first read with NoTagsQuery for shell, because the base's shell grammar has no query."
+  "status": "green",
+  "note": "The arm and its comment line are in cc's bank refs/bank/cc/st4ef9a52/3397c337 (blob daf76c8fbfa4, patch-id 5fba7724e071), not on main yet. Red on the bank's base ffce9bd1f with only the four new arms, with lang-bash, in Desk slot 01M9ACG10QFWX7P4261D53V8AR at 08:37Z to 08:38Z by date -u: the arm panics at its first read with NoTagsQuery for shell, because the base's shell grammar has no query. Green on the bank in the same slot, in the whole Rust suite at 08:39Z to 08:43Z by date -u, and again on main 95da578c5 with the bank in Desk slot 01M9ADMC2WG4FRYD6SJ1XXG4H8 at 08:57Z by date -u. The bank landed on main at 255ce3f16, and the row cites the line there."
 }

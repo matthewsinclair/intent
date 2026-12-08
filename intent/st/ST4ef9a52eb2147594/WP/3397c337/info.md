@@ -2,7 +2,7 @@
 wp_id: WP-3397
 title: The shell grammar, with Intent's own shell query
 scope: M
-status: WIP
+status: Done
 ---
 
 # WP-3397: The shell grammar, with Intent's own shell query

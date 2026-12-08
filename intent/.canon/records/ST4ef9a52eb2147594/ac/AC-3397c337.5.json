@@ -3,6 +3,7 @@
   "text": "lang-bash is a default feature, and intent index status reports shell as ready.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "AT-3397c337.5, read: main 255ce3f16, the default lines at intentsvcs/Cargo.toml:73 and intent-cli/Cargo.toml:83, and the arm a_declared_language_that_names_no_symbols_says_why, green in Desk slots 01M9ACG10QFWX7P4261D53V8AR and 01M9ADMC2WG4FRYD6SJ1XXG4H8."
   }
 }

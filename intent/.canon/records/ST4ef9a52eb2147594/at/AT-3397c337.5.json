@@ -6,5 +6,5 @@
     "AC-3397c337.5"
   ],
   "status": "n-a",
-  "note": "The default lines are in cc's bank refs/bank/cc/st4ef9a52/3397c337, not on main yet. In the bank's proof (Desk slot 01M9ACG10QFWX7P4261D53V8AR), the arm a_declared_language_that_names_no_symbols_says_why read shell as ready in a default build, from the store and from a rebuild. cc sets the row n/a with its evidence when the bank lands."
+  "note": "The default lines are in cc's bank refs/bank/cc/st4ef9a52/3397c337, not on main yet. In the bank's proof (Desk slot 01M9ACG10QFWX7P4261D53V8AR), the arm a_declared_language_that_names_no_symbols_says_why read shell as ready in a default build, from the store and from a rebuild. cc sets the row n/a with its evidence when the bank lands. The bank landed on main at 255ce3f16: lang-bash is in the default line of native/rust/crates/intentsvcs/Cargo.toml:73 and native/rust/crates/intent-cli/Cargo.toml:83, and a_declared_language_that_names_no_symbols_says_why (the_index_is_built_from_the_tree_and_read_from_the_store.rs:631) reads shell as ready in a default build. It was green in the bank's proof and on main 95da578c5 with the bank in Desk slot 01M9ADMC2WG4FRYD6SJ1XXG4H8. So the row is n/a."
 }
