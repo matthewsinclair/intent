@@ -146,7 +146,7 @@ Users install from the tap, so while a cut holds it, they stay on the previous r
 
 The links are per user, so the switch moves every estate on the machine at once. It governs login shells only (`docs/install.md`). A session started without the login PATH still runs Homebrew's previous release for its hooks and MCP server, so start each seat again from a login shell after the switch. Intent.app comes from the cask and stays on the previous release until the tap moves.
 
-When the tap moves, on each machine: run `intent use brew`, then `brew update` and `brew upgrade matthewsinclair/intent/intent matthewsinclair/intent/intent-app`, then `intent --version`, which names the brew tree. You can then remove the opt tree.
+When the tap moves, on each machine: run `intent use brew`, then `brew update` and `brew upgrade matthewsinclair/intent/intent`, then `intent --version`, which names the brew tree. On a Mac, also upgrade the app as step 4 does: `intent app stop`, then `brew upgrade --cask matthewsinclair/intent/intent-app`, then `intent app start`. You can then remove the opt tree.
 
 ## The pointer to this page is in CLAUDE.md, not in its template
 
