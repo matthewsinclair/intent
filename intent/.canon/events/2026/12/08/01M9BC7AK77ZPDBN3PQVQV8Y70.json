@@ -1,0 +1,15 @@
+{
+  "id": "01M9BC7AK77ZPDBN3PQVQV8Y70",
+  "ts": "2026-12-08T17:46:33.447Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The next CHANGELOG bank, one bank before the rebuild (vc's message after dc's END at 17:36Z). It carries the Fixed entry for issue Iedc5a6c (cc's fix of the per-symbol index reads), drafted from the issue's text in /private/tmp/claude-501/s/811979623985/scratchpad/chlog-Iedc5a6c-draft.md, and any entry that hv's tries or the ruling on WP 9f8c7406 add. This hold releases when vc lands cc's fix for Iedc5a6c and says that no other entry is due before the rebuild. Then, at main's tip: check each entry against its landing, bank with no run (no code changes), and send vc the bank."
+  }
+}
