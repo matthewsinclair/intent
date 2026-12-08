@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 3e42c3cb-016e-4a42-b1b5-66a8c58d51db
-heartbeat_at: 2026-12-08 12:18Z
+heartbeat_at: 2026-12-08 13:11Z
 status: active
-focus: "2026-12-08 12:18Z by date -u: hv approved dc's D1 sample (hv decision 160). Hold 68 (build all) waits for cc's rebank of 9aa3a24d (hv decision 159) to land and vc's ask. Hold 69 (the D1 drives, one light slot) waits for the Desk's switch to the trial pair after hold 68 (hv decision 158) and vc's go. Todos 107 to 109 run once at the final HEAD. Search code with the index first."
+focus: "2026-12-08 13:11Z by date -u: hold 68 is done: bin/devbin build all at main f8cfa924b passed, and the pair, intent 3.6.3 (dev, f8cfa924b35f), is promoted into native/rust/target/release. Hold 69 (the D1 drives, one light slot) waits for the Desk's switch to that pair (hv decision 158) and vc's go. Todos 107 to 109 run once at the final HEAD. Search code with the index first."
 claims: []
 ---
 
@@ -24,7 +24,6 @@ _(none)_
 
 ## Holds
 
-- Pre-cut (1), on vc's word: bin/devbin build all on a Desk heavy slot, with main still, as the first step of hv's trial plan. Released when cc's 9aa3a24d lands on main and vc asks.
 - The D1 drives for 9f8c7406, on hv's approval of dc's sample as written (hv decision 160): eight claude -p drives in a scratch clone at the trial commit, in one light Desk slot, then D1 on their transcripts. The kit is ready: refs/bank/dc/d1/notes.md. Released when the Desk has switched the machine to the trial pair after hold 68 (hv decision 158) and vc gives the go. (edited)
 
 ## Watch-outs

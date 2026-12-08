@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "3e42c3cb-016e-4a42-b1b5-66a8c58d51db",
-    "heartbeat_at": "2026-12-08T12:18:50.409Z",
+    "heartbeat_at": "2026-12-08T13:11:44.832Z",
     "status": "active",
-    "focus": "2026-12-08 12:18Z by date -u: hv approved dc's D1 sample (hv decision 160). Hold 68 (build all) waits for cc's rebank of 9aa3a24d (hv decision 159) to land and vc's ask. Hold 69 (the D1 drives, one light slot) waits for the Desk's switch to the trial pair after hold 68 (hv decision 158) and vc's go. Todos 107 to 109 run once at the final HEAD. Search code with the index first.",
+    "focus": "2026-12-08 13:11Z by date -u: hold 68 is done: bin/devbin build all at main f8cfa924b passed, and the pair, intent 3.6.3 (dev, f8cfa924b35f), is promoted into native/rust/target/release. Hold 69 (the D1 drives, one light slot) waits for the Desk's switch to that pair (hv decision 158) and vc's go. Todos 107 to 109 run once at the final HEAD. Search code with the index first.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -3918,7 +3918,8 @@
       "kind": "hold",
       "seq": 68,
       "text": "Pre-cut (1), on vc's word: bin/devbin build all on a Desk heavy slot, with main still, as the first step of hv's trial plan. Released when cc's 9aa3a24d lands on main and vc asks.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T13:11:44.620Z",
       "recorded_at": "2026-12-08T09:10:50.086Z"
     },
     {
