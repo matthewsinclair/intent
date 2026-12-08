@@ -1373,6 +1373,33 @@ pub fn cap(groups: &mut [TierGroup], limit: Option<usize>) -> (usize, usize) {
   (matched, returned)
 }
 
+/// Two lists, each in its own rank order, taken one item from each in turn,
+/// the first list first. When one list runs out, the rest of the other
+/// follows in its own order.
+///
+/// **THE LEXICAL TIER'S TWO TABLES ARE NOT ON ONE SCALE** (ST4ef9a52 WP
+/// bf168759, issue I5296638 case 6). The prose and canon table and the code
+/// table each give a BM25 rank, and a rank from one does not compare with a
+/// rank from the other. So the tier does not sort across them. It takes their
+/// hits in turn, and a cap of 2 or more carries a code hit when one matches.
+/// Before this, every prose hit came first: `notarytool` matched 23 prose hits
+/// and 5 code hits in Intent, and `--limit 20` returned no code hit.
+pub fn in_turn<T>(first: Vec<T>, second: Vec<T>) -> Vec<T> {
+  let mut taken = Vec::with_capacity(first.len() + second.len());
+  let mut first = first.into_iter();
+  let mut second = second.into_iter();
+  loop {
+    match (first.next(), second.next()) {
+      (None, None) => break,
+      (one, other) => {
+        taken.extend(one);
+        taken.extend(other);
+      }
+    }
+  }
+  taken
+}
+
 /// The filter words a caller gave, before they are checked.
 ///
 /// **THE WORDS ARE CHECKED HERE, ONCE, FOR EVERY FACE** (ST0076 WP-04). The
@@ -2218,5 +2245,31 @@ mod tests {
       assert_eq!(serde_json::from_value::<HitKind>(json).ok(), Some(kind));
     }
     assert_eq!(HitKind::as_str(HitKind::of_id(IdKind::WorkPackage)), "wp");
+  }
+
+  // ST4ef9a52 AT-bf168759.1: two lists, each in its own rank order, are taken one item from
+  // each in turn, the first list first, and the rest of the longer list follows.
+  #[test]
+  fn two_ranked_lists_are_taken_in_turn() {
+    assert_eq!(
+      in_turn(vec!["p1", "p2", "p3"], vec!["c1"]),
+      vec!["p1", "c1", "p2", "p3"],
+      "one from each list in turn, the first list first, then the rest of the longer list"
+    );
+    assert_eq!(
+      in_turn(vec!["p1"], vec!["c1", "c2", "c3"]),
+      vec!["p1", "c1", "c2", "c3"],
+      "when the first list runs out, the rest of the second follows in its own order"
+    );
+    assert_eq!(
+      in_turn(Vec::new(), vec!["c1", "c2"]),
+      vec!["c1", "c2"],
+      "an empty first list leaves the second as it was"
+    );
+    assert_eq!(
+      in_turn(vec!["p1", "p2"], Vec::new()),
+      vec!["p1", "p2"],
+      "an empty second list leaves the first as it was"
+    );
   }
 }

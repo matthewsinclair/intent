@@ -15,6 +15,10 @@
 //!
 //! ST0069 AT-14.8 cites this file: a board's item and an inbox's message come
 //! back in the same envelope as the rest of the corpus.
+//!
+//! ST4ef9a52 AT-bf168759.2 cites this file: the lexical group takes the prose
+//! and canon table and the code table in turn, each in its own rank order, so a
+//! limit of 2 carries a code hit when one matches.
 
 use crate::common::{Fixture, sample_thread};
 use intentsvcs::model::Attachment;
@@ -115,10 +119,77 @@ fn one_tier_is_still_a_group_and_carries_its_own_order() {
   // **RANKED WITHIN THE TIER.** FTS5 ranks best-first and lower is better, so
   // the scores the envelope publishes must be non-decreasing down the group --
   // otherwise the surface is showing an order it did not compute.
+  //
+  // This fixture holds prose and canon only, so the group comes from one table.
+  // Where code also matches, each table keeps its own rank order and the group
+  // takes the two in turn, because their scores are not on one scale
+  // (ST4ef9a52 WP bf168759, the arm below). The scores are then in order within
+  // each table, and not down the whole group.
   let scores: Vec<f64> = answer.groups[0].hits.iter().map(|hit| hit.score).collect();
   assert!(
     scores.windows(2).all(|pair| pair[0] <= pair[1]),
     "hits are not in the order their scores claim: {scores:?}"
+  );
+}
+
+// ST4ef9a52 AT-bf168759.2: where more prose sections than the limit hold a word, and one source
+// file holds it too, a limit of 2 returns the best prose hit and then the code hit.
+#[test]
+fn a_limit_of_two_carries_a_code_hit_beside_the_prose() {
+  let fx = Fixture::new();
+  for name in ["signing", "release", "notes"] {
+    fx.write_file(
+      &format!("docs/{name}.md"),
+      "# Signing\n\nThe build runs notarytool before each release.\n",
+    );
+  }
+  fx.write_file(
+    "src/sign.rs",
+    "// Signing runs notarytool.\nfn submit() {}\n",
+  );
+  let mut f = fx.facade();
+  f.index_rebuild().expect("the index was built");
+  let code = "src/sign.rs";
+  let limit = 2;
+
+  // The control: more prose hits than the limit, so prose first would leave
+  // the code hit out. Without it, this arm proves nothing.
+  let all = f
+    .search_all("notarytool", &SearchQuery::default())
+    .expect("the unrestricted search answered");
+  let prose = all.groups[0]
+    .hits
+    .iter()
+    .filter(|hit| hit.path != code)
+    .count();
+  assert!(
+    prose > limit,
+    "the fixture must hold more prose hits than the limit: {all:?}"
+  );
+  assert!(
+    all.groups[0].hits.iter().any(|hit| hit.path == code),
+    "the source file is in the code table, so the word matches it: {all:?}"
+  );
+
+  let capped = f
+    .search_all(
+      "notarytool",
+      &SearchQuery {
+        limit: Some(limit),
+        ..SearchQuery::default()
+      },
+    )
+    .expect("the capped search answered");
+  let hits = &capped.groups[0].hits;
+  assert_eq!(capped.groups[0].tier, Tier::Lexical);
+  assert_eq!(hits.len(), limit, "the cap was honoured: {hits:?}");
+  assert_ne!(
+    hits[0].path, code,
+    "the prose and canon table comes first: {hits:?}"
+  );
+  assert_eq!(
+    hits[1].path, code,
+    "the code hit is taken in turn, beside the best prose hit: {hits:?}"
   );
 }
 

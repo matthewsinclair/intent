@@ -6924,6 +6924,7 @@ impl Facade {
     } else {
       Vec::new()
     };
+    let mut code_hits = Vec::new();
     for row in source_rows {
       let section = row.section;
       let located = self.locate_body(&section.path, &section.body, row.at);
@@ -6947,9 +6948,15 @@ impl Facade {
         if hit.stale {
           index.mark_stale(hit.path.clone());
         }
-        hits.push(hit);
+        code_hits.push(hit);
       }
     }
+    // **THE TWO TABLES ARE TAKEN IN TURN, NOT SORTED BY SCORE** (ST4ef9a52 WP
+    // bf168759): a rank from the prose table and a rank from the code table
+    // are not on one scale. Each list keeps its own rank order, and the group
+    // takes one hit from each in turn, prose first, so a cap of 2 or more
+    // carries a code hit when one matches. [`crate::search::in_turn`] says why.
+    let hits = crate::search::in_turn(hits, code_hits);
 
     // **THE STRUCTURAL TIER IS A GROUP AND NOT MORE ENTRIES IN THE LEXICAL
     // ONE** (the design's claim, and ic's on the envelope side): a tier is a
