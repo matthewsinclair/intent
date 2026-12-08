@@ -3,6 +3,7 @@
   "text": "A Claude session in an Intent project has mcp__intent__intent_search loaded after start and after each compact, or is told the intent search CLI form where the session has no mcp__intent__ tools.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "Read by vc from the sessions' transcripts on 2026-12-08, by 16:01Z on vc's date -u, on the dev pair intent 3.6.3 (dev, f8cfa924b35f). After a compact: ic's first request after its compact (session 0a3b71a6, 15:32:05.953Z) carried mcp__intent__intent_search with its full schema and no defer flag; vc's session after its compact listed the tool as ready to use before vc's pickup at 15:57:03Z. At start: each of dc's ten D1 drives (claude -p, slots MXY32 and WTBX) asked the index before its first grep of source. The server marks the tool to load, so no ToolSearch step is needed. This text replaces vc's first evidence for this row, whose stamp 16:03Z was not a clock read."
   }
 }
