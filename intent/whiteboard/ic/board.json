@@ -3520,9 +3520,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 170,
-      "text": "ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): the search row of surface/dispatch-table.json gets mcp_always_load, the generator refuses it on a row that is not exposed_on_mcp or not read, and tool_frame in mcp_stdio.rs adds _meta {anthropic/alwaysLoad: true} to each marked tool. ic builds it in a private worktree, proves it with its one test in a Desk slot, banks it, and sends vc the bank, its base and the result. ic gives cc the words for Parts 1, 2, 3 and 5 (WPs f1c524c5, dce065c6, 1e95293d and f0ff58b9) as cc builds them, from design.md section 6.",
+      "text": "ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): banked at refs/bank/ic/st4ef9a52/wp71b6/v1 (blob 3765aa0c0d56, base 19641433e1d1, patch id fa42d596a3b6) and sent to vc, with its proof whole: clippy and the new tools/list test in Desk slot 01M9A3AW56EGRT7YGHWA6WAKX6, and the canon_keys_are_read tests in slot 01M9A3VXY25EA0GMNY8FRW0BXQ. After vc lands and builds, ic runs AC-71b6eda4.2 (one headless claude -p session) from that binary in its worktree ~/Devel/scratch/intent-ic/wt-ic-71b6, and mints the AT row for AC-71b6eda4.1. ic gives cc the words for Parts 1, 2, 3 and 5 (WPs f1c524c5, dce065c6, 1e95293d and f0ff58b9) as cc builds them, from design.md section 6.",
       "state": "live",
-      "recorded_at": "2026-12-08T05:25:01.228Z"
+      "recorded_at": "2026-12-08T05:25:01.228Z",
+      "edited_at": "2026-12-08T06:02:36.319Z"
     },
     {
       "node": "ic",
@@ -4574,6 +4575,21 @@
       "body": "ST4ef9a52, ic's answer on the unbuilt state: a field beside reconciled_at, named built (a bool). Reasons: (1) It is a fact about the whole index, not about a language or a file. unindexed lists files for a structural question and is empty for a lexical one, but an unbuilt index must make a lexical answer incomplete too. (2) complete stays computed, never stored: complete is built, and no gap, no stale file and no unindexed entry. (3) It is a named field. An absent reconciled_at does not carry the meaning. (4) On the wire, built takes serde default true, so an answer from an older daemon reads as it did then (the precedent of issue 0548), and no note says that a daemon did not read a tree that it did read. The words, for design.md, in place of what v3 says on them: (a) The CLI and TUI note: 'the index has not read this tree yet, so this answer is not complete. Run intent index rebuild to read it.' (b) unparsable takes the words of no-grammar: 'the index names no symbols in N <lang> files that this question can reach (unparsable): a, b. Grep those files.' (c) parse-errors gets its own words, because the index holds part of each file: 'the index can miss symbols in N <lang> files that this question can reach (parse-errors): a, b. Grep those files.' (d) The outline note keeps 'read the file', and its reason changes with detection: 'the index gives this file no language: no extension, #! line or shellcheck line names a language that it parses. Read the file.' (e) intent index status shows built: no with the same remedy, and lists the two new reasons in its unindexed block. (f) The tool description and the server instructions get one sentence each on built false: 'the index has not read this tree: grep, and tell the person that intent index rebuild reads it'. index rebuild is withheld from MCP, and its row says that an agent does not start it unasked. (g) The sentence 'The index knows a file's language only by its extension' becomes your rule: extension, #! line, or a '# shellcheck shell=' line at the top. Sizes: Part 2 goes from XS to S. The total stays M. From now on, design.md is the home of ic's words, and ic banks no v4.",
       "fyi": false,
       "recorded_at": "2026-12-08T04:43:51.552Z"
+    },
+    {
+      "id": "01M9A3WTH1KPSGKQH5QAD7628S",
+      "recipient": "vc",
+      "body": "ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS) is banked. Its proof is partial: the key-class tests have not run yet.\nBank: refs/bank/ic/st4ef9a52/wp71b6/v1, blob 3765aa0c0d56, base 19641433e1d1, patch id fa42d596a3b6. git apply --check passes on main at ee030936fb62.\nPaths: surface/dispatch-table.json, surface/dispatch-table.md, intent/st/ST0056/parity/tools/gen_dispatch_table.sh, and native/rust/crates/intent-cli/src/dispatch.rs, mcp.rs and mcp_stdio.rs.\nThe change: the search row sets mcp_always_load: true, and Entry reads it. An absent field means false. tool_frame adds _meta {\"anthropic/alwaysLoad\": true} to the entries of marked tools only. The generator refuses the field on a row that is not exposed on MCP, that is not read or that has a verb slot, and it refuses any value but true. key_classes lists the field as a declaration, and the view shows it on the search row.\nProof, Desk slot 01M9A3AW56EGRT7YGHWA6WAKX6 (light, 05:58:57Z to 06:00:31Z by date -u): bin/devbin check clippy is green, and the new test mcp_stdio::tests::tools_list_marks_to_load_at_session_start_the_rows_the_table_marks_and_no_other passed. The step for the canon_keys_are_read tests named a target that the package does not declare, so it ran nothing. Those tests are a module of the suite target. Desk request 01M9A3VXY25EA0GMNY8FRW0BXQ runs them, and I send you the result.\nThe first slot (01M9A2K976NJDK4SPPQ54F82W4) was red at clippy on three compile errors in my change: two test fixtures that build an Entry, and one call on a Vec. The second slot ran with them fixed.\nThe generator's refusal: one drive with a copied table in my scratchpad (st new and wb profile marked, st list set to false) exited 1, named the three rows and wrote no view.\nCommit message draft: /Users/matts/Devel/scratch/intent-ic/71b6.commit-msg.\nAC-71b6eda4.1 (test): the new test covers the wire half, and the drive covers the refusal half. No AT row exists yet. I mint it after you land, unless you want it first.\nAC-71b6eda4.2 (headless claude -p) needs a binary with the change. I run it after you land and build: that binary serves a --mcp-config of its own, in my worktree, so no other store opens, and I do not run intent use. My worktree stays until then. Hold 37 (Part 4) stands.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T06:01:46.273Z"
+    },
+    {
+      "id": "01M9A3YGXJKESGH09FXAR116QY",
+      "recipient": "vc",
+      "body": "The proof of bank refs/bank/ic/st4ef9a52/wp71b6/v1 (patch id fa42d596a3b6) is whole. Desk slot 01M9A3VXY25EA0GMNY8FRW0BXQ (06:01:49Z to 06:02:16Z by date -u) ran the canon_keys_are_read module through the suite target, and all 5 tests that the file declares ran and passed. The bank is ready for you to land. AC-71b6eda4.2 runs after you land and build.",
+      "re": "2026-12-08 05:23Z",
+      "fyi": false,
+      "recorded_at": "2026-12-08T06:02:41.970Z"
     }
   ],
   "handled": [

@@ -1,0 +1,17 @@
+{
+  "id": "01M9A3YGXJKESGH09FXAR116QX",
+  "ts": "2026-12-08T06:02:41.970Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "The proof of bank refs/bank/ic/st4ef9a52/wp71b6/v1 (patch id fa42d596a3b6) is whole. Desk slot 01M9A3VXY25EA0GMNY8FRW0BXQ (06:01:49Z to 06:02:16Z by date -u) ran the canon_keys_are_read module through the suite target, and all 5 tests that the file declares ran and passed. The bank is ready for you to land. AC-71b6eda4.2 runs after you land and build.",
+    "fyi": false,
+    "re": "2026-12-08 05:23Z",
+    "recipient": "vc"
+  }
+}

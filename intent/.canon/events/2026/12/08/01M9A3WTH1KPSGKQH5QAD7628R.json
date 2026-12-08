@@ -1,0 +1,17 @@
+{
+  "id": "01M9A3WTH1KPSGKQH5QAD7628R",
+  "ts": "2026-12-08T06:01:46.273Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS) is banked. Its proof is partial: the key-class tests have not run yet.\nBank: refs/bank/ic/st4ef9a52/wp71b6/v1, blob 3765aa0c0d56, base 19641433e1d1, patch id fa42d596a3b6. git apply --check passes on main at ee030936fb62.\nPaths: surface/dispatch-table.json, surface/dispatch-table.md, intent/st/ST0056/parity/tools/gen_dispatch_table.sh, and native/rust/crates/intent-cli/src/dispatch.rs, mcp.rs and mcp_stdio.rs.\nThe change: the search row sets mcp_always_load: true, and Entry reads it. An absent field means false. tool_frame adds _meta {\"anthropic/alwaysLoad\": true} to the entries of marked tools only. The generator refuses the field on a row that is not exposed on MCP, that is not read or that has a verb slot, and it refuses any value but true. key_classes lists the field as a declaration, and the view shows it on the search row.\nProof, Desk slot 01M9A3AW56EGRT7YGHWA6WAKX6 (light, 05:58:57Z to 06:00:31Z by date -u): bin/devbin check clippy is green, and the new test mcp_stdio::tests::tools_list_marks_to_load_at_session_start_the_rows_the_table_marks_and_no_other passed. The step for the canon_keys_are_read tests named a target that the package does not declare, so it ran nothing. Those tests are a module of the suite target. Desk request 01M9A3VXY25EA0GMNY8FRW0BXQ runs them, and I send you the result.\nThe first slot (01M9A2K976NJDK4SPPQ54F82W4) was red at clippy on three compile errors in my change: two test fixtures that build an Entry, and one call on a Vec. The second slot ran with them fixed.\nThe generator's refusal: one drive with a copied table in my scratchpad (st new and wb profile marked, st list set to false) exited 1, named the three rows and wrote no view.\nCommit message draft: /Users/matts/Devel/scratch/intent-ic/71b6.commit-msg.\nAC-71b6eda4.1 (test): the new test covers the wire half, and the drive covers the refusal half. No AT row exists yet. I mint it after you land, unless you want it first.\nAC-71b6eda4.2 (headless claude -p) needs a binary with the change. I run it after you land and build: that binary serves a --mcp-config of its own, in my worktree, so no other store opens, and I do not run intent use. My worktree stays until then. Hold 37 (Part 4) stands.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

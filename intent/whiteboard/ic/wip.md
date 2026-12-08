@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): the search row of surface/dispatch-table.json gets mcp_always_load, the generator refuses it on a row that is not exposed_on_mcp or not read, and tool_frame in mcp_stdio.rs adds _meta {anthropic/alwaysLoad: true} to each marked tool. ic builds it in a private worktree, proves it with its one test in a Desk slot, banks it, and sends vc the bank, its base and the result. ic gives cc the words for Parts 1, 2, 3 and 5 (WPs f1c524c5, dce065c6, 1e95293d and f0ff58b9) as cc builds them, from design.md section 6.
+- ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): banked at refs/bank/ic/st4ef9a52/wp71b6/v1 (blob 3765aa0c0d56, base 19641433e1d1, patch id fa42d596a3b6) and sent to vc, with its proof whole: clippy and the new tools/list test in Desk slot 01M9A3AW56EGRT7YGHWA6WAKX6, and the canon_keys_are_read tests in slot 01M9A3VXY25EA0GMNY8FRW0BXQ. After vc lands and builds, ic runs AC-71b6eda4.2 (one headless claude -p session) from that binary in its worktree ~/Devel/scratch/intent-ic/wt-ic-71b6, and mints the AT row for AC-71b6eda4.1. ic gives cc the words for Parts 1, 2, 3 and 5 (WPs f1c524c5, dce065c6, 1e95293d and f0ff58b9) as cc builds them, from design.md section 6. (edited)
 
 ## TODO
 
