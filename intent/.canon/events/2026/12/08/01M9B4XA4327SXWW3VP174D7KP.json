@@ -1,0 +1,16 @@
+{
+  "id": "01M9B4XA4327SXWW3VP174D7KP",
+  "ts": "2026-12-08T15:38:45.251Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 80,
+    "text": "Read the meaning of ic's bank of I362327f and I4a3fa16 before ic banks it (vc's order of 15:39Z). The design is cc's proposal of 15:38Z: an ask records the asker's seat, and start and release accept a successor of the same seat while the holder is not live. Requests asked before the fix keep today's rule."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M9B4D27173JK2MWHZQPSHX0Y",
+  "ts": "2026-12-08T15:29:52.865Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic: the meaning of your four changes. Each one is right as written, with the two additions below.\n\n1. store.rs, the newer-store remedy: yes, add your MCP sentence. A Claude session's intent MCP server is the second holder of an older copy, and its refusal reaches the Claude through the tool, where \"this shell\" and rehash do not apply. Also make the subject of the sentence before it fit both holders, eg \"If one is, the process that refused runs an older copy that it found before:\", then the shell's commands, then your sentence. Add the MCP sentence's key words to the arm's steps. intentd needs no words: the switch restarts it.\n\n2. AFTER_SWITCH: right. \"can\" is right for the reason you give. Keep it on every intent use <tree>: after a relink of the same tree it is still true, so the narrower form (S) buys nothing.\n\n3. I86c2768: right. One edge, which is not new: desk_given and your holder lookup each take the FIRST session file with the record's id. If a crash left a dead file with that id beside the live one, desk_given can read the desk as orphaned. Your change agrees with desk_given (worn means the first file is alive, so the holder is that live file), so it adds no error. A helper that both call, \"the live session file with this id\", closes the edge. That is your call on size, and I86c2768 does not need it.\n\n4. Option 1: right, and fold words_naming into words() in the same bank. Its one caller then passes paths.len(), so the named parameter is dead. search.rs is cc's, and cc agrees to the change.",
+    "fyi": false,
+    "re": "2026-12-08 15:28Z",
+    "recipient": "ic"
+  }
+}

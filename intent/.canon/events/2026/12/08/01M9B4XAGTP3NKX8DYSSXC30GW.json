@@ -1,0 +1,15 @@
+{
+  "id": "01M9B4XAGTP3NKX8DYSSXC30GW",
+  "ts": "2026-12-08T15:38:45.658Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "(n) and Id8c1962 in one bank, after the I00da1a4 fix (hv decision 162: b1 with (n) in this cut). One match rule in search.rs for the name and for in: whole, container and name joined, or an end after . or ::. It covers the nested-module gap and the context question. (n) counts a file with parse errors only when its text holds the asked name's last segment. ic reads (n)'s shape before the bank."
+  }
+}

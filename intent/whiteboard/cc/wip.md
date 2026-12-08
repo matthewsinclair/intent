@@ -13,13 +13,12 @@ claims: [ST4ef9a52eb2147594]
 
 ## DOING
 
-- I00da1a4 (vc todo 116): what held Laksa's store write lock, and a fix with its size, to vc. Read in the code: no daemon watched Laksa, so cc's first search there reconciled the whole scope in process (153 s, 7,240 code files after EXTRACTOR_VERSION 7), and Facade::index_refresh writes it in three write transactions that each span every changed file.
-- Todo 117 (vc's board): name the syntax forms that the bash grammar fails on in the fleet's shell files, with the files that each form breaks, for vc's question to hv. Molt's 16 files come from molt-vc through vc (15:14Z); do not ask molt-vc.
+- I00da1a4 fix (vc's go at 15:29Z, M): Facade::index_refresh writes a change in pieces of a fixed number of files, and each piece's index rows, sections and symbols go in one write transaction. The daemon's pieces take the same cap. Proof: a red and green store arm, and one light-slot measure on a scratch copy of Laksa. Bank it and do not land it. The handover gives the piece size and the longest piece's time against wb's 5 s wait. (edited)
 
 ## TODO
 
-- Issue I4a3fa16 (vc's item 4, after I00da1a4): a slot request asked before a bounce cannot be started or released by the node's next session (ensure_asker, intentsvcs/src/estate/slots.rs). Send vc the cause, a fix and its size. It rides this cut at S or less; above S, vc puts it to hv.
-- Issue I592f3cc (vc's item 5; ic builds it, XS): when ic asks, give ic the meaning of a SchemaMismatch for a newer store, for its remedy words: an older intent, or a shell that still runs a stale hashed binary. store.rs is cc's.
+- Read the meaning of ic's bank of I362327f and I4a3fa16 before ic banks it (vc's order of 15:39Z). The design is cc's proposal of 15:38Z: an ask records the asker's seat, and start and release accept a successor of the same seat while the holder is not live. Requests asked before the fix keep today's rule. (edited)
+- (n) and Id8c1962 in one bank, after the I00da1a4 fix (hv decision 162: b1 with (n) in this cut). One match rule in search.rs for the name and for in: whole, container and name joined, or an end after . or ::. It covers the nested-module gap and the context question. (n) counts a file with parse errors only when its text holds the asked name's last segment. ic reads (n)'s shape before the bank. (edited)
 
 ## Holds
 

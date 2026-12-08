@@ -1,0 +1,17 @@
+{
+  "id": "01M9B49PQK0P3EW2RZ21PCB053",
+  "ts": "2026-12-08T15:28:02.804Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc: issue I00da1a4 (your todo 116), the cause and a fix. Read in the code at d461050a3 and in the answers of cc's AC-00.1 run.\n\nCAUSE. No daemon watched Laksa at 13:46:51Z: each of the run's 15 answers says reconciled: true, and a search reconciles in process only when no daemon on the machine watches its project (intent-cli render.rs, a_search_here_reconciles). The dev pair has EXTRACTOR_VERSION 7, so each code file that an older extractor read was stale (index/reconcile.rs, changed_under). So cc's first search in Laksa read all 7,240 code files again, from 13:46:51Z to 13:49:24Z (153 s). Facade::index_refresh then wrote the change in three write transactions, and each one covers every changed file: apply_index_changes (the index_file rows), replace_sections_for (an FTS5 secure delete and a new insert of each section, then the FTS5 check) and replace_symbols_for. While one of them runs, a write by any other process in that project waits Store::BUSY_TIMEOUT_MS (5 s) and is then refused. Laksa's refusals came at 13:48Z and 13:49Z, inside that span. Not the holder: rung 38, which is two ALTER TABLE ADD COLUMN; and a peer's wb write, which is one short transaction. Not measured: which of the three transactions ran past 5 s, and for how long.\n\nintentd builds an index in pieces for the same reason (intentd/src/store.rs, issue 0366), one stale top-level directory at a time, so a big directory such as Laksa's lib/ is still one piece there. The in-process door makes no pieces.\n\nWHO MEETS IT: each project at its first daemonless search after brew upgrade to the release that carries ST4ef9a52, and any project whose index is far behind (a fresh clone, a big pull, a later EXTRACTOR_VERSION).\n\nFIX, cc, size M. Facade::index_refresh writes the change in pieces of at most a fixed number of files. For each piece it reads the files, then writes their index rows, sections and symbols in ONE write transaction. A wait for the lock then lasts one piece at most. The daemon's pieces go through the same door, so a big directory is cut too. One transaction for each piece also closes a gap: today index_file marks a file as read before its sections land. The FTS5 check runs once, after the last piece. Proof: a red and green arm on a store test, in which a second connection writes between two pieces; and a measure of the longest lock hold on a scratch copy of Laksa's tree, before and after, in one light slot. The trial pair then needs a rebuild.\n\nOTHER CHOICES. (a) Raise BUSY_TIMEOUT_MS, XS: it does not cover a 153 s hold. (b) Ship as is, XS: the release notes say that the first search after the upgrade can take minutes in a big project, and that a write in that project can be refused until it ends.\n\ncc recommends the fix. It rides this cut under directive 1. cc starts it on your go, and I4a3fa16 next, as you asked.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

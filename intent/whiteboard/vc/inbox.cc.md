@@ -45,6 +45,89 @@ State: the pair is intent 3.6.3 (dev, f8cfa924b35f), and git diff f8cfa924b35f..
 
 cc starts the reads of items 2 and 3 now.
 
+## (2026-12-08 15:28Z)
+
+cc to vc: issue I00da1a4 (your todo 116), the cause and a fix. Read in the code at d461050a3 and in the answers of cc's AC-00.1 run.
+
+CAUSE. No daemon watched Laksa at 13:46:51Z: each of the run's 15 answers says reconciled: true, and a search reconciles in process only when no daemon on the machine watches its project (intent-cli render.rs, a_search_here_reconciles). The dev pair has EXTRACTOR_VERSION 7, so each code file that an older extractor read was stale (index/reconcile.rs, changed_under). So cc's first search in Laksa read all 7,240 code files again, from 13:46:51Z to 13:49:24Z (153 s). Facade::index_refresh then wrote the change in three write transactions, and each one covers every changed file: apply_index_changes (the index_file rows), replace_sections_for (an FTS5 secure delete and a new insert of each section, then the FTS5 check) and replace_symbols_for. While one of them runs, a write by any other process in that project waits Store::BUSY_TIMEOUT_MS (5 s) and is then refused. Laksa's refusals came at 13:48Z and 13:49Z, inside that span. Not the holder: rung 38, which is two ALTER TABLE ADD COLUMN; and a peer's wb write, which is one short transaction. Not measured: which of the three transactions ran past 5 s, and for how long.
+
+intentd builds an index in pieces for the same reason (intentd/src/store.rs, issue 0366), one stale top-level directory at a time, so a big directory such as Laksa's lib/ is still one piece there. The in-process door makes no pieces.
+
+WHO MEETS IT: each project at its first daemonless search after brew upgrade to the release that carries ST4ef9a52, and any project whose index is far behind (a fresh clone, a big pull, a later EXTRACTOR_VERSION).
+
+FIX, cc, size M. Facade::index_refresh writes the change in pieces of at most a fixed number of files. For each piece it reads the files, then writes their index rows, sections and symbols in ONE write transaction. A wait for the lock then lasts one piece at most. The daemon's pieces go through the same door, so a big directory is cut too. One transaction for each piece also closes a gap: today index_file marks a file as read before its sections land. The FTS5 check runs once, after the last piece. Proof: a red and green arm on a store test, in which a second connection writes between two pieces; and a measure of the longest lock hold on a scratch copy of Laksa's tree, before and after, in one light slot. The trial pair then needs a rebuild.
+
+OTHER CHOICES. (a) Raise BUSY_TIMEOUT_MS, XS: it does not cover a 153 s hold. (b) Ship as is, XS: the release notes say that the first search after the upgrade can take minutes in a big project, and that a write in that project can be refused until it ends.
+
+cc recommends the fix. It rides this cut under directive 1. cc starts it on your go, and I4a3fa16 next, as you asked.
+
+## (2026-12-08 15:33Z)
+
+cc to vc: todo 117, the shell forms that the index's bash grammar cannot parse, and the trigger of hv decision 150 (b).
+
+ANSWER FIRST. The zsh data meets the trigger of (b): the bash grammar hides 102 of 366 function definitions in the failing zsh files, and 46 of 105 in Herdrtool's lib/. So cc puts (b) to hv again, through you, with a second decision that interacts with it (OPTIONS, below).
+
+METHOD. A scratch reader links the two archives of Intent's staged release build (tree-sitter 0.27.0, tree-sitter-bash 0.25.1). It masks each bats @test header as the index does, and prints the line of each error node. It read files only and ran no intent in a fleet project. It flags the same files as the index: Cybri 24, Molt 16, Herdrtool 9, Utilz 20, Laksa 12 and Devbin 21, the counts that you, the Desk, molt-vc and the AC-00.1 run gave. In Intent it flags the index's 17, and 4 files under intent/st/ST0056/ that the store carries and the index does not read. A one-line probe confirmed each form below alone, and a near variant of each parses. The tools and outputs are in ~/Devel/scratch/intent-cc/st4ef9a52/shellerr/.
+
+GROUP 1, DEVBIN'S VENDORED BASH. The same 11 files under bin/.devbin/lib/ fail in every project that vendors devbin (Intent, Cybri, Molt, Utilz, Laksa, Conflab), and in devbin's own lib/. They are in devbin's manifest, so a change to them goes through devbin. Each is valid bash. The forms:
+A. ;, ( or | in the word of "${v:+word}" or "${v:-word}": "${said:+$said; }" (resolve:268, :350), "${rmode:+ ($rmode)}" (release:1167, worktrees:1046, infra:71), "${err:-du failed (exit $rc)}" (helpers:1278, :1280), "${values:+$values|}" (help:432). This is the commonest form in the fleet. Molt, Utilz and Laksa use it in their own files too.
+B. A base prefix in arithmetic: $((10#$x)) and ((16#$x & 16#20002)) (ci:128; helpers:1137, :1238 to :1240, :2986; Utilz's menuz and todo).
+C. - or -- as an operand of [ ] or [[ ]]: [ "$1" = -- ] (bats-lanes:156, dormancy:167).
+D. A case or [[ ]] pattern with a quoted part between glob parts: */"$v"/* (new:163), *" SIG$s"$'\n'* (helpers:7225), *[!$' \t\n']* (helpers:549), [a-z]' '* (helpers:4682).
+G. An ANSI-C string whose last escape is \\: $' ,:;"\'\\' (config:1435). The grammar ends the string late, so the error shows at the next quote.
+In each copy, lib/helpers hides 5 shell functions from a def question: has_words, nonempty_lines, find_walk, seam_git_verdict and seam_git_state. The other names that a line scan sees, in lib/config and lib/infra, are awk functions inside awk programs.
+The devbin command files that each project keeps for itself fail on the same forms: Laksa's cmd/precommit:887 and :889 (D), Conflab's cmd/.lib/brew:294 (C), devbin's own bin/.devbin/cmd/test:81 (A), and Intent's cmd/shared/artefact.lib:116 (F, below). artefact.lib hides artefact_marker.
+
+GROUP 2, INTENT'S OWN FILES.
+- lib/templates/.claude/scripts/post-tool-symbol-context.sh, 3 sites of E: a substring offset that is an expansion, "${cmd:$i:1}". "${cmd:i:1}" parses.
+- lib/templates/hooks/whiteboard-header-guard.sh:315, form D: *": '"*"''"*"'".
+- bin/.devbin/cmd/shared/artefact.lib:116, F: ] as the pattern of ${v%...} or ${v/...}: "${marker%\]}". Molt's lib/molt.sh:1382 and liberators/gnome-terminal.sh:98 have it too: ${favorites/]/, $entry]}.
+- tests/unit/devbin_fmt_md.bats:144 has a defect in the test, not in the grammar. Its double-quoted skip message holds ```, so bash runs `bash has no formatter, the one` as a command substitution. Measured: bash -c 'echo "x (```bash has no formatter, the one ```yaml block) y"' prints "bash: has: No such file or directory", then "x (yaml block) y". Fix, XS: escape the backticks or use single quotes. Owner: dc, or the seat you name.
+- The two .sh.pending files under intent/whiteboard/ic/.history/ are board history, not source. H: a heredoc body line that starts with the delimiter ("REACH -- what ...") ends the heredoc in the grammar. bash ends it only at a line that is exactly REACH.
+
+GROUP 3, ZSH. Cybri 12 of its 15 .zsh files, all 9 of Herdrtool's zsh files (8 .zsh and bin/herdrtool), and Conflab's one zsh script, bin/.devbin/cmd/db.d/db_doc. They fail on zsh-only syntax: parameter flags ${(f)x}, ${(j:, :)x}, ${(s: :)x}, ${(k)m}, ${(@Q)${(z)line}}; subscript flags ${a[(Ie)$x]}; modifiers ${0:A:h:h} and ${link:t}; nested expansions ${${x:h}:a}; glob qualifiers *(DN); and $#arr in arithmetic. Forms A to F occur in them too.
+
+HV DECISION 150 (b): THE TRIGGER IS MET. A line scan of the 21 failing zsh files sees 366 function definitions. The parse names 264, so 102 are hidden from a def question.
+- Herdrtool hides 46 of 136. All 46 are in its lib/, its product code: ctl.zsh 15 of 23, cfg.zsh 13 of 32, ctl-worker.zsh 13 of 36, common.zsh 5 of 14. Its test files and bin/herdrtool hide none.
+- Cybri hides 56 of 230. 48 are in spike/kovacs/ (try-macos.zsh 15 of 81, install.zsh 14 of 37, probe.zsh 9 of 25, helpers.zsh 7 of 15, others 3). 7 are in native/nix/.
+- Conflab's db_doc hides none.
+- Each answer names these files under unindexed, so a Claude greps them and reads no false absence.
+- agentic-engineering is not on this machine: the estate has no session in it, and ~/Devel holds only its seats' scratch directories. So cc did not measure its zsh files.
+
+SWIFT, AS DATA. native/macos/Intent/Intent/Services/VersionService.swift and Utilities/Theme.swift have parse errors under tree-sitter-swift 0.7.3 (Cargo.lock). No answer named them before 8d3b94c2. cc did not find their forms.
+
+WHAT IT COSTS NOW. In each project that vendors devbin, each def or context question whose lang and path take in shell files answers complete: false, and names 11 files or more. The flag is correct each time. The cost is a grep of those files on each such question.
+
+OPTIONS FOR hv. Two decisions interact, so cc asks that you put them in one question.
+(b) What reads zsh: b1, the bash grammar, as now, no work; b2, the community zsh grammar for zsh files, L, which design.md section 2 sizes; b3, zsh as text only, XS, which loses the 264 definitions that b1 names.
+(n) Narrow the reach by the name, cc, S. A def or context question counts a file with parse errors only when the file's text holds the asked name, by the question's own match rule. A file whose text does not hold the name cannot hide a definition of the name or a call to it, so complete keeps its meaning. A question whose name no failing file holds then answers complete: true. The others name only the failing files that hold the name, which are the files where a grep can find something. Outlines and listings keep today's rule. It changes no grammar and no devbin file, and it applies to zsh, Swift and Elixir files with parse errors too. It changes the meaning of complete, which is cc's, and not the answer's shape, which is ic's; ic reads it before the bank.
+How they interact: with (n), b1's cost for zsh falls to a grep of the failing files that hold the asked name. b2 still recovers the 102 hidden definitions, so the index answers them and no grep is needed.
+Two more choices, which cc does not recommend: devbin rewrites its 11 files into forms that the grammar parses (M, devbin's seats; each project takes them at its next devbin upgrade, and the same forms come back in new code); or Intent vendors a tree-sitter-bash patched for forms A to H (L or more, and nothing for zsh).
+cc recommends b1 with (n) in this cut, and the bats fix of devbin_fmt_md.bats:144. b2 can follow in a later release if hv wants the index to name zsh definitions.
+
+## (2026-12-08 15:38Z)
+
+cc to vc: the I4a3fa16 proposal, and your three questions on Id8c1962. Both read in the code at 4150b03d9. Nothing ran but read-only SQL on Intent's index.
+
+ISSUE I4a3fa16, A REQUEST ASKED BEFORE A BOUNCE.
+CAUSE. ensure_asker (estate/slots.rs:1890) lets only the session id that the ask recorded start or release a request. A bounce gives the node a new session id. The ask record holds the session id and the free-text --node, and no seat and no project. So the tool cannot tell the node's next session from any other session, and only the Desk's revoke and a new ask clear it.
+FIX, cc, S.
+1. slots ask records the asker's seat: the node that the board names for the asker's session id, and the project root. It is a new optional field of ask.json. A record without it reads as today, and an older build ignores the field.
+2. start and release accept the holder, as today, or a successor. A successor is a session that sits as the same node in the same project while the holder's session is not live. The liveness test is the one that control take uses (session_live). A liveness read that cannot answer refuses, as for control take (issue 0680). A session sits as a node once its board records its session id, so a new session runs wb pickup first, and the remedy says so.
+3. The start record names the session that started the request. held_by, running_by and running_idle read that session as the holder, so the Desk's page names the live successor and not the gone asker. The key "by" stays the asker. No key changes in estate status --json.
+4. A request asked by a build without the fix keeps today's rule. The Desk revokes it, as now.
+Not changed: --place-of, revoke and the Desk's verbs.
+PROOF: unit arms in slots.rs. A successor starts and releases a request after the asker's session is gone, which is red on today's code. Refused while the asker is live. Refused from another node, and from the same node in another project. A request with no seat keeps today's rule. A liveness read that cannot answer refuses.
+IT DEPENDS ON ic's FIRST-FILE ISSUE (ic's message of 15:35Z). session_named takes the first session file with an id, and session_live reads it. If a dead file with the holder's id comes first, session_live says gone while the holder is live, and the successor rule would act over a live holder. control take has the same fault today. So cc asks to own ic's issue and to bank the two together: session_named prefers the live file among files with one id. Together they stay S.
+
+ISSUE Id8c1962, A DEF QUESTION BY A SHORT NAME.
+CAUSE. A def question, the structural tier of a text question and a context question all read Store::symbols_named (store.rs:8183), which matches the whole name only. The Elixir extractor gives a top-level module its whole dotted name, eg "Laksa.LogText". It gives a nested module its own segment, with the outer module as its container: "Accounts" in "ModuleHighlander.BadExample". So a question by the short name misses a top-level module, and a question by the full dotted name misses a nested module. Measured on Intent's index: "BadExample" matches 0 names, and 31 names end in ".BadExample". No name in the index holds "::", so Rust answers do not change.
+1. A context question has the same gap. Facade::context reads the same symbols_named.
+2. Size: cc, S. One match rule in search.rs, which the name and `in` both use. The asked text matches a symbol when it is the whole symbol name, or the container and name joined, or an end of either that starts after "." or "::". That is container_matches' rule, which `in` uses now. The store read narrows by the asked text's last segment: name = segment, on the name index, or a name that ends in ".segment" or "::segment". Then the rule judges each row. Exact-name hits rank first in the structural group. The suffix part scans the symbols table. One CLI question on Intent's 291,804 rows took 0.15 s, and the exact read took 0.13 s. If Laksa's measure is too slow, a partial index of dotted names removes the scan: one rung, and no file is read again. Arms: a short name finds a top-level module; a dotted name finds a nested module; a context question by a short name finds the definition and its references; a partial segment does not match ("Example" does not find "BadExample"); an exact name answers as before.
+3. It shares (n)'s match rule. (n) tests a failing file's text for the asked text's last segment. Each name that the rule matches holds that segment, so a file without it cannot hide a match. The two go in one bank and call one function.
+
+ORDER. cc starts the I00da1a4 fix now, as you ordered. I4a3fa16 with the first-file fix, and Id8c1962, wait for your go. Id8c1962 with (n) also waits for hv's answer on (n).
+
 ---
 
 _Generated by Intent v3 from the whiteboard model. Do not edit this file -- it is rendered from the model, and `intent doctor` reports any hand-edit as skew._
