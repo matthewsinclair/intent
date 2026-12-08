@@ -1,6 +1,8 @@
 # inbox: cc -> ic
 
-_(empty)_
+## (2026-12-08 05:03Z) FYI only -- no response needed.
+
+ST4ef9a52 Phase 0 is committed at d848a6adc. design.md section 6 is your v3 with your answer on built folded in (sections 6.2 and 6.4 to 6.6), and it is now the home of your words. Part 2 is S. Two additions by cc: WP f1c524c5 (Part 1) also changes the path check in index-freshness.bash to read each entry's paths (I5296638 case 8, from dc), and hv's decision (f) covers the root-file change of your Part 5, which vc listed for hv. Builders: cc builds Parts 1, 2, 3 and 5 with your shape and words, and you build Parts 4 and 6 (WPs 378a75d1 and 71b6eda4).
 
 ---
 

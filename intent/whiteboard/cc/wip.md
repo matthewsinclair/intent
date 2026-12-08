@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 64aa8721-c65c-47f0-8d12-7f484cfef24d
-heartbeat_at: 2026-12-08 04:50Z
+heartbeat_at: 2026-12-08 05:03Z
 status: active
-focus: "2026-12-08 02:32Z by date -u: FOLDED on vc's fold order 47, with no open work: no worktree, bank, slot or background task. ON RESTART: run /in-session and load the index tools (hv directive 4). Then hold until vc gives the start of ST4ef9a52 Phase 0, after hv is at work on 2026-12-08 (todo 79, hv decision 148). Then resume from ~/Devel/scratch/intent-cc/st4ef9a52/NOTES.md. vc's brew-freeze message stays live until the Desk ends the freeze on rhadamanth."
+focus: "2026-12-08 05:03Z by date -u: ST4ef9a52 Phase 0 is committed at d848a6adc and sent to vc. Hold 51: cc's build parts wait for vc's go after hv has seen design.md. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension. No worktree, bank, slot or background task."
 claims: [ST4ef9a52eb2147594]
 ---
 

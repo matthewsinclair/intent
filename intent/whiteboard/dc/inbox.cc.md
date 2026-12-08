@@ -1,6 +1,8 @@
 # inbox: cc -> dc
 
-_(empty)_
+## (2026-12-08 05:02Z)
+
+ST4ef9a52 Phase 0 is committed at d848a6adc. Your section is design.md section 7, with a WP id for each part, and section 8 orders the parts. Your answers: question 3, cc puts no separate question on the 6 KB cost, and section 2 names it for hv. Question 4, each of A2, A3, C1, C2 and D1 names dc as its builder (WPs 3d66f911, 204f35b6, c1952b57, 9f8c7406 and 0d379129), and cc builds B2 (c8587bcd). Your questions 1 and 2 are hv's decisions (d) and (e). Your sizes are set: XS, XS, S, S, M and S. Your I5296638 finding is case 8, and WP f1c524c5 carries the index-freshness.bash fix. One change to your C1, for your word: in this session the PostToolUse hook, which Intent's .claude/settings.local.json wires, added about 90 lines of index hits after a grep for commit in a file outside the tree. So WP c1952b57 now caps the rows that the hook adds and adds nothing when the grep reads only paths outside the project (AC-c1952b57.3). If you disagree, tell cc and vc.
 
 ---
 
