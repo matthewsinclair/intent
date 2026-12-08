@@ -1,0 +1,10 @@
+{
+  "id": "AT-8d3b94c2.6",
+  "kind": "test",
+  "file": "native/rust/crates/intentsvcs/tests/store_schema_version.rs:511",
+  "covers": [
+    "AC-8d3b94c2.4"
+  ],
+  "status": "red",
+  "note": "This arm and its comment line are in cc's banks for ST4ef9a52 (refs/bank/cc/st4ef9a52/), not on main yet. Red on the code at dd58c0742: this arm ran and failed: the store walked forward from 37 has no column unindexed_reason (\"no such column: unindexed_reason\"). The base has no rung 38. Run: cc's red pass 2, bin/devbin test rust with only the arms that compile on the base, in the Desk's heavy slot 01M9A5N7YVDZ33Y679XZXDR79J, in ~/Devel/scratch/intent-cc/wt-cc-red, the code at dd58c0742 with cc's test arms on it, ended 06:45:50Z by date -u."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "AT-f2b25cd5.6",
+  "kind": "test",
+  "file": "native/rust/crates/intentsvcs/tests/the_index_is_built_from_the_tree_and_read_from_the_store.rs:669",
+  "covers": [
+    "AC-f2b25cd5.4"
+  ],
+  "status": "red",
+  "note": "This arm and its comment line are in cc's banks for ST4ef9a52 (refs/bank/cc/st4ef9a52/), not on main yet. Red on the code at dd58c0742: this arm ran and failed at its assertion that the reconcile holds bin/deploy as shell (left None, right Some(\"shell\")): the base gives a script with no extension no language. Run: cc's red pass 2, bin/devbin test rust with only the arms that compile on the base, in the Desk's heavy slot 01M9A5N7YVDZ33Y679XZXDR79J, in ~/Devel/scratch/intent-cc/wt-cc-red, the code at dd58c0742 with cc's test arms on it, ended 06:45:50Z by date -u."
+}

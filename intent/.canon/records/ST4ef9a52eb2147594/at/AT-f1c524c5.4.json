@@ -1,0 +1,10 @@
+{
+  "id": "AT-f1c524c5.4",
+  "kind": "test",
+  "file": "tests/unit/index_freshness.bats:57",
+  "covers": [
+    "AC-f1c524c5.3"
+  ],
+  "status": "to-write",
+  "note": "This arm and its comment line are in cc's banks for ST4ef9a52 (refs/bank/cc/st4ef9a52/), not on main yet."
+}

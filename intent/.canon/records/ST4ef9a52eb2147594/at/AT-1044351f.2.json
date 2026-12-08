@@ -1,0 +1,10 @@
+{
+  "id": "AT-1044351f.2",
+  "kind": "test",
+  "file": "native/rust/crates/intentsvcs/tests/canon_seeds_the_mcp_declaration_once.rs",
+  "covers": [
+    "AC-1044351f.2"
+  ],
+  "status": "to-write",
+  "note": "dc's arm, in dc's bank for ST4ef9a52 WPs 1044351f and c8587bcd. dc puts this id over the arm, and cc cites its comment line after vc lands the bank."
+}

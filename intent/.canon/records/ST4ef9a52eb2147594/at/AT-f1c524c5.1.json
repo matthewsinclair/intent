@@ -1,0 +1,10 @@
+{
+  "id": "AT-f1c524c5.1",
+  "kind": "test",
+  "file": "native/rust/crates/intentsvcs/src/search.rs:1765",
+  "covers": [
+    "AC-f1c524c5.1"
+  ],
+  "status": "red",
+  "note": "This arm and its comment line are in cc's banks for ST4ef9a52 (refs/bank/cc/st4ef9a52/), not on main yet. Red on the code at dd58c0742, by vc decision 149 case 2: this arm does not compile there, because the base has no UNINDEXED_NAMED, no paths or paths_total on Unindexed and no index::symbols::reason, and its unindexed_for takes no index rows. Run: cc's red pass 1, bin/devbin test rust with every arm, in the Desk's heavy slot 01M9A5N7YVDZ33Y679XZXDR79J, in ~/Devel/scratch/intent-cc/wt-cc-red, the code at dd58c0742 with cc's test arms on it, ended 06:36:01Z by date -u."
+}

@@ -1,0 +1,10 @@
+{
+  "id": "AT-6baaa180.2",
+  "kind": "test",
+  "file": "native/rust/crates/intentd/tests/a_daemon_indexes_a_project_when_it_opens_it.rs:101",
+  "covers": [
+    "AC-6baaa180.2"
+  ],
+  "status": "red",
+  "note": "This arm and its comment line are in cc's banks for ST4ef9a52 (refs/bank/cc/st4ef9a52/), not on main yet. Red on the code at dd58c0742: this arm ran and failed: no answer from the daemon said built: true. The base's answer has no built field, so no daemon of the base can say it. Run: cc's red pass 2, bin/devbin test rust with only the arms that compile on the base, in the Desk's heavy slot 01M9A5N7YVDZ33Y679XZXDR79J, in ~/Devel/scratch/intent-cc/wt-cc-red, the code at dd58c0742 with cc's test arms on it, ended 06:45:50Z by date -u."
+}
