@@ -1570,6 +1570,14 @@
       "text": "(hv, 2026-12-08, first-hand in vc's question dialog, read by 08:25Z on vc's date -u; the options' wording vc's, from cc's measure) INTENT'S BUILDS PARSE HEEX BY DEFAULT, BESIDE ELIXIR, WHEN WP 9aa3a24d's CODE LANDS. hv chose \"On when the code lands (Recommended)\" for ST4ef9a52 WP 9aa3a24d. cc builds the package's code behind a lang-heex feature and turns it on by default in the same bank, as design 5.6 says. The measure that hv ruled on: each binary grows 16,960 bytes (0.07%), and 3 of the fleet's 68 .heex files have parse errors, all of them layouts, which the index names so a Claude greps them. The bank's proof gives the store's growth and what the query finds, which were not measured when hv ruled.",
       "state": "live",
       "recorded_at": "2026-12-08T08:25:22.589Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 156,
+      "text": "(hv, 2026-12-08, two acts: the word \"They can all be pushed.\" in the Desk's window, read by 08:25:10Z on the Desk's date -u and relayed to vc by gladstone-desk; then first-hand in vc's question dialog, read by 08:31Z on vc's date -u, the options' wording vc's) INTENT MAIN IS PUSHED PAST THE PRE-PUSH HOOK, THIS PUSH ONLY. The hook refused, because the build in native/rust/target/release was behind HEAD. hv chose \"--no-verify, this push (Recommended)\". vc pushed dcd1afb73 to upstream and local with no force, after a client-name scan of e0f824852..dcd1afb73 with 0 hits, and read both remotes back. The next push meets the hook again.",
+      "state": "live",
+      "recorded_at": "2026-12-08T08:31:13.915Z"
     }
   ],
   "sent": [],
