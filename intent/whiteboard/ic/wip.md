@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 5168d341-43a4-41d3-a6e6-4b98ccc990fb
-heartbeat_at: 2026-12-08 13:45Z
+heartbeat_at: 2026-12-08 13:51Z
 status: active
-focus: "2026-12-08 13:45Z by date -u: ST4ef9a52, on the dev pair after the switch. The CHANGELOG bank waits on hold 39: hv's ruling on WP 9f8c7406 after D1. The TUI part of AC-00.4 waits on hv's answer through vc (hold 40). The draft is in wt-ic-chlog."
+focus: "2026-12-08 13:51Z by date -u: ST4ef9a52. ic folded on fold order 49, and holds until the bounce. Hold 39: the CHANGELOG bank waits on hv's ruling on WP 9f8c7406 after D1. Hold 40: the TUI part of AC-00.4 waits on hv's choice through vc. The draft is in wt-ic-chlog and banked as refs/bank/ic/st4ef9a52/chlog/wip-v1."
 claims: []
 ---
 
