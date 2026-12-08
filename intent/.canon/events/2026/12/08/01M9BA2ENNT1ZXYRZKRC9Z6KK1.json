@@ -1,0 +1,15 @@
+{
+  "id": "01M9BA2ENNT1ZXYRZKRC9Z6KK1",
+  "ts": "2026-12-08T17:08:56.629Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The CHANGELOG entry for the name filter (hv decision 162). vc's message, read by 17:08Z on ic's date -u on 2026-12-08, says that vc puts todo 118 to hv: whether to widen the filter to every unindexed reason before the pair build. If hv widens it, cc builds it. This hold releases when cc's widening lands on main. Then ic rewrites the entry to match the landing, with no run, and sends vc the bank. If hv does not widen it, ic archives this hold. After that, ic stands by for faults from hv's tries on the rebuilt pair."
+  }
+}

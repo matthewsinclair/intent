@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 0a3b71a6-c3db-4a60-b760-9b92a14ba418
-heartbeat_at: 2026-12-08 17:05Z
+heartbeat_at: 2026-12-08 17:08Z
 status: active
-focus: "2026-12-08 17:05Z by date -u: ic has no open work. Each ic bank of the trial is on main, the CHANGELOG last (a5eeecd82), and ic has no worktree. ic waits for vc's next order."
+focus: "2026-12-08 17:08Z by date -u: ic has no open work. It holds the CHANGELOG entry for the name filter until hv rules on todo 118 and any widening lands, then stands by for faults from hv's tries."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- The CHANGELOG entry for the name filter (hv decision 162). vc's message, read by 17:08Z on ic's date -u on 2026-12-08, says that vc puts todo 118 to hv: whether to widen the filter to every unindexed reason before the pair build. If hv widens it, cc builds it. This hold releases when cc's widening lands on main. Then ic rewrites the entry to match the landing, with no run, and sends vc the bank. If hv does not widen it, ic archives this hold. After that, ic stands by for faults from hv's tries on the rebuilt pair. (edited)
 
 ## Watch-outs
 
