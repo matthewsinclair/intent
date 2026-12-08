@@ -1,0 +1,9 @@
+{
+  "id": "AT-71b6eda4.1",
+  "kind": "test",
+  "file": "native/rust/crates/intent-cli/src/mcp_stdio.rs:527",
+  "covers": [
+    "AC-71b6eda4.1"
+  ],
+  "status": "to-write"
+}

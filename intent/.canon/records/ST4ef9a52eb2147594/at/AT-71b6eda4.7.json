@@ -1,0 +1,9 @@
+{
+  "id": "AT-71b6eda4.7",
+  "kind": "non-test",
+  "prose": "A headless claude -p session in an Intent project, whose only MCP server is a build of main, calls mcp__intent__intent_search before any ToolSearch call.",
+  "covers": [
+    "AC-71b6eda4.2"
+  ],
+  "status": "n-a"
+}

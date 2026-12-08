@@ -1,0 +1,9 @@
+{
+  "id": "AT-71b6eda4.2",
+  "kind": "test",
+  "file": "tests/unit/gen_dispatch_table.bats:57",
+  "covers": [
+    "AC-71b6eda4.1"
+  ],
+  "status": "to-write"
+}
