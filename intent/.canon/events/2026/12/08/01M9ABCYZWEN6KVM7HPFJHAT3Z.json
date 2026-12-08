@@ -1,0 +1,15 @@
+{
+  "id": "01M9ABCYZWEN6KVM7HPFJHAT3Z",
+  "ts": "2026-12-08T08:12:55.164Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST4ef9a52/f0ff58b9 (S), the Finding code rule in the root files and its four copies, on vc's go with cc's yes. Its words are ic's, from 378a75d1 (design.md section 8). dc drafts from the design now and banks after 378a75d1 lands, with its final words. cc reads the diff once before the bank. TODO 106 rides this bank. One proof, with an AT id comment over each arm."
+  }
+}

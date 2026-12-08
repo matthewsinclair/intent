@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- ST4ef9a52/f0ff58b9 (S), the Finding code rule in the root files and its four copies, on vc's go with cc's yes. Its words are ic's, from 378a75d1 (design.md section 8). dc drafts from the design now and banks after 378a75d1 lands, with its final words. cc reads the diff once before the bank. TODO 106 rides this bank. One proof, with an AT id comment over each arm.
 
 ## TODO
 
@@ -22,7 +22,7 @@ _(none)_
 
 ## Holds
 
-- ST4ef9a52/f0ff58b9 (S), the Finding code rule in the root files and its four copies. vc asks cc whether it goes to dc. Held until vc relays cc's answer. If dc takes it, it must agree with ic's 378a75d1.
+_(none)_
 
 ## Watch-outs
 

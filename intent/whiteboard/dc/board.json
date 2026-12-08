@@ -3890,7 +3890,8 @@
       "kind": "hold",
       "seq": 67,
       "text": "ST4ef9a52/f0ff58b9 (S), the Finding code rule in the root files and its four copies. vc asks cc whether it goes to dc. Held until vc relays cc's answer. If dc takes it, it must agree with ic's 378a75d1.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T08:12:54.912Z",
       "recorded_at": "2026-12-08T08:07:19.928Z"
     },
     {
@@ -3900,6 +3901,14 @@
       "text": "ST4ef9a52, after bf168759 (cc found it): correct one sentence in the header of intentsvcs tests/search_answers_one_envelope.rs, lines 12 and 13. The scores are in order within each table of a group, not down the whole group. It needs no bank of its own: it rides f0ff58b9's bank if vc gives f0ff58b9 to dc, else dc's next bank.",
       "state": "live",
       "recorded_at": "2026-12-08T08:11:44.955Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 201,
+      "text": "ST4ef9a52/f0ff58b9 (S), the Finding code rule in the root files and its four copies, on vc's go with cc's yes. Its words are ic's, from 378a75d1 (design.md section 8). dc drafts from the design now and banks after 378a75d1 lands, with its final words. cc reads the diff once before the bank. TODO 106 rides this bank. One proof, with an AT id comment over each arm.",
+      "state": "live",
+      "recorded_at": "2026-12-08T08:12:55.164Z"
     }
   ],
   "sent": [
