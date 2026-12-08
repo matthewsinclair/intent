@@ -1,6 +1,6 @@
 #!/bin/bash
 # run_tests.sh - Run the Intent test suite
-# Usage: ./run_tests.sh [test_path]
+# Usage: ./run_tests.sh [test_path...]
 
 set -e
 
@@ -65,46 +65,61 @@ export BATS_LIB_PATH="$SCRIPT_DIR/lib"
 # into this tree, which is the one devbin would export here.
 export DEVBIN_LIB="${DEVBIN_LIB:-$PROJECT_ROOT/bin/.devbin/lib}"
 
-# Set default test path - only run new Intent tests by default
+# Each path that the caller names, or every Intent test when it names none.
 # To run old STP tests: ./tests/run_tests.sh ../stp/tests
-TEST_PATH="${1:-$SCRIPT_DIR}"
-
-# Check if test path exists
-if [ ! -e "$TEST_PATH" ]; then
-  error "Test path does not exist: $TEST_PATH"
-fi
+#
+# **EACH PATH RUNS, OR NONE DOES** (issue I87e22fb). This script read only its
+# first argument and dropped the others without a word, so `bin/devbin test
+# shell a.bats b.bats` ran a.bats alone under a green seal for both. Each path
+# is checked before any test runs, so a path that cannot run refuses the whole
+# run and never makes it smaller.
+[ "$#" -gt 0 ] || set -- "$SCRIPT_DIR"
+for test_path in "$@"; do
+  [ -e "$test_path" ] || error "Test path does not exist: $test_path"
+  if [ -d "$test_path" ]; then
+    [ -x "$DEVBIN_LIB/bats-lanes" ] ||
+      error "devbin's lanes runner is not at $DEVBIN_LIB/bats-lanes: this tree vendors a devbin older than 0.1.23"
+    [ -n "$(find "$test_path" -name "*.bats" -type f -not -path "*/lib/*")" ] ||
+      error "No .bats file under $test_path"
+  fi
+done
 
 # Display test information
 echo
 info "Intent Test Suite"
 info "================"
 info "INTENT_HOME: $INTENT_HOME"
-info "Test path: $TEST_PATH"
+for test_path in "$@"; do
+  info "Test path: $test_path"
+done
 echo
 
 # Run the tests. Capture the exit code without aborting under `set -e` so we
 # can report a final pass/fail line.
 EXIT_STATUS=0
-if [ -d "$TEST_PATH" ]; then
-  # A DIRECTORY RUNS THROUGH devbin's LANES RUNNER (devbin issue 0339, ST0093
-  # WP-06): the tests not tagged `serial` several at a time under `bats --jobs`,
-  # then the ones tagged serial one at a time, with one verdict over both, which
-  # also fails when the lanes did not run every test exactly once. Without GNU
-  # parallel it runs one lane, and its first line says why. It runs the .bats
-  # files of one directory, so each directory under the path that holds one,
-  # tests/lib's libraries apart, runs in turn.
-  info "Running all tests in directory: $TEST_PATH"
-  [ -x "$DEVBIN_LIB/bats-lanes" ] ||
-    error "devbin's lanes runner is not at $DEVBIN_LIB/bats-lanes: this tree vendors a devbin older than 0.1.23"
-  dirs="$(find "$TEST_PATH" -name "*.bats" -type f -not -path "*/lib/*" | sed 's|/[^/]*$||' | sort -u)"
-  [ -n "$dirs" ] || error "No .bats file under $TEST_PATH"
-  while IFS= read -r dir; do
-    "$DEVBIN_LIB/bats-lanes" "$dir" || EXIT_STATUS=$?
-  done <<<"$dirs"
-else
-  # If file, run just that file
-  info "Running test file: $TEST_PATH"
-  bats "$TEST_PATH" || EXIT_STATUS=$?
+files=()
+for test_path in "$@"; do
+  if [ -d "$test_path" ]; then
+    # A DIRECTORY RUNS THROUGH devbin's LANES RUNNER (devbin issue 0339, ST0093
+    # WP-06): the tests not tagged `serial` several at a time under `bats --jobs`,
+    # then the ones tagged serial one at a time, with one verdict over both, which
+    # also fails when the lanes did not run every test exactly once. Without GNU
+    # parallel it runs one lane, and its first line says why. It runs the .bats
+    # files of one directory, so each directory under the path that holds one,
+    # tests/lib's libraries apart, runs in turn.
+    info "Running all tests in directory: $test_path"
+    dirs="$(find "$test_path" -name "*.bats" -type f -not -path "*/lib/*" | sed 's|/[^/]*$||' | sort -u)"
+    while IFS= read -r dir; do
+      "$DEVBIN_LIB/bats-lanes" "$dir" || EXIT_STATUS=$?
+    done <<<"$dirs"
+  else
+    info "Running test file: $test_path"
+    files+=("$test_path")
+  fi
+done
+# The files run together, in one bats run.
+if [ "${#files[@]}" -gt 0 ]; then
+  bats "${files[@]}" || EXIT_STATUS=$?
 fi
 
 echo

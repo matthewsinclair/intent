@@ -44,6 +44,9 @@ bin/devbin test shell
 
 # One bats file
 bin/devbin test shell tests/unit/daemon_commands.bats
+
+# Several bats files: each one runs, and a path that does not exist refuses the run
+bin/devbin test shell tests/unit/daemon_commands.bats tests/unit/run_tests_runs_every_path.bats
 ```
 
 ## Writing Tests
