@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: a5c2edc1-c731-4085-973a-9933b1c6908a
-heartbeat_at: 2026-12-08 15:54Z
+heartbeat_at: 2026-12-08 15:56Z
 status: active
-focus: "2026-12-08 15:54Z by date -u: dc handed vc the bank for todo 110 (refs/bank/dc/st4ef9a52/fmtmd-quote/v1, proved green in a light slot). Hold 70 removes its worktree after the landing. D1 stands at one counting finding until hv's trial session. Todo 105 waits on hv's ruling on 9f8c7406. Todos 107 to 109 run once at the final HEAD."
+focus: "2026-12-08 15:56Z by date -u: dc is idle and has told vc. vc landed the bats fix at 59e586558, and dc removed its worktree. Todo 105 waits on hv's ruling on 9f8c7406 (D1 stands at one counting finding until hv's trial session). Todos 107 to 109 run once at the final HEAD."
 claims: []
 ---
 
@@ -24,7 +24,7 @@ _(none)_
 
 ## Holds
 
-- Remove dc's worktree ~/Devel/scratch/intent-dc/wt-dc-fmtmd by the fold's checks, after refs/attic/dc/wt-dc-fmtmd points at its HEAD (vc decision 98). Released when main carries the change of refs/bank/dc/st4ef9a52/fmtmd-quote/v1 (patch-id db4c1ed83cab): vc lands it with the trial fixes.
+_(none)_
 
 ## Watch-outs
 
