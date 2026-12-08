@@ -17,7 +17,7 @@ claims: []
 
 ## TODO
 
-- Intent takes devbin 0.1.41 before its next cut, by a sweep of Intent alone. 0.1.41 carries the fix for the cut's asset bound (devbin issue I81940f3). The sweep waits for dc's fix of issue Ic77f9a1, because Intent's id-pattern guard refused the sweep of 2026-12-07. The 11 paths that the sweep wrote into bin/.devbin are uncommitted, and their restore to HEAD is with hv: vc's permission refused the discard. (edited)
+- Intent takes devbin 0.1.41 before its next cut, by devbin-vc's sweep of Intent alone, run with vc (hv's word through the Desk, 2026-12-08 04:33:53Z). 0.1.41 carries the fix for the cut's asset bound (devbin issue I81940f3). First dc fixes issue Ic77f9a1, because Intent's id-pattern guard refused the sweep's commit on 2026-12-07, and vc lands the fix. The 11 paths that the sweep wrote into bin/.devbin are still uncommitted. vc asked devbin-vc at 04:36Z whether its sweep takes them as they stand. If it needs a clean tree, the restore is with hv, because vc's permission refused the discard. (edited)
 
 ## Holds
 

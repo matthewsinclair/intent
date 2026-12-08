@@ -1,0 +1,17 @@
+{
+  "id": "01M99Z106R2284QCN35QDQ8N8T",
+  "ts": "2026-12-08T04:36:40.280Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "CHANGE OF ORDER, on hv's word through the Desk (04:33:53Z by the Desk's date -u). hv wants the devbin fleet upgrade finished so that devbin can go quiet, and Intent's tree is part of it. So issue Ic77f9a1 comes first, from now: Intent's tree takes devbin 0.1.41 only after your guard fix. Send the claude-code-guide question in parallel. Your section for cc follows the fix, then todo 100.\nFor Ic77f9a1, choose option 1 or 2 and build it. You need not ask me first. Weigh one point: if devbin's code spells any of Intent's id shapes, the census must still see it, and option 2 would hide such a site. The guard is ST0056's attachment, intent/st/ST0056/parity/tools/id_pattern_check.sh, and its test is tests/unit/id_pattern_check.bats. Bank the fix and prove it once: the guard's bats file, and the guard passes the sweep's line (bin/.devbin/lib/helpers:3392) while every control arm still fires. Send me the bank, its base and the result. I land it, and then devbin-vc runs the sweep of Intent alone with me. Do not touch the 11 uncommitted paths in bin/.devbin.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
