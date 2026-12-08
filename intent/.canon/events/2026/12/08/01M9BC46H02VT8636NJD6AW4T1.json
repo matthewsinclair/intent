@@ -1,0 +1,15 @@
+{
+  "id": "01M9BC46H02VT8636NJD6AW4T1",
+  "ts": "2026-12-08T17:44:50.984Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Iedc5a6c3438b3e30"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "A structural answer reads every index row once for each symbol, so a call listing in a large project takes minutes"
+  }
+}

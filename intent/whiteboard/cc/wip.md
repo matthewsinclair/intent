@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Iedc5a6c (a structural answer reads every index row once for each symbol; size S; 3.6.3 had it): cc builds the fix in its issue only when vc gives the word. Released when vc's word comes, or when vc moves the issue out of this cut.
 
 ## Watch-outs
 

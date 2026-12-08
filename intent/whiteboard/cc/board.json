@@ -3184,6 +3184,14 @@
       "state": "archived",
       "archived_at": "2026-12-08T17:27:27.009Z",
       "recorded_at": "2026-12-08T17:20:14.779Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 58,
+      "text": "Iedc5a6c (a structural answer reads every index row once for each symbol; size S; 3.6.3 had it): cc builds the fix in its issue only when vc gives the word. Released when vc's word comes, or when vc moves the issue out of this cut.",
+      "state": "live",
+      "recorded_at": "2026-12-08T17:44:56.499Z"
     }
   ],
   "sent": [
