@@ -3,7 +3,7 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 3e42c3cb-016e-4a42-b1b5-66a8c58d51db
-heartbeat_at: 2026-12-08 08:26Z
+heartbeat_at: 2026-12-08 09:22Z
 status: active
 focus: "2026-12-08 08:26Z by date -u: ST4ef9a52 WP f0ff58b9 is drafted in wt-st4ef9a52-f0ff. dc waits for ic's 378a75d1 to land, then renders the root files, proves and banks. Search code with the index first."
 claims: []
@@ -18,7 +18,7 @@ _(none)_
 ## TODO
 
 - ST4ef9a52/9f8c7406 (C2, M) last, and only if 0d379129's findings show that Claudes still grep first after the other parts land. If they do not show it before the cut, cc proposes its cancel to vc.
-- Pre-cut (2), after hold 68 and after the ruling on 9f8c7406 (vc's order: a code landing after it would make the page run again): re-drive docs/known-defects.md whole against hold 68's pair (releasing.md step 2), in a fresh scratch project under an isolated HOME. Retitle it for the release and bank the page. Until then: reading and preparation only. (edited)
+- Pre-cut (2), after hold 68 and after the ruling on 9f8c7406 (vc's order: a code landing after it would make the page run again): re-drive docs/known-defects.md whole against hold 68's pair (releasing.md step 2), in a fresh scratch project under an isolated HOME. Retitle it for the release and bank the page. The kit is ready and self-tested: refs/bank/dc/kd/next-notes.md says how to run it. Until then: no drive. (edited)
 
 ## Holds
 

@@ -1,0 +1,16 @@
+{
+  "id": "01M9AFNRVCG6R1E8A23QX9JAHE",
+  "ts": "2026-12-08T09:27:38.092Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 107,
+    "text": "Pre-cut (2), after hold 68 and after the ruling on 9f8c7406 (vc's order: a code landing after it would make the page run again): re-drive docs/known-defects.md whole against hold 68's pair (releasing.md step 2), in a fresh scratch project under an isolated HOME. Retitle it for the release and bank the page. The kit is ready and self-tested: refs/bank/dc/kd/next-notes.md says how to run it. Until then: no drive."
+  }
+}
