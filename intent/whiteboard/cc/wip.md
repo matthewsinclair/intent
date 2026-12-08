@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 191dbabd-be3a-4b97-a7ca-e8a7864c619d
-heartbeat_at: 2026-12-08 17:20Z
+heartbeat_at: 2026-12-08 17:23Z
 status: active
-focus: "2026-12-08 17:20Z by date -u: cc runs the red and the green of todo 118 (doing 144) in slot 01M9BAPJN8QV71HNBGBMVEB9NF, cargo lane. Then cc banks it and sends vc the handover."
+focus: "2026-12-08 17:23Z by date -u: cc banked todo 118 (doing 144) as refs/bank/cc/todo118-widen/v1 and sent vc the handover. cc waits for vc to land it, then removes wt-cc-widen."
 claims: [ST4ef9a52eb2147594]
 ---
 
