@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: a5c2edc1-c731-4085-973a-9933b1c6908a
-heartbeat_at: 2026-12-08 17:55Z
+heartbeat_at: 2026-12-08 17:57Z
 status: active
-focus: "2026-12-08 17:55Z by date -u: dc is folded for the night on hv decision 168, and holds. The pair on PATH and intentd run 878b33a6473e, for hv's tries (build log: refs/bank/dc/build/878b33a6473e.log). Open for dc: hold 73, the pair rebuild if the ruling on 9f8c7406 is GO; then releasing.md step 2 for 3.7.0 (todos 107 to 109) on that pair, on vc's word; todo 105 on D1."
+focus: "2026-12-08 17:57Z by date -u: dc is folded for the night on hv decision 168, and holds. The pair on PATH and intentd run 878b33a6473e, for hv's tries (build log: refs/bank/dc/build/878b33a6473e.log). Open for dc: hold 73, the pair rebuild on either ruling on 9f8c7406, because Iedc5a6c lands after 878b33a64; then releasing.md step 2 for 3.7.0 (todos 107 to 109) on that pair, on vc's word; todo 105 on D1."
 claims: []
 ---
 
@@ -24,7 +24,7 @@ _(none)_
 
 ## Holds
 
-- Rebuild the pair if the ruling on ST4ef9a52/9f8c7406 is GO. CONDITION: hv's ruling on 9f8c7406, after hv's tries and D1. On GO: its code lands, then dc builds the pair again at that HEAD on vc's word, as todo 111 did at 878b33a6473e (refs/bank/dc/step2/plan.md, section A), and step 2 runs on that pair. On cancel: dc archives this hold, and step 2 runs on the pair at 878b33a6473e.
+- Rebuild the pair before step 2, on EITHER ruling on ST4ef9a52/9f8c7406, because cc's fix for issue Iedc5a6c landed at 8991949e1, after 878b33a64, and changes native/rust, so the pair at 878b33a6473e does not carry it (vc's correction, 2026-12-08). CONDITION: hv's ruling on 9f8c7406, after hv's tries and D1, then vc's word. On GO: the rebuild waits until 9f8c7406's code lands. On cancel: it runs after ic's one CHANGELOG bank lands. dc builds as todo 111 did at 878b33a6473e (refs/bank/dc/step2/plan.md, section A), and step 2 (todos 107 to 109) runs on that pair. (edited)
 
 ## Watch-outs
 

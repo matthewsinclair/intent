@@ -1,0 +1,16 @@
+{
+  "id": "01M9BCVPMW38NDBZ2GQ9WN80QM",
+  "ts": "2026-12-08T17:57:41.149Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 73,
+    "text": "Rebuild the pair before step 2, on EITHER ruling on ST4ef9a52/9f8c7406, because cc's fix for issue Iedc5a6c landed at 8991949e1, after 878b33a64, and changes native/rust, so the pair at 878b33a6473e does not carry it (vc's correction, 2026-12-08). CONDITION: hv's ruling on 9f8c7406, after hv's tries and D1, then vc's word. On GO: the rebuild waits until 9f8c7406's code lands. On cancel: it runs after ic's one CHANGELOG bank lands. dc builds as todo 111 did at 878b33a6473e (refs/bank/dc/step2/plan.md, section A), and step 2 (todos 107 to 109) runs on that pair."
+  }
+}
