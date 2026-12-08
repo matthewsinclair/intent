@@ -266,7 +266,7 @@ From 2026-12-08, design.md is the home of ic's words, and ic banks no version 4 
 
 ### 6.4 Part 2. The words name the files (WP dce065c6, S)
 
-`Unindexed::words()` stays the one home for the words of the CLI and the TUI. The new words, by case:
+`Unindexed::words()` stays the one home for the words of an unindexed entry, and the CLI prints them. The explorer prints none of them, because it asks only text questions and no entry reaches it (hv decision 163). The not-read note is `IndexFreshness::unbuilt_note()`, and every face prints it, the explorer too. The new words, by case:
 
 | Case                                                    | Words                                                                                                                                                             |
 | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -278,7 +278,7 @@ From 2026-12-08, design.md is the home of ic's words, and ic banks no version 4 
 | An outline of a file with no language                   | `the index gives this file no language: neither its extension nor its first line names a language that the index knows. Read the file.`                           |
 
 - The clause "nor in any file without an extension" goes. The paths say which files.
-- The answer names up to 20 files in each entry (section 4, item 7), for the terminal and for the hooks. The TUI's info row is one line, so it names fewer, up to a constant of its own, and counts the rest with `And N more`.
+- The answer names up to 20 files in each entry (section 4, item 7), for the terminal and for the hooks.
 - The MCP answer gets no words. An MCP caller reads `paths`, and the tool description says what to do with them.
 - The new words use a full stop where the old words used " -- " (house style; hv decision 91 asks the same of the seeded text).
 
@@ -293,41 +293,46 @@ From 2026-12-08, design.md is the home of ic's words, and ic banks no version 4 
 
 Both texts are in `surface/dispatch-table.json`. `dispatch-table.md` is generated from it, and `intent llm guide` renders from it.
 
-- The `search` row's `when_to_use`: the passage from "AND WHEN THE ANSWER SAYS `complete: false`" to its end changes to: "SET `lang` TO THE LANGUAGE OF THE CODE YOU LOOK FOR: `lang` and `path` narrow what the answer must cover, and `complete` is judged for that reach alone. WHEN THE ANSWER SAYS `complete: false`, GREP THE FILES THAT IT LISTS, AND TRUST THE INDEX FOR EVERY OTHER FILE. It lists them under `index.unindexed[].paths`. Where an entry's `paths_total` is more than its list, `intent index status` lists them all. A binary file or a symlink is listed under `skipped` and leaves the answer complete." cc's sentence on how the index finds a file's language follows it: "The index finds a file's language by its extension, and for a file whose extension names none, by a `#!` line or a `# shellcheck shell=` line on its first line."
+- The `search` row's `when_to_use`: the passage from "AND WHEN THE ANSWER SAYS `complete: false`" to its end changes to: "SET `lang` TO THE LANGUAGE OF THE CODE YOU LOOK FOR: `lang` and `path` narrow what the answer must cover, and `complete` is judged for that reach alone. WHEN THE ANSWER SAYS `complete: false`, GREP THE FILES THAT IT LISTS, AND TRUST THE INDEX FOR EVERY OTHER FILE. It lists them under `index.unindexed[].paths`, under `index.stale`, and under `index.skipped` where the reason is `too-large` or `unreadable`. Where an entry's `paths_total` is more than its list, `intent index status` lists them all. A binary file or a symlink is listed under `skipped` and leaves the answer complete. WHEN THE ANSWER SAYS `built: false`, the index has not read this tree: grep, and tell the person that `intent index rebuild` reads it. The index finds a file's language by its extension, and for a file whose extension names none, by a `#!` line or a `# shellcheck shell=` line on its first line." Its last two sentences are the `built: false` sentence below and cc's sentence on how the index finds a file's language.
 - The help of the `lang` flag: "Keep only hits in this language, and judge `complete` for it alone; repeatable".
 - The help of the `path` flag: "Keep only hits whose project-relative path matches this glob (`*` within a segment, `**` across), and judge `complete` for these paths alone".
 - `mcp_instructions`: the clause "when it says complete: false, grep the paths it names" becomes true, and it stays. The sentences on a file's language and on `index.unindexed` change as in the `when_to_use` passage. The sentence on ToolSearch stays.
 - The tool description and the server instructions each get one sentence on `built: false`: "the index has not read this tree: grep, and tell the person that intent index rebuild reads it". `index rebuild` is withheld from MCP, and its row says that an agent does not start it unasked.
 - The sentence "The index knows a file's language only by its extension" becomes cc's rule, in both texts: the extension decides first, and for a file whose extension names none, a `#!` line or a `# shellcheck shell=` line on its first line.
 - One home for the shared words: one constant for each rule in `intentsvcs::search::rule` (`REACH`, `GREP`, `CAPPED`, `UNBUILT`, `LANGUAGE`), as `level_words` is for the reference levels. `published_rules()` lists the rules that both texts carry, and `rules_missing_from(text, rules)` is the one comparison, with case, backticks and a flag's `--` set aside. The rules name no face: a text says where its face lists the files in a sentence of its own. The test `the_published_text_carries_each_languages_reference_gap` (`native/rust/crates/intent-cli/src/mcp.rs`) pins both texts to that home for the levels. A sibling test does the same for the rules.
+- Both texts give the rules first, and the levels and level 3 after them (issue I2cb3696). Claude Code gives the model only the first 4096 characters of a tool's description and of a server's instructions, and each text is longer. The test `each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model` (`mcp.rs`) fails when a rule ends after that cut in either text. The cut has one name there, `CLAUDE_CODE_CUT`.
 
 ### 6.7 Part 5. The rule in the root files, and its copies (WP f0ff58b9, S)
 
-- `lib/templates/llm/_AGENTS.md` gets a section of its own, "## Finding code", in the CLI form, for any agent (draft below).
-- `lib/templates/llm/_CLAUDE.md`'s "Finding code" points to that section for the rule, and keeps only what is Claude's: the MCP tool and the step that loads it (draft below).
+- `lib/templates/llm/_AGENTS.md` gets a section of its own, "## Finding code", in the CLI form, for any agent (below, as it landed).
+- `lib/templates/llm/_CLAUDE.md`'s "Finding code" points to that section for the rule, and keeps only what is Claude's: the MCP tool and the step that loads it (below, as it landed).
 - The four copies of the prior-art sentence get one home: the new section of `_AGENTS.md`. The `MODULES.md` bullet, the Highlander rule and the two skills then point to it. The two templates, the two skills and the Highlander rule are all on cc's paths (vc, 2026-12-08, from the roster). cc names the builder in its WP, and ic gives the words and their shape. All four copies change in one bank, so no copy says something different.
 - The sibling test of Part 4 also pins the two templates to the one home: each template carries `rule::REACH` and `rule::GREP`, and the test calls `rules_missing_from` with those two. The build embeds the templates.
 - Each Intent project gets the new root files at its first `intent upgrade` after the cut. `agents_sync_parity.rs` asserts properties and lists no sections, so a new section passes it.
 
-Draft for `_AGENTS.md`:
+The section in `_AGENTS.md`, as it landed:
 
 > ## Finding code
 >
-> Search source code with Intent's index before you use grep:
+> Search source code with Intent's index first, and fall back to grep only where its answer is not complete. Ask the index with these commands:
 >
 > - `intent search --kind def --lang <lang> <name>` finds where a name is defined.
 > - `intent search --context <name> --lang <lang>` finds a definition and the places that call it.
 > - `intent search --outline <path>` lists the symbols in a file, with their lines.
 >
-> Set `--lang` to the language of the code: `--lang` and `--path` narrow what the answer must cover, and `complete` is judged for that reach alone. When the answer is not complete, grep the files that it lists, and trust the index for every other file. Its notes list them, and `--json` lists them under `index.unindexed[].paths`. Grep is also the tool for a regular expression, for each literal occurrence of a text, and for text that is not source code.
+> Set `--lang` to the language of the code: `--lang` and `--path` narrow what the answer must cover, and `complete` is judged for that reach alone. When the answer is not complete, grep the files that it lists, and trust the index for every other file. Its notes and warnings list them. In `--json` they are under `index.unindexed[].paths`, under `index.stale`, and under `index.skipped` where the reason is `too-large` or `unreadable`. A note on a language names up to 20 files and counts all of them, and `intent index status` lists them all.
+>
+> The index names symbols only in the languages that the project declares and this build can parse, and `intent index status` shows each declared language's grammar. The index finds a file's language by its extension, and for a file whose extension names none, by a `#!` line or a `# shellcheck shell=` line on its first line. An index that has not read the whole tree answers not complete. When a note says that the index has not read this tree: grep, and tell the person that `intent index rebuild` reads it.
+>
+> Grep is also the tool for a regular expression, for each literal occurrence of a text, and for text that is not source code.
 
-Draft for `_CLAUDE.md` (the load step in dc's words):
+The section in `_CLAUDE.md`, as it landed (the load step in dc's words):
 
 > ## Finding code
 >
-> The "Finding code" section of AGENTS.md is the rule. In Claude Code, use the MCP tool `mcp__intent__intent_search` in place of the CLI. Claude Code loads it at session start, because the server marks it to load. Where it is not loaded, `/in-session` loads it through ToolSearch. Call it with `kind` set to `def` and the name as `query`, with `context` set to the name, or with `outline` set to a path. Set `lang` to the language of the code: `lang` and `path` narrow what the answer must cover, and `complete` is judged for that reach alone. When the answer says `complete: false`, grep the files that it lists, and trust the index for every other file. It lists them under `index.unindexed[].paths`.
+> The "Finding code" section of AGENTS.md is the rule. In Claude Code, use the MCP tool `mcp__intent__intent_search` in place of the CLI. Claude Code loads it at session start, because the server marks it to load. Where it is deferred, `/in-session` loads it through ToolSearch. Where the project has no `intent` server, use the CLI. Call the tool with `kind` set to `def` and the name as `query`, with `context` set to the name, or with `outline` set to a path. Set `lang` to the language of the code: `lang` and `path` narrow what the answer must cover, and `complete` is judged for that reach alone. When the answer says `complete: false`, grep the files that it lists, and trust the index for every other file. It lists them under `index.unindexed[].paths`, under `index.stale`, and under `index.skipped` where the reason is `too-large` or `unreadable`.
 
-Draft for the four copies:
+The sentence in the four copies, as it landed:
 
 > To check for prior art, search with Intent's index first, as the "Finding code" section of AGENTS.md says. Where the project keeps a registry, `intent modules find <name>` searches that as well.
 
