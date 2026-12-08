@@ -1,0 +1,15 @@
+{
+  "id": "01M9B4KRHT87ZH99Y04GRK157V",
+  "ts": "2026-12-08T15:33:32.354Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Id8c1962323d24c33"
+  },
+  "payload": {
+    "severity": "high",
+    "title": "A def question by an Elixir module's last segment matches nothing, and its answer can say complete: true"
+  }
+}

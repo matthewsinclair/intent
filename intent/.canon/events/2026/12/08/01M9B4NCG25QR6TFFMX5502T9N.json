@@ -1,0 +1,16 @@
+{
+  "id": "01M9B4NCG25QR6TFFMX5502T9N",
+  "ts": "2026-12-08T15:34:25.538Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 117,
+    "text": "WAITS ON hv (put in vc's window after 15:34Z by vc's date -u): cc's todo 117 report meets hv decision 150's trigger for (b). The bash grammar hides 102 of 366 function definitions in the failing zsh files (Herdrtool 46 of 136, all in lib/), and 11 of devbin's vendored bash files fail on valid forms in every project that vendors devbin. Each answer names the files, so nothing is falsely absent, but each shell question there answers complete: false. One question, two parts: (b) b1 bash grammar as now, b2 a zsh grammar (L), b3 zsh as text (XS); (n) cc, S: a question counts a failing file only when its text holds the asked name. cc recommends b1 with (n) in this cut."
+  }
+}

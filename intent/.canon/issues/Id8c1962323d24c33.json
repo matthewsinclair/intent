@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Id8c1962323d24c33",
+  "origin": "01M9B4KRHT87ZH99Y04GRK157V",
+  "realised": true,
+  "slug": "a-def-question-by-an-elixir-module-s-last-segmen",
+  "title": "A def question by an Elixir module's last segment matches nothing, and its answer can say complete: true",
+  "status": "open",
+  "severity": "high",
+  "created": "2026-12-08",
+  "reporter": "Matthew Sinclair",
+  "body": "Found on 2026-12-08 by laksa-ic, checked by laksa-vc at 15:32Z by its date -u, and relayed to intent-vc. Seen on the dev pair `intent 3.6.3 (dev, f8cfa924b35f)`.\n\n- In Laksa, `intent_search` with kind def, query `LogText` and lang elixir matched 0. The same question with query `Laksa.LogText` gives 1 hit: lib/laksa/log_text.ex, subkind module, lines 1 to 173. laksa-ic saw the same for `ApiKeyFixture`.\n- In Intent's own tree, between 15:30Z and 15:33Z by intent-vc's date -u, kind def, query `BadExample` and lang elixir matched 0 with `complete: true`. The index holds the module `ImplTrueOnCallbacks.BadExample` (subkind module) in intent/plugins/claude/rules/elixir/code/impl-true-on-callbacks/bad.exs.\n\nWhat is wrong: an Elixir module's definition carries its whole dotted name, and a def question matches only the whole name. A question by the module's last segment gets no hit, and its `complete` flag does not warn, because the flag is about files that the index did not read. The rule in AGENTS.md tells an agent to trust the index for every file that an answer does not list. So an agent that checks for prior art by a module's short name reads \"no such module\", which is false.\n\nExpected: a def question matches a symbol whole, or by its last segments after `.` or `::`, as `in` already matches a container (`container_matches` in native/rust/crates/intentsvcs/src/search.rs). So `LogText` finds `Laksa.LogText`, and `BadExample` finds `ImplTrueOnCallbacks.BadExample`. A context question by the short name finds the same definition and its calls.\n"
+}

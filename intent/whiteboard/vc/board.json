@@ -3677,9 +3677,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 117,
-      "text": "After the move: cc's AC-00.1 run (13:46:48Z to 13:50:18Z) shows shell/parse-errors in 9 to 21 files of each fleet project it asked, so most --lang shell questions answer complete: false and name up to 20 files to grep. hv decision 153 weighed the binary's cost and the bats mask, not this rate. cc names the forms that fail, eg zsh syntax under the bash grammar, and vc puts the result to hv: keep as is, or fix the commonest forms before the cut.",
+      "text": "WAITS ON hv (put in vc's window after 15:34Z by vc's date -u): cc's todo 117 report meets hv decision 150's trigger for (b). The bash grammar hides 102 of 366 function definitions in the failing zsh files (Herdrtool 46 of 136, all in lib/), and 11 of devbin's vendored bash files fail on valid forms in every project that vendors devbin. Each answer names the files, so nothing is falsely absent, but each shell question there answers complete: false. One question, two parts: (b) b1 bash grammar as now, b2 a zsh grammar (L), b3 zsh as text (XS); (n) cc, S: a question counts a failing file only when its text holds the asked name. cc recommends b1 with (n) in this cut.",
       "state": "live",
-      "recorded_at": "2026-12-08T13:55:37.136Z"
+      "recorded_at": "2026-12-08T13:55:37.136Z",
+      "edited_at": "2026-12-08T15:34:25.538Z"
     },
     {
       "node": "vc",
@@ -8846,6 +8847,11 @@
       "id": "01M9B49PQK0P3EW2RZ21PCB054",
       "sender": "cc",
       "handled_at": "2026-12-08T15:28:42.496Z"
+    },
+    {
+      "id": "01M9B4KGBHJK6QBVB2VJGB9R96",
+      "sender": "cc",
+      "handled_at": "2026-12-08T15:34:20.358Z"
     }
   ]
 }
