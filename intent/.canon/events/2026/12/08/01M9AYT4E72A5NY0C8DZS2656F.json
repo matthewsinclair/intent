@@ -1,0 +1,16 @@
+{
+  "id": "01M9AYT4E72A5NY0C8DZS2656F",
+  "ts": "2026-12-08T13:52:09.671Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 69,
+    "text": "The D1 drives for 9f8c7406, on hv's approval of dc's sample as written (hv decision 160): eight claude -p drives in a scratch clone at the trial commit f8cfa924b, in one light Desk slot, then D1 on their transcripts. The kit is ready: refs/bank/dc/d1/notes.md, and its setup.sh approves the intent server in the clone. The machine is on the trial pair, and vc gave the go. Released when the Desk grants the queued light slot 01M9AYH6N89PD4DG0Z1B5NB7FN after hv's move (fold order 49)."
+  }
+}

@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 3e42c3cb-016e-4a42-b1b5-66a8c58d51db
-heartbeat_at: 2026-12-08 13:34Z
+heartbeat_at: 2026-12-08 13:52Z
 status: active
-focus: "2026-12-08 13:11Z by date -u: hold 68 is done: bin/devbin build all at main f8cfa924b passed, and the pair, intent 3.6.3 (dev, f8cfa924b35f), is promoted into native/rust/target/release. Hold 69 (the D1 drives, one light slot) waits for the Desk's switch to that pair (hv decision 158) and vc's go. Todos 107 to 109 run once at the final HEAD. Search code with the index first."
+focus: "2026-12-08 13:52Z by date -u: dc holds on fold order 49 until the bounce after hv's move. Hold 69 (the D1 drives) is released when the Desk grants the queued light slot 01M9AYH6N89PD4DG0Z1B5NB7FN; the machine is on the trial pair f8cfa924b35f, and vc gave the go. Todos 107 to 109 run once at the final HEAD. Search code with the index first."
 claims: []
 ---
 
@@ -24,7 +24,7 @@ _(none)_
 
 ## Holds
 
-- The D1 drives for 9f8c7406, on hv's approval of dc's sample as written (hv decision 160): eight claude -p drives in a scratch clone at the trial commit, in one light Desk slot, then D1 on their transcripts. The kit is ready: refs/bank/dc/d1/notes.md. Released when the Desk has switched the machine to the trial pair after hold 68 (hv decision 158) and vc gives the go. (edited)
+- The D1 drives for 9f8c7406, on hv's approval of dc's sample as written (hv decision 160): eight claude -p drives in a scratch clone at the trial commit f8cfa924b, in one light Desk slot, then D1 on their transcripts. The kit is ready: refs/bank/dc/d1/notes.md, and its setup.sh approves the intent server in the clone. The machine is on the trial pair, and vc gave the go. Released when the Desk grants the queued light slot 01M9AYH6N89PD4DG0Z1B5NB7FN after hv's move (fold order 49). (edited)
 
 ## Watch-outs
 
