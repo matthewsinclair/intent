@@ -1,0 +1,15 @@
+{
+  "id": "01M9ASBVCK1FCJP9A8E1YBYGKG",
+  "ts": "2026-12-08T12:16:58.771Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-08, first-hand in vc's question dialog, read by 12:16Z on vc's date -u; the options' wording vc's, from dc's sample plan) D1 RUNS BEFORE THE RULING ON ST4ef9a52 WP 9f8c7406, THE LINE BEFORE A ONE-NAME GREP. hv chose \"A: D1 as written (Recommended)\". On the trial pair, dc runs eight headless drives (S, one light slot), and vc runs D1 on hv's trial session and on the team's sessions. Two or more counting findings: dc builds 9f8c7406 (M) before the cut. None: cc proposes its cancel. One: that question runs twice more. The kit and the sample are in dc's hold 69."
+  }
+}
