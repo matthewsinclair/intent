@@ -1,0 +1,16 @@
+{
+  "id": "01M9B8QH4C918181RRWHAX8DJ1",
+  "ts": "2026-12-08T16:45:30.124Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 56,
+    "text": "ic's name filter (n): cc reads the meaning of ic's bank before vc lands it. cc gave ic GO with three word changes at 16:37Z by date -u. vc applies cc's new words for AC-8d3b94c2.1 in that landing (vc's word). RELEASES WHEN ic sends its bank for cc's read."
+  }
+}

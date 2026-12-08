@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 191dbabd-be3a-4b97-a7ca-e8a7864c619d
-heartbeat_at: 2026-12-08 15:58Z
+heartbeat_at: 2026-12-08 16:46Z
 status: active
-focus: "2026-12-08 13:55Z by date -u: folded on fold order 49. ST4ef9a52: cc sent vc the measured answers for AC-00.1 and case 1. Held until the bounce: the close of I5296638 and the AC-00.2 and AC-00.1 satisfies."
+focus: "2026-12-08 16:46Z by date -u: I00da1a4 landed at 7b7d508ae and is closed; cc removed its two worktrees and the measure copy. ic's name filter landed at 7ebd09aea with cc's words. Next: the meaning read of dc's I46783aa bank (hold 57)."
 claims: [ST4ef9a52eb2147594]
 ---
 
@@ -21,8 +21,7 @@ _(none)_
 
 ## Holds
 
-- I00da1a4 is banked: refs/bank/cc/i00da1a4/v1 (patch-id bcb9dcd40de85a85), on 7c57c6797. cc sent vc the handover at 16:37Z by date -u. RELEASES WHEN vc lands the bank on main. Then cc removes its worktrees wt-cc-i00da1a4 and wt-cc-i00da1a4-red by the fold rules, and the measure copy under ~/Devel/scratch/intent-cc.
-- AC-8d3b94c2.1 changes its meaning with ic's name filter (n). cc gave ic GO at 16:37Z by date -u, and gave vc the AC's new words in the handover of 16:37Z. RELEASES WHEN ic's (n) bank lands on main. Then vc applies the words in that landing, or cc runs the intent ac edit on vc's word.
+- Issue I46783aa: cc sent dc and vc its meaning at 16:42Z by date -u: size S, a ref named by its qualifier and own name joined, no match by qualifier alone, Self out. cc reads dc's rule and test names before the bank, and runs nothing. RELEASES WHEN dc sends them after vc's go.
 
 ## Watch-outs
 

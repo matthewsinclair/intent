@@ -1,0 +1,15 @@
+{
+  "id": "01M9B8QHJY5Y91E2J0A3M9XRSH",
+  "ts": "2026-12-08T16:45:30.590Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Issue I46783aa: cc sent dc and vc its meaning at 16:42Z by date -u: size S, a ref named by its qualifier and own name joined, no match by qualifier alone, Self out. cc reads dc's rule and test names before the bank, and runs nothing. RELEASES WHEN dc sends them after vc's go."
+  }
+}
