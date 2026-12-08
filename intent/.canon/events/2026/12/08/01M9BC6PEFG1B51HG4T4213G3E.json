@@ -1,0 +1,16 @@
+{
+  "id": "01M9BC6PEFG1B51HG4T4213G3E",
+  "ts": "2026-12-08T17:46:12.815Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 80,
+    "text": "ST4ef9a52 trial on the dev pair. The release is 3.7.0 (hv decision 167). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). D1 at ONE: dc's ten drives have no counting finding (bc84ef794 and round 2 in slot WTBX), and vc's autopsy of the team's sessions found one, ic's one-name grep of desk_given in seat.rs after its compact (session 0a3b71a6, line 1969), with the index tool loaded (AC-00.3, 64c6ee9e1); GO if hv's trial session adds one, else cc proposes the cancel; vc runs the team autopsy again at the ruling (and for AC-00.5 before the release run). dc built the pair for hv's tries at 878b33a6473e (todo 111, GREEN, 17:33:56Z to 17:35:45Z by dc's date -u), and vc gave hv the tries in vc's window (AC-00.4, hv directive 3). In this cut, by hv's rule to fix every open issue: cc's Iedc5a6c (S, 3.6.3 has it), a def question or a listing by filter reads every index_file row for each symbol; cc builds it now. Next: hv's tries and trial session; D1 on that session and the ruling on 9f8c7406; then ic's one CHANGELOG bank for what lands after 878b33a64, ONE rebuild of the pair at that HEAD, releasing.md step 2 (dc's todos 107 to 109), the dry run and the cut, to local and upstream only (hv decision 164). Main 10e734a7c is pushed; the next push meets the hook."
+  }
+}
