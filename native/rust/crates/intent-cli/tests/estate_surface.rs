@@ -111,6 +111,17 @@ impl Host {
     path
   }
 
+  /// A session file that a crash left, at a pid that another process holds
+  /// now: the start it records is not that process's, so it reads as gone.
+  fn crashed_session(&self, pid: u32, session_id: &str, name: &str) -> PathBuf {
+    let path = self.session(pid, session_id, name, &self.project, "busy");
+    let mut body: serde_json::Value =
+      serde_json::from_slice(&std::fs::read(&path).expect("read it")).expect("json");
+    body["procStart"] = serde_json::Value::from("not running");
+    std::fs::write(&path, serde_json::to_vec_pretty(&body).unwrap()).expect("rewrite it");
+    path
+  }
+
   /// A board for `node` in the project, carrying `session_id` in its header.
   fn board(&self, node: &str, session_id: &str, focus: &str) {
     let dir = self.project.join("intent/whiteboard").join(node);
@@ -1809,6 +1820,43 @@ fn a_live_holder_that_restarted_is_named_as_its_session_is_now() {
   );
   assert!(row.ends_with(&format!(", pid {me}")), "{row}");
   assert!(!text.contains("done (Branch)"), "{text}");
+}
+
+/// Issue I362327f: **a dead session file with the holder's id hides no live
+/// holder.** A crash can leave a dead file with the id of a session that runs
+/// again, and the files are read in path order. Here the dead file comes
+/// first: `1.json` sorts before the file of every other pid. The take names
+/// the live file, the reader reads the desk as worn, and a take under the same
+/// name over the live holder is refused.
+#[test]
+fn a_dead_file_with_the_holders_id_hides_no_live_holder() {
+  let host = Host::new();
+  let me = std::process::id();
+  host.crashed_session(1, "s-desk", "done (Branch)");
+  host.session(me, "s-desk", "gladstone-desk", &host.project, "idle");
+  ok_out(&slot(&host, "s-desk", &["control", "take"]));
+  let path = host
+    .home
+    .join(".local/state/intent/estate/slots/controller.json");
+  let record: serde_json::Value =
+    serde_json::from_slice(&std::fs::read(&path).expect("read the record")).expect("json");
+  assert_eq!(record["name"], "gladstone-desk", "{record}");
+  assert_eq!(record["pid"], me, "{record}");
+
+  let status = host.status_json();
+  assert!(status["controller_orphaned"].is_null(), "{status}");
+
+  host.session(
+    dead_pid(),
+    "s-peer",
+    "gladstone-desk",
+    &host.project,
+    "idle",
+  );
+  let refused = slot(&host, "s-peer", &["control", "take"]);
+  let err = String::from_utf8_lossy(&refused.stderr);
+  assert_eq!(refused.status.code(), Some(1), "{err}");
+  assert!(err.contains("which is still live"), "{err}");
 }
 
 /// One MCP tool call on the host's project, its answer's text parsed as JSON.

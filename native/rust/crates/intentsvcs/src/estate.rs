@@ -524,6 +524,28 @@ pub fn alive(session: &ClaudeSession, starts: &BTreeMap<u32, String>) -> bool {
   starts.get(&session.pid) == Some(&squeeze(&session.proc_start))
 }
 
+/// The session file that names `session_id`: a live one first, else the
+/// first file that names it, and `None` when no file names it. `live` says
+/// whether a file's session runs.
+///
+/// **A DEAD FILE DOES NOT HIDE A LIVE SESSION** (issue I362327f). A crash can
+/// leave a dead file with the id of a session that runs again, and the files
+/// are read in path order, so the first file that names an id is not always
+/// the live one. The reader, the caller of a slot verb and `control take`'s
+/// liveness test each ask this.
+pub fn live_first<'a>(
+  sessions: &'a [ClaudeSession],
+  session_id: &str,
+  live: impl Fn(&ClaudeSession) -> bool,
+) -> Option<&'a ClaudeSession> {
+  let mut named = sessions.iter().filter(|s| s.session_id == session_id);
+  let first = named.next()?;
+  if live(first) {
+    return Some(first);
+  }
+  Some(named.find(|s| live(s)).unwrap_or(first))
+}
+
 /// One board's node header, under a schema this build reads.
 pub fn parse_board_header(path: &Path, text: &str) -> Result<BoardHeader, Unreadable> {
   let unreadable = |why: String| Unreadable {
@@ -597,28 +619,23 @@ pub fn join(gathered: Gathered, now: OffsetDateTime) -> EstateStatus {
   // the orphaned state answers to the same liveness every session row does.
   let desk = crate::seat::desk_given(&slots, |id| {
     let starts = starts.as_ref()?;
-    Some(
-      sessions
-        .iter()
-        .find(|s| s.session_id == id)
-        .is_some_and(|s| alive(s, starts)),
-    )
+    let live = |s: &ClaudeSession| alive(s, starts);
+    Some(live_first(&sessions, id, live).is_some_and(live))
   });
+  // A liveness read that could not answer leaves liveness unknown, which renders
+  // as alive: the failure is listed, and nobody is called gone on it.
+  let runs = |s: &ClaudeSession| starts.as_ref().is_none_or(|st| alive(s, st));
   // **THE HOLDER IS NAMED BY ITS SESSION AS IT IS NOW** (issue I86c2768): the
   // session file that made the desk worn gives `controller` its name and pid,
   // so every face names the session that `control take` knows by its id.
   let holder = match &desk {
-    crate::seat::Desk::Worn(record) => sessions
-      .iter()
-      .find(|s| s.session_id == record.session_id)
-      .map(|s| (s.name.clone(), s.pid)),
+    crate::seat::Desk::Worn(record) => live_first(&sessions, &record.session_id, runs),
     crate::seat::Desk::Free | crate::seat::Desk::Orphaned(_) => None,
-  };
+  }
+  .map(|s| (s.name.clone(), s.pid));
   let running_idle = slots::running_idle_value(&slots, |by| {
-    sessions
-      .iter()
-      .find(|s| s.session_id == by)
-      .filter(|s| s.status == IDLE && starts.as_ref().is_none_or(|st| alive(s, st)))
+    live_first(&sessions, by, runs)
+      .filter(|s| s.status == IDLE && runs(s))
       .map(|s| s.name.clone())
   });
   let held_by = slots.held_by();
@@ -628,9 +645,7 @@ pub fn join(gathered: Gathered, now: OffsetDateTime) -> EstateStatus {
   let mut rows: Vec<SessionRow> = sessions
     .into_iter()
     .map(|session| {
-      // A liveness read that could not answer leaves liveness unknown, which renders
-      // as alive: the failure is listed, and nobody is called gone on it.
-      let is_alive = starts.as_ref().is_none_or(|s| alive(&session, s));
+      let is_alive = runs(&session);
       let at = projects.get(&session.cwd).cloned().flatten();
       let board = at.as_ref().and_then(|p| {
         p.boards

@@ -13,7 +13,7 @@
 //! it is the host's control record, under the user's state dir, and whether
 //! that controller's session is still running is the same pid-and-start check
 //! `control take` makes. Nothing here writes, so no second record can go stale.
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use crate::estate::slots::{ControllerRecord, Slots};
 
@@ -24,12 +24,19 @@ pub const UNDECLARED_MEDIATOR: &str = "vc";
 /// session's `cwd` stands in (folded out of a worktree), whose header records
 /// `session_id`. `None` for a session in no project, or bound to no board.
 pub fn session_node(cwd: &Path, session_id: &str) -> Option<String> {
+  sits(cwd, session_id).map(|(_, node)| node)
+}
+
+/// The root of the project a session sits in, and the node it sits as, read
+/// as [`session_node`] says.
+fn sits(cwd: &Path, session_id: &str) -> Option<(PathBuf, String)> {
   let mut ignored = Vec::new();
-  crate::estate::project_at(cwd, &mut ignored)?
+  let at = crate::estate::project_at(cwd, &mut ignored)?;
+  let board = at
     .boards
     .into_iter()
-    .find(|b| b.session_id.as_deref() == Some(session_id))
-    .map(|b| b.moniker)
+    .find(|b| b.session_id.as_deref() == Some(session_id))?;
+  Some((at.root, board.moniker))
 }
 
 /// The mediator of the board in the project at `cwd`: the seat hv is reached
@@ -75,11 +82,14 @@ pub fn never_started(node: &crate::model::WbNode, human: &str) -> bool {
   node.moniker != human && node.session_id.is_none()
 }
 
-/// Where a session sits: its node and that board's mediator.
+/// Where a session sits: its node, that board's mediator, and the root of the
+/// project the board is in, which a slot request's successor test reads
+/// (issue I4a3fa16).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Seat {
   pub node: String,
   pub mediator: String,
+  pub project: PathBuf,
 }
 
 impl Seat {
@@ -92,10 +102,11 @@ impl Seat {
 /// The seat of a session whose `cwd` and id are known, or `None` when it is
 /// bound to no node.
 pub fn seat_of(cwd: &Path, session_id: &str) -> Option<Seat> {
-  let node = session_node(cwd, session_id)?;
+  let (project, node) = sits(cwd, session_id)?;
   Some(Seat {
     mediator: mediator_of(cwd),
     node,
+    project,
   })
 }
 
@@ -243,6 +254,7 @@ mod tests {
     let seat = |node: &str| Seat {
       node: node.to_string(),
       mediator: UNDECLARED_MEDIATOR.to_string(),
+      project: PathBuf::from("/p"),
     };
     assert!(seat("vc").mediates());
     assert!(!seat("cc").mediates());

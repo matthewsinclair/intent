@@ -12028,14 +12028,24 @@ fn estate_slots(m: &ArgMatches) -> Result<(), Failure> {
     }
     "start" => {
       let named = named_set("--named", opt(a, "named")?)?;
-      let path =
-        slots::start(&dirs, &caller, &subject, named, given(a, "relayed")).map_err(slot_fail)?;
+      let (_, claude) = intentsvcs::estate::host_slot_dirs().map_err(estate_fail)?;
+      let path = slots::start(
+        &dirs,
+        &claude,
+        &caller,
+        &subject,
+        named,
+        given(a, "relayed"),
+      )
+      .map_err(slot_fail)?;
       wrote(path);
       Ok(())
     }
     "release" => {
+      let (_, claude) = intentsvcs::estate::host_slot_dirs().map_err(estate_fail)?;
       let path = slots::release(
         &dirs,
+        &claude,
         &caller,
         &subject,
         opt(a, "result")?.as_deref(),

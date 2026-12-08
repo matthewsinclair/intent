@@ -91,10 +91,8 @@ pub enum SlotError {
     state: String,
     verb: String,
   },
-  #[error(
-    "request `{id}` was asked by session `{by}`, and only that session starts or releases it"
-  )]
-  NotAsker { id: String, by: String },
+  #[error("request `{id}` is held by session `{by}`, and this session may not start or release it")]
+  NotHolder { id: String, by: String },
   #[error("no lane `{lane}` is open")]
   NoLane { lane: String },
   #[error("lane `{lane}` holds {held} of its capacity {capacity}, so one more is over it")]
@@ -195,7 +193,7 @@ impl crate::remedy::Remedy for SlotError {
       ),
       Self::NoRequest { .. } => "check the id with `intent estate status`. Nothing was written.".to_string(),
       Self::WrongState { .. } => "check the request's state with `intent estate status`; a finished request takes no further step, and a new booking is a new `intent estate slots ask`. Nothing was written.".to_string(),
-      Self::NotAsker { .. } => "run it from the session that asked; the controller ends someone else's request with `revoke`. Nothing was written.".to_string(),
+      Self::NotHolder { .. } => "run it from the session that holds it. Once that session is gone, the next session of the node that asked, in the same project, runs it: run `intent wb pickup --node <node>` first, so that the board records this session. A request whose asking session no board recorded, or one asked by an older intent, has no successor: the controller ends it with `revoke`, and the node asks again. Nothing was written.".to_string(),
       Self::NoLane { .. } => "open it with `intent estate lane open <lane> --type <type> --capacity <n>`, or name an open lane. Nothing was written.".to_string(),
       Self::OverCapacity { .. }
       | Self::LoadOver { .. }
@@ -368,8 +366,8 @@ pub(crate) fn no_sessions_dir_remedy(configured: bool) -> String {
   }
 }
 
-/// The session file naming `session_id`, `None` when every file read and none
-/// names it.
+/// The session file naming `session_id`, a live one first, `None` when every
+/// file read and none names it.
 ///
 /// **ONLY A READ THAT SAW EVERY FILE MAY SAY "NONE"** (issue 0680). A missing
 /// sessions directory, one that will not list, and a file that will not read
@@ -377,6 +375,11 @@ pub(crate) fn no_sessions_dir_remedy(configured: bool) -> String {
 /// does not exist goes looking in the wrong place: the measured case was a
 /// script that had unset `CLAUDE_CONFIG_DIR`, so the default directory was
 /// read, and it is not there on a host that sets the variable.
+///
+/// **A DEAD FILE DOES NOT HIDE A LIVE SESSION** (issue I362327f). Where more
+/// than one file names the id, their liveness picks the live one, by
+/// [`super::live_first`], and a liveness read that cannot answer refuses, as
+/// `control take` does. One file is taken as found, with no liveness read.
 fn session_named(claude_dir: &Path, session_id: &str) -> Result<Option<ClaudeSession>, SlotError> {
   let mut unreadable = Vec::new();
   let sessions = super::read_sessions(claude_dir, &mut unreadable).map_err(|e| match e {
@@ -388,8 +391,19 @@ fn session_named(claude_dir: &Path, session_id: &str) -> Result<Option<ClaudeSes
       why: other.to_string(),
     },
   })?;
-  match sessions.into_iter().find(|s| s.session_id == session_id) {
-    Some(found) => Ok(Some(found)),
+  let pids: Vec<u32> = sessions
+    .iter()
+    .filter(|s| s.session_id == session_id)
+    .map(|s| s.pid)
+    .collect();
+  let starts = if pids.len() > 1 {
+    Some(super::read_liveness(&pids).map_err(|u| SlotError::NoLiveness { why: u.why })?)
+  } else {
+    None
+  };
+  let live = |s: &ClaudeSession| starts.as_ref().is_some_and(|st| super::alive(s, st));
+  match super::live_first(&sessions, session_id, live) {
+    Some(found) => Ok(Some(found.clone())),
     None if unreadable.is_empty() => Ok(None),
     None => Err(SlotError::SessionFileUnreadable {
       session_id: session_id.to_string(),
@@ -480,6 +494,20 @@ pub struct AskRecord {
   pub place_of: Option<String>,
   pub by: String,
   pub node: Option<String>,
+  /// Where the asker sat: `None` for an asker whose session no board records,
+  /// and in an ask written before the field. `None` is not written, so an
+  /// earlier ask reads the same (issue I4a3fa16).
+  #[serde(default, skip_serializing_if = "Option::is_none")]
+  pub seat: Option<AskSeat>,
+}
+
+/// Where the asker sat when it asked: the node its board records, and that
+/// project's root (issue I4a3fa16). The node's next session in the same
+/// project succeeds the holder once the holder's session is gone.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct AskSeat {
+  pub node: String,
+  pub project: PathBuf,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -519,6 +547,11 @@ pub struct StartRecord {
   pub schema: String,
   pub named: BTreeMap<String, String>,
   pub relayed: bool,
+  /// The session that started it, which holds it from then on: the asker or
+  /// its successor (issue I4a3fa16). `None` in a start written before the
+  /// field, whose starter was the asker; then not written.
+  #[serde(default, skip_serializing_if = "Option::is_none")]
+  pub by: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -649,6 +682,17 @@ impl Request {
   pub fn id(&self) -> &str {
     &self.ask.record.id
   }
+
+  /// The session that holds it: the one that started it, else the asker
+  /// (issue I4a3fa16). A start written before the start record named its
+  /// starter was the asker's.
+  pub fn holder(&self) -> &str {
+    self
+      .start
+      .as_ref()
+      .and_then(|s| s.record.by.as_deref())
+      .unwrap_or(&self.ask.record.by)
+  }
 }
 
 /// Everything under `slots/`, read.
@@ -703,25 +747,26 @@ impl Slots {
       .count()
   }
 
-  /// The request ids each session holds, granted or running.
+  /// The request ids each session holds, granted or running, by
+  /// [`Request::holder`].
   pub fn held_by(&self) -> BTreeMap<String, Vec<String>> {
     let mut out: BTreeMap<String, Vec<String>> = BTreeMap::new();
     for r in self.requests.iter().filter(|r| r.holding()) {
       out
-        .entry(r.ask.record.by.clone())
+        .entry(r.holder().to_string())
         .or_default()
         .push(r.id().to_string());
     }
     out
   }
 
-  /// The sessions holding a running request.
+  /// The sessions holding a running request, by [`Request::holder`].
   pub fn running_by(&self) -> BTreeSet<String> {
     self
       .requests
       .iter()
       .filter(|r| r.state() == ReqState::Running)
-      .map(|r| r.ask.record.by.clone())
+      .map(|r| r.holder().to_string())
       .collect()
   }
 
@@ -1633,6 +1678,10 @@ pub fn ask(
       place_of: args.place_of,
       by: caller.session_id.clone(),
       node: caller.node.clone(),
+      seat: caller.seat.as_ref().map(|s| AskSeat {
+        node: s.node.clone(),
+        project: s.project.clone(),
+      }),
     },
   )?;
   Ok((id, path))
@@ -1887,15 +1936,29 @@ pub fn revoke(dirs: &Dirs, caller: &Caller, id: &str, why: &str) -> Result<PathB
   Ok(path)
 }
 
-fn ensure_asker(r: &Request, caller: &Caller) -> Result<(), SlotError> {
-  if r.ask.record.by == caller.session_id {
-    Ok(())
-  } else {
-    Err(SlotError::NotAsker {
-      id: r.id().to_string(),
-      by: r.ask.record.by.clone(),
-    })
+/// Whether `caller` may start or release `r`: its holder, or a successor.
+///
+/// **A BOUNCE ORPHANS NO REQUEST** (issue I4a3fa16). A successor sits as the
+/// node that the ask recorded, in the same project, while the holder's session
+/// is not live. The liveness test is `control take`'s, so a read that cannot
+/// answer refuses (issue 0680). An ask that recorded no seat keeps the rule
+/// from before the fix: only its holder.
+fn ensure_holder(r: &Request, caller: &Caller, claude_dir: &Path) -> Result<(), SlotError> {
+  let holder = r.holder();
+  if holder == caller.session_id {
+    return Ok(());
   }
+  let successor = match (&r.ask.record.seat, &caller.seat) {
+    (Some(asked), Some(sits)) => asked.node == sits.node && asked.project == sits.project,
+    _ => false,
+  };
+  if successor && !session_live(claude_dir, holder)? {
+    return Ok(());
+  }
+  Err(SlotError::NotHolder {
+    id: r.id().to_string(),
+    by: holder.to_string(),
+  })
 }
 
 fn show_named(named: &BTreeMap<String, String>) -> String {
@@ -1911,9 +1974,12 @@ fn show_named(named: &BTreeMap<String, String>) -> String {
 }
 
 /// `slots start`: the holder starts a granted request, naming the set the ask
-/// named.
+/// named. The asker holds it, or its successor once the asker's session is
+/// gone, read from the session files under `claude_dir` (`ensure_holder`).
+/// The start record names the starter, which holds it from then on.
 pub fn start(
   dirs: &Dirs,
+  claude_dir: &Path,
   caller: &Caller,
   id: &str,
   named: BTreeMap<String, String>,
@@ -1921,7 +1987,7 @@ pub fn start(
 ) -> Result<PathBuf, SlotError> {
   let slots = read_strict(dirs);
   let r = &request_of(dirs, &slots, id)?;
-  ensure_asker(r, caller)?;
+  ensure_holder(r, caller, claude_dir)?;
   if r.state() != ReqState::Granted {
     return Err(wrong_state(r, "started"));
   }
@@ -1962,17 +2028,19 @@ pub fn start(
       schema: SLOT_SCHEMA.to_string(),
       named,
       relayed,
+      by: Some(caller.session_id.clone()),
     },
   )?;
   Ok(path)
 }
 
-/// `slots release`: the asker ends its own request while it is asked, granted
-/// or running. Before a start, a granted one ends unrun, which a `--place-of`
-/// ask re-asks from. One still asked is withdrawn: it ends with no grant, so it
-/// leaves the queue and a re-ask asks afresh (issue 0692).
+/// `slots release`: the holder ends its request while it is asked, granted or
+/// running (`ensure_holder`). Before a start, a granted one ends unrun, which
+/// a `--place-of` ask re-asks from. One still asked is withdrawn: it ends with
+/// no grant, so it leaves the queue and a re-ask asks afresh (issue 0692).
 pub fn release(
   dirs: &Dirs,
+  claude_dir: &Path,
   caller: &Caller,
   id: &str,
   result: Option<&str>,
@@ -1983,7 +2051,7 @@ pub fn release(
   }
   let slots = read_strict(dirs);
   let r = &request_of(dirs, &slots, id)?;
-  ensure_asker(r, caller)?;
+  ensure_holder(r, caller, claude_dir)?;
   if !(r.holding() || r.state() == ReqState::Asked) {
     return Err(wrong_state(r, "released"));
   }
@@ -2130,16 +2198,17 @@ fn row(r: &Request) -> Value {
   })
 }
 
-/// The reader's `running_idle`: each running request whose asker `idle_name`
-/// names, which is the asker's session name when that session is alive and
-/// idle, oldest start first (issue 0680). Liveness and status are the
-/// caller's, read once with every other session row.
+/// The reader's `running_idle`: each running request whose holder `idle_name`
+/// names, which is the holder's session name when that session is alive and
+/// idle, oldest start first (issue 0680). The holder is the session that
+/// started it ([`Request::holder`]), and `by` stays the asker. Liveness and
+/// status are the caller's, read once with every other session row.
 pub fn running_idle_value(slots: &Slots, idle_name: impl Fn(&str) -> Option<String>) -> Value {
   let mut running: Vec<(&Request, String)> = slots
     .requests
     .iter()
     .filter(|r| r.state() == ReqState::Running)
-    .filter_map(|r| idle_name(&r.ask.record.by).map(|name| (r, name)))
+    .filter_map(|r| idle_name(r.holder()).map(|name| (r, name)))
     .collect();
   running.sort_by(|(a, _), (b, _)| {
     let at = |r: &Request| r.start.as_ref().and_then(|s| s.at);
@@ -2600,14 +2669,14 @@ mod tests {
     }
 
     let wrong = named(&[("tip", "deadbeef")]);
-    match start(&h.dirs, &me, &a, wrong, false) {
+    match start(&h.dirs, &h.claude, &me, &a, wrong, false) {
       Err(e @ SlotError::NamedMismatch { .. }) => assert_eq!(
         e.to_string(),
         format!("request `{a}` was asked naming tip=7a3552f1e, and this names tip=deadbeef")
       ),
       other => panic!("a start on another set must be refused naming both: {other:?}"),
     }
-    start(&h.dirs, &me, &a, set, false).expect("start a");
+    start(&h.dirs, &h.claude, &me, &a, set, false).expect("start a");
     assert_eq!(state(&h, &a), ReqState::Running);
     let slots = read_strict(&h.dirs);
     assert_eq!(slots.running_by(), BTreeSet::from(["me".to_string()]));
@@ -2615,11 +2684,11 @@ mod tests {
     assert_eq!(lanes_now[1]["name"], "cargo");
     assert_eq!(lanes_now[1]["running"], 1);
 
-    release(&h.dirs, &me, &a, Some("fmt rc=0"), false).expect("release a");
+    release(&h.dirs, &h.claude, &me, &a, Some("fmt rc=0"), false).expect("release a");
     assert_eq!(state(&h, &a), ReqState::Ended);
     grant(&h.dirs, &ctl, &b, &lanes(&["cargo"]), &quiet).expect("a freed lane grants");
     assert!(matches!(
-      release(&h.dirs, &me, &a, None, false),
+      release(&h.dirs, &h.claude, &me, &a, None, false),
       Err(SlotError::WrongState { .. })
     ));
   }
@@ -2706,7 +2775,7 @@ mod tests {
       other => panic!("an unmet gate refuses: {other:?}"),
     }
     grant(&h.dirs, &ctl, &first, &lanes(&["heavy"]), &quiet).expect("grant first");
-    release(&h.dirs, &me, &first, None, false).expect("end first");
+    release(&h.dirs, &h.claude, &me, &first, None, false).expect("end first");
     grant(&h.dirs, &ctl, &after, &lanes(&["bats"]), &quiet).expect("the gate is met");
   }
 
@@ -2748,14 +2817,106 @@ mod tests {
     ));
     grant(&h.dirs, &ctl, &a, &lanes(&["cargo"]), &quiet).expect("grant");
     assert!(matches!(
-      start(&h.dirs, &other, &a, BTreeMap::new(), false),
-      Err(SlotError::NotAsker { .. })
+      start(&h.dirs, &h.claude, &other, &a, BTreeMap::new(), false),
+      Err(SlotError::NotHolder { .. })
     ));
-    start(&h.dirs, &me, &a, BTreeMap::new(), false).expect("the asker starts");
+    start(&h.dirs, &h.claude, &me, &a, BTreeMap::new(), false).expect("the asker starts");
     assert!(matches!(
-      release(&h.dirs, &other, &a, None, false),
-      Err(SlotError::NotAsker { .. })
+      release(&h.dirs, &h.claude, &other, &a, None, false),
+      Err(SlotError::NotHolder { .. })
     ));
+  }
+
+  /// Issue I4a3fa16: **a bounce orphans no request.** The node's next session
+  /// in the same project starts a request that its gone session asked, and
+  /// releases one that its gone session started. While the asker's session is
+  /// live the request stays its own, and another node, the node in another
+  /// project, and every session for an ask that recorded no seat are refused.
+  /// A liveness read that cannot answer refuses.
+  #[test]
+  fn a_bounce_orphans_no_request() {
+    let h = host();
+    let ctl = desk(&h);
+    let sat = |session_id: &str, node: &str, project: &str| Caller {
+      node: Some(node.to_string()),
+      seat: Some(crate::seat::Seat {
+        node: node.to_string(),
+        mediator: crate::seat::UNDECLARED_MEDIATOR.to_string(),
+        project: PathBuf::from(project),
+      }),
+      ..who(session_id, &format!("intent-{node}"), 1)
+    };
+    // dc's session before the bounce is a live process.
+    let mut before_bounce = std::process::Command::new("/bin/sleep")
+      .arg("60")
+      .spawn()
+      .expect("spawn the session before the bounce");
+    let asker = Caller {
+      pid: before_bounce.id(),
+      ..sat("before", "dc", "/p")
+    };
+    session_file(&h, asker.pid, "before", "intent-dc");
+    let unseated = who("unseated", "intent-dc", 1);
+    let (a, _) = ask(
+      &h.dirs,
+      &asker,
+      "heavy",
+      "the D1 drives",
+      AskArgs::default(),
+    )
+    .expect("a");
+    let (b, _) = ask(
+      &h.dirs,
+      &asker,
+      "heavy",
+      "a run under way",
+      AskArgs::default(),
+    )
+    .expect("b");
+    let (c, _) = ask(&h.dirs, &unseated, "heavy", "no seat", AskArgs::default()).expect("c");
+    grant(&h.dirs, &ctl, &a, &lanes(&["cargo"]), &quiet).expect("grant a");
+    grant(&h.dirs, &ctl, &b, &lanes(&["bats"]), &quiet).expect("grant b");
+    grant(&h.dirs, &ctl, &c, &lanes(&["heavy"]), &quiet).expect("grant c");
+    start(&h.dirs, &h.claude, &asker, &b, BTreeMap::new(), false).expect("the asker starts b");
+
+    let next = sat("after", "dc", "/p");
+    let refused = |caller: &Caller, id: &str| {
+      matches!(
+        start(&h.dirs, &h.claude, caller, id, BTreeMap::new(), false),
+        Err(SlotError::NotHolder { .. })
+      )
+    };
+    assert!(refused(&next, &a), "the asker's session is live");
+
+    before_bounce
+      .kill()
+      .expect("end the session before the bounce");
+    before_bounce.wait().expect("reap it");
+    assert!(refused(&sat("cc-next", "cc", "/p"), &a), "another node");
+    assert!(
+      refused(&sat("dc-there", "dc", "/q"), &a),
+      "the node in another project"
+    );
+    assert!(refused(&next, &c), "an ask that recorded no seat");
+
+    let sessions = h.claude.join("sessions");
+    let away = h.claude.join("sessions-away");
+    std::fs::rename(&sessions, &away).expect("take the sessions directory away");
+    assert!(
+      matches!(
+        start(&h.dirs, &h.claude, &next, &a, BTreeMap::new(), false),
+        Err(SlotError::NoSessionsDir { .. })
+      ),
+      "a liveness read that cannot answer refuses"
+    );
+    std::fs::rename(&away, &sessions).expect("put the sessions directory back");
+
+    start(&h.dirs, &h.claude, &next, &a, BTreeMap::new(), false).expect("the successor starts a");
+    release(&h.dirs, &h.claude, &next, &b, Some("rc 0"), false).expect("the successor ends b");
+    let slots = read_strict(&h.dirs);
+    assert_eq!(slots.held_by().get("after"), Some(&vec![a.clone()]));
+    assert!(slots.running_by().contains("after"));
+    release(&h.dirs, &h.claude, &next, &a, None, false).expect("the holder ends a");
   }
 
   /// ST0086 AT-04.2
@@ -2797,7 +2958,7 @@ mod tests {
       "a refused close writes nothing"
     );
 
-    release(&h.dirs, &me, &a, None, false).expect("end a");
+    release(&h.dirs, &h.claude, &me, &a, None, false).expect("end a");
     lane_close(&h.dirs, &ctl, "cargo").expect("an idle lane closes");
     assert_eq!(lane_named("cargo"), Value::Null);
     assert!(matches!(
@@ -2886,7 +3047,7 @@ mod tests {
     let me = who("me", "intent-cc", 1);
     let (running, _) = ask(&h.dirs, &me, "heavy", "running", AskArgs::default()).expect("ask");
     grant(&h.dirs, &ctl, &running, &lanes(&["cargo"]), &quiet).expect("grant");
-    start(&h.dirs, &me, &running, BTreeMap::new(), false).expect("start");
+    start(&h.dirs, &h.claude, &me, &running, BTreeMap::new(), false).expect("start");
     let (granted, _) = ask(&h.dirs, &me, "heavy", "granted", AskArgs::default()).expect("ask");
     grant(&h.dirs, &ctl, &granted, &lanes(&["bats"]), &quiet).expect("grant");
     let (desk_hold, _) = hold(&h.dirs, &ctl, None, "until hv says go").expect("hold");
@@ -2924,7 +3085,7 @@ mod tests {
 
     unhold(&h.dirs, &ctl, None, &desk_hold).expect("unhold the desk");
     unhold(&h.dirs, &ctl, Some("heavy"), &lane_hold).expect("unhold the lane");
-    release(&h.dirs, &me, &running, None, false).expect("end the run");
+    release(&h.dirs, &h.claude, &me, &running, None, false).expect("end the run");
     revoke(&h.dirs, &ctl, &granted, "the desk is closing").expect("revoke the grant");
     control_release(&h.dirs, &ctl).expect("an idle desk releases");
     assert_eq!(controller_value(&read_strict(&h.dirs), None), Value::Null);
@@ -2953,7 +3114,7 @@ mod tests {
       Err(SlotError::BadPlaceOf { .. })
     ));
     grant(&h.dirs, &ctl, &first, &lanes(&["heavy"]), &quiet).expect("grant");
-    release(&h.dirs, &me, &first, Some("handed back"), false).expect("hand back");
+    release(&h.dirs, &h.claude, &me, &first, Some("handed back"), false).expect("hand back");
     let (again, _) = ask(
       &h.dirs,
       &me,
@@ -3035,7 +3196,7 @@ mod tests {
 
     let (ran, _) = ask(&h.dirs, &me, "heavy", "ran", AskArgs::default()).expect("ask");
     grant(&h.dirs, &ctl, &ran, &lanes(&["heavy"]), &quiet).expect("grant");
-    start(&h.dirs, &me, &ran, BTreeMap::new(), false).expect("start");
+    start(&h.dirs, &h.claude, &me, &ran, BTreeMap::new(), false).expect("start");
     revoke(&h.dirs, &ctl, &ran, "pulled mid-run").expect("revoke once started");
     assert!(matches!(
       re_ask(ran.as_str()),
@@ -3114,9 +3275,9 @@ mod tests {
 
     grant(&h.dirs, &ctl, &a, &lanes(&["cargo"]), &quiet).expect("grant a");
     assert_eq!(changes(&h), vec![(Step::Granted, a.clone())]);
-    start(&h.dirs, &me, &a, BTreeMap::new(), false).expect("start a");
+    start(&h.dirs, &h.claude, &me, &a, BTreeMap::new(), false).expect("start a");
     assert_eq!(changes(&h), vec![(Step::Started, a.clone())]);
-    release(&h.dirs, &me, &a, Some("rc 0"), false).expect("release a");
+    release(&h.dirs, &h.claude, &me, &a, Some("rc 0"), false).expect("release a");
     assert_eq!(changes(&h), vec![(Step::Ended, a.clone())]);
 
     let (b, _) = ask(&h.dirs, &me, "heavy", "b", AskArgs::default()).expect("ask b");
@@ -3233,10 +3394,10 @@ mod tests {
     let other = who("other", "intent-cc", 2);
     let (a, _) = ask(&h.dirs, &me, "heavy", "a gate", AskArgs::default()).expect("ask");
     assert!(matches!(
-      release(&h.dirs, &other, &a, None, false),
-      Err(SlotError::NotAsker { .. })
+      release(&h.dirs, &h.claude, &other, &a, None, false),
+      Err(SlotError::NotHolder { .. })
     ));
-    release(&h.dirs, &me, &a, None, false).expect("the asker withdraws");
+    release(&h.dirs, &h.claude, &me, &a, None, false).expect("the asker withdraws");
     let r = read_one(&h.dirs, &a).expect("the request");
     // Issue I7e52f0e: the reader's row names the state, with no result text.
     assert_eq!(row(&r)["state"], "withdrawn");
@@ -3247,7 +3408,7 @@ mod tests {
     assert!(row(&r)["ended_at"].is_string(), "{}", row(&r));
     assert_eq!(queue_value(&read_strict(&h.dirs)), json!([]));
     assert!(matches!(
-      release(&h.dirs, &me, &a, None, false),
+      release(&h.dirs, &h.claude, &me, &a, None, false),
       Err(SlotError::WrongState { .. })
     ));
     let again = AskArgs {
@@ -3318,7 +3479,7 @@ mod tests {
     let (done, _) = ask(&h.dirs, &me, "heavy", "done", AskArgs::default()).expect("ask done");
     grant(&h.dirs, &ctl, &done, &lanes(&["heavy"]), &quiet).expect("grant done");
     let (open, _) = ask(&h.dirs, &me, "heavy", "open", AskArgs::default()).expect("ask open");
-    release(&h.dirs, &me, &done, Some("rc 0"), false).expect("release done");
+    release(&h.dirs, &h.claude, &me, &done, Some("rc 0"), false).expect("release done");
     assert!(
       requests_dir(&h.dirs).join(&done).is_dir(),
       "a finishing step writes where it always has"
@@ -3335,7 +3496,7 @@ mod tests {
     assert!(history_dir(&h.dirs).join(&done).is_dir());
     assert_eq!(state(&h, &done), ReqState::Ended);
     assert!(matches!(
-      release(&h.dirs, &me, &done, None, false),
+      release(&h.dirs, &h.claude, &me, &done, None, false),
       Err(SlotError::WrongState { .. })
     ));
     let recent: Vec<String> = read_recent(&h.dirs, &mut Vec::new())
