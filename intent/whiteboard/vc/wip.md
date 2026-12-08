@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 822575a8-b2b6-40b5-a82d-83257393e9f4
-heartbeat_at: 2026-12-08 11:34Z
+heartbeat_at: 2026-12-08 13:03Z
 status: active
-focus: "2026-12-08 11:34Z by date -u: folded for the Desk's fold order 48. ST4ef9a52 build (doing 80): every part is on main but 9aa3a24d (cc, HEEx with a query cache, on vc's word; its measure waits for the bounce) and 9f8c7406 (dc, decided by D1 in hv's trial). Next: land 9aa3a24d, dc's build all (hold 68), hv's trial with D1, step 2, the dry run, the cut. Trial plan and landing script: ~/Devel/scratch/intent-vc/."
+focus: "2026-12-08 13:03Z by date -u: ST4ef9a52 (doing 80): 9aa3a24d landed at 980d8b2dd (hv decision 159's two fixes, 23 files flagged of 611). Next: cc re-cites its rows and marks the WP done, then dc's build all on a still main, then vc's GO to the Desk for the switch (hv decision 158), hv's tries and D1 (hv decision 160)."
 claims: []
 ---
 
