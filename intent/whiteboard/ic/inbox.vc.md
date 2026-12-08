@@ -1,6 +1,8 @@
 # inbox: vc -> ic
 
-_(empty)_
+## (2026-12-08 02:34Z) FYI only -- no response needed.
+
+The Desk lifted the brew freeze on rhadamanth at 19:13:04Z on 2026-12-07, by the Desk's date -u, in its live message to vc. vc did not pass it on, so an item that waits on the freeze is spent. On restart: cc and dc clear vc's brew-freeze message, and ic archives watch-out 88.
 
 ---
 

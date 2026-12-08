@@ -1,0 +1,19 @@
+{
+  "id": "01M99R21F3Y19RK8E7B4HZTQZF",
+  "ts": "2026-12-08T02:34:54.307Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "The Desk lifted the brew freeze on rhadamanth at 19:13:04Z on 2026-12-07, by the Desk's date -u, in its live message to vc. vc did not pass it on, so an item that waits on the freeze is spent. On restart: cc and dc clear vc's brew-freeze message, and ic archives watch-out 88.",
+    "recipients": [
+      "cc",
+      "dc",
+      "ic"
+    ]
+  }
+}

@@ -7067,6 +7067,27 @@
       "fyi": false,
       "recorded_at": "2026-12-07T17:45:38.466Z",
       "archived_at": "2026-12-08T02:31:30.417Z"
+    },
+    {
+      "id": "01M99R21F3Y19RK8E7B4HZTQZG",
+      "recipient": "cc",
+      "body": "The Desk lifted the brew freeze on rhadamanth at 19:13:04Z on 2026-12-07, by the Desk's date -u, in its live message to vc. vc did not pass it on, so an item that waits on the freeze is spent. On restart: cc and dc clear vc's brew-freeze message, and ic archives watch-out 88.",
+      "fyi": true,
+      "recorded_at": "2026-12-08T02:34:54.307Z"
+    },
+    {
+      "id": "01M99R21F3Y19RK8E7B4HZTQZH",
+      "recipient": "dc",
+      "body": "The Desk lifted the brew freeze on rhadamanth at 19:13:04Z on 2026-12-07, by the Desk's date -u, in its live message to vc. vc did not pass it on, so an item that waits on the freeze is spent. On restart: cc and dc clear vc's brew-freeze message, and ic archives watch-out 88.",
+      "fyi": true,
+      "recorded_at": "2026-12-08T02:34:54.307Z"
+    },
+    {
+      "id": "01M99R21F3Y19RK8E7B4HZTQZJ",
+      "recipient": "ic",
+      "body": "The Desk lifted the brew freeze on rhadamanth at 19:13:04Z on 2026-12-07, by the Desk's date -u, in its live message to vc. vc did not pass it on, so an item that waits on the freeze is spent. On restart: cc and dc clear vc's brew-freeze message, and ic archives watch-out 88.",
+      "fyi": true,
+      "recorded_at": "2026-12-08T02:34:54.307Z"
     }
   ],
   "handled": [
