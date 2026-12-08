@@ -5888,8 +5888,8 @@ fn report_index(
   // Three different facts produce an empty structural answer -- no grammar in
   // this build, a grammar shipping no tags query, a language nothing supports
   // -- and a reader told none of them concludes the index is broken or that
-  // their code has no definitions in it. `shell` reads `no-tags-query` in every
-  // build, because upstream ships none and no flag here can change that.
+  // their code has no definitions in it. `shell` reads ready in a default build
+  // since ST4ef9a52 WP 3397c337, because Intent writes its query.
   for (lang, readiness) in &status.grammars {
     println!("grammar: {lang}  {readiness}");
   }

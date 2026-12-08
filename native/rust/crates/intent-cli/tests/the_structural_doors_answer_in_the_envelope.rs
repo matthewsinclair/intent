@@ -293,13 +293,17 @@ fn every_door_of_the_search_tool_reconciles_before_it_answers() {
 const SCRIPT: &str =
   "#!/usr/bin/env bash\nset -euo pipefail\n\nvendored_paths() {\n  echo lib\n}\n";
 
-/// A project that declares shell, whose grammar this build does not carry, and
-/// rust, whose grammar it does.
+/// The same script with a zsh form after its function. bash's grammar cannot
+/// read the form, so the tree holds an error node (ST4ef9a52 WP 3397c337).
+const UNPARSED: &str = "#!/usr/bin/env bash\nset -euo pipefail\n\nvendored_paths() {\n  echo lib\n}\n\nfor key in ${(k)seen}; do\n  echo $key\ndone\n";
+
+/// A project that declares shell and rust, with a shell script that does not
+/// parse whole and a Rust file that does.
 fn unparsed_estate() -> tempfile::TempDir {
   estate_of(
     "unparsed-script-fixture",
     &["rust", "shell"],
-    &[("lib/tool", SCRIPT), ("src/lib.rs", SOURCE)],
+    &[("lib/tool", UNPARSED), ("src/lib.rs", SOURCE)],
   )
 }
 
@@ -309,11 +313,11 @@ fn envelope(args: &[&str], root: &Path) -> serde_json::Value {
   serde_json::from_str(&out).expect("the envelope is JSON")
 }
 
-/// Issue 0548: **A STRUCTURAL ANSWER THAT COULD NOT SEE A DECLARED LANGUAGE
-/// SAYS SO.** The script defines `vendored_paths` and no grammar names a symbol
-/// in it, so a def query over its directory answering `complete` sent the
-/// reader's grep fallback nowhere. The same words as a TEXT question read the
-/// script's text, so that answer is whole.
+/// Issue 0548: **A STRUCTURAL ANSWER THAT COULD NOT READ A DECLARED FILE WHOLE
+/// SAYS SO.** The script holds a form that bash's grammar cannot read, so a def
+/// query over its directory answering `complete` would send the reader's grep
+/// fallback nowhere. The same words as a TEXT question read the script's text,
+/// so that answer is whole.
 #[test]
 fn a_def_query_over_an_unparsed_script_is_incomplete_and_names_the_language() {
   let dir = unparsed_estate();
@@ -356,10 +360,10 @@ fn a_def_query_over_an_unparsed_script_is_incomplete_and_names_the_language() {
   );
 }
 
-/// Issue 0548: **AN EMPTY OUTLINE OF A FILE THE INDEX CANNOT PARSE IS NOT AN
-/// ANSWER**, and the envelope says why. The script's `#!` line gives it shell
-/// (ST4ef9a52, WP f2b25cd5), so the reason is the grammar's, not a missing
-/// language.
+/// Issue 0548: **AN OUTLINE OF A FILE THE INDEX COULD NOT READ WHOLE IS NOT A
+/// WHOLE ANSWER**, and the envelope says why. The script's `#!` line gives it
+/// shell (ST4ef9a52, WP f2b25cd5), and its tree holds an error node (WP
+/// 3397c337), so the reason is the parse's, not a missing language.
 #[test]
 fn an_outline_of_a_file_the_index_cannot_parse_is_incomplete_and_says_why() {
   let dir = unparsed_estate();
@@ -371,14 +375,14 @@ fn an_outline_of_a_file_the_index_cannot_parse_is_incomplete_and_says_why() {
     "the script's #! line names its language: {answer}"
   );
   assert_eq!(
-    unindexed["reason"], "no-grammar",
-    "and this build carries no shell grammar: {answer}"
+    unindexed["reason"], "parse-errors",
+    "and its tree holds an error node: {answer}"
   );
 }
 
-/// Issue 0548's boundary: **A QUESTION THAT CANNOT REACH THE UNPARSED LANGUAGE
-/// IS STILL WHOLE**, or `complete` would mean nothing in every project that
-/// declares shell.
+/// Issue 0548's boundary: **A QUESTION THAT CANNOT REACH THE SCRIPT IS STILL
+/// WHOLE**, or `complete` would mean nothing in every project that holds one
+/// script that does not parse whole.
 #[cfg(feature = "lang-rust")]
 #[test]
 fn a_structural_answer_that_leaves_the_unparsed_language_out_stays_complete() {

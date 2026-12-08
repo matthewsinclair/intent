@@ -7,7 +7,10 @@
 //! read through Intent's own** (`queries/rust.scm`, `queries/elixir.scm`), on
 //! hv's ruling of 2026-09-16 that the index is typed (ST0076, reversing AC-20.2
 //! for those two): a definition's kind, its container and its arity are in no
-//! grammar's tags query. What stays true is the split: **everything a language
+//! grammar's tags query. **Shell is read through Intent's own too**
+//! (`queries/shell.scm`), on hv's ruling of 2026-12-08 (ST4ef9a52, decision
+//! (a)): `tree-sitter-bash` ships no tags query at all. What stays true is the
+//! split: **everything a language
 //! knows is in its query file, in one capture vocabulary this module reads the
 //! same way for every grammar**, so there is still no per-language branch here
 //! for the next person to forget.
@@ -101,12 +104,11 @@ pub enum NoSymbols {
   /// nothing for this module to run and no symbols to return.
   ///
   /// It is its own variant because the three answers send a reader to three
-  /// different places: a build flag, a broken file, and **an upstream grammar
-  /// that has not written a tags query** -- which nobody here can fix and which
-  /// no amount of re-running changes. `tree-sitter-bash` 0.25.1 is the live
-  /// case: it ships `HIGHLIGHT_QUERY` alone. Writing the query ourselves is the
-  /// per-language extractor this module exists to avoid, and it would drift
-  /// against bash's syntax the first time either moved.
+  /// different places: a build flag, a broken file, and **a grammar with no
+  /// tags query and no query of Intent's own**, which no amount of re-running
+  /// changes. No grammar in this build is that case: Intent writes the query
+  /// for each grammar that ships none, as it does for shell (ST4ef9a52,
+  /// decision (a)).
   NoTagsQuery { lang: String },
 }
 
@@ -202,8 +204,8 @@ pub enum Readiness {
   /// The roster names a grammar for this language and this build does not
   /// carry it. The feature is the whole of the fix.
   NoGrammar { feature: &'static str },
-  /// The grammar is compiled in and ships no tags query, so it names nothing.
-  /// `tree-sitter-bash` is the live case and nobody here writes the query.
+  /// The grammar is compiled in and has no query, so it names nothing. No
+  /// grammar in this build is that case (see [`NoSymbols::NoTagsQuery`]).
   NoTagsQuery,
   /// No grammar is declared for this language at all.
   Unknown,
@@ -276,7 +278,7 @@ pub fn readiness(lang: &str) -> Readiness {
 /// by the next reconcile rather than left to mix silently with rows of another
 /// shape. Raise it in the same change as anything that alters what a query or
 /// this module emits.
-pub const EXTRACTOR_VERSION: i64 = 5;
+pub const EXTRACTOR_VERSION: i64 = 6;
 
 /// The symbols in `bytes`, as the query for `lang` names them.
 ///
@@ -315,7 +317,45 @@ pub fn extract_symbols(lang: &str, path: &str, bytes: &[u8]) -> Result<Extracted
       },
     });
   };
+  // **A BATS FILE PARSES AS BASH ONCE EACH `@test` HEADER IS MASKED** (hv's
+  // ruling of 2026-12-08, ST4ef9a52 decision (b), choice b1).
+  let masked;
+  let bytes = if grammar.lang == "shell"
+    && crate::index::corpus::shell_dialect(std::path::Path::new(path), bytes)
+      == Some(crate::index::corpus::ShellDialect::Bats)
+  {
+    masked = bats_as_bash(bytes);
+    masked.as_slice()
+  } else {
+    bytes
+  };
   extract(&grammar, grammar.query, path, bytes)
+}
+
+/// A bats file with each `@test "..."` header masked to spaces, up to the `{`
+/// that opens the test's body. The body is then a brace group of plain bash,
+/// and the test names no symbol: the text tier still finds its description.
+///
+/// **EACH BYTE KEEPS ITS OFFSET**, so every span and line that the parse gives
+/// is true of the file on disk.
+fn bats_as_bash(bytes: &[u8]) -> Vec<u8> {
+  let mut masked = bytes.to_vec();
+  let mut start = 0;
+  for line in bytes.split_inclusive(|byte| *byte == b'\n') {
+    let indent = line
+      .iter()
+      .take_while(|byte| matches!(byte, b' ' | b'\t'))
+      .count();
+    let header = line[indent..].starts_with(b"@test")
+      && line
+        .get(indent + "@test".len())
+        .is_some_and(|byte| matches!(byte, b' ' | b'\t'));
+    if header && let Some(brace) = line.iter().rposition(|byte| *byte == b'{') {
+      masked[start + indent..start + brace].fill(b' ');
+    }
+    start += line.len();
+  }
+  masked
 }
 
 /// The rows `source` names in `bytes`, parsed with `grammar`. One home for the
@@ -1008,15 +1048,13 @@ fn grammar(lang: &str) -> Option<Grammar> {
       module_separator: ".",
     }),
     #[cfg(feature = "lang-bash")]
-    // **`tree-sitter-bash` SHIPS NO TAGS QUERY** (0.25.1: `HIGHLIGHT_QUERY`
-    // alone), so the grammar parses and names nothing. Declared here anyway,
-    // with the absence stated, rather than left out: a language missing from
-    // this match is one this build has no grammar for, and that is a different
-    // fact with a different fix.
+    // **SHELL IS NAMED BY INTENT'S OWN QUERY** (hv's ruling of 2026-12-08,
+    // ST4ef9a52 decision (a), choice a1): `tree-sitter-bash` 0.25.1 ships
+    // `HIGHLIGHT_QUERY` alone, so it names nothing without one.
     "shell" => Some(Grammar {
       lang: "shell",
       language: tree_sitter_bash::LANGUAGE.into(),
-      query: None,
+      query: Some(include_str!("queries/shell.scm")),
       module_separator: ".",
     }),
     _ => None,
@@ -1193,5 +1231,141 @@ Repo.all()
       put.arity, None,
       "a written arity that is not a number is no arity"
     );
+  }
+
+  /// A bash script: three forms of function, top-level variables in four
+  /// forms, and a `local` that is not a top-level variable.
+  const BASH: &str = "#!/usr/bin/env bash\nreadonly ROOT=/opt\nexport MODE\ndeclare -A SEEN=()\ncount=0\n\nsetup() {\n  local inner=1\n  helper\n}\n\nfunction helper {\n  echo hi\n}\n\nfunction both() {\n  setup\n}\n";
+
+  /// The definitions in `rows`, as (name, subkind, line).
+  fn defs(rows: &[Symbol]) -> Vec<(&str, &str, u32)> {
+    let mut got: Vec<(&str, &str, u32)> = rows
+      .iter()
+      .filter(|row| row.kind == SymbolKind::Def)
+      .map(|row| (row.name.as_str(), row.subkind.as_str(), row.span.start_line))
+      .collect();
+    got.sort();
+    got
+  }
+
+  /// The lines where `rows` call `name`.
+  fn calls(rows: &[Symbol], name: &str) -> Vec<u32> {
+    let mut lines: Vec<u32> = rows
+      .iter()
+      .filter(|row| row.kind == SymbolKind::Ref && row.subkind == "call" && row.name == name)
+      .map(|row| row.span.start_line)
+      .collect();
+    lines.sort_unstable();
+    lines
+  }
+
+  /// ST4ef9a52 AT-3397c337.2: a def question finds each function of a bash,
+  /// an sh and a bats file, and each variable that the file declares or
+  /// assigns at its top level.
+  #[cfg(feature = "lang-bash")]
+  #[test]
+  fn a_shell_file_names_its_functions_and_its_top_level_variables() {
+    let bash = symbols_of("shell", "bin/tool", BASH.as_bytes()).expect("bash is read");
+    assert_eq!(
+      defs(&bash),
+      vec![
+        ("MODE", "variable", 3),
+        ("ROOT", "variable", 2),
+        ("SEEN", "variable", 4),
+        ("both", "function", 16),
+        ("count", "variable", 5),
+        ("helper", "function", 12),
+        ("setup", "function", 7),
+      ],
+      "a `local` inside a function is not a top-level variable"
+    );
+    let sh = "#!/bin/sh\nPREFIX=/usr\nusage() {\n  echo usage\n}\n";
+    let sh = symbols_of("shell", "bin/run", sh.as_bytes()).expect("sh is read");
+    assert_eq!(
+      defs(&sh),
+      vec![("PREFIX", "variable", 2), ("usage", "function", 3)]
+    );
+    let bats = extract_symbols("shell", "test/tool.bats", BATS.as_bytes()).expect("bats is read");
+    assert_eq!(defs(&bats.symbols), vec![("setup", "function", 5)]);
+  }
+
+  /// ST4ef9a52 AT-3397c337.3: a context question for a shell function finds
+  /// each command line that calls it.
+  #[cfg(feature = "lang-bash")]
+  #[test]
+  fn a_shell_function_is_named_at_each_command_that_calls_it() {
+    let rows = symbols_of("shell", "bin/tool", BASH.as_bytes()).expect("bash is read");
+    assert_eq!(calls(&rows, "helper"), vec![9]);
+    assert_eq!(calls(&rows, "setup"), vec![17]);
+    assert_eq!(calls(&rows, "echo"), vec![13], "a builtin is a command too");
+  }
+
+  /// A bats file: a test whose name holds braces, and one in single quotes.
+  const BATS: &str = "#!/usr/bin/env bats\n\nload helper\n\nsetup() {\n  export HOME=/tmp\n}\n\n@test \"a name { with braces } in it\" {\n  run tool --flag\n  [ \"$status\" -eq 0 ]\n}\n\n@test 'a single-quoted name' {\n  helper_fn\n}\n";
+
+  /// ST4ef9a52 AT-3397c337.4: the body of each bats test parses as bash, each
+  /// line stays true after the mask, and a test names no symbol.
+  #[cfg(feature = "lang-bash")]
+  #[test]
+  fn a_bats_test_body_parses_as_bash_and_keeps_its_lines() {
+    let bats = extract_symbols("shell", "test/tool.bats", BATS.as_bytes()).expect("bats is read");
+    assert!(
+      !bats.parse_errors,
+      "with each header masked, the file is plain bash"
+    );
+    // A span is a range of lines. `run` and `helper_fn` come after a masked
+    // header, so their lines show that the mask moves no line.
+    assert_eq!(calls(&bats.symbols, "load"), vec![3]);
+    assert_eq!(calls(&bats.symbols, "run"), vec![10]);
+    assert_eq!(calls(&bats.symbols, "helper_fn"), vec![15]);
+    // With the mask, a test names no symbol: its header is not a call, and its
+    // closing brace closes the block that its opening brace starts.
+    assert!(
+      calls(&bats.symbols, "@test").is_empty(),
+      "a masked header is not a call"
+    );
+    assert!(
+      calls(&bats.symbols, "}").is_empty(),
+      "a test's closing brace is not a call"
+    );
+    // The control: the same text as a bash script. The first line names the
+    // dialect before the extension does, so it must name bash here. bash's
+    // grammar reads an unmasked header with no error node, because `@test` is a
+    // command and `{` and `}` are words. So the mask is what keeps them out.
+    let as_bash = BATS.replacen("#!/usr/bin/env bats", "#!/usr/bin/env bash", 1);
+    let unmasked =
+      extract_symbols("shell", "test/tool.sh", as_bash.as_bytes()).expect("read as bash");
+    assert_eq!(
+      calls(&unmasked.symbols, "@test"),
+      vec![9, 14],
+      "the control: without the mask, each header is a call"
+    );
+    assert_eq!(
+      calls(&unmasked.symbols, "}"),
+      vec![12, 16],
+      "the control: without the mask, each closing brace is a call"
+    );
+  }
+
+  /// A zsh script with a form that bash's grammar cannot read between its two
+  /// functions.
+  const ZSH: &str = "#!/usr/bin/env zsh\ngreet() {\n  print -r -- hi\n}\n\ntypeset -A seen\nfor key in ${(k)seen}; do\n  print -r -- $key\ndone\n\nfarewell() {\n  print -r -- bye\n}\n";
+
+  /// ST4ef9a52 AT-3397c337.6: a zsh file parses with the bash grammar, and a
+  /// def question finds each function outside the error region.
+  #[cfg(feature = "lang-bash")]
+  #[test]
+  fn a_zsh_file_names_the_functions_outside_its_error_region() {
+    let zsh = extract_symbols("shell", "bin/greet", ZSH.as_bytes()).expect("zsh is read as bash");
+    assert!(
+      zsh.parse_errors,
+      "the zsh parameter flag `${{(k)seen}}` is not bash, so the file is not read whole"
+    );
+    let functions: Vec<&str> = defs(&zsh.symbols)
+      .into_iter()
+      .filter(|(_, subkind, _)| *subkind == "function")
+      .map(|(name, _, _)| name)
+      .collect();
+    assert_eq!(functions, vec!["farewell", "greet"]);
   }
 }

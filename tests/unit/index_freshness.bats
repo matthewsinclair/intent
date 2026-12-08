@@ -12,8 +12,8 @@ load "../lib/test_helper.bash"
 PREDICATE="${INTENT_PROJECT_ROOT}/lib/templates/.claude/scripts/index-freshness.bash"
 
 # A project that declares rust, with one Rust file and one shell script that
-# has no extension. No grammar in any build names a shell symbol, so a def
-# question that reaches the script lists it under index.unindexed.
+# has no extension. The project does not declare shell, so a def question that
+# reaches the script lists it under index.unindexed.
 setup() {
   TEST_TEMP_DIR="$(mktemp -d /tmp/intent-test-freshness-XXXXXX)"
   export HOME="${TEST_TEMP_DIR}/home"

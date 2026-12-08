@@ -87,10 +87,10 @@ fn each_declared_language_is_extracted_by_its_own_grammars_query() {
         feature_of(lang),
         "the refusal must name the feature that would carry `{lang}`"
       ),
-      // **A GRAMMAR WITH NO TAGS QUERY IS A THIRD REAL ANSWER**, and shell is
-      // the live case: `tree-sitter-bash` 0.25.1 ships a highlights query and
-      // nothing else. Asserted rather than tolerated, so the day bash gains one
-      // this test says so by failing here.
+      // **A GRAMMAR WITH NO TAGS QUERY IS A THIRD REAL ANSWER**, and its
+      // refusal names its language. No grammar in the roster is that case now:
+      // `tree-sitter-bash` ships none, and shell reads Intent's own query
+      // (ST4ef9a52 WP 3397c337).
       Err(NoSymbols::NoTagsQuery { lang: named }) => assert_eq!(
         named, *lang,
         "the refusal names the language whose grammar has no tags query"

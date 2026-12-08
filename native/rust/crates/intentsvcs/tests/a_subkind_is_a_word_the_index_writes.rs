@@ -93,8 +93,13 @@ fn every_subkind_the_extractor_writes_is_in_its_languages_roster() {
     "every Elixir function pattern writes its clause's spelling, so `function` is a word it never writes: {elixir:?}"
   );
   assert!(
-    subkinds("shell").is_empty() && subkinds("cobol").is_empty(),
+    subkinds("cobol").is_empty(),
     "a language with no query here writes no subkinds"
+  );
+  assert_eq!(
+    subkinds("shell").is_empty(),
+    !cfg!(feature = "lang-bash"),
+    "shell has the words of Intent's own query wherever this build carries its grammar (ST4ef9a52 WP 3397c337)"
   );
 }
 

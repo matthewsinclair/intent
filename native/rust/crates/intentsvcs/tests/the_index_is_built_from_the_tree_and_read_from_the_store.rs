@@ -632,9 +632,10 @@ fn a_declared_language_that_names_no_symbols_says_why() {
   // **THREE FACTS PRODUCE AN EMPTY STRUCTURAL ANSWER** -- no grammar compiled
   // in, a grammar with no tags query, a language nothing supports -- and a
   // reader told none of them concludes the index is broken or that their code
-  // has no definitions in it. The fixture declares `rust`; `shell` is added
-  // because its grammar ships no tags query in any build, which is the answer
-  // no feature flag changes.
+  // has no definitions in it. The fixture declares `rust` and `shell`. A build
+  // with lang-bash, the default since ST4ef9a52 WP 3397c337, reads shell with
+  // Intent's own query, so shell is ready there. A build without it says why
+  // shell names nothing.
   let fx = Fixture::new();
   git_init(&fx, "");
   std::fs::write(
@@ -652,11 +653,11 @@ fn a_declared_language_that_names_no_symbols_says_why() {
       "every declared language is answered for: {built:?}"
     );
   }
-  assert_ne!(
-    built.grammars.get("shell").map(String::as_str),
-    Some("ready"),
-    "`shell`'s grammar ships no tags query in any build, so it is never ready; \
-     what it must not be is silently empty"
+  assert_eq!(
+    built.grammars.get("shell").map(String::as_str) == Some("ready"),
+    cfg!(feature = "lang-bash"),
+    "`shell` is ready exactly where this build carries its grammar; where it \
+     does not, it must not be silently empty: {built:?}"
   );
   assert_eq!(
     facade.index_status().expect("status").grammars,
