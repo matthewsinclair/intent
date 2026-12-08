@@ -47,6 +47,17 @@ pub struct Status {
   /// `None` for an index no reconcile has stamped. `None` until the store
   /// fills it.
   pub reconciled_at: Option<String>,
+  /// When the index last read the whole tree, as the reconcile that did it
+  /// stamped the store (ST4ef9a52, WP 1e95293d). A refresh of changed paths
+  /// does not stamp it, so `None` says the index has never read the whole
+  /// tree. `None` until the store fills it.
+  pub built_at: Option<String>,
+  /// The files the index holds and names no symbols in, or not all of them,
+  /// by language and then by reason, each with its paths in path order
+  /// (ST4ef9a52, WP 1e95293d). A search names a few of them; this lists them
+  /// all. A file with no source language is not here, because no grammar
+  /// could name its symbols. Empty until [`unindexed`] fills it.
+  pub unindexed: BTreeMap<String, BTreeMap<String, Vec<String>>>,
 }
 
 impl Status {
@@ -58,6 +69,53 @@ impl Status {
   pub fn is_empty(&self) -> bool {
     self.held.values().all(|n| *n == 0)
   }
+
+  /// Has the index read the whole tree at least once?
+  pub fn built(&self) -> bool {
+    self.built_at.is_some()
+  }
+
+  /// What a reader is owed when the index has never read the whole tree, or
+  /// `None` when it has (ST4ef9a52, WP 1e95293d). It keys on the build
+  /// stamp, not on an empty corpus: an index that a watcher filled one change
+  /// at a time is not empty and is not whole.
+  pub fn unbuilt_note(&self) -> Option<&'static str> {
+    (!self.built())
+      .then_some("the index has not read this tree yet. Run intent index rebuild to read it.")
+  }
+}
+
+/// The files of `rows` that the index holds and names no symbols in, or not
+/// all of them, by language and then by reason, each list in path order
+/// (ST4ef9a52, WP 1e95293d).
+///
+/// **THE RULE OF EVERY SEARCH ANSWER** ([`super::symbols::reason_for`]): the
+/// build and the declaration are judged now, and a parse fault is read from
+/// the record, so this list and an answer never disagree about a file.
+pub fn unindexed(
+  rows: &[Row],
+  declared: &[String],
+) -> BTreeMap<String, BTreeMap<String, Vec<String>>> {
+  let mut unindexed: BTreeMap<String, BTreeMap<String, Vec<String>>> = BTreeMap::new();
+  for row in rows.iter().filter(|row| row.skipped_reason.is_none()) {
+    let Some(lang) = row.lang.as_deref() else {
+      continue;
+    };
+    if let Some(reason) =
+      super::symbols::reason_for(lang, row.unindexed_reason.as_deref(), declared)
+    {
+      unindexed
+        .entry(lang.to_string())
+        .or_default()
+        .entry(reason.to_string())
+        .or_default()
+        .push(row.path.clone());
+    }
+  }
+  for paths in unindexed.values_mut().flat_map(BTreeMap::values_mut) {
+    paths.sort();
+  }
+  unindexed
 }
 
 /// Summarise rows into the answer.
@@ -110,6 +168,8 @@ pub fn summarise(rows: &[Row]) -> Status {
     sizes: BTreeMap::new(),
     resolution: BTreeMap::new(),
     reconciled_at: None,
+    built_at: None,
+    unindexed: BTreeMap::new(),
   }
 }
 

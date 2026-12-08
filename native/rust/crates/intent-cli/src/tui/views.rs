@@ -495,6 +495,13 @@ pub fn search_rows(answer: &intentsvcs::search::SearchAnswer) -> Vec<Row> {
   rows
 }
 
+/// How many files of one unindexed entry the info row names before it counts
+/// the rest (ST4ef9a52, WP dce065c6). The answer names up to
+/// [`intentsvcs::search::UNINDEXED_NAMED`], for the terminal and for the hooks,
+/// and the info row is one line. A bound on the line, not a measurement:
+/// `intent index status` lists every file.
+const NOTE_NAMED: usize = 3;
+
 /// What the reader must know before trusting these rows, or `None` when there
 /// is nothing to say (AC-21.1, AC-19.3).
 ///
@@ -531,13 +538,15 @@ pub fn freshness_note(answer: &intentsvcs::search::SearchAnswer) -> Option<Strin
       "{n} file(s) moved on and {m} were not indexed -- this answer is partial"
     )],
   };
-  // Issue 0548: the terminal's words for a language this answer could not see.
+  // Issue 0548: the terminal's words for a language this answer could not see,
+  // naming fewer files, because the info row is one line (ST4ef9a52, WP
+  // dce065c6).
   notes.extend(
     answer
       .index
       .unindexed
       .iter()
-      .map(intentsvcs::search::Unindexed::words),
+      .map(|unindexed| unindexed.words_naming(NOTE_NAMED)),
   );
   Some(notes.join("; "))
 }

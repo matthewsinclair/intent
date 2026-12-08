@@ -239,6 +239,26 @@ pub fn blind_to(lang: &str, declared: bool) -> Option<&'static str> {
   }
 }
 
+/// Why the index names no symbols, or not all of them, in one file of
+/// `lang`, or `None` when it names them all (ST4ef9a52, the design's section
+/// 4).
+///
+/// **THE BUILD AND THE DECLARATION ARE READ NOW, AND THE PARSE IS READ FROM
+/// THE RECORD.** This build's grammar and the project's `languages` can change
+/// after the read, so they are judged at the answer. Whether a tree had an
+/// error node is known only to the read, so `recorded` is what the read wrote
+/// ([`crate::index::Row::unindexed_reason`]).
+///
+/// **ONE RULE FOR EVERY ANSWER AND FOR `intent index status`** (WP 1e95293d),
+/// so a search and the status report never disagree about a file.
+pub fn reason_for<'a>(
+  lang: &str,
+  recorded: Option<&'a str>,
+  declared: &[String],
+) -> Option<&'a str> {
+  blind_to(lang, declared.iter().any(|d| d == lang)).or(recorded)
+}
+
 /// What this build can do for a language.
 pub fn readiness(lang: &str) -> Readiness {
   match grammar(lang).map(|g| g.query.is_some()) {

@@ -5849,6 +5849,9 @@ fn report_index(
       "sizes": status.sizes,
       "resolution": status.resolution,
       "reconciled_at": status.reconciled_at,
+      "built": status.built(),
+      "built_at": status.built_at,
+      "unindexed": status.unindexed,
       "empty": status.is_empty(),
       "rebuilt": rebuilt,
     }))
@@ -5861,14 +5864,12 @@ fn report_index(
     return Ok(());
   }
 
-  // **EMPTY AND SKIPPED-NOTHING ARE TWO QUESTIONS, AND THE READER NEEDS BOTH**
-  // (cc's own note): nothing held and nothing skipped is a store where no index
-  // was ever built, while nothing held and everything skipped is a project of
-  // binaries. The first gets a line naming the verb that fixes it.
-  if status.is_empty() && !rebuilt {
-    eprintln!(
-      "note: the index holds nothing -- `intent index rebuild` walks the scope and records what is in it"
-    );
+  // **AN INDEX THAT HAS NOT READ THE WHOLE TREE SAYS SO, AND NAMES THE VERB
+  // THAT READS IT** (ST4ef9a52, WP 1e95293d). It keys on the build stamp, as a
+  // search answer does, and not on an empty corpus: an index that a watcher
+  // filled one change at a time is not empty and is not whole.
+  if let Some(note) = status.unbuilt_note().filter(|_| !rebuilt) {
+    eprintln!("note: {note}");
   }
   for (corpus, n) in &status.held {
     println!("{corpus}  {n}");
@@ -5880,6 +5881,9 @@ fn report_index(
     "reconciled: {}",
     status.reconciled_at.as_deref().unwrap_or("none")
   );
+  // ST4ef9a52, WP 1e95293d: when the index last read the whole tree, by the
+  // same stamp rule, or `no` for an index that never has.
+  println!("built: {}", status.built_at.as_deref().unwrap_or("no"));
   // **A LANGUAGE THAT NAMES NO SYMBOLS SAYS WHY** (cc's `Status::grammars`).
   // Three different facts produce an empty structural answer -- no grammar in
   // this build, a grammar shipping no tags query, a language nothing supports
@@ -5901,6 +5905,20 @@ fn report_index(
         for path in paths {
           println!("  {path}");
         }
+      }
+    }
+  }
+  // **EACH FILE THE INDEX HOLDS AND DID NOT PARSE, BY LANGUAGE AND REASON**
+  // (ST4ef9a52, WP 1e95293d), in the form of the skipped block. A search
+  // names a few of them and points here, so this lists them all.
+  if status.unindexed.is_empty() {
+    println!("unindexed: none");
+  }
+  for (lang, reasons) in &status.unindexed {
+    for (reason, paths) in reasons {
+      println!("unindexed: {lang} {reason}  {}", paths.len());
+      for path in paths {
+        println!("  {path}");
       }
     }
   }

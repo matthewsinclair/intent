@@ -31,6 +31,9 @@ fn estate() -> tempfile::TempDir {
   dir
 }
 
+/// ST4ef9a52 AT-1e95293d.2: an index that has never read the tree shows
+/// `built: no` and names `intent index rebuild`.
+///
 /// AC-19.6's first half: **both verbs answer, and an index that holds nothing
 /// says so rather than printing an empty screen.**
 #[test]
@@ -41,7 +44,11 @@ fn a_status_before_a_rebuild_says_the_index_holds_nothing() {
   let (out, err, code) = run(&["index", "status"], root);
   assert_eq!(code, 0, "status failed: {err}");
   assert!(
-    err.contains("holds nothing") && err.contains("index rebuild"),
+    out.lines().any(|line| line == "built: no"),
+    "an index that has never read the tree says so: {out:?}"
+  );
+  assert!(
+    err.contains("intent index rebuild"),
     "an unbuilt index names the verb that builds it, on stderr: {err:?}"
   );
   assert!(
@@ -213,5 +220,82 @@ fn the_read_half_is_a_tool_and_the_write_half_is_withheld() {
   assert!(
     summary["skipped"].is_object() && summary["empty"].is_boolean(),
     "the tool answers the same summary the terminal renders, skipped paths included: {summary}"
+  );
+}
+
+/// ST4ef9a52 AT-1e95293d.1: **`intent index status` lists each held file that
+/// the index did not parse, under its language and reason with a count, and
+/// `intent_index_status` answers the same.** The planted script is held with a
+/// source language, and the index names no symbols in it.
+#[test]
+fn status_lists_each_file_the_index_did_not_parse_and_the_tool_answers_the_same() {
+  let dir = estate();
+  let root = dir.path();
+  std::fs::write(root.join("deploy.sh"), "#!/bin/sh\necho deploy\n").expect("plant a script");
+  let (_, err, code) = run(&["index", "rebuild"], root);
+  assert_eq!(code, 0, "rebuild failed: {err}");
+
+  // The reason comes from the rule the index applies, for this build and this
+  // project's declaration, so the test names no reason by hand.
+  let (declared, err, code) = run(&["lang", "declared"], root);
+  assert_eq!(code, 0, "lang declared failed: {err}");
+  let shell_declared = declared.lines().any(|lang| lang == "shell");
+  let reason = intentsvcs::index::symbols::blind_to("shell", shell_declared)
+    .expect("this build or this fixture leaves shell unparsed, which is the case under test");
+
+  let (out, err, code) = run(&["index", "status"], root);
+  assert_eq!(code, 0, "status failed: {err}");
+  let head = format!("unindexed: shell {reason}  ");
+  let mut lines = out.lines();
+  let count: usize = lines
+    .by_ref()
+    .find_map(|line| line.strip_prefix(head.as_str()))
+    .unwrap_or_else(|| panic!("no `{head}` line: {out}"))
+    .parse()
+    .expect("the line ends in its count");
+  let listed: Vec<&str> = lines
+    .take_while(|line| line.starts_with("  "))
+    .map(str::trim)
+    .collect();
+  assert_eq!(
+    listed.len(),
+    count,
+    "the count is the number of paths under it: {out}"
+  );
+  assert!(
+    listed.contains(&"deploy.sh"),
+    "the script is listed under its language and reason: {out}"
+  );
+
+  let (json, err, code) = run(&["index", "status", "--json"], root);
+  assert_eq!(code, 0, "status --json failed: {err}");
+  let json: serde_json::Value = serde_json::from_str(&json).expect("the report is JSON");
+  assert_eq!(
+    json["unindexed"]["shell"][reason].as_array().map(Vec::len),
+    Some(count),
+    "the JSON lists the same files: {json}"
+  );
+
+  let (_, frames) = crate::common::mcp_session(
+    root,
+    None,
+    &[
+      r#"{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"drive","version":"0"}}}"#,
+      r#"{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"intent_index_status","arguments":{}}}"#,
+    ],
+  );
+  let text = frames
+    .iter()
+    .find(|frame| frame["id"] == 2)
+    .and_then(|frame| frame["result"]["content"][0]["text"].as_str())
+    .expect("the tool answers text-wrapped JSON");
+  let tool: serde_json::Value = serde_json::from_str(text).expect("the tool's answer is JSON");
+  assert_eq!(
+    tool["unindexed"], json["unindexed"],
+    "the tool lists the same files as the terminal"
+  );
+  assert_eq!(
+    tool["built"], json["built"],
+    "the tool says whether the index read the tree, as the terminal does"
   );
 }

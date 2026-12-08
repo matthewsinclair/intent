@@ -16687,7 +16687,11 @@ impl Facade {
     rows: &[crate::index::Row],
   ) -> Result<crate::index::status::Status, FacadeError> {
     let mut status = crate::index::status::summarise(rows);
-    status.grammars = crate::index::status::grammars(&self.project.config().languages);
+    let declared = &self.project.config().languages;
+    status.grammars = crate::index::status::grammars(declared);
+    // ST4ef9a52, WP 1e95293d: every held file the index did not parse, by the
+    // rule each search answer applies.
+    status.unindexed = crate::index::status::unindexed(rows, declared);
     // Issue 0373: what the index costs, measured.
     status.sizes = self.store.index_sizes().map_err(FacadeError::Store)?;
     status.resolution = self
@@ -16696,6 +16700,8 @@ impl Facade {
       .map_err(FacadeError::Store)?;
     // AC-01.4: the stamp the last reconcile wrote, never a clock read here.
     status.reconciled_at = self.store.reconciled_at().map_err(FacadeError::Store)?;
+    // ST4ef9a52: the stamp of the last read of the whole tree, by the same rule.
+    status.built_at = self.index_built_at()?;
     Ok(status)
   }
 

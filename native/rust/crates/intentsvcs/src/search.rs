@@ -171,6 +171,60 @@ pub fn level_words(level: u8) -> &'static str {
   }
 }
 
+/// The rules a reader of a search answer follows, one constant each, in the
+/// words that every text which publishes a rule carries (ST4ef9a52, WPs
+/// 378a75d1 and f0ff58b9, design.md sections 6.6 and 6.7). One home, as
+/// [`level_words`] is for the levels, so a text that drops a rule or words it
+/// differently fails the test that pins it here.
+///
+/// **THE WORDS ARE THE CONTRACT, AND THEY NAME NO FACE.** A text that says
+/// where its face lists the files says it in a sentence of its own, so the
+/// MCP texts and the CLI's root file carry the same words.
+pub mod rule {
+  /// What `lang` and `path` do to `complete`.
+  pub const REACH: &str =
+    "lang and path narrow what the answer must cover, and complete is judged for that reach alone";
+  /// The grep rule: the listed files are the remedy.
+  pub const GREP: &str = "grep the files that it lists, and trust the index for every other file";
+  /// A list capped at [`super::UNINDEXED_NAMED`] points on.
+  pub const CAPPED: &str =
+    "where an entry's paths_total is more than its list, intent index status lists them all";
+  /// An index that has never read the whole tree (`built: false`).
+  pub const UNBUILT: &str = "the index has not read this tree: grep, and tell the person that intent index rebuild reads it";
+  /// How the index finds a file's language (cc's rule, WP f2b25cd5): the
+  /// extension decides first, and the index reads only the first line.
+  pub const LANGUAGE: &str = "the index finds a file's language by its extension, and for a file whose extension names none, by a #! line or a # shellcheck shell= line on its first line";
+}
+
+/// Every rule, for the two texts that carry them all: the `search` row's
+/// `when_to_use`, which is the tool's description, and the MCP server's
+/// instructions (WP 378a75d1).
+pub fn published_rules() -> &'static [&'static str] {
+  &[
+    rule::REACH,
+    rule::GREP,
+    rule::CAPPED,
+    rule::UNBUILT,
+    rule::LANGUAGE,
+  ]
+}
+
+/// The rules of `rules` that `text` does not carry, in the order given.
+///
+/// **ONE COMPARISON FOR EVERY TEXT.** A text carries a rule when the rule's
+/// words are in it, with case, backticks and a flag's `--` set aside: a
+/// passage in capitals, a name marked as code and the CLI's `--lang` each
+/// carry it.
+pub fn rules_missing_from<'r>(text: &str, rules: &[&'r str]) -> Vec<&'r str> {
+  let plain = |text: &str| text.replace('`', "").replace("--", "").to_lowercase();
+  let text = plain(text);
+  rules
+    .iter()
+    .copied()
+    .filter(|&rule| !text.contains(&plain(rule)))
+    .collect()
+}
+
 /// One language's level 3 as a search answer reports it when it is not
 /// current (ST0076 WP-07, AC-07.1).
 ///
@@ -718,29 +772,69 @@ impl Unindexed {
   /// A file with no source language, for an outline of it.
   pub const NO_LANGUAGE: &'static str = "no-language";
 
-  /// What a reader is owed, in the one wording every face prints.
-  pub fn words(&self) -> String {
-    match &self.lang {
-      Some(lang) => format!(
-        "the index names no symbols in {lang} ({}), nor in any file without an extension, so a definition there is not in this answer -- search those files as text",
-        self.reason
-      ),
-      None => "the index names no symbols in this file: it knows a language only by a file's extension, and this one names none it parses -- read the file".to_string(),
-    }
+  /// How many files in all have this language and this reason: `paths_total`,
+  /// or the length of `paths` where that is more.
+  pub fn paths_count(&self) -> usize {
+    self.paths_total.max(self.paths.len())
   }
-}
 
-/// Why the index names no symbols, or not all of them, in one file of
-/// `lang`, or `None` when it names them all (ST4ef9a52, the design's section
-/// 4).
-///
-/// **THE BUILD AND THE DECLARATION ARE READ NOW, AND THE PARSE IS READ FROM
-/// THE RECORD.** This build's grammar and the project's `languages` can change
-/// after the read, so they are judged at the answer. Whether a tree had an
-/// error node is known only to the read, so `recorded` is what the read wrote
-/// ([`crate::index::Row::unindexed_reason`]).
-fn reason_for<'a>(lang: &str, recorded: Option<&'a str>, declared: &[String]) -> Option<&'a str> {
-  crate::index::symbols::blind_to(lang, declared.iter().any(|d| d == lang)).or(recorded)
+  /// What a reader is owed, naming every file this entry names. The terminal
+  /// prints it.
+  pub fn words(&self) -> String {
+    self.words_naming(self.paths.len())
+  }
+
+  /// What a reader is owed, naming at most `named` of this entry's files and
+  /// counting the rest, in the words of design.md section 6.4 (ST4ef9a52, WP
+  /// dce065c6). A face with a short line names fewer files than the answer
+  /// carries: the TUI's info row is one line.
+  ///
+  /// **THE PATHS ARE THE REMEDY.** The words name the files to grep, so a
+  /// reader greps those and trusts the index for every other file. A count
+  /// that the words do not name points to `intent index status`, which lists
+  /// every file.
+  pub fn words_naming(&self, named: usize) -> String {
+    let Some(lang) = &self.lang else {
+      return "the index gives this file no language: neither its extension nor its first line names a language that the index knows. Read the file.".to_string();
+    };
+    let reason = &self.reason;
+    // `parse-errors` is the one reason where the index holds part of a file.
+    let reads = if reason == crate::index::symbols::reason::PARSE_ERRORS {
+      "can miss symbols in"
+    } else {
+      "names no symbols in"
+    };
+    let total = self.paths_count();
+    let files = if total == 1 { "file" } else { "files" };
+    let shown: Vec<&str> = self.paths.iter().take(named).map(String::as_str).collect();
+    if shown.is_empty() {
+      // An entry that names no file, eg from a daemon older than `paths`.
+      let count = if total == 0 {
+        String::new()
+      } else {
+        format!("{total} ")
+      };
+      return format!(
+        "the index {reads} {count}{lang} {files} that this question can reach ({reason}). intent index status lists them."
+      );
+    }
+    let those = if shown.len() == 1 {
+      "that file"
+    } else {
+      "those files"
+    };
+    let mut words = format!(
+      "the index {reads} {total} {lang} {files} that this question can reach ({reason}): {}. Grep {those}.",
+      shown.join(", ")
+    );
+    let more = total - shown.len();
+    if more > 0 {
+      words.push_str(&format!(
+        " And {more} more: intent index status lists them all."
+      ));
+    }
+    words
+  }
 }
 
 /// Whether a `--lang` filter lets a file of `lang` through. A file with no
@@ -781,7 +875,9 @@ pub fn unindexed_for<'a>(
     if !in_reach {
       continue;
     }
-    if let Some(reason) = reason_for(lang, row.unindexed_reason.as_deref(), declared) {
+    if let Some(reason) =
+      crate::index::symbols::reason_for(lang, row.unindexed_reason.as_deref(), declared)
+    {
       files.entry((lang, reason)).or_default().push(&row.path);
     }
   }
@@ -823,7 +919,7 @@ pub fn unindexed_outline(
   }
   let reason = match lang {
     None => Unindexed::NO_LANGUAGE,
-    Some(lang) => reason_for(lang, recorded, declared)?,
+    Some(lang) => crate::index::symbols::reason_for(lang, recorded, declared)?,
   };
   Some(Unindexed {
     lang: lang.map(str::to_string),
@@ -1812,6 +1908,57 @@ mod tests {
     sorted.sort();
     assert_eq!(entry.paths, sorted[..UNINDEXED_NAMED].to_vec());
     assert_eq!(entry.paths_total, paths.len());
+  }
+
+  /// ST4ef9a52 AT-dce065c6.1: the words name the files, in the words of
+  /// design.md section 6.4 for each case, and an index that has not read the
+  /// tree says so in that section's sentence.
+  #[test]
+  fn the_words_name_the_files_in_the_words_of_the_design() {
+    use crate::index::symbols::reason::{NO_GRAMMAR, PARSE_ERRORS, UNPARSABLE};
+    let entry = |reason: &str, paths: &[&str], paths_total: usize| Unindexed {
+      lang: Some("shell".to_string()),
+      reason: reason.to_string(),
+      paths: paths.iter().map(|path| path.to_string()).collect(),
+      paths_total,
+    };
+    let no_language = Unindexed {
+      lang: None,
+      reason: Unindexed::NO_LANGUAGE.to_string(),
+      paths: vec!["README".to_string()],
+      paths_total: 1,
+    };
+    let cases = [
+      (
+        entry(NO_GRAMMAR, &["a", "b", "c"], 3),
+        "the index names no symbols in 3 shell files that this question can reach (no-grammar): a, b, c. Grep those files.",
+      ),
+      (
+        entry(NO_GRAMMAR, &["a", "b", "c"], 15),
+        "the index names no symbols in 15 shell files that this question can reach (no-grammar): a, b, c. Grep those files. And 12 more: intent index status lists them all.",
+      ),
+      (
+        entry(UNPARSABLE, &["a", "b"], 2),
+        "the index names no symbols in 2 shell files that this question can reach (unparsable): a, b. Grep those files.",
+      ),
+      (
+        entry(PARSE_ERRORS, &["a", "b"], 2),
+        "the index can miss symbols in 2 shell files that this question can reach (parse-errors): a, b. Grep those files.",
+      ),
+      (
+        no_language,
+        "the index gives this file no language: neither its extension nor its first line names a language that the index knows. Read the file.",
+      ),
+    ];
+    for (entry, words) in cases {
+      assert_eq!(entry.words(), words, "the words for {entry:?}");
+    }
+    assert_eq!(
+      IndexFreshness::new(BTreeMap::new(), false).unbuilt_note(),
+      Some(
+        "the index has not read this tree yet, so this answer is not complete. Run intent index rebuild to read it."
+      ),
+    );
   }
 
   /// An outline is judged by its own file: no source language, or the reason

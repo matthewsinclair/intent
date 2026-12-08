@@ -1706,6 +1706,13 @@ fn tool_answer(
         // ST0090 WP-01: when the index was last reconciled, as the CLI's
         // report names it.
         "reconciled_at": status.reconciled_at,
+        // ST4ef9a52, WP 1e95293d: whether the index has read the whole tree,
+        // and every held file it did not parse, by language and reason, as
+        // the CLI's report gives them. A search answer names a few and points
+        // here.
+        "built": status.built(),
+        "built_at": status.built_at,
+        "unindexed": status.unindexed,
         "empty": status.is_empty(),
       }))
     }
@@ -2600,6 +2607,34 @@ mod tests {
           );
         }
       }
+    }
+  }
+
+  /// ST4ef9a52 AT-378a75d1.1: **the published texts take the reader's rules
+  /// from one home.** The search row's `when_to_use` and the `instructions`
+  /// line each carry every rule of `intentsvcs::search::published_rules`, so a
+  /// text that drops a rule or words it differently fails here. The one
+  /// comparison is `intentsvcs::search::rules_missing_from`.
+  #[test]
+  fn the_published_text_carries_each_rule_from_its_one_home() {
+    let table = crate::dispatch::table();
+    let search = crate::dispatch::all_entries(&table)
+      .find(|entry| entry.path == "search")
+      .expect("the search row");
+    let when = search
+      .when_to_use
+      .as_deref()
+      .expect("search declares when_to_use");
+    for (face, text) in [
+      ("when_to_use", when),
+      ("mcp_instructions", table.mcp_instructions.as_str()),
+    ] {
+      let missing =
+        intentsvcs::search::rules_missing_from(text, intentsvcs::search::published_rules());
+      assert!(
+        missing.is_empty(),
+        "{face} does not carry the rules {missing:?}: {text}"
+      );
     }
   }
 
