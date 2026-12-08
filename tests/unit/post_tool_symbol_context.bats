@@ -4,7 +4,9 @@
 # The PostToolUse hook that appends the index's structural answer for the symbol
 # a grep pattern named. Its obligations, and one arm each: it appends the
 # answer, it appends NOTHING when the index cannot answer for the paths that
-# answer names, and it never blocks.
+# answer names, it never blocks, it adds nothing for a search that reads no file
+# in the project, it adds at most the rows its cap allows, and the shipped
+# settings wire it.
 #
 # THE FRESHNESS ARMS DRIVE A REAL INDEX RATHER THAN A FIXTURE ENVELOPE. A hand
 # written JSON blob would test this file's jq and nothing about whether the
@@ -107,7 +109,8 @@ move_the_file() {
     'git grep -n kestrel' \
     'grep -rnw kestrel src 2>/dev/null | head -20' \
     'rg \"\\bkestrel\\b\" src' \
-    'cd src && git -C . grep -e kestrel -- .'; do
+    'cd src && git -C . grep -e kestrel -- .' \
+    '( cd src && command grep -n kestrel lib.rs )'; do
     run fire "{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"$cmd\"}}"
     [ "$status" -eq 0 ]
     printf '%s' "$output" | jq -e '.hookSpecificOutput.additionalContext | contains("src/lib.rs")' \
@@ -124,6 +127,7 @@ move_the_file() {
     'grep -rn \"kes.*el(\" src' \
     'grep -e kestrel -e caller src' \
     'grep -rn kestrel src; git grep caller' \
+    'grep -rn kestrel src\ngit grep caller' \
     'grep -r kestrel src | grep -v test' \
     'grep -f patterns.txt src' \
     'grep $(echo kestrel) src' \
@@ -223,15 +227,80 @@ move_the_file() {
   [ "$status" -eq 0 ]
 }
 
-@test "the shipped settings do NOT wire it, and the script says how to" {
-  # **OFF BY DEFAULT IS A DECISION, NOT AN OMISSION.** Wiring it in the shipped
-  # template turns it on for every project that takes the template, changing what
-  # every session sees after every Grep -- so it follows `post-tool-advisory`:
-  # shipped, documented, and switched on by the project rather than on its
-  # behalf. This arm exists so that turning it on later is a deliberate edit
-  # somebody makes here as well, rather than a line that slips into a template.
-  run jq -e '.hooks | has("PostToolUse")' "${INTENT_PROJECT_ROOT}/lib/templates/.claude/settings.json"
-  [ "$status" -ne 0 ]
-  grep -q 'settings.local.json' "$SCRIPT"
-  grep -q 'intent claude hook post-tool-symbol-context' "$SCRIPT"
+@test "a search that reads no file in the project adds nothing" {
+  # The control first: the same search of the project is answered, so each
+  # silence below is the rule and not a hook that never speaks.
+  run fire '{"tool_name":"Bash","tool_input":{"command":"grep -rn kestrel src"}}'
+  [ -n "$output" ]
+  local outside="${TEST_TEMP_DIR}/elsewhere" cmd payload
+  for cmd in \
+    "grep -rn kestrel $outside" \
+    'grep -rn kestrel ../elsewhere ~/nowhere' \
+    "cd $outside && grep -rn kestrel ." \
+    "( cd $outside && command grep -rn kestrel . )" \
+    "git -C $outside grep -n kestrel" \
+    'cat src/lib.rs | grep -n kestrel' \
+    'intent wb show vc |& grep kestrel'; do
+    run fire "{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"$cmd\"}}"
+    [ "$status" -eq 0 ]
+    [ -z "$output" ] || fail "answered, should be silent: $cmd -> $output"
+  done
+  for payload in \
+    "{\"tool_name\":\"Grep\",\"tool_input\":{\"pattern\":\"kestrel\",\"path\":\"$outside\"}}" \
+    "{\"tool_name\":\"Bash\",\"cwd\":\"$outside\",\"tool_input\":{\"command\":\"git grep -n kestrel\"}}"; do
+    run fire "$payload"
+    [ "$status" -eq 0 ]
+    [ -z "$output" ] || fail "answered, should be silent: $payload -> $output"
+  done
+}
+
+@test "a search that reads one file in the project is answered, whatever else it names" {
+  local outside="${TEST_TEMP_DIR}/elsewhere" payload
+  for payload in \
+    "{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"grep -rn kestrel $outside src\"}}" \
+    "{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"cd src && grep -n kestrel lib.rs | head -5\"}}" \
+    "{\"tool_name\":\"Bash\",\"cwd\":\"$outside\",\"tool_input\":{\"command\":\"git -C $PROJ grep -n kestrel\"}}" \
+    "{\"tool_name\":\"Grep\",\"cwd\":\"$outside\",\"tool_input\":{\"pattern\":\"kestrel\",\"path\":\"$PROJ/src\"}}"; do
+    run fire "$payload"
+    [ "$status" -eq 0 ]
+    printf '%s' "$output" | jq -e '.hookSpecificOutput.additionalContext | contains("src/lib.rs")' >/dev/null \
+      || fail "not answered: $payload -> $output"
+  done
+}
+
+@test "it adds at most the rows its cap allows, the definition first, and names the command for the rest" {
+  local max total context
+  max="$(sed -n 's/^CONTEXT_ROWS_MAX=\([0-9][0-9]*\)$/\1/p' "$SCRIPT")"
+  [ -n "$max" ] || fail "the hook names no CONTEXT_ROWS_MAX"
+  # The control: the setup's answer is under the cap, and says nothing is left out.
+  run fire '{"tool_name":"Grep","tool_input":{"pattern":"kestrel"}}'
+  [ -n "$output" ]
+  [[ "$output" != *"more row"* ]] || fail "an answer under the cap says rows were left out: $output"
+  # One more caller for each row that the cap allows, so the answer is longer than the cap.
+  {
+    printf 'pub fn many() -> u32 {\n'
+    for _ in $(seq 1 "$max"); do printf '  kestrel(1, 2);\n'; done
+    printf '  0\n}\n'
+  } > src/many.rs
+  "$INTENT_BIN" index rebuild >/dev/null 2>&1
+  total="$("$INTENT_BIN" search --context kestrel --json | jq '[.groups[]?.hits[]?] | length')"
+  [ "$total" -gt "$max" ] || fail "the index answers with $total rows, which the cap of $max does not cut"
+  run fire '{"tool_name":"Grep","tool_input":{"pattern":"kestrel"}}'
+  [ "$status" -eq 0 ]
+  context="$(printf '%s' "$output" | jq -r '.hookSpecificOutput.additionalContext')"
+  [ "$(printf '%s\n' "$context" | grep -c '  kestrel$')" -eq "$max" ] || fail "not $max rows: $context"
+  printf '%s\n' "$context" | sed -n 2p | grep -q '  def  kestrel$' || fail "the first row is not the definition: $context"
+  [[ "$context" == *"$((total - max)) more row"*'`intent search --context kestrel` lists them all.' ]] \
+    || fail "the last line does not count the rows left out and name the command: $context"
+}
+
+@test "the shipped settings wire it once, on PostToolUse for Grep and Bash" {
+  # **ON IN EACH INTENT PROJECT, BY DECISION** (ST4ef9a52, 2026-12-08). Before
+  # that it shipped off, for each project to turn on. Its two limits keep its
+  # text short: nothing for a search that reads no file in the project, and a
+  # cap on its rows.
+  run jq -e '[.hooks | to_entries[] | .key as $event | .value[] | .matcher as $matcher | .hooks[]
+      | select(.command == "intent claude hook post-tool-symbol-context") | [$event, $matcher]]
+    == [["PostToolUse", "Grep|Bash"]]' "${INTENT_PROJECT_ROOT}/lib/templates/.claude/settings.json"
+  [ "$status" -eq 0 ]
 }
