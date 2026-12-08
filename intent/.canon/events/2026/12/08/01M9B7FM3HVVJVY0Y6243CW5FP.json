@@ -1,0 +1,16 @@
+{
+  "id": "01M9B7FM3HVVJVY0Y6243CW5FP",
+  "ts": "2026-12-08T16:23:42.450Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 80,
+    "text": "ST4ef9a52 trial on the dev pair, built at f8cfa924b35f (hv decisions 158 to 161). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). In parallel since the bounce (15:08Z by the Desk's date -u): hv's tries (put to hv in vc's window after commit 44ec534df, 15:19:55Z); D1 at ONE: dc's ten drives have no counting finding (bc84ef794 and round 2 in slot WTBX), and vc's autopsy of the team's sessions found one, ic's one-name grep of desk_given in seat.rs after its compact (session 0a3b71a6, line 1969), with the index tool loaded (AC-00.3, 64c6ee9e1); GO if hv's trial session adds one, else cc proposes the cancel; vc runs the team autopsy again at the ruling. vc's AC-00.5 (the team autopsy again before the release run); AC-00.4 is hv's tries. Trial fixes still to land: cc's I00da1a4 (M, under way); dc's Id8c1962 (given at 15:58Z by vc's date -u), with one last-segment fn in search.rs; ic's name filter (hv decision 162, given at 16:23Z by vc's date -u, on dc's bank; todo 118 on its reach); cc reads the meaning of dc's and ic's banks. ic's four fixes are on main (6f34225f6, 236d6589d, c5e72a90a) and closed. Then ic's CHANGELOG bank (hold 39), a build of the pair at that HEAD for hv's tries of the new UX (hv directive 3; ic's lines are in vc's plan file), releasing.md step 2 (dc's todos 107 to 109), the dry run and the cut, to local and upstream only (hv decision 164). Main 10e734a7c is pushed; the next push meets the hook."
+  }
+}
