@@ -5,6 +5,6 @@
   "covers": [
     "AC-c8587bcd.2"
   ],
-  "status": "to-write",
-  "note": "dc's arm, in dc's bank for ST4ef9a52 WPs 1044351f and c8587bcd. dc puts this id over the arm, and cc cites its comment line after vc lands the bank."
+  "status": "red",
+  "note": "dc's arm, in dc's bank for ST4ef9a52 WPs 1044351f and c8587bcd. dc puts this id over the arm, and cc cites its comment line after vc lands the bank. Red on the bank's base b8e02a5c5, with the two test files as landed at 7fec89973 and without the src change. dc's run: bin/devbin check clippy in the Desk's slot 01M9A8AC3S34Y8Z10VN6TZ5GGS at 07:30Z by date -u, exit 101; all 14 errors are in the two test files. Lines are those of the files as landed at 7fec89973. Two of the arm's three asserts call none_undeclared, which it shares with AT-c8587bcd.1. That helper names FindingClass::McpServerUndeclared, which the base lacks: E0599 at 248, the arm's only error. The arm's behaviour is green on the base: in dc's bin/devbin test rust run in the same slot at 07:36Z, with none_undeclared returning true, the arm passed. The base tells no project, because it has no such class."
 }

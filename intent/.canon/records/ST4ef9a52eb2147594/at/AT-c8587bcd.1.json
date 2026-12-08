@@ -5,6 +5,6 @@
   "covers": [
     "AC-c8587bcd.1"
   ],
-  "status": "to-write",
-  "note": "dc's arm, in dc's bank for ST4ef9a52 WPs 1044351f and c8587bcd. dc puts this id over the arm, and cc cites its comment line after vc lands the bank."
+  "status": "red",
+  "note": "dc's arm, in dc's bank for ST4ef9a52 WPs 1044351f and c8587bcd. dc puts this id over the arm, and cc cites its comment line after vc lands the bank. Red on the bank's base b8e02a5c5, with the two test files as landed at 7fec89973 and without the src change. dc's run: bin/devbin check clippy in the Desk's slot 01M9A8AC3S34Y8Z10VN6TZ5GGS at 07:30Z by date -u, exit 101; all 14 errors are in the two test files. Lines are those of the files as landed at 7fec89973. The arm's body names FindingClass::McpServerUndeclared (E0599 at 274 and 291) and canon::MCP_FAULT_REMEDY (E0425 at 303). Its helper undeclared, which only this arm calls, names FindingClass::McpServerUndeclared (E0599 at 229). The base lacks each of them."
 }
