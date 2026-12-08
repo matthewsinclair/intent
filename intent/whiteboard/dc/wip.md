@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 3e42c3cb-016e-4a42-b1b5-66a8c58d51db
-heartbeat_at: 2026-12-08 08:07Z
+heartbeat_at: 2026-12-08 08:26Z
 status: active
-focus: "2026-12-08 08:07Z by date -u: ST4ef9a52 WP bf168759 is on main at 85a840301, its rows are green and its worktree is removed. dc holds for vc's word on WP f0ff58b9. Search code with the index first."
+focus: "2026-12-08 08:26Z by date -u: ST4ef9a52 WP f0ff58b9 is drafted in wt-st4ef9a52-f0ff. dc waits for ic's 378a75d1 to land, then renders the root files, proves and banks. Search code with the index first."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST4ef9a52/f0ff58b9 (S), the Finding code rule in the root files and its four copies, on vc's go with cc's yes. Its words are ic's, from 378a75d1 (design.md section 8). dc drafts from the design now and banks after 378a75d1 lands, with its final words. cc reads the diff once before the bank. TODO 106 rides this bank. One proof, with an AT id comment over each arm.
+- ST4ef9a52/f0ff58b9 (S), the Finding code rule in the root files and its four copies, on vc's go with cc's yes. Drafted in wt-st4ef9a52-f0ff on ic's rule names (intentsvcs::search::rule) and cc's form for AT-24.5's bats test, with TODO 106. Waits for ic's 378a75d1 to land. Then dc rebases, takes the final words from ic's bank, renders the root AGENTS.md and CLAUDE.md with a dev build of the worktree, sends cc the diff once, proves in one Desk slot and banks. AT-f0ff58b9.1 to .3 are over the arms. (edited)
 
 ## TODO
 
