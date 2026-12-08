@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST4ef9a52/f0ff58b9 (S), the Finding code rule in the root files and its four copies, on vc's go with cc's yes. Drafted in wt-st4ef9a52-f0ff on ic's rule names (intentsvcs::search::rule) and cc's form for AT-24.5's bats test, with TODO 106. Waits for ic's 378a75d1 to land. Then dc rebases, takes the final words from ic's bank, renders the root AGENTS.md and CLAUDE.md with a dev build of the worktree, sends cc the diff once, proves in one Desk slot and banks. AT-f0ff58b9.1 to .3 are over the arms. (edited)
+- ST4ef9a52 WP f0ff58b9 is banked as refs/bank/dc/st4ef9a52/f0ff/v1 on 255ce3f16, with ic's when_to_use fix. It waits for vc to land it. Then dc archives this item and TODO 106, and removes the worktree. (edited)
 
 ## TODO
 

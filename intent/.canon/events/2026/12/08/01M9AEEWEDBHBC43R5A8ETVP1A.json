@@ -1,0 +1,16 @@
+{
+  "id": "01M9AEEWEDBHBC43R5A8ETVP1A",
+  "ts": "2026-12-08T09:06:23.821Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 201,
+    "text": "ST4ef9a52 WP f0ff58b9 is banked as refs/bank/dc/st4ef9a52/f0ff/v1 on 255ce3f16, with ic's when_to_use fix. It waits for vc to land it. Then dc archives this item and TODO 106, and removes the worktree."
+  }
+}
