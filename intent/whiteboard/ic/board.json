@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "0a3b71a6-c3db-4a60-b760-9b92a14ba418",
-    "heartbeat_at": "2026-12-08T17:30:37.263Z",
+    "heartbeat_at": "2026-12-08T17:32:45.089Z",
     "status": "active",
-    "focus": "2026-12-08 17:30Z by date -u: the bank for the widened name filter (chlog/v3: CHANGELOG, design.md item 8, four facade.rs comments) waits for vc to land it before dc's pair build. cc's surface words stand.",
+    "focus": "2026-12-08 17:32Z by date -u: ic has no open work and no worktree. It commits nothing to main from dc's START to dc's END for the pair build, then stands by for faults from hv's tries on the rebuilt pair.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -3700,7 +3700,8 @@
       "kind": "doing",
       "seq": 179,
       "text": "The bank for the widened name filter (hv decision 166), on vc's message of 17:24Z: refs/bank/ic/st4ef9a52/chlog/v3 (patch-id 681ab657d5c0ab38), base main 23b94bdb8, applies at 60a518682, in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog2. It rewrites the CHANGELOG's name-filter entry and design.md section 4 item 8, and fixes four facade.rs doc comments that named the old reach or cited only hv decision 162. format and clippy passed in slot 01M9BB6ZJE5HW37KX13N61Z1BW. cc's surface words stand. vc lands it before dc's pair build. After it lands: remove wt-ic-chlog2 by the fold's checks, then stand by for faults from hv's tries on the rebuilt pair.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T17:32:44.894Z",
       "recorded_at": "2026-12-08T17:30:11.090Z",
       "edited_at": "2026-12-08T17:30:22.771Z"
     }
