@@ -664,3 +664,54 @@ fn a_declared_language_that_names_no_symbols_says_why() {
      same, because this is a fact about the build and not about the rows"
   );
 }
+
+/// ST4ef9a52, AC-f2b25cd5.4: the reconcile writes the language that a
+/// script's first line names to `index_file.lang`, and an outline of the
+/// script is judged by that language.
+#[test]
+fn a_script_with_no_extension_is_held_in_the_language_its_first_line_names() {
+  let fx = Fixture::new();
+  git_init(&fx, "");
+  write(&fx, "bin/deploy", b"#!/usr/bin/env -S bash -e\necho hi\n");
+  write(
+    &fx,
+    "lib/helpers",
+    b"# shellcheck shell=sh\nsay() { echo; }\n",
+  );
+  write(&fx, "Makefile", b"all:\n\ttrue\n");
+
+  let mut facade = fx.facade();
+  facade.index_rebuild().expect("rebuild");
+
+  let rows = facade.store().index_files().expect("rows");
+  let lang = |rel: &str| {
+    rows
+      .iter()
+      .find(|r| r.path == rel)
+      .unwrap_or_else(|| panic!("no row for `{rel}`; rows: {rows:?}"))
+      .lang
+      .clone()
+  };
+  assert_eq!(lang("bin/deploy").as_deref(), Some("shell"));
+  assert_eq!(lang("lib/helpers").as_deref(), Some("shell"));
+  assert_eq!(
+    lang("Makefile"),
+    None,
+    "the control: its first line names none"
+  );
+
+  let outline = facade
+    .outline("bin/deploy", &intentsvcs::search::SearchQuery::default())
+    .expect("outline");
+  let unindexed = &outline.index.unindexed;
+  assert!(
+    unindexed.iter().any(|u| u.lang.as_deref() == Some("shell")),
+    "the outline is judged by the recorded language: {unindexed:?}"
+  );
+  assert!(
+    !unindexed
+      .iter()
+      .any(|u| u.reason == intentsvcs::search::Unindexed::NO_LANGUAGE),
+    "the index gives this file a language: {unindexed:?}"
+  );
+}

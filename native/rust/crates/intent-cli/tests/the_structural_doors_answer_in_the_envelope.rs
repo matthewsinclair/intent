@@ -272,7 +272,8 @@ fn every_door_of_the_search_tool_reconciles_before_it_answers() {
 }
 
 /// Issue 0548's script: bash with no extension, which is how Devbin ships every
-/// command under `lib/` and `cmd/`, so the index gives it no language at all.
+/// command under `lib/` and `cmd/`. Its `#!` line gives it shell (ST4ef9a52,
+/// WP f2b25cd5).
 const SCRIPT: &str =
   "#!/usr/bin/env bash\nset -euo pipefail\n\nvendored_paths() {\n  echo lib\n}\n";
 
@@ -350,15 +351,22 @@ fn a_def_query_over_an_unparsed_script_is_incomplete_and_names_the_language() {
 }
 
 /// Issue 0548: **AN EMPTY OUTLINE OF A FILE THE INDEX CANNOT PARSE IS NOT AN
-/// ANSWER**, and the envelope says which of the two reasons it is.
+/// ANSWER**, and the envelope says why. The script's `#!` line gives it shell
+/// (ST4ef9a52, WP f2b25cd5), so the reason is the grammar's, not a missing
+/// language.
 #[test]
 fn an_outline_of_a_file_the_index_cannot_parse_is_incomplete_and_says_why() {
   let dir = unparsed_estate();
   let answer = envelope(&["search", "--outline", "lib/tool", "--json"], dir.path());
   assert_eq!(answer["index"]["complete"], false, "{answer}");
+  let unindexed = &answer["index"]["unindexed"][0];
   assert_eq!(
-    answer["index"]["unindexed"][0]["reason"], "no-language",
-    "a file with no extension has no language the index parses: {answer}"
+    unindexed["lang"], "shell",
+    "the script's #! line names its language: {answer}"
+  );
+  assert_eq!(
+    unindexed["reason"], "no-grammar",
+    "and this build carries no shell grammar: {answer}"
   );
 }
 

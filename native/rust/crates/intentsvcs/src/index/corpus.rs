@@ -118,6 +118,136 @@ pub fn lang_of(path: &Path) -> Option<&'static str> {
   })
 }
 
+/// The language of a source file: its extension, or its first line when the
+/// map does not know the extension (ST4ef9a52, WP f2b25cd5).
+///
+/// **A KNOWN EXTENSION DECIDES BEFORE THE FIRST LINE.** The first line is
+/// asked only for a file that [`lang_of`] gives no language, eg a script with
+/// no extension. `head` is the start of the file, and `None` for a file that
+/// the reconcile could not read.
+pub fn lang_of_file(path: &Path, head: Option<&[u8]>) -> Option<&'static str> {
+  lang_of(path).or_else(|| lang_of_first_line(head?))
+}
+
+/// A shell script's dialect, which the parse reads (ST4ef9a52, WP 3397c337).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ShellDialect {
+  Bash,
+  /// sh, and the shells that run sh's syntax: dash and ksh.
+  Sh,
+  Zsh,
+  /// A bats test file: bash with `@test` blocks.
+  Bats,
+}
+
+/// The dialect of a shell script: the shell that its first line names, else
+/// the shell that its extension names.
+///
+/// **HERE THE FIRST LINE COMES BEFORE THE EXTENSION.** The extension says that
+/// a file is shell, and the `#!` line names the program that runs it, so a
+/// `.sh` file that starts `#!/usr/bin/env zsh` is zsh. An extension uses the
+/// shell's own name, so one map serves both.
+pub fn shell_dialect(path: &Path, head: &[u8]) -> Option<ShellDialect> {
+  named_on_first_line(head)
+    .and_then(|named| dialect_of(named.program()))
+    .or_else(|| dialect_of(path.extension()?.to_str()?))
+}
+
+/// The language that a file's first line names, or `None`.
+fn lang_of_first_line(head: &[u8]) -> Option<&'static str> {
+  match named_on_first_line(head)? {
+    FirstLine::HashBang(program) => lang_of_interpreter(program),
+    FirstLine::Shellcheck(shell) => dialect_of(shell).map(|_| "shell"),
+  }
+}
+
+/// The interpreter map: each shell gives shell, and elixir, lua and swift
+/// give their own language. Any other program gives none.
+fn lang_of_interpreter(program: &str) -> Option<&'static str> {
+  if dialect_of(program).is_some() {
+    return Some("shell");
+  }
+  Some(match program {
+    "elixir" => "elixir",
+    "lua" => "lua",
+    "swift" => "swift",
+    _ => return None,
+  })
+}
+
+/// The dialect of the shell with this name, or `None` for a program that is
+/// not a shell. This is the one list of shell names.
+fn dialect_of(shell: &str) -> Option<ShellDialect> {
+  Some(match shell {
+    "bash" => ShellDialect::Bash,
+    "sh" | "dash" | "ksh" => ShellDialect::Sh,
+    "zsh" => ShellDialect::Zsh,
+    "bats" => ShellDialect::Bats,
+    _ => return None,
+  })
+}
+
+/// What a file's first line names.
+enum FirstLine<'a> {
+  /// The program of a `#!` line, after `env` and the flags of `env`.
+  HashBang(&'a str),
+  /// The shell of a `# shellcheck shell=<dialect>` line.
+  Shellcheck(&'a str),
+}
+
+impl<'a> FirstLine<'a> {
+  fn program(&self) -> &'a str {
+    match self {
+      FirstLine::HashBang(program) | FirstLine::Shellcheck(program) => program,
+    }
+  }
+}
+
+/// Read the first line of `head`: a `#!` line, or else a shellcheck line.
+fn named_on_first_line(head: &[u8]) -> Option<FirstLine<'_>> {
+  let line = head.split(|byte| *byte == b'\n').next().unwrap_or(head);
+  let line = std::str::from_utf8(line).ok()?;
+  match line.strip_prefix("#!") {
+    Some(command) => program_of(command).map(FirstLine::HashBang),
+    None => shellcheck_shell(line).map(FirstLine::Shellcheck),
+  }
+}
+
+/// The program that a `#!` line runs: its first word, or, when that is `env`,
+/// the first word after the flags and the `NAME=value` words of `env`.
+fn program_of(command: &str) -> Option<&str> {
+  let mut words = command.split_ascii_whitespace();
+  let program = file_name(words.next()?);
+  if program != "env" {
+    return Some(program);
+  }
+  while let Some(word) = words.next() {
+    match word {
+      // The flags of `env` that take the next word as their value.
+      "-u" | "-P" | "-C" | "--unset" | "--chdir" => {
+        words.next();
+      }
+      _ if word.starts_with('-') || word.contains('=') => {}
+      _ => return Some(file_name(word)),
+    }
+  }
+  None
+}
+
+/// The shell that a `# shellcheck` directive names with `shell=`.
+fn shellcheck_shell(line: &str) -> Option<&str> {
+  let mut words = line.strip_prefix('#')?.split_ascii_whitespace();
+  if words.next()? != "shellcheck" {
+    return None;
+  }
+  words.find_map(|word| word.strip_prefix("shell="))
+}
+
+/// The last part of a path, eg `bash` for `/usr/local/bin/bash`.
+fn file_name(word: &str) -> &str {
+  word.rsplit('/').next().unwrap_or(word)
+}
+
 /// Is this path prose on disk?
 fn is_prose(path: &Path) -> bool {
   matches!(
@@ -248,6 +378,19 @@ mod tests {
   use super::*;
   use std::path::PathBuf;
 
+  /// Each interpreter of AC-f2b25cd5.1, with the language that it gives.
+  const INTERPRETERS: &[(&str, &str)] = &[
+    ("bash", "shell"),
+    ("sh", "shell"),
+    ("dash", "shell"),
+    ("ksh", "shell"),
+    ("zsh", "shell"),
+    ("bats", "shell"),
+    ("elixir", "elixir"),
+    ("lua", "lua"),
+    ("swift", "swift"),
+  ];
+
   #[test]
   fn every_language_this_map_names_is_one_the_estate_declares() {
     for ext in ["rs", "ex", "exs", "swift", "lua", "sh", "bash", "zsh"] {
@@ -258,6 +401,128 @@ mod tests {
          two rosters of language names drift in the direction somebody takes them"
       );
     }
+    for (program, _) in INTERPRETERS {
+      let lang = lang_of_interpreter(program).expect("a language");
+      assert!(
+        crate::critic::HEADLESS_LANGUAGES.contains(&lang),
+        "the interpreter `{program}` gives `{lang}`, which is not a language this estate declares"
+      );
+    }
+  }
+
+  #[test]
+  fn a_hash_bang_line_names_the_language_by_path_and_through_env() {
+    // AC-f2b25cd5.1.
+    for (program, lang) in INTERPRETERS {
+      for line in [
+        format!("#!/bin/{program}\necho\n"),
+        format!("#!/usr/bin/env {program}\necho\n"),
+      ] {
+        assert_eq!(lang_of_first_line(line.as_bytes()), Some(*lang), "{line:?}");
+      }
+    }
+  }
+
+  #[test]
+  fn env_and_its_flags_are_skipped() {
+    // AC-f2b25cd5.1: the flags of `env`, a flag with a value, a `NAME=value`
+    // word, a space after `#!`, the interpreter's own flags and a CRLF end.
+    // The value of `-u` is not the program, and the words after `-S` are.
+    for (line, lang) in [
+      ("#!/usr/bin/env -S bash -e\n", "shell"),
+      ("#!/usr/bin/env -i PATH=/bin zsh\n", "shell"),
+      ("#!/usr/bin/env -u HOME bats\n", "shell"),
+      ("#! /usr/bin/env elixir\n", "elixir"),
+      ("#!/usr/local/bin/lua -e\r\n", "lua"),
+    ] {
+      assert_eq!(lang_of_first_line(line.as_bytes()), Some(lang), "{line:?}");
+    }
+  }
+
+  #[test]
+  fn a_shellcheck_line_names_shell() {
+    // AC-f2b25cd5.2.
+    for line in [
+      "# shellcheck shell=bash\n",
+      "# shellcheck disable=SC2034 shell=sh\n",
+      "#shellcheck shell=dash",
+    ] {
+      assert_eq!(
+        lang_of_first_line(line.as_bytes()),
+        Some("shell"),
+        "{line:?}"
+      );
+    }
+    assert_eq!(
+      lang_of_first_line(b"# shellcheck disable=SC2034\n"),
+      None,
+      "a directive that names no shell gives none"
+    );
+  }
+
+  #[test]
+  fn a_first_line_that_names_no_language_gives_none() {
+    // AC-f2b25cd5.3, the first half.
+    for head in [
+      &b"#!/usr/bin/env python3\n"[..],
+      b"#!/usr/bin/perl -w\n",
+      b"#!\n",
+      b"#!/usr/bin/env -i\n",
+      b"# a comment\n",
+      b"all:\n\ttrue\n",
+      b"",
+      b"echo\n#!/bin/bash\n",
+    ] {
+      assert_eq!(
+        lang_of_first_line(head),
+        None,
+        "{:?}",
+        String::from_utf8_lossy(head)
+      );
+    }
+  }
+
+  #[test]
+  fn a_known_extension_decides_before_the_first_line() {
+    // AC-f2b25cd5.3, the second half.
+    let bash = Some(&b"#!/bin/bash\n"[..]);
+    assert_eq!(lang_of_file(Path::new("src/lib.rs"), bash), Some("rust"));
+    assert_eq!(lang_of_file(Path::new("bin/deploy"), bash), Some("shell"));
+    assert_eq!(
+      lang_of_file(Path::new("t/a.bats"), Some(b"#!/usr/bin/env bats\n")),
+      Some("shell"),
+      "an extension that the map does not know asks the first line"
+    );
+    assert_eq!(
+      lang_of_file(Path::new("bin/deploy"), None),
+      None,
+      "a file that the reconcile could not read has no first line"
+    );
+  }
+
+  #[test]
+  fn the_dialect_is_what_the_first_line_names_and_else_the_extension() {
+    let dialect = |path: &str, head: &[u8]| shell_dialect(Path::new(path), head);
+    assert_eq!(
+      dialect("t/a.bats", b"#!/usr/bin/env bats\n"),
+      Some(ShellDialect::Bats)
+    );
+    assert_eq!(dialect("bin/x", b"#!/bin/dash\n"), Some(ShellDialect::Sh));
+    assert_eq!(
+      dialect("bin/x", b"# shellcheck shell=bash\n"),
+      Some(ShellDialect::Bash)
+    );
+    assert_eq!(
+      dialect("run.sh", b"#!/usr/bin/env zsh\n"),
+      Some(ShellDialect::Zsh),
+      "the program that runs the file comes before its extension"
+    );
+    assert_eq!(
+      dialect("lib/env.zsh", b"export X=1\n"),
+      Some(ShellDialect::Zsh),
+      "with no #! line, the extension"
+    );
+    assert_eq!(dialect("bin/x", b"echo\n"), None);
   }
 
   #[test]

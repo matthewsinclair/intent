@@ -208,7 +208,7 @@ pub fn readiness(lang: &str) -> Readiness {
 /// by the next reconcile rather than left to mix silently with rows of another
 /// shape. Raise it in the same change as anything that alters what a query or
 /// this module emits.
-pub const EXTRACTOR_VERSION: i64 = 3;
+pub const EXTRACTOR_VERSION: i64 = 4;
 
 /// The symbols in `bytes`, as the query for `lang` names them.
 ///

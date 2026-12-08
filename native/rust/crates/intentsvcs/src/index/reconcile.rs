@@ -41,27 +41,33 @@ use crate::sync::{Scanned, SyncError, repository_files, repository_files_under};
 /// `intent index status` as a row. One unreadable file must not fail a
 /// reconcile over thousands, and it must not vanish either.
 pub fn skip_for(path: &Path, max_bytes: u64) -> Option<SkipReason> {
-  let Ok(meta) = std::fs::symlink_metadata(path) else {
-    return Some(SkipReason::Unreadable);
-  };
+  sample_of(path, max_bytes).err()
+}
+
+/// The first block of a file that the index can hold, or the reason that it
+/// cannot hold the file. The checks, and their order, are [`skip_for`]'s.
+///
+/// **ONE READ ANSWERS TWO QUESTIONS** (ST4ef9a52, WP f2b25cd5). The block
+/// says whether the file is binary, and its first line names the language of
+/// a script whose extension the map does not know.
+fn sample_of(path: &Path, max_bytes: u64) -> Result<Vec<u8>, SkipReason> {
+  let meta = std::fs::symlink_metadata(path).map_err(|_| SkipReason::Unreadable)?;
   if meta.file_type().is_symlink() {
-    return Some(SkipReason::Symlink);
+    return Err(SkipReason::Symlink);
   }
   if meta.len() > max_bytes {
-    return Some(SkipReason::TooLarge);
+    return Err(SkipReason::TooLarge);
   }
-  let Ok(file) = std::fs::File::open(path) else {
-    return Some(SkipReason::Unreadable);
-  };
+  let file = std::fs::File::open(path).map_err(|_| SkipReason::Unreadable)?;
   let mut sample = Vec::with_capacity(BINARY_SAMPLE_BYTES);
-  if file
+  file
     .take(BINARY_SAMPLE_BYTES as u64)
     .read_to_end(&mut sample)
-    .is_err()
-  {
-    return Some(SkipReason::Unreadable);
+    .map_err(|_| SkipReason::Unreadable)?;
+  if looks_binary(&sample) {
+    return Err(SkipReason::Binary);
   }
-  looks_binary(&sample).then_some(SkipReason::Binary)
+  Ok(sample)
 }
 
 /// What a stat says about this file now, or `None` when it cannot be stat'd.
@@ -233,18 +239,21 @@ fn rows_under(
     // what happened. Dropping it would make the one file nobody can read the
     // one file nothing says anything about.
     let stamp = stamp_of(&path);
-    let skipped = skip_for(&path, max_bytes);
+    let sample = sample_of(&path, max_bytes);
+    let lang = match &corpus {
+      super::corpus::Corpus::Code { .. } => {
+        super::corpus::lang_of_file(&path, sample.as_deref().ok())
+      }
+      _ => None,
+    };
     out.push(Row {
       path: crate::project::relative(root, &path),
       corpus: corpus.as_str().to_string(),
-      lang: match &corpus {
-        super::corpus::Corpus::Code { lang } => lang.map(str::to_string),
-        _ => None,
-      },
+      lang: lang.map(str::to_string),
       size: stamp.as_ref().map(|s| s.size).unwrap_or_default(),
       mtime: stamp.map(|s| s.mtime).unwrap_or_default(),
       indexed_sha256: None,
-      skipped_reason: skipped.map(|r| r.as_str().to_string()),
+      skipped_reason: sample.err().map(|r| r.as_str().to_string()),
       symbols_version: None,
     });
   }

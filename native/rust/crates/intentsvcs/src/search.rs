@@ -747,13 +747,20 @@ pub fn unindexed_for<'a>(
     .collect()
 }
 
-/// Why an outline of `path` names no symbols, or `None` when the index parses
-/// it (issue 0548, vc's outline rule): the file has no language the index
-/// parses, or one it names no symbols in. **AN EMPTY OUTLINE OF AN UNPARSED
-/// FILE IS NOT AN ANSWER.** A `--lang` filter that leaves the file out asks
-/// nothing of it, and a file with no language is left out by any.
-pub fn unindexed_outline(path: &str, declared: &[String], ask: &SearchQuery) -> Option<Unindexed> {
-  let lang = crate::index::corpus::lang_of(std::path::Path::new(path));
+/// Why an outline of a file in `lang` names no symbols, or `None` when the
+/// index parses it (issue 0548, vc's outline rule): the file has no language
+/// the index parses, or one it names no symbols in. **AN EMPTY OUTLINE OF AN
+/// UNPARSED FILE IS NOT AN ANSWER.** A `--lang` filter that leaves the file out
+/// asks nothing of it, and a file with no language is left out by any.
+///
+/// `lang` is the language that the index recorded for the file, which the
+/// first line of a script with no extension can give (ST4ef9a52, WP
+/// f2b25cd5).
+pub fn unindexed_outline(
+  lang: Option<&str>,
+  declared: &[String],
+  ask: &SearchQuery,
+) -> Option<Unindexed> {
   if !ask.langs.is_empty() && !lang.is_some_and(|lang| ask.langs.iter().any(|asked| asked == lang))
   {
     return None;
@@ -1627,19 +1634,19 @@ mod tests {
     );
 
     assert_eq!(
-      unindexed_outline("lib/install", &declared, &every).map(|u| u.reason),
+      unindexed_outline(None, &declared, &every).map(|u| u.reason),
       Some(Unindexed::NO_LANGUAGE.to_string())
     );
     assert_eq!(
-      unindexed_outline("lib/install", &declared, &rust_only),
+      unindexed_outline(None, &declared, &rust_only),
       None,
       "a file with no language is left out by any `--lang`"
     );
     assert_eq!(
-      unindexed_outline("hooks/pre.sh", &declared, &every).and_then(|u| u.lang),
+      unindexed_outline(Some("shell"), &declared, &every).and_then(|u| u.lang),
       Some("shell".to_string())
     );
-    assert_eq!(unindexed_outline("src/lib.rs", &declared, &every), None);
+    assert_eq!(unindexed_outline(Some("rust"), &declared, &every), None);
   }
 
   /// Issue 0430: a skip by policy is listed and leaves the answer whole; a

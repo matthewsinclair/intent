@@ -7543,7 +7543,17 @@ impl Facade {
     match outlined {
       Some(path) => {
         let declared = &self.project.config().languages;
-        if let Some(unindexed) = crate::search::unindexed_outline(path, declared, ask) {
+        // ST4ef9a52 (WP f2b25cd5): the language that the index recorded,
+        // which a script's first line can give. A path that the index does
+        // not hold has only its extension.
+        let lang = self
+          .store
+          .index_lang(path)
+          .map_err(FacadeError::Store)?
+          .or_else(|| {
+            crate::index::corpus::lang_of(std::path::Path::new(path)).map(str::to_string)
+          });
+        if let Some(unindexed) = crate::search::unindexed_outline(lang.as_deref(), declared, ask) {
           index.mark_unindexed(unindexed);
         }
       }
