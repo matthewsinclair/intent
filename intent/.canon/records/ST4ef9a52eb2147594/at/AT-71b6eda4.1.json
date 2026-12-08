@@ -5,5 +5,6 @@
   "covers": [
     "AC-71b6eda4.1"
   ],
-  "status": "to-write"
+  "status": "green",
+  "note": "Red on the code at 19641433e1d1, the base of the bank that landed at f19241706, with this arm as landed there. The landing's base 00d125bd07f1 has the same files in every path that the arm reads. ic's run, bin/devbin measured --exec cargo test -p intent-cli --lib -- --exact mcp_stdio::tests::tools_list_marks_to_load_at_session_start_the_rows_the_table_marks_and_no_other, in the Desk's light slot 01M9A54MM8J85TQNX37M5MW2CQ, from 06:23:47Z to 06:24:13Z by date -u (ic to vc, 06:24Z). This arm did not compile: E0609, no field mcp_always_load on type &&dispatch::Entry, at crates/intent-cli/src/mcp_stdio.rs:524:29. The base's Entry has no mcp_always_load (vc decision 149). Green: landed at f19241706. ic's proof is this arm by exact name, 1 passed, in the Desk's slot 01M9A3AW56EGRT7YGHWA6WAKX6, from 05:59:04Z to 05:59:28Z by date -u (ic to vc, 06:01Z), on the bank's tree, which the landing read back by patch-id. cc32e1075 adds only the comment line over it."
 }
