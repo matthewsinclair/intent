@@ -2,7 +2,7 @@
 wp_id: WP-f1c5
 title: Each unindexed entry names its files
 scope: S
-status: Not Started
+status: Done
 ---
 
 # WP-f1c5: Each unindexed entry names its files

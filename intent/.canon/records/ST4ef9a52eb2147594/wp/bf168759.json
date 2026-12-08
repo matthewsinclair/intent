@@ -3,7 +3,7 @@
   "origin": "01M99ZCPF9AYJ3JXX8ETZBARCE",
   "title": "The text search ranks code hits beside prose hits",
   "scope": "S",
-  "status": "not-started",
+  "status": "done",
   "objective": "A text search returns code hits beside prose and canon hits, so `limit` does not cut every code hit.",
   "body": "## Deliverables\n\nThe lexical tier takes hits from `doc_sections` and `src_sections` in turn, by rank within each table. When one table has no more hits, the other gives the rest.\n\n## Approach\n\ndesign.md, section 5.5. The merge does not compare BM25 scores across the two tables, because they are not on one scale.\n\n## Dependencies\n\nNone.\n\n## Risks\n\nThe order of text hits changes. A test that pins that order changes with it.\n\n## Verification\n\nOne unit test on the merge.\n\n## Builder\n\ncc.\n",
   "preamble": ""

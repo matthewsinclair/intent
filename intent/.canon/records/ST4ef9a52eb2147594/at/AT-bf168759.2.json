@@ -1,0 +1,10 @@
+{
+  "id": "AT-bf168759.2",
+  "kind": "test",
+  "file": "native/rust/crates/intentsvcs/tests/search_answers_one_envelope.rs:135",
+  "covers": [
+    "AC-bf168759.1"
+  ],
+  "status": "green",
+  "note": "dc's arm, in dc's bank for ST4ef9a52 WP bf168759 (refs/bank/dc/st4ef9a52/bf16/v1, patch-id 998aacafde2d), landed at 85a840301. Its tree has more prose sections that hold a word than the limit, and one source file that holds the word too. It asserts that search_all with a limit of 2 returns the best prose hit, then the code hit. dc's comment over the arm carries this id. Red on the base 3f05951a1, with only the test hunks of the bank: search.rs exactly as on the base. dc's run: bin/devbin test rust by name in the Desk's slot 01M9AATQ9WT6VPWVW5XFSY16YZ, 08:04Z to 08:05Z by date -u: 1 ran, 1 failed. The arm compiles on the base, and its two controls passed: more prose hits than the limit, and the source file in the code table. It failed at its last assert, line 190: the second hit was docs/release.md and not src/sign.rs, because the base puts every prose hit first. A behaviour red. Green: landed at 85a840301, its patch-id read back from the applied tree. dc's proof in the Desk's slot 01M9AAJAD5QEGGF5CRSG7VDXPH, on 3f05951a1 with the bank: format and clippy pass, and one Rust test run of the search filters is green, 111 ran and 111 passed, this arm among them."
+}

@@ -2,7 +2,7 @@
 wp_id: WP-6baa
 title: The daemon builds an index that was never built
 scope: S
-status: Not Started
+status: Done
 ---
 
 # WP-6baa: The daemon builds an index that was never built

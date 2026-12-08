@@ -5,6 +5,6 @@
   "covers": [
     "AC-8d3b94c2.3"
   ],
-  "status": "to-write",
-  "note": "This arm and its comment line are in cc's banks for ST4ef9a52 (refs/bank/cc/st4ef9a52/), not on main yet."
+  "status": "green",
+  "note": "This arm and its comment line are in cc's banks for ST4ef9a52 (refs/bank/cc/st4ef9a52/), not on main yet. Red on the code at dd58c0742: this arm ran and failed at jq '.index.built == false': the base's answer has no built field. Run: bin/devbin test shell tests/unit/index_freshness.bats alone, with the base's index-freshness.bash and INTENT_BIN set to the base's debug build (intent 3.6.3, dd58c0742b30), in the Desk's heavy slot 01M9A5N7YVDZ33Y679XZXDR79J, in ~/Devel/scratch/intent-cc/wt-cc-red, the code at dd58c0742 with cc's test arms on it, ended 07:11:58Z by date -u. Green: landed at 482a92806 (bank 1, WP f2b25cd5) and 3f05951a1 (bank 2), each with its patch-id read back by vc. cc's proof: bin/devbin test shell tests/unit/index_freshness.bats alone, 3 of 3 green, with INTENT_BIN set to the tree's debug build, in the Desk's heavy slot 01M9A96M5DD27N8QARPP8TJCHJ from 07:41:56Z to 07:41:58Z by date -u, at tree 58cc0df31238 (dd58c0742 with both banks). Green again on main a149b4dcb with both banks, with post_tool_symbol_context.bats in one run, 22 of 22, in slot 01M9A9YDAHQ95R738Y0RFKH303 from 07:48:33Z to 07:48:47Z."
 }

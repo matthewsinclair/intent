@@ -3,7 +3,7 @@
   "origin": "01M99ZCNA1WM86A4QF5PK2FZYJ",
   "title": "Detection: the index finds a script's language from its first line",
   "scope": "S",
-  "status": "wip",
+  "status": "done",
   "objective": "The index gives each source file its language from its extension, its `#!` line or a `# shellcheck shell=` line at the top, so a script with no extension takes part in the index's answers.",
   "body": "## Deliverables\n\n- A pure function in `index::corpus` that names a file's language from its first line: the interpreter of a `#!` line, after `env` and its flags, or a first line `# shellcheck shell=<dialect>`.\n- The interpreter map: bash, sh, dash, ksh, zsh and bats give shell. elixir, lua and swift give their own language. Any other interpreter gives none.\n- The reconcile applies the function to each code file whose extension the map does not know, and writes `index_file.lang`.\n- The shell dialect (bash, sh, zsh or bats), for the parse of WP 3397c337.\n- `EXTRACTOR_VERSION` goes up, so the next reconcile reads each held file again.\n\n## Approach\n\ndesign.md, section 5.1. `lang_of` keeps the extension map, and a known extension decides. The function reads only the first line, which the reconcile already holds.\n\n## Dependencies\n\nNone. The `.heex` row is in WP 9aa3a24d.\n\n## Risks\n\nA data file whose first line is a `#!` line gets a language. The inventory found no such file in the fleet (design.md, section 3.1).\n\n## Verification\n\nUnit tests on the pure function: one case for each interpreter in the map, `env` with flags, a shellcheck line, and a first line that names no language. One reconcile test drives a script with no extension to its language in `index_file`.\n\n## Builder\n\ncc.\n",
   "preamble": ""

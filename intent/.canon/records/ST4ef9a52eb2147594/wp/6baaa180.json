@@ -3,7 +3,7 @@
   "origin": "01M99ZCP6KJZPG3V4EN2X7K87F",
   "title": "The daemon builds an index that was never built",
   "scope": "S",
-  "status": "not-started",
+  "status": "done",
   "objective": "An index under a watching intentd is built for the whole tree, and the store records when a whole-tree reconcile last ran.",
   "body": "## Deliverables\n\n- A column on `index_state` for the last whole-tree reconcile. Only a whole-tree reconcile writes it. A refresh of changed paths does not.\n- intentd runs a whole-tree reconcile, off the request path, when it starts to watch a project that has no whole-tree reconcile on record.\n\n## Approach\n\ndesign.md, section 5.4. Where this WP and WP 8d3b94c2 land in one bank, one store migration carries both columns.\n\n## Dependencies\n\nNone.\n\n## Risks\n\nA whole-tree build at the start of a watch takes time on a large tree. It runs off the request path, and a search before it ends says that the index is not built.\n\n## Verification\n\nOne test that a refresh of changed paths does not write the marker and a whole-tree reconcile does. One intentd test that the start of a watch over an unbuilt index builds it.\n\n## Builder\n\ncc.\n",
   "preamble": ""

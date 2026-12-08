@@ -2,7 +2,7 @@
 wp_id: WP-bf16
 title: The text search ranks code hits beside prose hits
 scope: S
-status: Not Started
+status: Done
 ---
 
 # WP-bf16: The text search ranks code hits beside prose hits

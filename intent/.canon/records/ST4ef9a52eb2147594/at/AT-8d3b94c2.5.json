@@ -5,6 +5,6 @@
   "covers": [
     "AC-8d3b94c2.5"
   ],
-  "status": "red",
-  "note": "This arm and its comment line are in cc's banks for ST4ef9a52 (refs/bank/cc/st4ef9a52/), not on main yet. Red on the code at dd58c0742: this arm ran and failed: the answer said complete: true, and the arm asserts false. The base gives lib/tool no language, so the answer does not name it. Run: cc's red pass 2, bin/devbin test rust with only the arms that compile on the base, in the Desk's heavy slot 01M9A5N7YVDZ33Y679XZXDR79J, in ~/Devel/scratch/intent-cc/wt-cc-red, the code at dd58c0742 with cc's test arms on it, ended 06:45:50Z by date -u."
+  "status": "green",
+  "note": "This arm and its comment line are in cc's banks for ST4ef9a52 (refs/bank/cc/st4ef9a52/), not on main yet. Red on the code at dd58c0742: this arm ran and failed: the answer said complete: true, and the arm asserts false. The base gives lib/tool no language, so the answer does not name it. Run: cc's red pass 2, bin/devbin test rust with only the arms that compile on the base, in the Desk's heavy slot 01M9A5N7YVDZ33Y679XZXDR79J, in ~/Devel/scratch/intent-cc/wt-cc-red, the code at dd58c0742 with cc's test arms on it, ended 06:45:50Z by date -u. Green: landed at 482a92806 (bank 1, WP f2b25cd5) and 3f05951a1 (bank 2), each with its patch-id read back by vc. cc's proof: bin/devbin test rust, the workspace suite, green with 0 failed, in the Desk's heavy slot 01M9A96M5DD27N8QARPP8TJCHJ from 07:38:34Z to 07:41:56Z by date -u, at tree 58cc0df31238 (dd58c0742 with both banks). vc's check on main a149b4dcb with both banks, in slot 01M9A9YDAHQ95R738Y0RFKH303: the debug build and clippy are green."
 }

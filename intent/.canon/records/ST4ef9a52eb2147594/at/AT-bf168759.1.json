@@ -1,0 +1,10 @@
+{
+  "id": "AT-bf168759.1",
+  "kind": "test",
+  "file": "native/rust/crates/intentsvcs/src/search.rs:2250",
+  "covers": [
+    "AC-bf168759.1"
+  ],
+  "status": "green",
+  "note": "dc's arm, in dc's bank for ST4ef9a52 WP bf168759 (refs/bank/dc/st4ef9a52/bf16/v1, patch-id 998aacafde2d), landed at 85a840301. It asserts that search::in_turn takes one item from each of two ranked lists in turn, the first list first, keeps the order of each list, and ends with the rest of the longer list. dc's comment over the arm carries this id. Red on the base 3f05951a1, with only the test hunks of the bank: facade.rs and search.rs as on the base, apart from this inline test. dc's run: bin/devbin check clippy in the Desk's slot 01M9AATQ9WT6VPWVW5XFSY16YZ, 08:04Z to 08:05Z by date -u, exit 101. Cargo compiled, and the intentsvcs lib test target failed with 4 errors, all E0425 (cannot find function in_turn in this scope), one at each of the four asserts of the arm. No other file has an error. This is a compile failure in the code of the arm, which calls search::in_turn, the item that the base does not have (vc decision 149). Green: landed at 85a840301, its patch-id read back from the applied tree. dc's proof in the Desk's slot 01M9AAJAD5QEGGF5CRSG7VDXPH, on 3f05951a1 with the bank: format and clippy pass, and one Rust test run of the search filters is green, 111 ran and 111 passed, this arm among them."
+}

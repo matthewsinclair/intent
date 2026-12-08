@@ -3,7 +3,7 @@
   "origin": "01M99ZCPR6J6ZMJCMGYG6PDB98",
   "title": "Each unindexed entry names its files",
   "scope": "S",
-  "status": "not-started",
+  "status": "done",
   "objective": "Each `unindexed` entry of an answer names the files in the question's reach that have its language and its reason, so a Claude greps those files and trusts the index for the rest.",
   "body": "## Deliverables\n\n- `paths`, sorted and cut at `UNINDEXED_NAMED`, and `paths_total` on each `Unindexed` entry.\n- `UNINDEXED_NAMED` (20), a constant beside `STALE_NAMED`.\n- `#[serde(default)]` on both fields on the wire (`Op::Search`).\n- `lib/templates/.claude/scripts/index-freshness.bash` reads each entry's `paths` in its path check (issue I5296638, case 8).\n\n## Approach\n\ndesign.md, section 6.3, in the shape of `resolution.<lang>.stale` with `stale_total`.\n\n## Dependencies\n\nIt lands in one bank with WP 8d3b94c2.\n\n## Risks\n\nAn answer from an older intentd has no `paths`, and it reads as it does today.\n\n## Verification\n\nUnit tests on `unindexed_for` (design.md, section 6.9). One test of the path check in `index-freshness.bash`, over an answer that names a file.\n\n## Builder\n\ncc, with ic's shape.\n",
   "preamble": ""

@@ -2,7 +2,7 @@
 wp_id: WP-8d3b
 title: complete covers the question's reach and names each file the index did not parse
 scope: M
-status: Not Started
+status: Done
 ---
 
 # WP-8d3b: complete covers the question's reach and names each file the index did not parse
