@@ -1,0 +1,16 @@
+{
+  "id": "01M9AZAJ560HQH6S2JJCBH1M5J",
+  "ts": "2026-12-08T14:01:08.006Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 80,
+    "text": "ST4ef9a52 trial on the dev pair, built at f8cfa924b35f (hv decisions 158 to 161). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). After the move, in this order: hv's tries (vc's list to hv after d5a6a3d9b, and ~/Devel/scratch/intent-vc/hv-trial-plan-dc.md); dc's D1 drives (Desk request 5NB7FN); cc closes I5296638 and satisfies AC-00.1 and AC-00.2, on answers that vc read and accepted; vc's AC-00.3 and AC-00.5, with D1 on hv's trial session and the team's sessions; hv's ruling on 9f8c7406; issue I00da1a4 and todo 117 (cc). Then releasing.md step 2, the dry run and the cut. Main 10e734a7c is pushed; the next push meets the hook."
+  }
+}

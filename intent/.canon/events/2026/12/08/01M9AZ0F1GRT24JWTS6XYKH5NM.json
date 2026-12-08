@@ -1,0 +1,15 @@
+{
+  "id": "01M9AZ0F1GRT24JWTS6XYKH5NM",
+  "ts": "2026-12-08T13:55:37.136Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After the move: cc's AC-00.1 run (13:46:48Z to 13:50:18Z) shows shell/parse-errors in 9 to 21 files of each fleet project it asked, so most --lang shell questions answer complete: false and name up to 20 files to grep. hv decision 153 weighed the binary's cost and the bats mask, not this rate. cc names the forms that fail, eg zsh syntax under the bash grammar, and vc puts the result to hv: keep as is, or fix the commonest forms before the cut."
+  }
+}
