@@ -3,10 +3,10 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: a5c2edc1-c731-4085-973a-9933b1c6908a
-heartbeat_at: 2026-12-08 16:31Z
+heartbeat_at: 2026-12-08 16:35Z
 status: active
-focus: "2026-12-08 16:31Z by date -u: dc banked issue Id8c1962 as refs/bank/dc/st4ef9a52/defseg/v1 (patch-id 0a1079ca3102), proved red then green in slot 01M9B7H25XWXV6G2J8E4G8HB38, and handed it to vc with try lines for hv. cc read the meaning (GO). Hold 71 removes the worktree after the landing. Todo 105 waits on the ruling on 9f8c7406; todos 107 to 109 run once at the final HEAD."
-claims: [ISSUE:Id8c1962323d24c33]
+focus: "2026-12-08 16:35Z by date -u: vc landed dc's Id8c1962 fix at 7c57c6797. dc closed the issue with its Resolution line and removed wt-dc-defseg by the fold's checks (attic ref set). dc is idle. Todo 105 waits on the ruling on 9f8c7406; todos 107 to 109 run once at the final HEAD."
+claims: []
 ---
 
 # DevX Claude (dc)
@@ -24,7 +24,7 @@ _(none)_
 
 ## Holds
 
-- Remove worktree ~/Devel/scratch/intent-dc/wt-dc-defseg, and unclaim ISSUE:Id8c1962, once vc has landed refs/bank/dc/st4ef9a52/defseg/v1 (patch-id 0a1079ca3102) on main. Until then the worktree and the claim stay. ic's name filter (n) bases on this bank.
+_(none)_
 
 ## Watch-outs
 
