@@ -5,5 +5,6 @@
   "covers": [
     "AC-71b6eda4.1"
   ],
-  "status": "to-write"
+  "status": "green",
+  "note": "Red on the code at 19641433e1d1, the base of the bank that landed at f19241706, with this test file as landed at ace8b06be. The landing's base 00d125bd07f1 has the same files in every path that the arm reads. ic's run, bin/devbin test shell tests/unit/gen_dispatch_table.bats, this file alone, in the Desk's light slot 01M9A82WD75N3C4XCB0FBR6R2F, from 07:23:57Z to 07:24:19Z by date -u (ic to vc, 07:25Z). The generator was the base's. This arm failed at assert_failure: the generator as it was accepted a mark whose value is the string true, and wrote the view. Green: landed at ace8b06be. ic's proof is tests/unit/gen_dispatch_table.bats green, 6 of the 6 tests that it declares, this file alone in one bin/devbin test shell run, on 4aa82a5b50ae with the bank staged, in the same slot, from 07:24:19Z to 07:24:26Z by date -u (ic to vc, 07:25Z). The landing read back the bank's patch-id, e33d9d578d8f."
 }
