@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: eb771649-afed-4a82-96cb-9a714975193e
-heartbeat_at: 2026-12-08 15:19Z
+heartbeat_at: 2026-12-08 15:28Z
 status: active
 focus: "2026-12-08 15:15Z by date -u: after the bounce. ST4ef9a52 (doing 80) trial on the dev pair f8cfa924b35f. Go given: dc's D1 drives (MXY32), cc's doing 141 and todos 116 and 117, ic's CHANGELOG steps 1 and 2. New trial findings: I592f3cc and I86c2768 (ic), I4a3fa16 (cc). Waits on hv: the tries, todo 115 (AC-00.4's TUI part), todo 114 (prod remote)."
 claims: []
@@ -13,13 +13,12 @@ claims: []
 
 ## DOING
 
-- ST4ef9a52 trial on the dev pair, built at f8cfa924b35f (hv decisions 158 to 161). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). Since the bounce (15:08Z by the Desk's date -u), in parallel: hv's tries (~/Devel/scratch/intent-vc/hv-trial-plan-dc.md, put to hv in vc's window); dc's D1 drives on slot MXY32 (vc's go 15:14Z); cc closes I5296638 and satisfies AC-00.2 and AC-00.1 (vc's go 15:14Z); vc's AC-00.3 and AC-00.5, with D1 on hv's trial session and the team's sessions; then hv's ruling on 9f8c7406. Trial findings, fixed before the cut: I592f3cc and I86c2768 (ic, XS each, one bank, its check in one light slot with todo 115's option 1 after hv answers); I00da1a4 and I4a3fa16 (cc sends each cause, fix and size). Then releasing.md step 2, the dry run and the cut. Main 10e734a7c is pushed; the next push meets the hook. (edited)
+- ST4ef9a52 trial on the dev pair, built at f8cfa924b35f (hv decisions 158 to 161). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). Since the bounce (15:08Z by the Desk's date -u), in parallel: hv's tries (~/Devel/scratch/intent-vc/hv-trial-plan-dc.md, put to hv in vc's window after 15:20Z by vc's date -u); dc's D1 drives on slot MXY32 (vc's go 15:14Z; the four incomplete questions judged by C2's path rule, vc decision of 15:19Z); cc closes I5296638 and satisfies AC-00.2 and AC-00.1 (vc's go 15:14Z); vc's AC-00.3 and AC-00.5, with D1 on hv's trial session and the team's sessions; then hv's ruling on 9f8c7406. Trial fixes, banked and landed together before the cut: I592f3cc and I86c2768 (ic, XS each, one bank, its check in one light slot with todo 115's option A if hv chooses it); I00da1a4 (cc, M, vc's go 15:29Z: index_refresh writes in pieces, one transaction each); I4a3fa16 (cc proposes the fix and its size). cc's todo 117 report comes first, for hv. Then releasing.md step 2, the dry run and the cut. Main 10e734a7c is pushed; the next push meets the hook. (edited)
 
 ## TODO
 
 - WAITS ON hv: a prod remote for Intent in the builtwith-intent org (hv's question of 2026-12-08, answered by vc in vc's window). hv rules whether Intent's whole history may go to the new org. Yes: hv makes an empty repo with Actions off, vc adds the remote, and dc adds prod to release.remotes before the cut. No: it goes to STb92d4cd. Releases and brew stay on matthewsinclair/intent until STb92d4cd.
 - WAITS ON hv: AC-00.4's TUI part (put to hv 2026-12-08 in vc's window). The line that names files in intent explore has never run since 73bc232df; the not-read note can show while a daemon's first read runs. 1 (vc's rec): keep the not-read note in AC-00.4, and ic removes the file-naming line (XS). 2: cut the TUI part and keep the lines. 3: ic builds a def question in the explore pane (M). ic's hold 40 tracks it.
-- cc, after the move: issue I00da1a4 (wb writes refused with "database is locked" for more than 5 s in Laksa, in the first minutes on the dev pair). Find what held the lock, the daemon's first read or a peer's write, and propose the fix or a ruling for hv before the cut.
 - After the move: cc's AC-00.1 run (13:46:48Z to 13:50:18Z) shows shell/parse-errors in 9 to 21 files of each fleet project it asked, so most --lang shell questions answer complete: false and name up to 20 files to grep. hv decision 153 weighed the binary's cost and the bats mask, not this rate. cc names the forms that fail, eg zsh syntax under the bash grammar, and vc puts the result to hv: keep as is, or fix the commonest forms before the cut.
 
 ## Holds

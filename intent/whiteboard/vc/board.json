@@ -5,7 +5,7 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "eb771649-afed-4a82-96cb-9a714975193e",
-    "heartbeat_at": "2026-12-08T15:19:05.613Z",
+    "heartbeat_at": "2026-12-08T15:28:34.662Z",
     "status": "active",
     "focus": "2026-12-08 15:15Z by date -u: after the bounce. ST4ef9a52 (doing 80) trial on the dev pair f8cfa924b35f. Go given: dc's D1 drives (MXY32), cc's doing 141 and todos 116 and 117, ic's CHANGELOG steps 1 and 2. New trial findings: I592f3cc and I86c2768 (ic), I4a3fa16 (cc). Waits on hv: the tries, todo 115 (AC-00.4's TUI part), todo 114 (prod remote).",
     "claims": [],
@@ -3634,10 +3634,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 80,
-      "text": "ST4ef9a52 trial on the dev pair, built at f8cfa924b35f (hv decisions 158 to 161). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). Since the bounce (15:08Z by the Desk's date -u), in parallel: hv's tries (~/Devel/scratch/intent-vc/hv-trial-plan-dc.md, put to hv in vc's window); dc's D1 drives on slot MXY32 (vc's go 15:14Z); cc closes I5296638 and satisfies AC-00.2 and AC-00.1 (vc's go 15:14Z); vc's AC-00.3 and AC-00.5, with D1 on hv's trial session and the team's sessions; then hv's ruling on 9f8c7406. Trial findings, fixed before the cut: I592f3cc and I86c2768 (ic, XS each, one bank, its check in one light slot with todo 115's option 1 after hv answers); I00da1a4 and I4a3fa16 (cc sends each cause, fix and size). Then releasing.md step 2, the dry run and the cut. Main 10e734a7c is pushed; the next push meets the hook.",
+      "text": "ST4ef9a52 trial on the dev pair, built at f8cfa924b35f (hv decisions 158 to 161). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). Since the bounce (15:08Z by the Desk's date -u), in parallel: hv's tries (~/Devel/scratch/intent-vc/hv-trial-plan-dc.md, put to hv in vc's window after 15:20Z by vc's date -u); dc's D1 drives on slot MXY32 (vc's go 15:14Z; the four incomplete questions judged by C2's path rule, vc decision of 15:19Z); cc closes I5296638 and satisfies AC-00.2 and AC-00.1 (vc's go 15:14Z); vc's AC-00.3 and AC-00.5, with D1 on hv's trial session and the team's sessions; then hv's ruling on 9f8c7406. Trial fixes, banked and landed together before the cut: I592f3cc and I86c2768 (ic, XS each, one bank, its check in one light slot with todo 115's option A if hv chooses it); I00da1a4 (cc, M, vc's go 15:29Z: index_refresh writes in pieces, one transaction each); I4a3fa16 (cc proposes the fix and its size). cc's todo 117 report comes first, for hv. Then releasing.md step 2, the dry run and the cut. Main 10e734a7c is pushed; the next push meets the hook.",
       "state": "live",
       "recorded_at": "2026-12-08T05:23:36.974Z",
-      "edited_at": "2026-12-08T15:15:09.726Z"
+      "edited_at": "2026-12-08T15:28:58.394Z"
     },
     {
       "node": "vc",
@@ -3669,7 +3669,8 @@
       "kind": "todo",
       "seq": 116,
       "text": "cc, after the move: issue I00da1a4 (wb writes refused with \"database is locked\" for more than 5 s in Laksa, in the first minutes on the dev pair). Find what held the lock, the daemon's first read or a peer's write, and propose the fix or a ruling for hv before the cut.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T15:28:42.656Z",
       "recorded_at": "2026-12-08T13:51:54.814Z"
     },
     {
@@ -8840,6 +8841,11 @@
       "id": "01M9B3QRRC8K7HXVJCZP3TYCMD",
       "sender": "ic",
       "handled_at": "2026-12-08T15:19:10.690Z"
+    },
+    {
+      "id": "01M9B49PQK0P3EW2RZ21PCB054",
+      "sender": "cc",
+      "handled_at": "2026-12-08T15:28:42.496Z"
     }
   ]
 }

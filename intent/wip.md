@@ -1,5 +1,5 @@
 ---
-verblock: "08 Dec 2026:v4.84: vc - DOING and TODO only"
+verblock: "08 Dec 2026:v4.85: vc - DOING and TODO only"
 intent_version: 3.6.3
 ---
 
@@ -12,6 +12,6 @@ intent_version: 3.6.3
 ## TODO
 
 - Waits on hv: AC-00.4's TUI part, and a prod remote in the builtwith-intent org (vc's board, todos 115 and 114).
-- Trial findings, fixed before the cut: I592f3cc and I86c2768 (ic); I00da1a4 and I4a3fa16 (cc proposes each fix).
+- Trial findings, fixed before the cut: I592f3cc and I86c2768 (ic); I00da1a4 (cc builds it); I4a3fa16 (cc proposes the fix).
 - The shell parse-error rate: most shell questions in fleet projects answer not complete. cc lists the failing forms after the move, then hv rules (vc's todo 117).
 - Parked for hv: STb92d4cd (Intent's repo moves to the builtwith-intent org, hv decision 151), ST9f245bf and the older Not Started threads (`intent st list --status tbc`).
