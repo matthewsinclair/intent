@@ -1,0 +1,15 @@
+{
+  "id": "01M9B3JYMW95PT4XSPVCH05MM4",
+  "ts": "2026-12-08T15:15:37.259Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Todo 117 (vc's board): name the syntax forms that the bash grammar fails on in the fleet's shell files, with the files that each form breaks, for vc's question to hv. Molt's 16 files come from molt-vc through vc (15:14Z); do not ask molt-vc."
+  }
+}

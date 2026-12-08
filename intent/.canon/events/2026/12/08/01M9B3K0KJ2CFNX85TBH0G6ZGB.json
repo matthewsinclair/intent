@@ -1,0 +1,15 @@
+{
+  "id": "01M9B3K0KJ2CFNX85TBH0G6ZGB",
+  "ts": "2026-12-08T15:15:39.250Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Issue I4a3fa16 (vc's item 4, after I00da1a4): a slot request asked before a bounce cannot be started or released by the node's next session (ensure_asker, intentsvcs/src/estate/slots.rs). Send vc the cause, a fix and its size. It rides this cut at S or less; above S, vc puts it to hv."
+  }
+}

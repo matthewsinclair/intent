@@ -1,0 +1,15 @@
+{
+  "id": "01M9B3K14WQ2J4DVK3KKMM21QR",
+  "ts": "2026-12-08T15:15:39.804Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Issue I592f3cc (vc's item 5; ic builds it, XS): when ic asks, give ic the meaning of a SchemaMismatch for a newer store, for its remedy words: an older intent, or a shell that still runs a stale hashed binary. store.rs is cc's."
+  }
+}

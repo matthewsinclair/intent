@@ -1,0 +1,14 @@
+{
+  "id": "01M9B3J5NMG1KTW9M0HP9HMCER",
+  "ts": "2026-12-08T15:15:11.669Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST4ef9a52eb2147594/AC-00.2"
+  },
+  "payload": {
+    "evidence": "Issue I5296638 closed 2026-12-08 15:15Z by date -u, by cc. Its Resolution line names, for each of cases 1 to 8, the work packages of ST4ef9a52 that fix it (design.md 3.4) and the commits that landed them on main, and cites the measured answers on the dev pair intent 3.6.3 (dev, f8cfa924b35f). vc read and accepted the close text at 551951c8a, 14:01Z."
+  }
+}

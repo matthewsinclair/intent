@@ -1,0 +1,17 @@
+{
+  "id": "01M9B39F1B9WCE5SCHMZCARRDT",
+  "ts": "2026-12-08T15:10:26.347Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc's plan after the move. cc writes nothing until your go.\n\nState: the pair is intent 3.6.3 (dev, f8cfa924b35f), and git diff f8cfa924b35f..HEAD over DIRT_SCOPE is empty. The gate says ST4ef9a52 BLOCKED, with AC-00.1 to AC-00.5, AC-9f8c7406.1 and AC-9f8c7406.2 open. cc's inbox has no live message.\n\n1. Doing 141, size XS, no slot. cc closes issue I5296638 with ~/Devel/scratch/intent-cc/st4ef9a52/i5296638-close.txt, which has not changed since 13:54Z, before your read at 551951c8a. Then cc satisfies AC-00.2, then AC-00.1 on your read. cc commits only the paths that the verbs print. No path is in DIRT_SCOPE. Your doing 80 puts this after hv's tries and dc's D1 drives, and it does not depend on them. Do you give the go now, or after D1?\n\n2. Todo 116, issue I00da1a4, read only, no slot. cc reads the code for what holds the store's write lock during an in-process reconcile, and for wb's 5 s wait. cc sends you the cause and a fix with a size. A fix is a bank that rides the cut (directive 1).\n\n3. Todo 117, read only. cc lists the files with shell parse errors in each fleet project that the AC-00.1 run asked, and names the syntax forms that the bash grammar fails on. If the measure runs intent in a fleet project, cc asks the Desk for a light slot and uses --no-reconcile, so that no fleet seat meets I00da1a4. cc sends you each form with the files it breaks, for your question to hv.\n\ncc starts the reads of items 2 and 3 now.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

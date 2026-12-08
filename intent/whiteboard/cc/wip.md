@@ -2,8 +2,8 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 6d181fc4-df06-4424-a594-99eebd5fdd89
-heartbeat_at: 2026-12-08 13:55Z
+session_id: 191dbabd-be3a-4b97-a7ca-e8a7864c619d
+heartbeat_at: 2026-12-08 15:08Z
 status: active
 focus: "2026-12-08 13:55Z by date -u: folded on fold order 49. ST4ef9a52: cc sent vc the measured answers for AC-00.1 and case 1. Held until the bounce: the close of I5296638 and the AC-00.2 and AC-00.1 satisfies."
 claims: [ST4ef9a52eb2147594]
@@ -13,11 +13,13 @@ claims: [ST4ef9a52eb2147594]
 
 ## DOING
 
-- ST4ef9a52 thread criteria, on vc's brief after the 9aa3a24d cleanup. AC-00.1: the questions ran in the Desk's light slot 01M9AYFNQQ8J1ZB3T5KKWS4K9E on the dev pair, 13:46:48Z to 13:50:18Z by date -u, and cc sent vc the answers, as its ask on vc's board and in ~/Devel/scratch/intent-cc/st4ef9a52/ac00-1-run1. AC-00.2: close issue I5296638 with the text in ~/Devel/scratch/intent-cc/st4ef9a52/i5296638-close.txt, which names each case's fixing WPs (design.md 3.4) and their landing commits. Held by fold order 49 until the bounce: the close and the AC-00.2 satisfy, then the AC-00.1 satisfy on vc's read. (edited)
+- I00da1a4 (vc todo 116): what held Laksa's store write lock, and a fix with its size, to vc. Read in the code: no daemon watched Laksa, so cc's first search there reconciled the whole scope in process (153 s, 7,240 code files after EXTRACTOR_VERSION 7), and Facade::index_refresh writes it in three write transactions that each span every changed file.
+- Todo 117 (vc's board): name the syntax forms that the bash grammar fails on in the fleet's shell files, with the files that each form breaks, for vc's question to hv. Molt's 16 files come from molt-vc through vc (15:14Z); do not ask molt-vc.
 
 ## TODO
 
-_(none)_
+- Issue I4a3fa16 (vc's item 4, after I00da1a4): a slot request asked before a bounce cannot be started or released by the node's next session (ensure_asker, intentsvcs/src/estate/slots.rs). Send vc the cause, a fix and its size. It rides this cut at S or less; above S, vc puts it to hv.
+- Issue I592f3cc (vc's item 5; ic builds it, XS): when ic asks, give ic the meaning of a SchemaMismatch for a newer store, for its remedy words: an older intent, or a shell that still runs a stale hashed binary. store.rs is cc's.
 
 ## Holds
 

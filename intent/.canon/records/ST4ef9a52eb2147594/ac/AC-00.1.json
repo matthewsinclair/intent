@@ -3,6 +3,7 @@
   "text": "For each source form that design.md section 3.1 brings into the index, a def question in a fleet project finds a name that a file of that form defines, or names the file under index.unindexed. A form whose files define no names, a HEEx template (design.md 5.6), meets this instead by a context question that finds a call in a file of that form, or names the file under index.unindexed.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "cc's run in the Desk's light slot 01M9AYFNQQ8J1ZB3T5KKWS4K9E on the dev pair intent 3.6.3 (dev, f8cfa924b35f), 2026-12-08 13:46:48Z to 13:50:18Z by date -u. For each source form of design.md 3.1, a def question in a fleet project found the name at its line: .sh (Molt lib/constants.sh:35), bash with no extension (Devbin bin/.devbin/cmd/fleet:92), sh with no extension (Laksa drop-excluded-under:57), .bats (Utilz arngz.bats:46), .zsh (Herdrtool lib/common.zsh:36), zsh with no extension (Herdrtool bin/herdrtool:17), a shellcheck shell= line (Laksa bin/.devbin/cmd/.lib/laksa:37) and an elixir #! script (Gtools bin/gtools_url:66). For .heex (design.md 5.6), a context question found the call user_menu at Laksa policy.html.heex:23. Answers in ~/Devel/scratch/intent-cc/st4ef9a52/ac00-1-run1/. vc read and accepted them at 551951c8a, 14:01Z."
   }
 }

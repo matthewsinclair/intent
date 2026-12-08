@@ -1,0 +1,14 @@
+{
+  "id": "01M9B3JAR0BR37RQ8AC92EX3YK",
+  "ts": "2026-12-08T15:15:16.866Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST4ef9a52eb2147594/AC-00.1"
+  },
+  "payload": {
+    "evidence": "cc's run in the Desk's light slot 01M9AYFNQQ8J1ZB3T5KKWS4K9E on the dev pair intent 3.6.3 (dev, f8cfa924b35f), 2026-12-08 13:46:48Z to 13:50:18Z by date -u. For each source form of design.md 3.1, a def question in a fleet project found the name at its line: .sh (Molt lib/constants.sh:35), bash with no extension (Devbin bin/.devbin/cmd/fleet:92), sh with no extension (Laksa drop-excluded-under:57), .bats (Utilz arngz.bats:46), .zsh (Herdrtool lib/common.zsh:36), zsh with no extension (Herdrtool bin/herdrtool:17), a shellcheck shell= line (Laksa bin/.devbin/cmd/.lib/laksa:37) and an elixir #! script (Gtools bin/gtools_url:66). For .heex (design.md 5.6), a context question found the call user_menu at Laksa policy.html.heex:23. Answers in ~/Devel/scratch/intent-cc/st4ef9a52/ac00-1-run1/. vc read and accepted them at 551951c8a, 14:01Z."
+  }
+}

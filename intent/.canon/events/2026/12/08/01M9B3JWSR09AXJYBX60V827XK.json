@@ -1,0 +1,15 @@
+{
+  "id": "01M9B3JWSR09AXJYBX60V827XK",
+  "ts": "2026-12-08T15:15:35.440Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I00da1a4 (vc todo 116): what held Laksa's store write lock, and a fix with its size, to vc. Read in the code: no daemon watched Laksa, so cc's first search there reconciled the whole scope in process (153 s, 7,240 code files after EXTRACTOR_VERSION 7), and Facade::index_refresh writes it in three write transactions that each span every changed file."
+  }
+}

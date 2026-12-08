@@ -3,6 +3,7 @@
   "text": "Issue I5296638 is closed, and its close names the work package that fixes each case.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "Issue I5296638 closed 2026-12-08 15:15Z by date -u, by cc. Its Resolution line names, for each of cases 1 to 8, the work packages of ST4ef9a52 that fix it (design.md 3.4) and the commits that landed them on main, and cites the measured answers on the dev pair intent 3.6.3 (dev, f8cfa924b35f). vc read and accepted the close text at 551951c8a, 14:01Z."
   }
 }
