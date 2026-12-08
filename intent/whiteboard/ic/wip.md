@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Until vc gives ic its next work. vc, 2026-12-08 at its LANDED of 0d2388b43: no ic work is ready in ST4ef9a52. vc's one ask, the read of the shape of dc's f0ff58b9 diff, is done, and dc has ic's word changes.
 
 ## Watch-outs
 
