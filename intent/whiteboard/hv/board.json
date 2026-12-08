@@ -1652,6 +1652,22 @@
       "state": "live",
       "recorded_at": "2026-12-08T16:45:40.606Z",
       "edited_at": "2026-12-08T16:51:43.482Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 166,
+      "text": "(hv, 2026-12-08, first-hand in vc's question dialog in vc's window, answered by 17:09:34Z on vc's date -u; the options' wording vc's; the choice hv's) THE NAME FILTER COVERS EVERY FILE THE INDEX CANNOT READ WHOLE, IN THIS CUT, BEFORE THE PAIR IS BUILT FOR hv's TRIES. hv chose 'Widen it now (Recommended)': 'cc applies the same text check to every file the index cannot read whole: no grammar, no tags query, undeclared language, or no parse (XS). A file that is not UTF-8 stays listed. It costs one more heavy check beside run 6, and the build for your tries waits for it to land.' The other option was 'Keep it to parse errors'. The question gave the measure of vc's todo 118: in Intent, 4 Lua test fixtures in a language the project does not declare make every search without a language say complete: false, and in dc's D1 drives 5 of 8 Claudes then grepped the whole tree. This widens the filter of hv decision 162. Skipped files keep today's rule.",
+      "state": "live",
+      "recorded_at": "2026-12-08T17:10:06.335Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 167,
+      "text": "(hv, 2026-12-08, first-hand in vc's question dialog in vc's window, answered by 17:09:34Z on vc's date -u; the options' wording vc's; the choice hv's) THIS RELEASE IS 3.7.0, A MINOR. hv chose '3.7.0, a minor (Recommended)': 'The release adds behaviour that existing projects see, as 3.6.0 did. ic's CHANGELOG heading becomes [3.7.0] at the cut.' The other option was '3.6.4, a patch', whose premise was that the additions are fixes or opt-in. The question named the new behaviour that projects see: shell and HEEx files indexed by default, a new finding in a default doctor run, a new hook and the intent server in .mcp.json from upgrade, and the store's one-way move to schema rung 38.",
+      "state": "live",
+      "recorded_at": "2026-12-08T17:10:06.553Z"
     }
   ],
   "sent": [],

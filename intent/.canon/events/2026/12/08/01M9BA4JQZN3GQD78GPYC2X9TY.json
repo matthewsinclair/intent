@@ -1,0 +1,15 @@
+{
+  "id": "01M9BA4JQZN3GQD78GPYC2X9TY",
+  "ts": "2026-12-08T17:10:06.335Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-08, first-hand in vc's question dialog in vc's window, answered by 17:09:34Z on vc's date -u; the options' wording vc's; the choice hv's) THE NAME FILTER COVERS EVERY FILE THE INDEX CANNOT READ WHOLE, IN THIS CUT, BEFORE THE PAIR IS BUILT FOR hv's TRIES. hv chose 'Widen it now (Recommended)': 'cc applies the same text check to every file the index cannot read whole: no grammar, no tags query, undeclared language, or no parse (XS). A file that is not UTF-8 stays listed. It costs one more heavy check beside run 6, and the build for your tries waits for it to land.' The other option was 'Keep it to parse errors'. The question gave the measure of vc's todo 118: in Intent, 4 Lua test fixtures in a language the project does not declare make every search without a language say complete: false, and in dc's D1 drives 5 of 8 Claudes then grepped the whole tree. This widens the filter of hv decision 162. Skipped files keep today's rule."
+  }
+}

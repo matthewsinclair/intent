@@ -1,0 +1,16 @@
+{
+  "id": "01M9BA4Y7WMPNNQQV8DP8H9HS5",
+  "ts": "2026-12-08T17:10:18.108Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 80,
+    "text": "ST4ef9a52 trial on the dev pair, built at f8cfa924b35f (hv decisions 158 to 161). The release is 3.7.0 (hv decision 167). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). D1 at ONE: dc's ten drives have no counting finding (bc84ef794 and round 2 in slot WTBX), and vc's autopsy of the team's sessions found one, ic's one-name grep of desk_given in seat.rs after its compact (session 0a3b71a6, line 1969), with the index tool loaded (AC-00.3, 64c6ee9e1); GO if hv's trial session adds one, else cc proposes the cancel; vc runs the team autopsy again at the ruling (and for AC-00.5 before the release run). On main: every trial fix (6f34225f6, 236d6589d, c5e72a90a, 7c57c6797, a2442b1d7, 7b7d508ae, 7ebd09aea, ff8630241) and ic's CHANGELOG (a5eeecd82). Next: cc's widened name filter (hv decision 166, todo 118) and ic's CHANGELOG entry for it; then ONE heavy build of the pair at that HEAD by dc (todo 111), with main still (watchout 39), beside Cybri's run 6 (hv decision 165); then hv's tries on it (AC-00.4, hv directive 3; the lines are in vc's plan file) and D1 on hv's trial session; then the ruling on 9f8c7406 (if GO, its code lands and the pair is built again); then releasing.md step 2 (dc's todos 107 to 109), the dry run and the cut, to local and upstream only (hv decision 164). Main 10e734a7c is pushed; the next push meets the hook."
+  }
+}

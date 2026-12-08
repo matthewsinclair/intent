@@ -1,0 +1,15 @@
+{
+  "id": "01M9BA4JYSMV3RS01VTDMYYE0H",
+  "ts": "2026-12-08T17:10:06.553Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-08, first-hand in vc's question dialog in vc's window, answered by 17:09:34Z on vc's date -u; the options' wording vc's; the choice hv's) THIS RELEASE IS 3.7.0, A MINOR. hv chose '3.7.0, a minor (Recommended)': 'The release adds behaviour that existing projects see, as 3.6.0 did. ic's CHANGELOG heading becomes [3.7.0] at the cut.' The other option was '3.6.4, a patch', whose premise was that the additions are fixes or opt-in. The question named the new behaviour that projects see: shell and HEEx files indexed by default, a new finding in a default doctor run, a new hook and the intent server in .mcp.json from upgrade, and the store's one-way move to schema rung 38."
+  }
+}

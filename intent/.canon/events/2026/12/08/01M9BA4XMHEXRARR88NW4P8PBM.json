@@ -1,0 +1,16 @@
+{
+  "id": "01M9BA4XMHEXRARR88NW4P8PBM",
+  "ts": "2026-12-08T17:10:17.489Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 118,
+    "text": "hv decision 166 (17:09:34Z by vc's date -u): widen the name filter of hv decision 162 to every file under unindexed (no-grammar, no-tags-query, not-declared, unparsable, parse-errors) in this cut, before the pair build. cc builds it with the same text test and no extra size: a file that is not UTF-8 stays listed, and skipped files keep today's rule. One check slot, then cc's bank; vc lands it; then ic's bank for the CHANGELOG's name-filter entry (no run); then dc's pair build (todo 111)."
+  }
+}

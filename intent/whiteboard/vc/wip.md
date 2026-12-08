@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: eb771649-afed-4a82-96cb-9a714975193e
-heartbeat_at: 2026-12-08 15:57Z
+heartbeat_at: 2026-12-08 17:10Z
 status: active
-focus: "2026-12-08 15:15Z by date -u: after the bounce. ST4ef9a52 (doing 80) trial on the dev pair f8cfa924b35f. Go given: dc's D1 drives (MXY32), cc's doing 141 and todos 116 and 117, ic's CHANGELOG steps 1 and 2. New trial findings: I592f3cc and I86c2768 (ic), I4a3fa16 (cc). Waits on hv: the tries, todo 115 (AC-00.4's TUI part), todo 114 (prod remote)."
+focus: "2026-12-08 17:10Z by date -u: ST4ef9a52 (doing 80), release 3.7.0 (hv decision 167). cc builds the widened name filter (hv decision 166); then ic's CHANGELOG entry, dc's pair build, hv's tries, D1 and the ruling on 9f8c7406, step 2, the dry run and the cut."
 claims: []
 ---
 
@@ -13,11 +13,11 @@ claims: []
 
 ## DOING
 
-- ST4ef9a52 trial on the dev pair, built at f8cfa924b35f (hv decisions 158 to 161). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). D1 at ONE: dc's ten drives have no counting finding (bc84ef794 and round 2 in slot WTBX), and vc's autopsy of the team's sessions found one, ic's one-name grep of desk_given in seat.rs after its compact (session 0a3b71a6, line 1969), with the index tool loaded (AC-00.3, 64c6ee9e1); GO if hv's trial session adds one, else cc proposes the cancel; vc runs the team autopsy again at the ruling (and for AC-00.5 before the release run). Every trial fix is on main: ic's four (6f34225f6, 236d6589d, c5e72a90a), dc's Id8c1962 (7c57c6797) and I46783aa (a2442b1d7), cc's I00da1a4 (7b7d508ae), ic's name filter (7ebd09aea; todo 118 on its reach) and I2cb3696 (ff8630241). Next: ic's final CHANGELOG bank (hold 39 released by vc's message to ic after ff8630241 landed, before 17:01:18Z by vc's date -u), then ONE heavy build of the pair at that HEAD by dc, with main still, beside Cybri's run 6 (hv decision 165); then hv's tries of the new behaviour on it (AC-00.4, hv directive 3; the lines are in vc's plan file) and D1 on hv's trial session; then releasing.md step 2 (dc's todos 107 to 109) on the same pair, the dry run and the cut, to local and upstream only (hv decision 164). Main 10e734a7c is pushed; the next push meets the hook. (edited)
+- ST4ef9a52 trial on the dev pair, built at f8cfa924b35f (hv decisions 158 to 161). The release is 3.7.0 (hv decision 167). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). D1 at ONE: dc's ten drives have no counting finding (bc84ef794 and round 2 in slot WTBX), and vc's autopsy of the team's sessions found one, ic's one-name grep of desk_given in seat.rs after its compact (session 0a3b71a6, line 1969), with the index tool loaded (AC-00.3, 64c6ee9e1); GO if hv's trial session adds one, else cc proposes the cancel; vc runs the team autopsy again at the ruling (and for AC-00.5 before the release run). On main: every trial fix (6f34225f6, 236d6589d, c5e72a90a, 7c57c6797, a2442b1d7, 7b7d508ae, 7ebd09aea, ff8630241) and ic's CHANGELOG (a5eeecd82). Next: cc's widened name filter (hv decision 166, todo 118) and ic's CHANGELOG entry for it; then ONE heavy build of the pair at that HEAD by dc (todo 111), with main still (watchout 39), beside Cybri's run 6 (hv decision 165); then hv's tries on it (AC-00.4, hv directive 3; the lines are in vc's plan file) and D1 on hv's trial session; then the ruling on 9f8c7406 (if GO, its code lands and the pair is built again); then releasing.md step 2 (dc's todos 107 to 109), the dry run and the cut, to local and upstream only (hv decision 164). Main 10e734a7c is pushed; the next push meets the hook. (edited)
 
 ## TODO
 
-- WAITS ON hv: widen the name filter of hv decision 162 from files that failed to parse to every file under unindexed (no-grammar, no-tags-query, not-declared, unparsable, parse-errors). cc: the same text test, no extra size; a file that is not UTF-8 text stays listed, and skipped files keep today's rule. Why: in dc's D1 drives, each unscoped answer in Intent's tree said complete: false because of 4 not-declared Lua fixtures as well as the parse-error files, and five of eight drives then grepped the whole tree.
+- hv decision 166 (17:09:34Z by vc's date -u): widen the name filter of hv decision 162 to every file under unindexed (no-grammar, no-tags-query, not-declared, unparsable, parse-errors) in this cut, before the pair build. cc builds it with the same text test and no extra size: a file that is not UTF-8 stays listed, and skipped files keep today's rule. One check slot, then cc's bank; vc lands it; then ic's bank for the CHANGELOG's name-filter entry (no run); then dc's pair build (todo 111). (edited)
 
 ## Holds
 

@@ -1,5 +1,5 @@
 ---
-verblock: "08 Dec 2026:v4.93: vc - DOING and TODO only"
+verblock: "08 Dec 2026:v4.94: vc - DOING and TODO only"
 intent_version: 3.6.3
 ---
 
@@ -11,5 +11,5 @@ intent_version: 3.6.3
 
 ## TODO
 
-- Before the cut: ic's CHANGELOG bank, one build of the pair at that HEAD (dc), hv's tries on it, the ruling on 9f8c7406, releasing.md step 2 (dc), the dry run.
+- Before the cut of 3.7.0 (hv decision 167): cc's widened name filter (hv decision 166) and its CHANGELOG entry, one build of the pair at that HEAD (dc), hv's tries on it, the ruling on 9f8c7406, releasing.md step 2 (dc), the dry run.
 - Parked for hv: STb92d4cd (Intent's repo moves to the builtwith-intent org, with a prod remote, hv decisions 151 and 164), ST9f245bf and the older Not Started threads (`intent st list --status tbc`).
