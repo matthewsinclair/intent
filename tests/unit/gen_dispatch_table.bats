@@ -98,8 +98,23 @@ generate() {
   assert_file_not_exists "$VIEW"
 }
 
-# ST4ef9a52 AT-71b6eda4.6: the control. The generator accepts a mark on a row that
-# meets every condition, so the four refusals above are not a refusal of every mark.
+# ST4ef9a52 AT-71b6eda4.6: the generator refuses a mark whose value is the string "true".
+# Intent reads the field as a boolean (`Entry` in dispatch.rs), so a string is a fault.
+# The refusal prints the value as text, so this case asserts the refusal and the row's
+# path, and not the printed value, which reads the same for the string and the boolean.
+@test "a mark whose value is the string true is refused by its path, and no view is written" {
+  row="$(pick '.exposed_on_mcp == true and .read_or_mutate == "read" and (slot | not) and (has("mcp_always_load") | not)')"
+  [ -n "$row" ] || fail "no unmarked row is on MCP, reads and has no verb slot, so this case checks nothing"
+  plant "$row" '"true"'
+  generate
+  assert_failure
+  assert_output_contains 'rows set `mcp_always_load` and do not meet its conditions'
+  assert_output_contains "  $row (mcp_always_load="
+  assert_file_not_exists "$VIEW"
+}
+
+# The control. The generator accepts a mark on a row that meets every condition,
+# so the refusals above are not a refusal of every mark.
 @test "a mark on a row that is on MCP, reads and has no verb slot is accepted, and the view is written" {
   row="$(pick '.exposed_on_mcp == true and .read_or_mutate == "read" and (slot | not) and (has("mcp_always_load") | not)')"
   [ -n "$row" ] || fail "no unmarked row is on MCP, reads and has no verb slot, so this case checks nothing"
