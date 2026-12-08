@@ -1,0 +1,10 @@
+{
+  "id": "AT-9aa3a24d.6",
+  "kind": "test",
+  "file": "native/rust/crates/intentsvcs/src/index/symbols.rs:1882",
+  "covers": [
+    "AC-9aa3a24d.3"
+  ],
+  "status": "green",
+  "note": "The arm and its comment line are in cc's bank refs/bank/cc/st4ef9a52/9aa3a24d (blob 7d8e44efb4a2, patch-id 5e1b702ae48f), not on main yet. Red on main 1d760ef71 with only the six new arms' test hunks, in Desk slot 01M9ASJ7Z6E0MK4C75G3GMFKV9 at 12:39Z to 12:40Z by date -u: the arm panics at its first assertion, that the case block parses whole, because main parses the template with the Elixir grammar. In the same slot at 12:40Z by date -u, a diagnostic run on the bank with the code of both fixes taken out and the arms kept: the arm panics at the same assertion, so its fix is what makes it pass. Green on main 1d760ef71 with the bank, in the same slot: the arm passed in the run of the whole Rust suite at 12:51Z to 12:55Z by date -u."
+}

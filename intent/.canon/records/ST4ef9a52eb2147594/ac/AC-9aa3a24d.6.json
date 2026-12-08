@@ -1,0 +1,8 @@
+{
+  "id": "AC-9aa3a24d.6",
+  "text": "A .heex file, or an .ex or .exs file with a ~H sigil, still counts as parsed when each error node in its HEEx trees is inside the body of a <script> or <style> tag, because Phoenix reads those bodies as raw text. An error node outside those bodies, or in the Elixir of a directive inside one, means that the file does not count as parsed.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

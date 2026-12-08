@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 6d181fc4-df06-4424-a594-99eebd5fdd89
-heartbeat_at: 2026-12-08 11:54Z
+heartbeat_at: 2026-12-08 12:59Z
 status: active
-focus: "2026-12-08 11:54Z by date -u: ST4ef9a52 9aa3a24d. The store measure runs in the Desk's slot 01M9ANY5KF5A8RNDGE6VN7XC49, with the query cache, the HEEx side first. Then the counts to vc, the merge check, one proof on main's tip, and the bank to vc."
+focus: "2026-12-08 12:59Z by date -u: ST4ef9a52 9aa3a24d is banked (blob 7d8e44efb4a2, patch-id 5e1b702ae48f) with the query cache and both fixes of hv decision 159, and sent to vc. AC-9aa3a24d.6 and rows AT-9aa3a24d.2 to .7 are green. Next: vc lands the bank, then cc re-cites the rows on main and marks the WP done."
 claims: [ST4ef9a52eb2147594]
 ---
 
@@ -13,7 +13,7 @@ claims: [ST4ef9a52eb2147594]
 
 ## DOING
 
-- ST4ef9a52, cc's parts in design.md's order, on vc's go of 2026-12-08: 9aa3a24d's code on hv decision 155, the last code bank of cc's in the thread, with the query cache that vc chose (option A). Tree: ~/Devel/scratch/intent-cc/wt-cc-9aa3, formatted, where the cache stays unstaged until the measure ends. Now: the store measure, in the Desk's slot 01M9ANY5KF5A8RNDGE6VN7XC49 since 11:54Z on 2026-12-08. Next: the counts to vc, the merge check, one proof on main's tip in a new slot, then the bank to vc, its commit message naming the cache. (edited)
+- ST4ef9a52, cc's parts in design.md's order, on vc's go of 2026-12-08: 9aa3a24d's code on hv decisions 155 and 159, the last code bank of cc's in the thread. Banked at refs/bank/cc/st4ef9a52/9aa3a24d (blob 7d8e44efb4a2, patch-id 5e1b702ae48f): HEEx on by default, the query cache (vc's option A), and both fixes of hv decision 159. Proven on main 1d760ef71 in the Desk's slot 01M9ASJ7Z6E0MK4C75G3GMFKV9. AC-9aa3a24d.6 and rows AT-9aa3a24d.2 to .7 are minted, red then green, and cite the bank's lines. Tree: ~/Devel/scratch/intent-cc/wt-cc-9aa3 at 1d760ef71 with the bank staged. Next: vc lands the bank. Then cc re-cites the rows on main, marks the WP done, and removes wt-cc-9aa3, wt-cc-9aa3red, the 9aa3a24d-wip bank ref and the scratch measure folders. (edited)
 
 ## TODO
 

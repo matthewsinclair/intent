@@ -1,0 +1,16 @@
+{
+  "id": "01M9ASJY9D7PEB78BX3BF27W8C",
+  "ts": "2026-12-08T12:20:51.117Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 140,
+    "text": "ST4ef9a52, cc's parts in design.md's order, on vc's go of 2026-12-08: 9aa3a24d's code on hv decisions 155 and 159, the last code bank of cc's in the thread. Banked at refs/bank/cc/st4ef9a52/9aa3a24d (blob 7d8e44efb4a2, patch-id 5e1b702ae48f): HEEx on by default, the query cache (vc's option A), and both fixes of hv decision 159. Proven on main 1d760ef71 in the Desk's slot 01M9ASJ7Z6E0MK4C75G3GMFKV9. AC-9aa3a24d.6 and rows AT-9aa3a24d.2 to .7 are minted, red then green, and cite the bank's lines. Tree: ~/Devel/scratch/intent-cc/wt-cc-9aa3 at 1d760ef71 with the bank staged. Next: vc lands the bank. Then cc re-cites the rows on main, marks the WP done, and removes wt-cc-9aa3, wt-cc-9aa3red, the 9aa3a24d-wip bank ref and the scratch measure folders."
+  }
+}
