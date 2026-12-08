@@ -3634,10 +3634,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 80,
-      "text": "ST4ef9a52 trial on the dev pair, built at f8cfa924b35f (hv decisions 158 to 161). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). In parallel since the bounce (15:08Z by the Desk's date -u): hv's tries (put to hv in vc's window after commit 44ec534df, 15:19:55Z); D1 at ONE: dc's ten drives have no counting finding (bc84ef794 and round 2 in slot WTBX), and vc's autopsy of the team's sessions found one, ic's one-name grep of desk_given in seat.rs after its compact (session 0a3b71a6, line 1969), with the index tool loaded (AC-00.3, 64c6ee9e1); GO if hv's trial session adds one, else cc proposes the cancel; vc runs the team autopsy again at the ruling. vc's AC-00.5 (the team autopsy again before the release run); AC-00.4 is hv's tries. Still to land: I46783aa (dc, size S, the qualified-name join for refs, go given); ic's MCP-text fix (S, go given: the published rules first in both texts, under Claude Code's 4 KB cut). On main: ic's four fixes (6f34225f6, 236d6589d, c5e72a90a), dc's Id8c1962 (7c57c6797), cc's I00da1a4 (7b7d508ae) and ic's name filter (7ebd09aea, with AC-8d3b94c2.1's new text; todo 118 on its reach). The Desk held every slot for Cybri's run 6 on kovacs; hv decision 165 says Intent pushes on beside it, and vc passed it to the Desk. Then ic's CHANGELOG bank (hold 39), a build of the pair at that HEAD for hv's tries of the new UX (hv directive 3; the lines are in vc's plan file), releasing.md step 2 (dc's todos 107 to 109), the dry run and the cut, to local and upstream only (hv decision 164). Main 10e734a7c is pushed; the next push meets the hook.",
+      "text": "ST4ef9a52 trial on the dev pair, built at f8cfa924b35f (hv decisions 158 to 161). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). In parallel since the bounce (15:08Z by the Desk's date -u): hv's tries (put to hv in vc's window after commit 44ec534df, 15:19:55Z); D1 at ONE: dc's ten drives have no counting finding (bc84ef794 and round 2 in slot WTBX), and vc's autopsy of the team's sessions found one, ic's one-name grep of desk_given in seat.rs after its compact (session 0a3b71a6, line 1969), with the index tool loaded (AC-00.3, 64c6ee9e1); GO if hv's trial session adds one, else cc proposes the cancel; vc runs the team autopsy again at the ruling. vc's AC-00.5 (the team autopsy again before the release run); AC-00.4 is hv's tries. Still to land: ic's MCP-text fix (S: the published rules first in both texts, under Claude Code's 4 KB cut; its check is queued). On main: ic's four fixes (6f34225f6, 236d6589d, c5e72a90a), dc's Id8c1962 (7c57c6797) and I46783aa (a2442b1d7), cc's I00da1a4 (7b7d508ae) and ic's name filter (7ebd09aea; todo 118 on its reach). Intent's slots run beside Cybri's run 6, one heavy at a time (hv decision 165). Then ic's CHANGELOG bank (hold 39), a build of the pair at that HEAD for hv's tries of the new UX (hv directive 3; the lines are in vc's plan file), releasing.md step 2 (dc's todos 107 to 109), the dry run and the cut, to local and upstream only (hv decision 164). Main 10e734a7c is pushed; the next push meets the hook.",
       "state": "live",
       "recorded_at": "2026-12-08T05:23:36.974Z",
-      "edited_at": "2026-12-08T16:45:58.245Z"
+      "edited_at": "2026-12-08T16:57:06.567Z"
     },
     {
       "node": "vc",
@@ -8923,6 +8923,11 @@
       "id": "01M9B8KXZWVNZ503CAQWFZ9GWF",
       "sender": "cc",
       "handled_at": "2026-12-08T16:45:57.660Z"
+    },
+    {
+      "id": "01M9B98876MNF6RAW678081C8W",
+      "sender": "dc",
+      "handled_at": "2026-12-08T16:57:05.337Z"
     }
   ]
 }
