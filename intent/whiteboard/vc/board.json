@@ -3530,7 +3530,8 @@
       "kind": "todo",
       "seq": 108,
       "text": "Intent takes devbin 0.1.41 before its next cut (hv decision 149). 0.1.41 carries the fix for the cut's asset bound (devbin issue I81940f3). First dc fixes issue Ic77f9a1, because Intent's id-pattern guard refused the sweep's commit on 2026-12-07, and vc lands the fix. Then vc commits the 11 paths in bin/.devbin as they stand, by path through Intent's gate. devbin-vc read at 04:35Z by its date -u that they are devbin 0.1.41's kit blob for blob, and that a sweep would not commit them. vc sends devbin-vc the sha for its hold 52. No restore is needed.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T04:48:11.569Z",
       "recorded_at": "2026-12-04T09:22:16.816Z",
       "edited_at": "2026-12-08T04:38:26.940Z"
     },
@@ -3623,9 +3624,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 79,
-      "text": "ST4ef9a52 Phase 0, documents only, started on vc's word at 2026-12-08 04:30Z by date -u (hv directive 4, hv decision 148). cc claims the thread and writes design.md, one WP for each part and the ACs, and is the one writer of issue I5296638 during Phase 0. dc sends cc the Claude-side section, with the Desk's Orac note (no .mcp.json means no mcp__intent__ tools). ic sends cc the interfaces section, banked at refs/bank/ic/st4ef9a52/v2/section.md. cc lands Phase 0 as one commit. vc puts the design to hv before any code. After its section, dc takes its todo 100, then issue Ic77f9a1.",
+      "text": "ST4ef9a52 Phase 0, documents only, started on vc's word at 2026-12-08 04:30Z by date -u (hv directive 4, hv decisions 148 and 149). cc claims the thread and writes design.md, one WP for each part and the ACs, and is the one writer of issue I5296638 during Phase 0. ic's section v3 (refs/bank/ic/st4ef9a52/v3/section.md) and dc's section (refs/bank/dc/st4ef9a52/v1/section.md) are with cc. cc lands Phase 0 as one commit. vc then puts the design to hv before any code. Questions for hv gathered so far: cc (a), Intent writes its own shell tags query, which reverses AC-20.2 for shell; cc (b), any choice that the zsh grammar finding forces; dc C1, canon turns on the PostToolUse index hook in each Intent project (dc: yes); dc B3, AC-24.1 stays (dc: yes) or canon adds the intent entry to an existing .mcp.json; ic's Part 5 effect, each project's CLAUDE.md and AGENTS.md change at its first intent upgrade after the cut.",
       "state": "live",
-      "recorded_at": "2026-12-08T04:31:38.227Z"
+      "recorded_at": "2026-12-08T04:31:38.227Z",
+      "edited_at": "2026-12-08T04:48:12.363Z"
     }
   ],
   "sent": [
@@ -8518,6 +8520,21 @@
       "id": "01M99Z2CP80AFNN2G52FVB1M42",
       "sender": "ic",
       "handled_at": "2026-12-08T04:38:16.511Z"
+    },
+    {
+      "id": "01M99Z896J5GE07RDYZX5PX2VF",
+      "sender": "ic",
+      "handled_at": "2026-12-08T04:48:11.012Z"
+    },
+    {
+      "id": "01M99ZFRZNNDHNFWHJ3DX708FB",
+      "sender": "dc",
+      "handled_at": "2026-12-08T04:48:11.278Z"
+    },
+    {
+      "id": "01M99ZMR0EKJ61DGTF6F0M7K33",
+      "sender": "dc",
+      "handled_at": "2026-12-08T04:48:11.278Z"
     }
   ]
 }
