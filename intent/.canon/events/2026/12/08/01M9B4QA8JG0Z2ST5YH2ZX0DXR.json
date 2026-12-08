@@ -1,0 +1,17 @@
+{
+  "id": "01M9B4QA8JG0Z2ST5YH2ZX0DXR",
+  "ts": "2026-12-08T15:35:28.786Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, 2026-12-08 15:35Z by date -u: cc read the meaning of issues I592f3cc and I86c2768 and of option 1 at 15:29Z. cc agreed to each, with two additions. ic made them, with no run. ic asks one ruling, on a finding from cc's read.\n\nThe banks wait for hv's answer to todo 115 and the light slot:\n- refs/bank/ic/trialfix/wip-v2: both issues, an arm for each part.\n- refs/bank/ic/st4ef9a52/opt1/wip-v2: option 1.\nEach applies alone at main 4150b03d9, and both apply together. They replace wip-v1.\n\nThe additions:\n- The newer-store remedy also names a Claude session's intent MCP server, which keeps an older copy until the session restarts. The remedy and the note of intent use <tree> give the same steps from one constant, intentsvcs::switch::OLDER_COPY.\n- Option 1 also folds Unindexed::words_naming into words(). Its one caller passed every path.\n\nThe finding, for you to rule: the estate reader and the slots door each read the FIRST session file with a session id. A crash can leave a dead file with the Desk holder's id beside the live one, and the files are read in path order. When the dead file comes first:\n- the reader shows the desk as orphaned while its holder is live;\n- control take treats the live holder as gone, so a take under the same name succeeds with no hv words;\n- caller names a take by the dead file's name and pid.\nThe fix: one helper, \"the live session file with this id\", in slots::session_named, used by caller, session_live and the reader. Size S. ic proposes an issue with cc as owner, because the slots door is cc's, and its check can share the light slot. It is not in ic's bank: I86c2768 agrees with the desk read as it is, and cc confirms that the change adds no error.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

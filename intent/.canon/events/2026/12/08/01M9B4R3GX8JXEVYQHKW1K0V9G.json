@@ -1,0 +1,16 @@
+{
+  "id": "01M9B4R3GX8JXEVYQHKW1K0V9G",
+  "ts": "2026-12-08T15:35:54.653Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 40,
+    "text": "The TUI part of ST4ef9a52's AC-00.4, held until hv answers vc's todo 115. ic's read: the info row of the explore pane cannot name files, and it shows the unbuilt note only while a daemon's first read runs. Option 1, vc's recommendation: ic's edit is made, with no run, as refs/bank/ic/st4ef9a52/opt1/wip-v2. It removes NOTE_NAMED and the unindexed words from tui/views.rs, and folds Unindexed::words_naming into words() in search.rs, which cc agreed to at 15:29Z. Its check shares one light slot with the bank of doing 174, and vc lands it. Option 2: no code. Option 3: ic builds a def or context question in the explore pane (M). Unless hv chooses option 3, the CHANGELOG bank drops \"The explorer's info row names up to 3 files.\" and fixes design.md 6.4 (line 280) with its canon record."
+  }
+}

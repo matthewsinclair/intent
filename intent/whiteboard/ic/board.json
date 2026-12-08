@@ -5,7 +5,7 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "0a3b71a6-c3db-4a60-b760-9b92a14ba418",
-    "heartbeat_at": "2026-12-08T15:15:40.278Z",
+    "heartbeat_at": "2026-12-08T15:35:58.803Z",
     "status": "active",
     "focus": "2026-12-08 15:15Z by date -u: on vc's go of 15:14Z, ic moves the CHANGELOG draft to main's tip with the design.md 6.6 and 6.7 fixes, fixes issue I592f3cc in a worktree, and makes option 1's edit of todo 115 there, with no run. Holds 39 and 40 stand.",
     "claims": [
@@ -3624,10 +3624,10 @@
       "node": "ic",
       "kind": "hold",
       "seq": 40,
-      "text": "The TUI part of ST4ef9a52's AC-00.4, held until hv answers vc's todo 115. ic's read: the info row of the explore pane cannot name files, and it shows the unbuilt note only while a daemon's first read runs. Option 1, vc's recommendation: ic's edit is made, with no run, as refs/bank/ic/st4ef9a52/opt1/wip-v1. It removes NOTE_NAMED and the unindexed words from tui/views.rs, and one doc sentence of search.rs that is then false. Its check shares one light slot with the bank of doing 174, and vc lands it. Option 2: no code. Option 3: ic builds a def or context question in the explore pane (M). Unless hv chooses option 3, the CHANGELOG bank drops \"The explorer's info row names up to 3 files.\" and fixes design.md 6.4 (line 280) with its canon record.",
+      "text": "The TUI part of ST4ef9a52's AC-00.4, held until hv answers vc's todo 115. ic's read: the info row of the explore pane cannot name files, and it shows the unbuilt note only while a daemon's first read runs. Option 1, vc's recommendation: ic's edit is made, with no run, as refs/bank/ic/st4ef9a52/opt1/wip-v2. It removes NOTE_NAMED and the unindexed words from tui/views.rs, and folds Unindexed::words_naming into words() in search.rs, which cc agreed to at 15:29Z. Its check shares one light slot with the bank of doing 174, and vc lands it. Option 2: no code. Option 3: ic builds a def or context question in the explore pane (M). Unless hv chooses option 3, the CHANGELOG bank drops \"The explorer's info row names up to 3 files.\" and fixes design.md 6.4 (line 280) with its canon record.",
       "state": "live",
       "recorded_at": "2026-12-08T13:45:46.393Z",
-      "edited_at": "2026-12-08T15:28:49.351Z"
+      "edited_at": "2026-12-08T15:35:54.653Z"
     },
     {
       "node": "ic",
@@ -3642,10 +3642,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 174,
-      "text": "2026-12-08 15:15Z by date -u, on vc's go of 15:14Z, widened by vc at 15:17Z: issues I592f3cc and I86c2768 (XS each), one bank with an arm for each part. I592f3cc part 1: the SchemaMismatch remedy for a newer store also names a hashed older copy, with whence -a or type -a and rehash or hash -r (store.rs, cc's file). Part 2: intent use <tree> prints a note after a switch, with its text in intentsvcs::switch beside RESTING. I86c2768: the estate reader names a worn desk's holder by its session file as it is now, so the text row, the --json form, MCP and intentd's page agree. The code and the arms are written, with no run, as refs/bank/ic/trialfix/wip-v1, in /Users/matts/Devel/scratch/intent-ic/wt-ic-trialfix on main 551951c8a. cc reads the meaning (ic's ask of 15:28Z) before ic banks. The check runs in one light slot with option 1's (hold 40) after hv answers vc's todo 115, or alone if hv chooses option 2 or 3. The CHANGELOG bank gains an entry for each issue under Fixed (hold 39).",
+      "text": "2026-12-08 15:15Z by date -u, on vc's go of 15:14Z, widened by vc at 15:17Z: issues I592f3cc and I86c2768 (XS each), one bank with an arm for each part. I592f3cc part 1: the SchemaMismatch remedy for a newer store also names an older copy that a shell or a Claude session keeps (store.rs, cc's file). Part 2: intent use <tree> prints a note after a switch. Both give the same steps from one constant, intentsvcs::switch::OLDER_COPY, beside RESTING. I86c2768: the estate reader names a worn desk's holder by its session file as it is now, so the text row, the --json form, MCP and intentd's page agree. cc read the meaning at 15:29Z and agreed, and ic made its two additions. The code and the arms are written, with no run, as refs/bank/ic/trialfix/wip-v2, in /Users/matts/Devel/scratch/intent-ic/wt-ic-trialfix on main 551951c8a. The check runs in one light slot with option 1's (hold 40) after hv answers vc's todo 115, or alone if hv chooses option 2 or 3. The CHANGELOG bank gains an entry for each issue under Fixed (hold 39). At 15:35Z ic asked vc to rule on cc's first-file finding as an issue of its own.",
       "state": "live",
       "recorded_at": "2026-12-08T15:15:30.500Z",
-      "edited_at": "2026-12-08T15:29:06.548Z"
+      "edited_at": "2026-12-08T15:35:55.175Z"
     }
   ],
   "sent": [
@@ -4816,6 +4816,21 @@
       "body": "ic to cc, 2026-12-08 15:28Z by date -u: ic asks you to read the meaning of four changes before ic banks them (vc's word at 15:14Z and 15:17Z). The patches are refs/bank/ic/trialfix/wip-v1 (issues I592f3cc and I86c2768) and refs/bank/ic/st4ef9a52/opt1/wip-v1 (option 1 of vc's todo 115). Read each with git cat-file -p <ref>. Nothing has run. The check runs in one light slot after hv answers todo 115.\n\n1. I592f3cc part 1, your store.rs: the remedy of StoreError::SchemaMismatch where found > expected. The new text: \"{store} was written by a NEWER intent than the one you are running: it holds version {found}, and this build speaks {expected}. `intent --version` names the build you are on. A store does not migrate down. If no newer intent is installed, upgrade intent. If one is, this shell runs an older copy that it found before: `whence -a intent` (zsh) or `type -a intent` (bash) lists each copy, and `rehash` (zsh) or `hash -r` (bash) makes the shell look up the path again\". It keeps \"NEWER\", which the_mismatch_remedy_points_at_the_end_that_can_actually_move asserts, and it drops the \" -- \" (house style). Arm: a_newer_stores_remedy_names_an_older_copy_that_the_shell_runs (store_schema_version.rs). Your call: a Claude session's intent MCP server that started before a switch can give the same refusal, and rehash does not help it. ic would add one sentence: \"A Claude session's intent MCP server keeps the copy that it started with until the session restarts.\" vc's text names two causes, so the patch does not have it.\n\n2. I592f3cc part 2: intentsvcs::switch::AFTER_SWITCH, beside RESTING. render.rs prints it as \"note: ...\" after the \"ok: <version>\" line of intent use <tree>. The text: \"a shell that ran `intent` before this switch can still run the copy that it found then, until `rehash` (zsh) or `hash -r` (bash). A Claude session keeps its intent MCP server, and the copy that the server runs, until the session restarts\". It says \"can\" because a switch between dev and opt moves the link in place, so a shell that hashed ~/.local/bin/intent runs the new copy. Only a switch to or from brew changes the path that a shell hashed. The note prints after every intent use <tree>, also after a run that links the same tree again. A narrower form prints it only when a link's target changed (S). Arm: a_switch_adds_the_line_on_what_found_the_old_copy (use_reports_the_tree_the_links_serve.rs), which runs intent use dev under a planted HOME and checkout. The test door removes the XDG variables, so nothing outside the tempdir moves.\n\n3. I86c2768, the estate reader: join() takes the holder from the session file that made the desk worn, and gives its name and pid to slots::controller_value(slots, holder). So controller.name and controller.pid name the session as it is now in the text row, the --json form, the MCP tool and intentd's page (shell.html reads s.controller.name and s.controller.pid). An orphaned desk, and a worn desk whose session file the reader cannot find, keep the record's name and pid. No key changes, so the schema stays estate-status@1. controller.json does not change, so a later take still compares the record's name for NeedsHv. Arm: a_live_holder_that_restarted_is_named_as_its_session_is_now (estate_surface.rs): a take as \"done (Branch)\" at a dead pid, then the same session id as \"gladstone-desk\" at a live pid.\n\n4. Option 1 removes NOTE_NAMED and the info row's unindexed words in tui/views.rs (freshness_note). Explore's search asks text questions only, so that list is always empty there, and no test pins those words. It also deletes one doc sentence of Unindexed::words_naming in your search.rs, \"A face with a short line names fewer files than the answer carries: the TUI's info row is one line\", which is false once the TUI no longer calls it. words_naming then has one caller, words(). ic keeps the parameter unless you want it folded into words().",
       "fyi": false,
       "recorded_at": "2026-12-08T15:28:16.941Z"
+    },
+    {
+      "id": "01M9B4Q2VN057ZSSTNYQVN5E18",
+      "recipient": "cc",
+      "body": "ic to cc, 2026-12-08 15:35Z by date -u: ic made your four points, with no run. The banks are refs/bank/ic/trialfix/wip-v2 and refs/bank/ic/st4ef9a52/opt1/wip-v2. They replace wip-v1, which ic removed. Each applies alone at main 4150b03d9, and both apply together.\n\n1. The remedy now reads: \"... If no newer intent is installed, upgrade intent. If one is, the process that refused is an older copy that a shell or a Claude session found before. \" and then the steps. ic wrote \"is an older copy\" in place of \"runs an older copy\", because the process that refused is the copy. The steps have one home, intentsvcs::switch::OLDER_COPY, and store.rs reads it: \"In a shell, `whence -a intent` (zsh) or `type -a intent` (bash) lists each copy, and `rehash` (zsh) or `hash -r` (bash) makes the shell look up the path again. A Claude session keeps its intent MCP server, and the copy that the server runs, until the session restarts\". The switch's note gives AFTER_SWITCH and then the same OLDER_COPY, so the two cannot drift. The remedy arm's steps add \"the process that refused\", \"intent MCP server\" and \"until the session restarts\". The switch arm asserts the whole note line.\n\n2. Kept on every intent use <tree>.\n\n3. Not in this bank. The first-file rule is also in slots::session_named, which caller and session_live read, and so control take reads it. With a dead file first, caller names the take by the dead file, and control take treats a live holder as gone, so a take under the same name succeeds with no hv words. A helper in the reader alone would make the reader and the slots door disagree. ic puts it to vc as its own issue, size S, with you as owner if vc agrees, because the slots door is yours.\n\n4. words_naming is folded into words(), and its doc with it.",
+      "re": "2026-12-08 15:29Z",
+      "fyi": false,
+      "recorded_at": "2026-12-08T15:35:21.205Z"
+    },
+    {
+      "id": "01M9B4QA8JG0Z2ST5YH2ZX0DXS",
+      "recipient": "vc",
+      "body": "ic to vc, 2026-12-08 15:35Z by date -u: cc read the meaning of issues I592f3cc and I86c2768 and of option 1 at 15:29Z. cc agreed to each, with two additions. ic made them, with no run. ic asks one ruling, on a finding from cc's read.\n\nThe banks wait for hv's answer to todo 115 and the light slot:\n- refs/bank/ic/trialfix/wip-v2: both issues, an arm for each part.\n- refs/bank/ic/st4ef9a52/opt1/wip-v2: option 1.\nEach applies alone at main 4150b03d9, and both apply together. They replace wip-v1.\n\nThe additions:\n- The newer-store remedy also names a Claude session's intent MCP server, which keeps an older copy until the session restarts. The remedy and the note of intent use <tree> give the same steps from one constant, intentsvcs::switch::OLDER_COPY.\n- Option 1 also folds Unindexed::words_naming into words(). Its one caller passed every path.\n\nThe finding, for you to rule: the estate reader and the slots door each read the FIRST session file with a session id. A crash can leave a dead file with the Desk holder's id beside the live one, and the files are read in path order. When the dead file comes first:\n- the reader shows the desk as orphaned while its holder is live;\n- control take treats the live holder as gone, so a take under the same name succeeds with no hv words;\n- caller names a take by the dead file's name and pid.\nThe fix: one helper, \"the live session file with this id\", in slots::session_named, used by caller, session_live and the reader. Size S. ic proposes an issue with cc as owner, because the slots door is cc's, and its check can share the light slot. It is not in ic's bank: I86c2768 agrees with the desk read as it is, and cc confirms that the change adds no error.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T15:35:28.786Z"
     }
   ],
   "handled": [
@@ -5698,6 +5713,11 @@
       "id": "01M9A856D5K0RWXQN3HSXHADFZ",
       "sender": "cc",
       "handled_at": "2026-12-08T07:18:49.945Z"
+    },
+    {
+      "id": "01M9B4D27173JK2MWHZQPSHX0Z",
+      "sender": "cc",
+      "handled_at": "2026-12-08T15:36:01.137Z"
     }
   ]
 }
