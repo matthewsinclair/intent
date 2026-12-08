@@ -153,6 +153,22 @@ refuses() {
   assert_success
 }
 
+# Issue Ic77f9a1: devbin's epoch_of_utc_day checks a date with its year in a
+# group, and the `-` that marks a date follows the group's `)`.
+@test "a date whose year is a group that a - follows passes" {
+  append bin/site.sh '[[ "$1" =~ ^([0-9]{4})-([0-9]{2})-([0-9]{2})$ ]] || return 1'
+  guard
+  assert_success
+}
+
+@test "a four-digit class in a group that no - follows refuses, naming its line" {
+  local line="grep -E '^([0-9]{4}) ' rows"
+  append bin/site.sh "$line"
+  guard
+  refuses
+  assert_output_contains "bin/site.sh:$(line_of bin/site.sh "$line"):"
+}
+
 @test "a new pattern under the parity tools' glob root is found" {
   append intent/st/ST0001/parity/tools/x.sh "awk '/^AT-[0-9]/' rows"
   guard

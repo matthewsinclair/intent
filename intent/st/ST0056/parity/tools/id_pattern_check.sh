@@ -51,7 +51,9 @@
 #     issues/ followed by a class or a padded format. And a four-digit class --
 #     `[0-9]{4}`, `[0-9]{3,4}`, `[0-9]{4,}`, four `[0-9]`, `[[:digit:]]{4}`,
 #     `\d{4}` or `\d\d\d\d` -- that no `-`, `[` or `]` borders, which is how it
-#     tells an issue id from a date.
+#     tells an issue id from a date. When a `)` closes the class's group, a `-`
+#     after that `)` borders it too, as in a date's year `([0-9]{4})-` (issue
+#     Ic77f9a1).
 #   - NOT SEEN, since each also spells things that are no id or hides the
 #     prefix: a bare `printf '%04d'` (stub files are numbered so), a BRE
 #     interval `[0-9]\{4\}` (a Rust edition's year), `ST.{4}`, a fixed-width
@@ -96,7 +98,7 @@ CENSUS=intent/st/ST0056/parity/data/id_patterns.tsv
 # THE DETECTOR, one ERE, which git grep and awk both read, awk from the
 # environment so its backslashes reach the regex as written. The thread prefix
 # is written `S[T]` so this line holds no form it detects.
-export ID_PATTERN_RE='(^|[^A-Za-z0-9_])(S[T](\[[^@$]|\\d|\*|\{|\(|\?\?|%0[0-9]*d)|[Ww][Pp][-/](\[|\\d|\*|\(|\?|%0[0-9]*d)|A[CT]-(\[|\\d|\(|\*|%0[0-9]*d)|ISSUE:(\[|\*|%0[0-9]*d)|issues/(\[|%0[0-9]*d))|(^|[^]0-9-])(\[0-9\](\{4\}|\{3,4\}|\{4,\}|\[0-9\]\[0-9\]\[0-9\])|\[\[:digit:\]\]\{4\}|\\d(\{4\}|\\d\\d\\d))([^-[]|$)'
+export ID_PATTERN_RE='(^|[^A-Za-z0-9_])(S[T](\[[^@$]|\\d|\*|\{|\(|\?\?|%0[0-9]*d)|[Ww][Pp][-/](\[|\\d|\*|\(|\?|%0[0-9]*d)|A[CT]-(\[|\\d|\(|\*|%0[0-9]*d)|ISSUE:(\[|\*|%0[0-9]*d)|issues/(\[|%0[0-9]*d))|(^|[^]0-9-])(\[0-9\](\{4\}|\{3,4\}|\{4,\}|\[0-9\]\[0-9\]\[0-9\])|\[\[:digit:\]\]\{4\}|\\d(\{4\}|\\d\\d\\d))([^-[)]|\)([^-]|$)|$)'
 
 # The repository git reads: this one, under the hook's own GIT_* variables, or
 # the control's scratch repository, with them unset and the user's signing and
@@ -252,8 +254,10 @@ control() {
     "ls ${isl}${d}" "printf '${isl}%04d' 1"
     "grep -E '^${d}{4} ' f" "grep -E '^${d}{3,4}' f" "grep -E '^${d}{4,}' f" "grep '^${d}${d}${d}${d} ' f"
     "grep -E '^[[:digit:]]""{4} ' f" "grep -P '^${bs}d{4} ' f" "grep -P '^${bs}d${bs}d${bs}d${bs}d ' f"
+    "grep -E '^(${d}{4}) ' f"
   )
-  local -a plain=("echo 'see ST0056 and issue 0731'" "date +%Y-%m-%d" "printf '%04d' 7" "echo \"\${${st}[@]}\"")
+  local -a plain=("echo 'see ST0056 and issue 0731'" "date +%Y-%m-%d" "printf '%04d' 7" "echo \"\${${st}[@]}\""
+    "[[ \"\$1\" =~ ^(${d}{4})-(${d}{2})-(${d}{2})\$ ]] || return 1")
   SCRATCH="$(mktemp -d)" || die "control: no temporary directory for its scratch repository"
   trap 'rm -rf "$SCRATCH"' EXIT
   err="$(
