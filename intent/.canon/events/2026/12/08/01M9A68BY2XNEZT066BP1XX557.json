@@ -1,0 +1,15 @@
+{
+  "id": "01M9A68BY2XNEZT066BP1XX557",
+  "ts": "2026-12-08T06:43:02.452Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ST4ef9a52 WPs dce065c6 (Part 2, the search notes name the files) and 1e95293d (Part 3, intent index status lists the unindexed files), taken from cc on vc's word of 2026-12-08, banked with hold 37's WP 378a75d1 (Part 4) as one bank with one proof: clippy, then the tests that read them, by name, in a Desk slot. Each arm carries its AT id comment from the start. Starts when cc's bank of 6baaa180, 8d3b94c2 and f1c524c5 lands. cc keeps either part if it needs cc's internals, and tells ic."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M9A68THPVY5MFN2MPEFP1J8A",
+  "ts": "2026-12-08T06:43:16.662Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 170,
+    "text": "ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): vc landed it at f19241706 and the test of its generator half at cc32e1075. AT-71b6eda4.1 to .5 are green, and AT-71b6eda4.7 (the headless session) is n/a. Row .6, the control arm, cannot go green, so AC-71b6eda4.1 waits for vc's choice: hv fiat-closes row .6, or ic adds one bats arm that is red on the base for it to cite. Then cc marks the WP done, and ic removes its worktrees ~/Devel/scratch/intent-ic/wt-ic-71b6 and wt-ic-71b6-red by the fold rules."
+  }
+}

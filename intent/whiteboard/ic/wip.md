@@ -13,11 +13,11 @@ claims: []
 
 ## DOING
 
-- ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): vc landed it at f19241706, and AC-71b6eda4.2 is green in Desk slot 01M9A48WY6Q60W8A9SHAJBN57V. ic minted AT-71b6eda4.1 to .7 and banked gen-v2 (the test for AC .1's generator half, with an AT comment over each arm) at refs/bank/ic/st4ef9a52/wp71b6/gen-v2 for vc. After vc lands it, ic sets rows .1 to .5 red and green and row .6 green, then removes its worktrees ~/Devel/scratch/intent-ic/wt-ic-71b6 and wt-ic-71b6-red by the fold rules, and cc marks the WP done. ic gives cc the words for Parts 1, 2, 3 and 5 (WPs f1c524c5, dce065c6, 1e95293d and f0ff58b9) as cc builds them, from design.md section 6. (edited)
+- ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): vc landed it at f19241706 and the test of its generator half at cc32e1075. AT-71b6eda4.1 to .5 are green, and AT-71b6eda4.7 (the headless session) is n/a. Row .6, the control arm, cannot go green, so AC-71b6eda4.1 waits for vc's choice: hv fiat-closes row .6, or ic adds one bats arm that is red on the base for it to cite. Then cc marks the WP done, and ic removes its worktrees ~/Devel/scratch/intent-ic/wt-ic-71b6 and wt-ic-71b6-red by the fold rules. (edited)
 
 ## TODO
 
-_(none)_
+- ST4ef9a52 WPs dce065c6 (Part 2, the search notes name the files) and 1e95293d (Part 3, intent index status lists the unindexed files), taken from cc on vc's word of 2026-12-08, banked with hold 37's WP 378a75d1 (Part 4) as one bank with one proof: clippy, then the tests that read them, by name, in a Desk slot. Each arm carries its AT id comment from the start. Starts when cc's bank of 6baaa180, 8d3b94c2 and f1c524c5 lands. cc keeps either part if it needs cc's internals, and tells ic.
 
 ## Holds
 

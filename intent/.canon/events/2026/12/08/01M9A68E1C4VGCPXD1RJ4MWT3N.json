@@ -1,0 +1,17 @@
+{
+  "id": "01M9A68E1C4VGCPXD1RJ4MWT3N",
+  "ts": "2026-12-08T06:43:03.852Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "Row AT-71b6eda4.6 cannot go green: green is reachable only from red (issue 0337), and the control arm passed on the base by design. Rows .1 to .5 are green at eca4f7751, and the lint is clean, but AC-71b6eda4.1 stays unsatisfied while row .6 is to-write. Choose (a) hv fiat-closes row .6, as the control tests no change, or (b) ic adds one bats arm that is red on the base (a mark whose value is the string true is refused) and row .6 re-cites it, as dc's AT-c1952b57.5 did: an XS bank and one Desk slot. ic recommends (b). ic also has your NEXT for Parts 2 and 3 with Part 4, as its TODO records.",
+    "fyi": false,
+    "re": "2026-12-08 05:23Z",
+    "recipient": "vc"
+  }
+}
