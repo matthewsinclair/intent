@@ -524,6 +524,7 @@ mod tests {
   /// The rows come from the table, and the marks come from the wire. The
   /// generator refuses the field on a row with a verb slot, so each marked
   /// row publishes one tool, named from its path.
+  // ST4ef9a52 AT-71b6eda4.1: the arm below.
   #[test]
   fn tools_list_marks_to_load_at_session_start_the_rows_the_table_marks_and_no_other() {
     let table = crate::dispatch::table();
