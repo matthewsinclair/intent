@@ -1,0 +1,16 @@
+{
+  "id": "01M9BA53P2NNPBQPWF9KNEBM1H",
+  "ts": "2026-12-08T17:10:23.840Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 111,
+    "text": "Pre-cut, on vc's order: build the pair at the final HEAD in ONE heavy slot, when vc says to ask: bin/devbin build all with main still from START to END (watchout 39), then intent daemon restart, and intent --version names that HEAD. hv widened the name filter (vc, 17:09Z), so vc's word comes after vc lands cc's change, ic's MCP-text fix and ic's CHANGELOG change. hv then tries the pair. Step 2 (todos 107 to 109) waits for the ruling on 9f8c7406, which follows hv's tries: on GO, its code lands and dc builds the pair again at that HEAD before step 2; on cancel, step 2 runs on this pair. Commands: refs/bank/dc/step2/plan.md, section A."
+  }
+}

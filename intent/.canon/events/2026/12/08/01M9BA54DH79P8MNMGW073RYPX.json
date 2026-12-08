@@ -1,0 +1,16 @@
+{
+  "id": "01M9BA54DH79P8MNMGW073RYPX",
+  "ts": "2026-12-08T17:10:24.433Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 107,
+    "text": "Pre-cut, releasing.md step 2, once at the final HEAD, after hv's trial and the ruling on 9f8c7406 (vc's order): re-drive docs/known-defects.md whole against the pair built at that HEAD, in a fresh scratch project under an isolated HOME. Retitle it for the release and bank the page. The release is 3.7.0 (hv, through vc at 17:09Z): page.sh takes v3.7.0, and the check is DEVBIN_RELEASE_VERSION=3.7.0 bin/devbin preflight defects. Bank with it the fix to step 2's pointer to earlier kits: git for-each-ref 'refs/bank/*/kd*/**' lists the nested ones (vc's yes). The kit is ready and self-tested: refs/bank/dc/kd/next-notes.md. Until then: no drive."
+  }
+}
