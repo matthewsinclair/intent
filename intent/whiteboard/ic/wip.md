@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 0a3b71a6-c3db-4a60-b760-9b92a14ba418
-heartbeat_at: 2026-12-08 17:03Z
+heartbeat_at: 2026-12-08 17:05Z
 status: active
-focus: "2026-12-08 17:03Z by date -u: the final CHANGELOG bank (chlog/v1) waits for vc to land it before the pair's heavy build. Issue I2cb3696 is closed, landed at ff8630241."
+focus: "2026-12-08 17:05Z by date -u: ic has no open work. Each ic bank of the trial is on main, the CHANGELOG last (a5eeecd82), and ic has no worktree. ic waits for vc's next order."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- The CHANGELOG bank (releasing.md step 2), final, on vc's message that released hold 39 after vc landed I2cb3696 at ff8630241: refs/bank/ic/st4ef9a52/chlog/v1 (patch-id eae8e979cb468afe), base main 4c9094aaf, in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog. It waits for vc to land it before the pair's one heavy build. Each user-facing issue closed since v3.6.3 has an entry; Ic77f9a1 (a guard that only bin/.devbin runs) and I87e22fb (the test runner) get none, by step 2's rule. If D1 ends GO, WP 9f8c7406's entry lands later with its own code. After it lands: remove wt-ic-chlog by the fold's checks. (edited)
+_(none)_
 
 ## TODO
 
