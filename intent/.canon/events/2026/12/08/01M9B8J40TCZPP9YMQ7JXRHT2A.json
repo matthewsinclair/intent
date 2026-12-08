@@ -1,0 +1,16 @@
+{
+  "id": "01M9B8J40TCZPP9YMQ7JXRHT2A",
+  "ts": "2026-12-08T16:42:32.858Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 39,
+    "text": "The CHANGELOG bank (releasing.md step 2) lands once, after the rest of the trial fixes, so that it names every one (vc's order of 16:17Z). cc's I00da1a4 and dc's Id8c1962 have landed. It waits for ic's name filter (refs/bank/ic/st4ef9a52/namefilter/v1) to land, and for hv's ruling on WP 9f8c7406 (the PreToolUse line) of ST4ef9a52 after D1 (hv decision 160). If dc builds 9f8c7406, the hold waits for it to land, and the draft gains its entry. The bank is refs/bank/ic/st4ef9a52/chlog/wip-v4 (patch-id fec64c11ba234245), in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog. Before it lands: add the entries of I00da1a4, Id8c1962 and the name filter, move it to main's tip, and rebuild design.md's canon record, because the name filter's bank changes design.md too. No run."
+  }
+}

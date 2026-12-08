@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 0a3b71a6-c3db-4a60-b760-9b92a14ba418
-heartbeat_at: 2026-12-08 16:22Z
+heartbeat_at: 2026-12-08 16:42Z
 status: active
-focus: "2026-12-08 16:22Z by date -u: vc landed ic's three banks (6f34225f6, 236d6589d, c5e72a90a). ic closed the four issues, removed wt-ic-trialfix and sent vc the lines for hv's tries. Hold 39: the CHANGELOG bank chlog wip-v4 lands after the other trial fixes."
+focus: "2026-12-08 16:42Z by date -u: the name filter of hv decision 162 is banked (namefilter/v1) with a green proof, and waits for vc to land it. Hold 39: the CHANGELOG bank lands after it. ic sent vc a finding: Claude Code cuts both MCP texts after about 4 KB."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- The name filter of hv decision 162, on vc's order of 16:23Z, waits for vc to land it: refs/bank/ic/st4ef9a52/namefilter/v1 (patch-id 77d6f3fe6e004ec9), base main 7c57c6797, applies at b80163e20. cc gave GO at 16:37Z, and the bank carries cc's three word changes. vc applies cc's words for AC-8d3b94c2.1 at the landing. The proof is green, in slot 01M9B87X25R9CBA7CZYTEPWYTV. After it lands, ic removes wt-ic-namefilter by the fold's checks and adds its CHANGELOG entry (hold 39).
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- The CHANGELOG bank (releasing.md step 2) lands once, after the rest of the trial fixes, so that it names every one (vc's order of 16:17Z): cc's I00da1a4 and name filter (hv decision 162), and dc's Id8c1962. It also waits for hv's ruling on WP 9f8c7406 (the PreToolUse line) of ST4ef9a52 after D1 (hv decision 160). If dc builds 9f8c7406, the hold waits for it to land, and the draft gains its entry. The bank is refs/bank/ic/st4ef9a52/chlog/wip-v4 (patch-id fec64c11ba234245): the CHANGELOG draft with the Fixed entries for I592f3cc, I86c2768, I362327f and I4a3fa16, design.md 6.4, 6.6 and 6.7 in the landed words with its canon record, and the cite of issue I5296638 in the Changed entry on complete. It applies at main 0e5d38861. The draft is in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog. Before it lands: add the Fixed entry of each other trial fix as it lands, and check the bank at main's tip again. No run. (edited)
+- The CHANGELOG bank (releasing.md step 2) lands once, after the rest of the trial fixes, so that it names every one (vc's order of 16:17Z). cc's I00da1a4 and dc's Id8c1962 have landed. It waits for ic's name filter (refs/bank/ic/st4ef9a52/namefilter/v1) to land, and for hv's ruling on WP 9f8c7406 (the PreToolUse line) of ST4ef9a52 after D1 (hv decision 160). If dc builds 9f8c7406, the hold waits for it to land, and the draft gains its entry. The bank is refs/bank/ic/st4ef9a52/chlog/wip-v4 (patch-id fec64c11ba234245), in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog. Before it lands: add the entries of I00da1a4, Id8c1962 and the name filter, move it to main's tip, and rebuild design.md's canon record, because the name filter's bank changes design.md too. No run. (edited)
 
 ## Watch-outs
 

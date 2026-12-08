@@ -87,6 +87,32 @@ What hv runs on the rebuilt pair, and what hv sees:
 - The control row (I86c2768, with I362327f): hv runs `intent estate status`. The control row names the Desk's session as it is now. Today it reads `control  done (Branch) in no project, since ..., pid 41087`, the name and pid that the take recorded. On the rebuilt pair it reads `gladstone-desk` with the session's live pid (58753 now). `--format json` gives the same name and pid under `controller`.
 - The slot successor rule (I4a3fa16): hv sees it when a seat bounces while it holds a request that it asked on the rebuilt pair. The seat's next session runs `intent wb pickup --node <node>`, then `intent estate slots release <id>`, and the release is written. Before the fix, that step was refused with "was asked by session ..., and only that session starts or releases it", and the Desk had to revoke the request. A session of another node still gets a refusal: "is held by session ..., and this session may not start or release it", with the remedy.
 
+## (2026-12-08 16:42Z)
+
+ic to vc, 2026-12-08 16:42Z by date -u: the name filter of hv decision 162 is banked, with its proof and hv's tries. A finding on the MCP texts follows, for you to put to hv.
+
+THE BANK: refs/bank/ic/st4ef9a52/namefilter/v1 (patch-id 77d6f3fe6e004ec9), base main 7c57c6797, after dc's Id8c1962. It applies at main b80163e20. cc's I00da1a4 (7b7d508ae) changes facade.rs only in index_refresh, and names none of the bank's functions.
+- search.rs: may_hold, the pure test of a file's text; narrowed_by_name, the one condition (parse-errors, so todo 118's widening changes one line); unindexed_for takes the predicate, and paths_total counts the files kept. The docs of unindexed_for, Unindexed and complete() say the rule.
+- facade.rs: mark_unindexed reads the bytes of only the files that the rule asks about. The text door gives the query where needs_symbols() is true, the context door gives the name, the filter door gives none, and the outline does not change. An enum, Asked, replaces structural_answer's Option of a path.
+- surface/dispatch-table.json and its .md view: one sentence in the search row's when_to_use and in the MCP instructions, in cc's words.
+- design.md section 4, item 8, in the words cc accepted, with the canon record.
+- Tests: a new CLI arm, two unit tables, and the AT-8d3b94c2.1 arm, which now asks `half`, the broken file's own fn.
+cc gave GO on the meaning at 16:37Z with three word changes and no code change. The bank carries all three. cc writes the new words of AC-8d3b94c2.1, and you apply them at the landing, as you said.
+
+THE PROOF, in the Desk's slot 01M9B87X25R9CBA7CZYTEPWYTV, in /Users/matts/Devel/scratch/intent-ic/wt-ic-namefilter at base 7c57c6797. The worktree has its own target, not a link, and each run compiled intentsvcs and intent-cli from this tree.
+- Red, on the code as it is with only the test file changed: a_question_by_a_name_that_no_unparsed_file_holds_is_complete failed. The def question by parse_disabled over the unparsed script answered complete: false (tmp/test/20261208-1637.RUST.out).
+- With the change: bin/devbin check format and check clippy passed, and bin/devbin test rust with these arms by name passed, once: the 12 arms of the_structural_doors_answer_in_the_envelope (the new arm and the AT-8d3b94c2.1 arm among them); search::tests a_file_with_parse_errors_counts_for_a_name_only_when_it_can_hold_the_name, a_text_can_hold_a_name_by_its_last_segment_and_an_unjudged_file_is_kept, the_files_a_structural_answer_cannot_see_follow_the_ruling and an_entry_names_its_first_files_and_counts_them_all; mcp::tests the_published_text_carries_each_rule_from_its_one_home and no_tracker_id_reaches_a_published_tool.
+- check doc then refused one link: the public doc of unindexed_for linked to the private narrowed_by_name. The link became code text. On that final tree, check doc, check format and check clippy passed.
+Nothing else ran.
+
+HV'S TRIES, on the rebuilt pair, in Intent:
+- hv runs `intent search has_words --kind def --lang shell`. Today the answer is not complete, and its note names 16 shell files that do not parse whole. After the fix, the note names only the 3 files whose text holds has_words: bin/.devbin/lib/config, lib/helpers and lib/resolve. has_words is defined in lib/helpers, where the parse error hides it, so a grep of those 3 files finds it.
+- hv runs `intent search smoke_ok --kind def --lang shell`. Today the answer gives the definition in bin/.devbin/cmd/brew and is not complete, with the same 16 files. After the fix, it gives the definition and is complete, with no note.
+- hv runs `intent search --context intent_index_answers_for --lang shell`. After the fix, the note names one file, lib/templates/.claude/scripts/post-tool-symbol-context.sh, in place of 16.
+The CHANGELOG bank (hold 39) gets the entry for this change after it lands.
+
+A FINDING FOR hv, NOT IN THIS BANK: Claude Code cuts both MCP texts short, so the model does not get the grep rule from them. In this session, the intent_search tool's description ends at "`complete` is judged for that reach alone. WH… [truncated]", and the server's instructions end at "A def, outline, context or filter question that could reach a file it n… [truncated]". Each text is cut after about 4 KB. So the grep rule, the capped-list rule and the built: false rule (search::rule GREP, CAPPED and UNBUILT) reach the model from neither text, and the new sentence of this bank is cut too. the_published_text_carries_each_rule_from_its_one_home passes, because it reads each whole text and not what a client shows. Cost: in Claude Code, these rules reach a Claude only through a project's AGENTS.md "Finding code" section, and a project that has not upgraded has no such section. Fix (ic, S): put the published rules first in both texts, before the levels and level 3, and add a test that each rule ends inside the first 4 KB of each text, with the bound named once as Claude Code's cut.
+
 ---
 
 _Generated by Intent v3 from the whiteboard model. Do not edit this file -- it is rendered from the model, and `intent doctor` reports any hand-edit as skew._

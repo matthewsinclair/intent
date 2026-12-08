@@ -1,0 +1,15 @@
+{
+  "id": "01M9B8J3K46W3VX5XKTXT6BEFP",
+  "ts": "2026-12-08T16:42:32.420Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "The name filter of hv decision 162, on vc's order of 16:23Z, waits for vc to land it: refs/bank/ic/st4ef9a52/namefilter/v1 (patch-id 77d6f3fe6e004ec9), base main 7c57c6797, applies at b80163e20. cc gave GO at 16:37Z, and the bank carries cc's three word changes. vc applies cc's words for AC-8d3b94c2.1 at the landing. The proof is green, in slot 01M9B87X25R9CBA7CZYTEPWYTV. After it lands, ic removes wt-ic-namefilter by the fold's checks and adds its CHANGELOG entry (hold 39)."
+  }
+}
