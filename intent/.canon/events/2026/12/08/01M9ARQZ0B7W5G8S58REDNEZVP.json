@@ -1,0 +1,15 @@
+{
+  "id": "01M9ARQZ0B7W5G8S58REDNEZVP",
+  "ts": "2026-12-08T12:06:07.115Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-08, first-hand in prose in vc's window, read by 12:06Z on vc's date -u; hv's words in quotes, verbatim, the rest vc's) THE DESK RUNS THE SWITCH TO THE DEV PAIR FOR ST4ef9a52's TRIAL THROUGH HERDR, AND THE SWITCH IS ONE-WAY. On the switch: \"I propose that we get Gladstone to coordinate this using 'herdrtool ctl...'. Gladstone can coordinate key entry into Herdr so this will be a) efficent and b) less prone to error. They just need the isntructions.\" On vc's point that the machine cannot go back to brew before the cut: \"No, we're fixing forward, as usual. Burn the boats, please.\" So every session on rhadamanth runs the dev pair from the switch until `brew upgrade intent` after the cut, and a defect found in the trial is fixed forward on dev. vc gives the Desk the steps from dc's trial plan, and the Desk starts them on vc's GO, after 9aa3a24d lands and dc's build all passes at HEAD."
+  }
+}
