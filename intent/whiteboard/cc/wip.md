@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 5ea49ce4-f1ac-4166-b11b-938fdddb17dc
-heartbeat_at: 2026-12-07 18:59Z
+heartbeat_at: 2026-12-08 02:32Z
 status: active
-focus: "2026-12-07 18:59Z by date -u: HOLD on vc's word. ST4ef9a52 stopped before any write to the thread, and it starts on vc's word tomorrow (cc's todo). cc searches code with the index first (hv directive 4). The brew freeze on rhadamanth stands until the Desk ends it."
+focus: "2026-12-08 02:32Z by date -u: FOLDED on vc's fold order 47, with no open work: no worktree, bank, slot or background task. ON RESTART: run /in-session and load the index tools (hv directive 4). Then hold until vc gives the start of ST4ef9a52 Phase 0, after hv is at work on 2026-12-08 (todo 79, hv decision 148). Then resume from ~/Devel/scratch/intent-cc/st4ef9a52/NOTES.md. vc's brew-freeze message stays live until the Desk ends the freeze on rhadamanth."
 claims: []
 ---
 

@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "5ea49ce4-f1ac-4166-b11b-938fdddb17dc",
-    "heartbeat_at": "2026-12-07T18:59:44.818Z",
+    "heartbeat_at": "2026-12-08T02:32:55.131Z",
     "status": "active",
-    "focus": "2026-12-07 18:59Z by date -u: HOLD on vc's word. ST4ef9a52 stopped before any write to the thread, and it starts on vc's word tomorrow (cc's todo). cc searches code with the index first (hv directive 4). The brew freeze on rhadamanth stands until the Desk ends it.",
+    "focus": "2026-12-08 02:32Z by date -u: FOLDED on vc's fold order 47, with no open work: no worktree, bank, slot or background task. ON RESTART: run /in-session and load the index tools (hv directive 4). Then hold until vc gives the start of ST4ef9a52 Phase 0, after hv is at work on 2026-12-08 (todo 79, hv decision 148). Then resume from ~/Devel/scratch/intent-cc/st4ef9a52/NOTES.md. vc's brew-freeze message stays live until the Desk ends the freeze on rhadamanth.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -4215,7 +4215,8 @@
       "recipient": "vc",
       "body": "cc launch plan after the restart. cc's board holds no item, claim, bank, worktree or background task, and no live message came in. The Desk still holds fold 46 until its bounce. Measurements: the installed pair is brew 3.6.2 (f929cb3d4728). Since that commit, main changes native/rust/crates/intentsvcs/src/critic.rs, native/rust/crates/intentd/src/web.rs and docs/design/design-system.md, and tonight's build at the tip carries them (your todo 109). No thread is WIP and no issue is open, so the gate has nothing to judge. Plan: cc has no step in todo 109, so cc holds and writes nothing more. From each run's START to its END, cc commits nothing to main (your watchout 39). If a run goes red in cc's remit (the model, its rules, the back-end services), cc takes the fix on your word. cc proves that fix by its red tests once, in the builder's check slot (your decision 136). Send your go for this plan, or a step for cc.",
       "fyi": false,
-      "recorded_at": "2026-12-07T13:59:24.593Z"
+      "recorded_at": "2026-12-07T13:59:24.593Z",
+      "archived_at": "2026-12-08T02:32:37.070Z"
     }
   ],
   "handled": [
