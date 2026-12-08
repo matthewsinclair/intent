@@ -8167,21 +8167,15 @@ impl Store {
     Ok(out)
   }
 
-  /// Every symbol with this exact name, ordered by path then line.
-  ///
-  /// **EXACT, BECAUSE THE QUESTION IS EXACT.** `--kind def <name>` asks whether
-  /// a thing with this name already exists -- the Highlander check -- and a
-  /// prefix or substring match answers a different and softer question. The
-  /// lexical tier beside it is where an approximate search belongs, and it
-  /// answers the same query in the same envelope.
   /// Every symbol in one FILE, in the order a reader meets them (AC-24.3's
   /// `--outline`).
   ///
   /// **THE SIBLING OF [`Self::symbols_named`] AND IT ASKS THE OTHER QUESTION.**
-  /// `symbols_named` asks *where is this name*, exactly, because the Highlander
-  /// question is exact; this asks *what is in this file*, which is the question
-  /// an agent asks INSTEAD of reading the whole file -- and answering it from
-  /// the index is where the saving is, not in racing grep.
+  /// `symbols_named` asks *where is this name*, by the name and never by a part
+  /// of one, because the Highlander question is exact; this asks *what is in
+  /// this file*, which is the question an agent asks INSTEAD of reading the
+  /// whole file -- and answering it from the index is where the saving is, not
+  /// in racing grep.
   pub fn symbols_in(&self, path: &str) -> Result<Vec<crate::index::symbols::Symbol>, StoreError> {
     // No DISTINCT: issue 0358's duplicate is resolved at extraction (ST0076
     // WP-01), so a duplicate row here is a defect to see, not to hide.
@@ -8191,14 +8185,46 @@ impl Store {
     )
   }
 
+  /// Every symbol this name names: the symbol's own name, whole or by its last
+  /// segments after `::` or `.`, or a definition's container and name joined
+  /// (issue Id8c1962). Elixir writes a module's whole dotted name as its
+  /// symbol's name, and a reader asks for it by the last segment, so `LogText`
+  /// finds the module `Laksa.LogText`.
+  ///
+  /// **A SYMBOL WHOSE OWN NAME IS THE ASKED TEXT COMES FIRST**, then the rest,
+  /// each part ordered by path then line. A short name also finds the longer
+  /// names that end with it, so `Store` finds the struct `Store` and then the
+  /// module `Laksa.Store`, and a capped answer keeps the exact name.
+  ///
+  /// **BY SEGMENTS, NEVER BY A PART OF ONE, BECAUSE THE QUESTION IS EXACT.**
+  /// `--kind def <name>` asks whether a thing with this name already exists --
+  /// the Highlander check -- and a prefix or substring match answers a
+  /// different and softer question, so `Error` does not find `AddressError`.
+  /// The lexical tier beside it is where an approximate search belongs, and it
+  /// answers the same query in the same envelope.
+  ///
+  /// **THE READ NARROWS AND [`crate::search::symbol_named`] JUDGES**, as in
+  /// [`Self::symbols_filtered`]. The read keeps every name that holds the asked
+  /// text's [`crate::search::last_segment`], a superset of the symbols the rule
+  /// names, and the rule decides each row. A part of a name cannot seek the
+  /// `name` index, so the read takes its rowids from a scan of that index,
+  /// which is smaller than the table, and reads only those rows.
   pub fn symbols_named(
     &self,
     name: &str,
   ) -> Result<Vec<crate::index::symbols::Symbol>, StoreError> {
-    self.symbol_rows(
-      &format!("SELECT {SYMBOL_COLUMNS} FROM symbols WHERE name = ?1 ORDER BY path, start_line"),
-      &[&name],
-    )
+    let segment = crate::search::last_segment(name);
+    let mut symbols = self.symbol_rows(
+      &format!(
+        "SELECT {SYMBOL_COLUMNS} FROM symbols WHERE rowid IN \
+         (SELECT rowid FROM symbols WHERE instr(name, ?1) > 0) ORDER BY path, start_line"
+      ),
+      &[&segment],
+    )?;
+    symbols.retain(|symbol| crate::search::symbol_named(name, symbol));
+    // A stable sort, so each part keeps the read's path and line order.
+    symbols.sort_by_key(|symbol| symbol.name != name);
+    Ok(symbols)
   }
 
   /// Every symbol whose subkind is one of `subkinds` and whose container holds
@@ -8207,7 +8233,7 @@ impl Store {
   ///
   /// **A NARROWING, NEVER THE JUDGE.** The container clause keeps every
   /// container that CONTAINS the asked text, a superset of
-  /// [`crate::search::container_matches`], so the matching rule stays in one
+  /// [`crate::search::name_matches`], so the matching rule stays in one
   /// place and [`crate::search::SearchQuery::keeps`] decides each row the door
   /// answers.
   pub fn symbols_filtered(

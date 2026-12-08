@@ -1338,7 +1338,7 @@ pub struct SearchQuery {
   /// subkind filter leaves it out.
   #[serde(default)]
   pub subkinds: Vec<String>,
-  /// The container a symbol sits in, matched by [`container_matches`]. A hit
+  /// The container a symbol sits in, matched by [`name_matches`]. A hit
   /// with no container is left out by any container filter.
   #[serde(default)]
   pub container: Option<String>,
@@ -1398,7 +1398,7 @@ impl SearchQuery {
         .symbol
         .as_ref()
         .and_then(|facts| facts.container.as_deref())
-        .is_some_and(|container| container_matches(asked, container))
+        .is_some_and(|container| name_matches(asked, container))
     {
       return false;
     }
@@ -1425,15 +1425,66 @@ impl SearchQuery {
   }
 }
 
-/// Whether a symbol's `container` is the one a caller named: the whole of it,
-/// or its last segment after `::` or `.`, so `AddressError` finds a method whose
-/// container is `errors::AddressError`.
-pub fn container_matches(asked: &str, container: &str) -> bool {
-  container == asked
-    || container
-      .strip_suffix(asked)
-      .is_some_and(|head| head.ends_with("::") || head.ends_with('.'))
+/// Whether a question by `asked` names this symbol (issue Id8c1962): its own
+/// name matches by [`name_matches`], or, for a definition, its container and
+/// its name joined with its language's separator do. So
+/// `ModuleHighlander.BadExample.Accounts` finds the module `Accounts` nested
+/// in `ModuleHighlander.BadExample`, and `AddressError::new` finds the method
+/// `new` in `impl errors::AddressError`.
+///
+/// **A REFERENCE IS NAMED BY ITS OWN NAME ALONE.** Its container is where it
+/// is written, not what it names: a call to a free function inside
+/// `impl SearchQuery` sits in `SearchQuery`, and `SearchQuery::` joined to the
+/// function's name names nothing. So a context question by `Laksa.LogText`
+/// finds the alias written with that name, and not a call written
+/// `LogText.render(..)`, whose own name is `render`.
+pub fn symbol_named(asked: &str, symbol: &crate::index::symbols::Symbol) -> bool {
+  name_matches(asked, &symbol.name)
+    || (symbol.kind == crate::index::symbols::SymbolKind::Def
+      && symbol.container.as_deref().is_some_and(|container| {
+        name_matches(
+          asked,
+          &[container, separator(symbol.lang), &symbol.name].concat(),
+        )
+      }))
 }
+
+/// Whether a name is the one a caller asked for: the whole of it, or its last
+/// segments after `::` or `.`, in the same case. It judges a symbol's own name
+/// ([`symbol_named`]) and the `container` it sits in. So `LogText` finds the
+/// module `Laksa.LogText`, and `AddressError` finds a method whose container
+/// is `errors::AddressError`. `Error` finds neither, because it is only a part
+/// of a segment. The empty text names nothing.
+pub fn name_matches(asked: &str, name: &str) -> bool {
+  !asked.is_empty()
+    && name
+      .strip_suffix(asked)
+      .is_some_and(|head| last_segment(head).is_empty())
+}
+
+/// The last segment of a name: the text after its last `::` or `.`, or the
+/// whole name when it holds neither. `Laksa.LogText` gives `LogText`, and a
+/// name that ends with a separator gives the empty text.
+///
+/// [`name_matches`] judges by it, and [`crate::store::Store::symbols_named`]
+/// narrows its read by it. Each holds only while every symbol the rule names
+/// holds the asked text's last segment in its own name, in the same case.
+pub fn last_segment(name: &str) -> &str {
+  let tail = name.rsplit_once(COLONS).map_or(name, |(_, tail)| tail);
+  tail.rsplit_once(DOT).map_or(tail, |(_, tail)| tail)
+}
+
+/// The separator a language writes between a container and a name in it:
+/// `::` in Rust, and `.` in every other language the index reads.
+fn separator(lang: &str) -> &'static str {
+  if lang == "rust" { COLONS } else { DOT }
+}
+
+/// A Rust path's separator. It and [`DOT`] are the one place the separators
+/// are written.
+const COLONS: &str = "::";
+/// The separator between the segments of an Elixir module.
+const DOT: &str = ".";
 
 /// An answer's `matched` and `returned`, with `limit` applied to each group.
 ///
@@ -2324,12 +2375,83 @@ mod tests {
   }
 
   #[test]
-  fn a_container_matches_whole_or_by_its_last_segment() {
-    assert!(container_matches("AddressError", "AddressError"));
-    assert!(container_matches("AddressError", "errors::AddressError"));
-    assert!(container_matches("Store", "Intent.Store"));
-    assert!(!container_matches("Error", "errors::AddressError"));
-    assert!(!container_matches("errors", "errors::AddressError"));
+  fn a_name_matches_whole_or_by_its_last_segments() {
+    assert!(name_matches("AddressError", "AddressError"));
+    assert!(name_matches("AddressError", "errors::AddressError"));
+    assert!(name_matches("Store", "Intent.Store"));
+    assert!(name_matches("LogText", "Laksa.LogText"));
+    assert!(name_matches(
+      "BadExample.EventError",
+      "NoSilentFailures.BadExample.EventError"
+    ));
+    assert!(!name_matches("Error", "errors::AddressError"));
+    assert!(!name_matches("errors", "errors::AddressError"));
+    assert!(!name_matches("logtext", "Laksa.LogText"));
+    assert!(!name_matches("", "."));
+  }
+
+  #[test]
+  fn a_last_segment_is_the_text_after_the_last_separator() {
+    assert_eq!(last_segment("Laksa.LogText"), "LogText");
+    assert_eq!(last_segment("errors::AddressError"), "AddressError");
+    assert_eq!(last_segment("a.b::c"), "c");
+    assert_eq!(last_segment("a::b.c"), "c");
+    assert_eq!(last_segment("LogText"), "LogText");
+    assert_eq!(last_segment("Laksa."), "");
+  }
+
+  /// A symbol with only the facts [`symbol_named`] reads.
+  fn written(
+    lang: &'static str,
+    name: &str,
+    kind: crate::index::symbols::SymbolKind,
+    container: &str,
+  ) -> crate::index::symbols::Symbol {
+    crate::index::symbols::Symbol {
+      path: "lib/written".to_string(),
+      lang,
+      name: name.to_string(),
+      kind,
+      span: crate::index::symbols::Span {
+        start_line: 1,
+        end_line: 1,
+      },
+      subkind: String::new(),
+      container: Some(container.to_string()),
+      container_kind: None,
+      trait_name: None,
+      arity: None,
+      arity_min: None,
+      qualifier: None,
+      level: 1,
+    }
+  }
+
+  #[test]
+  fn a_definition_is_named_by_its_container_and_name_joined() {
+    use crate::index::symbols::SymbolKind;
+    let nested = written(
+      "elixir",
+      "Accounts",
+      SymbolKind::Def,
+      "ModuleHighlander.BadExample",
+    );
+    assert!(symbol_named(
+      "ModuleHighlander.BadExample.Accounts",
+      &nested
+    ));
+    assert!(symbol_named("BadExample.Accounts", &nested));
+    let method = written("rust", "new", SymbolKind::Def, "errors::AddressError");
+    assert!(symbol_named("AddressError::new", &method));
+    assert!(!symbol_named("AddressError.new", &method));
+  }
+
+  #[test]
+  fn a_reference_is_named_by_its_own_name_alone() {
+    use crate::index::symbols::SymbolKind;
+    let call = written("rust", "name_matches", SymbolKind::Ref, "SearchQuery");
+    assert!(symbol_named("name_matches", &call));
+    assert!(!symbol_named("SearchQuery::name_matches", &call));
   }
 
   #[test]
