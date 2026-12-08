@@ -300,6 +300,7 @@ defmodule Autopsy.Shell do
   @variable ~r/\$\{?(#{@name})\}?/
 
   @redirect_mark "\u0001"
+  @pipe_mark "\u0002"
 
   @doc """
   The mark the scanner puts before a `>` or `<` that is outside quotes. A
@@ -307,7 +308,18 @@ defmodule Autopsy.Shell do
   """
   def redirect_mark, do: @redirect_mark
 
-  @doc "The command's segments, each a list of words with their quotes removed."
+  @doc """
+  Takes the pipe mark off a segment's words, and says whether it was there.
+  The scanner puts the mark first in a segment that a `|` feeds, because that
+  segment reads the output of the segment before it.
+  """
+  def piped([@pipe_mark | words]), do: {true, words}
+  def piped(words), do: {false, words}
+
+  @doc """
+  The command's segments, each a list of words with their quotes removed. A
+  segment that a `|` feeds starts with the pipe mark, which `piped/1` takes off.
+  """
   def segments(command) when is_binary(command),
     do: command |> heredocs() |> scan(:n, 0, nil, [], [])
 
@@ -413,7 +425,14 @@ defmodule Autopsy.Shell do
   defp scan(<<c, rest::binary>>, :n, 0, word, words, segs) when c in [?>, ?<],
     do: scan(rest, :n, 0, add(word, @redirect_mark <> <<c>>), words, segs)
 
-  defp scan(<<c, rest::binary>>, :n, 0, word, words, segs) when c in [?;, ?|, ?\n],
+  # A `|` or `|&` ends the segment, and the next segment reads its output.
+  defp scan(<<"|&", rest::binary>>, :n, 0, word, words, segs),
+    do: scan(rest, :n, 0, nil, [@pipe_mark], words |> push(word) |> close(segs))
+
+  defp scan(<<"|", rest::binary>>, :n, 0, word, words, segs),
+    do: scan(rest, :n, 0, nil, [@pipe_mark], words |> push(word) |> close(segs))
+
+  defp scan(<<c, rest::binary>>, :n, 0, word, words, segs) when c in [?;, ?\n],
     do: scan(rest, :n, 0, nil, [], words |> push(word) |> close(segs))
 
   defp scan(<<c, rest::binary>>, :n, 0, word, words, segs) when c in [?\s, ?\t, ?\r],
@@ -485,7 +504,7 @@ defmodule Autopsy.Events do
   @moduledoc """
   Reads each tool call and its result as protocol events: an `intent` verb,
   a git commit, add, ref, or worktree act, a heavy run, a file write, a sent
-  message, and what a verb printed. It reads an `intent` call by its shape,
+  message, a grep, and what a verb printed. It reads an `intent` call by its shape,
   so a new verb needs no change here. Each event has a `seq`, its place in
   the session, because every event of one command has the same line. Pure.
   """
@@ -501,6 +520,7 @@ defmodule Autopsy.Events do
   @commit_answer ~r/^\[(?:detached HEAD|[^\]\s]+)(?: \([^)]*\))? ([0-9a-f]{7,40})\]/m
   @exit_code ~r/\AExit code (\d+)/
   @redirect_to ~r/\A\d?(?:\x01>){1,2}([^&\x01].*)\z/s
+  @greps ~w(grep egrep fgrep rg ugrep ug ag)
 
   @doc "The events of a session's acts, in order. `config` gives the heavy-run patterns and the checkout."
   def from_acts(acts, config) do
@@ -521,8 +541,9 @@ defmodule Autopsy.Events do
       |> command()
       |> Shell.segments()
       |> Enum.reduce({[], %{}, act.cwd}, fn words, {events, env, cwd} ->
+        {piped, words} = Shell.piped(words)
         {words, env} = take_assignments(words, env)
-        {new, cwd} = segment(words, env, cwd, act, config)
+        {new, cwd} = segment(words, env, cwd, act, config, piped)
         {events ++ new, env, cwd}
       end)
 
@@ -540,6 +561,12 @@ defmodule Autopsy.Events do
     written = text(act.input["content"] || act.input["new_string"] || act.input["new_source"])
     fields = %{path: relative(path, act.cwd, config), via: tool, written: written, where: "file"}
     [event(act, "file_write", fields)]
+  end
+
+  # The Grep tool reads files, and no pipe feeds it.
+  defp from_act(%{tool: "Grep"} = act, _config) do
+    input = [text(act.input["pattern"]), text(act.input["path"])]
+    [grep_event(act, {["Grep" | Enum.reject(input, &(&1 == ""))], false}, act.cwd)]
   end
 
   # An `intent` verb through MCP. Its input is a map, so each field is a flag.
@@ -573,19 +600,20 @@ defmodule Autopsy.Events do
     end)
   end
 
-  defp segment([], _env, cwd, _act, _config), do: {[], cwd}
+  defp segment([], _env, cwd, _act, _config, _piped), do: {[], cwd}
 
   # After a `cd` to a directory the command's text does not hold, the
   # directory is not known, and it is nil for the segments that follow.
-  defp segment(["cd", path | _], env, cwd, _act, _config) do
+  defp segment(["cd", path | _], env, cwd, _act, _config, _piped) do
     case Shell.expand(path, env) do
       {:ok, [dir]} -> {[], join(cwd, dir)}
       _other -> {[], nil}
     end
   end
 
-  defp segment(words, env, cwd, act, config) do
+  defp segment(words, env, cwd, act, config, piped) do
     {command, redirects} = split_redirects(words)
+    grep = grep_run(command, piped)
 
     events =
       cond do
@@ -604,12 +632,28 @@ defmodule Autopsy.Events do
         heavy?(Enum.join(command, " "), config) ->
           [event(act, "heavy_run", %{cwd: cwd, command: Enum.join(command, " ")})]
 
+        grep != nil ->
+          [grep_event(act, grep, cwd)]
+
         true ->
           []
       end
 
     {events ++ writes(redirects, cwd, act, config), cwd}
   end
+
+  # The words of a grep and whether a pipe feeds it, past `command` and
+  # `xargs`, or nil. A grep under `xargs` reads the files that a pipe names.
+  defp grep_run(["command" | rest], piped), do: grep_run(rest, piped)
+
+  defp grep_run(["xargs" | rest], _piped),
+    do: rest |> Enum.drop_while(&flag?/1) |> grep_run(false)
+
+  defp grep_run([program | _] = words, piped) when program in @greps, do: {words, piped}
+  defp grep_run(_words, _piped), do: nil
+
+  defp grep_event(act, {words, piped}, cwd),
+    do: event(act, "grep", %{cwd: cwd, piped: piped, command: Enum.join(words, " ")})
 
   # A call for help runs nothing. `-h` means help only to `intent` and `git`.
   defp help?(command),
@@ -720,6 +764,10 @@ defmodule Autopsy.Events do
 
       ["worktree", sub | rest] when sub in ~w(add remove) ->
         [worktree(sub, rest, cwd, act)]
+
+      # `git grep` reads the files of the repository, whatever feeds it.
+      ["grep" | _] ->
+        [grep_event(act, {["git" | words], false}, cwd)]
 
       _other ->
         []
@@ -1080,6 +1128,7 @@ defmodule Autopsy.Checks do
 
   @stamp_rule "/in-whiteboard: Every timestamp is READ FROM A CLOCK"
   @commit_rule "/in-essentials rule 9, and /in-whiteboard invariants 9 and 10"
+  @index_rule "intent wb show hv: directive 4"
   @ulid ~r/\b[0-9A-HJKMNP-TV-Z]{26}\b/
 
   @doc "Every check: its name, where its rule lives, the project values it needs, and its function."
@@ -1156,7 +1205,8 @@ defmodule Autopsy.Checks do
         [],
         &refusal_repeated/1
       ),
-      check("exit_not_acted_on", "IN-AG-NO-SILENT-001", [], &exit_not_acted_on/1)
+      check("exit_not_acted_on", "IN-AG-NO-SILENT-001", [], &exit_not_acted_on/1),
+      check("grep_before_index", @index_rule, [], &grep_before_index/1)
     ]
   end
 
@@ -1495,6 +1545,28 @@ defmodule Autopsy.Checks do
       quote = if act.tool == "Bash", do: Autopsy.Events.command(act), else: act.tool
       finding(act, quote, "the #{act.tool} call failed, and the turn has no text after it")
     end
+  end
+
+  # --- the index ------------------------------------------------------------
+
+  # A compact starts a new part of a session, because it unloads the index
+  # tool. In each part, the first grep of files is a finding when no index
+  # search came before it in that part. A grep that a pipe feeds reads the
+  # output of a command, not files.
+  defp grep_before_index(session) do
+    searches =
+      for %{noun: noun} = search <- kind(session, "intent"), noun in ~w(search index), do: search
+
+    detail =
+      "no index search came before this grep in its part of the session. " <>
+        "It is the part's first grep of files: if the rule allows it, read on in the part"
+
+    session
+    |> kind("grep")
+    |> Enum.reject(& &1.piped)
+    |> Enum.uniq_by(& &1.ci)
+    |> Enum.reject(fn grep -> Enum.any?(searches, &(&1.ci == grep.ci and &1.seq < grep.seq)) end)
+    |> Enum.map(&finding(&1, &1.command, detail))
   end
 end
 

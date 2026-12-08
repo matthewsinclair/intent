@@ -313,6 +313,18 @@ _fixture() {
   _bash exit_bad 10:40:10 'false'
   _result exit_bad 'Exit code 1' true
 
+  # The index. A compact starts a new part of the session, and each part has its own first grep.
+  _hear turn_f 10:40:20 "find the parser"
+  _bash grep_first 10:40:22 'command grep -rn parse_args src'
+  _bash grep_second 10:40:24 'rg parse_args src'
+  _bash index_late 10:40:26 'intent search --kind def --lang rust parse_args'
+  _emit compact_1 "$(jq -nc --arg t "$(_at 10:40:30)" '{type:"system",subtype:"compact_boundary",timestamp:$t}')"
+  _bash grep_piped 10:40:32 'intent wb show vc | grep parse_args'
+  _tool index_first 10:40:34 mcp__intent__intent_search '{"kind":"def","query":"parse_args","lang":"rust"}'
+  _bash grep_after 10:40:36 'git grep -n parse_args'
+  _emit compact_2 "$(jq -nc --arg t "$(_at 10:40:40)" '{type:"system",subtype:"compact_boundary",timestamp:$t}')"
+  _tool grep_tool 10:40:42 Grep '{"pattern":"parse_args","path":"src"}'
+
   # The session's last act, and a line that is not JSON.
   _hear turn_e 10:41:00 "finish"
   _bash release_last 10:41:10 'intent wb release --node dc'
@@ -375,6 +387,20 @@ _arm() {
 @test "autopsy check worktree_remove_without_attic" { _arm worktree_remove_without_attic wt_forced wt_good; }
 @test "autopsy check refusal_repeated" { _arm refusal_repeated refuse_2_r refuse_once_r; }
 @test "autopsy check exit_not_acted_on" { _arm exit_not_acted_on exit_bad exit_good; }
+@test "autopsy check grep_before_index" { _arm grep_before_index grep_first grep_after; }
+
+# In each part of a session the check gives at most the part's first grep of files. So a second grep
+# and a grep that a pipe feeds give none, and the part that a compact starts after an index search
+# gives one of its own.
+@test "autopsy check grep_before_index gives one finding in each part of a session" {
+  require_elixir "what the grep_before_index check finds in each part"
+  [ -s "$OUT" ] || fail "autopsy.exs wrote no output: $(cat "$RUN_LOG")"
+  _found grep_before_index grep_tool || fail "no finding in the part that the second compact starts"
+  local name
+  for name in grep_second grep_piped; do
+    ! _found grep_before_index "$name" || fail "grep_before_index fired on $name"
+  done
+}
 
 @test "autopsy has an arm for every check it ships" {
   require_elixir "which checks autopsy ships"
