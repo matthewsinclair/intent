@@ -1,0 +1,15 @@
+{
+  "id": "01M9A9A3H0H2CX5RCCKXDSYYDV",
+  "ts": "2026-12-08T07:36:24.352Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-08, first-hand: hv's words in vc's window, then hv's choice in vc's question dialog, read by 07:36Z on vc's date -u; the options' wording vc's, the choice hv's) THE BOARD PUSH UP TO e0f824852 GOES WITH --no-verify, THIS PUSH ONLY. hv: \"push the board commits up to e0f824852\". Intent's pre-push hook refused it, because it checks the release binary against the tree at HEAD, and the day's landings put code in that tree. hv chose \"Push with --no-verify (Recommended)\": the 18 commits change board files only, and the name scan was clean. vc pushed e0f824852 to local and upstream at 07:36Z. A later board-only push meets the same hook while main carries code that the binary does not, so it waits for the cut or for hv's word."
+  }
+}

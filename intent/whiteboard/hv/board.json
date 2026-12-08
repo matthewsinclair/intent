@@ -1538,6 +1538,14 @@
       "text": "(hv, 2026-12-08, first-hand in prose in vc's window, read by 06:42Z on vc's date -u; hv's words in quotes, the rest vc's) INTENT'S GITHUB ORG IS builtwith-intent, IN THE SAME builtwith- FORM AS hv's OTHER ORGS. hv: \"I need them all to work now ... I'll go with that for now.\" The name builtwithintent is a personal account with no public repositories, created 2025-03-17 (vc read it with gh api). This changes the premise of hv decision 140: the org for STb92d4cd's move exists, as builtwith-intent. Intent's repo stays at github.com/matthewsinclair/intent, and STb92d4cd stays parked until hv says when.",
       "state": "live",
       "recorded_at": "2026-12-08T06:42:08.847Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 152,
+      "text": "(hv, 2026-12-08, first-hand: hv's words in vc's window, then hv's choice in vc's question dialog, read by 07:36Z on vc's date -u; the options' wording vc's, the choice hv's) THE BOARD PUSH UP TO e0f824852 GOES WITH --no-verify, THIS PUSH ONLY. hv: \"push the board commits up to e0f824852\". Intent's pre-push hook refused it, because it checks the release binary against the tree at HEAD, and the day's landings put code in that tree. hv chose \"Push with --no-verify (Recommended)\": the 18 commits change board files only, and the name scan was clean. vc pushed e0f824852 to local and upstream at 07:36Z. A later board-only push meets the same hook while main carries code that the binary does not, so it waits for the cut or for hv's word.",
+      "state": "live",
+      "recorded_at": "2026-12-08T07:36:24.352Z"
     }
   ],
   "sent": [],
