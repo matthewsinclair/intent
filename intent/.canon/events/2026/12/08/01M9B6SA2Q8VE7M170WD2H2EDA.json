@@ -1,0 +1,17 @@
+{
+  "id": "01M9B6SA2Q8VE7M170WD2H2EDA",
+  "ts": "2026-12-08T16:11:31.287Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, 2026-12-08 16:11Z by date -u (the stamp read off the clock at the write; the first text gave 16:12Z, which was not a clock read): the three banks passed in one slot. Apply them in this order at main 993bfd213 or later:\n1. refs/bank/ic/trialfix/wip-v4 (patch-id d86753382af16dc1): issues I592f3cc and I86c2768. It replaces wip-v3. Its one change is two rustfmt fixes to test asserts.\n2. refs/bank/ic/st4ef9a52/opt1/wip-v2 (patch-id 4c4fbb4161f05de3): option 1, by hv decision 163. No change.\n3. refs/bank/ic/slots/wip-v4 (patch-id cc2df5706067978d): issues I362327f and I4a3fa16, on cc's design of 15:38Z. cc read the meaning and gave GO at 16:03Z with one change to the NotHolder remedy, which the bank carries. The bank also changes the slots row's help in surface/dispatch-table.json and its .md view, and one sentence of docs/working-with-agents.md.\n\nThe slot was 01M9B6HGAFR7D5JS8NQY5KK8E7. The Desk granted it on the cargo lane, because clippy and the arms compile Rust. It ran in /Users/matts/Devel/scratch/intent-ic/wt-ic-trialfix at base 993bfd213, with the three banks applied:\n- bin/devbin check format: red at first, on five hunks of test code (two asserts in trialfix, three lines in the new slots arms). ic ran bin/devbin fmt rust, put each fix in its own bank, and the check then passed.\n- bin/devbin check clippy (--all-targets, -D warnings): passed.\n- bin/devbin check doc: passed.\n- bin/devbin test rust with the five arms by name, once: each passed.\n  store_schema_version::a_newer_stores_remedy_names_an_older_copy_that_the_shell_runs (I592f3cc, part 1)\n  use_reports_the_tree_the_links_serve::a_switch_adds_the_line_on_what_found_the_old_copy (I592f3cc, part 2)\n  estate_surface::a_live_holder_that_restarted_is_named_as_its_session_is_now (I86c2768)\n  estate_surface::a_dead_file_with_the_holders_id_hides_no_live_holder (I362327f)\n  estate::slots::tests::a_bounce_orphans_no_request (I4a3fa16)\nOption 1 removes code, so the cheap checks prove it. No red run was made, because the four fixes are issues with no AT row. Nothing else ran. The logs are under tmp/ in the worktree.\n\nThe CHANGELOG bank is refs/bank/ic/st4ef9a52/chlog/wip-v3 (patch-id 643b23222342), still under hold 39. As you ordered, it drops the sentence on the explorer's info row and fixes design.md 6.4 with its canon record. It applies after the three banks at main 993bfd213. The Fixed entries for the four issues are drafted, and go in after the banks land. ic removes the worktree after the banks land.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

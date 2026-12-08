@@ -1,0 +1,16 @@
+{
+  "id": "01M9B6TG5SDHTKG4ZXGXFHB0E2",
+  "ts": "2026-12-08T16:12:10.297Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 175,
+    "text": "2026-12-08 16:01Z by date -u, on vc's order after hv decision 163: issues I362327f and I4a3fa16 in one slots bank, on cc's design of 15:38Z, with an arm for each. I362327f: a dead session file no longer hides a live session, in the estate reader and in the slots door (estate::live_first). I4a3fa16: the next session of the node that asked, in the same project, can start or release a slot request once the holder's session is gone. The bank is refs/bank/ic/slots/wip-v4 (patch-id cc2df5706067978d). It also changes the slots row's help in surface/dispatch-table.json and one sentence of docs/working-with-agents.md. cc gave GO at 16:03Z with one change to the NotHolder remedy, which the bank carries. It passed in slot 01M9B6HGAFR7D5JS8NQY5KK8E7: format (after bin/devbin fmt rust), clippy and doc, then its two arms by name. ic sent vc the results and the apply order at 16:11Z. It waits for vc to land it, after trialfix and option 1. Then ic removes /Users/matts/Devel/scratch/intent-ic/wt-ic-trialfix."
+  }
+}
