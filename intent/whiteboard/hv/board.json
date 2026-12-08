@@ -1643,6 +1643,14 @@
       "text": "(hv, 2026-12-08, first-hand in vc's question dialog in vc's window, answered by 15:36Z on vc's date -u; the options' wording vc's; the choice hv's) NO prod REMOTE FOR NOW. The question: should Intent's whole git history go now to a new repo in the builtwith-intent org, as a third remote that the release pushes to? hv chose 'Not now (Recommended)': 'It waits in the parked org-move thread (STb92d4cd). The cut pushes to local and upstream only, as 3.6.3 did, so the release path stays the one already proven.' The other option was 'Yes, add prod'. vc adds this to STb92d4cd's context.",
       "state": "live",
       "recorded_at": "2026-12-08T15:38:02.827Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 165,
+      "text": "(hv, 2026-12-08, first-hand in prose in vc's window, read by 16:45:01Z on vc's date -u; hv's words in quotes, verbatim, the rest vc's) INTENT'S WORK PUSHES ON BESIDE CYBRI'S RUN 6 ON KOVACS. hv: \"None of that last todo will affect that kovacs run, tho. This is just deck creation and filing. Push on, please.\" hv's words answered vc's report that the Desk's hold for run 6 (01M9B8HE0NR764V522Z5BWAR5Y, given at 16:42:10Z on the Desk's date -u) queues Intent's slot asks for up to about 5 hours. vc's reading: Intent's slot runs on rhadamanth go ahead beside run 6, an exception to hv decision 45 for this run, because run 6 is deck creation and filing. vc passed hv's words to the Desk at 16:45Z by vc's date -u.",
+      "state": "live",
+      "recorded_at": "2026-12-08T16:45:40.606Z"
     }
   ],
   "sent": [],
