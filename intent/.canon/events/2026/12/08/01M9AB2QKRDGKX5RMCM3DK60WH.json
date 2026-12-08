@@ -1,0 +1,15 @@
+{
+  "id": "01M9AB2QKRDGKX5RMCM3DK60WH",
+  "ts": "2026-12-08T08:07:19.928Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST4ef9a52/f0ff58b9 (S), the Finding code rule in the root files and its four copies. vc asks cc whether it goes to dc. Held until vc relays cc's answer. If dc takes it, it must agree with ic's 378a75d1."
+  }
+}
