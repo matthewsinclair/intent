@@ -1,0 +1,14 @@
+{
+  "id": "01M9AYEWSVPDYRMA8QH7P17N3D",
+  "ts": "2026-12-08T13:46:01.405Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST4ef9a52eb2147594/AC-00.1"
+  },
+  "payload": {
+    "text": "For each source form that design.md section 3.1 brings into the index, a def question in a fleet project finds a name that a file of that form defines, or names the file under index.unindexed. A form whose files define no names, a HEEx template (design.md 5.6), meets this instead by a context question that finds a call in a file of that form, or names the file under index.unindexed."
+  }
+}

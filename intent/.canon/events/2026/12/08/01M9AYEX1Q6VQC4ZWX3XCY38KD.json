@@ -1,0 +1,15 @@
+{
+  "id": "01M9AYEX1Q6VQC4ZWX3XCY38KD",
+  "ts": "2026-12-08T13:46:01.655Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-08, in the Desk's window, read at 13:31:57Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; hv's words in quotes) THE DEV-PAIR SWITCH OF hv DECISION 158 GOES AHEAD. hv: \"go for the dev-pair switch\". The Desk asked hv to confirm before its step 1, because the switch is machine-wide and one-way. From the switch until `brew upgrade intent` after the cut, rhadamanth runs the Intent dev pair built at f8cfa924b35f, and no seat runs `intent use brew`."
+  }
+}
