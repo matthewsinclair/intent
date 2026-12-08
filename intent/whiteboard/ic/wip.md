@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- After the last part of ST4ef9a52 lands: step 2's explorer screenshots (gen_explorer_shots.sh), because WP dce065c6 changed the TUI's info row. vc books the slot with the other pre-cut runs.
+_(none)_
 
 ## Holds
 
