@@ -1,0 +1,16 @@
+{
+  "id": "01M9B4WY3M8CSYP4XFP7J810DP",
+  "ts": "2026-12-08T15:38:32.948Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 80,
+    "text": "ST4ef9a52 trial on the dev pair, built at f8cfa924b35f (hv decisions 158 to 161). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). In parallel since the bounce (15:08Z by the Desk's date -u): hv's tries (put to hv in vc's window after 15:20Z by vc's date -u); dc's D1 drives on slot MXY32 (four questions judged by C2's path rule, vc decision of 15:19Z); cc closes I5296638 and satisfies AC-00.2 and AC-00.1; vc's AC-00.3 and AC-00.5, with D1 on hv's trial session and the team's sessions; then hv's ruling on 9f8c7406. Trial fixes, banked, checked in shared slots and landed together before the cut: ic's trialfix bank (I592f3cc, I86c2768), opt1 bank (hv decision 163) and a slots bank (I362327f, I4a3fa16, on cc's design of 15:38Z), all three checked in one light slot; cc's I00da1a4 (M, started 15:38Z), then the name filter (hv decision 162) with Id8c1962 in one bank; dc after D1: the fix at tests/unit/devbin_fmt_md.bats:144. Then ic's CHANGELOG bank, releasing.md step 2, the dry run and the cut, to local and upstream only (hv decision 164). Main 10e734a7c is pushed; the next push meets the hook."
+  }
+}

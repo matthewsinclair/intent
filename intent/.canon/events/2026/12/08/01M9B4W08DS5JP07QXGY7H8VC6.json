@@ -1,0 +1,15 @@
+{
+  "id": "01M9B4W08DS5JP07QXGY7H8VC6",
+  "ts": "2026-12-08T15:38:02.381Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-08, first-hand in vc's question dialog in vc's window, answered by 15:36Z on vc's date -u; the options' wording vc's; the choice hv's) ic REMOVES THE EXPLORER'S DEAD LINE, AND AC-00.4's TUI PART IS THE NOT-READ NOTE. The question: AC-00.4 asks hv to try ST4ef9a52's search notes in intent explore as well as in the CLI, and the explorer's line that names up to 3 unread files can never show, because the explorer asks only text questions. hv chose 'Remove the dead line (Recommended)': 'ic removes it (XS), checked in one light slot with ic's two other small fixes. In the explorer you try only the 'not read yet' note, which shows while the daemon reads a project for the first time. The CHANGELOG drops the line.' The other options were 'Keep code, drop the try' and 'Make the line show' (M). ic's bank is refs/bank/ic/st4ef9a52/opt1/wip-v2."
+  }
+}

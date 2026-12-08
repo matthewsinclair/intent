@@ -1618,6 +1618,30 @@
       "text": "(hv, 2026-12-08, in the Desk's window, read at 13:31:57Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; hv's words in quotes) THE DEV-PAIR SWITCH OF hv DECISION 158 GOES AHEAD. hv: \"go for the dev-pair switch\". The Desk asked hv to confirm before its step 1, because the switch is machine-wide and one-way. From the switch until `brew upgrade intent` after the cut, rhadamanth runs the Intent dev pair built at f8cfa924b35f, and no seat runs `intent use brew`.",
       "state": "live",
       "recorded_at": "2026-12-08T13:46:01.655Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 162,
+      "text": "(hv, 2026-12-08, first-hand in vc's question dialog in vc's window, answered by 15:36Z on vc's date -u; the options' wording vc's, from cc's todo 117 report; the choice hv's) THE INDEX KEEPS READING zsh WITH THE BASH GRAMMAR, AND cc ADDS THE NAME FILTER IN THIS CUT. hv chose 'Bash grammar + name filter (Recommended)': 'cc adds a name filter (S, this cut): a question counts a file that failed to parse only if that file's text contains the name asked for. Most shell questions then answer complete, and the rest name only the failing files that contain the name. The 102 zsh definitions stay out of def answers. This also covers the Swift and HEEx files that fail to parse.' The other options were 'Add a zsh grammar + filter' (L) and 'Keep as is'. This answers hv decision 150's (b) again, and b1 stands. The question gave cc's measure: the bash grammar hides 102 of 366 zsh function definitions (46 in Herdrtool's lib/), and 11 of devbin's vendored bash files fail to parse in every project that vendors devbin.",
+      "state": "live",
+      "recorded_at": "2026-12-08T15:38:01.841Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 163,
+      "text": "(hv, 2026-12-08, first-hand in vc's question dialog in vc's window, answered by 15:36Z on vc's date -u; the options' wording vc's; the choice hv's) ic REMOVES THE EXPLORER'S DEAD LINE, AND AC-00.4's TUI PART IS THE NOT-READ NOTE. The question: AC-00.4 asks hv to try ST4ef9a52's search notes in intent explore as well as in the CLI, and the explorer's line that names up to 3 unread files can never show, because the explorer asks only text questions. hv chose 'Remove the dead line (Recommended)': 'ic removes it (XS), checked in one light slot with ic's two other small fixes. In the explorer you try only the 'not read yet' note, which shows while the daemon reads a project for the first time. The CHANGELOG drops the line.' The other options were 'Keep code, drop the try' and 'Make the line show' (M). ic's bank is refs/bank/ic/st4ef9a52/opt1/wip-v2.",
+      "state": "live",
+      "recorded_at": "2026-12-08T15:38:02.381Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 164,
+      "text": "(hv, 2026-12-08, first-hand in vc's question dialog in vc's window, answered by 15:36Z on vc's date -u; the options' wording vc's; the choice hv's) NO prod REMOTE FOR NOW. The question: should Intent's whole git history go now to a new repo in the builtwith-intent org, as a third remote that the release pushes to? hv chose 'Not now (Recommended)': 'It waits in the parked org-move thread (STb92d4cd). The cut pushes to local and upstream only, as 3.6.3 did, so the release path stays the one already proven.' The other option was 'Yes, add prod'. vc adds this to STb92d4cd's context.",
+      "state": "live",
+      "recorded_at": "2026-12-08T15:38:02.827Z"
     }
   ],
   "sent": [],

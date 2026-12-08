@@ -3634,10 +3634,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 80,
-      "text": "ST4ef9a52 trial on the dev pair, built at f8cfa924b35f (hv decisions 158 to 161). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). Since the bounce (15:08Z by the Desk's date -u), in parallel: hv's tries (~/Devel/scratch/intent-vc/hv-trial-plan-dc.md, put to hv in vc's window after 15:20Z by vc's date -u); dc's D1 drives on slot MXY32 (vc's go 15:14Z; the four incomplete questions judged by C2's path rule, vc decision of 15:19Z); cc closes I5296638 and satisfies AC-00.2 and AC-00.1 (vc's go 15:14Z); vc's AC-00.3 and AC-00.5, with D1 on hv's trial session and the team's sessions; then hv's ruling on 9f8c7406. Trial fixes, banked and landed together before the cut: I592f3cc and I86c2768 (ic, XS each, one bank, its check in one light slot with todo 115's option A if hv chooses it); I00da1a4 (cc, M, vc's go 15:29Z: index_refresh writes in pieces, one transaction each); I4a3fa16 (cc proposes the fix and its size). cc's todo 117 report comes first, for hv. Then releasing.md step 2, the dry run and the cut. Main 10e734a7c is pushed; the next push meets the hook.",
+      "text": "ST4ef9a52 trial on the dev pair, built at f8cfa924b35f (hv decisions 158 to 161). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). In parallel since the bounce (15:08Z by the Desk's date -u): hv's tries (put to hv in vc's window after 15:20Z by vc's date -u); dc's D1 drives on slot MXY32 (four questions judged by C2's path rule, vc decision of 15:19Z); cc closes I5296638 and satisfies AC-00.2 and AC-00.1; vc's AC-00.3 and AC-00.5, with D1 on hv's trial session and the team's sessions; then hv's ruling on 9f8c7406. Trial fixes, banked, checked in shared slots and landed together before the cut: ic's trialfix bank (I592f3cc, I86c2768), opt1 bank (hv decision 163) and a slots bank (I362327f, I4a3fa16, on cc's design of 15:38Z), all three checked in one light slot; cc's I00da1a4 (M, started 15:38Z), then the name filter (hv decision 162) with Id8c1962 in one bank; dc after D1: the fix at tests/unit/devbin_fmt_md.bats:144. Then ic's CHANGELOG bank, releasing.md step 2, the dry run and the cut, to local and upstream only (hv decision 164). Main 10e734a7c is pushed; the next push meets the hook.",
       "state": "live",
       "recorded_at": "2026-12-08T05:23:36.974Z",
-      "edited_at": "2026-12-08T15:28:58.394Z"
+      "edited_at": "2026-12-08T15:39:13.341Z"
     },
     {
       "node": "vc",
@@ -3653,7 +3653,8 @@
       "kind": "todo",
       "seq": 114,
       "text": "WAITS ON hv: a prod remote for Intent in the builtwith-intent org (hv's question of 2026-12-08, answered by vc in vc's window). hv rules whether Intent's whole history may go to the new org. Yes: hv makes an empty repo with Actions off, vc adds the remote, and dc adds prod to release.remotes before the cut. No: it goes to STb92d4cd. Releases and brew stay on matthewsinclair/intent until STb92d4cd.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T15:38:31.021Z",
       "recorded_at": "2026-12-08T11:34:58.780Z"
     },
     {
@@ -3661,7 +3662,8 @@
       "kind": "todo",
       "seq": 115,
       "text": "WAITS ON hv: AC-00.4's TUI part (put to hv 2026-12-08 in vc's window). The line that names files in intent explore has never run since 73bc232df; the not-read note can show while a daemon's first read runs. 1 (vc's rec): keep the not-read note in AC-00.4, and ic removes the file-naming line (XS). 2: cut the TUI part and keep the lines. 3: ic builds a def question in the explore pane (M). ic's hold 40 tracks it.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T15:38:31.445Z",
       "recorded_at": "2026-12-08T13:51:54.104Z"
     },
     {
@@ -3678,7 +3680,8 @@
       "kind": "todo",
       "seq": 117,
       "text": "WAITS ON hv (put in vc's window after 15:34Z by vc's date -u): cc's todo 117 report meets hv decision 150's trigger for (b). The bash grammar hides 102 of 366 function definitions in the failing zsh files (Herdrtool 46 of 136, all in lib/), and 11 of devbin's vendored bash files fail on valid forms in every project that vendors devbin. Each answer names the files, so nothing is falsely absent, but each shell question there answers complete: false. One question, two parts: (b) b1 bash grammar as now, b2 a zsh grammar (L), b3 zsh as text (XS); (n) cc, S: a question counts a failing file only when its text holds the asked name. cc recommends b1 with (n) in this cut.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T15:38:31.795Z",
       "recorded_at": "2026-12-08T13:55:37.136Z",
       "edited_at": "2026-12-08T15:34:25.538Z"
     },
@@ -8852,6 +8855,16 @@
       "id": "01M9B4KGBHJK6QBVB2VJGB9R96",
       "sender": "cc",
       "handled_at": "2026-12-08T15:34:20.358Z"
+    },
+    {
+      "id": "01M9B4QA8JG0Z2ST5YH2ZX0DXS",
+      "sender": "ic",
+      "handled_at": "2026-12-08T15:38:32.151Z"
+    },
+    {
+      "id": "01M9B4WG3RGXDD0J04WZJ1Z58W",
+      "sender": "cc",
+      "handled_at": "2026-12-08T15:39:12.999Z"
     }
   ]
 }

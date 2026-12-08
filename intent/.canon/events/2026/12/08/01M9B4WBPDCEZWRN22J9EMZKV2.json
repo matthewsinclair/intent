@@ -1,0 +1,15 @@
+{
+  "id": "01M9B4WBPDCEZWRN22J9EMZKV2",
+  "ts": "2026-12-08T15:38:14.107Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I362327f039b4f614"
+  },
+  "payload": {
+    "severity": "high",
+    "title": "The estate reader and the slots door read the first session file with an id, so a dead file can hide a live holder and let a take pass with no hv words"
+  }
+}
