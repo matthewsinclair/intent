@@ -1,0 +1,10 @@
+{
+  "id": "AT-378a75d1.2",
+  "kind": "non-test",
+  "prose": "In surface/dispatch-table.json, the help of the search flag lang is \"Keep only hits in this language, and judge `complete` for it alone; repeatable\", and the help of the flag path ends \"and judge `complete` for these paths alone\". Each says that the flag narrows what complete is judged for.",
+  "covers": [
+    "AC-378a75d1.2"
+  ],
+  "status": "n-a",
+  "note": "The help is in ic's bank of WPs 378a75d1, 1e95293d and dce065c6, which is not landed yet."
+}

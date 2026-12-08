@@ -1,0 +1,10 @@
+{
+  "id": "AT-dce065c6.1",
+  "kind": "test",
+  "file": "native/rust/crates/intentsvcs/src/search.rs:1913",
+  "covers": [
+    "AC-dce065c6.1"
+  ],
+  "status": "to-write",
+  "note": "The arm is in ic's bank of WPs 378a75d1, 1e95293d and dce065c6, which is not landed yet."
+}
