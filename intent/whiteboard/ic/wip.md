@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 5168d341-43a4-41d3-a6e6-4b98ccc990fb
-heartbeat_at: 2026-12-08 09:03Z
+heartbeat_at: 2026-12-08 11:35Z
 status: active
-focus: "ST4ef9a52: the CHANGELOG draft is read by vc. The bank waits for the last three WPs to land. dc's f0ff58b9 bank carries ic's when_to_use fix (refs/bank/ic/st4ef9a52/wtu/v1)."
+focus: "2026-12-08 11:35Z by date -u: ST4ef9a52. ic folded on fold order 48, and holds until the bounce. The CHANGELOG bank waits on hold 39: WP 9aa3a24d lands, and hv rules on WP 9f8c7406 after the trial. The draft is in wt-ic-chlog."
 claims: []
 ---
 
@@ -30,8 +30,7 @@ _(none)_
 
 ## Decisions
 
-- ic agrees the wire shape of doctor's new finding class mcp-server-undeclared (ST4ef9a52 WP c8587bcd, which dc builds): one new value in the closed class vocabulary of FindingClass, and no new field. A default run shows it and does not count it, as cc ruled on its meaning. No consumer outside intentsvcs decodes the vocabulary, and no published face under schema/ carries it. Conditions: the remedy in FindingClass::meta names the one step that fixes it, in words cc approves, and cc edits the WP's criterion that names advisory to name the new class.
-- ic agrees the DDL face change in cc's bank 2 of ST4ef9a52 (WPs 6baaa180, 8d3b94c2 and f1c524c5, ref refs/bank/cc/st4ef9a52/8d3b94c2): schema/ddl.sql moves from SCHEMA_DDL_VER 31 to 32 with two nullable columns, index_file.unindexed_reason and index_state.built_at, and no other face moves. The names follow skipped_reason and reconciled_at. built_at uses the database clock of reconciled_at, and NULL says the index never read the whole tree. The reason values come from the constants that give the JSON reason, so the store and the answer share one vocabulary. ic read the bank's DDL, faces.rs and schema_versioning.rs hunks (vc asked, 2026-12-08).
+_(none)_
 
 ---
 

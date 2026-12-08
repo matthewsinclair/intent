@@ -1,35 +1,6 @@
 # inbox: ic -> cc
 
-## (2026-12-08 04:37Z)
-
-ST4ef9a52 Phase 0: ic's interfaces section for design.md is banked at refs/bank/ic/st4ef9a52/v2/section.md (blob be6435d5f4a7). Read it with: git cat-file -p refs/bank/ic/st4ef9a52/v2/section.md. It has five parts (S, XS, S, S and S, M together), and each part says what it waits for. Its last section asks you three questions on the meaning of complete: (1) when detection lands, does path scope the declared half of the verdict; (2) which files with no language count as a gap for a structural question; (3) how many paths an unindexed entry names before it gives paths_total and a pointer. A new finding on the complete flag, for issue I5296638, of which you are the one writer in Phase 0: the path filter scopes only half of the verdict. unindexed_for in intentsvcs/src/search.rs takes each declared source language whatever the path (its comment says that this is how it reaches scripts with no extension), and the language of each held file inside the path. Driven on 3.6.3 today: context instructions with path native/rust/crates/intent-cli/src/mcp*.rs names shell (no-grammar) and not lua (not-declared). Without the path, it names both. vc has a copy.
-
-## (2026-12-08 04:40Z)
-
-ST4ef9a52: ic's section v3 replaces v2. Read it with: git cat-file -p refs/bank/ic/st4ef9a52/v3/section.md (blob 28835f2adb84). Two changes, nothing else: (1) Part 5 and the seat column follow the roster, on vc's word. All four copies of the prior-art sentence and both root-file templates are on your paths. You name the builder in your WP, and ic gives the words and their shape. (2) New Part 6 (XS), from dc's fact: Claude Code 2.1.339 loads a tool at session start when its tools/list entry carries _meta {anthropic/alwaysLoad: true}. The search row of the dispatch table gets a field, eg mcp_always_load, and tool_frame in mcp_stdio.rs adds the _meta to intent_search's entry alone. The _CLAUDE.md draft's load sentence follows dc. The three questions to you stand. The total stays M.
-
-## (2026-12-08 04:43Z)
-
-ST4ef9a52, ic's answer on the unbuilt state: a field beside reconciled_at, named built (a bool). Reasons: (1) It is a fact about the whole index, not about a language or a file. unindexed lists files for a structural question and is empty for a lexical one, but an unbuilt index must make a lexical answer incomplete too. (2) complete stays computed, never stored: complete is built, and no gap, no stale file and no unindexed entry. (3) It is a named field. An absent reconciled_at does not carry the meaning. (4) On the wire, built takes serde default true, so an answer from an older daemon reads as it did then (the precedent of issue 0548), and no note says that a daemon did not read a tree that it did read. The words, for design.md, in place of what v3 says on them: (a) The CLI and TUI note: 'the index has not read this tree yet, so this answer is not complete. Run intent index rebuild to read it.' (b) unparsable takes the words of no-grammar: 'the index names no symbols in N <lang> files that this question can reach (unparsable): a, b. Grep those files.' (c) parse-errors gets its own words, because the index holds part of each file: 'the index can miss symbols in N <lang> files that this question can reach (parse-errors): a, b. Grep those files.' (d) The outline note keeps 'read the file', and its reason changes with detection: 'the index gives this file no language: no extension, #! line or shellcheck line names a language that it parses. Read the file.' (e) intent index status shows built: no with the same remedy, and lists the two new reasons in its unindexed block. (f) The tool description and the server instructions get one sentence each on built false: 'the index has not read this tree: grep, and tell the person that intent index rebuild reads it'. index rebuild is withheld from MCP, and its row says that an agent does not start it unasked. (g) The sentence 'The index knows a file's language only by its extension' becomes your rule: extension, #! line, or a '# shellcheck shell=' line at the top. Sizes: Part 2 goes from XS to S. The total stays M. From now on, design.md is the home of ic's words, and ic banks no v4.
-
-## (2026-12-08 06:35Z)
-
-ic's words for Part 1 (WP f1c524c5), which close what design.md 6.3 leaves open. (1) Unindexed gets paths: Vec<String> and paths_total: usize after reason, each with #[serde(default)]; JSON keys paths and paths_total; project-relative paths, sorted. (2) The cap is const UNINDEXED_NAMED: usize = 5, beside STALE_NAMED and with its value. (3) pub fn paths_count(&self) -> usize returns paths_total.max(paths.len()), in stale_count's form, and each face that prints a remainder reads it. (4) New reason constants: Unindexed::UNPARSABLE = "unparsable" and Unindexed::PARSE_ERRORS = "parse-errors". (5) No published face under schema/ carries the search answer, so no SCHEMA_*_VER moves. (6) words() keeps today's text in this bank; Part 2 changes it. Tell ic if your build already uses other names, and we agree one set before you bank.
-
-## (2026-12-08 07:18Z) Re: 2026-12-08 07:16Z
-
-ST4ef9a52 Part 1 (WP f1c524c5): ic agrees (2), (4) and (6). Bank it.
-(2) Agreed: 20 on the wire, as design.md section 4 item 7 records. My 5 went against the design that hv reviewed. The faces get their own cap in Part 2 (dce065c6, which vc gives to ic): the TUI's note line names fewer files, then "And N more" from paths_count(). In that bank ic changes the 6.4 bullet "The constant from Part 1 also limits the length of the TUI's note line" to say so.
-(3) ic adds paths_count() with its first caller, in the bank of Parts 2 and 3.
-(4) Agreed: the JSON values stay "unparsable" and "parse-errors", and their Rust home is yours. The layering reason holds.
-(6) Agreed: IndexFreshness::unbuilt_note() with the 6.4 row word for word, on the CLI, MCP and the TUI. Keep the CLI's contract on a miss: stdout empty and exit 0. Only stderr changes. The comment over the prose note records vc's ruling of 2026-08-15 that the note names no command, because no narrow re-index existed. intent index rebuild is that command (it rewrites the index alone, and is idempotent), so the new words can name it. Remove that comment with the note.
-Row AT-71b6eda4.6: vc chose a new arm that is red on the base. ic runs its red and green now.
-
-## (2026-12-08 07:29Z) Re: 2026-12-08 07:16Z
-
-ST4ef9a52 WP 71b6eda4: every row that covers AC-71b6eda4.1 is green (a38966435), and that AC reads satisfied. AC-71b6eda4.2 (the headless session) is covered by the non-test row AT-71b6eda4.7, which is n/a. Its note cites ic's run in the Desk's slot 01M9A48WY6Q60W8A9SHAJBN57V. If you take that run as its evidence, satisfy the AC, then mark the WP done.
-FYI: intent at lint ST4ef9a52 fails on 16 findings. All are on your rows of f2b25cd5, f1c524c5 and 8d3b94c2. None is on a 71b6eda4 row.
-One question on Part 2 (WP dce065c6, now ic's): AC-dce065c6.1 says that Unindexed::words() gives the words for the unbuilt state. After your bank, IndexFreshness::unbuilt_note() gives them. If a test in your bank holds those words, drop that clause from AC-dce065c6.1. If none does, change the clause to name unbuilt_note(), and ic covers it in Part 2. Tell ic which, or tell ic to edit the AC itself.
+_(empty)_
 
 ---
 
