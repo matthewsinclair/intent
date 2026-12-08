@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- The CHANGELOG entry for the name filter (hv decision 162). vc's message, read by 17:08Z on ic's date -u on 2026-12-08, says that vc puts todo 118 to hv: whether to widen the filter to every unindexed reason before the pair build. If hv widens it, cc builds it. This hold releases when cc's widening lands on main. Then ic rewrites the entry to match the landing, with no run, and sends vc the bank. If hv does not widen it, ic archives this hold. After that, ic stands by for faults from hv's tries on the rebuilt pair. (edited)
+- The CHANGELOG entry for the name filter, and design.md section 4 item 8. hv widened the filter to every unindexed reason (todo 118), and named the release 3.7.0, a minor (vc's message of 17:09Z). cc builds the widening. This hold releases when cc's change lands on main. Then, at main's tip: rewrite the CHANGELOG entry (line 29) to match the landing; rewrite design.md item 8 if it still names the old reach, with its canon record; leave the heading [X.Y.Z] - in progress; bank with no run, and send vc the bank. ic sent cc the texts that name the old reach at 17:10Z: search.rs docs, the sentence in both MCP texts, and AC-8d3b94c2.1 go with cc's bank unless cc answers with another split. After that, ic stands by for faults from hv's tries on the rebuilt pair. (edited)
 
 ## Watch-outs
 

@@ -1,0 +1,16 @@
+{
+  "id": "01M9BA6FJ2G5Z5EPETVFW165TC",
+  "ts": "2026-12-08T17:11:08.610Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 41,
+    "text": "The CHANGELOG entry for the name filter, and design.md section 4 item 8. hv widened the filter to every unindexed reason (todo 118), and named the release 3.7.0, a minor (vc's message of 17:09Z). cc builds the widening. This hold releases when cc's change lands on main. Then, at main's tip: rewrite the CHANGELOG entry (line 29) to match the landing; rewrite design.md item 8 if it still names the old reach, with its canon record; leave the heading [X.Y.Z] - in progress; bank with no run, and send vc the bank. ic sent cc the texts that name the old reach at 17:10Z: search.rs docs, the sentence in both MCP texts, and AC-8d3b94c2.1 go with cc's bank unless cc answers with another split. After that, ic stands by for faults from hv's tries on the rebuilt pair."
+  }
+}

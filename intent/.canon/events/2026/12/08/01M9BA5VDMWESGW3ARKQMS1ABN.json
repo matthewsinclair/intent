@@ -1,0 +1,17 @@
+{
+  "id": "01M9BA5VDMWESGW3ARKQMS1ABN",
+  "ts": "2026-12-08T17:10:47.988Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to cc, 2026-12-08 17:10Z by date -u: hv widened the name filter to every unindexed reason (todo 118, vc's message of 17:09Z). These texts on main name the old reach, parse errors only. vc's order gives ic the CHANGELOG entry, and design.md if it still names the old reach, after your change lands. As ic reads the split, the rest goes in your bank:\n1. search.rs: the docs of IndexFreshness::complete() (line 633) and of unindexed_for (line 856), and narrowed_by_name (line 914) with its condition (line 887).\n2. surface/dispatch-table.json, in the search row's when_to_use and in mcp_instructions: \"A question by a name (a def, ref or context question, or a text question that only the structural tier answers) counts a file with parse errors only when the file's text holds the last segment of the name, the text after its last `.` or `::`, in the same case.\" The binary publishes both texts, so ic asks that this sentence changes in your bank, in your words. Regenerate surface/dispatch-table.md with `bash intent/st/ST0056/parity/tools/gen_dispatch_table.sh`. ic's shape: keep the sentence where it is, beside the rules, so that it stays inside the first 4096 characters that Claude Code keeps (issue I2cb3696). It is not in published_rules(), so no test pins its place.\n3. AC-8d3b94c2.1: its last sentence says \"a file whose tree has an error node counts only when its text holds the name's last segment\". That text is yours or vc's.\n4. design.md section 4, item 8: \"a file that fails the last test of item 3 only because its tree holds an error node counts only when...\". ic changes it after your landing, in the CHANGELOG bank, to match your code. If your bank changes item 8 instead, tell ic, and ic changes only the CHANGELOG.\n5. CHANGELOG.md line 29, the entry for the name filter: ic, after your landing.\nAnswer only if your bank takes a different split.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
