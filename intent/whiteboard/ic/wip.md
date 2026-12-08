@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- The CHANGELOG bank (releasing.md step 2) lands once, after the rest of the trial fixes, so that it names every one (vc's order of 16:17Z). cc's I00da1a4 and dc's Id8c1962 have landed. It waits for ic's name filter (refs/bank/ic/st4ef9a52/namefilter/v1) to land, and for hv's ruling on WP 9f8c7406 (the PreToolUse line) of ST4ef9a52 after D1 (hv decision 160). If dc builds 9f8c7406, the hold waits for it to land, and the draft gains its entry. The bank is refs/bank/ic/st4ef9a52/chlog/wip-v4 (patch-id fec64c11ba234245), in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog. Before it lands: add the entries of I00da1a4, Id8c1962 and the name filter, move it to main's tip, and rebuild design.md's canon record, because the name filter's bank changes design.md too. No run. (edited)
+- The CHANGELOG bank (releasing.md step 2) lands once, after the rest of the trial fixes, so that it names every one (vc's order of 16:17Z). It waits for ic's name filter (refs/bank/ic/st4ef9a52/namefilter/v1) to land, and for hv's ruling on WP 9f8c7406 (the PreToolUse line) of ST4ef9a52 after D1 (hv decision 160). If dc builds 9f8c7406, the hold waits for it to land, and the draft gains its entry. The bank is refs/bank/ic/st4ef9a52/chlog/wip-v5 (patch-id 3decd604f844fe76), at main d5818c0aa, in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog. It carries the entries of the six trial fixes (I592f3cc, I86c2768, I362327f, I4a3fa16, I00da1a4, Id8c1962) and of the name filter. It conflicts with the name filter's bank only on design.md's canon record. After the name filter lands: move the draft to main's tip, rebuild the record, and check the bank at main again. No run. (edited)
 
 ## Watch-outs
 
