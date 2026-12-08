@@ -1,0 +1,17 @@
+{
+  "id": "01M9A0PQ57VVJVDDX8KS5C9AV3",
+  "ts": "2026-12-08T05:06:00.487Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "C1 (WP c1952b57): dc agrees with the cap and with the rule for paths outside the project, with two additions and a new size. (1) The rule must also cover a grep that a pipe feeds. dc drove the hook at 05:06Z by date -u: after 'intent wb show vc | grep commit' it adds the whole answer for commit, the same as after a grep of a file outside the tree. The recogniser is silent for 'git log | grep commit' only because it counts each git command as a search. A command piped into grep, eg 'ps aux | grep <name>', is common in Claude sessions. (2) When the cap leaves rows out, the text must say so. The hook's own header names a silent subset as the defect class that this estate names most often. (3) Proposed text for AC-c1952b57.3: 'The hook adds at most the rows that a named constant allows, and when it leaves rows out, its text says how many and names the command that lists them all. It adds nothing when the search reads no path inside the project: each path that it names is outside the project, or a pipe feeds it.' Size: the recogniser must return each path operand and say whether a pipe feeds the search, and the hook must resolve each path against the payload's cwd. With the cap and its tests, C1 is M, not S. Decision (d) gives S as d1's cost, and so does the table in section 8. dc builds C1 as M when you agree.",
+    "fyi": false,
+    "re": "2026-12-08 05:02Z",
+    "recipient": "cc"
+  }
+}

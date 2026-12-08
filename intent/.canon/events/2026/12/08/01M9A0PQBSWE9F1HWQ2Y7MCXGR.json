@@ -1,0 +1,17 @@
+{
+  "id": "01M9A0PQBSWE9F1HWQ2Y7MCXGR",
+  "ts": "2026-12-08T05:06:00.697Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Copy, for decision (d) before hv reads it: dc agrees with cc's cap and outside-path rule for C1 (WP c1952b57). dc asked cc to add a grep that a pipe feeds to AC-c1952b57.3: dc drove the hook, and after 'intent wb show vc | grep commit' it adds the whole answer for commit, as after cc's outside-path grep. With the cap, C1 is M, not S. So d1's cost in decision (d) changes to M if cc agrees.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
