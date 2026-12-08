@@ -73,6 +73,8 @@ mod a_name_in_another_case_answers_as_its_row_where_the_disk_folds;
 mod a_package_both_sides_added_is_refused_not_taken;
 #[path = "a_re_cite_keeps_what_it_was_not_given.rs"]
 mod a_re_cite_keeps_what_it_was_not_given;
+#[path = "a_refresh_writes_each_piece_whole.rs"]
+mod a_refresh_writes_each_piece_whole;
 #[path = "a_resolved_reference_joins_a_written_one.rs"]
 mod a_resolved_reference_joins_a_written_one;
 #[path = "a_retire_reaches_the_consumer.rs"]

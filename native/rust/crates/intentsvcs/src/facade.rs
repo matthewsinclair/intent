@@ -16495,6 +16495,15 @@ impl Facade {
   /// CALL.** What the store carries, the stored rows and the walk cost the same
   /// whatever the call names, so a batch handed over a path at a time paid them
   /// once per path.
+  ///
+  /// **AND THE CHANGE IS READ AND WRITTEN IN PIECES** (issue I00da1a4). Each
+  /// piece of at most [`Store::INDEX_PIECE_FILES`] files is read, then written
+  /// in one transaction ([`Store::write_index_piece`]), so another process
+  /// waits for one piece at most, and never for the whole change. A piece that
+  /// fails leaves the pieces before it written and itself unwritten, so the
+  /// next reconcile reads it again. Each piece repairs `src_sections` in its
+  /// own write, and the first repair is the one returned, as
+  /// [`Facade::index_resolve`] returns the first of its refreshes.
   // Issue 0354.
   pub fn index_refresh(
     &mut self,
@@ -16514,34 +16523,24 @@ impl Facade {
       return Ok(crate::index::Refreshed::default());
     }
 
-    let content = crate::index::reconcile::read_content(
-      self.project.root(),
-      &change.upserts,
-      &self.project.config().languages,
-    );
-    let mut upserts = change.upserts;
-    crate::index::reconcile::mark_read(&mut upserts, &content);
-    // **EVERY PATH THIS PASS TOUCHED, INCLUDING THE ONES THAT HAVE GONE.** A
-    // removed file contributes no sections, so a call that took its scope from
-    // the sections it was handed could never empty anything.
-    let touched: Vec<String> = upserts
-      .iter()
-      .map(|r| r.path.clone())
-      .chain(change.removed.iter().cloned())
-      .collect();
-
-    self
-      .store
-      .apply_index_changes(&upserts, &change.removed)
-      .map_err(FacadeError::Store)?;
-    let repaired = self
-      .store
-      .replace_sections_for(&touched, &content.prose, &content.source)
-      .map_err(FacadeError::Store)?;
-    self
-      .store
-      .replace_symbols_for(&touched, &content.symbols)
-      .map_err(FacadeError::Store)?;
+    let removed = change.removed.clone();
+    let mut updated = Vec::new();
+    let mut repaired = None;
+    for piece in change.into_pieces(Store::INDEX_PIECE_FILES) {
+      let content = crate::index::reconcile::read_content(
+        self.project.root(),
+        &piece.upserts,
+        &self.project.config().languages,
+      );
+      let mut upserts = piece.upserts;
+      crate::index::reconcile::mark_read(&mut upserts, &content);
+      let piece_repaired = self
+        .store
+        .write_index_piece(&upserts, &piece.removed, &content)
+        .map_err(FacadeError::Store)?;
+      repaired = repaired.or(piece_repaired);
+      updated.extend(upserts.into_iter().map(|r| r.path));
+    }
 
     // ST4ef9a52 (WP 6baaa180): only the whole scope records the build. A
     // refresh of the paths one batch named read only those.
@@ -16551,8 +16550,8 @@ impl Facade {
     }
     .map_err(FacadeError::Store)?;
     Ok(crate::index::Refreshed {
-      updated: upserts.into_iter().map(|r| r.path).collect(),
-      removed: change.removed,
+      updated,
+      removed,
       repaired,
     })
   }

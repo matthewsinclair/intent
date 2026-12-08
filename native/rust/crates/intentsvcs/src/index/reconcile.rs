@@ -191,6 +191,42 @@ pub struct Change {
   pub removed: Vec<String>,
 }
 
+impl Change {
+  /// How many paths this change names: its upserts and its removals.
+  pub fn paths(&self) -> usize {
+    self.upserts.len() + self.removed.len()
+  }
+
+  /// This change cut into pieces of at most `cap` paths each, in its own
+  /// order: its upserts, then its removals (issue I00da1a4).
+  ///
+  /// **A PIECE IS WHAT ONE WRITE OF THE INDEX CARRIES.** A refresh writes each
+  /// piece in its own transaction, so the cap bounds how long the refresh holds
+  /// the store's writer lock at one time. An empty change has no pieces.
+  pub fn into_pieces(self, cap: std::num::NonZeroUsize) -> Vec<Change> {
+    let mut pieces: Vec<Change> = Vec::new();
+    for row in self.upserts {
+      match pieces.last_mut() {
+        Some(piece) if piece.paths() < cap.get() => piece.upserts.push(row),
+        _ => pieces.push(Change {
+          upserts: vec![row],
+          removed: Vec::new(),
+        }),
+      }
+    }
+    for path in self.removed {
+      match pieces.last_mut() {
+        Some(piece) if piece.paths() < cap.get() => piece.removed.push(path),
+        _ => pieces.push(Change {
+          upserts: Vec::new(),
+          removed: vec![path],
+        }),
+      }
+    }
+    pieces
+  }
+}
+
 /// Does any path of this batch name this path?
 ///
 /// **`None` IS THE WHOLE SCOPE AND THE ROOT IS DEPTH ONE, WHICH ARE DIFFERENT
@@ -866,6 +902,62 @@ mod tests {
       vec!["README.md"],
       "a root event reconciles the root's own files; the edit under `src/` is \
        real and belongs to the event that names that directory"
+    );
+  }
+
+  /// The paths a change names, in its order: its upserts, then its removals.
+  fn named(change: &Change) -> Vec<String> {
+    change
+      .upserts
+      .iter()
+      .map(|r| r.path.clone())
+      .chain(change.removed.iter().cloned())
+      .collect()
+  }
+
+  /// Issue I00da1a4: **A CHANGE IS CUT INTO PIECES OF AT MOST THE CAP, AND THE
+  /// PIECES TOGETHER ARE THE CHANGE, IN ITS ORDER.** A refresh writes each piece
+  /// in its own transaction, so a piece over the cap is a lock held past the
+  /// bound, and a path lost or reordered between pieces is an index that
+  /// disagrees with the tree.
+  #[test]
+  fn a_change_is_cut_into_pieces_of_at_most_the_cap_in_its_own_order() {
+    let dir = repo();
+    for name in ["a.rs", "b.rs", "c.rs", "d.rs", "e.rs"] {
+      write(&dir, &format!("src/{name}"), b"fn a() {}\n");
+    }
+    let change = Change {
+      upserts: rows_of(&dir),
+      removed: vec!["src/gone.rs".to_string(), "src/went.rs".to_string()],
+    };
+    let whole = named(&change);
+    let cap = std::num::NonZeroUsize::new(2).expect("a cap");
+
+    let pieces = change.into_pieces(cap);
+
+    assert!(
+      pieces
+        .iter()
+        .all(|piece| (1..=cap.get()).contains(&piece.paths())),
+      "every piece names at least one path and at most the cap: {pieces:?}"
+    );
+    assert_eq!(
+      pieces.iter().flat_map(named).collect::<Vec<_>>(),
+      whole,
+      "the pieces together are the change, in its order"
+    );
+    assert_eq!(
+      pieces.len(),
+      whole.len().div_ceil(cap.get()),
+      "only the last piece is short"
+    );
+  }
+
+  #[test]
+  fn an_empty_change_has_no_pieces() {
+    assert_eq!(
+      Change::default().into_pieces(std::num::NonZeroUsize::MIN),
+      Vec::<Change>::new()
     );
   }
 }

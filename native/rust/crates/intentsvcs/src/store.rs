@@ -3095,6 +3095,39 @@ fn insert_src_section(
   Ok(())
 }
 
+/// THE ONE PLACE A SYMBOL BECOMES A ROW, for the rebuild and for each piece of
+/// a refresh. The statement is prepared once for all of `symbols`, because a
+/// piece can carry thousands of them.
+fn insert_symbols(
+  conn: &rusqlite::Connection,
+  symbols: &[crate::index::symbols::Symbol],
+) -> Result<(), StoreError> {
+  let mut insert = conn.prepare_cached(
+    "INSERT INTO symbols (path, lang, name, kind, start_line, end_line, subkind, container,
+       container_kind, trait_name, arity, arity_min, qualifier, level)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14)",
+  )?;
+  for s in symbols {
+    insert.execute(params![
+      s.path,
+      s.lang,
+      s.name,
+      s.kind.as_str(),
+      s.span.start_line as i64,
+      s.span.end_line as i64,
+      s.subkind,
+      s.container,
+      s.container_kind,
+      s.trait_name,
+      s.arity,
+      s.arity_min,
+      s.qualifier,
+      s.level,
+    ])?;
+  }
+  Ok(())
+}
+
 /// The writer lock, held across work that has to land with no other
 /// connection's commit in between (issue `0441`). Taken by
 /// [`Store::hold_unless_moved`].
@@ -4367,6 +4400,26 @@ impl Store {
   /// behaviour silently. The first is what issue `0152` asked for; the second
   /// is the one a test could never have given us anyway.
   const BUSY_TIMEOUT_MS: i32 = 5000;
+
+  /// The most files that one write of the search index carries (issue
+  /// I00da1a4).
+  ///
+  /// **A WRITE THAT HOLDS THE LOCK PAST ANOTHER WRITER'S WAIT REFUSES THAT
+  /// WRITER.** Each other process that writes this store waits
+  /// `BUSY_TIMEOUT_MS` for the writer lock, and is then refused. A
+  /// refresh wrote all the files it changed in three transactions, each over
+  /// every file. When `EXTRACTOR_VERSION` 7 made each of Laksa's code files
+  /// stale, its first search held the lock for longer than the wait, and the
+  /// board writes made meanwhile were refused. So a refresh writes its change
+  /// in pieces of at most this many files, each piece in one transaction
+  /// ([`Self::write_index_piece`]), and another writer waits for one piece at
+  /// most.
+  // The literal is not zero, so the `None` arm never runs. It stands in for
+  // `expect`, which the library's panic-path lints refuse.
+  pub const INDEX_PIECE_FILES: std::num::NonZeroUsize = match std::num::NonZeroUsize::new(256) {
+    Some(files) => files,
+    None => std::num::NonZeroUsize::MIN,
+  };
 
   /// The most write-ahead log a store keeps on disk once its log has been
   /// checkpointed and restarted.
@@ -7419,20 +7472,50 @@ impl Store {
     Ok(())
   }
 
-  /// Apply one subtree's worth of index changes: upsert what moved, delete
-  /// what has gone, and leave every other row alone.
+  /// Write one piece of a refresh: the index rows of the files it moved and of
+  /// the files that have gone, and the sections and symbols of every path it
+  /// names, all in ONE transaction (issue I00da1a4).
+  ///
+  /// **ONE TRANSACTION, BECAUSE THE INDEX ROW SAYS WHAT THE ROWS BESIDE IT WERE
+  /// READ FROM.** The index rows, the sections and the symbols were three
+  /// transactions. When a later one failed, the files stayed marked as read at
+  /// their hash and extractor version with no symbols behind them, so the next
+  /// reconcile found nothing to read again and the symbols stayed lost. Now a
+  /// piece lands whole or not at all, and a piece that did not land is read
+  /// again.
   ///
   /// **NOT [`Store::replace_index_files`], AND THE DIFFERENCE IS THE WHOLE
   /// POINT OF AN INCREMENTAL PASS.** That one is told the entire scope and
   /// deletes what it was not told about; this one is told about a subtree, so
   /// deleting the rest would unindex the project every time one file changed.
   /// The removals are named by the caller rather than inferred here, because
-  /// only the caller knows which subtree it asked about.
-  pub fn apply_index_changes(
+  /// only the caller knows which subtree it asked about. An upserted row is
+  /// never deleted first, so its `created_at` keeps its meaning.
+  ///
+  /// **THE PATHS ARE NAMED APART FROM THE CONTENT, and that is what makes a
+  /// removal expressible.** A file that has gone, or one the parser found
+  /// nothing in, contributes no rows, so a write that took its scope from the
+  /// content it was given could never empty anything.
+  ///
+  /// **NO FTS5 `rebuild` HERE, WHERE THE WHOLESALE WRITERS KEEP ONE.** A
+  /// rebuild re-derives the index from the whole content table, which after a
+  /// scoped delete is the whole corpus, so every refresh re-read every section
+  /// in the project. Both tables carry FTS5 `secure-delete` (schema 26), so the
+  /// scoped delete writes none of the tombstones the rebuild cleared.
+  ///
+  /// **AND EACH PIECE CHECKS `src_sections` AFTER A DELETE, AND REBUILDS IT IN
+  /// THE SAME WRITE WHEN FTS5 OBJECTS** (hv, 3.2.2) -- see `repair_if_damaged`
+  /// for why a secure delete can leave the index damaged. In its own write, a
+  /// reader never sees the damage. The repair is returned, never swallowed, so
+  /// every door that refreshes can say it ran.
+  // Issue 0355: as built 2026-09-14, a one-file refresh spent 717 ms rebuilding
+  // both tables.
+  pub fn write_index_piece(
     &mut self,
     upserts: &[crate::index::Row],
     removed: &[String],
-  ) -> Result<(), StoreError> {
+    content: &crate::index::reconcile::Content,
+  ) -> Result<Option<crate::index::IndexRepair>, StoreError> {
     let tx = Self::write_tx(&mut self.conn)?;
     stage_gone(&tx, removed)?;
     tx.execute(
@@ -7442,38 +7525,12 @@ impl Store {
     for r in upserts {
       upsert_index_row(&tx, r)?;
     }
-    tx.commit()?;
-    Ok(())
-  }
-
-  /// Replace the indexed content of NAMED PATHS, in one transaction.
-  ///
-  /// **THE PATHS ARE PASSED SEPARATELY FROM THE SECTIONS, and that is what
-  /// makes a removal expressible.** A file that has gone contributes no
-  /// sections, so a call that derived its own scope from the sections it was
-  /// given could never delete anything; the caller names every path it is
-  /// reconciling, and whatever it did not supply rows for is emptied.
-  ///
-  /// **NO FTS5 `rebuild` HERE, WHERE THE WHOLESALE WRITERS KEEP ONE.** A
-  /// rebuild re-derives the index from the whole content table, which after a
-  /// scoped delete is the whole corpus, so every refresh re-read every section
-  /// in the project. Both tables carry FTS5 `secure-delete` (schema 26), so the
-  /// scoped delete writes none of the tombstones the rebuild cleared.
-  ///
-  /// **AND IT CHECKS `src_sections` AFTER A DELETE, REBUILDING IT WHEN FTS5
-  /// OBJECTS** -- see `repair_if_damaged` for why a secure delete can leave
-  /// the index damaged. The repair is returned, never swallowed, so every door
-  /// that refreshes can say it ran.
-  // Issue 0355: as built 2026-09-14, a one-file refresh spent 717 ms here
-  // rebuilding both tables.
-  pub fn replace_sections_for(
-    &mut self,
-    paths: &[String],
-    prose: &[DocSection],
-    source: &[crate::index::source::Section],
-  ) -> Result<Option<crate::index::IndexRepair>, StoreError> {
-    let tx = Self::write_tx(&mut self.conn)?;
-    stage_gone(&tx, paths)?;
+    let named: Vec<String> = upserts
+      .iter()
+      .map(|r| r.path.clone())
+      .chain(removed.iter().cloned())
+      .collect();
+    stage_gone(&tx, &named)?;
     tx.execute(
       "DELETE FROM doc_sections WHERE owner_type = ?1 AND file IN (SELECT path FROM temp.gone)",
       params![crate::prose::FILE_OWNER],
@@ -7482,12 +7539,17 @@ impl Store {
       "DELETE FROM src_sections WHERE path IN (SELECT path FROM temp.gone)",
       [],
     )?;
-    for s in prose {
+    tx.execute(
+      "DELETE FROM symbols WHERE path IN (SELECT path FROM temp.gone)",
+      [],
+    )?;
+    for s in &content.prose {
       insert_doc_section(&tx, s)?;
     }
-    for s in source {
+    for s in &content.source {
       insert_src_section(&tx, s)?;
     }
+    insert_symbols(&tx, &content.symbols)?;
     let repaired = match deleted {
       0 => None,
       _ => repair_if_damaged(&tx, "src_sections")?,
@@ -7755,7 +7817,7 @@ impl Store {
   /// ONE SCAN OF THE TABLE.** A `rebuild` reads every row the delete left, which
   /// is every section the act did not change. `secure-delete` is on (schema
   /// 26), so the delete writes none of the tombstones a `rebuild` clears, as in
-  /// [`Store::replace_sections_for`].
+  /// [`Store::write_index_piece`].
   ///
   /// **AND NO CHECK OF THE TABLE, FOR THE SAME REASON.** A secure delete can
   /// leave the index damaged (see `repair_if_damaged`), and a write of this
@@ -7945,7 +8007,7 @@ impl Store {
   /// Replace the symbols of NAMED PATHS, in one transaction.
   ///
   /// The paths are passed separately from the symbols for
-  /// [`Store::replace_sections_for`]'s reason: a file the parser found nothing
+  /// [`Store::write_index_piece`]'s reason: a file the parser found nothing
   /// in, or one that has gone, contributes no rows, so a call deriving its
   /// scope from its input could never empty anything.
   pub fn replace_symbols_for(
@@ -7959,29 +8021,7 @@ impl Store {
       "DELETE FROM symbols WHERE path IN (SELECT path FROM temp.gone)",
       [],
     )?;
-    for s in symbols {
-      tx.execute(
-        "INSERT INTO symbols (path, lang, name, kind, start_line, end_line, subkind, container,
-           container_kind, trait_name, arity, arity_min, qualifier, level)
-           VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14)",
-        params![
-          s.path,
-          s.lang,
-          s.name,
-          s.kind.as_str(),
-          s.span.start_line as i64,
-          s.span.end_line as i64,
-          s.subkind,
-          s.container,
-          s.container_kind,
-          s.trait_name,
-          s.arity,
-          s.arity_min,
-          s.qualifier,
-          s.level,
-        ],
-      )?;
-    }
+    insert_symbols(&tx, symbols)?;
     tx.commit()?;
     Ok(())
   }
