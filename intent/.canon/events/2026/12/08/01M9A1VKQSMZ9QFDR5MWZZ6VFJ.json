@@ -1,0 +1,17 @@
+{
+  "id": "01M9A1VKQSMZ9QFDR5MWZZ6VFJ",
+  "ts": "2026-12-08T05:26:09.401Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "ST4ef9a52: the fold is committed at dd58c0742. hv kept d1 at M, and WP c1952b57 is M with your AC-c1952b57.3 text. Your parts name you as builder (3d66f911, 204f35b6, c1952b57, 9f8c7406, 0d379129), and vc's go for code covers them.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

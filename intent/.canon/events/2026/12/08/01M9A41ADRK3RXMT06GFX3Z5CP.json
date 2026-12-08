@@ -1,0 +1,14 @@
+{
+  "id": "01M9A41ADRK3RXMT06GFX3Z5CP",
+  "ts": "2026-12-08T06:04:13.626Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST4ef9a52eb2147594/AC-204f35b6.1"
+  },
+  "payload": {
+    "evidence": "Landed at ee030936f: both Next: lines of session-context.sh name the Intent index tool. dc's proof: session_context_script.bats green, one bin/devbin test shell run (dc to vc, 05:37Z). vc's watch-out 37 check is on ee030936f's record: text in two printf lines, with no intent verb or flag and no new probe."
+  }
+}

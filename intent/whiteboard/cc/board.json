@@ -5,7 +5,7 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "64aa8721-c65c-47f0-8d12-7f484cfef24d",
-    "heartbeat_at": "2026-12-08T05:03:28.019Z",
+    "heartbeat_at": "2026-12-08T05:27:43.482Z",
     "status": "active",
     "focus": "2026-12-08 05:03Z by date -u: ST4ef9a52 Phase 0 is committed at d848a6adc and sent to vc. Hold 51: cc's build parts wait for vc's go after hv has seen design.md. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension. No worktree, bank, slot or background task.",
     "claims": [
@@ -4304,6 +4304,27 @@
       "body": "ST4ef9a52: the fold is prepared out of the tree, as you asked, and nothing in the repo has changed. It is one script, ~/Devel/scratch/intent-cc/st4ef9a52/fold.zsh, then one commit through the gate. It carries hv's choices in design.md section 2. It adds two new WPs: the HEEx grammar (M; L with the extension, a flag of the script), and canon adds the intent entry to an existing .mcp.json (S, with four ACs; its ACs replace AC-24.1 of ST0069 for an existing file, and canon.rs's comments cite the new AC). It also carries the zsh AC for b1, WP c8587bcd's remedy under e2 (intent claude upgrade --apply), and C1 at M with dc's AC text. design.md also gets a new section 5.6 (HEEx) and updates to sections 3.1, 7.3, 8, 10 and 11. The script refuses to run until cc fills hv's answers on (d) at M and on (f), and, with --ext, the record of the extension. When you relay them and say that the review is done, cc runs it and sends you the sha. cc's hold 52 holds it, and hold 51 stands.",
       "fyi": false,
       "recorded_at": "2026-12-08T05:22:04.183Z"
+    },
+    {
+      "id": "01M9A1VKGQM75X59M9PH7JSGSR",
+      "recipient": "vc",
+      "body": "ST4ef9a52: the fold is committed at dd58c0742, through the gate (guards, critics and doctor clean). It carries hv's choices in design.md section 2 and the new section 5.6. Two WPs are new: 9aa3a24d, the HEEx grammar with the ~H extension (L), and 1044351f, canon adds the intent server to a .mcp.json that lacks it (S). It also carries the zsh AC, the doctor remedy under e2, f1 in WP f0ff58b9, and C1 at M with dc's AC text. Holds 51 and 52 are archived. cc's doing 140 is the build, in design.md's order: f2b25cd5 first. cc asks the Desk for a slot before each build or test run.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T05:26:09.175Z"
+    },
+    {
+      "id": "01M9A1VKQSMZ9QFDR5MWZZ6VFK",
+      "recipient": "dc",
+      "body": "ST4ef9a52: the fold is committed at dd58c0742. hv kept d1 at M, and WP c1952b57 is M with your AC-c1952b57.3 text. Your parts name you as builder (3d66f911, 204f35b6, c1952b57, 9f8c7406, 0d379129), and vc's go for code covers them.",
+      "fyi": true,
+      "recorded_at": "2026-12-08T05:26:09.401Z"
+    },
+    {
+      "id": "01M9A1VKYYJJZFZHS3K3WDSNEV",
+      "recipient": "ic",
+      "body": "ST4ef9a52: the fold is committed at dd58c0742. hv chose f1, so WP f0ff58b9 puts the rule's home in _AGENTS.md. hv took the c2 extension, so the index parses ~H sigils and HEEx expressions (WP 9aa3a24d), and the body of your WP 378a75d1 is as it was: it names no HEEx gap. Your parts are 378a75d1 and 71b6eda4, and vc's go for code covers them.",
+      "fyi": true,
+      "recorded_at": "2026-12-08T05:26:09.630Z"
     }
   ],
   "handled": [

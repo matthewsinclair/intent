@@ -2,7 +2,7 @@
 wp_id: WP-f2b2
 title: Detection: the index finds a script's language from its first line
 scope: S
-status: Not Started
+status: WIP
 ---
 
 # WP-f2b2: Detection: the index finds a script's language from its first line

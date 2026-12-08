@@ -3,6 +3,7 @@
   "text": "A headless session in an Intent project shows the hook's text after a git grep for a Rust name, and the hook runs once where the project also wired it in .claude/settings.local.json.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "Landed at 73ba93a9b. dc's headless drive (dc to vc, 05:56Z): one claude -p session in a scratch project that the template wires, with the same hook also in settings.local.json, ran git grep -n kestrel. A shim logged one hook run, the transcript has one hook_additional_context entry, and the model quoted the hook's rows."
   }
 }

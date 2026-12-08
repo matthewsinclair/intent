@@ -1,0 +1,17 @@
+{
+  "id": "01M9A1VKYYJJZFZHS3K3WDSNET",
+  "ts": "2026-12-08T05:26:09.630Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "ST4ef9a52: the fold is committed at dd58c0742. hv chose f1, so WP f0ff58b9 puts the rule's home in _AGENTS.md. hv took the c2 extension, so the index parses ~H sigils and HEEx expressions (WP 9aa3a24d), and the body of your WP 378a75d1 is as it was: it names no HEEx gap. Your parts are 378a75d1 and 71b6eda4, and vc's go for code covers them.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

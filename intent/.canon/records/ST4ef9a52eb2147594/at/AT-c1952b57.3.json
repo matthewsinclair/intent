@@ -1,0 +1,9 @@
+{
+  "id": "AT-c1952b57.3",
+  "kind": "test",
+  "file": "tests/unit/post_tool_symbol_context.bats:271",
+  "covers": [
+    "AC-c1952b57.3"
+  ],
+  "status": "to-write"
+}

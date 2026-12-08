@@ -1,0 +1,17 @@
+{
+  "id": "01M9A1VKGQM75X59M9PH7JSGSQ",
+  "ts": "2026-12-08T05:26:09.175Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "ST4ef9a52: the fold is committed at dd58c0742, through the gate (guards, critics and doctor clean). It carries hv's choices in design.md section 2 and the new section 5.6. Two WPs are new: 9aa3a24d, the HEEx grammar with the ~H extension (L), and 1044351f, canon adds the intent server to a .mcp.json that lacks it (S). It also carries the zsh AC, the doctor remedy under e2, f1 in WP f0ff58b9, and C1 at M with dc's AC text. Holds 51 and 52 are archived. cc's doing 140 is the build, in design.md's order: f2b25cd5 first. cc asks the Desk for a slot before each build or test run.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

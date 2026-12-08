@@ -3,7 +3,7 @@
   "origin": "01M99ZP5QBWX2FZMVBEP730W2V",
   "title": "The SessionStart line names the index tool",
   "scope": "XS",
-  "status": "not-started",
+  "status": "done",
   "objective": "The SessionStart hook's `Next:` line tells the Claude that `/in-session` loads Intent's index tool.",
   "body": "## Deliverables\n\nThe `Next:` line of `lib/templates/.claude/scripts/session-context.sh`, in dc's words (design.md, section 7.2, A3).\n\n## Approach\n\ndesign.md, section 7.2.\n\n## Dependencies\n\nvc checks the change against brew's Intent and each Intent project on rhadamanth before it lands (vc's watch-out 37, hv decision 107).\n\n## Risks\n\nThe hook reaches each project on rhadamanth when it lands, because the install root is Intent's dev checkout.\n\n## Verification\n\nA read, and the check of watch-out 37.\n\n## Builder\n\ndc.\n",
   "preamble": ""

@@ -1,0 +1,14 @@
+{
+  "id": "01M9A41ANG7203PZ8RNT1CN32H",
+  "ts": "2026-12-08T06:04:13.873Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST4ef9a52eb2147594/AC-c1952b57.2"
+  },
+  "payload": {
+    "evidence": "Landed at 73ba93a9b. dc's headless drive (dc to vc, 05:56Z): one claude -p session in a scratch project that the template wires, with the same hook also in settings.local.json, ran git grep -n kestrel. A shim logged one hook run, the transcript has one hook_additional_context entry, and the model quoted the hook's rows."
+  }
+}

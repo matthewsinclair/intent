@@ -3,7 +3,7 @@ node: cc
 name: Control Claude
 role: control
 session_id: 64aa8721-c65c-47f0-8d12-7f484cfef24d
-heartbeat_at: 2026-12-08 05:03Z
+heartbeat_at: 2026-12-08 05:27Z
 status: active
 focus: "2026-12-08 05:03Z by date -u: ST4ef9a52 Phase 0 is committed at d848a6adc and sent to vc. Hold 51: cc's build parts wait for vc's go after hv has seen design.md. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension. No worktree, bank, slot or background task."
 claims: [ST4ef9a52eb2147594]

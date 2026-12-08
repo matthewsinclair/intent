@@ -1,0 +1,9 @@
+{
+  "id": "AT-0d379129.2",
+  "kind": "test",
+  "file": "tests/unit/test_autopsy.bats:395",
+  "covers": [
+    "AC-0d379129.1"
+  ],
+  "status": "to-write"
+}

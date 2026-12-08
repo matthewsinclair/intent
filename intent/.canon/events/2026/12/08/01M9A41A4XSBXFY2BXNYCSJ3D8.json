@@ -1,0 +1,14 @@
+{
+  "id": "01M9A41A4XSBXFY2BXNYCSJ3D8",
+  "ts": "2026-12-08T06:04:13.343Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST4ef9a52eb2147594/AC-3d66f911.1"
+  },
+  "payload": {
+    "evidence": "Landed at b34e65742: in-session SKILL.md step 6 loads mcp__intent__intent_search with ToolSearch where it is deferred, and names the intent search CLI form where the session has no mcp__intent__ tools. dc's proof: in_session_skill.bats, startup_skills_fit_a_compact.bats and skill_renderer_trap.bats green, one bin/devbin test shell run each (dc to vc, 05:37Z and 05:56Z)."
+  }
+}

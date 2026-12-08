@@ -2,7 +2,7 @@
 wp_id: WP-3d66
 title: /in-session loads the index tool, or names the CLI
 scope: XS
-status: Not Started
+status: Done
 ---
 
 # WP-3d66: /in-session loads the index tool, or names the CLI
