@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 93056998-527a-41a6-8b8e-afc0e26f792d
-heartbeat_at: 2026-12-08 05:31Z
+heartbeat_at: 2026-12-08 06:12Z
 status: active
-focus: "2026-12-08 05:31Z by date -u: ST4ef9a52 WP 71b6eda4 (Part 6, mcp_always_load) is WIP in the private worktree ~/Devel/scratch/intent-ic/wt-ic-71b6. Next: build, one test and clippy in a Desk slot, bank, and send vc the bank. Hold 37: Part 4 waits for f1c524c5 and f2b25cd5. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension."
+focus: "2026-12-08 06:03Z by date -u: ST4ef9a52 WP 71b6eda4 (Part 6) is banked at refs/bank/ic/st4ef9a52/wp71b6/v1 with its proof whole, and sent to vc. Next: after vc lands and builds, the headless claude -p proof (AC-71b6eda4.2) in the worktree ~/Devel/scratch/intent-ic/wt-ic-71b6, and the AT row for AC-71b6eda4.1. Hold 37: Part 4 waits for f1c524c5 and f2b25cd5. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): banked at refs/bank/ic/st4ef9a52/wp71b6/v1 (blob 3765aa0c0d56, base 19641433e1d1, patch id fa42d596a3b6) and sent to vc, with its proof whole: clippy and the new tools/list test in Desk slot 01M9A3AW56EGRT7YGHWA6WAKX6, and the canon_keys_are_read tests in slot 01M9A3VXY25EA0GMNY8FRW0BXQ. After vc lands and builds, ic runs AC-71b6eda4.2 (one headless claude -p session) from that binary in its worktree ~/Devel/scratch/intent-ic/wt-ic-71b6, and mints the AT row for AC-71b6eda4.1. ic gives cc the words for Parts 1, 2, 3 and 5 (WPs f1c524c5, dce065c6, 1e95293d and f0ff58b9) as cc builds them, from design.md section 6. (edited)
+- ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): vc landed it at f19241706. AC-71b6eda4.2 is green in Desk slot 01M9A48WY6Q60W8A9SHAJBN57V and sent to vc. Waits for vc: (a) ic banks one bats test for the generator's refusal in AC .1, or (b) cc narrows AC .1, and which red the Rust test's AT row accepts. Then ic removes its worktree ~/Devel/scratch/intent-ic/wt-ic-71b6 by the fold rules. ic gives cc the words for Parts 1, 2, 3 and 5 (WPs f1c524c5, dce065c6, 1e95293d and f0ff58b9) as cc builds them, from design.md section 6. (edited)
 
 ## TODO
 
@@ -26,6 +26,7 @@ _(none)_
 ## Watch-outs
 
 - Until ST4ef9a52 lands, vc's order of 2026-12-07 sets how ic searches code. Set lang on every def or context question, because lang scopes the complete flag. Grep shell, zsh and scripts with no extension whatever the flag says, because the flag can say true for a file that the index did not read (issue I5296638). For every other source file, the index comes first (hv directive 4).
+- A bank that edits a file under intent/st/<ID>/ also carries that file's canon record under intent/.canon/records/<ID>/ (vc, 2026-12-08, when it landed WP 71b6eda4 at f19241706). The store re-renders the record when the bank is applied, and the commit gate refuses the commit as half-staged without it. dc's Ic77f9a1 bank is an example.
 
 ## Decisions
 

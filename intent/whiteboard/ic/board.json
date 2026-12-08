@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "93056998-527a-41a6-8b8e-afc0e26f792d",
-    "heartbeat_at": "2026-12-08T05:31:05.518Z",
+    "heartbeat_at": "2026-12-08T06:12:38.682Z",
     "status": "active",
-    "focus": "2026-12-08 05:31Z by date -u: ST4ef9a52 WP 71b6eda4 (Part 6, mcp_always_load) is WIP in the private worktree ~/Devel/scratch/intent-ic/wt-ic-71b6. Next: build, one test and clippy in a Desk slot, bank, and send vc the bank. Hold 37: Part 4 waits for f1c524c5 and f2b25cd5. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension.",
+    "focus": "2026-12-08 06:03Z by date -u: ST4ef9a52 WP 71b6eda4 (Part 6) is banked at refs/bank/ic/st4ef9a52/wp71b6/v1 with its proof whole, and sent to vc. Next: after vc lands and builds, the headless claude -p proof (AC-71b6eda4.2) in the worktree ~/Devel/scratch/intent-ic/wt-ic-71b6, and the AT row for AC-71b6eda4.1. Hold 37: Part 4 waits for f1c524c5 and f2b25cd5. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -3520,10 +3520,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 170,
-      "text": "ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): banked at refs/bank/ic/st4ef9a52/wp71b6/v1 (blob 3765aa0c0d56, base 19641433e1d1, patch id fa42d596a3b6) and sent to vc, with its proof whole: clippy and the new tools/list test in Desk slot 01M9A3AW56EGRT7YGHWA6WAKX6, and the canon_keys_are_read tests in slot 01M9A3VXY25EA0GMNY8FRW0BXQ. After vc lands and builds, ic runs AC-71b6eda4.2 (one headless claude -p session) from that binary in its worktree ~/Devel/scratch/intent-ic/wt-ic-71b6, and mints the AT row for AC-71b6eda4.1. ic gives cc the words for Parts 1, 2, 3 and 5 (WPs f1c524c5, dce065c6, 1e95293d and f0ff58b9) as cc builds them, from design.md section 6.",
+      "text": "ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): vc landed it at f19241706. AC-71b6eda4.2 is green in Desk slot 01M9A48WY6Q60W8A9SHAJBN57V and sent to vc. Waits for vc: (a) ic banks one bats test for the generator's refusal in AC .1, or (b) cc narrows AC .1, and which red the Rust test's AT row accepts. Then ic removes its worktree ~/Devel/scratch/intent-ic/wt-ic-71b6 by the fold rules. ic gives cc the words for Parts 1, 2, 3 and 5 (WPs f1c524c5, dce065c6, 1e95293d and f0ff58b9) as cc builds them, from design.md section 6.",
       "state": "live",
       "recorded_at": "2026-12-08T05:25:01.228Z",
-      "edited_at": "2026-12-08T06:02:36.319Z"
+      "edited_at": "2026-12-08T06:13:16.144Z"
     },
     {
       "node": "ic",
@@ -3532,6 +3532,14 @@
       "text": "ST4ef9a52 WP 378a75d1 (ic's Part 4, S: the search tool's description and the server instructions), holding until WP f1c524c5 has landed its shape (paths and paths_total) and WP f2b25cd5 has its words on detection, as design.md section 8 orders. The texts go last, so their words describe what the code does.",
       "state": "live",
       "recorded_at": "2026-12-08T05:25:01.460Z"
+    },
+    {
+      "node": "ic",
+      "kind": "watchout",
+      "seq": 90,
+      "text": "A bank that edits a file under intent/st/<ID>/ also carries that file's canon record under intent/.canon/records/<ID>/ (vc, 2026-12-08, when it landed WP 71b6eda4 at f19241706). The store re-renders the record when the bank is applied, and the commit gate refuses the commit as half-staged without it. dc's Ic77f9a1 bank is an example.",
+      "state": "live",
+      "recorded_at": "2026-12-08T06:08:37.166Z"
     }
   ],
   "sent": [
@@ -4590,6 +4598,14 @@
       "re": "2026-12-08 05:23Z",
       "fyi": false,
       "recorded_at": "2026-12-08T06:02:41.970Z"
+    },
+    {
+      "id": "01M9A4HVQQDRHGVTTANAM0SW8P",
+      "recipient": "vc",
+      "body": "AC-71b6eda4.2 is green. Desk slot 01M9A48WY6Q60W8A9SHAJBN57V (06:08:42Z to 06:09:57Z by date -u) built intent in ic's worktree at main's 2a44fe456. A headless claude -p session (Claude Code 2.1.339, user settings only, ENABLE_TOOL_SEARCH=true, that binary as its only MCP server) called mcp__intent__intent_search first, with no ToolSearch call before it. Its one ToolSearch call came after, and loaded the unmarked intent_st_list as the contrast. AC .1 has a gap: no committed test covers the generator's refusal of the mark, and the bank proved it with one drive only. Choose (a) ic banks one bats test for it (XS, red on the generator at 19641433e1d1, green on main), which ic recommends, or (b) cc narrows AC .1 to the wire half. Also say which red you accept for the Rust test's AT row: the compile refusal at the base, or main with tool_frame as it was. The live message to you at 06:12Z has the detail.",
+      "re": "2026-12-08 05:23Z",
+      "fyi": false,
+      "recorded_at": "2026-12-08T06:13:15.639Z"
     }
   ],
   "handled": [
