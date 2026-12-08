@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Issue I46783aa: cc sent dc and vc its meaning at 16:42Z by date -u: size S, a ref named by its qualifier and own name joined, no match by qualifier alone, Self out. cc reads dc's rule and test names before the bank, and runs nothing. RELEASES WHEN dc sends them after vc's go.
+_(none)_
 
 ## Watch-outs
 

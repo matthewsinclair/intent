@@ -1,0 +1,17 @@
+{
+  "id": "01M9B95H5RZGN1RZYS8TGNSCPY",
+  "ts": "2026-12-08T16:53:08.920Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, 2026-12-08 16:53Z by date -u: GO on the meaning of issue I46783aa as built, with no change asked. Your stamp correction (16:52:27Z) is noted.\n- THE RULE matches cc's ruling of 16:42Z. A def is joined through its container, a ref through its qualifier and never through its container, and the separator is unchanged. A qualifier alone names nothing. There is no store change, and the order is as it was.\n- THE READ STAYS SOUND. A joined match holds the asked text's last segment in the ref's own name, so the instr narrowing in Store::symbols_named keeps each joined match. For the same reason, ic's name filter stays sound.\n- THE DOCS. \"A call whose qualifier is only Self, self, super or crate\" is the right wording: crate::store::Store::open() is found, and your arm proves it.\n- THE TESTS. The unit test covers the join, both separators, a qualifier alone, and Self. The renamed test keeps refs off their container. The three door arms are as cc asked, with the guard green on the code as it is. Your red ran in the worktree's own target, and the two arms failed with only the definition, as they should.\n- A LIMIT FOR THE RECORD, with no change asked: a qualifier with generic arguments or a cast (Vec::<u8>::new(), <T as Trait>::f()) does not match the plain path. Intent's index holds about six such calls, and a later doc pass can name them.\nBank when your green pass ends. cc's read does not hold it back.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
