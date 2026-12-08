@@ -104,6 +104,8 @@ move_the_file() {
   printf '%s' "$output" | jq -e '.hookSpecificOutput.additionalContext | contains("src/lib.rs")'
 }
 
+# ST4ef9a52 AT-c1952b57.5: a Bash command that runs one search for one name is answered,
+# also after cd, in a subshell and after command.
 @test "a Bash command running one search for a symbol is answered" {
   for cmd in \
     'git grep -n kestrel' \
@@ -118,6 +120,8 @@ move_the_file() {
   done
 }
 
+# ST4ef9a52 AT-c1952b57.6: a Bash command that is not one search for one name adds nothing,
+# also when a second command follows on a new line.
 @test "a Bash command is silent unless it is one search with one symbol" {
   # The control first: the same hook answers a plain one-symbol grep here, so the
   # silences below are the rule and not a hook that never speaks for Bash.
@@ -227,6 +231,8 @@ move_the_file() {
   [ "$status" -eq 0 ]
 }
 
+# ST4ef9a52 AT-c1952b57.4: a search that reads no file in the project adds nothing: its paths,
+# its cd or its git -C point outside the project, or a pipe feeds it.
 @test "a search that reads no file in the project adds nothing" {
   # The control first: the same search of the project is answered, so each
   # silence below is the rule and not a hook that never speaks.
@@ -268,6 +274,8 @@ move_the_file() {
   done
 }
 
+# ST4ef9a52 AT-c1952b57.3: the hook adds at most CONTEXT_ROWS_MAX rows, the definition first,
+# and its last line counts the rows it left out and names the command that lists them.
 @test "it adds at most the rows its cap allows, the definition first, and names the command for the rest" {
   local max total context
   max="$(sed -n 's/^CONTEXT_ROWS_MAX=\([0-9][0-9]*\)$/\1/p' "$SCRIPT")"
@@ -294,6 +302,7 @@ move_the_file() {
     || fail "the last line does not count the rows left out and name the command: $context"
 }
 
+# ST4ef9a52 AT-c1952b57.1: the settings template wires the hook once, on PostToolUse for Grep and Bash.
 @test "the shipped settings wire it once, on PostToolUse for Grep and Bash" {
   # **ON IN EACH INTENT PROJECT, BY DECISION** (ST4ef9a52, 2026-12-08). Before
   # that it shipped off, for each project to turn on. Its two limits keep its

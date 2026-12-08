@@ -387,11 +387,14 @@ _arm() {
 @test "autopsy check worktree_remove_without_attic" { _arm worktree_remove_without_attic wt_forced wt_good; }
 @test "autopsy check refusal_repeated" { _arm refusal_repeated refuse_2_r refuse_once_r; }
 @test "autopsy check exit_not_acted_on" { _arm exit_not_acted_on exit_bad exit_good; }
+# ST4ef9a52 AT-0d379129.1: grep_before_index finds a grep before the first index search, and not one after it.
 @test "autopsy check grep_before_index" { _arm grep_before_index grep_first grep_after; }
 
 # In each part of a session the check gives at most the part's first grep of files. So a second grep
 # and a grep that a pipe feeds give none, and the part that a compact starts after an index search
 # gives one of its own.
+# ST4ef9a52 AT-0d379129.2: grep_before_index gives one finding in each part of a session, and none
+# for a second grep or a piped grep.
 @test "autopsy check grep_before_index gives one finding in each part of a session" {
   require_elixir "what the grep_before_index check finds in each part"
   [ -s "$OUT" ] || fail "autopsy.exs wrote no output: $(cat "$RUN_LOG")"
