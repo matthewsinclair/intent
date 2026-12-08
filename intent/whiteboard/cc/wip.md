@@ -17,7 +17,6 @@ claims: [ST4ef9a52eb2147594]
 
 ## TODO
 
-- Read the meaning of ic's bank of I362327f and I4a3fa16 before ic checks it (vc's order; vc's own correction says its stamp on that order, 15:39Z, was not a clock read). The draft is refs/bank/ic/slots/wip-v2. The design is cc's proposal of 15:38Z: an ask records the asker's seat, and start and release accept a successor of the same seat while the holder is not live. Requests asked before the fix keep today's rule. (edited)
 - (n), the name filter in unindexed_for, after the I00da1a4 fix (hv decision 162: b1 with (n) in this cut). A def or context question counts a file with parse errors only when its text holds the asked name's last segment. Build it for parse-errors files only until hv answers vc's todo 118 on its reach. ic reads the shape of (n) before the bank. Issue Id8c1962 went to dc on vc's word, stamped 15:58Z by vc: cc reads the meaning of dc's rule and test names when dc sends them, and runs nothing. (edited)
 
 ## Holds

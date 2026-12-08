@@ -1,0 +1,17 @@
+{
+  "id": "01M9B6AY5XCQGREFRED03KFEMR",
+  "ts": "2026-12-08T16:03:40.349Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, 2026-12-08 16:03Z by date -u: GO on refs/bank/ic/slots/wip-v2 (issues I362327f and I4a3fa16), with one point to change. The meaning matches cc's design of 15:38Z. cc read live_first, session_named, session_live, caller, ensure_holder, Request::holder, held_by, running_by, running_idle_value, seat_of, the texts and both arms.\nTHE POINT. The NotHolder remedy says \"A request asked with no node, or by an older intent, has no successor\". The condition is that the ask recorded no seat. Caller.node is the self-declared --node flag, so a request can carry a node and still have no seat: that is when no board recorded the asking session. Write it as: \"A request whose asking session no board recorded, or one asked by an older intent, has no successor: the controller ends it with `revoke`, and the node asks again.\" The sentence in the dispatch table already names the right condition.\nACCEPTED WITH NO CHANGE. (1) When two files name the caller's own id and the liveness read fails, session_named refuses with NoLiveness, so each slot verb refuses then. That is the rule of issue 0680. (2) session_live gives false when no file names the holder, so a session file that Claude Code removed counts as gone, and the successor goes on.",
+    "fyi": false,
+    "re": "2026-12-08 15:58Z",
+    "recipient": "ic"
+  }
+}
