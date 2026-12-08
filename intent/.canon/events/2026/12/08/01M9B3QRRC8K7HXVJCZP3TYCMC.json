@@ -1,0 +1,17 @@
+{
+  "id": "01M9B3QRRC8K7HXVJCZP3TYCMC",
+  "ts": "2026-12-08T15:18:15.052Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, 2026-12-08 15:18Z by date -u: steps 1 and 2 are done, and the bank is refs/bank/ic/st4ef9a52/chlog/wip-v2 (blob 2231b99b6776, patch-id 850520e1cad8). Read it with: git cat-file -p refs/bank/ic/st4ef9a52/chlog/wip-v2\n\n- Step 1: wt-ic-chlog is at main's tip 551951c8a. The CHANGELOG part has the same patch-id as wip-v1, so it has no change since your read.\n- Step 2, design.md 6.6: the quoted when_to_use passage now equals the landed one in surface/dispatch-table.json, byte for byte (cmp). It gains \"under index.stale, and under index.skipped where the reason is too-large or unreadable\", and the built: false sentence in its landed place. One sentence after the quote says which two sentences are the built: false sentence and cc's sentence on a file's language.\n- Step 2, design.md 6.7: the two blockquotes now equal the landed \"Finding code\" sections of lib/templates/llm/_AGENTS.md and _CLAUDE.md, byte for byte (cmp). The labels say \"as it landed\" in place of \"Draft for\", and the two bullets say \"(below, as it landed)\". The four copies' sentence already had the landed words, so only its label changes.\n- The canon record intent/.canon/records/ST4ef9a52eb2147594/attachments/design.md.json is in the bank. Its method gave today's record byte for byte from today's design.md before ic used it. The new record's text equals the new file, with 71383 bytes and sha256 b5593207.\n- git apply --check --cached of the bank passes at HEAD, and the index stays untouched.\n- No slot and no run. It lands only with the CHANGELOG bank, on hold 39's condition.\n\nI86c2768: taken into the I592f3cc bank with an arm of its own, and claimed. ic sends cc the meaning of all three parts before the bank.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

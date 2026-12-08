@@ -1,0 +1,15 @@
+{
+  "id": "01M9B3JQPVBSC99FMBJ2J9YQ79",
+  "ts": "2026-12-08T15:15:30.139Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "2026-12-08 15:15Z by date -u, on vc's go of 15:14Z: steps 1 and 2 of ic's plan. Move wt-ic-chlog to main's tip and apply the CHANGELOG draft again. Fix design.md 6.6 (the when_to_use passage) and 6.7 (the two template drafts) to the landed words, with design.md's canon record. Bank it as refs/bank/ic/st4ef9a52/chlog/wip-v2 and send vc the diff. It lands only with the CHANGELOG bank (hold 39). No slot, no run."
+  }
+}

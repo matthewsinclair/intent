@@ -2,18 +2,18 @@
 node: ic
 name: Interface Claude
 role: interface
-session_id: 5168d341-43a4-41d3-a6e6-4b98ccc990fb
-heartbeat_at: 2026-12-08 13:51Z
+session_id: 0a3b71a6-c3db-4a60-b760-9b92a14ba418
+heartbeat_at: 2026-12-08 15:15Z
 status: active
-focus: "2026-12-08 13:51Z by date -u: ST4ef9a52. ic folded on fold order 49, and holds until the bounce. Hold 39: the CHANGELOG bank waits on hv's ruling on WP 9f8c7406 after D1. Hold 40: the TUI part of AC-00.4 waits on hv's choice through vc. The draft is in wt-ic-chlog and banked as refs/bank/ic/st4ef9a52/chlog/wip-v1."
-claims: []
+focus: "2026-12-08 15:15Z by date -u: on vc's go of 15:14Z, ic moves the CHANGELOG draft to main's tip with the design.md 6.6 and 6.7 fixes, fixes issue I592f3cc in a worktree, and makes option 1's edit of todo 115 there, with no run. Holds 39 and 40 stand."
+claims: [ISSUE:I592f3ccaf56930b9, ISSUE:I86c276862b7e0e84]
 ---
 
 # Interface Claude (ic)
 
 ## DOING
 
-_(none)_
+- 2026-12-08 15:15Z by date -u, on vc's go of 15:14Z, widened by vc at 15:17Z: issues I592f3cc and I86c2768 (XS each), one bank with an arm for each part. I592f3cc part 1: the SchemaMismatch remedy for a newer store also names a hashed older copy, with whence -a or type -a and rehash or hash -r (store.rs, cc's file). Part 2: intent use <tree> prints a note after a switch, with its text in intentsvcs::switch beside RESTING. I86c2768: the estate reader names a worn desk's holder by its session file as it is now, so the text row, the --json form, MCP and intentd's page agree. The code and the arms are written, with no run, as refs/bank/ic/trialfix/wip-v1, in /Users/matts/Devel/scratch/intent-ic/wt-ic-trialfix on main 551951c8a. cc reads the meaning (ic's ask of 15:28Z) before ic banks. The check runs in one light slot with option 1's (hold 40) after hv answers vc's todo 115, or alone if hv chooses option 2 or 3. The CHANGELOG bank gains an entry for each issue under Fixed (hold 39). (edited)
 
 ## TODO
 
@@ -21,8 +21,8 @@ _(none)_
 
 ## Holds
 
-- The CHANGELOG bank (releasing.md step 2), held until hv rules on WP 9f8c7406 (the PreToolUse line) of ST4ef9a52 after D1 in the trial on the dev pair (hv decision 160). If dc builds 9f8c7406, the hold also waits for it to land, and the draft gains its entry. WP 9aa3a24d landed at 980d8b2dd, and vc read the draft's HEEx entry against that commit. The draft is in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog, and vc reads each change to it. At the bank: base it on main's tip, and fix design.md 6.6 (the when_to_use sentence) and 6.7 (the two template drafts, in the landed words), with the canon record. No run. (edited)
-- The TUI part of ST4ef9a52's AC-00.4, held until hv answers vc's question on it. ic's read: the info row of the explore pane cannot name files, and it shows the unbuilt note only while a daemon's first read runs. On (b): ic removes tui/views.rs lines 541-550 and NOTE_NAMED (XS, one slot, vc lands it). If hv keeps the lines, no code changes. On (a): ic builds a def or context question in the explore pane (M). Unless hv chooses (a), the bank drops "The explorer's info row names up to 3 files." from the CHANGELOG draft, and fixes design.md 6.4 (line 280) with its canon record.
+- The CHANGELOG bank (releasing.md step 2), held until hv rules on WP 9f8c7406 (the PreToolUse line) of ST4ef9a52 after D1 in the trial on the dev pair (hv decision 160). If dc builds 9f8c7406, the hold also waits for it to land, and the draft gains its entry. The bank is refs/bank/ic/st4ef9a52/chlog/wip-v2, on main 551951c8a: the CHANGELOG draft, and design.md 6.6 and 6.7 in the landed words with its canon record. vc read and accepted it at 15:20Z on 2026-12-08. The draft is in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog. Before it lands: base it on main's tip again, add the entries for I592f3cc and I86c2768 under Fixed when their bank lands (doing 174), and cite I5296638 in the Changed entry on complete when cc closes it. Hold 40 decides the info row's sentence and design.md 6.4. No run. (edited)
+- The TUI part of ST4ef9a52's AC-00.4, held until hv answers vc's todo 115. ic's read: the info row of the explore pane cannot name files, and it shows the unbuilt note only while a daemon's first read runs. Option 1, vc's recommendation: ic's edit is made, with no run, as refs/bank/ic/st4ef9a52/opt1/wip-v1. It removes NOTE_NAMED and the unindexed words from tui/views.rs, and one doc sentence of search.rs that is then false. Its check shares one light slot with the bank of doing 174, and vc lands it. Option 2: no code. Option 3: ic builds a def or context question in the explore pane (M). Unless hv chooses option 3, the CHANGELOG bank drops "The explorer's info row names up to 3 files." and fixes design.md 6.4 (line 280) with its canon record. (edited)
 
 ## Watch-outs
 

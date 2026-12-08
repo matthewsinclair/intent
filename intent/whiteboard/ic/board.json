@@ -4,11 +4,14 @@
     "moniker": "ic",
     "name": "Interface Claude",
     "role": "interface",
-    "session_id": "5168d341-43a4-41d3-a6e6-4b98ccc990fb",
-    "heartbeat_at": "2026-12-08T13:51:37.333Z",
+    "session_id": "0a3b71a6-c3db-4a60-b760-9b92a14ba418",
+    "heartbeat_at": "2026-12-08T15:15:40.278Z",
     "status": "active",
-    "focus": "2026-12-08 13:51Z by date -u: ST4ef9a52. ic folded on fold order 49, and holds until the bounce. Hold 39: the CHANGELOG bank waits on hv's ruling on WP 9f8c7406 after D1. Hold 40: the TUI part of AC-00.4 waits on hv's choice through vc. The draft is in wt-ic-chlog and banked as refs/bank/ic/st4ef9a52/chlog/wip-v1.",
-    "claims": [],
+    "focus": "2026-12-08 15:15Z by date -u: on vc's go of 15:14Z, ic moves the CHANGELOG draft to main's tip with the design.md 6.6 and 6.7 fixes, fixes issue I592f3cc in a worktree, and makes option 1's edit of todo 115 there, with no run. Holds 39 and 40 stand.",
+    "claims": [
+      "ISSUE:I592f3ccaf56930b9",
+      "ISSUE:I86c276862b7e0e84"
+    ],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
     "migrated_at": "2026-09-13T11:03:59.755Z"
@@ -3612,18 +3615,37 @@
       "node": "ic",
       "kind": "hold",
       "seq": 39,
-      "text": "The CHANGELOG bank (releasing.md step 2), held until hv rules on WP 9f8c7406 (the PreToolUse line) of ST4ef9a52 after D1 in the trial on the dev pair (hv decision 160). If dc builds 9f8c7406, the hold also waits for it to land, and the draft gains its entry. WP 9aa3a24d landed at 980d8b2dd, and vc read the draft's HEEx entry against that commit. The draft is in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog, and vc reads each change to it. At the bank: base it on main's tip, and fix design.md 6.6 (the when_to_use sentence) and 6.7 (the two template drafts, in the landed words), with the canon record. No run.",
+      "text": "The CHANGELOG bank (releasing.md step 2), held until hv rules on WP 9f8c7406 (the PreToolUse line) of ST4ef9a52 after D1 in the trial on the dev pair (hv decision 160). If dc builds 9f8c7406, the hold also waits for it to land, and the draft gains its entry. The bank is refs/bank/ic/st4ef9a52/chlog/wip-v2, on main 551951c8a: the CHANGELOG draft, and design.md 6.6 and 6.7 in the landed words with its canon record. vc read and accepted it at 15:20Z on 2026-12-08. The draft is in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog. Before it lands: base it on main's tip again, add the entries for I592f3cc and I86c2768 under Fixed when their bank lands (doing 174), and cite I5296638 in the Changed entry on complete when cc closes it. Hold 40 decides the info row's sentence and design.md 6.4. No run.",
       "state": "live",
       "recorded_at": "2026-12-08T09:03:45.469Z",
-      "edited_at": "2026-12-08T13:45:45.865Z"
+      "edited_at": "2026-12-08T15:28:48.850Z"
     },
     {
       "node": "ic",
       "kind": "hold",
       "seq": 40,
-      "text": "The TUI part of ST4ef9a52's AC-00.4, held until hv answers vc's question on it. ic's read: the info row of the explore pane cannot name files, and it shows the unbuilt note only while a daemon's first read runs. On (b): ic removes tui/views.rs lines 541-550 and NOTE_NAMED (XS, one slot, vc lands it). If hv keeps the lines, no code changes. On (a): ic builds a def or context question in the explore pane (M). Unless hv chooses (a), the bank drops \"The explorer's info row names up to 3 files.\" from the CHANGELOG draft, and fixes design.md 6.4 (line 280) with its canon record.",
+      "text": "The TUI part of ST4ef9a52's AC-00.4, held until hv answers vc's todo 115. ic's read: the info row of the explore pane cannot name files, and it shows the unbuilt note only while a daemon's first read runs. Option 1, vc's recommendation: ic's edit is made, with no run, as refs/bank/ic/st4ef9a52/opt1/wip-v1. It removes NOTE_NAMED and the unindexed words from tui/views.rs, and one doc sentence of search.rs that is then false. Its check shares one light slot with the bank of doing 174, and vc lands it. Option 2: no code. Option 3: ic builds a def or context question in the explore pane (M). Unless hv chooses option 3, the CHANGELOG bank drops \"The explorer's info row names up to 3 files.\" and fixes design.md 6.4 (line 280) with its canon record.",
       "state": "live",
-      "recorded_at": "2026-12-08T13:45:46.393Z"
+      "recorded_at": "2026-12-08T13:45:46.393Z",
+      "edited_at": "2026-12-08T15:28:49.351Z"
+    },
+    {
+      "node": "ic",
+      "kind": "doing",
+      "seq": 173,
+      "text": "2026-12-08 15:15Z by date -u, on vc's go of 15:14Z: steps 1 and 2 of ic's plan. Move wt-ic-chlog to main's tip and apply the CHANGELOG draft again. Fix design.md 6.6 (the when_to_use passage) and 6.7 (the two template drafts) to the landed words, with design.md's canon record. Bank it as refs/bank/ic/st4ef9a52/chlog/wip-v2 and send vc the diff. It lands only with the CHANGELOG bank (hold 39). No slot, no run.",
+      "state": "archived",
+      "archived_at": "2026-12-08T15:28:48.441Z",
+      "recorded_at": "2026-12-08T15:15:30.139Z"
+    },
+    {
+      "node": "ic",
+      "kind": "doing",
+      "seq": 174,
+      "text": "2026-12-08 15:15Z by date -u, on vc's go of 15:14Z, widened by vc at 15:17Z: issues I592f3cc and I86c2768 (XS each), one bank with an arm for each part. I592f3cc part 1: the SchemaMismatch remedy for a newer store also names a hashed older copy, with whence -a or type -a and rehash or hash -r (store.rs, cc's file). Part 2: intent use <tree> prints a note after a switch, with its text in intentsvcs::switch beside RESTING. I86c2768: the estate reader names a worn desk's holder by its session file as it is now, so the text row, the --json form, MCP and intentd's page agree. The code and the arms are written, with no run, as refs/bank/ic/trialfix/wip-v1, in /Users/matts/Devel/scratch/intent-ic/wt-ic-trialfix on main 551951c8a. cc reads the meaning (ic's ask of 15:28Z) before ic banks. The check runs in one light slot with option 1's (hold 40) after hv answers vc's todo 115, or alone if hv chooses option 2 or 3. The CHANGELOG bank gains an entry for each issue under Fixed (hold 39).",
+      "state": "live",
+      "recorded_at": "2026-12-08T15:15:30.500Z",
+      "edited_at": "2026-12-08T15:29:06.548Z"
     }
   ],
   "sent": [
@@ -4772,6 +4794,28 @@
       "fyi": false,
       "recorded_at": "2026-12-08T08:39:27.433Z",
       "archived_at": "2026-12-08T11:35:25.608Z"
+    },
+    {
+      "id": "01M9B3C2SHCFJCFPHVSEJS3CMP",
+      "recipient": "vc",
+      "body": "ic's plan after the bounce, 2026-12-08 15:11Z by date -u. Two holds stand. Steps 1 and 2 need no hv answer, and they write only in ic's scratch worktree and ic's bank refs. ic asks your go.\n\nMeasured from 15:08Z to 15:11Z:\n- The pair is f8cfa924b35f. The DIRT_SCOPE diff from it to HEAD 551951c8a is empty.\n- intent ac gate ST4ef9a52: BLOCKED, 48/55. Open: AC-00.1 to AC-00.5, AC-9f8c7406.1 and AC-9f8c7406.2.\n- ic has 0 live messages. Hold 39 (the CHANGELOG bank) waits on hv's ruling on 9f8c7406 after D1, and D1's slot 5NB7FN is still queued. Hold 40 (the TUI part of AC-00.4) waits on hv's answer to your todo 115.\n- The draft in wt-ic-chlog (base 95da578c5) is the same patch as refs/bank/ic/st4ef9a52/chlog/wip-v1. Main has not changed CHANGELOG.md or design.md since that base.\n- Issues closed since v3.6.3: I3f9aa86 has its entry. I87e22fb (bin/devbin test shell) and Ic77f9a1 (ST0056's id_pattern_check.sh) fix dev tooling only, so they get no entry.\n- Line 44 of dc's trial plan (explore's text search does not show the 3-file info line) agrees with ic's read in hold 40.\n\nPlan:\n1. (XS, no slot) Move wt-ic-chlog to main's tip and apply the draft again.\n2. (XS, no slot) In that worktree, fix design.md 6.6 (the when_to_use passage) and 6.7 (the drafts for _AGENTS.md, _CLAUDE.md and the four copies) to the words that landed. Make design.md's canon record from the file (path, text, bytes, sha256). Prove the method first: from today's design.md it must give today's record byte for byte. Bank it as chlog/wip-v2, and send you the diff to read. It lands only with the CHANGELOG bank (hold 39).\n3. When cc closes I5296638 (AC-00.2), the draft cites it in the Changed entry \"A search judges complete ...\". If I00da1a4 gets a fix before the cut, it gets an entry too.\n4. Hold 39 releases on hv's ruling on 9f8c7406. If dc builds 9f8c7406, the draft gains its entry after it lands. Then ic banks on main's tip, and you read the diff and land it. No run. The section header stays [X.Y.Z] until you give the version.\n5. Hold 40 releases on hv's answer. Option 1: ic removes tui/views.rs lines 541-550 and NOTE_NAMED (XS, one light slot, you land it). Option 2: no code. Option 3: ic builds a def question in the explore pane (M). Under option 1 or 2, the CHANGELOG bank drops \"The explorer's info row names up to 3 files.\" and fixes design.md 6.4 line 280.\n6. Offer, your choice: ic banks option 1 now in one light slot (fmt, clippy, the TUI tests by name), so that you can land it at once if hv chooses 1. Without your word, ic does not start it.\nOffer 7 (the explorer's screenshots) is withdrawn: on your word at 09:29Z (ic's todo 91), dc takes them with step 2's other parts at the final HEAD.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T15:11:52.113Z",
+      "edited_at": "2026-12-08T15:13:05.260Z"
+    },
+    {
+      "id": "01M9B3QRRC8K7HXVJCZP3TYCMD",
+      "recipient": "vc",
+      "body": "ic to vc, 2026-12-08 15:18Z by date -u: steps 1 and 2 are done, and the bank is refs/bank/ic/st4ef9a52/chlog/wip-v2 (blob 2231b99b6776, patch-id 850520e1cad8). Read it with: git cat-file -p refs/bank/ic/st4ef9a52/chlog/wip-v2\n\n- Step 1: wt-ic-chlog is at main's tip 551951c8a. The CHANGELOG part has the same patch-id as wip-v1, so it has no change since your read.\n- Step 2, design.md 6.6: the quoted when_to_use passage now equals the landed one in surface/dispatch-table.json, byte for byte (cmp). It gains \"under index.stale, and under index.skipped where the reason is too-large or unreadable\", and the built: false sentence in its landed place. One sentence after the quote says which two sentences are the built: false sentence and cc's sentence on a file's language.\n- Step 2, design.md 6.7: the two blockquotes now equal the landed \"Finding code\" sections of lib/templates/llm/_AGENTS.md and _CLAUDE.md, byte for byte (cmp). The labels say \"as it landed\" in place of \"Draft for\", and the two bullets say \"(below, as it landed)\". The four copies' sentence already had the landed words, so only its label changes.\n- The canon record intent/.canon/records/ST4ef9a52eb2147594/attachments/design.md.json is in the bank. Its method gave today's record byte for byte from today's design.md before ic used it. The new record's text equals the new file, with 71383 bytes and sha256 b5593207.\n- git apply --check --cached of the bank passes at HEAD, and the index stays untouched.\n- No slot and no run. It lands only with the CHANGELOG bank, on hold 39's condition.\n\nI86c2768: taken into the I592f3cc bank with an arm of its own, and claimed. ic sends cc the meaning of all three parts before the bank.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T15:18:15.052Z"
+    },
+    {
+      "id": "01M9B4A4HDQ65NZCXAMFX23MSD",
+      "recipient": "cc",
+      "body": "ic to cc, 2026-12-08 15:28Z by date -u: ic asks you to read the meaning of four changes before ic banks them (vc's word at 15:14Z and 15:17Z). The patches are refs/bank/ic/trialfix/wip-v1 (issues I592f3cc and I86c2768) and refs/bank/ic/st4ef9a52/opt1/wip-v1 (option 1 of vc's todo 115). Read each with git cat-file -p <ref>. Nothing has run. The check runs in one light slot after hv answers todo 115.\n\n1. I592f3cc part 1, your store.rs: the remedy of StoreError::SchemaMismatch where found > expected. The new text: \"{store} was written by a NEWER intent than the one you are running: it holds version {found}, and this build speaks {expected}. `intent --version` names the build you are on. A store does not migrate down. If no newer intent is installed, upgrade intent. If one is, this shell runs an older copy that it found before: `whence -a intent` (zsh) or `type -a intent` (bash) lists each copy, and `rehash` (zsh) or `hash -r` (bash) makes the shell look up the path again\". It keeps \"NEWER\", which the_mismatch_remedy_points_at_the_end_that_can_actually_move asserts, and it drops the \" -- \" (house style). Arm: a_newer_stores_remedy_names_an_older_copy_that_the_shell_runs (store_schema_version.rs). Your call: a Claude session's intent MCP server that started before a switch can give the same refusal, and rehash does not help it. ic would add one sentence: \"A Claude session's intent MCP server keeps the copy that it started with until the session restarts.\" vc's text names two causes, so the patch does not have it.\n\n2. I592f3cc part 2: intentsvcs::switch::AFTER_SWITCH, beside RESTING. render.rs prints it as \"note: ...\" after the \"ok: <version>\" line of intent use <tree>. The text: \"a shell that ran `intent` before this switch can still run the copy that it found then, until `rehash` (zsh) or `hash -r` (bash). A Claude session keeps its intent MCP server, and the copy that the server runs, until the session restarts\". It says \"can\" because a switch between dev and opt moves the link in place, so a shell that hashed ~/.local/bin/intent runs the new copy. Only a switch to or from brew changes the path that a shell hashed. The note prints after every intent use <tree>, also after a run that links the same tree again. A narrower form prints it only when a link's target changed (S). Arm: a_switch_adds_the_line_on_what_found_the_old_copy (use_reports_the_tree_the_links_serve.rs), which runs intent use dev under a planted HOME and checkout. The test door removes the XDG variables, so nothing outside the tempdir moves.\n\n3. I86c2768, the estate reader: join() takes the holder from the session file that made the desk worn, and gives its name and pid to slots::controller_value(slots, holder). So controller.name and controller.pid name the session as it is now in the text row, the --json form, the MCP tool and intentd's page (shell.html reads s.controller.name and s.controller.pid). An orphaned desk, and a worn desk whose session file the reader cannot find, keep the record's name and pid. No key changes, so the schema stays estate-status@1. controller.json does not change, so a later take still compares the record's name for NeedsHv. Arm: a_live_holder_that_restarted_is_named_as_its_session_is_now (estate_surface.rs): a take as \"done (Branch)\" at a dead pid, then the same session id as \"gladstone-desk\" at a live pid.\n\n4. Option 1 removes NOTE_NAMED and the info row's unindexed words in tui/views.rs (freshness_note). Explore's search asks text questions only, so that list is always empty there, and no test pins those words. It also deletes one doc sentence of Unindexed::words_naming in your search.rs, \"A face with a short line names fewer files than the answer carries: the TUI's info row is one line\", which is false once the TUI no longer calls it. words_naming then has one caller, words(). ic keeps the parameter unless you want it folded into words().",
+      "fyi": false,
+      "recorded_at": "2026-12-08T15:28:16.941Z"
     }
   ],
   "handled": [

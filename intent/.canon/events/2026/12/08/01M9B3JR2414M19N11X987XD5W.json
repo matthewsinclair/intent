@@ -1,0 +1,15 @@
+{
+  "id": "01M9B3JR2414M19N11X987XD5W",
+  "ts": "2026-12-08T15:15:30.500Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "2026-12-08 15:15Z by date -u, on vc's go of 15:14Z, widened by vc at 15:17Z: issues I592f3cc and I86c2768 (XS each), one bank with an arm for each part. I592f3cc part 1: the SchemaMismatch remedy for a newer store also names a hashed older copy, with whence -a or type -a and rehash or hash -r (store.rs, cc's file). Part 2: intent use <tree> prints a note after a switch, with its text in intentsvcs::switch beside RESTING. I86c2768: the estate reader names a worn desk's holder by its session file as it is now, so the text row, the --json form, MCP and intentd's page agree. The code and the arms are written, with no run, as refs/bank/ic/trialfix/wip-v1, in /Users/matts/Devel/scratch/intent-ic/wt-ic-trialfix on main 551951c8a. cc reads the meaning (ic's ask of 15:28Z) before ic banks. The check runs in one light slot with option 1's (hold 40) after hv answers vc's todo 115, or alone if hv chooses option 2 or 3. The CHANGELOG bank gains an entry for each issue under Fixed (hold 39)."
+  }
+}

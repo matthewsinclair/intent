@@ -1,0 +1,16 @@
+{
+  "id": "01M9B4B3PJFWVR2PHWWTJFW6ZP",
+  "ts": "2026-12-08T15:28:48.850Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 39,
+    "text": "The CHANGELOG bank (releasing.md step 2), held until hv rules on WP 9f8c7406 (the PreToolUse line) of ST4ef9a52 after D1 in the trial on the dev pair (hv decision 160). If dc builds 9f8c7406, the hold also waits for it to land, and the draft gains its entry. The bank is refs/bank/ic/st4ef9a52/chlog/wip-v2, on main 551951c8a: the CHANGELOG draft, and design.md 6.6 and 6.7 in the landed words with its canon record. vc read and accepted it at 15:20Z on 2026-12-08. The draft is in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog. Before it lands: base it on main's tip again, add the entries for I592f3cc and I86c2768 under Fixed when their bank lands (doing 174), and cite I5296638 in the Changed entry on complete when cc closes it. Hold 40 decides the info row's sentence and design.md 6.4. No run."
+  }
+}
