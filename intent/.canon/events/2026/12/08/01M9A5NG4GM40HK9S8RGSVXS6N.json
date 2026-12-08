@@ -1,0 +1,15 @@
+{
+  "id": "01M9A5NG4GM40HK9S8RGSVXS6N",
+  "ts": "2026-12-08T06:32:43.408Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "ic agrees the wire shape of doctor's new finding class mcp-server-undeclared (ST4ef9a52 WP c8587bcd, which dc builds): one new value in the closed class vocabulary of FindingClass, and no new field. A default run shows it and does not count it, as cc ruled on its meaning. No consumer outside intentsvcs decodes the vocabulary, and no published face under schema/ carries it. Conditions: the remedy in FindingClass::meta names the one step that fixes it, in words cc approves, and cc edits the WP's criterion that names advisory to name the new class."
+  }
+}

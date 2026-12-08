@@ -5,5 +5,6 @@
   "covers": [
     "AC-71b6eda4.2"
   ],
-  "status": "n-a"
+  "status": "n-a",
+  "note": "Read, not run as a test. ic's headless session in the Desk's light slot 01M9A48WY6Q60W8A9SHAJBN57V, from 06:08:42Z to 06:09:57Z by date -u (ic to vc, 06:12Z). Claude Code 2.1.339 ran with user settings only and ENABLE_TOOL_SEARCH=true. Its only MCP server was a debug build of main at 2a44fe456, made in ic's worktree. It called mcp__intent__intent_search first, with no ToolSearch call before it. Its one ToolSearch call came after, and loaded the unmarked intent_st_list."
 }

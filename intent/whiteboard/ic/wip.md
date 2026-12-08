@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): vc landed it at f19241706, and AC-71b6eda4.2 is green in Desk slot 01M9A48WY6Q60W8A9SHAJBN57V. On vc's choice, ic banked the test for AC .1's generator half at refs/bank/ic/st4ef9a52/wp71b6/gen-v1 and sent it to vc, with its reds and green (slots 01M9A51Y1SGGM45CWEGZ4S6T2B and 01M9A54MM8J85TQNX37M5MW2CQ). After vc lands it, ic removes its worktrees ~/Devel/scratch/intent-ic/wt-ic-71b6 and wt-ic-71b6-red by the fold rules, and cc marks the WP done when its AT rows are green. ic gives cc the words for Parts 1, 2, 3 and 5 (WPs f1c524c5, dce065c6, 1e95293d and f0ff58b9) as cc builds them, from design.md section 6. (edited)
+- ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): vc landed it at f19241706, and AC-71b6eda4.2 is green in Desk slot 01M9A48WY6Q60W8A9SHAJBN57V. ic minted AT-71b6eda4.1 to .7 and banked gen-v2 (the test for AC .1's generator half, with an AT comment over each arm) at refs/bank/ic/st4ef9a52/wp71b6/gen-v2 for vc. After vc lands it, ic sets rows .1 to .5 red and green and row .6 green, then removes its worktrees ~/Devel/scratch/intent-ic/wt-ic-71b6 and wt-ic-71b6-red by the fold rules, and cc marks the WP done. ic gives cc the words for Parts 1, 2, 3 and 5 (WPs f1c524c5, dce065c6, 1e95293d and f0ff58b9) as cc builds them, from design.md section 6. (edited)
 
 ## TODO
 
@@ -30,7 +30,7 @@ _(none)_
 
 ## Decisions
 
-_(none)_
+- ic agrees the wire shape of doctor's new finding class mcp-server-undeclared (ST4ef9a52 WP c8587bcd, which dc builds): one new value in the closed class vocabulary of FindingClass, and no new field. A default run shows it and does not count it, as cc ruled on its meaning. No consumer outside intentsvcs decodes the vocabulary, and no published face under schema/ carries it. Conditions: the remedy in FindingClass::meta names the one step that fixes it, in words cc approves, and cc edits the WP's criterion that names advisory to name the new class.
 
 ---
 

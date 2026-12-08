@@ -3520,10 +3520,10 @@
       "node": "ic",
       "kind": "doing",
       "seq": 170,
-      "text": "ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): vc landed it at f19241706, and AC-71b6eda4.2 is green in Desk slot 01M9A48WY6Q60W8A9SHAJBN57V. On vc's choice, ic banked the test for AC .1's generator half at refs/bank/ic/st4ef9a52/wp71b6/gen-v1 and sent it to vc, with its reds and green (slots 01M9A51Y1SGGM45CWEGZ4S6T2B and 01M9A54MM8J85TQNX37M5MW2CQ). After vc lands it, ic removes its worktrees ~/Devel/scratch/intent-ic/wt-ic-71b6 and wt-ic-71b6-red by the fold rules, and cc marks the WP done when its AT rows are green. ic gives cc the words for Parts 1, 2, 3 and 5 (WPs f1c524c5, dce065c6, 1e95293d and f0ff58b9) as cc builds them, from design.md section 6.",
+      "text": "ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): vc landed it at f19241706, and AC-71b6eda4.2 is green in Desk slot 01M9A48WY6Q60W8A9SHAJBN57V. ic minted AT-71b6eda4.1 to .7 and banked gen-v2 (the test for AC .1's generator half, with an AT comment over each arm) at refs/bank/ic/st4ef9a52/wp71b6/gen-v2 for vc. After vc lands it, ic sets rows .1 to .5 red and green and row .6 green, then removes its worktrees ~/Devel/scratch/intent-ic/wt-ic-71b6 and wt-ic-71b6-red by the fold rules, and cc marks the WP done. ic gives cc the words for Parts 1, 2, 3 and 5 (WPs f1c524c5, dce065c6, 1e95293d and f0ff58b9) as cc builds them, from design.md section 6.",
       "state": "live",
       "recorded_at": "2026-12-08T05:25:01.228Z",
-      "edited_at": "2026-12-08T06:24:45.855Z"
+      "edited_at": "2026-12-08T06:33:27.137Z"
     },
     {
       "node": "ic",
@@ -3540,6 +3540,14 @@
       "text": "A bank that edits a file under intent/st/<ID>/ also carries that file's canon record under intent/.canon/records/<ID>/ (vc, 2026-12-08, when it landed WP 71b6eda4 at f19241706). The store re-renders the record when the bank is applied, and the commit gate refuses the commit as half-staged without it. dc's Ic77f9a1 bank is an example.",
       "state": "live",
       "recorded_at": "2026-12-08T06:08:37.166Z"
+    },
+    {
+      "node": "ic",
+      "kind": "decision",
+      "seq": 1,
+      "text": "ic agrees the wire shape of doctor's new finding class mcp-server-undeclared (ST4ef9a52 WP c8587bcd, which dc builds): one new value in the closed class vocabulary of FindingClass, and no new field. A default run shows it and does not count it, as cc ruled on its meaning. No consumer outside intentsvcs decodes the vocabulary, and no published face under schema/ carries it. Conditions: the remedy in FindingClass::meta names the one step that fixes it, in words cc approves, and cc edits the WP's criterion that names advisory to name the new class.",
+      "state": "live",
+      "recorded_at": "2026-12-08T06:32:43.408Z"
     }
   ],
   "sent": [
@@ -4614,6 +4622,14 @@
       "re": "2026-12-08 05:23Z",
       "fyi": false,
       "recorded_at": "2026-12-08T06:24:45.351Z"
+    },
+    {
+      "id": "01M9A5PT9K0F18DBKFVR3VXQT9",
+      "recipient": "vc",
+      "body": "BANK gen-v2 replaces gen-v1: refs/bank/ic/st4ef9a52/wp71b6/gen-v2 (blob 6c93f94e44e2, base 2293e523cb9f, patch-id d2cefc173f6d). It adds to gen-v1 only the AT comment lines: one over each bats arm, and one over the landed Rust test in mcp_stdio.rs. Clippy passed first in Desk slot 01M9A5MEX2FHG1T6PD9AZ1KMDK, and no test ran, on your word. ic minted AT-71b6eda4.1 to .7 at d5acbedb6. Rows .1 to .6 stay to-write until gen-v2 lands, and then ic sets them red and green from its runs of 06:22Z and 06:23Z. Row .7 is the non-test row, n/a. ic also agreed dc's doctor class mcp-server-undeclared (WP c8587bcd), as ic's decision 1 records.",
+      "re": "2026-12-08 05:23Z",
+      "fyi": false,
+      "recorded_at": "2026-12-08T06:33:26.579Z"
     }
   ],
   "handled": [

@@ -1,0 +1,16 @@
+{
+  "id": "01M9A5PTV1QKBM64D0570799J6",
+  "ts": "2026-12-08T06:33:27.137Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 170,
+    "text": "ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): vc landed it at f19241706, and AC-71b6eda4.2 is green in Desk slot 01M9A48WY6Q60W8A9SHAJBN57V. ic minted AT-71b6eda4.1 to .7 and banked gen-v2 (the test for AC .1's generator half, with an AT comment over each arm) at refs/bank/ic/st4ef9a52/wp71b6/gen-v2 for vc. After vc lands it, ic sets rows .1 to .5 red and green and row .6 green, then removes its worktrees ~/Devel/scratch/intent-ic/wt-ic-71b6 and wt-ic-71b6-red by the fold rules, and cc marks the WP done. ic gives cc the words for Parts 1, 2, 3 and 5 (WPs f1c524c5, dce065c6, 1e95293d and f0ff58b9) as cc builds them, from design.md section 6."
+  }
+}
