@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 6d181fc4-df06-4424-a594-99eebd5fdd89
-heartbeat_at: 2026-12-08 08:04Z
+heartbeat_at: 2026-12-08 08:32Z
 status: active
-focus: "2026-12-08 07:51Z by date -u: ST4ef9a52. cc's banks f2b25cd5 and 8d3b94c2 (with 6baaa180, f1c524c5 and issue I3f9aa86) are green, and green again on main a149b4dcb; vc lands them. Next: 3397c337's measure, then its code bank."
+focus: "2026-12-08 08:32Z by date -u: ST4ef9a52 3397c337. The bank's tree is complete. Its red run on the base and its proof wait for Desk slot 01M9ACG10QFWX7P4261D53V8AR, after the Laksa deploy."
 claims: [ST4ef9a52eb2147594]
 ---
 
@@ -13,7 +13,7 @@ claims: [ST4ef9a52eb2147594]
 
 ## DOING
 
-- ST4ef9a52 build, cc's parts, in design.md's order (section 8), on vc's go of 2026-12-08 after hv's review: f2b25cd5 first; 3397c337 and 9aa3a24d from their measures; 8d3b94c2 with f1c524c5 in one bank, with 6baaa180; bf168759 beside them; f0ff58b9 last. dc builds c8587bcd and 1044351f, and ic builds dce065c6 and 1e95293d (vc, 2026-12-08). Each part is banked with its one proof, and each build or test run takes a Desk slot (intent estate slots ask). (edited)
+- ST4ef9a52, cc's parts in design.md's order, on vc's go of 2026-12-08: 3397c337's code bank on hv decision 153 (shell on by default), then 9aa3a24d's code on hv decision 155 (HEEx on by default with that code). The bank's tree is in ~/Devel/scratch/intent-cc/wt-cc-8d3b. Its red run and its proof wait for Desk slot 01M9ACG10QFWX7P4261D53V8AR. f0ff58b9 went to dc (vc, 2026-12-08), and cc mints its rows at the landing. (edited)
 
 ## TODO
 

@@ -1,0 +1,16 @@
+{
+  "id": "01M9ABQQ0CC7TE61GS7436EPSZ",
+  "ts": "2026-12-08T08:18:47.436Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 140,
+    "text": "ST4ef9a52, cc's parts in design.md's order, on vc's go of 2026-12-08: 3397c337's code bank on hv decision 153 (shell on by default), then 9aa3a24d's code on hv decision 155 (HEEx on by default with that code). The bank's tree is in ~/Devel/scratch/intent-cc/wt-cc-8d3b. Its red run and its proof wait for Desk slot 01M9ACG10QFWX7P4261D53V8AR. f0ff58b9 went to dc (vc, 2026-12-08), and cc mints its rows at the landing."
+  }
+}

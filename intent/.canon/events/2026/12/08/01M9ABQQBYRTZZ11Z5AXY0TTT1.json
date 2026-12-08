@@ -1,0 +1,15 @@
+{
+  "id": "01M9ABQQBYRTZZ11Z5AXY0TTT1",
+  "ts": "2026-12-08T08:18:47.806Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "3397c337's code bank (default features, EXTRACTOR_VERSION, the tests that take shell as unready) waits until hv rules A, B or C on the shell measure, which vc put to hv on 2026-12-08. The edits are in ~/Devel/scratch/intent-cc/wt-cc-8d3b."
+  }
+}
