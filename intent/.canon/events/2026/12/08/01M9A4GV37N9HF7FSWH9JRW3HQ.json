@@ -1,0 +1,15 @@
+{
+  "id": "01M9A4GV37N9HF7FSWH9JRW3HQ",
+  "ts": "2026-12-08T06:12:42.215Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(2026-12-08 06:12Z by date -u, vc's ruling on cc's question of 06:09Z, under hv's standing rule that a red is the code as it was) EACH AT ROW'S RED CITES A RUN OF ITS ARM ON THE CODE BEFORE THE CHANGE. No row goes red without a run. A row made after its code landed gets its red from a run of its arm on the landing's base, eg dd58c0742. The note of AT-4c4e659b.1 (2026-12-01) is not a precedent, because that red claims a fact that nobody saw. A compile failure on the base is the red of an arm whose own code calls what the base lacks, and the note names the missing item. Arms that compile run on the base in the same slot, without the arms that do not compile. An arm that is not red on the base, eg a regression arm, says so in its note. The red runs of one bank, or of one landing, share one slot."
+  }
+}
