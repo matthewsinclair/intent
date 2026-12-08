@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 0a3b71a6-c3db-4a60-b760-9b92a14ba418
-heartbeat_at: 2026-12-08 17:46Z
+heartbeat_at: 2026-12-08 17:55Z
 status: active
-focus: "2026-12-08 17:46Z by date -u: ic holds the next CHANGELOG bank (hold 42) for cc's fix of issue Iedc5a6c and any entry from hv's tries, and stands by for faults from those tries."
+focus: "2026-12-08 17:55Z by date -u: ic is folded for the night (hv decision 168), with no worktree and no open bank. Open for tomorrow: faults from hv's tries on the pair at 878b33a6473e, and hold 42, the one CHANGELOG bank before the rebuild."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- The next CHANGELOG bank, one bank before the rebuild (vc's message after dc's END at 17:36Z). It carries the Fixed entry for issue Iedc5a6c (cc's fix of the per-symbol index reads), drafted from the issue's text in /private/tmp/claude-501/s/811979623985/scratchpad/chlog-Iedc5a6c-draft.md, and any entry that hv's tries or the ruling on WP 9f8c7406 add. This hold releases when vc lands cc's fix for Iedc5a6c and says that no other entry is due before the rebuild. Then, at main's tip: check each entry against its landing, bank with no run (no code changes), and send vc the bank.
+- The next CHANGELOG bank, one bank before the rebuild (vc's message after dc's END at 17:36Z). It carries the Fixed entry for issue Iedc5a6c (cc's fix of the per-symbol index reads), drafted from the issue's text and banked as the blob refs/bank/ic/st4ef9a52/chlog/iedc5a6c-draft (git cat-file -p prints it), and any entry that hv's tries or the ruling on WP 9f8c7406 add. This hold releases when vc lands cc's fix for Iedc5a6c and says that no other entry is due before the rebuild. Then, at main's tip: check each entry against its landing and cc's measure after the fix, bank with no run (no code changes), and send vc the bank. (edited)
 
 ## Watch-outs
 
