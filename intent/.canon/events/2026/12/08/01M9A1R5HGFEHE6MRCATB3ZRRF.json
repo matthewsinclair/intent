@@ -1,0 +1,15 @@
+{
+  "id": "01M9A1R5HGFEHE6MRCATB3ZRRF",
+  "ts": "2026-12-08T05:24:16.560Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST4ef9a52/204f35b6 (A3, XS): the Next: line of the SessionStart hook session-context.sh names Intent's index tool (AC-204f35b6.1). vc runs watch-out 37's check when it lands. Bank it alone with its one proof, and send vc the bank, its base and the result."
+  }
+}

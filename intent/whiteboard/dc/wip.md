@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 1ff2cd0a-af3c-430f-be8d-18efb9159209
-heartbeat_at: 2026-12-08 04:51Z
+heartbeat_at: 2026-12-08 05:57Z
 status: active
-focus: "2026-12-08 04:51Z by date -u: dc has no open work. Hold 63: dc's parts of the ST4ef9a52 build wait for cc's work packages to name dc and for vc's go for code. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension. No claim, slot, worktree or background task."
+focus: "2026-12-08 05:57Z by date -u: dc's four ST4ef9a52 parts (A2, A3, D1 and C1) are banked and proved in the worktree wt-st4ef9a52, and wait for vc to land them. The fix to the shell test runner waits for vc's go. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension. No slot or background task."
 claims: []
 ---
 
@@ -13,15 +13,18 @@ claims: []
 
 ## DOING
 
-_(none)_
+- ST4ef9a52/3d66f911 (A2, XS): /in-session gets a step that loads mcp__intent__intent_search through ToolSearch where it is deferred, and names the intent search CLI form where the session has no mcp__intent__ tools (AC-3d66f911.1, a read). Go for code from vc on hv's word by 05:23Z. Build in a private worktree, bank it alone, and send vc the bank, its base and the result.
+- ST4ef9a52/204f35b6 (A3, XS): the Next: line of the SessionStart hook session-context.sh names Intent's index tool (AC-204f35b6.1). vc runs watch-out 37's check when it lands. Bank it alone with its one proof, and send vc the bank, its base and the result.
+- ST4ef9a52/0d379129 (D1, S): autopsy.exs gets the check grep_before_index, source hv directive 4: one finding at the first grep-class search before any index-class search in each part of a session, a compact starting a new part, and no totals (AC-0d379129.1, a test in tests/unit/test_autopsy.bats). Test runs take a slot from the Desk. Bank it alone, and send vc the bank, its base and the result.
+- ST4ef9a52/c1952b57 (C1, M): the settings template wires post-tool-symbol-context on PostToolUse for Grep|Bash, the hook adds at most CONTEXT_ROWS_MAX rows, definitions first, and says how many it left out, and it adds nothing when the search reads no file in the project (each path outside, after cd and git -C) or a pipe feeds it. Intent's own .claude/settings.json takes the template's bytes. Banked as refs/bank/dc/st4ef9a52/c1952b57/v1; proofs in the Desk's slot 01M9A3CAC56TN0BDRVEHKA31SA, then send vc the bank, its base and the result.
 
 ## TODO
 
-_(none)_
+- ST4ef9a52/9f8c7406 (C2, M) last, and only if 0d379129's findings show that Claudes still grep first after the other parts land. If they do not show it before the cut, cc proposes its cancel to vc.
 
 ## Holds
 
-- ST4ef9a52 build, the Claude side: dc's parts A2, A3, C1, C2 and D1 of dc's section (refs/bank/dc/st4ef9a52/v1/section.md, sent to cc and received by vc). Released when cc's work packages for ST4ef9a52 name dc as their builder (intent wp list ST4ef9a52) and vc gives dc the go for code after hv has seen the design. C1 also waits for hv's word through vc. C2 also waits for D1's findings, I5296638's fix and a headless drive.
+- tests/run_tests.sh drops every test path after the first, so bin/devbin test shell seals green over the first named file alone. Released when vc gives the go to file the issue and build the fix (run each path, refuse a missing one, a bats guard that two files both run), banked alone, size S.
 
 ## Watch-outs
 

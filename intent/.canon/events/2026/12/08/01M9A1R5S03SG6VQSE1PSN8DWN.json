@@ -1,0 +1,15 @@
+{
+  "id": "01M9A1R5S03SG6VQSE1PSN8DWN",
+  "ts": "2026-12-08T05:24:16.800Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST4ef9a52/0d379129 (D1, S): autopsy.exs gets the check grep_before_index, source hv directive 4: one finding at the first grep-class search before any index-class search in each part of a session, a compact starting a new part, and no totals (AC-0d379129.1, a test in tests/unit/test_autopsy.bats). Test runs take a slot from the Desk. Bank it alone, and send vc the bank, its base and the result."
+  }
+}

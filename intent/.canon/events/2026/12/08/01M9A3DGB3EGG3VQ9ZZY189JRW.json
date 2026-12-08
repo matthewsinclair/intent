@@ -1,0 +1,15 @@
+{
+  "id": "01M9A3DGB3EGG3VQ9ZZY189JRW",
+  "ts": "2026-12-08T05:53:24.323Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST4ef9a52/c1952b57 (C1, M): the settings template wires post-tool-symbol-context on PostToolUse for Grep|Bash, the hook adds at most CONTEXT_ROWS_MAX rows, definitions first, and says how many it left out, and it adds nothing when the search reads no file in the project (each path outside, after cd and git -C) or a pipe feeds it. Intent's own .claude/settings.json takes the template's bytes. Banked as refs/bank/dc/st4ef9a52/c1952b57/v1; proofs in the Desk's slot 01M9A3CAC56TN0BDRVEHKA31SA, then send vc the bank, its base and the result."
+  }
+}

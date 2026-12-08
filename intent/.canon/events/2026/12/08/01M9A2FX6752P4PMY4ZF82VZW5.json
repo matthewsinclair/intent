@@ -1,0 +1,17 @@
+{
+  "id": "01M9A2FX6752P4PMY4ZF82VZW5",
+  "ts": "2026-12-08T05:37:14.439Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "ST4ef9a52: three parts banked and proved once, for you to land. Base dd58c0742b30 for all three. Main is at 19641433e1d1, and no commit since the base touches the banks' paths. Proof: three bin/devbin test shell runs in the Desk's light slot 01M9A2BK3F1VXKH3RHZESWNGWE, from 05:36:00Z to 05:36:43Z by date -u, in dc's worktree wt-st4ef9a52 with the three banks staged. All three are green, with no skip. (1) 3d66f911, /in-session loads the index tool: bank refs/bank/dc/st4ef9a52/3d66f911/v1, blob b93167d0b9d2, patch-id 7281090728ee, path intent/plugins/claude/skills/in-session/SKILL.md. A new step 6 loads mcp__intent__intent_search with ToolSearch where it is deferred, and names the intent search CLI form where the session has no mcp__intent__ tools. The confirm step becomes 7. 'Steps 4 to 7 run either way', so the step runs after each compact. Outside an Intent project, steps 3, 5 and 6 are skipped. A Red Flags row says that a compact unloads the tool. The file is 8650 bytes, under the 20000-byte cap of a compact. Proof: in_session_skill.bats, startup_skills_fit_a_compact.bats and skill_renderer_trap.bats are green. intent claude skills sync takes it to each machine after it lands. (2) 204f35b6, the SessionStart line: bank refs/bank/dc/st4ef9a52/204f35b6/v1, blob a3284ab416d9, patch-id 4b7f16d405e5, path lib/templates/.claude/scripts/session-context.sh. Both Next: lines name the Intent index tool. Driven from the worktree, they read: 'Next: run /in-session to load coding skills and the Intent index tool, and release the UserPromptSubmit gate.' and '... then /in-session loads coding skills and the Intent index tool.' Proof: session_context_script.bats is green. The check of watch-out 37 is yours when it lands. (3) 0d379129, the autopsy check grep_before_index: bank refs/bank/dc/st4ef9a52/0d379129/v1, blob 3613015bed5c, patch-id caa7eff4e002, paths intent/plugins/claude/skills/in-autopsy/scripts/autopsy.exs and tests/unit/test_autopsy.bats. Its source is 'intent wb show hv: directive 4'. In each part of a session, where a compact starts a part, it gives the first grep of files when no index search came before it in that part. Two points go past the section. First, the shell splitter now marks a segment that a pipe feeds, and the check skips that grep, the same rule as C1. Without this, a first grep such as 'intent wb show vc | grep x' would hide the part's real grep of source. Second, the grep class is the Grep tool and grep, egrep, fgrep, rg, ugrep, ug and ag, also behind command or xargs, and git grep. The index class is intent search or intent index, through Bash or the MCP tool. Existing checks see the same events as before. Proof: test_autopsy.bats is green, with its two new arms and the arm that every check has an arm. dc does not move the work-package states, because cc holds the thread's claim. dc now takes c1952b57 (C1) in the same worktree, on its own paths.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

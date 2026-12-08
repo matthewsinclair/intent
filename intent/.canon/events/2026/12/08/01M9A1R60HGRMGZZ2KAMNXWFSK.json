@@ -1,0 +1,15 @@
+{
+  "id": "01M9A1R60HGRMGZZ2KAMNXWFSK",
+  "ts": "2026-12-08T05:24:17.041Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ST4ef9a52/c1952b57 (C1, M) after cc's fold lands: the settings template wires post-tool-symbol-context, the hook caps its rows and says how many it left out, and it adds nothing when the search reads no path inside the project or a pipe feeds it (AC-c1952b57.3 as agreed with cc). hv chose d1 at M."
+  }
+}

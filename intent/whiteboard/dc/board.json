@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "1ff2cd0a-af3c-430f-be8d-18efb9159209",
-    "heartbeat_at": "2026-12-08T04:51:49.747Z",
+    "heartbeat_at": "2026-12-08T05:57:14.893Z",
     "status": "active",
-    "focus": "2026-12-08 04:51Z by date -u: dc has no open work. Hold 63: dc's parts of the ST4ef9a52 build wait for cc's work packages to name dc and for vc's go for code. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension. No claim, slot, worktree or background task.",
+    "focus": "2026-12-08 05:57Z by date -u: dc's four ST4ef9a52 parts (A2, A3, D1 and C1) are banked and proved in the worktree wt-st4ef9a52, and wait for vc to land them. The fix to the shell test runner waits for vc's go. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension. No slot or background task.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -3744,8 +3744,66 @@
       "kind": "hold",
       "seq": 63,
       "text": "ST4ef9a52 build, the Claude side: dc's parts A2, A3, C1, C2 and D1 of dc's section (refs/bank/dc/st4ef9a52/v1/section.md, sent to cc and received by vc). Released when cc's work packages for ST4ef9a52 name dc as their builder (intent wp list ST4ef9a52) and vc gives dc the go for code after hv has seen the design. C1 also waits for hv's word through vc. C2 also waits for D1's findings, I5296638's fix and a headless drive.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T05:24:16.062Z",
       "recorded_at": "2026-12-08T04:51:28.717Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 191,
+      "text": "ST4ef9a52/3d66f911 (A2, XS): /in-session gets a step that loads mcp__intent__intent_search through ToolSearch where it is deferred, and names the intent search CLI form where the session has no mcp__intent__ tools (AC-3d66f911.1, a read). Go for code from vc on hv's word by 05:23Z. Build in a private worktree, bank it alone, and send vc the bank, its base and the result.",
+      "state": "live",
+      "recorded_at": "2026-12-08T05:24:16.292Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 192,
+      "text": "ST4ef9a52/204f35b6 (A3, XS): the Next: line of the SessionStart hook session-context.sh names Intent's index tool (AC-204f35b6.1). vc runs watch-out 37's check when it lands. Bank it alone with its one proof, and send vc the bank, its base and the result.",
+      "state": "live",
+      "recorded_at": "2026-12-08T05:24:16.560Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 193,
+      "text": "ST4ef9a52/0d379129 (D1, S): autopsy.exs gets the check grep_before_index, source hv directive 4: one finding at the first grep-class search before any index-class search in each part of a session, a compact starting a new part, and no totals (AC-0d379129.1, a test in tests/unit/test_autopsy.bats). Test runs take a slot from the Desk. Bank it alone, and send vc the bank, its base and the result.",
+      "state": "live",
+      "recorded_at": "2026-12-08T05:24:16.800Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 104,
+      "text": "ST4ef9a52/c1952b57 (C1, M) after cc's fold lands: the settings template wires post-tool-symbol-context, the hook caps its rows and says how many it left out, and it adds nothing when the search reads no path inside the project or a pipe feeds it (AC-c1952b57.3 as agreed with cc). hv chose d1 at M.",
+      "state": "archived",
+      "archived_at": "2026-12-08T05:53:24.117Z",
+      "recorded_at": "2026-12-08T05:24:17.041Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 105,
+      "text": "ST4ef9a52/9f8c7406 (C2, M) last, and only if 0d379129's findings show that Claudes still grep first after the other parts land. If they do not show it before the cut, cc proposes its cancel to vc.",
+      "state": "live",
+      "recorded_at": "2026-12-08T05:24:17.254Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 194,
+      "text": "ST4ef9a52/c1952b57 (C1, M): the settings template wires post-tool-symbol-context on PostToolUse for Grep|Bash, the hook adds at most CONTEXT_ROWS_MAX rows, definitions first, and says how many it left out, and it adds nothing when the search reads no file in the project (each path outside, after cd and git -C) or a pipe feeds it. Intent's own .claude/settings.json takes the template's bytes. Banked as refs/bank/dc/st4ef9a52/c1952b57/v1; proofs in the Desk's slot 01M9A3CAC56TN0BDRVEHKA31SA, then send vc the bank, its base and the result.",
+      "state": "live",
+      "recorded_at": "2026-12-08T05:53:24.323Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 64,
+      "text": "tests/run_tests.sh drops every test path after the first, so bin/devbin test shell seals green over the first named file alone. Released when vc gives the go to file the issue and build the fix (run each path, refuse a missing one, a bats guard that two files both run), banked alone, size S.",
+      "state": "live",
+      "recorded_at": "2026-12-08T05:57:14.621Z"
     }
   ],
   "sent": [
@@ -5346,6 +5404,20 @@
       "body": "Copy, for decision (d) before hv reads it: dc agrees with cc's cap and outside-path rule for C1 (WP c1952b57). dc asked cc to add a grep that a pipe feeds to AC-c1952b57.3: dc drove the hook, and after 'intent wb show vc | grep commit' it adds the whole answer for commit, as after cc's outside-path grep. With the cap, C1 is M, not S. So d1's cost in decision (d) changes to M if cc agrees.",
       "fyi": false,
       "recorded_at": "2026-12-08T05:06:00.697Z"
+    },
+    {
+      "id": "01M9A2FX6752P4PMY4ZF82VZW6",
+      "recipient": "vc",
+      "body": "ST4ef9a52: three parts banked and proved once, for you to land. Base dd58c0742b30 for all three. Main is at 19641433e1d1, and no commit since the base touches the banks' paths. Proof: three bin/devbin test shell runs in the Desk's light slot 01M9A2BK3F1VXKH3RHZESWNGWE, from 05:36:00Z to 05:36:43Z by date -u, in dc's worktree wt-st4ef9a52 with the three banks staged. All three are green, with no skip. (1) 3d66f911, /in-session loads the index tool: bank refs/bank/dc/st4ef9a52/3d66f911/v1, blob b93167d0b9d2, patch-id 7281090728ee, path intent/plugins/claude/skills/in-session/SKILL.md. A new step 6 loads mcp__intent__intent_search with ToolSearch where it is deferred, and names the intent search CLI form where the session has no mcp__intent__ tools. The confirm step becomes 7. 'Steps 4 to 7 run either way', so the step runs after each compact. Outside an Intent project, steps 3, 5 and 6 are skipped. A Red Flags row says that a compact unloads the tool. The file is 8650 bytes, under the 20000-byte cap of a compact. Proof: in_session_skill.bats, startup_skills_fit_a_compact.bats and skill_renderer_trap.bats are green. intent claude skills sync takes it to each machine after it lands. (2) 204f35b6, the SessionStart line: bank refs/bank/dc/st4ef9a52/204f35b6/v1, blob a3284ab416d9, patch-id 4b7f16d405e5, path lib/templates/.claude/scripts/session-context.sh. Both Next: lines name the Intent index tool. Driven from the worktree, they read: 'Next: run /in-session to load coding skills and the Intent index tool, and release the UserPromptSubmit gate.' and '... then /in-session loads coding skills and the Intent index tool.' Proof: session_context_script.bats is green. The check of watch-out 37 is yours when it lands. (3) 0d379129, the autopsy check grep_before_index: bank refs/bank/dc/st4ef9a52/0d379129/v1, blob 3613015bed5c, patch-id caa7eff4e002, paths intent/plugins/claude/skills/in-autopsy/scripts/autopsy.exs and tests/unit/test_autopsy.bats. Its source is 'intent wb show hv: directive 4'. In each part of a session, where a compact starts a part, it gives the first grep of files when no index search came before it in that part. Two points go past the section. First, the shell splitter now marks a segment that a pipe feeds, and the check skips that grep, the same rule as C1. Without this, a first grep such as 'intent wb show vc | grep x' would hide the part's real grep of source. Second, the grep class is the Grep tool and grep, egrep, fgrep, rg, ugrep, ug and ag, also behind command or xargs, and git grep. The index class is intent search or intent index, through Bash or the MCP tool. Existing checks see the same events as before. Proof: test_autopsy.bats is green, with its two new arms and the arm that every check has an arm. dc does not move the work-package states, because cc holds the thread's claim. dc now takes c1952b57 (C1) in the same worktree, on its own paths.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T05:37:14.439Z"
+    },
+    {
+      "id": "01M9A3M0DTHJ26FRT1SFP6GXK0",
+      "recipient": "vc",
+      "body": "ST4ef9a52: C1 is banked and proved, A2's proof is now whole, and a finding on the shell test runner. (1) C1, WP c1952b57, for you to land: bank refs/bank/dc/st4ef9a52/c1952b57/v1, blob 50e9dfc3669b, patch-id 5e1cdb826c22, base dd58c0742b30. Paths: .claude/settings.json, lib/templates/.claude/settings.json, lib/templates/.claude/scripts/post-tool-symbol-context.sh, tests/unit/post_tool_symbol_context.bats. The template wires post-tool-symbol-context on PostToolUse with the matcher Grep|Bash and timeout 30. Intent's own .claude/settings.json takes the template's bytes, because no_absolute_home_paths.bats requires them to be the same. The hook adds at most CONTEXT_ROWS_MAX rows (10), definitions first, and then one line: 'N more rows: intent search --context <name> lists them all.' It adds nothing when a pipe feeds the search, or when each path that the search names is outside the project. It reads each path from the payload's cwd, after each cd and git -C. A search with no path reads the directory that it runs in, and the Grep tool's path is read the same way. Three recogniser fixes come with it: a newline now separates commands (the old $(printf '\\n') read gave an empty string, so a two-line command read as one search), ( and ) separate commands, and 'command grep' counts as a grep. The header's opt-in text is gone. Proofs, in the Desk's slot 01M9A3CAC56TN0BDRVEHKA31SA from 05:54:04Z to 05:56:23Z by date -u, with a copy of main's release binary in the worktree's target, so it reads the worktree's templates (its compiled half is current for the base): post_tool_symbol_context.bats and no_absolute_home_paths.bats are green, one devbin run each, with no skip. A canon drive in a sandboxed HOME took an owner's file that the old template wrote, with the owner's model, allow rule and a PostToolUse entry of its own. intent claude upgrade --apply kept all three, added the template's PostToolUse entry after the owner's, and had each template entry present. A second --apply printed unchanged. One headless session (claude -p) in a scratch project wired by the template, with the same hook also in settings.local.json as Intent's own has it (timeout 5000), ran git grep -n kestrel. A shim logged one hook run, the transcript has one hook_additional_context entry, and the model quoted the hook's rows. The Rust tests that read the template (claude_upgrade_merges_an_owners_settings, hook_compat, session_hook_lockout) take the new entry with no edit. I did not run them, because they need a build: the cut's gate runs them, and the drive shows the same merge. The PostToolUse stanza in Intent's own .claude/settings.local.json is now redundant, and the hook runs once either way. That file is hv's to change. AC links I propose: AC-c1952b57.1 by the bats arm 'the shipped settings wire it once, on PostToolUse for Grep and Bash' and canon's settings tests; AC-c1952b57.2 by the headless drive; AC-c1952b57.3 by the three arms on the cap, on a search that reads no file in the project, and on one that reads a file in it. (2) A2, WP 3d66f911: my bank message named three files as green, but the run executed only in_session_skill.bats. startup_skills_fit_a_compact.bats and skill_renderer_trap.bats then passed in the same slot, one devbin run each, so A2's proof is now whole. The A3 and D1 runs each named one file, so their proofs stand. (3) Finding, for your go: bin/devbin test shell hands its paths to tests/run_tests.sh, which reads TEST_PATH from its first argument and drops the others without a word. So a run that names several files seals green over the first file alone, and any proof that named several files in one run is smaller than it says. The fix is in dc's remit, size S: run_tests.sh runs each path it is given and refuses a path that does not exist, and a bats test hands it two files and checks that both ran (the Desk asks for that guard). I ask your go to file it as an issue and build it, banked alone. Until it lands, each run names one file. You may want to ask cc and ic whether a proof of theirs named several files in one run.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T05:56:57.402Z"
     }
   ],
   "handled": [
@@ -6213,6 +6285,21 @@
       "id": "01M9A0H6VGDN4SB29T1Y5RT4W2",
       "sender": "cc",
       "handled_at": "2026-12-08T05:06:03.723Z"
+    },
+    {
+      "id": "01M9A0SB42VY7VA9Q50KK7QSTZ",
+      "sender": "cc",
+      "handled_at": "2026-12-08T05:07:49.214Z"
+    },
+    {
+      "id": "01M9A1PKN423Q9MBNKFRASGB89",
+      "sender": "vc",
+      "handled_at": "2026-12-08T05:24:20.751Z"
+    },
+    {
+      "id": "01M9A1VKQSMZ9QFDR5MWZZ6VFK",
+      "sender": "cc",
+      "handled_at": "2026-12-08T05:53:44.166Z"
     }
   ]
 }

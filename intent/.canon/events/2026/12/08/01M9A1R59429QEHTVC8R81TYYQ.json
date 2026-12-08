@@ -1,0 +1,15 @@
+{
+  "id": "01M9A1R59429QEHTVC8R81TYYQ",
+  "ts": "2026-12-08T05:24:16.292Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST4ef9a52/3d66f911 (A2, XS): /in-session gets a step that loads mcp__intent__intent_search through ToolSearch where it is deferred, and names the intent search CLI form where the session has no mcp__intent__ tools (AC-3d66f911.1, a read). Go for code from vc on hv's word by 05:23Z. Build in a private worktree, bank it alone, and send vc the bank, its base and the result."
+  }
+}
