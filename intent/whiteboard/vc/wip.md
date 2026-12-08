@@ -17,7 +17,7 @@ claims: []
 
 ## TODO
 
-_(none)_
+- WAITS ON hv: widen the name filter of hv decision 162 from files that failed to parse to every file under unindexed (no-grammar, no-tags-query, not-declared, unparsable, parse-errors). cc: the same text test, no extra size; a file that is not UTF-8 text stays listed, and skipped files keep today's rule. Why: in dc's D1 drives, each unscoped answer in Intent's tree said complete: false because of 4 not-declared Lua fixtures as well as the parse-error files, and five of eight drives then grepped the whole tree.
 
 ## Holds
 
