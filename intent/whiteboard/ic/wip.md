@@ -13,15 +13,15 @@ claims: []
 
 ## DOING
 
-_(none)_
+- ST4ef9a52 WPs 378a75d1 (Part 4, the search tool's description and the server instructions), 1e95293d (Part 3, intent index status lists the unindexed files) and dce065c6 (Part 2, the search notes name the files), on vc's go of 2026-12-08 after cc's bank 2 landed at 3f05951a1: one bank from main with one proof (clippy, then the tests that read them, by name, in a Desk slot), and an AT id comment over each arm from the start. Drives use temporary stores or a clone, never a real store (store rung 38). Agreed with cc: the wire names up to 20 files, so the TUI line gets its own smaller cap with And N more from paths_count(), which ic adds with that caller; design.md 6.4's bullet on the TUI line changes to match. AC-dce065c6.1 (28028856b) asks a test of unbuilt_note()'s whole 6.4 sentence.
 
 ## TODO
 
-- ST4ef9a52 WPs dce065c6 (Part 2, the search notes name the files) and 1e95293d (Part 3, intent index status lists the unindexed files), taken from cc on vc's word of 2026-12-08, banked with hold 37's WP 378a75d1 (Part 4) as one bank with one proof: clippy, then the tests that read them, by name, in a Desk slot. Each arm carries its AT id comment from the start. Starts when cc's bank of 6baaa180, 8d3b94c2 and f1c524c5 lands. cc keeps either part if it needs cc's internals, and tells ic. Agreed with cc at 07:18Z: the wire names up to 20 files (UNINDEXED_NAMED), so Part 2 gives the TUI line its own smaller cap with And N more from paths_count(); ic adds paths_count() with that first caller; ic changes design.md 6.4's bullet on the TUI line to match. AC-dce065c6.1 as cc reworded it (28028856b): Part 2 covers words() for each reason, the capped entry and the outline, and IndexFreshness::unbuilt_note() for the whole 6.4 row on the unbuilt state, which no test of cc's holds. (edited)
+_(none)_
 
 ## Holds
 
-- ST4ef9a52 WP 378a75d1 (ic's Part 4, S: the search tool's description and the server instructions), holding until WP f1c524c5 has landed its shape (paths and paths_total) and WP f2b25cd5 has its words on detection, as design.md section 8 orders. The texts go last, so their words describe what the code does.
+_(none)_
 
 ## Watch-outs
 
