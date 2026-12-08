@@ -629,9 +629,9 @@ impl IndexFreshness {
   /// Whether this index answered the whole question it was asked: it has read
   /// the whole tree, nothing is stale, no skip left a gap, and no file the
   /// question needed symbols from was one the index did not parse (issue
-  /// 0548, ST4ef9a52). A question by a name needs symbols from a file with
-  /// parse errors only when the file's text can hold the name (hv decision
-  /// 162, [`unindexed_for`]).
+  /// 0548, ST4ef9a52). A question by a name needs symbols from a file that the
+  /// index cannot read whole only when the file's text can hold the name (hv
+  /// decisions 162 and 166, [`unindexed_for`]).
   ///
   /// **A SKIP BY POLICY IS NOT INCOMPLETENESS** (issue 0430). Every whole-tree
   /// query on this repository answered `complete: false` for its binaries and
@@ -851,12 +851,13 @@ fn lang_asked(ask: &SearchQuery, lang: Option<&str>) -> bool {
 /// counts: no grammar could name its symbols.
 ///
 /// **A QUESTION BY A NAME COUNTS A FILE ONLY WHEN THE FILE CAN HOLD THE NAME**
-/// (hv decision 162). A question by a name is a def, ref or context
+/// (hv decisions 162 and 166). A question by a name is a def, ref or context
 /// question, or a text question that only the structural tier answers. For
-/// it, a file whose reason `narrowed_by_name` takes counts only when
-/// `holds_name` says that its text can hold the name ([`may_hold`]). A
-/// question with no name gives `|_| true`, and every file in the reach
-/// counts.
+/// it, a file in the reach counts only when `holds_name` says that its text
+/// can hold the name ([`may_hold`]). The rule is the same for every reason:
+/// no grammar, no tags query, a language the project does not declare, no
+/// parse, and parse errors. A question with no name gives `|_| true`, and
+/// every file in the reach counts.
 ///
 /// **NO DECLARED HALF.** One stood for scripts with no extension, which the
 /// index gave no language, and so it could name no file and did not read the
@@ -884,7 +885,7 @@ pub fn unindexed_for<'a>(
     }
     if let Some(reason) =
       crate::index::symbols::reason_for(lang, row.unindexed_reason.as_deref(), declared)
-      && (!narrowed_by_name(reason) || holds_name(&row.path))
+      && holds_name(&row.path)
     {
       files.entry((lang, reason)).or_default().push(&row.path);
     }
@@ -907,24 +908,17 @@ pub fn unindexed_for<'a>(
     .collect()
 }
 
-/// The reasons for which a question by a name counts a file only when the
-/// file can hold the name ([`unindexed_for`]). hv chose `parse-errors` alone
-/// (decision 162). **THIS IS THE ONE CONDITION**, so a wider reach changes
-/// this function and nothing else.
-fn narrowed_by_name(reason: &str) -> bool {
-  reason == crate::index::symbols::reason::PARSE_ERRORS
-}
-
 /// Whether a file's text can hold a symbol that a question by `name` matches
-/// (hv decision 162): the text holds the name's [`last_segment`], in the same
-/// case. `text` is the file's bytes, or `None` when the read failed.
+/// (hv decisions 162 and 166): the text holds the name's [`last_segment`], in
+/// the same case. `text` is the file's bytes, or `None` when the read failed.
 ///
 /// **IT RESTS ON ONE FACT: THE INDEX TAKES EACH NAME FROM THE FILE'S TEXT.**
 /// Each symbol that the question can match holds that segment in its own
 /// name, and the index takes each name from the file's text, so a file whose
-/// text does not hold the segment cannot hide a match. An extractor that
-/// builds a name, eg from a string literal, breaks this rule for its
-/// language.
+/// text does not hold the segment cannot hide a match. For a file that the
+/// index did not parse, the fact holds for each name that a parse would
+/// take. An extractor that builds a name, eg from a string literal, breaks
+/// this rule for its language.
 ///
 /// **IT KEEPS A FILE IT CANNOT JUDGE.** A failed read, or bytes that are not
 /// UTF-8, keep the file, because nothing shows that the name is absent. An
@@ -2022,37 +2016,61 @@ mod tests {
     assert_eq!(entry.paths_total, paths.len());
   }
 
-  /// hv decision 162: a question by a name counts a file with parse errors
-  /// only when the file can hold the name, and `paths_total` counts the files
-  /// it keeps. A file with any other reason counts, whatever the predicate
-  /// says.
-  #[cfg(feature = "lang-rust")]
+  /// hv decisions 162 and 166: a question by a name counts a file that the
+  /// index cannot read whole only when the file can hold the name, whatever
+  /// its reason, and `paths_total` counts the files it keeps. The rows give
+  /// each reason that this build can give. No grammar in this build lacks a
+  /// tags query, so `no-tags-query` has no row, and the rule does not read
+  /// the reason.
+  #[cfg(all(feature = "lang-rust", feature = "lang-bash"))]
   #[test]
-  fn a_file_with_parse_errors_counts_for_a_name_only_when_it_can_hold_the_name() {
-    use crate::index::symbols::reason::PARSE_ERRORS;
+  fn a_file_the_index_cannot_read_whole_counts_for_a_name_only_when_it_can_hold_the_name() {
+    use crate::index::symbols::reason::{NO_GRAMMAR, NOT_DECLARED, PARSE_ERRORS, UNPARSABLE};
+    use std::collections::BTreeSet;
     let declared = ["rust".to_string()];
+    // For each reason, a file that can hold the name and one that cannot.
     let rows = [
-      held("src/holds.rs", Some("rust"), Some(PARSE_ERRORS)),
-      held("src/lacks.rs", Some("rust"), Some(PARSE_ERRORS)),
-      held("lib/tool", Some("shell"), None),
+      held("src/broken_holds.rs", Some("rust"), Some(PARSE_ERRORS)),
+      held("src/broken_lacks.rs", Some("rust"), Some(PARSE_ERRORS)),
+      held("src/unread_holds.rs", Some("rust"), Some(UNPARSABLE)),
+      held("src/unread_lacks.rs", Some("rust"), Some(UNPARSABLE)),
+      held("lib/tool_holds", Some("shell"), None),
+      held("lib/tool_lacks", Some("shell"), None),
+      held("old/job_holds.cob", Some("cobol"), None),
+      held("old/job_lacks.cob", Some("cobol"), None),
     ];
+    let can_hold = |path: &str| path.contains("_holds");
     let every = SearchQuery::default();
-    let entries = unindexed_for(&declared, &rows, &every, |path| path == "src/holds.rs");
-    let broken = entries
+
+    let entries = unindexed_for(&declared, &rows, &every, can_hold);
+
+    let reasons: BTreeSet<&str> = entries.iter().map(|u| u.reason.as_str()).collect();
+    assert_eq!(
+      reasons,
+      BTreeSet::from([NO_GRAMMAR, NOT_DECLARED, PARSE_ERRORS, UNPARSABLE]),
+      "the rows give each reason that this build can give: {entries:?}"
+    );
+    let kept: BTreeSet<&str> = entries
       .iter()
-      .find(|u| u.reason == PARSE_ERRORS)
-      .expect("the file that can hold the name counts");
-    assert_eq!(broken.paths, vec!["src/holds.rs".to_string()]);
-    assert_eq!(broken.paths_total, 1, "the dropped file is not counted");
-    assert!(
-      entries
-        .iter()
-        .any(|u| u.reason != PARSE_ERRORS && u.paths == vec!["lib/tool".to_string()]),
-      "a file with another reason is not narrowed by the name: {entries:?}"
+      .flat_map(|u| u.paths.iter().map(String::as_str))
+      .collect();
+    let holding: BTreeSet<&str> = rows
+      .iter()
+      .map(|row| row.path.as_str())
+      .filter(|&path| can_hold(path))
+      .collect();
+    assert_eq!(
+      kept, holding,
+      "each file that can hold the name counts, and no other, whatever its reason"
+    );
+    assert_eq!(
+      entries.iter().map(|u| u.paths_total).sum::<usize>(),
+      holding.len(),
+      "a dropped file is not counted"
     );
     assert!(
-      unindexed_for(&declared, &rows[..2], &every, |_| false).is_empty(),
-      "when no file can hold the name, the entry is gone"
+      unindexed_for(&declared, &rows, &every, |_| false).is_empty(),
+      "when no file can hold the name, no entry is left"
     );
   }
 

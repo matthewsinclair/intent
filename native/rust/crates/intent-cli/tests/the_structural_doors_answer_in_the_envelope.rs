@@ -508,3 +508,22 @@ fn a_def_question_in_a_project_that_declares_no_language_names_the_script() {
     "the script is named, in the language its first line gives it: {answer}"
   );
 }
+
+/// hv decision 166: **A QUESTION BY A NAME COUNTS A FILE OF A LANGUAGE THAT
+/// THE PROJECT DOES NOT DECLARE ONLY WHEN THE FILE'S TEXT HOLDS THE NAME**, as
+/// it counts a file with parse errors. The project declares no language, and
+/// the script's text does not hold `parse_disabled`, so a question by that
+/// name is complete. A question by a name that the script holds still names
+/// the script (`a_def_question_in_a_project_that_declares_no_language_names_the_script`).
+#[test]
+fn a_question_by_a_name_that_no_undeclared_file_holds_is_complete() {
+  let dir = estate_of("undeclared-script-fixture", &[], &[("lib/tool", SCRIPT)]);
+  for question in [
+    &["search", "parse_disabled", "--kind", "def"][..],
+    &["search", "--context", "parse_disabled"][..],
+  ] {
+    let answer = envelope(&[question, &["--json"]].concat(), dir.path());
+    assert_eq!(answer["index"]["complete"], true, "{question:?}: {answer}");
+    assert!(unindexed(&answer).is_empty(), "{question:?}: {answer}");
+  }
+}
