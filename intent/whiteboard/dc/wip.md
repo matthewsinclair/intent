@@ -25,7 +25,7 @@ _(none)_
 ## Holds
 
 - Pre-cut (1), on vc's word: bin/devbin build all on a Desk heavy slot, with main still, as the first step of hv's trial plan. Released when cc's 9aa3a24d lands on main and vc asks.
-- The D1 drives for 9f8c7406 (dc's sample plan, sent to vc 2026-12-08): eight claude -p drives in a scratch clone, then D1 on their transcripts. Released when hv approves the sample and the trial pair from hold 68 is in use.
+- The D1 drives for 9f8c7406 (dc's sample plan, which vc accepted on 2026-12-08): eight claude -p drives in a scratch clone at the trial commit, then D1 on their transcripts. The kit is ready: refs/bank/dc/d1/notes.md. Released when hv approves the sample and has switched to the trial pair from hold 68, and vc gives the go. (edited)
 
 ## Watch-outs
 
