@@ -1,0 +1,16 @@
+{
+  "id": "01M99ZEM4DGY0HPPT0CFKWT4H3",
+  "ts": "2026-12-08T04:44:06.669Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 36,
+    "text": "ST4ef9a52: ic's part of the build, holding until vc gives the go for code after hv has seen the design. Parts 4 and 6 are on ic's paths (the dispatch table and the MCP tool list). For Parts 1, 2, 3 and 5, cc names the builder, and ic gives the words and the shape. cc answered ic's three questions on 2026-12-08, and ic answered cc on the built field. cc folds section v3 (refs/bank/ic/st4ef9a52/v3/section.md) and ic's answer into design.md, which is now the home of ic's words."
+  }
+}

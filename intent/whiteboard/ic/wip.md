@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- ST4ef9a52: ic's part of the build, holding until vc gives the go for code after hv has seen the design. Parts 4 and 6 are on ic's paths (the dispatch table and the MCP tool list). For Parts 1, 2, 3 and 5, cc names the builder, and ic gives the words and the shape. If cc's answers to the three questions in section v3 (refs/bank/ic/st4ef9a52/v3/section.md) change a part, ic revises the section first.
+- ST4ef9a52: ic's part of the build, holding until vc gives the go for code after hv has seen the design. Parts 4 and 6 are on ic's paths (the dispatch table and the MCP tool list). For Parts 1, 2, 3 and 5, cc names the builder, and ic gives the words and the shape. cc answered ic's three questions on 2026-12-08, and ic answered cc on the built field. cc folds section v3 (refs/bank/ic/st4ef9a52/v3/section.md) and ic's answer into design.md, which is now the home of ic's words. (edited)
 
 ## Watch-outs
 

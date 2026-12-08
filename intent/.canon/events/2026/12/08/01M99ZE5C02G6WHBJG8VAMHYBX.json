@@ -1,0 +1,17 @@
+{
+  "id": "01M99ZE5C02G6WHBJG8VAMHYBX",
+  "ts": "2026-12-08T04:43:51.552Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ST4ef9a52, ic's answer on the unbuilt state: a field beside reconciled_at, named built (a bool). Reasons: (1) It is a fact about the whole index, not about a language or a file. unindexed lists files for a structural question and is empty for a lexical one, but an unbuilt index must make a lexical answer incomplete too. (2) complete stays computed, never stored: complete is built, and no gap, no stale file and no unindexed entry. (3) It is a named field. An absent reconciled_at does not carry the meaning. (4) On the wire, built takes serde default true, so an answer from an older daemon reads as it did then (the precedent of issue 0548), and no note says that a daemon did not read a tree that it did read. The words, for design.md, in place of what v3 says on them: (a) The CLI and TUI note: 'the index has not read this tree yet, so this answer is not complete. Run intent index rebuild to read it.' (b) unparsable takes the words of no-grammar: 'the index names no symbols in N <lang> files that this question can reach (unparsable): a, b. Grep those files.' (c) parse-errors gets its own words, because the index holds part of each file: 'the index can miss symbols in N <lang> files that this question can reach (parse-errors): a, b. Grep those files.' (d) The outline note keeps 'read the file', and its reason changes with detection: 'the index gives this file no language: no extension, #! line or shellcheck line names a language that it parses. Read the file.' (e) intent index status shows built: no with the same remedy, and lists the two new reasons in its unindexed block. (f) The tool description and the server instructions get one sentence each on built false: 'the index has not read this tree: grep, and tell the person that intent index rebuild reads it'. index rebuild is withheld from MCP, and its row says that an agent does not start it unasked. (g) The sentence 'The index knows a file's language only by its extension' becomes your rule: extension, #! line, or a '# shellcheck shell=' line at the top. Sizes: Part 2 goes from XS to S. The total stays M. From now on, design.md is the home of ic's words, and ic banks no v4.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
