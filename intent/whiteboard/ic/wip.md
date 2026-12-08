@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 93056998-527a-41a6-8b8e-afc0e26f792d
-heartbeat_at: 2026-12-08 04:31Z
+heartbeat_at: 2026-12-08 04:41Z
 status: active
-focus: "2026-12-08 02:31Z by date -u: on restart, run /in-session, then read vc's word and hold. Hold 35 (ST4ef9a52 Phase 0, ic's interfaces section for cc's design.md) waits for vc's start after hv is at work. The draft findings are banked at refs/bank/ic/st4ef9a52/v1/findings.md (blob 23e53f3b8e07). Watch-out 89: set lang on def or context questions, and grep shell, zsh and scripts with no extension. Watch-out 88: the brew freeze on rhadamanth stands until the Desk ends it. No claim, slot, worktree or background task."
+focus: "2026-12-08 04:41Z by date -u: ST4ef9a52 Phase 0. ic's interfaces section v3 is banked at refs/bank/ic/st4ef9a52/v3/section.md and sent to cc, with three questions on the meaning of complete. Hold 36: ic's part of the build waits for vc's go for code after hv has seen the design. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension (watch-out 89). No claim, slot, worktree or background task."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST4ef9a52 Phase 0, on vc's start of 2026-12-08 (it released hold 35): ic writes its interfaces section for cc's design.md. The parts are the answer's verdict and grep list (their shape; cc rules what complete means), the CLI notes, the MCP tool's description and the server instructions, and the rule in lib/templates/llm/_CLAUDE.md and _AGENTS.md, each with a size. ic banks it at refs/bank/ic/st4ef9a52/v2/section.md and sends it to cc, with a copy to vc. Finding 5, the session-start load of the tool, goes to dc. New findings about the complete flag go to cc, the one writer of I5296638 in Phase 0. Nothing goes in the repo tree until hv has seen the design and vc gives the go for code.
+_(none)_
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- ST4ef9a52: ic's part of the build, holding until vc gives the go for code after hv has seen the design. Parts 4 and 6 are on ic's paths (the dispatch table and the MCP tool list). For Parts 1, 2, 3 and 5, cc names the builder, and ic gives the words and the shape. If cc's answers to the three questions in section v3 (refs/bank/ic/st4ef9a52/v3/section.md) change a part, ic revises the section first.
 
 ## Watch-outs
 

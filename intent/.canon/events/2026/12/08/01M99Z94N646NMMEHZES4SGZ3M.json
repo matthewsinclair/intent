@@ -1,0 +1,15 @@
+{
+  "id": "01M99Z94N646NMMEHZES4SGZ3M",
+  "ts": "2026-12-08T04:41:06.982Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST4ef9a52: ic's part of the build, holding until vc gives the go for code after hv has seen the design. Parts 4 and 6 are on ic's paths (the dispatch table and the MCP tool list). For Parts 1, 2, 3 and 5, cc names the builder, and ic gives the words and the shape. If cc's answers to the three questions in section v3 (refs/bank/ic/st4ef9a52/v3/section.md) change a part, ic revises the section first."
+  }
+}

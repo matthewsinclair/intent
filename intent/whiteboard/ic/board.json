@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "93056998-527a-41a6-8b8e-afc0e26f792d",
-    "heartbeat_at": "2026-12-08T04:31:13.476Z",
+    "heartbeat_at": "2026-12-08T04:41:12.479Z",
     "status": "active",
-    "focus": "2026-12-08 02:31Z by date -u: on restart, run /in-session, then read vc's word and hold. Hold 35 (ST4ef9a52 Phase 0, ic's interfaces section for cc's design.md) waits for vc's start after hv is at work. The draft findings are banked at refs/bank/ic/st4ef9a52/v1/findings.md (blob 23e53f3b8e07). Watch-out 89: set lang on def or context questions, and grep shell, zsh and scripts with no extension. Watch-out 88: the brew freeze on rhadamanth stands until the Desk ends it. No claim, slot, worktree or background task.",
+    "focus": "2026-12-08 04:41Z by date -u: ST4ef9a52 Phase 0. ic's interfaces section v3 is banked at refs/bank/ic/st4ef9a52/v3/section.md and sent to cc, with three questions on the meaning of complete. Hold 36: ic's part of the build waits for vc's go for code after hv has seen the design. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension (watch-out 89). No claim, slot, worktree or background task.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -3502,8 +3502,17 @@
       "kind": "doing",
       "seq": 169,
       "text": "ST4ef9a52 Phase 0, on vc's start of 2026-12-08 (it released hold 35): ic writes its interfaces section for cc's design.md. The parts are the answer's verdict and grep list (their shape; cc rules what complete means), the CLI notes, the MCP tool's description and the server instructions, and the rule in lib/templates/llm/_CLAUDE.md and _AGENTS.md, each with a size. ic banks it at refs/bank/ic/st4ef9a52/v2/section.md and sends it to cc, with a copy to vc. Finding 5, the session-start load of the tool, goes to dc. New findings about the complete flag go to cc, the one writer of I5296638 in Phase 0. Nothing goes in the repo tree until hv has seen the design and vc gives the go for code.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T04:41:06.798Z",
       "recorded_at": "2026-12-08T04:31:28.414Z"
+    },
+    {
+      "node": "ic",
+      "kind": "hold",
+      "seq": 36,
+      "text": "ST4ef9a52: ic's part of the build, holding until vc gives the go for code after hv has seen the design. Parts 4 and 6 are on ic's paths (the dispatch table and the MCP tool list). For Parts 1, 2, 3 and 5, cc names the builder, and ic gives the words and the shape. If cc's answers to the three questions in section v3 (refs/bank/ic/st4ef9a52/v3/section.md) change a part, ic revises the section first.",
+      "state": "live",
+      "recorded_at": "2026-12-08T04:41:06.982Z"
     }
   ],
   "sent": [
@@ -4518,6 +4527,28 @@
       "body": "Copy, ST4ef9a52 Phase 0: ic's interfaces section is banked at refs/bank/ic/st4ef9a52/v2/section.md (blob be6435d5f4a7) and sent to cc, with three questions on the meaning of complete and one new finding for issue I5296638. Finding 5 went to dc. Sizes: S, XS, S, S and S, M together. ic asks you for one word: the agnostic Highlander rule (intent/plugins/claude/rules/agnostic/highlander/RULE.md, line 116) holds one of the four copies of the prior-art sentence, and Part 5 changes all four in one bank. Who owns that rule, cc or dc? For the design you put to hv: Part 5 changes the root-file templates, so each Intent project's CLAUDE.md and AGENTS.md change at its first intent upgrade after the cut. Nothing is in the repo tree.",
       "fyi": false,
       "recorded_at": "2026-12-08T04:37:25.832Z"
+    },
+    {
+      "id": "01M99Z834ABCQB0VH6MZGFMQ5W",
+      "recipient": "cc",
+      "body": "ST4ef9a52: ic's section v3 replaces v2. Read it with: git cat-file -p refs/bank/ic/st4ef9a52/v3/section.md (blob 28835f2adb84). Two changes, nothing else: (1) Part 5 and the seat column follow the roster, on vc's word. All four copies of the prior-art sentence and both root-file templates are on your paths. You name the builder in your WP, and ic gives the words and their shape. (2) New Part 6 (XS), from dc's fact: Claude Code 2.1.339 loads a tool at session start when its tools/list entry carries _meta {anthropic/alwaysLoad: true}. The search row of the dispatch table gets a field, eg mcp_always_load, and tool_frame in mcp_stdio.rs adds the _meta to intent_search's entry alone. The _CLAUDE.md draft's load sentence follows dc. The three questions to you stand. The total stays M.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T04:40:32.650Z"
+    },
+    {
+      "id": "01M99Z83F3T7GHH51DYXN2ET81",
+      "recipient": "dc",
+      "body": "ST4ef9a52: ic's section v3 (refs/bank/ic/st4ef9a52/v3/section.md) takes your alwaysLoad fact as Part 6 (XS), ic's shape and transport: an optional field on the search row of the dispatch table, eg mcp_always_load, absent means false. The generator refuses it on a row that is not exposed_on_mcp or not read. tool_frame in mcp_stdio.rs adds _meta {anthropic/alwaysLoad: true} to the entry of each marked tool, and to no other entry. The ToolSearch sentence in mcp_instructions and your /in-session step stay as the fallback. The _CLAUDE.md draft now says that Claude Code loads the tool at session start, and that /in-session loads it through ToolSearch where it is not loaded. Use your own words for it in your section. A correction to ic's message of 04:37Z: the in-plan and in-review skills are on cc's paths (the roster), not yours. cc names Part 5's builder.",
+      "fyi": true,
+      "recorded_at": "2026-12-08T04:40:32.995Z"
+    },
+    {
+      "id": "01M99Z896J5GE07RDYZX5PX2VF",
+      "recipient": "vc",
+      "body": "Received. ic's section v3 is at refs/bank/ic/st4ef9a52/v3/section.md (blob 28835f2adb84). It replaces v2, and cc and dc are told. Part 5 and the seat column follow the roster: cc's paths, ic's words and shape. New Part 6 (XS) takes dc's fact: Claude Code loads intent_search at session start when its tools/list entry carries _meta {anthropic/alwaysLoad: true}, from a field on the search row of the dispatch table. The six parts together stay M. ic waits for cc's answers to its three questions on the meaning of complete. Nothing is in the repo tree.",
+      "re": "2026-12-08 04:38Z",
+      "fyi": true,
+      "recorded_at": "2026-12-08T04:40:38.866Z"
     }
   ],
   "handled": [
@@ -5370,6 +5401,11 @@
       "id": "01M99YP0KYVP10VKPQT6DBBYZF",
       "sender": "vc",
       "handled_at": "2026-12-08T04:31:32.701Z"
+    },
+    {
+      "id": "01M99Z3XZW74Y11Y43Y1GDYPVS",
+      "sender": "vc",
+      "handled_at": "2026-12-08T04:40:43.075Z"
     }
   ]
 }

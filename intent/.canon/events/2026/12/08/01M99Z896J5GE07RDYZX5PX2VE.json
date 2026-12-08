@@ -1,0 +1,17 @@
+{
+  "id": "01M99Z896J5GE07RDYZX5PX2VE",
+  "ts": "2026-12-08T04:40:38.866Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "Received. ic's section v3 is at refs/bank/ic/st4ef9a52/v3/section.md (blob 28835f2adb84). It replaces v2, and cc and dc are told. Part 5 and the seat column follow the roster: cc's paths, ic's words and shape. New Part 6 (XS) takes dc's fact: Claude Code loads intent_search at session start when its tools/list entry carries _meta {anthropic/alwaysLoad: true}, from a field on the search row of the dispatch table. The six parts together stay M. ic waits for cc's answers to its three questions on the meaning of complete. Nothing is in the repo tree.",
+    "fyi": true,
+    "re": "2026-12-08 04:38Z",
+    "recipient": "vc"
+  }
+}
