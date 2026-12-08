@@ -1,0 +1,16 @@
+{
+  "id": "01M9B4XAVB156RSE3EFZS0ZSGH",
+  "ts": "2026-12-08T15:38:45.995Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 174,
+    "text": "2026-12-08 15:15Z by date -u, on vc's go of 15:14Z, widened by vc at 15:17Z: issues I592f3cc and I86c2768 (XS each), one bank with an arm for each part. I592f3cc part 1: the SchemaMismatch remedy for a newer store also names an older copy that a shell or a Claude session keeps (store.rs, cc's file). Part 2: intent use <tree> prints a note after a switch. Both give the same steps from one constant, intentsvcs::switch::OLDER_COPY, beside RESTING. I86c2768: the estate reader names a worn desk's holder by its session file as it is now, so the text row, the --json form, MCP and intentd's page agree. cc read the meaning at 15:29Z and agreed, and ic made its two additions. The code and the arms are written, with no run, as refs/bank/ic/trialfix/wip-v2, in /Users/matts/Devel/scratch/intent-ic/wt-ic-trialfix on main 551951c8a. The check runs in one light slot with option 1's (hold 40) after hv answers vc's todo 115, or alone if hv chooses option 2 or 3. The CHANGELOG bank gains an entry for each issue under Fixed (hold 39). At 15:35Z ic asked vc to rule on cc's first-file finding as an issue of its own. cc then asked vc to bank that issue in one bank with cc's fix of I4a3fa16, which reads the same rule. cc has no more on ic's banks."
+  }
+}
