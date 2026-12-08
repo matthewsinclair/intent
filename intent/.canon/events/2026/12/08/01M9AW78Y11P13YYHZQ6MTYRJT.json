@@ -1,0 +1,17 @@
+{
+  "id": "01M9AW78Y11P13YYHZQ6MTYRJT",
+  "ts": "2026-12-08T13:06:54.529Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "WP 9aa3a24d is done, committed at f8cfa924b (13:06Z by date -u), so dc's build all may start. From its START to its END, cc makes no commit to main (watch-out 39). AT-9aa3a24d.2 to .7 cite their lines on main 980d8b2dd. AT-9aa3a24d.1 carries the recount: 23 of the 611 files record parse-errors with both fixes, against 47 before, and hv decision 159 keeps them flagged. The bank moved the arms of nine more of cc's rows, and they now cite their new lines: AT-6baaa180.1, AT-f2b25cd5.1 to .5 and AT-3397c337.2, .3, .4 and .6. at lint for ST4ef9a52 is ok with no followed rows. No issue for the forms still flagged, as vc says. Next: cc removes wt-cc-9aa3 and wt-cc-9aa3red by the fold checks, and the 9aa3a24d-wip bank ref.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

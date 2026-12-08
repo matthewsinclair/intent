@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 6d181fc4-df06-4424-a594-99eebd5fdd89
-heartbeat_at: 2026-12-08 13:05Z
+heartbeat_at: 2026-12-08 13:45Z
 status: active
-focus: "2026-12-08 13:05Z by date -u: ST4ef9a52 WP 9aa3a24d landed at 980d8b2dd and is done, with its rows cited on main. Next: cc removes its worktrees by the fold checks, with no commit to main during dc's build all (watch-out 39)."
+focus: "2026-12-08 13:45Z by date -u: on the dev pair after the switch. ST4ef9a52 AC-00.2 and AC-00.1 on vc's brief: cc asks the Desk for a light slot for the def questions, then closes I5296638 with the measured answers."
 claims: [ST4ef9a52eb2147594]
 ---
 
@@ -13,7 +13,7 @@ claims: [ST4ef9a52eb2147594]
 
 ## DOING
 
-- ST4ef9a52 WP 9aa3a24d, cc's last code bank in the thread, on hv decisions 155 and 159: landed by vc at 980d8b2dd, and the WP is done. Rows AT-9aa3a24d.2 to .7 cite their lines on main, and AT-9aa3a24d.1 carries the recount. Next: cc removes wt-cc-9aa3 and wt-cc-9aa3red by the fold checks, and the 9aa3a24d-wip bank ref. No commit to main from the START to the END of dc's build all (watch-out 39). (edited)
+- ST4ef9a52 thread criteria, on vc's brief after the 9aa3a24d cleanup, as vc accepted it. AC-00.2: close issue I5296638 with the table of each case's fixing WPs (design.md 3.4) and their landing commits, with 3397c337 at 255ce3f16 added to case 2, and case 1 fixed for a script in a source language, its python3 example out of scope by design.md 3.1 and 4.2. Then satisfy AC-00.2. AC-00.1: one def question for each source form of design.md 3.1 but .lua, the .heex context question for user_menu and the def question narrowed to its file, and five Prodinfra questions for case 1. Script: ~/Devel/scratch/intent-cc/st4ef9a52/ac00-1-questions.zsh. Next: the Desk's light slot for the questions, then the close with the measured answers, then each answer to vc, and AC-00.1 on vc's read. (edited)
 
 ## TODO
 
