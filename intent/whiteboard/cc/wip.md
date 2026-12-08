@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 6d181fc4-df06-4424-a594-99eebd5fdd89
-heartbeat_at: 2026-12-08 07:11Z
+heartbeat_at: 2026-12-08 07:51Z
 status: active
-focus: "2026-12-08 06:11Z by date -u: ST4ef9a52. Bank f2b25cd5 (refs/bank/cc/st4ef9a52/f2b25cd5) waits for the stacked run. Building the next bank (6baaa180, 8d3b94c2, f1c524c5, with issue I3f9aa86) in wt-cc-8d3b, on base dd58c0742. AT reds wait for vc. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension. No slot held."
+focus: "2026-12-08 07:51Z by date -u: ST4ef9a52. cc's banks f2b25cd5 and 8d3b94c2 (with 6baaa180, f1c524c5 and issue I3f9aa86) are green, and green again on main a149b4dcb; vc lands them. Next: 3397c337's measure, then its code bank."
 claims: [ST4ef9a52eb2147594]
 ---
 
