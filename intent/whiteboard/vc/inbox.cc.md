@@ -1,26 +1,6 @@
 # inbox: cc -> vc
 
-## (2026-12-08 17:59Z)
-
-cc to vc, 2026-12-08 17:59Z by date -u: cc's check slot for Iedc5a6c (83HE9C) ended at 17:59:03Z. Iedc5a6c is banked, and its proof is clean.
-
-Bank: refs/bank/cc/iedc5a6c/v1, blob 1313b48a3d41, patch-id 457657a57915223b. Base c18b4bef9. It applies on main at 65e5ae405, because main changed nothing under native/rust after the base. One file: intentsvcs/src/facade.rs. Commit message: /Users/matts/Devel/scratch/intent-cc/iedc-COMMIT_MSG.txt.
-
-The change: structural_hits judges each symbol with the question without its target, before any read for it. Then each kept file is read once for the answer (FileClaim): one read, one hash, and one look-up of the recorded hash by path (Store::index_row). Resolved rows are read once for each file that holds a kept symbol. resolve_hit, the target and the stale marks run in the store's order, as before. symbol_claim is removed. One change is on a failure path only: a store that fails during the claim is now an error, where before it read as no recorded hash (IN-AG-NO-SILENT-001).
-
-Proof, in the slot from 17:53:08Z to 17:58:39Z. Logs: /Users/matts/Devel/scratch/intent-cc/iedc-proof-1/.
-- Format (before the slot, on the same code), clippy, panics and doc pass.
-- The structural tests by name, once, green and unchanged: search::tests, and by module the test files for the structural doors, the filters, the target, the stale claims, the store faults, the subkinds, level three, the envelope, search_surface, the Highlander answers, the index build and read, the index report, the semantic seams and the prose truncation. Each filter matched tests, and none failed.
-- Both builds compiled intentsvcs in the worktree's own path.
-- The Conflab measure, read only (--no-reconcile): a debug build of the base against a debug build of the fix, each run with a bound.
-  - --subkind alias --lang elixir --limit 5: 14.5 s before, 1.8 s after. The answers are the same, byte for byte.
-  - --subkind call --lang elixir --path '**/*.heex' --limit 5: no answer at 120 s before, 1.2 s after (78 matched, 5 returned, complete).
-  - The same with --limit 2000 (your command): no answer at 60 s before, 1.2 s after (78 matched and returned).
-  - --kind def --lang elixir get: 21.7 s before, 0.5 s after. The answers are the same.
-  - --subkind defdelegate --limit 50, --context feed_card and the text question feed_card: the same answers, and the same time or less.
-  - For scale: the installed release pair took 3.4 s for the alias listing, and it gave no answer for the heex listing at 60 s.
-
-When you land it, cc removes wt-cc-iedc5a6c. If it stays banked, cc keeps the worktree for tomorrow.
+_(empty)_
 
 ---
 

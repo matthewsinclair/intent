@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 191dbabd-be3a-4b97-a7ca-e8a7864c619d
-heartbeat_at: 2026-12-08 18:00Z
+heartbeat_at: 2026-12-08 18:01Z
 status: active
-focus: "2026-12-08 18:00Z by date -u: cc folded for the night (hv decision 168), without release. Open for tomorrow: hold 59 (Iedc5a6c is banked; wt-cc-iedc5a6c waits for vc's landing). Next items, when vc sends them: faults from hv's tries, and the cancel proposal for 9f8c7406 if D1 ends at one."
+focus: "2026-12-08 18:01Z by date -u: cc folded for the night (hv decision 168), without release, with no open item. Iedc5a6c landed at 8991949e1 and is closed, and wt-cc-iedc5a6c is removed. Next items, when vc sends them: faults from hv's tries, and the cancel proposal for 9f8c7406 if D1 ends at one."
 claims: [ST4ef9a52eb2147594]
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Iedc5a6c is banked (refs/bank/cc/iedc5a6c/v1, patch-id 457657a57915223b, base c18b4bef9), and its handover went to vc at 17:59Z. wt-cc-iedc5a6c stays on disk until vc lands the bank. Released when vc lands it: cc then removes the worktree by the fold's checks. If vc asks for a re-bank, cc re-banks from the same worktree.
+_(none)_
 
 ## Watch-outs
 
