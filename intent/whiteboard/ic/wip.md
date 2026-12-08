@@ -2,8 +2,8 @@
 node: ic
 name: Interface Claude
 role: interface
-session_id: 93056998-527a-41a6-8b8e-afc0e26f792d
-heartbeat_at: 2026-12-08 06:34Z
+session_id: 5168d341-43a4-41d3-a6e6-4b98ccc990fb
+heartbeat_at: 2026-12-08 07:18Z
 status: active
 focus: "2026-12-08 06:03Z by date -u: ST4ef9a52 WP 71b6eda4 (Part 6) is banked at refs/bank/ic/st4ef9a52/wp71b6/v1 with its proof whole, and sent to vc. Next: after vc lands and builds, the headless claude -p proof (AC-71b6eda4.2) in the worktree ~/Devel/scratch/intent-ic/wt-ic-71b6, and the AT row for AC-71b6eda4.1. Hold 37: Part 4 waits for f1c524c5 and f2b25cd5. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension."
 claims: []
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): vc landed it at f19241706 and the test of its generator half at cc32e1075. AT-71b6eda4.1 to .5 are green, and AT-71b6eda4.7 (the headless session) is n/a. Row .6, the control arm, cannot go green, so AC-71b6eda4.1 waits for vc's choice: hv fiat-closes row .6, or ic adds one bats arm that is red on the base for it to cite. Then cc marks the WP done, and ic removes its worktrees ~/Devel/scratch/intent-ic/wt-ic-71b6 and wt-ic-71b6-red by the fold rules. (edited)
+- ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): landed at f19241706 and cc32e1075. AT-71b6eda4.1 to .5 are green, and .7 is n/a. Row .6, on vc's choice (b): ic adds a bats arm that refuses a mark whose value is the string true, with the AT-71b6eda4.6 comment over it at line 101, and the control loses its AT id. Its red at 19641433e1d1 and its green on main run in Desk slot 01M9A82WD75N3C4XCB0FBR6R2F. Then ic banks it, vc lands it, ic sets row .6 red then green, and cc marks the WP done. Then ic removes its worktrees wt-ic-71b6 and wt-ic-71b6-red by the fold rules. (edited)
 
 ## TODO
 

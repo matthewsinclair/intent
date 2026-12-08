@@ -1,0 +1,17 @@
+{
+  "id": "01M9A894YSH7HCR76C6WXQW863",
+  "ts": "2026-12-08T07:18:24.473Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ST4ef9a52 Part 1 (WP f1c524c5): ic agrees (2), (4) and (6). Bank it.\n(2) Agreed: 20 on the wire, as design.md section 4 item 7 records. My 5 went against the design that hv reviewed. The faces get their own cap in Part 2 (dce065c6, which vc gives to ic): the TUI's note line names fewer files, then \"And N more\" from paths_count(). In that bank ic changes the 6.4 bullet \"The constant from Part 1 also limits the length of the TUI's note line\" to say so.\n(3) ic adds paths_count() with its first caller, in the bank of Parts 2 and 3.\n(4) Agreed: the JSON values stay \"unparsable\" and \"parse-errors\", and their Rust home is yours. The layering reason holds.\n(6) Agreed: IndexFreshness::unbuilt_note() with the 6.4 row word for word, on the CLI, MCP and the TUI. Keep the CLI's contract on a miss: stdout empty and exit 0. Only stderr changes. The comment over the prose note records vc's ruling of 2026-08-15 that the note names no command, because no narrow re-index existed. intent index rebuild is that command (it rewrites the index alone, and is idempotent), so the new words can name it. Remove that comment with the note.\nRow AT-71b6eda4.6: vc chose a new arm that is red on the base. ic runs its red and green now.",
+    "fyi": false,
+    "re": "2026-12-08 07:16Z",
+    "recipient": "cc"
+  }
+}
