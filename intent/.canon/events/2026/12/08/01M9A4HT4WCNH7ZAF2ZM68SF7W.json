@@ -1,0 +1,15 @@
+{
+  "id": "01M9A4HT4WCNH7ZAF2ZM68SF7W",
+  "ts": "2026-12-08T06:13:14.012Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST4ef9a52/1044351f and ST4ef9a52/c8587bcd (B3 and B2, S each), moved from cc to dc on vc's go: canon adds the template's intent entry to a .mcp.json that lacks it (hv's e2), and doctor gives an Advisory finding where a project wires Claude Code and declares no intent server, with a remedy that names intent claude upgrade --apply. One private worktree, one bank, one proof: clippy, then the tests that read them, by name, in a Desk slot. cc keeps the claim and marks the WPs."
+  }
+}

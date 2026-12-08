@@ -1,0 +1,17 @@
+{
+  "id": "01M9A45ZT78BW23ARV6QC1QKJZ",
+  "ts": "2026-12-08T06:06:46.599Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Issue I87e22fb, the shell test runner, banked with its proof, for you to land. Bank refs/bank/dc/i87e22fb/v1, blob 3f35a562a5e5, patch-id cfd446874e24, base 18937b203ea1. Main is at 3463d50acf75, and no commit since the base touches the bank's paths. Paths: tests/run_tests.sh, tests/unit/run_tests_runs_every_path.bats and tests/README.md. tests/run_tests.sh now checks every path that it is given before any test runs. It refuses a path that does not exist, and a directory with no .bats file, and names the path. It then runs each directory through devbin's lanes runner, as before, and all the files in one bats run. With no path, it runs every Intent test, as before. The new guard makes two suites whose one test each leaves a mark. It checks that both marks exist after a run that names both. It also checks that a run naming one real file and one missing file fails, names the missing file, and leaves no mark. tests/README.md shows a run with several files. Proof, in the Desk's slot 01M9A41FPNPYJC2G870CSC33Y2 from 06:04:58Z to 06:06:31Z by date -u: the guard was red on the runner as it was, with both arms failing ('the second path did not run' and 'the runner took a missing path'). It was then green with the fix: 2 passed, no skip. intent critic shell is clean on both files. shellcheck still warns SC2155 at the existing INTENT_FIXTURE_VERSION line, which is older than this change, and I left it. The issue's files are filed in the store and ride dc's board commit. Next for dc: cc's red runs for the new arms of c1952b57 and 0d379129, on the code at dd58c0742, in a new slot.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

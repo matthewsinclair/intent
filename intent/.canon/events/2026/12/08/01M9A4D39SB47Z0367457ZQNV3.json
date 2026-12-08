@@ -1,0 +1,15 @@
+{
+  "id": "01M9A4D39SB47Z0367457ZQNV3",
+  "ts": "2026-12-08T06:10:39.545Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "cc's red runs for ST4ef9a52's six AT rows (c1952b57 at post_tool_symbol_context.bats :297, :271, :230 and the control :257; 0d379129 at test_autopsy.bats :390 and :395), held on cc's word. Released when vc rules whether the rows can go red without a run. If vc says the runs are needed: ask the Desk for a light slot, and run each file once in wt-red-dd58c07 (dd58c0742 with the landed test files and the green runs' binary). If not: remove wt-red-dd58c07 and run nothing."
+  }
+}

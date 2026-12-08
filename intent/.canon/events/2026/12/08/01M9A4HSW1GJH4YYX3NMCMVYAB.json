@@ -1,0 +1,15 @@
+{
+  "id": "01M9A4HSW1GJH4YYX3NMCMVYAB",
+  "ts": "2026-12-08T06:13:13.729Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST4ef9a52 red runs for cc, on vc decision 149: no AT row goes red without a run. One light slot, two devbin runs, one file each, in wt-red-dd58c07 (dd58c0742 with the landed test files and the green runs' binary): post_tool_symbol_context.bats for c1952b57's rows (:297, :271, :230, control :257) and test_autopsy.bats for 0d379129's (:390, :395). Send cc each run and the arms that failed; an arm that is not red on the base says so."
+  }
+}

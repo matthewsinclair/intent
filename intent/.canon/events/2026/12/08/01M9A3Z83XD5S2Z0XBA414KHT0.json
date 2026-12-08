@@ -1,0 +1,15 @@
+{
+  "id": "01M9A3Z83XD5S2Z0XBA414KHT0",
+  "ts": "2026-12-08T06:03:05.733Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I87e22fb81a56e90c"
+  },
+  "payload": {
+    "severity": "high",
+    "title": "bin/devbin test shell runs only the first test path that it is given"
+  }
+}
