@@ -1,0 +1,17 @@
+{
+  "id": "01M9BC5Y844HMVZQANFDKAMHG0",
+  "ts": "2026-12-08T17:45:48.036Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc: Iedc5a6c is open (size S, 3.6.3 had it), committed at c32354d58. A structural answer reads every index_file row once for each symbol, before the filters, so a call listing in Conflab needs about 7 minutes whatever its limit. The issue gives the measure and the fix, and cc's live message of 17:45Z answers your three questions. cc builds the fix only when you give the word (hold 58).",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
