@@ -1,0 +1,15 @@
+{
+  "id": "01M9A9KPED0QKQ501W4XC7ECC0",
+  "ts": "2026-12-08T07:41:38.637Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST4ef9a52: hv's local-build trial plan, on vc's order under hv directive 3. For each change that hv can see, landed and still to land, the one command hv runs and what hv should see, with the build step, the switch to dev and back to brew, and the rung-38 store caveat. It goes to vc as a message, not a file. Then bf168759, if cc agrees."
+  }
+}

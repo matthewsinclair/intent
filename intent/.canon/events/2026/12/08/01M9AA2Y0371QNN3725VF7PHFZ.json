@@ -1,0 +1,15 @@
+{
+  "id": "01M9AA2Y0371QNN3725VF7PHFZ",
+  "ts": "2026-12-08T07:49:57.891Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST4ef9a52/bf168759 (S), the text search ranks code hits beside prose hits, given to dc by vc with cc's agreement. Released when cc's bank 2 (with 8d3b94c2) is on main and vc says so, because bf168759 shares facade.rs and store.rs with it. Then dc starts it from main."
+  }
+}

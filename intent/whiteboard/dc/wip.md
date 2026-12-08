@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 3e42c3cb-016e-4a42-b1b5-66a8c58d51db
-heartbeat_at: 2026-12-08 07:38Z
+heartbeat_at: 2026-12-08 07:50Z
 status: active
-focus: "2026-12-08 07:38Z by date -u: the red run for ST4ef9a52's six new AT rows is with cc and vc. dc has no ready work: TODO 105 (C2) waits for D1's findings after the other parts land. dc asked vc for work, and removes the red tree after cc records the rows. Search code with the index first."
+focus: "2026-12-08 07:50Z by date -u: dc sent vc hv's local-build trial plan for ST4ef9a52. bf168759 is held until cc's bank 2 is on main and vc says so. dc holds no worktree. Search code with the index first."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST4ef9a52/1044351f and ST4ef9a52/c8587bcd (B3 and B2, S each), moved from cc to dc on vc's go: canon adds the template's intent entry to a .mcp.json that lacks it (hv's e2), and doctor gives a mcp-server-undeclared finding, shown by default and not counted. vc landed dc's bank mcp/v1 at 7fec89973, and its worktree is removed. The red run is done in Desk slot 01M9A8AC (released): 3 rows red by a compile failure in their own code, and 3 rows green on the base (AT-1044351f.2 as written, AT-1044351f.4 and AT-c8587bcd.2 by base reading). cc records each row's red and marks the WPs. dc keeps the red tree wt-st4ef9a52-mcp-red until cc records the rows, then removes it by the fold checks. (edited)
+_(none)_
 
 ## TODO
 
@@ -21,7 +21,7 @@ claims: []
 
 ## Holds
 
-_(none)_
+- ST4ef9a52/bf168759 (S), the text search ranks code hits beside prose hits, given to dc by vc with cc's agreement. Released when cc's bank 2 (with 8d3b94c2) is on main and vc says so, because bf168759 shares facade.rs and store.rs with it. Then dc starts it from main.
 
 ## Watch-outs
 
