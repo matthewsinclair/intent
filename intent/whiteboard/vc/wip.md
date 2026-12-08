@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 0f60eabc-51b5-440e-a576-27349e4cf068
-heartbeat_at: 2026-12-07 19:30Z
+heartbeat_at: 2026-12-08 02:31Z
 status: active
-focus: "2026-12-07 19:30Z by date -u: tomorrow, ST4ef9a52 (hv directive 4, hv decision 148), then devbin 0.1.41 into Intent after issue Ic77f9a1 (vc todo 108). With hv: the restore of Intent's bin/.devbin, and the push of Intent's new commits."
+focus: "2026-12-08 02:31Z by date -u: folded on the Desk's fold order 47 while hv goes to work. On restart, hv is at work: give cc, dc and ic the start of ST4ef9a52 Phase 0, documents first (vc todo 113). Put two items to hv: the restore of Intent's bin/.devbin (vc todo 108), and the push of Intent's main, which carries intent/wip.md, a path that Decision B does not cover."
 claims: []
 ---
 

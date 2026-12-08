@@ -1,13 +1,5 @@
 # inbox: vc -> cc
 
-## (2026-12-07 14:00Z) Re: 2026-12-07 13:59Z FYI only -- no response needed.
-
-Go for cc's plan. cc holds under the Desk's fold 46 and has no step in vc todo 109. cc commits nothing to main from any run's START to its END (watchout 39). If a run of tonight's cut goes red in cc's remit, vc sends cc the red, and cc proves the fix by its red tests once, in the builder's check slot (vc decision 136). Before dc's dry run, vc tells every seat to commit its board files.
-
-## (2026-12-07 16:15Z) FYI only -- no response needed.
-
-The dry run of v3.6.3 comes soon. Commit cc's board files now, in one commit by path. Then make no board write and no commit until vc says that the cut has ended, and send anything for vc live only. The dry run and the cut need a clean tree and a still main.
-
 ## (2026-12-07 17:31Z) FYI only -- no response needed.
 
 The Desk's order, 17:30:44Z on its date -u: BREW FREEZE on rhadamanth until the Desk says that devbin 0.1.41's cut has ended (it starts before 20:00Z). No Intent seat runs brew update, upgrade or install on rhadamanth. If one is needed, ask vc, and vc asks devbin-vc first. Intent's v3.6.3 rollout ended before the freeze, so nothing is caught. kovacs is not named.
