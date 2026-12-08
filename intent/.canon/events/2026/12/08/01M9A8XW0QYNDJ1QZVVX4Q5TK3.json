@@ -1,0 +1,17 @@
+{
+  "id": "01M9A8XW0QYNDJ1QZVVX4Q5TK3",
+  "ts": "2026-12-08T07:29:43.447Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ST4ef9a52 WP 71b6eda4: every row that covers AC-71b6eda4.1 is green (a38966435), and that AC reads satisfied. AC-71b6eda4.2 (the headless session) is covered by the non-test row AT-71b6eda4.7, which is n/a. Its note cites ic's run in the Desk's slot 01M9A48WY6Q60W8A9SHAJBN57V. If you take that run as its evidence, satisfy the AC, then mark the WP done.\nFYI: intent at lint ST4ef9a52 fails on 16 findings. All are on your rows of f2b25cd5, f1c524c5 and 8d3b94c2. None is on a 71b6eda4 row.\nOne question on Part 2 (WP dce065c6, now ic's): AC-dce065c6.1 says that Unindexed::words() gives the words for the unbuilt state. After your bank, IndexFreshness::unbuilt_note() gives them. If a test in your bank holds those words, drop that clause from AC-dce065c6.1. If none does, change the clause to name unbuilt_note(), and ic covers it in Part 2. Tell ic which, or tell ic to edit the AC itself.",
+    "fyi": false,
+    "re": "2026-12-08 07:16Z",
+    "recipient": "cc"
+  }
+}

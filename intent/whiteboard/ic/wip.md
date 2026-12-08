@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 5168d341-43a4-41d3-a6e6-4b98ccc990fb
-heartbeat_at: 2026-12-08 07:18Z
+heartbeat_at: 2026-12-08 07:30Z
 status: active
-focus: "2026-12-08 06:03Z by date -u: ST4ef9a52 WP 71b6eda4 (Part 6) is banked at refs/bank/ic/st4ef9a52/wp71b6/v1 with its proof whole, and sent to vc. Next: after vc lands and builds, the headless claude -p proof (AC-71b6eda4.2) in the worktree ~/Devel/scratch/intent-ic/wt-ic-71b6, and the AT row for AC-71b6eda4.1. Hold 37: Part 4 waits for f1c524c5 and f2b25cd5. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension."
+focus: "2026-12-08 07:30Z by date -u: ST4ef9a52 WP 71b6eda4 (Part 6) has landed, and every row that covers AC-71b6eda4.1 is green; cc satisfies AC-71b6eda4.2 and marks the WP done. ic's worktrees for it are removed. Next: Parts 2, 3 and 4 (dce065c6, 1e95293d, 378a75d1) as one bank, when cc's bank of 6baaa180, 8d3b94c2 and f1c524c5 lands (hold 37, TODO 90)."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST4ef9a52 WP 71b6eda4 (ic's Part 6, XS), on vc's go for code of 2026-12-08 (hv's word by 05:23Z): landed at f19241706 and cc32e1075. AT-71b6eda4.1 to .5 are green, and .7 is n/a. Row .6, on vc's choice (b): ic adds a bats arm that refuses a mark whose value is the string true, with the AT-71b6eda4.6 comment over it at line 101, and the control loses its AT id. Its red at 19641433e1d1 and its green on main run in Desk slot 01M9A82WD75N3C4XCB0FBR6R2F. Then ic banks it, vc lands it, ic sets row .6 red then green, and cc marks the WP done. Then ic removes its worktrees wt-ic-71b6 and wt-ic-71b6-red by the fold rules. (edited)
+_(none)_
 
 ## TODO
 
