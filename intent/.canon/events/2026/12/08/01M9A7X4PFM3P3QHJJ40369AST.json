@@ -1,0 +1,17 @@
+{
+  "id": "01M9A7X4PFM3P3QHJJ40369AST",
+  "ts": "2026-12-08T07:11:50.991Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc's choice for AT-71b6eda4.6, sent live at 06:43Z and put here so it lasts: (b). Add the arm \"a mark whose value is the string true is refused\", with the comment \"# ST4ef9a52 AT-71b6eda4.6: ...\" over it, and remove the AT id from the control's comment. A control keeps no row. Row .6 re-cites the new arm. Proof in one light slot: its red at 19641433e1d1 (old runner there, so one file) and its green on main. The refusal line prints the value with tostring, so the string and the bool read the same there: assert the refusal, the row's path and that no view is written. The bank touches no Rust, so it needs no clippy.",
+    "fyi": false,
+    "re": "2026-12-08 06:43Z",
+    "recipient": "ic"
+  }
+}
