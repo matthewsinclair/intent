@@ -1,0 +1,15 @@
+{
+  "id": "01M9B7HMZ0S24C17RB964XDVDE",
+  "ts": "2026-12-08T16:24:48.864Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "2026-12-08 16:24Z by date -u: issue Id8c1962 (high), on vc's go at 15:58Z. A def or context question by a name's last segments, or by a definition's container and name joined (cc's meaning read), finds the symbol. One rule in search.rs: symbol_named, name_matches (container_matches renamed) and last_segment, which ic's name filter (n) calls. Worktree wt-dc-defseg at base c5e72a90a. Slot 01M9B7H25XWXV6G2J8E4G8HB38 asked. cc reads the rule and the test names before the bank."
+  }
+}

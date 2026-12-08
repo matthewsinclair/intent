@@ -1,0 +1,15 @@
+{
+  "id": "01M9B7XDP1AAZWWH55043Y46YM",
+  "ts": "2026-12-08T16:31:14.625Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Remove worktree ~/Devel/scratch/intent-dc/wt-dc-defseg, and unclaim ISSUE:Id8c1962, once vc has landed refs/bank/dc/st4ef9a52/defseg/v1 (patch-id 0a1079ca3102) on main. Until then the worktree and the claim stay. ic's name filter (n) bases on this bank."
+  }
+}
