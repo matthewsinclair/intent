@@ -1,0 +1,15 @@
+{
+  "id": "01M9B8AF8YB0D7EDR3ZK01T3PE",
+  "ts": "2026-12-08T16:38:22.247Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I46783aa8dd3a9fc0"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "A context question by a module's or a type's name does not find the calls written through it"
+  }
+}

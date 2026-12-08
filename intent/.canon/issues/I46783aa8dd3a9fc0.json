@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I46783aa8dd3a9fc0",
+  "origin": "01M9B8AF8YB0D7EDR3ZK01T3PE",
+  "realised": true,
+  "slug": "a-context-question-by-a-module-s-or-a-type-s-nam",
+  "title": "A context question by a module's or a type's name does not find the calls written through it",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-12-08",
+  "reporter": "Matthew Sinclair",
+  "body": "Found on 2026-12-08 by dc while it fixed issue Id8c1962. cc read a match by qualifier as a separate change from that issue. Seen on main at 7c57c6797.\n\n- A context question by a module's name finds the module's definition and the references whose own name is that name, eg an alias. It does not find a call written through the module, eg `LogText.render(..)` in Elixir or `Store::open(..)` in Rust. The own name of such a call is `render` or `open`, and the module is its qualifier.\n- So a context question cannot say where a module or a type is used. In an Elixir project a remote call is the main use of a module. A Claude that asks the index where a module is used gets its aliases only, and then greps. hv directive 4 says that Claudes use the index for all source code.\n- Id8c1962's Expected said that a context question by the short name finds \"the same definition and its calls\". Its fix finds the definition and the references written with the module's name, and its Resolution line names this limit.\n\nExpected: a context question by a module's or a type's name also finds each reference whose qualifier that name names, by the rule that names a symbol (search::name_matches: whole, or by its last segments after `::` or `.`, in the same case). A context question by a qualified name, eg `LogText.render` or `Store::open`, finds the calls written with that qualifier and name. cc reads the meaning before the build.\n\nRelated: Id8c1962 (a def question by a short name, landed at 7c57c6797).\n"
+}
