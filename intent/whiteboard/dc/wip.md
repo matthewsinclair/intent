@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: a5c2edc1-c731-4085-973a-9933b1c6908a
-heartbeat_at: 2026-12-08 16:57Z
+heartbeat_at: 2026-12-08 17:03Z
 status: active
-focus: "2026-12-08 16:57Z by date -u: vc landed dc's I46783aa fix at a2442b1d7. dc closed the issue with its Resolution line and removed wt-dc-qualref by the fold's checks (attic ref set). dc is idle. Todos 107 to 109 run once at the final HEAD, after ic's MCP-text fix and CHANGELOG land and hv has tried the rebuilt pair; todo 105 waits on the D1 ruling."
+focus: "2026-12-08 17:03Z by date -u: on vc's order, dc prepared the build at the final HEAD (todo 111) and releasing.md step 2 (todos 107 to 109). The known-defects kit is restored and checked, the shots judge is self-tested, and the commands are banked in refs/bank/dc/step2/plan.md. dc runs nothing that needs a slot until vc says to ask. Todo 105 waits on the D1 ruling."
 claims: []
 ---
 
@@ -19,8 +19,9 @@ _(none)_
 
 - ST4ef9a52/9f8c7406 (C2, M) last, and only if 0d379129's findings show that Claudes still grep first after the other parts land. If they do not show it before the cut, cc proposes its cancel to vc.
 - Pre-cut, releasing.md step 2, once at the final HEAD, after hv's trial and the ruling on 9f8c7406 (vc's order): re-drive docs/known-defects.md whole against the pair built at that HEAD, in a fresh scratch project under an isolated HOME. Retitle it for the release and bank the page. Bank with it the fix to step 2's pointer to earlier kits: git for-each-ref 'refs/bank/*/kd*/**' lists the nested ones (vc's yes). The kit is ready and self-tested: refs/bank/dc/kd/next-notes.md. Until then: no drive. (edited)
-- Pre-cut, releasing.md step 2, from ic's todo 91 on vc's word: the explorer's screenshots (gen_explorer_shots.sh) once at the final HEAD, after hv's trial and the ruling on 9f8c7406, because WP dce065c6 changed the TUI's info row and the trial may change it again. Judge each changed PNG with magick compare and commit only one that differs. In the slot it needs, with main still.
-- Pre-cut, releasing.md step 2, on vc's word: regenerate both reference halves at the final HEAD, after the page commit, against --baseline of the last tag. Read the diff and commit both halves together, as at 3.6.3 (d92b1f76d). With main still.
+- Pre-cut, releasing.md step 2, from ic's todo 91 on vc's word: the explorer's screenshots (gen_explorer_shots.sh) once at the final HEAD, after hv's trial and the ruling on 9f8c7406, because WP dce065c6 changed the TUI's info row and the trial may change it again. Judge each changed PNG with magick compare and commit only one that differs. In the slot it needs, with main still. The judge is refs/bank/dc/step2/judge_shots.zsh, self-tested in a scratch repository, and the commands are in refs/bank/dc/step2/plan.md, section B2. (edited)
+- Pre-cut, releasing.md step 2, on vc's word: regenerate both reference halves at the final HEAD, after the page commit, against --baseline of the last tag. Read the diff and commit both halves together, as at 3.6.3 (d92b1f76d). With main still. The commands are in refs/bank/dc/step2/plan.md, section B3. The baseline is v3.6.3 and reads, and each committed page reports against v3.6.2, so each page's baseline row moves. (edited)
+- Pre-cut, on vc's order: build the pair at the final HEAD (after ic's MCP-text fix and CHANGELOG land) in ONE heavy slot, when vc says to ask: bin/devbin build all with main still from START to END (watchout 39), then intent daemon restart, and intent --version names that HEAD. hv then tries the pair, and step 2 (todos 107 to 109) runs on it if the tries pass. Commands: refs/bank/dc/step2/plan.md, section A.
 
 ## Holds
 

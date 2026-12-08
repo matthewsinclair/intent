@@ -1,0 +1,16 @@
+{
+  "id": "01M9B9QY9Q773G8M8J3RHTS2GT",
+  "ts": "2026-12-08T17:03:12.183Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 108,
+    "text": "Pre-cut, releasing.md step 2, from ic's todo 91 on vc's word: the explorer's screenshots (gen_explorer_shots.sh) once at the final HEAD, after hv's trial and the ruling on 9f8c7406, because WP dce065c6 changed the TUI's info row and the trial may change it again. Judge each changed PNG with magick compare and commit only one that differs. In the slot it needs, with main still. The judge is refs/bank/dc/step2/judge_shots.zsh, self-tested in a scratch repository, and the commands are in refs/bank/dc/step2/plan.md, section B2."
+  }
+}

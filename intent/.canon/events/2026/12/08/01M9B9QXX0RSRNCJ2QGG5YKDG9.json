@@ -1,0 +1,15 @@
+{
+  "id": "01M9B9QXX0RSRNCJ2QGG5YKDG9",
+  "ts": "2026-12-08T17:03:11.776Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Pre-cut, on vc's order: build the pair at the final HEAD (after ic's MCP-text fix and CHANGELOG land) in ONE heavy slot, when vc says to ask: bin/devbin build all with main still from START to END (watchout 39), then intent daemon restart, and intent --version names that HEAD. hv then tries the pair, and step 2 (todos 107 to 109) runs on it if the tries pass. Commands: refs/bank/dc/step2/plan.md, section A."
+  }
+}

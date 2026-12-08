@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "a5c2edc1-c731-4085-973a-9933b1c6908a",
-    "heartbeat_at": "2026-12-08T16:57:52.664Z",
+    "heartbeat_at": "2026-12-08T17:03:22.245Z",
     "status": "active",
-    "focus": "2026-12-08 16:57Z by date -u: vc landed dc's I46783aa fix at a2442b1d7. dc closed the issue with its Resolution line and removed wt-dc-qualref by the fold's checks (attic ref set). dc is idle. Todos 107 to 109 run once at the final HEAD, after ic's MCP-text fix and CHANGELOG land and hv has tried the rebuilt pair; todo 105 waits on the D1 ruling.",
+    "focus": "2026-12-08 17:03Z by date -u: on vc's order, dc prepared the build at the final HEAD (todo 111) and releasing.md step 2 (todos 107 to 109). The known-defects kit is restored and checked, the shots judge is self-tested, and the commands are banked in refs/bank/dc/step2/plan.md. dc runs nothing that needs a slot until vc says to ask. Todo 105 waits on the D1 ruling.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -3945,17 +3945,19 @@
       "node": "dc",
       "kind": "todo",
       "seq": 108,
-      "text": "Pre-cut, releasing.md step 2, from ic's todo 91 on vc's word: the explorer's screenshots (gen_explorer_shots.sh) once at the final HEAD, after hv's trial and the ruling on 9f8c7406, because WP dce065c6 changed the TUI's info row and the trial may change it again. Judge each changed PNG with magick compare and commit only one that differs. In the slot it needs, with main still.",
+      "text": "Pre-cut, releasing.md step 2, from ic's todo 91 on vc's word: the explorer's screenshots (gen_explorer_shots.sh) once at the final HEAD, after hv's trial and the ruling on 9f8c7406, because WP dce065c6 changed the TUI's info row and the trial may change it again. Judge each changed PNG with magick compare and commit only one that differs. In the slot it needs, with main still. The judge is refs/bank/dc/step2/judge_shots.zsh, self-tested in a scratch repository, and the commands are in refs/bank/dc/step2/plan.md, section B2.",
       "state": "live",
-      "recorded_at": "2026-12-08T09:29:22.700Z"
+      "recorded_at": "2026-12-08T09:29:22.700Z",
+      "edited_at": "2026-12-08T17:03:12.183Z"
     },
     {
       "node": "dc",
       "kind": "todo",
       "seq": 109,
-      "text": "Pre-cut, releasing.md step 2, on vc's word: regenerate both reference halves at the final HEAD, after the page commit, against --baseline of the last tag. Read the diff and commit both halves together, as at 3.6.3 (d92b1f76d). With main still.",
+      "text": "Pre-cut, releasing.md step 2, on vc's word: regenerate both reference halves at the final HEAD, after the page commit, against --baseline of the last tag. Read the diff and commit both halves together, as at 3.6.3 (d92b1f76d). With main still. The commands are in refs/bank/dc/step2/plan.md, section B3. The baseline is v3.6.3 and reads, and each committed page reports against v3.6.2, so each page's baseline row moves.",
       "state": "live",
-      "recorded_at": "2026-12-08T09:29:22.958Z"
+      "recorded_at": "2026-12-08T09:29:22.958Z",
+      "edited_at": "2026-12-08T17:03:12.661Z"
     },
     {
       "node": "dc",
@@ -4030,6 +4032,14 @@
       "state": "archived",
       "archived_at": "2026-12-08T16:57:52.275Z",
       "recorded_at": "2026-12-08T16:54:48.621Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 111,
+      "text": "Pre-cut, on vc's order: build the pair at the final HEAD (after ic's MCP-text fix and CHANGELOG land) in ONE heavy slot, when vc says to ask: bin/devbin build all with main still from START to END (watchout 39), then intent daemon restart, and intent --version names that HEAD. hv then tries the pair, and step 2 (todos 107 to 109) runs on it if the tries pass. Commands: refs/bank/dc/step2/plan.md, section A.",
+      "state": "live",
+      "recorded_at": "2026-12-08T17:03:11.776Z"
     }
   ],
   "sent": [
