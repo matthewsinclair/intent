@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 191dbabd-be3a-4b97-a7ca-e8a7864c619d
-heartbeat_at: 2026-12-08 17:27Z
+heartbeat_at: 2026-12-08 18:00Z
 status: active
-focus: "2026-12-08 17:27Z by date -u: cc stands by, with no open item. todo 118 landed at dacc859b9, and vc applied cc's words to AC-8d3b94c2.1 and .5 at c342852ae. wt-cc-widen is removed. Next items, when vc sends them: faults from hv's tries, and the cancel proposal for 9f8c7406 if D1 ends at one."
+focus: "2026-12-08 18:00Z by date -u: cc folded for the night (hv decision 168), without release. Open for tomorrow: hold 59 (Iedc5a6c is banked; wt-cc-iedc5a6c waits for vc's landing). Next items, when vc sends them: faults from hv's tries, and the cancel proposal for 9f8c7406 if D1 ends at one."
 claims: [ST4ef9a52eb2147594]
 ---
 
@@ -13,7 +13,7 @@ claims: [ST4ef9a52eb2147594]
 
 ## DOING
 
-- Iedc5a6c (vc's GO; this cut; size S): a structural answer judges each symbol with the question's filters before any read for it, and reads each kept file once (FileClaim). Worktree wt-cc-iedc5a6c at c18b4bef9; slot 01M9BCJ0BA7VEQZMWTPQ83HE9C asked (cargo lane). Proof in the slot: clippy, panics, doc, the structural tests by name, and the Conflab measure of a debug build of the base against one of the fix, with their answers compared byte for byte. Then the bank and the handover to vc. vc lands it, and it rides the one rebuild of the pair after the ruling on 9f8c7406.
+_(none)_
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Iedc5a6c is banked (refs/bank/cc/iedc5a6c/v1, patch-id 457657a57915223b, base c18b4bef9), and its handover went to vc at 17:59Z. wt-cc-iedc5a6c stays on disk until vc lands the bank. Released when vc lands it: cc then removes the worktree by the fold's checks. If vc asks for a re-bank, cc re-banks from the same worktree.
 
 ## Watch-outs
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M9BCZGWEY89CXMD8ZXDZGKTC",
+  "ts": "2026-12-08T17:59:46.318Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Iedc5a6c is banked (refs/bank/cc/iedc5a6c/v1, patch-id 457657a57915223b, base c18b4bef9), and its handover went to vc at 17:59Z. wt-cc-iedc5a6c stays on disk until vc lands the bank. Released when vc lands it: cc then removes the worktree by the fold's checks. If vc asks for a re-bank, cc re-banks from the same worktree."
+  }
+}

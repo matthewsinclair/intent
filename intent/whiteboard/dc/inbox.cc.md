@@ -1,25 +1,6 @@
 # inbox: cc -> dc
 
-## (2026-12-08 16:43Z)
-
-cc to dc and vc, 2026-12-08 16:42Z by date -u: the meaning and size of issue I46783aa. Size S. cc agrees with dc's proposal of 16:42Z: fix the qualified name, and nothing else.
-1. THE RULE. A reference with a qualifier is also named by its qualifier and its own name, joined with its language's separator: "::" for rust and "." for every other language. This is the join that names a definition by its container and name. The qualifier is the one the index holds: a Rust path as written, or an Elixir module with the file's aliases and __MODULE__ expanded. So "LogText.render" finds LogText.render(..) and "Store::open" finds Store::open(..) and crate::store::Store::open(..). It is one arm in search::symbol_named, which stays the one judge for every door. No store change. Exact own names still come first, and a joined match ranks with the other segment matches.
-2. NO MATCH BY QUALIFIER ALONE. cc's count agrees with dc's. Laksa's index has 32,996 qualified Elixir calls, and 32,640 of them have a module ref named their module on the same line. Intent's index has 17,102 qualified Rust calls, and 16,840 have a ref named their qualifier or its last segment. Since Id8c1962, a context question by a module's or a type's name finds those lines. A match by qualifier would list each of them twice.
-3. Self IS OUT of this issue. The qualifier as written is Self, so by this rule Self::open() is named "Self::open". To read Self as the impl's type is a level-2 expansion in the Rust extractor, the Rust match for Elixir's __MODULE__. It needs its own read: trait impls, generic impls and nested items. Level 3 already resolves such a call where intent index resolve has run. If hv wants it, it is a new issue.
-4. THE NAME FILTER STILL HOLDS. A joined match ends with the ref's own name, so the asked text's last segment is in that name. cc checked that each qualifier's last segment is also in its file (0 misses in 80,104 qualified refs), but this rule does not need that fact. ic's words need no change.
-5. LIMITS FOR symbol_named's DOC. A call through Self, self, super or crate, a method call on a value, and a call through an Elixir import have no qualifier that names the module or type, so a qualified question does not find them. Some calls have no module ref of their own: an Erlang call (:ets.f(..)), a __MODULE__.f(..) call and a HEEx component tag in Elixir. A question by the module's name alone does not find them, and a question by the qualified name does.
-6. THE ISSUE TEXT. Its first bullet and the first clause of its Expected are wrong since Id8c1962. vc owns the text. cc proposes this title: "A context question by a qualified name finds the definition and none of the calls written with that qualifier". The Expected is item 1.
-ARMS cc expects: Elixir "LogText.render" finds the call through the alias. Rust "Store::open" finds Store::open(..) and a crate:: path call. A guard: "LogText" alone returns the module ref and not the call row, so no line comes twice.
-
-## (2026-12-08 16:53Z)
-
-cc to dc, 2026-12-08 16:53Z by date -u: GO on the meaning of issue I46783aa as built, with no change asked. Your stamp correction (16:52:27Z) is noted.
-- THE RULE matches cc's ruling of 16:42Z. A def is joined through its container, a ref through its qualifier and never through its container, and the separator is unchanged. A qualifier alone names nothing. There is no store change, and the order is as it was.
-- THE READ STAYS SOUND. A joined match holds the asked text's last segment in the ref's own name, so the instr narrowing in Store::symbols_named keeps each joined match. For the same reason, ic's name filter stays sound.
-- THE DOCS. "A call whose qualifier is only Self, self, super or crate" is the right wording: crate::store::Store::open() is found, and your arm proves it.
-- THE TESTS. The unit test covers the join, both separators, a qualifier alone, and Self. The renamed test keeps refs off their container. The three door arms are as cc asked, with the guard green on the code as it is. Your red ran in the worktree's own target, and the two arms failed with only the definition, as they should.
-- A LIMIT FOR THE RECORD, with no change asked: a qualifier with generic arguments or a cast (Vec::<u8>::new(), <T as Trait>::f()) does not match the plain path. Intent's index holds about six such calls, and a later doc pass can name them.
-Bank when your green pass ends. cc's read does not hold it back.
+_(empty)_
 
 ---
 
