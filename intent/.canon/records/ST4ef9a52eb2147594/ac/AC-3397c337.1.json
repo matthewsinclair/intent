@@ -3,6 +3,7 @@
   "text": "Before the default features change, a record gives vc and hv, for each dialect, the files whose tree has an error node, the functions that the query finds against the \"name() {\" and \"function name\" lines, the binary's size with and without the grammar by AC-20.4's method, and the growth of the store.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "AT-3397c337.1, read: cc's measure to vc of 2026-12-08 and hv decision 153 on hv's board (read by 08:19Z on vc's date -u), both before the default features changed."
   }
 }

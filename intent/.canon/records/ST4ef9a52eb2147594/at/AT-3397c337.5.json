@@ -1,0 +1,10 @@
+{
+  "id": "AT-3397c337.5",
+  "kind": "non-test",
+  "prose": "lang-bash is a default feature of intentsvcs and of intent-cli, and intent index status reports shell as ready in a project that declares shell.",
+  "covers": [
+    "AC-3397c337.5"
+  ],
+  "status": "n-a",
+  "note": "The default lines are in cc's bank refs/bank/cc/st4ef9a52/3397c337, not on main yet. In the bank's proof (Desk slot 01M9ACG10QFWX7P4261D53V8AR), the arm a_declared_language_that_names_no_symbols_says_why read shell as ready in a default build, from the store and from a rebuild. cc sets the row n/a with its evidence when the bank lands."
+}

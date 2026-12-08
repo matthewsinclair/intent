@@ -1,0 +1,14 @@
+{
+  "id": "01M9ADB3D296SRFHWA8ADSN1S9",
+  "ts": "2026-12-08T08:46:51.300Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST4ef9a52eb2147594/AC-3397c337.1"
+  },
+  "payload": {
+    "evidence": "AT-3397c337.1, read: cc's measure to vc of 2026-12-08 and hv decision 153 on hv's board (read by 08:19Z on vc's date -u), both before the default features changed."
+  }
+}

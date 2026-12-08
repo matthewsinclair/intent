@@ -1,0 +1,10 @@
+{
+  "id": "AT-3397c337.1",
+  "kind": "non-test",
+  "prose": "Before the default features changed, a record gave vc and hv the shell grammar's measure: for each dialect, the files whose tree has an error node and the functions that the query finds against the name() { and function name lines, the binary's size with and without the grammar by AC-20.4's method, and the store's growth.",
+  "covers": [
+    "AC-3397c337.1"
+  ],
+  "status": "n-a",
+  "note": "cc sent the measure to vc on 2026-12-08 (run3 of the fleet's git-tracked shell files), and vc put it to hv. hv ruled on it in decision 153, which records the binary's cost of 1,378,576 bytes and its share of today's release binary. The record exists, so the row is n/a."
+}
