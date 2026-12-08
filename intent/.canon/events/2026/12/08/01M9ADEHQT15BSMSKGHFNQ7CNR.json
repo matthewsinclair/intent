@@ -1,0 +1,15 @@
+{
+  "id": "01M9ADEHQT15BSMSKGHFNQ7CNR",
+  "ts": "2026-12-08T08:48:44.283Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After the last part of ST4ef9a52 lands: step 2's explorer screenshots (gen_explorer_shots.sh), because WP dce065c6 changed the TUI's info row. vc books the slot with the other pre-cut runs."
+  }
+}

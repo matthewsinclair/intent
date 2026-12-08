@@ -1,0 +1,15 @@
+{
+  "id": "01M9ADEHGRG8YS17Z2YSN6WKRG",
+  "ts": "2026-12-08T08:48:44.056Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "The CHANGELOG section of the next release (releasing.md step 2), on vc's NEXT of 2026-12-08: the issues closed since v3.6.3, read from their landing commits, and the changes of ST4ef9a52 that a user can see, in STE, headed for X.Y.Z. Draft now. Bank it after the last part of ST4ef9a52 lands. vc reads it once, with no run."
+  }
+}

@@ -3,7 +3,7 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 5168d341-43a4-41d3-a6e6-4b98ccc990fb
-heartbeat_at: 2026-12-08 08:45Z
+heartbeat_at: 2026-12-08 08:54Z
 status: active
 focus: "2026-12-08 08:45Z by date -u: ST4ef9a52 WPs dce065c6, 1e95293d and 378a75d1 are on main at 0d2388b43 and done. Their rows are green or satisfied, and wt-ic-p234 is removed. Now: one read of the shape of dc's f0ff58b9 diff, which pins ic's rule home. Then hold for vc's word."
 claims: []
@@ -13,15 +13,15 @@ claims: []
 
 ## DOING
 
-_(none)_
+- The CHANGELOG section of the next release (releasing.md step 2), on vc's NEXT of 2026-12-08: the issues closed since v3.6.3, read from their landing commits, and the changes of ST4ef9a52 that a user can see, in STE, headed for X.Y.Z. Draft now. Bank it after the last part of ST4ef9a52 lands. vc reads it once, with no run.
 
 ## TODO
 
-_(none)_
+- After the last part of ST4ef9a52 lands: step 2's explorer screenshots (gen_explorer_shots.sh), because WP dce065c6 changed the TUI's info row. vc books the slot with the other pre-cut runs.
 
 ## Holds
 
-- Until vc gives ic its next work. vc, 2026-12-08 at its LANDED of 0d2388b43: no ic work is ready in ST4ef9a52. vc's one ask, the read of the shape of dc's f0ff58b9 diff, is done, and dc has ic's word changes.
+_(none)_
 
 ## Watch-outs
 
