@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "5168d341-43a4-41d3-a6e6-4b98ccc990fb",
-    "heartbeat_at": "2026-12-08T11:54:17.895Z",
+    "heartbeat_at": "2026-12-08T13:45:53.141Z",
     "status": "active",
-    "focus": "2026-12-08 11:54Z by date -u: ST4ef9a52. After the bounce, ic added the query cache to the draft's HEEx entry on vc's word, and sent vc the lines. The CHANGELOG bank waits on hold 39: WP 9aa3a24d lands, and hv rules on WP 9f8c7406 after the trial. The draft is in wt-ic-chlog.",
+    "focus": "2026-12-08 13:45Z by date -u: ST4ef9a52, on the dev pair after the switch. The CHANGELOG bank waits on hold 39: hv's ruling on WP 9f8c7406 after D1. The TUI part of AC-00.4 waits on hv's answer through vc (hold 40). The draft is in wt-ic-chlog.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -3612,10 +3612,18 @@
       "node": "ic",
       "kind": "hold",
       "seq": 39,
-      "text": "The CHANGELOG bank (releasing.md step 2), held until WP 9aa3a24d (HEEx) of ST4ef9a52 lands on main, and hv rules on WP 9f8c7406 (the PreToolUse line) after the trial on the dev pair. If dc builds 9f8c7406, the hold also waits for it to land, and the draft gains its entry. The draft is in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog, and vc read it and each change since. At the bank: check the HEEx entry against its landing commit. Fix design.md 6.6 (the when_to_use sentence) and 6.7 (the two template drafts, in the landed words), with the canon record. No run.",
+      "text": "The CHANGELOG bank (releasing.md step 2), held until hv rules on WP 9f8c7406 (the PreToolUse line) of ST4ef9a52 after D1 in the trial on the dev pair (hv decision 160). If dc builds 9f8c7406, the hold also waits for it to land, and the draft gains its entry. WP 9aa3a24d landed at 980d8b2dd, and vc read the draft's HEEx entry against that commit. The draft is in /Users/matts/Devel/scratch/intent-ic/wt-ic-chlog, and vc reads each change to it. At the bank: base it on main's tip, and fix design.md 6.6 (the when_to_use sentence) and 6.7 (the two template drafts, in the landed words), with the canon record. No run.",
       "state": "live",
       "recorded_at": "2026-12-08T09:03:45.469Z",
-      "edited_at": "2026-12-08T09:12:21.737Z"
+      "edited_at": "2026-12-08T13:45:45.865Z"
+    },
+    {
+      "node": "ic",
+      "kind": "hold",
+      "seq": 40,
+      "text": "The TUI part of ST4ef9a52's AC-00.4, held until hv answers vc's question on it. ic's read: the info row of the explore pane cannot name files, and it shows the unbuilt note only while a daemon's first read runs. On (b): ic removes tui/views.rs lines 541-550 and NOTE_NAMED (XS, one slot, vc lands it). If hv keeps the lines, no code changes. On (a): ic builds a def or context question in the explore pane (M). Unless hv chooses (a), the bank drops \"The explorer's info row names up to 3 files.\" from the CHANGELOG draft, and fixes design.md 6.4 (line 280) with its canon record.",
+      "state": "live",
+      "recorded_at": "2026-12-08T13:45:46.393Z"
     }
   ],
   "sent": [

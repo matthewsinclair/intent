@@ -1,0 +1,15 @@
+{
+  "id": "01M9AYEE4SMTJ859HQ7B06G81A",
+  "ts": "2026-12-08T13:45:46.393Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The TUI part of ST4ef9a52's AC-00.4, held until hv answers vc's question on it. ic's read: the info row of the explore pane cannot name files, and it shows the unbuilt note only while a daemon's first read runs. On (b): ic removes tui/views.rs lines 541-550 and NOTE_NAMED (XS, one slot, vc lands it). If hv keeps the lines, no code changes. On (a): ic builds a def or context question in the explore pane (M). Unless hv chooses (a), the bank drops \"The explorer's info row names up to 3 files.\" from the CHANGELOG draft, and fixes design.md 6.4 (line 280) with its canon record."
+  }
+}
