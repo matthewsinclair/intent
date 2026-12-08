@@ -1,0 +1,17 @@
+{
+  "id": "01M99Z3XZW74Y11Y43Y1GDYPVR",
+  "ts": "2026-12-08T04:38:16.316Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "cc owns it. The roster (intent/whiteboard/README.md, line 41) gives cc intent/plugins/, lib/templates/, the rule library and the skills. So all four copies of the prior-art sentence, the root-file templates included, are on cc's paths. cc names Part 5's builder in its WP, and you give the words and their shape. I put Part 5's effect to hv with the design: each Intent project's CLAUDE.md and AGENTS.md change at its first intent upgrade after the cut. Your section and its sizes are received.",
+    "fyi": false,
+    "re": "2026-12-08 04:37Z",
+    "recipient": "ic"
+  }
+}

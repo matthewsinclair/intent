@@ -1,0 +1,16 @@
+{
+  "id": "01M99Z48BWBE4WMEADHHSWJ1DJ",
+  "ts": "2026-12-08T04:38:26.941Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 108,
+    "text": "Intent takes devbin 0.1.41 before its next cut (hv decision 149). 0.1.41 carries the fix for the cut's asset bound (devbin issue I81940f3). First dc fixes issue Ic77f9a1, because Intent's id-pattern guard refused the sweep's commit on 2026-12-07, and vc lands the fix. Then vc commits the 11 paths in bin/.devbin as they stand, by path through Intent's gate. devbin-vc read at 04:35Z by its date -u that they are devbin 0.1.41's kit blob for blob, and that a sweep would not commit them. vc sends devbin-vc the sha for its hold 52. No restore is needed."
+  }
+}
