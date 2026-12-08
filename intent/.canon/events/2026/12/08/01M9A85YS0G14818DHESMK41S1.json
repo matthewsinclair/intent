@@ -1,0 +1,16 @@
+{
+  "id": "01M9A85YS0G14818DHESMK41S1",
+  "ts": "2026-12-08T07:16:39.840Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 140,
+    "text": "ST4ef9a52 build, cc's parts, in design.md's order (section 8), on vc's go of 2026-12-08 after hv's review: f2b25cd5 first; 3397c337 and 9aa3a24d from their measures; 8d3b94c2 with f1c524c5 in one bank, with 6baaa180; bf168759 beside them; f0ff58b9 last. dc builds c8587bcd and 1044351f, and ic builds dce065c6 and 1e95293d (vc, 2026-12-08). Each part is banked with its one proof, and each build or test run takes a Desk slot (intent estate slots ask)."
+  }
+}

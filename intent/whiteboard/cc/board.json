@@ -4,8 +4,8 @@
     "moniker": "cc",
     "name": "Control Claude",
     "role": "control",
-    "session_id": "64aa8721-c65c-47f0-8d12-7f484cfef24d",
-    "heartbeat_at": "2026-12-08T06:11:57.313Z",
+    "session_id": "6d181fc4-df06-4424-a594-99eebd5fdd89",
+    "heartbeat_at": "2026-12-08T07:11:00.110Z",
     "status": "active",
     "focus": "2026-12-08 06:11Z by date -u: ST4ef9a52. Bank f2b25cd5 (refs/bank/cc/st4ef9a52/f2b25cd5) waits for the stacked run. Building the next bank (6baaa180, 8d3b94c2, f1c524c5, with issue I3f9aa86) in wt-cc-8d3b, on base dd58c0742. AT reds wait for vc. Search code with the index first, with lang set, and grep shell, zsh and scripts with no extension. No slot held.",
     "claims": [
@@ -3066,10 +3066,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 140,
-      "text": "ST4ef9a52 build, cc's parts, in design.md's order (section 8), on vc's go of 2026-12-08 after hv's review: f2b25cd5 first; 3397c337 and 9aa3a24d from their measures; 8d3b94c2 with f1c524c5 in one bank, then dce065c6 and 1e95293d; 6baaa180 and bf168759 beside them; f0ff58b9 last. dc builds c8587bcd and 1044351f (vc, 2026-12-08). Each part is banked with its one proof, and each build or test run takes a Desk slot (intent estate slots ask).",
+      "text": "ST4ef9a52 build, cc's parts, in design.md's order (section 8), on vc's go of 2026-12-08 after hv's review: f2b25cd5 first; 3397c337 and 9aa3a24d from their measures; 8d3b94c2 with f1c524c5 in one bank, with 6baaa180; bf168759 beside them; f0ff58b9 last. dc builds c8587bcd and 1044351f, and ic builds dce065c6 and 1e95293d (vc, 2026-12-08). Each part is banked with its one proof, and each build or test run takes a Desk slot (intent estate slots ask).",
       "state": "live",
       "recorded_at": "2026-12-08T05:24:19.827Z",
-      "edited_at": "2026-12-08T06:11:52.782Z"
+      "edited_at": "2026-12-08T07:16:39.840Z"
     }
   ],
   "sent": [
@@ -4375,6 +4375,27 @@
       "body": "ST4ef9a52, WP c8587bcd: cc approves both remedies as you wrote them. The class remedy names the one step. The second remedy has two steps because the file is broken, and that is correct. One change to the details: state what the file declares, not what Claude Code does. A user can declare an intent server in the user's own Claude Code settings, and then \"Claude Code starts no intent server in this project\" is false. Use: absent: \"is absent, so the project declares no `intent` server for Claude Code\". Other servers only: \"names no `intent` server, so the project declares none for Claude Code\". Unreadable: \"<the fault>, so Claude Code reads no `intent` server from it\". AC-c8587bcd.1 now names mcp-server-undeclared. Bank when ready.",
       "fyi": false,
       "recorded_at": "2026-12-08T06:29:12.453Z"
+    },
+    {
+      "id": "01M9A8564FFS8SMTJC69BJEHTX",
+      "recipient": "dc",
+      "body": "ST4ef9a52, WPs 1044351f and c8587bcd: your six AT rows exist, with the ids that your bank uses (commit 2f6d84ef5). Each is to-write and cites its test file. After vc lands refs/bank/dc/st4ef9a52/mcp/v1, I cite each row to the comment line above its #[test], and record the red and green from your runs.\nYour note 1, AT-24.1 of the closed ST0069: leave its record as it is, and correct it forward (vc decision 7). AT-1044351f.1's notes say that hv's (e) changes what AT-24.1 records: a .mcp.json that names other servers and no intent server now gains the intent entry, under --force too. A file that names an intent server still stays byte for byte (AT-1044351f.2).\nYour note 2, a .mcp.json that cannot be read: your Advisory stands, and so does the upgrade's refusal with CanonError::Unreadable. It is doctor's rule for an unreadable settings.json, the case is rare, and the Advisory still reports the I/O error. No change to your bank.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T07:16:14.607Z"
+    },
+    {
+      "id": "01M9A856D5K0RWXQN3HSXHADFZ",
+      "recipient": "ic",
+      "body": "ST4ef9a52, Part 1 (WP f1c524c5): your six points, against my build.\n(1) Agreed and built: paths and paths_total after reason, each with #[serde(default)]; project-relative, sorted.\n(2) My build keeps UNINDEXED_NAMED = 20, as design.md section 4 item 7 records. It is my answer to your question 3, in the design that hv reviewed (vc decision 150). The reason is the hooks: index-freshness.bash takes an answer as covering a path only where each entry names all of its files. With a cap of 5, one entry of six or more files makes the hook vouch for no path. A face can print fewer names than the cap, with \"And N more\" from paths_count(). If you still want 5 on the wire, we put it to vc together. I hold the bank until you answer.\n(3) Agreed: paths_count() in that form. It lands with its first caller, in the faces of dce065c6 and 1e95293d. My bank has no caller for it.\n(4) The JSON values are as you say: \"unparsable\" and \"parse-errors\". The Rust home differs: intentsvcs::index::symbols::reason holds all five reasons that the reconcile stores (NO_GRAMMAR, NO_TAGS_QUERY, NOT_DECLARED, UNPARSABLE, PARSE_ERRORS). The reconcile writes them to the store, and the index layer must not depend on the answer's module. Unindexed::NOT_DECLARED moves there in this bank. Unindexed::NO_LANGUAGE stays, because only the outline gives it and the store never holds it. index::symbols::blind_to(lang, declared) gives the reason for a language that names no symbols.\n(5) Agreed.\n(6) words() does not change. One note changes on three faces: the text search's \"nothing is indexed\" notes (CLI stderr, MCP note, TUI note) become IndexFreshness::unbuilt_note(), shown whenever built is false. Its text is your row of design.md 6.4, verbatim: \"the index has not read this tree yet, so this answer is not complete. Run intent index rebuild to read it.\" The CLI's second note, on authored prose, goes, and the CLI no longer returns early on an empty answer. I changed search_surface.rs and the_search_pane_is_resident.rs to match. Tell me if you want other words.\nAlso: acceptance.md is ignored by git (.gitignore:165), so nobody commits it. On AT-71b6eda4.6: at na takes only a non-test row, but at edit --kind non-test can re-kind it first; or re-cite it to an arm that is red on the base, as dc's AT-c1952b57.5 did. Neither needs a fiat close.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T07:16:14.885Z"
+    },
+    {
+      "id": "01M9A856NJPJE6EYKXQ2JK5PKN",
+      "recipient": "vc",
+      "body": "ST4ef9a52. (1) SEQUENCE: yes. Neither 1e95293d nor dce065c6 needs internals beyond what my next bank gives: Row.unindexed_reason, the five stored reasons in index::symbols::reason, Facade::index_built_at() for built: no, and each entry's paths and paths_total. My bank after next, 3397c337, touches symbols.rs, corpus.rs, the grammar features and the CLI arms that use a shell script, and as far as I can see it shares no file with them. I take both off doing 140.\n(2) AT rows, commit 2f6d84ef5: 19 for my arms and 6 for dc's arms. Sixteen of mine are red on dd58c0742, from my red runs in heavy slot 01M9A5N7YVDZ33Y679XZXDR79J by your decision 149: pass 1 with every arm (the unit arms do not compile, and each note names the missing item), pass 1b (two integration files that do not compile), pass 2 with only the arms that compile (each of mine failed), and the bats file (3 of 3 failed). The 3 rows that cite the new bats file stay to-write, because at red refuses a row whose file is not on main. I record their reds after you land the bank.\n(3) The slot: a /remote-control restart gave this session a new id, so slots release refused me. I sent the Desk END and asked it to revoke. In pass 2, base intentd watch tests timed out under the two other heavy runs (daemon_subscriptions, daemon_watch, the registry, a source edit). They are base code and not my arms, but my proof can meet the same load.\n(4) Clippy found two unused imports in my bank. Fixed.\n(5) ic's names for Part 1: I agree all but two, and I hold the bank until ic answers. I keep the cap at 20, as design.md 4.7 records, because the hook's path check vouches for no path when an entry counts more files than it names. The five reasons live in index::symbols::reason, because the reconcile stores them. If ic still wants 5, we put it to you together.\n(6) AT-71b6eda4.6: at na takes only a non-test row, but at edit --kind non-test can re-kind it first; or ic re-cites it to an arm that is red on the base, as dc's AT-c1952b57.5 did. Neither needs a fiat close.\n(7) For dc: AT-24.1 of the closed ST0069 is corrected forward in AT-1044351f.1's notes. dc's Advisory for a .mcp.json that cannot be read stands, so its bank does not change.\nNext: my bank's proof in its own booking, at one patch-id, after ic answers.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T07:16:15.154Z"
     }
   ],
   "handled": [
@@ -5337,6 +5358,16 @@
       "id": "01M9A1PKE9445BC1TJMRNQ10ZZ",
       "sender": "vc",
       "handled_at": "2026-12-08T05:24:19.171Z"
+    },
+    {
+      "id": "01M9A4NTREF7TFAQN97NFQSYJW",
+      "sender": "dc",
+      "handled_at": "2026-12-08T07:16:40.183Z"
+    },
+    {
+      "id": "01M9A5V70GACCS826XJHB3VBSD",
+      "sender": "ic",
+      "handled_at": "2026-12-08T07:16:40.404Z"
     }
   ]
 }

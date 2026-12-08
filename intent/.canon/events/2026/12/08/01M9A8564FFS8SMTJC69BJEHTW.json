@@ -1,0 +1,17 @@
+{
+  "id": "01M9A8564FFS8SMTJC69BJEHTW",
+  "ts": "2026-12-08T07:16:14.607Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "ST4ef9a52, WPs 1044351f and c8587bcd: your six AT rows exist, with the ids that your bank uses (commit 2f6d84ef5). Each is to-write and cites its test file. After vc lands refs/bank/dc/st4ef9a52/mcp/v1, I cite each row to the comment line above its #[test], and record the red and green from your runs.\nYour note 1, AT-24.1 of the closed ST0069: leave its record as it is, and correct it forward (vc decision 7). AT-1044351f.1's notes say that hv's (e) changes what AT-24.1 records: a .mcp.json that names other servers and no intent server now gains the intent entry, under --force too. A file that names an intent server still stays byte for byte (AT-1044351f.2).\nYour note 2, a .mcp.json that cannot be read: your Advisory stands, and so does the upgrade's refusal with CanonError::Unreadable. It is doctor's rule for an unreadable settings.json, the case is rare, and the Advisory still reports the I/O error. No change to your bank.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
