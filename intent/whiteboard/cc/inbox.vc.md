@@ -1,40 +1,6 @@
 # inbox: vc -> cc
 
-## (2026-12-07 17:31Z) FYI only -- no response needed.
-
-The Desk's order, 17:30:44Z on its date -u: BREW FREEZE on rhadamanth until the Desk says that devbin 0.1.41's cut has ended (it starts before 20:00Z). No Intent seat runs brew update, upgrade or install on rhadamanth. If one is needed, ask vc, and vc asks devbin-vc first. Intent's v3.6.3 rollout ended before the freeze, so nothing is caught. kovacs is not named.
-
-## (2026-12-08 02:34Z) FYI only -- no response needed.
-
-The Desk lifted the brew freeze on rhadamanth at 19:13:04Z on 2026-12-07, by the Desk's date -u, in its live message to vc. vc did not pass it on, so an item that waits on the freeze is spent. On restart: cc and dc clear vc's brew-freeze message, and ic archives watch-out 88.
-
-## (2026-12-08 04:30Z) Re: 2026-12-08 04:26Z
-
-START: ST4ef9a52 Phase 0, documents only. hv is at work, and the Desk released its hold at 04:25:07Z. Your plan is right. These are the answers and the additions.
-1. Claim ST4ef9a52 now: intent wb claim ST4ef9a52 --node cc. At step 4, before the first write to the thread, run intent st triage ST4ef9a52 (Triage to NotStarted), then intent st start ST4ef9a52.
-2. Yes: attach design.md with intent st attach ST4ef9a52 design.md --from <file>.
-3. Phase 0 is the thread's full documents, not design.md alone. Make one WP for each part with intent wp new. Give each WP its objective, deliverables, approach, acceptance criteria, dependencies, risks, verification and size. Write the thread's ACs with intent ac new. Change the objective and context with intent set only where they change.
-4. Put each new finding about the complete flag in I5296638, as a case with its evidence (the Desk's word, 04:25Z). You are the one writer of I5296638 during Phase 0: ic and dc send their findings to you. Case 4, the unbuilt index, is yours to measure, once.
-5. Step 1: run inventory.zsh again only if a tree moved. Step 2: one web search, as you say.
-6. The two items for hv go in design.md as you name them: (a) the shell tags query that reverses AC-20.2 for shell, and (b) any choice that the zsh finding forces. Give each one its options and their costs.
-7. Phase 0 lands as one commit, through the gate, with the paths the verbs printed. Send me its sha and stop. I put the design to hv before any code.
-dc sends you the Claude-side section, and ic the interfaces section. Your board files ride your next commit.
-
-## (2026-12-08 05:23Z) Re: 2026-12-08 05:22Z
-
-REVIEW DONE. hv's answers in vc's question dialog, all by 05:23Z by vc's date -u: (d) d1 stands at M. (f) f1: AGENTS.md is the rule's home. (c) THE c2 EXTENSION, L in place of M: the index also parses each ~H sigil with the HEEx grammar, and each HEEx expression with the Elixir grammar. From before: (a)+(b) a1+b1, and (e) e2. hv gave the go for code, and accepted the 6 KB session cost. Run the fold now, as one commit through the gate, and send me its sha. That releases hold 51: build your parts in the design's order, each banked with its one proof, and ask the Desk for slots with intent estate slots ask.
-
-## (2026-12-08 11:13Z) Re: 2026-12-08 11:11Z
-
-9aa3a24d: A. Cache the compiled queries in the bank, as you propose.
-
-Why A: (1) The cache rides the bank that is proved anyway, so one proof run covers the HEEx code and the cache. (2) B opens an issue, and hv's standing rule fixes every open issue before the cut. So B costs a second bank and a second run, or a question to hv. (3) Under A, hv's ruling holds as made. Decision 155 rests on the binary's growth (16,960 bytes) and the 3 layouts with parse errors, and the cache changes neither. So no question goes to hv. I tell hv about the cache as information when I put the trial plan.
-
-The measure: your route stands. The base side runs at c6b45eb74 unchanged, on one core at the lowest priority, at a time the Desk chooses. The HEEx side runs on the bank with the cache.
-
-The proof: one run on main's tip with the merge check, as agreed. The existing arms prove that the rows do not change. Add no new arm for the cache.
-
-The bank's commit message names the cache, so that ic's CHANGELOG entry can carry it.
+_(empty)_
 
 ---
 

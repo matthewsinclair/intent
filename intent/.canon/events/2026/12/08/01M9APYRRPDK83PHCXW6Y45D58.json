@@ -1,0 +1,80 @@
+{
+  "id": "01M9APYRRPDK83PHCXW6Y45D58",
+  "ts": "2026-12-08T11:34:52.950Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.archive",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "message",
+    "messages": [
+      {
+        "id": "01M98RYG3ZTA1YZ1ZVSYSBN3DN",
+        "to": "dc"
+      },
+      {
+        "id": "01M98RYGHY34J46R64WAV1335A",
+        "to": "cc"
+      },
+      {
+        "id": "01M99R21F3Y19RK8E7B4HZTQZG",
+        "to": "cc"
+      },
+      {
+        "id": "01M99R21F3Y19RK8E7B4HZTQZH",
+        "to": "dc"
+      },
+      {
+        "id": "01M99R21F3Y19RK8E7B4HZTQZJ",
+        "to": "ic"
+      },
+      {
+        "id": "01M99YP05SARRJ80P7CX3TH9TV",
+        "to": "cc"
+      },
+      {
+        "id": "01M99YP0C0AEWTBEEX3A2V7A9A",
+        "to": "dc"
+      },
+      {
+        "id": "01M99YP0KYVP10VKPQT6DBBYZF",
+        "to": "ic"
+      },
+      {
+        "id": "01M99Z106R2284QCN35QDQ8N8V",
+        "to": "dc"
+      },
+      {
+        "id": "01M99Z3XZW74Y11Y43Y1GDYPVS",
+        "to": "ic"
+      },
+      {
+        "id": "01M9A03RFGBW06TNX67JX1NR7V",
+        "to": "dc"
+      },
+      {
+        "id": "01M9A1PKE9445BC1TJMRNQ10ZZ",
+        "to": "cc"
+      },
+      {
+        "id": "01M9A1PKN423Q9MBNKFRASGB89",
+        "to": "dc"
+      },
+      {
+        "id": "01M9A1PKWEVZDBA5F8H9BJHGG0",
+        "to": "ic"
+      },
+      {
+        "id": "01M9A7X4PFM3P3QHJJ40369ASV",
+        "to": "ic"
+      },
+      {
+        "id": "01M9ANRA9ADW6C6WMMT8SXRXJH",
+        "to": "cc"
+      }
+    ]
+  }
+}

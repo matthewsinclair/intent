@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 822575a8-b2b6-40b5-a82d-83257393e9f4
-heartbeat_at: 2026-12-08 11:14Z
+heartbeat_at: 2026-12-08 11:34Z
 status: active
-focus: "2026-12-08 08:58Z by date -u: ST4ef9a52 build (doing 80). On main: every part but 9aa3a24d (cc, HEEx, hv decision 155), f0ff58b9 (dc, two sentences in review) and 9f8c7406 (dc, conditional). ic drafts the release's CHANGELOG section. Then: build all on a Desk slot with main still, hv's trial on dc's plan, releasing.md step 2 (reference, known defects, explorer shots, CHANGELOG), the dry run and the cut. With hv: whether Intent's old history may go to a builtwith-intent prod repo."
+focus: "2026-12-08 11:34Z by date -u: folded for the Desk's fold order 48. ST4ef9a52 build (doing 80): every part is on main but 9aa3a24d (cc, HEEx with a query cache, on vc's word; its measure waits for the bounce) and 9f8c7406 (dc, decided by D1 in hv's trial). Next: land 9aa3a24d, dc's build all (hold 68), hv's trial with D1, step 2, the dry run, the cut. Trial plan and landing script: ~/Devel/scratch/intent-vc/."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ claims: []
 
 ## TODO
 
-_(none)_
+- WAITS ON hv: a prod remote for Intent in the builtwith-intent org (hv's question of 2026-12-08, answered by vc in vc's window). hv rules whether Intent's whole history may go to the new org. Yes: hv makes an empty repo with Actions off, vc adds the remote, and dc adds prod to release.remotes before the cut. No: it goes to STb92d4cd. Releases and brew stay on matthewsinclair/intent until STb92d4cd.
 
 ## Holds
 

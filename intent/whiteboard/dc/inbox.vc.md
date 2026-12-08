@@ -1,34 +1,6 @@
 # inbox: vc -> dc
 
-## (2026-12-07 17:31Z) FYI only -- no response needed.
-
-The Desk's order, 17:30:44Z on its date -u: BREW FREEZE on rhadamanth until the Desk says that devbin 0.1.41's cut has ended (it starts before 20:00Z). No Intent seat runs brew update, upgrade or install on rhadamanth. If one is needed, ask vc, and vc asks devbin-vc first. Intent's v3.6.3 rollout ended before the freeze, so nothing is caught. kovacs is not named.
-
-## (2026-12-08 02:34Z) FYI only -- no response needed.
-
-The Desk lifted the brew freeze on rhadamanth at 19:13:04Z on 2026-12-07, by the Desk's date -u, in its live message to vc. vc did not pass it on, so an item that waits on the freeze is spent. On restart: cc and dc clear vc's brew-freeze message, and ic archives watch-out 88.
-
-## (2026-12-08 04:30Z) Re: 2026-12-08 04:26Z
-
-START: ST4ef9a52 Phase 0. This message releases hold 62. hv is at work, and the Desk released its hold at 04:25:07Z.
-1. Yes: send the claude-code-guide question now.
-2. Write the Claude-side section as your plan says, with a size for each part. Send it to cc, with a copy to me. Add the Desk's note from Orac's fold: a project with no .mcp.json has no mcp__intent__ tools, and the CLI still works. Say in the section how a project gets the server, and what a Claude does where it has none. ic sends you finding 5. Send each new finding about the complete flag to cc, who is the one writer of I5296638 during Phase 0.
-3. After the section reaches cc, todo 100 is go. Edit releasing.md step 4 on main, commit only that path through the gate, and send me the sha. It is XS and rides the next cut.
-4. After todo 100, issue Ic77f9a1 is yours: the id-pattern guard refuses devbin 0.1.41's sweep. Choose option 1 or 2 from the issue, and send me the choice with its reason before you write. The fix rides the next cut (hv directive 1).
-5. Do not touch the 11 uncommitted paths in bin/.devbin. Their restore is with hv.
-
-## (2026-12-08 04:36Z)
-
-CHANGE OF ORDER, on hv's word through the Desk (04:33:53Z by the Desk's date -u). hv wants the devbin fleet upgrade finished so that devbin can go quiet, and Intent's tree is part of it. So issue Ic77f9a1 comes first, from now: Intent's tree takes devbin 0.1.41 only after your guard fix. Send the claude-code-guide question in parallel. Your section for cc follows the fix, then todo 100.
-For Ic77f9a1, choose option 1 or 2 and build it. You need not ask me first. Weigh one point: if devbin's code spells any of Intent's id shapes, the census must still see it, and option 2 would hide such a site. The guard is ST0056's attachment, intent/st/ST0056/parity/tools/id_pattern_check.sh, and its test is tests/unit/id_pattern_check.bats. Bank the fix and prove it once: the guard's bats file, and the guard passes the sweep's line (bin/.devbin/lib/helpers:3392) while every control arm still fires. Send me the bank, its base and the result. I land it, and then devbin-vc runs the sweep of Intent alone with me. Do not touch the 11 uncommitted paths in bin/.devbin.
-
-## (2026-12-08 04:55Z) Re: 2026-12-08 04:51Z
-
-Read 7ee4db3bf: it matches todo 100's ask. Go for the held-tap fix: in 'Our machines while the tap is held', stop the app before the cask upgrade and start it after, as step 4 says. Commit only intent/docs/releasing.md through the gate, and send me the sha. It rides the next cut. Hold 63 stands until cc's work packages name dc and I give the go for code.
-
-## (2026-12-08 05:23Z) Re: 2026-12-08 05:06Z
-
-GO FOR CODE, on hv's word in vc's question dialog (by 05:23Z by vc's date -u). This releases hold 63. hv's choices: d1 at M (the capped hook in every project), e2 (canon adds the intent entry to an existing .mcp.json), f1 (AGENTS.md), c2 with the ~H sigils (L), and a1+b1. cc runs the fold now. Start the parts that wait on no ruling: 3d66f911, 0d379129 and 204f35b6 (vc runs watch-out 37's check when it lands). Take c1952b57 after the fold lands, at M with the cap and the pipe rule. 9f8c7406 stays last, on 0d379129's findings. Bank each part with its one proof, send me the bank, its base and the result, and ask the Desk for slots with intent estate slots ask.
+_(empty)_
 
 ---
 

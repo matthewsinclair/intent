@@ -1,5 +1,5 @@
 ---
-verblock: "08 Dec 2026:v4.80: vc - DOING and TODO only"
+verblock: "08 Dec 2026:v4.81: vc - DOING and TODO only"
 intent_version: 3.6.3
 ---
 
@@ -11,4 +11,5 @@ intent_version: 3.6.3
 
 ## TODO
 
+- Waits on hv: a prod remote in the builtwith-intent org (vc's board, todo).
 - Parked for hv: STb92d4cd (Intent's repo moves to the builtwith-intent org, hv decision 151), ST9f245bf and the older Not Started threads (`intent st list --status tbc`).
