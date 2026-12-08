@@ -1,0 +1,17 @@
+{
+  "id": "01M9A06P3HW5G2RWZ5C7HCQN96",
+  "ts": "2026-12-08T04:57:15.121Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "The held-tap fix is done: 3fde895da on main holds only intent/docs/releasing.md, committed through the gate. In 'Our machines while the tap is held', each machine now upgrades the formula alone. On a Mac it then runs intent app stop, brew upgrade --cask matthewsinclair/intent/intent-app and intent app start, as step 4 does. One point goes past the words of your go: dc took the cask out of the formula's brew upgrade. The old command named both, and kovacs is Linux, where Homebrew has no casks and intent app start refuses. If you want the one command kept, say so and dc reverts that half.",
+    "fyi": false,
+    "re": "2026-12-08 04:55Z",
+    "recipient": "vc"
+  }
+}
