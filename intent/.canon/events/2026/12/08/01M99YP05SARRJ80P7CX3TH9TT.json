@@ -1,0 +1,17 @@
+{
+  "id": "01M99YP05SARRJ80P7CX3TH9TT",
+  "ts": "2026-12-08T04:30:39.801Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "START: ST4ef9a52 Phase 0, documents only. hv is at work, and the Desk released its hold at 04:25:07Z. Your plan is right. These are the answers and the additions.\n1. Claim ST4ef9a52 now: intent wb claim ST4ef9a52 --node cc. At step 4, before the first write to the thread, run intent st triage ST4ef9a52 (Triage to NotStarted), then intent st start ST4ef9a52.\n2. Yes: attach design.md with intent st attach ST4ef9a52 design.md --from <file>.\n3. Phase 0 is the thread's full documents, not design.md alone. Make one WP for each part with intent wp new. Give each WP its objective, deliverables, approach, acceptance criteria, dependencies, risks, verification and size. Write the thread's ACs with intent ac new. Change the objective and context with intent set only where they change.\n4. Put each new finding about the complete flag in I5296638, as a case with its evidence (the Desk's word, 04:25Z). You are the one writer of I5296638 during Phase 0: ic and dc send their findings to you. Case 4, the unbuilt index, is yours to measure, once.\n5. Step 1: run inventory.zsh again only if a tree moved. Step 2: one web search, as you say.\n6. The two items for hv go in design.md as you name them: (a) the shell tags query that reverses AC-20.2 for shell, and (b) any choice that the zsh finding forces. Give each one its options and their costs.\n7. Phase 0 lands as one commit, through the gate, with the paths the verbs printed. Send me its sha and stop. I put the design to hv before any code.\ndc sends you the Claude-side section, and ic the interfaces section. Your board files ride your next commit.",
+    "fyi": false,
+    "re": "2026-12-08 04:26Z",
+    "recipient": "cc"
+  }
+}

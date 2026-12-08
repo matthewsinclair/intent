@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: 0f60eabc-51b5-440e-a576-27349e4cf068
-heartbeat_at: 2026-12-08 02:31Z
+session_id: bacaab3f-5170-4820-8cc7-491986446075
+heartbeat_at: 2026-12-08 04:31Z
 status: active
-focus: "2026-12-08 02:31Z by date -u: folded on the Desk's fold order 47 while hv goes to work. On restart, hv is at work: give cc, dc and ic the start of ST4ef9a52 Phase 0, documents first (vc todo 113). Put two items to hv: the restore of Intent's bin/.devbin (vc todo 108), and the push of Intent's main, which carries intent/wip.md, a path that Decision B does not cover."
+focus: "2026-12-08 04:31Z by date -u: ST4ef9a52 Phase 0 is under way on vc's start of 04:30Z (doing 79). Next for vc: read dc's and ic's sections as they reach cc, then cc's Phase 0 commit, and put the design to hv before any code. With hv: the restore of bin/.devbin (todo 108). vc pushes main's board-only commits under hv decision 137, after the name scan."
 claims: []
 ---
 
@@ -13,12 +13,11 @@ claims: []
 
 ## DOING
 
-_(none)_
+- ST4ef9a52 Phase 0, documents only, started on vc's word at 2026-12-08 04:30Z by date -u (hv directive 4, hv decision 148). cc claims the thread and writes design.md, one WP for each part and the ACs, and is the one writer of issue I5296638 during Phase 0. dc sends cc the Claude-side section, with the Desk's Orac note (no .mcp.json means no mcp__intent__ tools). ic sends cc the interfaces section, banked at refs/bank/ic/st4ef9a52/v2/section.md. cc lands Phase 0 as one commit. vc puts the design to hv before any code. After its section, dc takes its todo 100, then issue Ic77f9a1.
 
 ## TODO
 
-- Intent takes devbin 0.1.41 before its next cut, by a sweep of Intent alone. 0.1.41 carries the fix for the cut's asset bound (devbin issue I81940f3). The sweep waits for issue Ic77f9a1, because Intent's id-pattern guard refused tonight's sweep. The 11 paths that it wrote into bin/.devbin are uncommitted, and their restore to HEAD is with hv: vc's permission refused the discard. (edited)
-- Tomorrow, 2026-12-08 (hv decision 148): ST4ef9a52, on hv directive 4 (critical). In scope: the shell grammar, scripts with no extension, and issue I5296638. vc gives the start: Phase 0 documents first. cc owns design.md and the index, dc the Claude side, and ic the interfaces. vc puts the design to hv before any code. Inputs for the start: issue I5296638 holds the estate's measures of the complete flag. cc's draft inventory is in ~/Devel/scratch/intent-cc/st4ef9a52/ (cc's todo 79). ic's draft findings are in ic's hold 35. dc's facts came by live message at 18:59Z: no PreToolUse hook exists, the hooks run through intent claude hook and intentsvcs::install::HOOKS, and in-session's source is intent/plugins/claude/skills/in-session/SKILL.md. Molt declares only shell, so the index holds no Molt symbols (molt-vc, through the Desk). (edited)
+- Intent takes devbin 0.1.41 before its next cut, by a sweep of Intent alone. 0.1.41 carries the fix for the cut's asset bound (devbin issue I81940f3). The sweep waits for dc's fix of issue Ic77f9a1, because Intent's id-pattern guard refused the sweep of 2026-12-07. The 11 paths that the sweep wrote into bin/.devbin are uncommitted, and their restore to HEAD is with hv: vc's permission refused the discard. (edited)
 
 ## Holds
 

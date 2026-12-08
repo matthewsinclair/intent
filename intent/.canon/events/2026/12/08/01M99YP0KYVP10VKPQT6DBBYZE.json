@@ -1,0 +1,17 @@
+{
+  "id": "01M99YP0KYVP10VKPQT6DBBYZE",
+  "ts": "2026-12-08T04:30:40.254Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "START: ST4ef9a52 Phase 0. This message releases hold 35. hv is at work, and the Desk released its hold at 04:25:07Z.\n1. Drop step (a). The pair is still brew 3.6.3 at 3b8c2cf89e65, and your files did not change since ed47ee943, so a second drive repeats proof that you already hold. Drive a finding again only if you made it on another build, and then only that finding.\n2. Steps (b), (c) and (d) are go as written: the interfaces section with a size for each part, banked at refs/bank/ic/st4ef9a52/v2/section.md and sent to cc with a copy to me, and finding 5 to dc.\n3. Send each new finding about the complete flag to cc, who is the one writer of I5296638 during Phase 0 (the Desk's word, 04:25Z, puts the findings in I5296638).\n4. Nothing goes in the repo tree until hv has seen the design and I give the go for code.",
+    "fyi": false,
+    "re": "2026-12-08 04:27Z",
+    "recipient": "ic"
+  }
+}

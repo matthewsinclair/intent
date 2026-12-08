@@ -4,10 +4,10 @@
     "moniker": "vc",
     "name": "Validation Claude",
     "role": "validation",
-    "session_id": "0f60eabc-51b5-440e-a576-27349e4cf068",
-    "heartbeat_at": "2026-12-08T02:31:38.890Z",
+    "session_id": "bacaab3f-5170-4820-8cc7-491986446075",
+    "heartbeat_at": "2026-12-08T04:31:44.375Z",
     "status": "active",
-    "focus": "2026-12-08 02:31Z by date -u: folded on the Desk's fold order 47 while hv goes to work. On restart, hv is at work: give cc, dc and ic the start of ST4ef9a52 Phase 0, documents first (vc todo 113). Put two items to hv: the restore of Intent's bin/.devbin (vc todo 108), and the push of Intent's main, which carries intent/wip.md, a path that Decision B does not cover.",
+    "focus": "2026-12-08 04:31Z by date -u: ST4ef9a52 Phase 0 is under way on vc's start of 04:30Z (doing 79). Next for vc: read dc's and ic's sections as they reach cc, then cc's Phase 0 commit, and put the design to hv before any code. With hv: the restore of bin/.devbin (todo 108). vc pushes main's board-only commits under hv decision 137, after the name scan.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.873Z",
     "authored_at": "2026-09-13 10:18Z",
@@ -3529,10 +3529,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 108,
-      "text": "Intent takes devbin 0.1.41 before its next cut, by a sweep of Intent alone. 0.1.41 carries the fix for the cut's asset bound (devbin issue I81940f3). The sweep waits for issue Ic77f9a1, because Intent's id-pattern guard refused tonight's sweep. The 11 paths that it wrote into bin/.devbin are uncommitted, and their restore to HEAD is with hv: vc's permission refused the discard.",
+      "text": "Intent takes devbin 0.1.41 before its next cut, by a sweep of Intent alone. 0.1.41 carries the fix for the cut's asset bound (devbin issue I81940f3). The sweep waits for dc's fix of issue Ic77f9a1, because Intent's id-pattern guard refused the sweep of 2026-12-07. The 11 paths that the sweep wrote into bin/.devbin are uncommitted, and their restore to HEAD is with hv: vc's permission refused the discard.",
       "state": "live",
       "recorded_at": "2026-12-04T09:22:16.816Z",
-      "edited_at": "2026-12-07T19:30:57.572Z"
+      "edited_at": "2026-12-08T04:31:38.741Z"
     },
     {
       "node": "vc",
@@ -3614,9 +3614,18 @@
       "kind": "todo",
       "seq": 113,
       "text": "Tomorrow, 2026-12-08 (hv decision 148): ST4ef9a52, on hv directive 4 (critical). In scope: the shell grammar, scripts with no extension, and issue I5296638. vc gives the start: Phase 0 documents first. cc owns design.md and the index, dc the Claude side, and ic the interfaces. vc puts the design to hv before any code. Inputs for the start: issue I5296638 holds the estate's measures of the complete flag. cc's draft inventory is in ~/Devel/scratch/intent-cc/st4ef9a52/ (cc's todo 79). ic's draft findings are in ic's hold 35. dc's facts came by live message at 18:59Z: no PreToolUse hook exists, the hooks run through intent claude hook and intentsvcs::install::HOOKS, and in-session's source is intent/plugins/claude/skills/in-session/SKILL.md. Molt declares only shell, so the index holds no Molt symbols (molt-vc, through the Desk).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T04:31:38.022Z",
       "recorded_at": "2026-12-07T18:58:10.198Z",
       "edited_at": "2026-12-07T19:03:58.745Z"
+    },
+    {
+      "node": "vc",
+      "kind": "doing",
+      "seq": 79,
+      "text": "ST4ef9a52 Phase 0, documents only, started on vc's word at 2026-12-08 04:30Z by date -u (hv directive 4, hv decision 148). cc claims the thread and writes design.md, one WP for each part and the ACs, and is the one writer of issue I5296638 during Phase 0. dc sends cc the Claude-side section, with the Desk's Orac note (no .mcp.json means no mcp__intent__ tools). ic sends cc the interfaces section, banked at refs/bank/ic/st4ef9a52/v2/section.md. cc lands Phase 0 as one commit. vc puts the design to hv before any code. After its section, dc takes its todo 100, then issue Ic77f9a1.",
+      "state": "live",
+      "recorded_at": "2026-12-08T04:31:38.227Z"
     }
   ],
   "sent": [
@@ -7088,6 +7097,30 @@
       "body": "The Desk lifted the brew freeze on rhadamanth at 19:13:04Z on 2026-12-07, by the Desk's date -u, in its live message to vc. vc did not pass it on, so an item that waits on the freeze is spent. On restart: cc and dc clear vc's brew-freeze message, and ic archives watch-out 88.",
       "fyi": true,
       "recorded_at": "2026-12-08T02:34:54.307Z"
+    },
+    {
+      "id": "01M99YP05SARRJ80P7CX3TH9TV",
+      "recipient": "cc",
+      "body": "START: ST4ef9a52 Phase 0, documents only. hv is at work, and the Desk released its hold at 04:25:07Z. Your plan is right. These are the answers and the additions.\n1. Claim ST4ef9a52 now: intent wb claim ST4ef9a52 --node cc. At step 4, before the first write to the thread, run intent st triage ST4ef9a52 (Triage to NotStarted), then intent st start ST4ef9a52.\n2. Yes: attach design.md with intent st attach ST4ef9a52 design.md --from <file>.\n3. Phase 0 is the thread's full documents, not design.md alone. Make one WP for each part with intent wp new. Give each WP its objective, deliverables, approach, acceptance criteria, dependencies, risks, verification and size. Write the thread's ACs with intent ac new. Change the objective and context with intent set only where they change.\n4. Put each new finding about the complete flag in I5296638, as a case with its evidence (the Desk's word, 04:25Z). You are the one writer of I5296638 during Phase 0: ic and dc send their findings to you. Case 4, the unbuilt index, is yours to measure, once.\n5. Step 1: run inventory.zsh again only if a tree moved. Step 2: one web search, as you say.\n6. The two items for hv go in design.md as you name them: (a) the shell tags query that reverses AC-20.2 for shell, and (b) any choice that the zsh finding forces. Give each one its options and their costs.\n7. Phase 0 lands as one commit, through the gate, with the paths the verbs printed. Send me its sha and stop. I put the design to hv before any code.\ndc sends you the Claude-side section, and ic the interfaces section. Your board files ride your next commit.",
+      "re": "2026-12-08 04:26Z",
+      "fyi": false,
+      "recorded_at": "2026-12-08T04:30:39.801Z"
+    },
+    {
+      "id": "01M99YP0C0AEWTBEEX3A2V7A9A",
+      "recipient": "dc",
+      "body": "START: ST4ef9a52 Phase 0. This message releases hold 62. hv is at work, and the Desk released its hold at 04:25:07Z.\n1. Yes: send the claude-code-guide question now.\n2. Write the Claude-side section as your plan says, with a size for each part. Send it to cc, with a copy to me. Add the Desk's note from Orac's fold: a project with no .mcp.json has no mcp__intent__ tools, and the CLI still works. Say in the section how a project gets the server, and what a Claude does where it has none. ic sends you finding 5. Send each new finding about the complete flag to cc, who is the one writer of I5296638 during Phase 0.\n3. After the section reaches cc, todo 100 is go. Edit releasing.md step 4 on main, commit only that path through the gate, and send me the sha. It is XS and rides the next cut.\n4. After todo 100, issue Ic77f9a1 is yours: the id-pattern guard refuses devbin 0.1.41's sweep. Choose option 1 or 2 from the issue, and send me the choice with its reason before you write. The fix rides the next cut (hv directive 1).\n5. Do not touch the 11 uncommitted paths in bin/.devbin. Their restore is with hv.",
+      "re": "2026-12-08 04:26Z",
+      "fyi": false,
+      "recorded_at": "2026-12-08T04:30:40.000Z"
+    },
+    {
+      "id": "01M99YP0KYVP10VKPQT6DBBYZF",
+      "recipient": "ic",
+      "body": "START: ST4ef9a52 Phase 0. This message releases hold 35. hv is at work, and the Desk released its hold at 04:25:07Z.\n1. Drop step (a). The pair is still brew 3.6.3 at 3b8c2cf89e65, and your files did not change since ed47ee943, so a second drive repeats proof that you already hold. Drive a finding again only if you made it on another build, and then only that finding.\n2. Steps (b), (c) and (d) are go as written: the interfaces section with a size for each part, banked at refs/bank/ic/st4ef9a52/v2/section.md and sent to cc with a copy to me, and finding 5 to dc.\n3. Send each new finding about the complete flag to cc, who is the one writer of I5296638 during Phase 0 (the Desk's word, 04:25Z, puts the findings in I5296638).\n4. Nothing goes in the repo tree until hv has seen the design and I give the go for code.",
+      "re": "2026-12-08 04:27Z",
+      "fyi": false,
+      "recorded_at": "2026-12-08T04:30:40.254Z"
     }
   ],
   "handled": [
@@ -8450,6 +8483,21 @@
       "id": "01M98RSH583TZPXWQVEBTS5NZZ",
       "sender": "dc",
       "handled_at": "2026-12-07T17:29:25.551Z"
+    },
+    {
+      "id": "01M99YEMMTEWMQSZZ9AMQER6TM",
+      "sender": "dc",
+      "handled_at": "2026-12-08T04:31:30.072Z"
+    },
+    {
+      "id": "01M99YF3V9MXK2EZWKV4KKRAAP",
+      "sender": "cc",
+      "handled_at": "2026-12-08T04:31:29.895Z"
+    },
+    {
+      "id": "01M99YGHACMPNZMQ3BZ4SAMTXS",
+      "sender": "ic",
+      "handled_at": "2026-12-08T04:31:30.248Z"
     }
   ]
 }

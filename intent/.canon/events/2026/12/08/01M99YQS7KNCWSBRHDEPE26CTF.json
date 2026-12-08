@@ -1,0 +1,15 @@
+{
+  "id": "01M99YQS7KNCWSBRHDEPE26CTF",
+  "ts": "2026-12-08T04:31:38.227Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST4ef9a52 Phase 0, documents only, started on vc's word at 2026-12-08 04:30Z by date -u (hv directive 4, hv decision 148). cc claims the thread and writes design.md, one WP for each part and the ACs, and is the one writer of issue I5296638 during Phase 0. dc sends cc the Claude-side section, with the Desk's Orac note (no .mcp.json means no mcp__intent__ tools). ic sends cc the interfaces section, banked at refs/bank/ic/st4ef9a52/v2/section.md. cc lands Phase 0 as one commit. vc puts the design to hv before any code. After its section, dc takes its todo 100, then issue Ic77f9a1."
+  }
+}
