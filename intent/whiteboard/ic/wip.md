@@ -3,10 +3,10 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 0a3b71a6-c3db-4a60-b760-9b92a14ba418
-heartbeat_at: 2026-12-08 16:42Z
+heartbeat_at: 2026-12-08 16:51Z
 status: active
 focus: "2026-12-08 16:42Z by date -u: the name filter of hv decision 162 is banked (namefilter/v1) with a green proof, and waits for vc to land it. Hold 39: the CHANGELOG bank lands after it. ic sent vc a finding: Claude Code cuts both MCP texts after about 4 KB."
-claims: []
+claims: [ISSUE:I2cb3696b42003853]
 ---
 
 # Interface Claude (ic)

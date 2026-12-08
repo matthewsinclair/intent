@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I2cb3696b42003853",
+  "origin": "01M9B8T5WM3368TJA3THC7GXH8",
+  "realised": true,
+  "slug": "claude-code-cuts-the-search-tool-s-description-a",
+  "title": "Claude Code cuts the search tool's description and the MCP server's instructions after 4096 characters, so the grep rule does not reach the model",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-12-08",
+  "reporter": "Matthew Sinclair",
+  "body": "Found on 2026-12-08 by ic, in its own Claude Code session on the dev pair `intent 3.6.3 (dev, f8cfa924b35f)`. vc's session shows the same cut at the same places.\n\n- Claude Code keeps the first 4096 characters of an MCP tool's description and of a server's instructions, and adds \"… [truncated]\".\n- At f8cfa924b35f, the `intent_search` tool's description is 4814 characters: the search row's `help`, its safety sentence and its `when_to_use`. The client shows it up to \"`complete` is judged for that reach alone. WH… [truncated]\".\n- The server's instructions (`mcp_instructions`) are 4783 characters. The client shows them up to \"A def, outline, context or filter question that could reach a file it n… [truncated]\".\n\nWhat it costs: three of the rules that a reader of a search answer follows are after the cut in both texts: the grep rule, the capped-list rule and the `built: false` rule (`search::rule` GREP, CAPPED and UNBUILT). So a Claude in Claude Code does not get them from the server. It gets them only from the \"Finding code\" section of a project's AGENTS.md, and a project has that section only after it upgrades. The sentence on questions by a name (hv decision 162) is after the cut too. The test `the_published_text_carries_each_rule_from_its_one_home` reads each whole text, so it passes.\n\nExpected: each published rule is inside the part of each text that the client shows.\n\nFix (ic, S, on vc's go, in this cut): put the published rules first in both texts, before the levels and level 3, and add a test that each rule ends inside the first 4096 characters of each text. The bound is named once, as Claude Code's cut. cc reads any rule whose words change.\n"
+}

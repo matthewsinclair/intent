@@ -1,0 +1,15 @@
+{
+  "id": "01M9B8T5WM3368TJA3THC7GXH8",
+  "ts": "2026-12-08T16:46:56.927Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I2cb3696b42003853"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "Claude Code cuts the search tool's description and the MCP server's instructions after 4096 characters, so the grep rule does not reach the model"
+  }
+}
