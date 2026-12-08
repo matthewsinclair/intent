@@ -3,6 +3,7 @@
   "text": "The _AGENTS.md MODULES bullet, the Highlander rule and the in-plan and in-review skills each point to the one home, and no copy of the prior-art sentence is left.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "AT-f0ff58b9.2 and AT-f0ff58b9.3, green on dc's bank, landed at ef1fef849: each prior-art artefact points to the Finding code section of AGENTS.md, and no copy of the prior-art sentence is left."
   }
 }

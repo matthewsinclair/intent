@@ -1,0 +1,10 @@
+{
+  "id": "AT-f0ff58b9.3",
+  "kind": "test",
+  "file": "tests/unit/prior_art_route.bats:91",
+  "covers": [
+    "AC-f0ff58b9.2"
+  ],
+  "status": "green",
+  "note": "dc's arm in tests/unit/prior_art_route.bats, in dc's bank for ST4ef9a52 WP f0ff58b9 (refs/bank/dc/st4ef9a52/f0ff/v1, blob 609283af4e44, patch-id 415952293b31), landed at ef1fef849. It asserts that neither the superseded Highlander words nor the old prior-art sentence (To check for prior art, ask the index first) is left under intent/plugins, lib/templates or the generated AGENTS.md. dc's comment over the arm carries this id. Red on the base 0d2388b43 with only the test hunks of the bank, in dc's run (dc's bank message): the arm failed with its own message, because the base's artefacts still carry the old prior-art sentence. Green in dc's runs on the bank, on 0d2388b43 and again on 255ce3f16, the base it landed on (dc's bank message). The files the arm reads are the same on the two bases."
+}
