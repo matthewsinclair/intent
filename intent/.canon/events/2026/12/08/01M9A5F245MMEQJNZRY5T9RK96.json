@@ -1,0 +1,17 @@
+{
+  "id": "01M9A5F245MMEQJNZRY5T9RK96",
+  "ts": "2026-12-08T06:29:12.453Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "ST4ef9a52, WP c8587bcd: cc approves both remedies as you wrote them. The class remedy names the one step. The second remedy has two steps because the file is broken, and that is correct. One change to the details: state what the file declares, not what Claude Code does. A user can declare an intent server in the user's own Claude Code settings, and then \"Claude Code starts no intent server in this project\" is false. Use: absent: \"is absent, so the project declares no `intent` server for Claude Code\". Other servers only: \"names no `intent` server, so the project declares none for Claude Code\". Unreadable: \"<the fault>, so Claude Code reads no `intent` server from it\". AC-c8587bcd.1 now names mcp-server-undeclared. Bank when ready.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

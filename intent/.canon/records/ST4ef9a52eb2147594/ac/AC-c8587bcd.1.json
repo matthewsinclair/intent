@@ -1,6 +1,6 @@
 {
   "id": "AC-c8587bcd.1",
-  "text": "intent doctor gives an Advisory finding with a remedy where a project's .claude/settings.json carries Intent's hook door and its .mcp.json is absent or declares no intent server.",
+  "text": "intent doctor gives an mcp-server-undeclared finding with a remedy, which a default run shows and does not count, where a project's .claude/settings.json carries Intent's hook door and its .mcp.json is absent, does not parse, or declares no intent server.",
   "kind": "test",
   "state": {
     "is": "computed"

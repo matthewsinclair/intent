@@ -1,0 +1,14 @@
+{
+  "id": "01M9A591C8ADGZAM5D19SHVT3Z",
+  "ts": "2026-12-08T06:25:55.082Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST4ef9a52eb2147594/AC-c8587bcd.1"
+  },
+  "payload": {
+    "text": "intent doctor gives a finding with a remedy, which a default run shows and does not count, where a project's .claude/settings.json carries Intent's hook door and its .mcp.json is absent, does not parse, or declares no intent server."
+  }
+}

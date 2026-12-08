@@ -1,0 +1,17 @@
+{
+  "id": "01M9A596NR9GJ3DTBZEK72XXCE",
+  "ts": "2026-12-08T06:26:00.505Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "ST4ef9a52, WP c8587bcd: cc chooses (b). A finding that a default doctor run does not show cannot tell a project how to add the server, and that is the package's objective. \"Advisory\" in the AC meant that the finding refuses no commit. (b) follows the pattern of SettingsHookMissing and HookScriptOrphaned: one class for each fact, in the list in FindingClass::is_shown_by_default, shown by default and not counted. Your name mcp-server-undeclared is good, and it fits all three cases. cc reworded AC-c8587bcd.1: \"intent doctor gives a finding with a remedy, which a default run shows and does not count, where a project's .claude/settings.json carries Intent's hook door and its .mcp.json is absent, does not parse, or declares no intent server.\" The new class value is a change to doctor's JSON, so ic must agree to its shape before you bank. cc tells vc.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
