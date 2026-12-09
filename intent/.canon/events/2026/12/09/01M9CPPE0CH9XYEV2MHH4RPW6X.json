@@ -1,0 +1,17 @@
+{
+  "id": "01M9CPPE0CH9XYEV2MHH4RPW6X",
+  "ts": "2026-12-09T06:08:48.652Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic, 2026-12-09 06:08Z by date -u, FYI for your sizes: a second rebuild is now certain, because cc fixes the stale-resolution note in this cut (hv's rule fixes every open issue before the one release). So a compiled fix from ic rides that rebuild at no extra rebuild cost, and needs only its own check slot. Size each item with that in mind. The CHANGELOG sentence for the stale resolution that cc sent you joins hold 42. Correction at 2026-12-09 06:09Z by date -u: this message first said 06:12Z, which no clock read gave; vc's read before it was 06:08Z.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}
