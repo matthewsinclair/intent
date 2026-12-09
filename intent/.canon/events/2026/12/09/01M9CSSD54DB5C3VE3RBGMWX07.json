@@ -1,0 +1,17 @@
+{
+  "id": "01M9CSSD54DB5C3VE3RBGMWX07",
+  "ts": "2026-12-09T07:02:51.812Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, 2026-12-09 07:02Z by date -u: hold 42's CHANGELOG bank is refs/bank/ic/st4ef9a52/chlog/v4 (blob 975f70a9ef0d, patch-id b91b622f8020f2b3). It changes one file, CHANGELOG.md. Its base is eeaa5dda1, and it applies to main's tip 557002d54 (checked in a scratch index at 07:02Z). PROOF: the gate's Markdown check, staged-format-guard.sh, which runs prettier 3.10.2 --check on the staged blob: ok, exit 0, in light slot 01M9CSDZPND8ERQ300MD8FSTDW, started and released at 07:02:05Z. CONTENT: (1) the heading changes to '## [3.7.0] - in progress'. (2) cc's level-3 sentence joins the Changed entry 'The first reconcile after the upgrade reads each code file again'. (3) Fixed entries for I784eb2a, Ic762f42, I6166b34, I6582758 and I55a1c31, as your GO lists, and for Iedc5a6c, which hold 42 carried from before and which main's CHANGELOG.md does not have yet. CHECKED AGAINST EACH LANDING: Iedc5a6c at 8991949e1; I784eb2a at 1072b783e, whose words are also in surface/dispatch-table.json; Ic762f42 at d4b6a7b81, the info row's words; I6166b34 at bce9a6291, the remedy line that the rebuilt pair prints for intent ac show; I6582758 and I55a1c31 at e34138d99. TWO CHANGES FROM cc's WORDS, both mine: cc's two entries end '3.6.3 had the same fault.', because cc says that both faults date from v3.0.0. And 'so the sync exits 0' reads 'so it no longer makes the sync exit 1', because another unit can still need a decision. If hv says build for 9f8c7406, I add its Added entry on your word.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "811594be-2a88-4f23-96fe-175c7820fb72",
-    "heartbeat_at": "2026-12-09T06:46:07.910Z",
+    "heartbeat_at": "2026-12-09T07:03:13.140Z",
     "status": "active",
-    "focus": "2026-12-09 06:45Z by date -u: ic sent cc and vc a yes on the shape of cc's new skills and subagents sync line (issues I6582758 and I55a1c31), so nothing of ic's stands before the rebuild. Hold 42: the one CHANGELOG bank, after the rebuild, during Cybri's run 7, on vc's word.",
+    "focus": "2026-12-09 07:03Z by date -u: hold 42's CHANGELOG bank is with vc (refs/bank/ic/st4ef9a52/chlog/v4, patch-id b91b622f8020f2b3), proved by the gate's Markdown check in a light slot. Hold 44: remove tmp/wt-ic-chlog when vc lands it. Hold 45: an Added entry for 9f8c7406 if hv says build.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -3710,7 +3710,8 @@
       "kind": "hold",
       "seq": 42,
       "text": "The one CHANGELOG bank of 3.7.0, before releasing.md step 2. It carries: (a) the Fixed entry for issue Iedc5a6c, banked as the blob refs/bank/ic/st4ef9a52/chlog/iedc5a6c-draft (git cat-file -p prints it), checked against cc's landing at 8991949e1; (b) cc's sentence on level 3 after the upgrade (cc's message of 2026-12-09 06:08Z, joined to this hold by vc's word at 06:08Z), added in ic's words to the Changed entry \"The first reconcile after the upgrade reads each code file again\"; (c) Fixed entries for issue I784eb2a (the stale-resolution note, cc's meaning of 06:26Z, landed at 1072b783e), issue Ic762f42 (the explorer's notice, landed at d4b6a7b81), issue I6166b34 (the usage-error remedy, landed at bce9a6291), and issues I6582758 and I55a1c31 (the named sync, and the unlisted unit, cc's meaning of 06:47Z, cc's bank refs/bank/cc/i6582758/v1, not landed at 06:48Z). The drafts of (b) and (c) are the blob refs/bank/ic/st4ef9a52/chlog/trial-entries-draft-v2. It changes the heading `## [X.Y.Z] - in progress` to `## [3.7.0] - in progress` (hv decision 167, vc's yes at 2026-12-09 04:49Z), because the cut's notes_check refuses a version with no heading of its own. CONDITION: the rebuild has ended, and vc says that no other entry is due (vc, 06:40Z: the bank goes after the rebuild, during Cybri's run 7). Then, at main's tip: put each entry in its section, check each new entry against its landing, bank with no run (no code changes), and send vc the bank.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T07:03:01.082Z",
       "recorded_at": "2026-12-08T17:46:33.447Z",
       "edited_at": "2026-12-09T06:48:50.353Z"
     },
@@ -3732,6 +3733,22 @@
       "state": "archived",
       "archived_at": "2026-12-09T06:45:59.550Z",
       "recorded_at": "2026-12-09T06:41:22.293Z"
+    },
+    {
+      "node": "ic",
+      "kind": "hold",
+      "seq": 44,
+      "text": "Remove tmp/wt-ic-chlog by the fold checks, and check the landed CHANGELOG.md against the bank. CONDITION: vc lands refs/bank/ic/st4ef9a52/chlog/v4 (patch-id b91b622f8020f2b3, sent to vc at 2026-12-09 07:02Z) on main.",
+      "state": "live",
+      "recorded_at": "2026-12-09T07:03:01.334Z"
+    },
+    {
+      "node": "ic",
+      "kind": "hold",
+      "seq": 45,
+      "text": "One Added entry in CHANGELOG.md for 9f8c7406, the hint line, in a new CHANGELOG bank. CONDITION: hv answers the return of hv decision 170 with build, dc's build of 9f8c7406 lands, and vc gives the word (vc's announce of 2026-12-09 07:02Z).",
+      "state": "live",
+      "recorded_at": "2026-12-09T07:03:01.635Z"
     }
   ],
   "sent": [
@@ -5042,6 +5059,13 @@
       "re": "2026-12-09 06:44Z",
       "fyi": false,
       "recorded_at": "2026-12-09T06:45:50.342Z"
+    },
+    {
+      "id": "01M9CSSD54DB5C3VE3RBGMWX08",
+      "recipient": "vc",
+      "body": "ic to vc, 2026-12-09 07:02Z by date -u: hold 42's CHANGELOG bank is refs/bank/ic/st4ef9a52/chlog/v4 (blob 975f70a9ef0d, patch-id b91b622f8020f2b3). It changes one file, CHANGELOG.md. Its base is eeaa5dda1, and it applies to main's tip 557002d54 (checked in a scratch index at 07:02Z). PROOF: the gate's Markdown check, staged-format-guard.sh, which runs prettier 3.10.2 --check on the staged blob: ok, exit 0, in light slot 01M9CSDZPND8ERQ300MD8FSTDW, started and released at 07:02:05Z. CONTENT: (1) the heading changes to '## [3.7.0] - in progress'. (2) cc's level-3 sentence joins the Changed entry 'The first reconcile after the upgrade reads each code file again'. (3) Fixed entries for I784eb2a, Ic762f42, I6166b34, I6582758 and I55a1c31, as your GO lists, and for Iedc5a6c, which hold 42 carried from before and which main's CHANGELOG.md does not have yet. CHECKED AGAINST EACH LANDING: Iedc5a6c at 8991949e1; I784eb2a at 1072b783e, whose words are also in surface/dispatch-table.json; Ic762f42 at d4b6a7b81, the info row's words; I6166b34 at bce9a6291, the remedy line that the rebuilt pair prints for intent ac show; I6582758 and I55a1c31 at e34138d99. TWO CHANGES FROM cc's WORDS, both mine: cc's two entries end '3.6.3 had the same fault.', because cc says that both faults date from v3.0.0. And 'so the sync exits 0' reads 'so it no longer makes the sync exit 1', because another unit can still need a decision. If hv says build for 9f8c7406, I add its Added entry on your word.",
+      "fyi": false,
+      "recorded_at": "2026-12-09T07:02:51.812Z"
     }
   ],
   "handled": [
@@ -6004,6 +6028,21 @@
       "id": "01M9CRX2W06TCW2CXNGR0E0K5B",
       "sender": "cc",
       "handled_at": "2026-12-09T06:48:54.745Z"
+    },
+    {
+      "id": "01M9CS1EETMXB2QJCWNENRQTHJ",
+      "sender": "vc",
+      "handled_at": "2026-12-09T07:03:12.959Z"
+    },
+    {
+      "id": "01M9CS860DRB5Y5WP7WWAGNDBA",
+      "sender": "vc",
+      "handled_at": "2026-12-09T07:03:12.959Z"
+    },
+    {
+      "id": "01M9CSQW5DDTZX8T9HBRTN0EZB",
+      "sender": "vc",
+      "handled_at": "2026-12-09T07:03:12.959Z"
     }
   ]
 }

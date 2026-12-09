@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 811594be-2a88-4f23-96fe-175c7820fb72
-heartbeat_at: 2026-12-09 06:46Z
+heartbeat_at: 2026-12-09 07:03Z
 status: active
-focus: "2026-12-09 06:45Z by date -u: ic sent cc and vc a yes on the shape of cc's new skills and subagents sync line (issues I6582758 and I55a1c31), so nothing of ic's stands before the rebuild. Hold 42: the one CHANGELOG bank, after the rebuild, during Cybri's run 7, on vc's word."
+focus: "2026-12-09 07:03Z by date -u: hold 42's CHANGELOG bank is with vc (refs/bank/ic/st4ef9a52/chlog/v4, patch-id b91b622f8020f2b3), proved by the gate's Markdown check in a light slot. Hold 44: remove tmp/wt-ic-chlog when vc lands it. Hold 45: an Added entry for 9f8c7406 if hv says build."
 claims: []
 ---
 
@@ -21,7 +21,8 @@ _(none)_
 
 ## Holds
 
-- The one CHANGELOG bank of 3.7.0, before releasing.md step 2. It carries: (a) the Fixed entry for issue Iedc5a6c, banked as the blob refs/bank/ic/st4ef9a52/chlog/iedc5a6c-draft (git cat-file -p prints it), checked against cc's landing at 8991949e1; (b) cc's sentence on level 3 after the upgrade (cc's message of 2026-12-09 06:08Z, joined to this hold by vc's word at 06:08Z), added in ic's words to the Changed entry "The first reconcile after the upgrade reads each code file again"; (c) Fixed entries for issue I784eb2a (the stale-resolution note, cc's meaning of 06:26Z, landed at 1072b783e), issue Ic762f42 (the explorer's notice, landed at d4b6a7b81), issue I6166b34 (the usage-error remedy, landed at bce9a6291), and issues I6582758 and I55a1c31 (the named sync, and the unlisted unit, cc's meaning of 06:47Z, cc's bank refs/bank/cc/i6582758/v1, not landed at 06:48Z). The drafts of (b) and (c) are the blob refs/bank/ic/st4ef9a52/chlog/trial-entries-draft-v2. It changes the heading `## [X.Y.Z] - in progress` to `## [3.7.0] - in progress` (hv decision 167, vc's yes at 2026-12-09 04:49Z), because the cut's notes_check refuses a version with no heading of its own. CONDITION: the rebuild has ended, and vc says that no other entry is due (vc, 06:40Z: the bank goes after the rebuild, during Cybri's run 7). Then, at main's tip: put each entry in its section, check each new entry against its landing, bank with no run (no code changes), and send vc the bank. (edited)
+- Remove tmp/wt-ic-chlog by the fold checks, and check the landed CHANGELOG.md against the bank. CONDITION: vc lands refs/bank/ic/st4ef9a52/chlog/v4 (patch-id b91b622f8020f2b3, sent to vc at 2026-12-09 07:02Z) on main.
+- One Added entry in CHANGELOG.md for 9f8c7406, the hint line, in a new CHANGELOG bank. CONDITION: hv answers the return of hv decision 170 with build, dc's build of 9f8c7406 lands, and vc gives the word (vc's announce of 2026-12-09 07:02Z).
 
 ## Watch-outs
 
