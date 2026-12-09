@@ -144,7 +144,6 @@ Run the project's tests, as Build and Test Commands says, once, on the finished 
 ## Commit Guidelines
 
 - Commit the paths that a verb printed on its `wrote:` and `removed:` lines, by name. Do not commit what `git status` shows.
-- No AI attribution in commit messages (no `Co-Authored-By`, no tool signatures).
 
 ## Additional Resources
 

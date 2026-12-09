@@ -62,7 +62,6 @@ A `.claude/restart.md`, where the project keeps one, is the ENTRY POINT and hold
 ### 5. File quality checks
 
 - The formatting standards in `/in-essentials` hold in every file the wrap-up touches.
-- No Claude signature in commit messages.
 
 ### 6. ONLY update .md doc files
 
