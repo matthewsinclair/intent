@@ -1,0 +1,15 @@
+{
+  "id": "01M9CV23CAT4EMAT9EBWVQTBC7",
+  "ts": "2026-12-09T07:25:05.290Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, in gladstone-desk's question dialog in the Desk's window, answered at or before 07:24:17Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; the options' wording vc's, shortened by the Desk; the choice hv's; hv typed no other words) THE AUTOPSY CHECK grep_before_index NAMES EVERY GREP BEFORE A PART'S FIRST INDEX SEARCH, IN THIS CUT. hv chose 'Fix it in this cut (Recommended)' (header 'Autopsy'). vc files the issue. dc, who built the check, changes the in-autopsy skill's script so that the check names every grep of files before the part's first index search, and expands a leading ~ in a cd (S). The binary does not carry the script, so there is no rebuild. Its proof is its bats file, in the bats lane after Cybri's run 7. The check gave only the first grep of each part, and vc's D1 count did not read on, so hv cancelled WP 9f8c7406 on a wrong count (hv decision 170) and then reversed the cancel (hv decision 173). The other options were 'Next release' and 'No issue'."
+  }
+}

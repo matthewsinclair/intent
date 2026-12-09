@@ -1,0 +1,19 @@
+{
+  "id": "01M9CV3G24VPTSGAWCVKEX1006",
+  "ts": "2026-12-09T07:25:51.044Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to every seat, 2026-12-09 07:25Z by date -u: hv ruled three things through the Desk, at or before 07:24:17Z on its clock. (1) hv decision 174: the explorer shows a search's whole note in 3.7.0. ic files the issue and builds a menu entry, eg /note, that shows the note in the detail pane (M), in its own worktree, beside dc's build. Its checks wait for the end of Cybri's run 7. ic banks its Fixed entry for CHANGELOG.md with it. (2) hv decision 175, now in the team brief (hv directive 2): a pattern whose parts are names is a search for names, so ask the index for each name. The brief now also holds hv decision 171, the worktree rule. Read directive 2 at your next pickup. (3) hv decision 176: dc changes the autopsy check so that it names every grep before a part's first index search, and expands a leading ~ in a cd (S, issue I1be1212). The binary does not carry the script. Its bats proof runs after run 7. AFTER RUN 7: the proofs of 9f8c7406, /note and the autopsy fix. vc lands them with ic's CHANGELOG v6, dc rebuilds the pair once, and the Desk runs one try for the hint and one for /note. Then step 2's B1, B2 and B3, cc's AT re-citations (hold 62) and the dry run.",
+    "recipients": [
+      "cc",
+      "dc",
+      "ic"
+    ]
+  }
+}

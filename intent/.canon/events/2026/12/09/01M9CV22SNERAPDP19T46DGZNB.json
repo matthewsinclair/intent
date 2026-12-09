@@ -1,0 +1,15 @@
+{
+  "id": "01M9CV22SNERAPDP19T46DGZNB",
+  "ts": "2026-12-09T07:25:04.693Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, in gladstone-desk's question dialog in the Desk's window, answered at or before 07:24:17Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; the options' wording vc's, shortened by the Desk; the choice hv's; hv typed no other words) A PATTERN WHOSE PARTS ARE NAMES IS A SEARCH FOR NAMES, SO A SEAT ASKS THE INDEX FOR EACH NAME. hv chose 'Team rule (Recommended)' (header 'Patterns'). vc puts it in the team brief, hv directive 2. XS, no code, not shipped. vc's team autopsy (intent/autopsy/20261209-team.md) found that most greps of source code before the index join names in one pattern, eg 'fn narrowed_by_name|fn may_hold|pub fn unindexed_for'. The shipped Finding code section makes grep the tool for a regular expression, so a seat can read such a grep as allowed. The other options were 'Ship it too' (S) and 'No rule'."
+  }
+}
