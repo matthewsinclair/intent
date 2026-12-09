@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 811594be-2a88-4f23-96fe-175c7820fb72
-heartbeat_at: 2026-12-09 06:41Z
+heartbeat_at: 2026-12-09 06:46Z
 status: active
-focus: "2026-12-09 06:41Z by date -u: both of ic's trial fixes landed and their issues are closed: Ic762f42 at d4b6a7b81 and I6166b34 at bce9a6291. ic removed tmp/wt-ic-trialfix by the fold's checks. Todo 92: read the shape of cc's skills sync line when it comes, before the rebuild. Hold 42: the one CHANGELOG bank, after the rebuild, during Cybri's run 7, on vc's word."
+focus: "2026-12-09 06:45Z by date -u: ic sent cc and vc a yes on the shape of cc's new skills and subagents sync line (issues I6582758 and I55a1c31), so nothing of ic's stands before the rebuild. Hold 42: the one CHANGELOG bank, after the rebuild, during Cybri's run 7, on vc's word."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- Read the shape of cc's new line for its intent claude skills sync fix as soon as cc sends it (vc's words of 2026-12-09 06:37Z and 06:40Z). The rebuild waits for cc's bank, and cc banks it by 07:30Z. Answer cc and vc on the shape only; the meaning is cc's.
+_(none)_
 
 ## Holds
 
