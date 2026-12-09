@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: 062cff51-5de4-4e02-a5e2-cae3a6934b78
-heartbeat_at: 2026-12-09 18:24Z
+heartbeat_at: 2026-12-09 18:26Z
 status: active
-focus: "2026-12-09 18:24Z by date -u: folded. hv decision 205 drops the form, so ac cancelled package 045fb235 and archived hold 6. Holding (hv decision 196), with no live work."
+focus: "2026-12-09 18:26Z by date -u: folded, and holding (hv decision 206: the estate folds at 19:00Z). One hold: tomorrow's first step, the trope catalog's density unit and its upstream, waits for vc's go."
 claims: [ST79fa610fc0b4fdde]
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- 3.7.1, tomorrow's first step for ac: the trope catalog's density unit and its upstream. Releases when vc gives its go, after hv reviews vc's draft 3.7.1 plan (hv decision 206: the rest waits for tomorrow). Start nothing before vc's go. The catalog is intent/plugins/claude/skills/in-detrope/data/trope-catalog.md. Its rows give a threshold such as density:3 with no unit. Its line 4 says that Intent's copy has fixes that upstream does not have. intent/wip.md lists the task under 'Next release, 3.7.1'.
 
 ## Watch-outs
 
