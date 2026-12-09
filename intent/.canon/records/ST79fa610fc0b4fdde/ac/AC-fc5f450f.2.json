@@ -1,0 +1,8 @@
+{
+  "id": "AC-fc5f450f.2",
+  "text": "The buyer deck follows the approved Intent design system (hv decision 191). The deck canvas is its source. The Dropbox copy in colateral/deck-buyer and its PDF in colateral/_out match the canvas.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

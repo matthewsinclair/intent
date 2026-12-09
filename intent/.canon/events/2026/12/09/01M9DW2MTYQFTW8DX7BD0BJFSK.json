@@ -1,0 +1,15 @@
+{
+  "id": "01M9DW2MTYQFTW8DX7BD0BJFSK",
+  "ts": "2026-12-09T17:02:06.182Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST79fa610fc0b4fdde/fc5f450f"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "ac: the buyer deck"
+  }
+}

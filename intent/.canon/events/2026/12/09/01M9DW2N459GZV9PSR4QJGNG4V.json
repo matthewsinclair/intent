@@ -1,0 +1,15 @@
+{
+  "id": "01M9DW2N459GZV9PSR4QJGNG4V",
+  "ts": "2026-12-09T17:02:06.477Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST79fa610fc0b4fdde/045fb235"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "ac: the privacy text for the Tell me more form"
+  }
+}

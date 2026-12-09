@@ -2,10 +2,10 @@
 node: ac
 name: Authoring Claude
 role: authoring
-session_id: ae64e16f-33e5-4f62-973e-a2ec5237f899
-heartbeat_at: 2026-12-09 12:52Z
+session_id: 062cff51-5de4-4e02-a5e2-cae3a6934b78
+heartbeat_at: 2026-12-09 17:05Z
 status: active
-focus: "2026-12-09 12:52Z by date -u: closed on order 53. Next at start: todo 1, the privacy paragraph. Hold 5 says where the buyer deck is and what waits for hv."
+focus: "2026-12-09 17:05Z by date -u: deck checked for 3.7.0, 3 slides fixed, PDF rebuilt; packages fc5f and 045f added with criteria. Holding (hv decision 196): hold 5 waits for hv to call the deck final; hold 6 waits for hv's word on the form."
 claims: [ST79fa610fc0b4fdde]
 ---
 
@@ -17,11 +17,12 @@ _(none)_
 
 ## TODO
 
-- NEXT STEP AT A COLD START. Tell me more form, privacy paragraph (hv decisions 192 and 195, via vc): draft one paragraph in STE for /Users/matts/Devel/prj/Sites/intent/privacy.md, which is vc's file, so read it only. The inputs are ic's live answers, which ac recorded in /Users/matts/Devel/scratch/intent-ac/privacy-inputs.md. Give tellmemore@builtwithintent.dev as the contact address. Send the draft to vc, who puts it to hv. Nothing is drafted yet. ic confirms each answer after the build is tested, and still checks whether the request log keeps the IP address. (edited)
+_(none)_
 
 ## Holds
 
-- ST79fa610 buyer deck: all 21 slides are done as a draft, and hv has not called the deck final. The source is the deck canvas, https://claude.ai/artifact/NkH7K9SzCsrdk5fRLmzmAX, at version 1796820198-5237. Dropbox Projects/Intent/colateral holds the copies: deck-buyer/src (the slides), deck-buyer/images, deck-buyer/deck.html and _out/intent-buyer-deck-draft.pdf. To change a slide: copy it into the session scratchpad, because publish and upload take files only from there. Edit it, publish it to the canvas, copy it to deck-buyer/src, then run deck-buyer/build-deck.sh, whose header gives the PDF step. The design system is the canvas https://claude.ai/artifact/G2MVazXTXmd2xDmtknrjg8 at version 1796819467-d641, with a copy in Dropbox Projects/Intent/design/system. Releases when hv calls the deck final or asks for a change.
+- ST79fa610/fc5f450f, the buyer deck (WIP, size M): all 21 slides are done as a draft, and hv has not called the deck final. Releases when hv calls the deck final (AC-fc5f450f.3) or asks for a change. The source is the deck canvas, https://claude.ai/artifact/NkH7K9SzCsrdk5fRLmzmAX, at version 1796835618-b06d. Invited outside guests can open it. Dropbox Projects/Intent/colateral holds the copies: deck-buyer/src (the slides, equal to the canvas by sha256), deck-buyer/images, deck-buyer/deck.html and _out/intent-buyer-deck-draft.pdf. hv's _out/intent--the-why-for-agentic-engineering.pdf and its -comp copy are canvas exports made before version 1796835618-b06d. To change a slide: read it on the canvas, change it with edit_version on path project/<slide>, make the same edit in deck-buyer/src, and compare the sha256 with list_files. Then run deck-buyer/build-deck.sh, whose header gives the PDF step. When hv calls the deck final, satisfy AC-fc5f450f.1, .2 and .3, with the final canvas version as evidence. The design system is the canvas https://claude.ai/artifact/G2MVazXTXmd2xDmtknrjg8 at version 1796819467-d641, with a copy in Dropbox Projects/Intent/design/system. (edited)
+- ST79fa610/045fb235, the privacy text for the Tell me more form (hv decisions 192 and 195; Not Started, size S). Releases when vc passes hv's word that the form goes ahead (hv decision 196 leaves it open). Then do vc's option (a): one paragraph in STE and the lines of the notice that it makes wrong (the cookie list, 'Your connection', 'Why we use it', 'Who else handles it' and 'How long we keep it'), as one change. Inputs: ic's answers in /Users/matts/Devel/scratch/intent-ac/privacy-inputs.md. Contact address: tellmemore@builtwithintent.dev. /Users/matts/Devel/prj/Sites/intent/privacy.md is vc's file: read it only. Write the draft to /Users/matts/Devel/scratch/intent-ac/privacy-draft.md, run critic-prose on it, and send it to vc. One sentence waits on ic's check of whether the request log keeps the IP address: give its words for each answer. ic confirms each answer after the build is tested.
 
 ## Watch-outs
 

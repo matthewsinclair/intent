@@ -1,0 +1,10 @@
+{
+  "id": "fc5f450f",
+  "origin": "01M9DW2MTYQFTW8DX7BD0BJFSK",
+  "title": "ac: the buyer deck",
+  "scope": "M",
+  "status": "wip",
+  "objective": "Give hv one deck for the person who decides to buy (hv decisions 188, 190, 191, 193 and 195). The deck says why Intent exists, what the toolchain does, how the critics work, how one person runs many agents, and how to work with us. It has 21 slides, no price and one call to action: book an intro call. It gives the address tellmemore@builtwithintent.dev. It uses the approved Intent design system, in STE with hv's voice where a slide needs it.\n\nThe source is the deck canvas, https://claude.ai/artifact/NkH7K9SzCsrdk5fRLmzmAX. The copies are in hv's Dropbox, Projects/Intent/colateral: deck-buyer/src holds the slides, and _out holds the PDF.",
+  "body": "",
+  "preamble": ""
+}

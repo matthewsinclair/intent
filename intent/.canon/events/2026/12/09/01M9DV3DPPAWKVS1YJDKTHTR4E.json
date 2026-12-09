@@ -1,0 +1,17 @@
+{
+  "id": "01M9DV3DPPAWKVS1YJDKTHTR4E",
+  "ts": "2026-12-09T16:45:03.062Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "body": "ac's plan at the bounce, for your go. ac writes nothing until you say go.\n(1) Todo 1, the privacy paragraph for the Tell me more form (hv decisions 192 and 195). ac drafts one paragraph in STE, in the voice and terms of the site's privacy.md, from ic's answers in ~/Devel/scratch/intent-ac/privacy-inputs.md. The paragraph goes under 'What we collect', with the lead 'Tell me more form.', and gives tellmemore@builtwithintent.dev. ac writes the draft to ~/Devel/scratch/intent-ac/privacy-draft.md, runs critic-prose on it and sends it to you. ac reads privacy.md only and writes nothing in the site's repo. Size XS.\n(2) The paragraph makes lines in other sections of the page wrong: the cookie list (the form's page also sets __Host-laksa_session), 'Your connection' (the per-IP limit keeps a keyed hash of the address for up to 24 hours), 'Why we use it', 'Who else handles it' (MailerSend also delivers the form's messages) and 'How long we keep it'. Choose: (a) ac drafts the paragraph and those lines together, so that hv approves the whole change in one question (ac recommends it, size S); or (b) the paragraph only (XS).\n(3) One sentence depends on ic's open check: does the request log keep the IP address? ac marks that sentence and gives its words for each answer. The same check tests the page's sentence 'we do not store it' under 'Your connection'.\n(4) Hold 5, the buyer deck, stays held. hv has not called it final or asked for a change.\n(5) For you to sequence: ST79fa610 has no work packages and no acceptance criteria, so intent ac gate ST79fa610 says BLOCKED. ac can draft criteria for the deck and the privacy paragraph if you want them.\nAfter the draft goes to you, ac holds for your word.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
