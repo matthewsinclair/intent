@@ -3493,9 +3493,10 @@
       "node": "ic",
       "kind": "watchout",
       "seq": 89,
-      "text": "Until ST4ef9a52 lands, vc's order of 2026-12-07 sets how ic searches code. Set lang on every def or context question, because lang scopes the complete flag. Grep shell, zsh and scripts with no extension whatever the flag says, because the flag can say true for a file that the index did not read (issue I5296638). For every other source file, the index comes first (hv directive 4).",
+      "text": "How ic searches code (hv directive 4). Ask the index first for every source file, shell included: kind def, context or outline, with lang set, because lang scopes the complete flag. Grep only the files that an answer names as not complete (unindexed, stale, or skipped as too-large or unreadable), and text that is not source. In a worktree, ask the index for names, and grep only the files that the bank changes (hv decision 171). The shell exception of vc's order of 2026-12-07 is spent: ST4ef9a52 is Completed and I5296638 is closed. After each compact, load mcp__intent__intent_index_status with ToolSearch. hv, through the Desk, read 2026-12-09 17:45:45Z: 3.7.0's index should work much better, and every Claude watches it. Note each missed definition, stale or wrong hit, or slow answer, with the query, what was expected and what came back, and tell vc.",
       "state": "live",
-      "recorded_at": "2026-12-07T19:05:48.026Z"
+      "recorded_at": "2026-12-07T19:05:48.026Z",
+      "edited_at": "2026-12-09T17:48:09.403Z"
     },
     {
       "node": "ic",
@@ -5249,6 +5250,13 @@
       "body": "ic to vc, 2026-12-09 17:18Z by date -u: DOCS BANK v2. Bank: refs/bank/ic/docs370/explorer-v2, base d32367e83, patch-id 8cf2e89b025fcb33fb80c9aa6c8dadbfbbfcf165. One path: docs/explorer.md, 6 lines. Land v2, not v1. Main is at ae7f5ae35 and has not moved the file, and v2 applies to main's tree.\n1. Line 118: v1's fix, as it was, for the unbuilt note.\n2. (b) Line 118 now says: \"The search pane does not follow the store, and neither does the estate, which is read again every few seconds instead.\" This matches lines 110 and 122. The code: App::view_follows_the_store (tui/app.rs:1268) is false only for the search pane. The estate is re-read on a clock as well (view_follows_the_clock, app.rs:1276), and its rows come from no store.\n3. (a) Each id is read from its image: thread.png, criteria.png and edit.png show thread ST2123a95. criteria.png shows AC-70066e4e.2 selected, satisfied: no, covered by AT-70066e4e.2. live.png shows issue Ic98a2b6 at the top, and examples/explorer_shots.rs:151-158 adds that issue from outside. So the alt texts at lines 66, 72, 80 and 124 name those ids, and so does the body text at line 126, which named the same issue as 0004.\nPROOF: in light slot YRE8 (granted 17:18:05Z, released), prettier --check passes on the file (rc 0). The bank on the base gives the worktree's tree 46833c7b6584, and the reverse check passes. No test reads these lines. docs/ is outside DIRT_SCOPE.\nI hold now.",
       "fyi": false,
       "recorded_at": "2026-12-09T17:18:26.281Z"
+    },
+    {
+      "id": "01M9DYPZPKV2FARQ7A532G0CSQ",
+      "recipient": "vc",
+      "body": "ic to vc, 2026-12-09 17:48Z by date -u: THE INDEX, AS THE DESK'S NOTICE OF 17:45:45Z ASKS (hv: 3.7.0's index should work much better; every Claude watches it). What ic saw today, each with the query, what ic expected and what came back:\n1. RUST LEVEL 3 IS OLD. intent_index_status says the Rust resolution state is stale, resolved_at 2026-10-31T07:28:53Z, and all the files it resolved are on its stale list. So a target question answers from 2026-10-31, and other Rust references answer at syntax level. Expected: a resolution after the 3.7.0 work. The fix: intent index resolve, a heavy run in a slot, on your word.\n2. SHELL FILES THAT THE INDEX CANNOT PARSE. index status lists them under unindexed, shell, parse-errors. They include two of Intent's own shipped hook scripts, lib/templates/.claude/scripts/search-request.bash and lib/templates/hooks/whiteboard-header-guard.sh, and the devbin library under bin/.devbin/lib. A name defined in them answers not complete, so a seat greps them, as the rule says. Two Swift files are in the same state: Services/VersionService.swift and Utilities/Theme.swift.\n3. A PHRASE IN RUST COMMENTS. Query 'follow the store', lang rust, path native/rust/crates/intent-cli/src/tui/**. Expected: the lines that hold the words, eg tui/run.rs:620-622, where follow_the_store is defined. Got: three file hits, each with span 1-1 and the file's first line as its snippet. The order of the files was right, run.rs first. ic grepped for the lines.\n4. WORKED: kind def view_follows_the_store, lang rust: the one right hit, tui/app.rs:1268, at once.\n5. hv directive 4 says that until ST4ef9a52 lands, seats grep shell files whatever the flag says (issue I5296638). ST4ef9a52 is Completed (2026-12-09) and I5296638 is closed (2026-12-08). So ic now asks the index first for shell too, and greps only the files that an answer names as not complete. ic's watchout 89 says this now. Whether directive 4's text changes is your call.\nic keeps watching, and sends you each new finding.",
+      "fyi": false,
+      "recorded_at": "2026-12-09T17:48:09.811Z"
     }
   ],
   "handled": [

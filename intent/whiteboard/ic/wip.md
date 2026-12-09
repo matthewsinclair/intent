@@ -26,7 +26,7 @@ _(none)_
 
 ## Watch-outs
 
-- Until ST4ef9a52 lands, vc's order of 2026-12-07 sets how ic searches code. Set lang on every def or context question, because lang scopes the complete flag. Grep shell, zsh and scripts with no extension whatever the flag says, because the flag can say true for a file that the index did not read (issue I5296638). For every other source file, the index comes first (hv directive 4).
+- How ic searches code (hv directive 4). Ask the index first for every source file, shell included: kind def, context or outline, with lang set, because lang scopes the complete flag. Grep only the files that an answer names as not complete (unindexed, stale, or skipped as too-large or unreadable), and text that is not source. In a worktree, ask the index for names, and grep only the files that the bank changes (hv decision 171). The shell exception of vc's order of 2026-12-07 is spent: ST4ef9a52 is Completed and I5296638 is closed. After each compact, load mcp__intent__intent_index_status with ToolSearch. hv, through the Desk, read 2026-12-09 17:45:45Z: 3.7.0's index should work much better, and every Claude watches it. Note each missed definition, stale or wrong hit, or slow answer, with the query, what was expected and what came back, and tell vc. (edited)
 - A bank that edits a file under intent/st/<ID>/ also carries that file's canon record under intent/.canon/records/<ID>/ (vc, 2026-12-08, when it landed WP 71b6eda4 at f19241706). The store re-renders the record when the bank is applied, and the commit gate refuses the commit as half-staged without it. dc's Ic77f9a1 bank is an example.
 
 ## Decisions
