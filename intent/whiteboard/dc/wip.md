@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: d7f51e67-d289-464f-ab99-cccb301ae9d3
-heartbeat_at: 2026-12-09 06:52Z
+heartbeat_at: 2026-12-09 08:20Z
 status: active
-focus: "2026-12-09 06:52Z by date -u: the pair is rebuilt green at eeaa5dda14c0 (log refs/bank/dc/build/eeaa5dda14c0.log), and it is step 2's section A. The Desk runs the second look on it. dc holds step 2 for vc's word: B1 and B3 during Cybri's run 7, after the second look passes, and B2 first after run 7 ends."
+focus: "2026-12-09 08:20Z by date -u: the pair is rebuilt at 1becfabcb612 (doing 206). dc holds step 2 (todo 107, 108 and 109) for vc's word."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Rebuild the pair once in a heavy slot, by plan section A with START and END, after vc's GO: WP 9f8c7406 landed at 7a116542b and I1be1212 at a49c23285. The rebuild waits for ic's /note to land, so one rebuild takes both. Then the Desk tries the hint and /note, and step 2's B1, B2 and B3 run on the new pair. Worktrees removed at 2026-12-09 07:46Z by date -u. (edited)
+- The pair is rebuilt at 1becfabcb612 in heavy slot 01M9CXYWM4BMCKA05SYS3WTNCH, SET done and promoted, daemon restarted, END at 2026-12-09 08:20Z by date -u. The first build at 9fdc59be8 was SET-refused after cc's board commit, and the second ran in the same slot on vc's order. Logs: refs/bank/dc/build/1becfabcb612.log and refs/bank/dc/build/9fdc59be8202-set-refused.log. Next: vc runs intent claude upgrade --apply (hv decision 178), the Desk tries the hint and /note, then step 2 on vc's word. (edited)
 
 ## TODO
 
