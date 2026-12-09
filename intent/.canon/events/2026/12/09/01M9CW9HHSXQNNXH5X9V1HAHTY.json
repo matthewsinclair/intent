@@ -1,0 +1,14 @@
+{
+  "id": "01M9CW9HHSXQNNXH5X9V1HAHTY",
+  "ts": "2026-12-09T07:46:38.119Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST4ef9a52eb2147594/AC-9f8c7406.1"
+  },
+  "payload": {
+    "evidence": "refs/bank/dc/st4ef9a52/9f8c7406/drive-ac1.txt: dc's headless drive in light slot 01M9CVWYSP4XN0Q0SPWC02ZJ9B on bank st4ef9a52/9f8c7406/v1, landed at 7a116542b; row AT-9f8c7406.1"
+  }
+}

@@ -3,6 +3,7 @@
   "text": "A headless drive shows that the hook's additionalContext, with no permissionDecision, reaches the model before a one-name grep, and that the hook changes no permission.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "refs/bank/dc/st4ef9a52/9f8c7406/drive-ac1.txt: dc's headless drive in light slot 01M9CVWYSP4XN0Q0SPWC02ZJ9B on bank st4ef9a52/9f8c7406/v1, landed at 7a116542b; row AT-9f8c7406.1"
   }
 }

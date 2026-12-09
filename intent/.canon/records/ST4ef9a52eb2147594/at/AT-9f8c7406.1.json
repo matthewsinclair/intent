@@ -1,0 +1,10 @@
+{
+  "id": "AT-9f8c7406.1",
+  "kind": "non-test",
+  "prose": "Two headless claude -p sessions in a scratch project, with the landed pre-tool-index-first.sh hook wired by path, in permission mode default: drive A ran grep -rn kestrel src, and drive B ran git grep -n kestrel. In each transcript, a hook_additional_context attachment follows the Bash tool_use and says that kestrel has a definition in the index and names the index search to ask first. The model quoted it, then ran the command. The hook's output carries no permissionDecision. Limit: Claude Code runs git grep as a built-in read-only command, so drive B cannot show a refusal; AT-9f8c7406.2's test 5 proves that the hook decides no permission.",
+  "covers": [
+    "AC-9f8c7406.1"
+  ],
+  "status": "n-a",
+  "note": "Landed at 7a116542b (hv decision 173). RED: before the landing, the hook file did not exist on main (AT-9f8c7406.2's red, test 1 at line 79). GREEN: dc's light slot 01M9CVWYSP4XN0Q0SPWC02ZJ9B, 07:40:19Z to 07:40:31Z by date -u, on bank st4ef9a52/9f8c7406/v1: sessions aaffc448-2a53-43c6-b5dc-61a5217dfe3e (A) and 89b62382-dcbf-4fcd-9371-9a2d47d101ea (B). Evidence: refs/bank/dc/st4ef9a52/9f8c7406/drive-ac1.txt."
+}

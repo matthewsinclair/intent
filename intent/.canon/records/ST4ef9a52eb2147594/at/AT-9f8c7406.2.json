@@ -1,0 +1,10 @@
+{
+  "id": "AT-9f8c7406.2",
+  "kind": "test",
+  "file": "tests/unit/pre_tool_index_first.bats:2",
+  "covers": [
+    "AC-9f8c7406.2"
+  ],
+  "status": "green",
+  "note": "Landed at 7a116542b (dc's bank st4ef9a52/9f8c7406/v1, patch-id 46191319973a38bf, hv decision 173). RED: the bank's tests/unit/pre_tool_index_first.bats on main at c2c0a5c18, before the landing, in dc's bats slot P3QAP: every test fails, test 1 at line 79, because lib/templates/.claude/scripts/pre-tool-index-first.sh did not exist (vc decision 149; log refs/bank/dc/i1be1212/bats-slot.log). GREEN: the same file passes whole on the bank, in dc's cargo slot 5473KT (log refs/bank/dc/st4ef9a52/9f8c7406/cargo-slot.log)."
+}
