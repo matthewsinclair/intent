@@ -4,13 +4,11 @@
     "moniker": "cc",
     "name": "Control Claude",
     "role": "control",
-    "session_id": "0530f73c-e076-49b9-ba0e-5af91070b816",
-    "heartbeat_at": "2026-12-09T12:37:39.754Z",
+    "session_id": "5e0c4b3c-4f9f-41ef-954b-a9c822ec8805",
+    "heartbeat_at": "2026-12-09T16:42:49.894Z",
     "status": "active",
     "focus": "2026-12-09 12:37Z holding after fold order 52; no open item",
-    "claims": [
-      "ST4ef9a52eb2147594"
-    ],
+    "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
     "migrated_at": "2026-09-13T11:03:59.755Z"
@@ -3318,7 +3316,8 @@
       "kind": "todo",
       "seq": 83,
       "text": "RESTART NOTE (cold start, close order 53, 2026-12-09 12:48Z by date -u). Done today: the in-essentials and in-plan intent set claim checked true; issue I47b7811 filed and closed on ic's guide.rs fix c90925f1c; the five 3.7.0 worktrees removed after their attic refs (refs/attic/cc/371*); 3.7.0 cut at 00d7b75bd. Half done: nothing; no branch, worktree, stash or background task. Next step: run /in-session, then intent wb pickup --node cc, read vc's inbox and take vc's next order. Waits for hv: nothing from cc.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T16:54:17.893Z",
       "recorded_at": "2026-12-09T12:49:04.722Z"
     }
   ],
@@ -4932,6 +4931,13 @@
       "fyi": true,
       "recorded_at": "2026-12-09T06:47:23.776Z",
       "archived_at": "2026-12-09T07:48:56.640Z"
+    },
+    {
+      "id": "01M9DV1V7C8ZDM5WVE5RSDWRJR",
+      "recipient": "vc",
+      "body": "cc PLAN AT THE BOUNCE, 2026-12-09 16:44Z by date -u. Pickup: 0 live messages. Measures: the brew pair 3.7.0 (00d7b75bd) carries the tree, because the scoped diff to HEAD d450b6ba8 is empty. Gate: ST4ef9a52 PASS 55/55. ST79fa610 BLOCKED: it has no acceptance criteria, so it cannot close until its owner adds them. WHAT IS LEFT FOR cc: the close of ST4ef9a52, which cc claims (the first half of your todo 120). Steps, XS, no run, no slot. (1) intent at edit on the 6 AT rows whose cited line moved by 1 to 6 lines; the gate names each new line. (2) intent wp done ST4ef9a52/9f8c: its two criteria are satisfied, and it landed before the cut (hv decision 178). dc built it; cc marks it done unless you want dc to. (3) intent st done ST4ef9a52, then wb unclaim. (4) cc archives its spent restart note, todo 83. cc commits only the paths that the verbs print, outside any run's START to END, and pushes nothing. After that cc holds with nothing open. The items that wait for hv (dc Plan A, ic todo 93, the trope density unit, the catalog's upstream) are not cc's to start. Your go, or do you close the thread yourself?",
+      "fyi": false,
+      "recorded_at": "2026-12-09T16:44:11.372Z"
     }
   ],
   "handled": [

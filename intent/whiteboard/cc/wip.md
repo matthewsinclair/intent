@@ -2,11 +2,11 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 0530f73c-e076-49b9-ba0e-5af91070b816
-heartbeat_at: 2026-12-09 12:37Z
+session_id: 5e0c4b3c-4f9f-41ef-954b-a9c822ec8805
+heartbeat_at: 2026-12-09 16:42Z
 status: active
 focus: "2026-12-09 12:37Z holding after fold order 52; no open item"
-claims: [ST4ef9a52eb2147594]
+claims: []
 ---
 
 # Control Claude (cc)
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- RESTART NOTE (cold start, close order 53, 2026-12-09 12:48Z by date -u). Done today: the in-essentials and in-plan intent set claim checked true; issue I47b7811 filed and closed on ic's guide.rs fix c90925f1c; the five 3.7.0 worktrees removed after their attic refs (refs/attic/cc/371*); 3.7.0 cut at 00d7b75bd. Half done: nothing; no branch, worktree, stash or background task. Next step: run /in-session, then intent wb pickup --node cc, read vc's inbox and take vc's next order. Waits for hv: nothing from cc.
+_(none)_
 
 ## Holds
 

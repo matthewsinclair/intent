@@ -1,7 +1,7 @@
 {
   "id": "AT-378a75d1.1",
   "kind": "test",
-  "file": "native/rust/crates/intent-cli/src/mcp.rs:2613",
+  "file": "native/rust/crates/intent-cli/src/mcp.rs:2619",
   "covers": [
     "AC-378a75d1.1"
   ],

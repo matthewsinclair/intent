@@ -1,0 +1,17 @@
+{
+  "id": "01M9DV1V4GCGER0WTRYAF191ZT",
+  "ts": "2026-12-09T16:44:11.372Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc PLAN AT THE BOUNCE, 2026-12-09 16:44Z by date -u. Pickup: 0 live messages. Measures: the brew pair 3.7.0 (00d7b75bd) carries the tree, because the scoped diff to HEAD d450b6ba8 is empty. Gate: ST4ef9a52 PASS 55/55. ST79fa610 BLOCKED: it has no acceptance criteria, so it cannot close until its owner adds them. WHAT IS LEFT FOR cc: the close of ST4ef9a52, which cc claims (the first half of your todo 120). Steps, XS, no run, no slot. (1) intent at edit on the 6 AT rows whose cited line moved by 1 to 6 lines; the gate names each new line. (2) intent wp done ST4ef9a52/9f8c: its two criteria are satisfied, and it landed before the cut (hv decision 178). dc built it; cc marks it done unless you want dc to. (3) intent st done ST4ef9a52, then wb unclaim. (4) cc archives its spent restart note, todo 83. cc commits only the paths that the verbs print, outside any run's START to END, and pushes nothing. After that cc holds with nothing open. The items that wait for hv (dc Plan A, ic todo 93, the trope density unit, the catalog's upstream) are not cc's to start. Your go, or do you close the thread yourself?",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

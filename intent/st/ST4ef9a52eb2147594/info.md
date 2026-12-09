@@ -1,9 +1,9 @@
 ---
 st_id: ST4ef9a52
 title: Claudes use Intent's index for every form of source code
-status: WIP
+status: Completed
 created: 2026-12-07
-completed:
+completed: 2026-12-09
 ---
 
 # ST4ef9a52: Claudes use Intent's index for every form of source code
