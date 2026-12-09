@@ -1,0 +1,15 @@
+{
+  "id": "01M9DWKZFC4TXX3VEFZ14TQ1SY",
+  "ts": "2026-12-09T17:11:34.126Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.edit",
+  "subject": {
+    "type": "issue",
+    "id": "I379750f287ac9316"
+  },
+  "payload": {
+    "bytes": 1879,
+    "title": "intent use handles intentd wrongly: it restarts it outside launchd, and it starts one where none runs"
+  }
+}

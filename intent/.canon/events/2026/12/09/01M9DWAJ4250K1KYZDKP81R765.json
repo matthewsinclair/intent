@@ -1,0 +1,16 @@
+{
+  "id": "01M9DWAJ4250K1KYZDKP81R765",
+  "ts": "2026-12-09T17:06:25.538Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "seq": 40,
+    "text": "Edited 2026-12-09 17:06Z by date -u: dc upgraded 10 fleet projects to Intent 3.7.0 and its Claude canon on 2026-12-09 (hv decision 196), with one local commit each: Laksa, Molt, Orac, Prodinfra, agentic-engineering, Herdrtool, Conflab, Gtools, Utilz and Devbin. Cybri is held on its own hv ruling and stays at 3.6.3, so a check of the Claude canon (eg devbin's 'Claude canon current', or intent claude upgrade's dry run) still fails there until its upgrade. Any other project that such a check names is a fault: send vc the path."
+  }
+}
