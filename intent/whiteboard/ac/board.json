@@ -64,9 +64,10 @@
       "node": "ac",
       "kind": "todo",
       "seq": 1,
-      "text": "Tell me more form, privacy paragraph (hv's ruling, via vc): draft it in STE from ic's live answers to ac's ask, then send it to vc, who puts it to hv. ic confirms each answer after the build is tested, and still checks whether the request log keeps the IP.",
+      "text": "Tell me more form, privacy paragraph (hv's ruling, via vc): draft it in STE from ic's live answers to ac's ask, then send it to vc, who puts it to hv. The paragraph gives tellmemore@builtwithintent.dev as the contact address (hv decision 195). ic confirms each answer after the build is tested, and still checks whether the request log keeps the IP.",
       "state": "live",
-      "recorded_at": "2026-12-09T12:35:09.710Z"
+      "recorded_at": "2026-12-09T12:35:09.710Z",
+      "edited_at": "2026-12-09T12:45:12.202Z"
     },
     {
       "node": "ac",
@@ -190,6 +191,11 @@
       "id": "01M8RQAN3H8QXX1B1JVE4TW570",
       "sender": "vc",
       "handled_at": "2026-12-09T09:01:26.734Z"
+    },
+    {
+      "id": "01M9DD9QGND7VQPBNE3FF09P90",
+      "sender": "vc",
+      "handled_at": "2026-12-09T12:45:15.871Z"
     }
   ]
 }

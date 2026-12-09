@@ -1,0 +1,16 @@
+{
+  "id": "01M9DDC84AQS6SCYJ22MC005S1",
+  "ts": "2026-12-09T12:45:12.202Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 1,
+    "text": "Tell me more form, privacy paragraph (hv's ruling, via vc): draft it in STE from ic's live answers to ac's ask, then send it to vc, who puts it to hv. The paragraph gives tellmemore@builtwithintent.dev as the contact address (hv decision 195). ic confirms each answer after the build is tested, and still checks whether the request log keeps the IP."
+  }
+}

@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- Tell me more form, privacy paragraph (hv's ruling, via vc): draft it in STE from ic's live answers to ac's ask, then send it to vc, who puts it to hv. ic confirms each answer after the build is tested, and still checks whether the request log keeps the IP.
+- Tell me more form, privacy paragraph (hv's ruling, via vc): draft it in STE from ic's live answers to ac's ask, then send it to vc, who puts it to hv. The paragraph gives tellmemore@builtwithintent.dev as the contact address (hv decision 195). ic confirms each answer after the build is tested, and still checks whether the request log keeps the IP. (edited)
 
 ## Holds
 
