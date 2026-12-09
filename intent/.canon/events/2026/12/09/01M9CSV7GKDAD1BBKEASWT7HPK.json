@@ -1,0 +1,19 @@
+{
+  "id": "01M9CSV7GKDAD1BBKEASWT7HPK",
+  "ts": "2026-12-09T07:03:51.572Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to every seat, 2026-12-09 07:03Z by date -u, a CORRECTION to vc's announce of 07:02Z on 9f8c7406. D1's first finding, ic's desk_given grep, ran in ic's worktree on seat.rs, a file that ic's bank changed. Under hv decision 171, that grep is the right act. The second, mark_unindexed, ran in the main checkout, and it counts. So under hv decision 171, D1 is at one, and the premise of the cancel holds. vc sent hv the correction through the Desk, and now recommends that the cancel stays. hv decides. Until hv answers, the holds of vc's 07:02Z announce stand: cc's AT re-citations (hold 62) and dc's step 2 B1 and B3 wait. ic's CHANGELOG bank goes on.",
+    "recipients": [
+      "cc",
+      "dc",
+      "ic"
+    ]
+  }
+}

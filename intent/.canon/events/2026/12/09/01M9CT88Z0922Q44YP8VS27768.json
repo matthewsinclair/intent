@@ -1,0 +1,16 @@
+{
+  "id": "01M9CT88Z0922Q44YP8VS27768",
+  "ts": "2026-12-09T07:10:59.040Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 80,
+    "text": "ST4ef9a52, release 3.7.0 (hv decisions 167, and 169 to 172). ALL FIVE FIXES LANDED, by hv's rule: I784eb2a (1072b783e), Id2eb82c (d295ab843), Ic762f42 (d4b6a7b81), I6166b34 (bce9a6291), I6582758 and I55a1c31 (e34138d99). THE PAIR: dc rebuilt it green at eeaa5dda14c0 (06:50:17Z to 06:52:28Z, refs/bank/dc/build/eeaa5dda14c0.log), step 2's section A. NOW: (1) the Desk runs the second look by vc's six tries (sent 06:53Z); it satisfies AC-00.4 if it passes. (2) WP 9f8c7406: hv chose 'Build it now' on vc's first D1 count (the Desk, read by 07:08:28Z on its date -u). The Desk holds the choice until hv sees vc's final count: two counting findings under hv decision 171 (ic 0a3b71a6 part 3, mark_unindexed in facade.rs, main checkout; cc 191dbabd part 2, cache_dir in project.rs in its I00da1a4 worktree), three without it. vc told the Desk that the choice should stand. On hv's word: cc reinstates the package and its two criteria, dc builds it (M) after Cybri's run 7, then a rebuild, and B1 and B3 on the new pair. (3) vc's AC-00.5 autopsy (scratch: autopsy-ac005.json, readon2.txt, window.txt). (4) vc lands ic's CHANGELOG bank v4 (hold 42). Cybri's run 7 holds the heavy, cargo and bats lanes from 06:52:39Z; dc expects its end at about 10:00Z. WAITING FOR hv's WORD: cc's AT re-citations (hold 62), step 2's B1 and B3, and 9f8c7406. AFTER RUN 7: 9f8c7406's checks and a rebuild if hv's word is build; step 2's B2; the dry run; the cut on hv's go, to local and upstream only (hv decision 164). Worktree rule: hv decision 171."
+  }
+}

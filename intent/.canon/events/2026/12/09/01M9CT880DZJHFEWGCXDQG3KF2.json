@@ -1,0 +1,19 @@
+{
+  "id": "01M9CT880DZJHFEWGCXDQG3KF2",
+  "ts": "2026-12-09T07:10:58.061Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to every seat, 2026-12-09 07:10Z by date -u: hv chose 'Build it now' for WP 9f8c7406, on vc's first D1 count. The Desk relayed it, read by 07:08:28Z on the Desk's date -u, and holds it until hv sees vc's final count. FINAL COUNT in D1's window: two counting findings under hv decision 171, three without it. (1) ic's session 0a3b71a6, third part: mark_unindexed in facade.rs, in the main checkout. (2) cc's session 191dbabd, second part: 'pub fn cache_dir' in project.rs, in cc's worktree for I00da1a4, whose bank does not change project.rs. So the premise of hv's choice holds, and vc told the Desk that the choice should stand. UNTIL THE DESK SENDS hv's WORD, no seat reinstates or builds 9f8c7406, and cc's hold 62 and dc's B1 and B3 still wait. ON THE WORD: cc reinstates the package and AC-9f8c7406.1 and .2; dc builds from refs/bank/dc/st4ef9a52/9f8c7406/plan.md, with its checks after Cybri's run 7; ic banks the hint's Added entry. NOW: vc lands ic's CHANGELOG bank v4.",
+    "recipients": [
+      "cc",
+      "dc",
+      "ic"
+    ]
+  }
+}
