@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 99e68430-2fca-48e5-a9c7-3fdfad790aee
-heartbeat_at: 2026-12-09 12:33Z
+heartbeat_at: 2026-12-09 12:49Z
 status: active
-focus: "2026-12-09 12:33Z by date -u: fold order 52 done; holding for vc's word. Next is the Laksa contact plugin for the ST79fa610 form (todo 94)."
+focus: "2026-12-09 12:49Z by date -u: close order 53. Cold-start note is in todo 94 and hold 50. Next: the Laksa contact plugin, then the site changes on 9b69e43."
 claims: []
 ---
 
@@ -17,11 +17,11 @@ claims: []
 
 ## TODO
 
-- ST79fa610 Tell me more form (hv decision 182; hv's choices relayed by vc, read by 2026-12-09 12:33Z by date -u). Done: the design, hv's choices (captcha A, a self-hosted ALTCHA proof-of-work with a honeypot and per-IP and daily limits; From <site>@laksa.io, Reply-To info@builtwithintent.dev from site config; To fixed in plugin_config; ac drafts the privacy paragraph), and ac's privacy answers. Next: write the Laksa plugin 'contact' in a new Laksa worktree off main (no code written yet), then the site changes on site 6629742, test in slots, bank both, tell vc the secret name LAKSA_ALTCHA_HMAC_KEY. Push nothing. (edited)
+- ST79fa610 Tell me more form (hv decision 182). COLD START, close order 53 at 2026-12-09 12:49Z by date -u. Done: the design and hv's choices: captcha A, a self-hosted ALTCHA proof-of-work with a honeypot and per-IP and daily limits; From <site>@laksa.io; Reply-To from site config; To fixed in plugin_config. ac's privacy answers are sent. hv decision 195: every Intent contact email is tellmemore@builtwithintent.dev, so plugin_config to and the no-JS fallback address are both tellmemore@builtwithintent.dev. The mail route does not change. No code is written. Laksa bank refs/bank/ic/contact/wip1 is an empty blob: never land it. EXACT NEXT STEP: read Laksa's AGENTS.md, CLAUDE.md and bin/devbin howto forllms. Make a new Laksa worktree off Laksa main. Write plugin contact (spec in this session's transcript and vc's brief): GET, GET challenge and POST at /tell-me-more; key LAKSA_ALTCHA_HMAC_KEY. Then make the site changes on site base 9b69e43 (pushed): the Tell me more buttons, laksa.yaml plugin config, and a marked place for ac's privacy paragraph. Test in slots, bank both, tell vc the key name. Push nothing. Ephemeral files go only under ~/Devel/scratch/intent-ic/. (edited)
 
 ## Holds
 
-- Todo 93's refuse mode for the index-first hook (hv decision 179), banked work in progress in tmp/wt-ic-refuse: the reader's names mode is written; the hook's mode and its bats tests are not. Released when the 3.7.0 cut has ended and vc says go.
+- Todo 93's refuse mode for the index-first hook (hv decision 179). Half done: the reader's names mode is written in lib/templates/.claude/scripts/search-request.bash in worktree tmp/wt-ic-refuse (base 8c97becb4, uncommitted), banked at refs/bank/ic/refuse/wip-on-8c97becb4. Not done: the hook's refuse mode and its bats tests. Released when vc says go after the 3.7.0 cut. (edited)
 
 ## Watch-outs
 

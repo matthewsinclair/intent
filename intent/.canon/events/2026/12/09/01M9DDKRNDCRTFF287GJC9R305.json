@@ -1,0 +1,16 @@
+{
+  "id": "01M9DDKRNDCRTFF287GJC9R305",
+  "ts": "2026-12-09T12:49:18.509Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 94,
+    "text": "ST79fa610 Tell me more form (hv decision 182). COLD START, close order 53 at 2026-12-09 12:49Z by date -u. Done: the design and hv's choices: captcha A, a self-hosted ALTCHA proof-of-work with a honeypot and per-IP and daily limits; From <site>@laksa.io; Reply-To from site config; To fixed in plugin_config. ac's privacy answers are sent. hv decision 195: every Intent contact email is tellmemore@builtwithintent.dev, so plugin_config to and the no-JS fallback address are both tellmemore@builtwithintent.dev. The mail route does not change. No code is written. Laksa bank refs/bank/ic/contact/wip1 is an empty blob: never land it. EXACT NEXT STEP: read Laksa's AGENTS.md, CLAUDE.md and bin/devbin howto forllms. Make a new Laksa worktree off Laksa main. Write plugin contact (spec in this session's transcript and vc's brief): GET, GET challenge and POST at /tell-me-more; key LAKSA_ALTCHA_HMAC_KEY. Then make the site changes on site base 9b69e43 (pushed): the Tell me more buttons, laksa.yaml plugin config, and a marked place for ac's privacy paragraph. Test in slots, bank both, tell vc the key name. Push nothing. Ephemeral files go only under ~/Devel/scratch/intent-ic/."
+  }
+}
