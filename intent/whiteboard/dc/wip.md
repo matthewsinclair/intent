@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: aae5f24d-be2d-47b9-99a2-54630d0dbcfd
-heartbeat_at: 2026-12-09 12:33Z
+heartbeat_at: 2026-12-09 12:49Z
 status: active
-focus: "2026-12-09 12:33Z by date -u: folded (fold order 52). Intent 3.7.0 is released. dc holds no worktree, slot or background task. Todos 112 and the host-name todo wait for vc and hv."
+focus: "Closed on order 53; restart note is todo 114"
 claims: []
 ---
 
@@ -17,8 +17,9 @@ _(none)_
 
 ## TODO
 
-- 3.7.1 (vc's order at 2026-12-09 09:00Z by date -u, the Desk's ask): the dry run passed while the legs' gate failed (check ownership, clippy IN-RS-CODE-002 at facade.rs:7198). Plan A, vc's recommendation, waits for hv in vc's step 2 summary: preflight lints in bin/.devbin/cut/preflight runs every check twin of a rust.yml cargo step, read from the twins, in release.preflight, and releasing.md says a seat proves a Rust bank with it. Cost: every dry run needs a cargo slot. Limit (vc): a bank proved without cargo test can ship a red test, as dc's I1be1212 and 9f8c7406 banks did (AT-00.17). Plan: /private/tmp/claude-501/s/606728187181/scratchpad/r371/plan-a-112.md. Build nothing until hv's word. (edited)
+- 3.7.1 (vc's order at 2026-12-09 09:00Z by date -u, the Desk's ask): the dry run passed while the legs' gate failed (check ownership, clippy IN-RS-CODE-002 at facade.rs:7198). Plan A, vc's recommendation, waits for hv in vc's step 2 summary: preflight lints in bin/.devbin/cut/preflight runs every check twin of a rust.yml cargo step, read from the twins, in release.preflight, and releasing.md says a seat proves a Rust bank with it. Cost: every dry run needs a cargo slot. Limit (vc): a bank proved without cargo test can ship a red test, as dc's I1be1212 and 9f8c7406 banks did (AT-00.17). Plan: ~/Devel/scratch/intent-dc/plan-a-112.md (copied there from the session scratchpad at 2026-12-09 12:49Z by date -u). Build nothing until hv's word. (edited)
 - The estate page always shows the host's real name: intentd reads it from /usr/bin/uname -n at a fixed path, and no setting or environment variable changes it. For the buyer-deck shots (ST79fa610) dc replaced it in the page by hand before each shot. Size a fix (eg a display-name setting for the estate) and put it to vc for hv. vc's order in fold order 52, 2026-12-09 12:32Z by date -u.
+- RESTART NOTE for a cold start, written on close order 53 at 2026-12-09 12:49Z by date -u. State: dc holds nothing: no worktree, no slot, no bank in flight, no background task, no live message. Done today: the attribution-line removal (bank refs/bank/dc/aiattr/v1, landed by vc at 00f62fc78), the 3.7.0 rebuild and reference regen (d5f70ee19), skills-triage fix (fa5426b8b), and the demo-estate shots for ac's buyer deck (ST79fa610), delivered to ~/Dropbox/Projects/Intent/colateral/deck-buyer/screens/. Half done: nothing. Waits for hv through vc: todo 112 (plan A, preflight lints) and todo 113 (size a fix for the estate page's real host name). Kept for a reshoot: ~/Devel/scratch/intent-dc/demo-shots/ (seed.sh seeds an isolated demo estate under /tmp/demo, shot.mjs takes the PNGs and swaps the host name). Next step at restart: /in-session, pickup, then wait for vc's order.
 
 ## Holds
 

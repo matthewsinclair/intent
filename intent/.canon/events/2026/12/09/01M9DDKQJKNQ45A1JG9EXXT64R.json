@@ -1,0 +1,15 @@
+{
+  "id": "01M9DDKQJKNQ45A1JG9EXXT64R",
+  "ts": "2026-12-09T12:49:17.395Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "RESTART NOTE for a cold start, written on close order 53 at 2026-12-09 12:49Z by date -u. State: dc holds nothing: no worktree, no slot, no bank in flight, no background task, no live message. Done today: the attribution-line removal (bank refs/bank/dc/aiattr/v1, landed by vc at 00f62fc78), the 3.7.0 rebuild and reference regen (d5f70ee19), skills-triage fix (fa5426b8b), and the demo-estate shots for ac's buyer deck (ST79fa610), delivered to ~/Dropbox/Projects/Intent/colateral/deck-buyer/screens/. Half done: nothing. Waits for hv through vc: todo 112 (plan A, preflight lints) and todo 113 (size a fix for the estate page's real host name). Kept for a reshoot: ~/Devel/scratch/intent-dc/demo-shots/ (seed.sh seeds an isolated demo estate under /tmp/demo, shot.mjs takes the PNGs and swaps the host name). Next step at restart: /in-session, pickup, then wait for vc's order."
+  }
+}
