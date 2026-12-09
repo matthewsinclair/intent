@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 76cb5d60-9a56-4fb3-9eb2-b332805d2b5b
-heartbeat_at: 2026-12-09 10:06Z
+heartbeat_at: 2026-12-09 12:33Z
 status: active
-focus: "2026-12-09 07:57Z by date -u: FOLDED on fold order 51, holding for the bounce. At the bounce, vc lands ic's /note and CHANGELOG v7, dc rebuilds the pair once, and vc runs intent claude upgrade (hv decision 178). Then the Desk tries the hint and /note (AC-00.4), and step 2, the dry run and the cut follow on hv's go."
+focus: "2026-12-09 by date -u 12:33Z: FOLDED on fold order 52. 3.7.0 is released, the site shows it with the new tagline. At the bounce: ic's form banks, then hv's word on each push."
 claims: []
 ---
 
@@ -13,11 +13,12 @@ claims: []
 
 ## DOING
 
-- ST4ef9a52, release 3.7.0 (hv decisions 167, and 169 to 178). The gate waits on AC-00.4, AC-9f8c7406.1 and AC-9f8c7406.2. LANDED: the five fixes, I784eb2a (1072b783e), Id2eb82c (d295ab843), Ic762f42 (d4b6a7b81), I6166b34 (bce9a6291), I6582758 and I55a1c31 (e34138d99); ic's CHANGELOG bank v4 (ce90643ed); I1be1212, the autopsy check (a49c23285, hv decision 176), with cc's AT re-citations (7ea56453d); WP 9f8c7406, the index hint, with ic's CHANGELOG v6 (7a116542b, hv decision 173). AC-00.5 SATISFIED at a87975b08. cc mints AT-9f8c7406.1 and .2 and satisfies the two ACs from dc's evidence. NOW: ic's /note entry (hv decision 174, issue I0ffa754) in cargo slot JW106F, and ic's CHANGELOG v7 in light slot 9C8BQ. THEN: vc lands /note and v7; dc rebuilds the pair once; vc runs intent claude upgrade, the dry run and then --apply, in the checkout (hv decision 178); the Desk runs one try for the hint and one for /note (AC-00.4); step 2 at the final HEAD; cc's AT re-citations (hold 62); the dry run; the cut on hv's go, to local and upstream only (hv decision 164). The team brief (hv directive 2) holds the search rules of hv decisions 171 and 175. (edited)
+_(none)_
 
 ## TODO
 
-_(none)_
+- ST79fa610, the Tell me more form (hv decision 192): ic builds a Laksa plugin with a self-hosted spam check and the site button. At the bounce, read ic's FOLDED bank refs, then land them and put each push and the Fly deploy to hv. hv sets the HMAC secret on Fly. ac drafts the privacy paragraph, and hv approves it.
+- ST4ef9a52 is released as 3.7.0 (hv decision 194). After the bounce: close the thread's remaining ACs on the cut's evidence, and run intent claude upgrade in the fleet's Intent projects if the Desk asks. Waiting for hv: Plan A (dc todo 112, preflight lints), the trope density unit, the catalog's upstream, ic's owner decisions, and ic todo 93 (the refusing index hook, hv decision 179).
 
 ## Holds
 

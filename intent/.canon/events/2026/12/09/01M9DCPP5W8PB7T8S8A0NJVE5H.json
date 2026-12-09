@@ -1,0 +1,15 @@
+{
+  "id": "01M9DCPP5W8PB7T8S8A0NJVE5H",
+  "ts": "2026-12-09T12:33:25.692Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ST79fa610, the Tell me more form (hv decision 192): ic builds a Laksa plugin with a self-hosted spam check and the site button. At the bounce, read ic's FOLDED bank refs, then land them and put each push and the Fly deploy to hv. hv sets the HMAC secret on Fly. ac drafts the privacy paragraph, and hv approves it."
+  }
+}

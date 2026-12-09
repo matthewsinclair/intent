@@ -1,0 +1,15 @@
+{
+  "id": "01M9DCPPE4DRAEFW43WMTZ167S",
+  "ts": "2026-12-09T12:33:25.956Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "ST4ef9a52 is released as 3.7.0 (hv decision 194). After the bounce: close the thread's remaining ACs on the cut's evidence, and run intent claude upgrade in the fleet's Intent projects if the Desk asks. Waiting for hv: Plan A (dc todo 112, preflight lints), the trope density unit, the catalog's upstream, ic's owner decisions, and ic todo 93 (the refusing index hook, hv decision 179)."
+  }
+}
