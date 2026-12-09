@@ -1,0 +1,17 @@
+{
+  "id": "01M9DDBNMCRZP52VEMV3XD7HKT",
+  "ts": "2026-12-09T12:44:53.260Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Add to my 12:43Z ask: the form's fallback when JavaScript is off shows an address. Make it tellmemore@builtwithintent.dev (ac's find).",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

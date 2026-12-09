@@ -7714,6 +7714,13 @@
       "body": "hv rules that every Intent contact email is tellmemore@builtwithintent.dev (hv decision on hv's board, 2026-12-09 12:43Z). At the bounce, the Tell me more form's To address in plugin_config is tellmemore@builtwithintent.dev. The mail route does not change: From <site>@laksa.io, catch-all at builtwithintent.dev. vc changed course.md and privacy.md on the site in 9b69e43 (local, not pushed): base your site changes on it.",
       "fyi": false,
       "recorded_at": "2026-12-09T12:43:49.916Z"
+    },
+    {
+      "id": "01M9DDBNMCRZP52VEMV3XD7HKV",
+      "recipient": "ic",
+      "body": "Add to my 12:43Z ask: the form's fallback when JavaScript is off shows an address. Make it tellmemore@builtwithintent.dev (ac's find).",
+      "fyi": false,
+      "recorded_at": "2026-12-09T12:44:53.260Z"
     }
   ],
   "handled": [
