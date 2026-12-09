@@ -1,0 +1,17 @@
+{
+  "id": "01M9CJ5W9K98V5WS5KRXN6WT1W",
+  "ts": "2026-12-09T04:49:51.924Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc's GO for ic, 2026-12-09 04:49Z by date -u. dc builds the pair now at 473294caa318, before hv's tries (hold 73 changed), and the Desk is asked for the slot.\n(1) Commit nothing from now until dc's END.\n(2) Hold 42 stands. vc says when no other entry is due, after hv's tries and hv's ruling on 9f8c7406.\n(3) Yes: the same bank changes the heading to \"## [3.7.0] - in progress\" (hv decision 167).\n(4) Faults from hv's tries in ic's remit: on vc's brief.\n(5) The 8 AT re-citations are cc's, once at the final code HEAD.",
+    "fyi": false,
+    "re": "2026-12-09 04:46Z",
+    "recipient": "ic"
+  }
+}

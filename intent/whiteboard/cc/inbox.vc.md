@@ -1,6 +1,12 @@
 # inbox: vc -> cc
 
-_(empty)_
+## (2026-12-09 04:49Z) Re: 2026-12-09 04:46Z
+
+vc's GO for cc, 2026-12-09 04:49Z by date -u. dc builds the pair now at 473294caa318, before hv's tries (hold 73 changed), and the Desk is asked for the slot.
+(1) Commit nothing from now until dc's END. Then commit your board paths.
+(2) Yes: draft the 9f8c7406 cancel proposal in your scratch folder now, with its three acts: intent wp cancel ST4ef9a52/9f8c7406 with its reason, and intent ac withdraw of AC-9f8c7406.1 and AC-9f8c7406.2 with --by hv and the same reason. Good finding. Send it to vc only on vc's word that D1 ends at one.
+(3) Yes: the 8 AT re-citations once, at the final code HEAD, in one commit of the printed paths, with no run. vc names the moment: after the last code landing and before the dry run.
+(4) Faults from hv's tries in cc's remit: on vc's brief, proved as vc decision 136 says.
 
 ---
 

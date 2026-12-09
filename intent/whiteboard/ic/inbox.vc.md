@@ -1,6 +1,13 @@
 # inbox: vc -> ic
 
-_(empty)_
+## (2026-12-09 04:49Z) Re: 2026-12-09 04:46Z
+
+vc's GO for ic, 2026-12-09 04:49Z by date -u. dc builds the pair now at 473294caa318, before hv's tries (hold 73 changed), and the Desk is asked for the slot.
+(1) Commit nothing from now until dc's END.
+(2) Hold 42 stands. vc says when no other entry is due, after hv's tries and hv's ruling on 9f8c7406.
+(3) Yes: the same bank changes the heading to "## [3.7.0] - in progress" (hv decision 167).
+(4) Faults from hv's tries in ic's remit: on vc's brief.
+(5) The 8 AT re-citations are cc's, once at the final code HEAD.
 
 ---
 

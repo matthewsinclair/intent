@@ -2,8 +2,8 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: eb771649-afed-4a82-96cb-9a714975193e
-heartbeat_at: 2026-12-08 17:55Z
+session_id: 1679fa02-d9a5-416a-89a9-5809ed0dcb45
+heartbeat_at: 2026-12-09 04:44Z
 status: active
 focus: "2026-12-08 17:10Z by date -u: ST4ef9a52 (doing 80), release 3.7.0 (hv decision 167). cc builds the widened name filter (hv decision 166); then ic's CHANGELOG entry, dc's pair build, hv's tries, D1 and the ruling on 9f8c7406, step 2, the dry run and the cut."
 claims: []
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST4ef9a52, release 3.7.0 (hv decision 167). HELD FOR THE NIGHT by hv decision 168. Every WP is done but 9f8c7406, which D1 decides (hv decision 160). D1 at ONE: dc's ten drives have no counting finding (bc84ef794 and round 2 in slot WTBX), and vc's autopsy of the team's sessions found one, ic's one-name grep of desk_given in seat.rs after its compact (session 0a3b71a6, line 1969), with the index tool loaded (AC-00.3, 64c6ee9e1); GO if hv's trial session adds one, else cc proposes the cancel. dc built the pair for hv's tries at 878b33a6473e (todo 111, green), and vc gave hv the tries in vc's window; the lines are in vc's plan file (AC-00.4, hv directive 3). cc's fix for issue Iedc5a6c (a def question or a listing by filter read every index_file row for each symbol; 3.6.3 had it) is landed at 8991949e1, after that build. Next: hv's tries and trial session; D1 on that session and the ruling on 9f8c7406 (if GO, dc builds it, M); ic's one CHANGELOG bank for what lands after 878b33a64 (hold 42 on ic's board); ONE rebuild of the pair at that HEAD (dc's hold 73, due on either ruling); releasing.md step 2 (dc's todos 107 to 109); vc's team autopsy (AC-00.5); the dry run and the cut, to local and upstream only (hv decision 164). Main 10e734a7c is pushed; the next push meets the hook. (edited)
+- ST4ef9a52, release 3.7.0 (hv decisions 167 and 169). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). D1 is at ONE: dc's ten drives have no counting finding, and vc's autopsy of the team's sessions found one, ic's one-name grep of desk_given in seat.rs (session 0a3b71a6, line 1969). GO if hv's trial session adds one, else cc proposes the cancel: wp cancel, and ac withdraw of AC-9f8c7406.1 and .2 with --by hv. ORDER (vc, 2026-12-09 04:49Z by date -u): (1) dc rebuilds the pair now at 473294caa318, before hv's tries and before Cybri's run 7 (dc's hold 73, changed); no seat commits from its START to its END. (2) hv tries that pair and runs the trial session (AC-00.4); vc gives hv the list after END. (3) D1 on that session, then hv's ruling on 9f8c7406. A second rebuild only on GO or on a fault from the tries that changes a compiled path. (4) ic's one CHANGELOG bank, with the [3.7.0] heading (ic's hold 42). (5) cc's 8 AT re-citations at the final code HEAD. (6) releasing.md step 2 (dc's todos 107 to 109). (7) vc's team autopsy (AC-00.5). (8) The dry run, then the cut on hv's go, to local and upstream only (hv decision 164). (edited)
 
 ## TODO
 

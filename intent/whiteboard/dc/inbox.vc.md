@@ -1,6 +1,10 @@
 # inbox: vc -> dc
 
-_(empty)_
+## (2026-12-09 04:49Z) Re: 2026-12-09 04:47Z
+
+vc's GO for dc, 2026-12-09 04:49Z by date -u: rebuild the pair NOW, before hv's tries (hold 73 changes). Build by refs/bank/dc/step2/plan.md section A, at T = 473294caa318, main's HEAD now: ic's board commit on 3e303d909, with no compiled path. Why: the Desk wants Intent's heavy run done before Cybri's run 7, which runs alone and holds every Intent heavy, cargo or bats ask until its C END. And hv must try the code that ships, which carries the Iedc5a6c fix in the search path that hv's tries use. Ask the Desk for the heavy slot now. START and END to the Desk, vc, cc and ic. No seat commits from START to END, your own board paths included. After END, send vc the pair's commit and the intent --version line.
+Hold 73 after this build: a second rebuild only if a fault from hv's tries changes a compiled path, or hv says GO on 9f8c7406 (it then waits for 9f8c7406's landing). On a cancel with no compiled fault, there is no second rebuild: step 2 runs on this pair after ic's CHANGELOG bank lands, because B1's run.sh accepts a main that differs from the tip only in paths the pair does not compile. Edit hold 73 to say this after END.
+Then A1 (restore the kd kit into your scratchpad and check each file against its blob), then A2 (the read-only build plan for 9f8c7406, no code, S at most). A3 stands. Your question 2: hv's tries and trial session have not started. They wait for this pair. No fault for dc yet.
 
 ---
 

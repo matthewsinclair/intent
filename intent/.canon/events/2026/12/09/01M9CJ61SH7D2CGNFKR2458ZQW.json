@@ -1,0 +1,15 @@
+{
+  "id": "01M9CJ61SH7D2CGNFKR2458ZQW",
+  "ts": "2026-12-09T04:49:57.553Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, in gladstone-desk's window, read by 04:43Z on the Desk's date -u; relayed to vc by gladstone-desk in its bounce of 04:44Z, not heard first-hand by vc; hv's words verbatim in quotes, as the Desk relayed them, the rest vc's) INTENT 3.7.0 GOES OUT AS SOON AS IT CAN, BESIDE CYBRI'S LAST TEST RUNS. THEN THE ESTATE GOES BACK TO ZEOP WORK. hv: \"Then we need to start up cybri-* and intent-* (just those two for now). ... I want to get the new index-using intent released asap, and I want to finish the last run(s?) of the cybri tests. Once they're both done, then it's back to ZEOP-focussed work. Ok?\" The Desk's order: Intent's steps go in the order of vc's doing 80, and the cut waits for hv's go after a green dry run. Cybri's run 7 runs alone (Cybri's hv decision 208): while it runs, the Desk holds every Intent heavy, cargo or bats ask until its C END, and light work goes on."
+  }
+}

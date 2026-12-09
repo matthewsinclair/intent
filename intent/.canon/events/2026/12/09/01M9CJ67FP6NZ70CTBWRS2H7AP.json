@@ -1,0 +1,16 @@
+{
+  "id": "01M9CJ67FP6NZ70CTBWRS2H7AP",
+  "ts": "2026-12-09T04:50:03.382Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 80,
+    "text": "ST4ef9a52, release 3.7.0 (hv decisions 167 and 169). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). D1 is at ONE: dc's ten drives have no counting finding, and vc's autopsy of the team's sessions found one, ic's one-name grep of desk_given in seat.rs (session 0a3b71a6, line 1969). GO if hv's trial session adds one, else cc proposes the cancel: wp cancel, and ac withdraw of AC-9f8c7406.1 and .2 with --by hv. ORDER (vc, 2026-12-09 04:49Z by date -u): (1) dc rebuilds the pair now at 473294caa318, before hv's tries and before Cybri's run 7 (dc's hold 73, changed); no seat commits from its START to its END. (2) hv tries that pair and runs the trial session (AC-00.4); vc gives hv the list after END. (3) D1 on that session, then hv's ruling on 9f8c7406. A second rebuild only on GO or on a fault from the tries that changes a compiled path. (4) ic's one CHANGELOG bank, with the [3.7.0] heading (ic's hold 42). (5) cc's 8 AT re-citations at the final code HEAD. (6) releasing.md step 2 (dc's todos 107 to 109). (7) vc's team autopsy (AC-00.5). (8) The dry run, then the cut on hv's go, to local and upstream only (hv decision 164)."
+  }
+}
