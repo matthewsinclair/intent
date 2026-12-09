@@ -1,0 +1,15 @@
+{
+  "id": "01M9DCPGM4RX75BTJR8MKBJN4B",
+  "ts": "2026-12-09T12:33:20.004Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "The estate page always shows the host's real name: intentd reads it from /usr/bin/uname -n at a fixed path, and no setting or environment variable changes it. For the buyer-deck shots (ST79fa610) dc replaced it in the page by hand before each shot. Size a fix (eg a display-name setting for the estate) and put it to vc for hv. vc's order in fold order 52, 2026-12-09 12:32Z by date -u."
+  }
+}
