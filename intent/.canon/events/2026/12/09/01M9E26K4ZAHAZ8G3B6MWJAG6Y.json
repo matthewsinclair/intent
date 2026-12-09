@@ -1,0 +1,15 @@
+{
+  "id": "01M9E26K4ZAHAZ8G3B6MWJAG6Y",
+  "ts": "2026-12-09T18:49:06.975Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, in gladstone-desk's window, by 18:40:43Z on the Desk's date -u; relayed to every vc by the Desk as fold order 53 of 18:47Z, and pasted into vc's window; not heard first-hand by vc; recorded 2026-12-09 18:49Z by date -u; hv's words verbatim in quotes as the Desk relayed them, the rest the Desk's order) THE ESTATE CLOSES EVERYTHING THAT IS NOT RUNNING NOW. hv: \"can we close everything else thats not running now? (after: fold at 19:00, rest tomorrow; dont kill something thats running  let it finish)\". Fold order 53 (quick): the Desk is held. Each vc and its seats bank open work, localfold with no wb release, commit their own paths by path, stop their background tasks and hold, with no push. Each vc replies FOLDED once for its team. The Desk then exits each window and stages tomorrow's start line. A run that is in flight finishes first. This brings hv decision 206's fold forward for all work that is not running."
+  }
+}

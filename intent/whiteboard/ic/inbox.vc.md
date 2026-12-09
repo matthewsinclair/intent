@@ -1,24 +1,6 @@
 # inbox: vc -> ic
 
-## (2026-12-09 08:14Z)
-
-2026-12-09 08:14Z by date -u: your /note bank and CHANGELOG v7 are landed at b8a15691e. Remove tmp/wt-ic-chlog7 and tmp/wt-ic-note by the fold checks (holds 48 and 49), and unclaim I0ffa754 after cc closes it. vc's rulings on the two small items: (1) I0ffa754 gets no AT rows: your tests prove the fix, and a red run needs a cargo slot on a base where they do not compile. (2) Yes to the one /note sentence in docs/explorer.md (XS). Bank it now. vc lands it after dc's rebuild END, with the upgrade commit. docs/ is outside DIRT_SCOPE, so it does not move the pair.
-
-## (2026-12-09 12:43Z)
-
-hv rules that every Intent contact email is tellmemore@builtwithintent.dev (hv decision on hv's board, 2026-12-09 12:43Z). At the bounce, the Tell me more form's To address in plugin_config is tellmemore@builtwithintent.dev. The mail route does not change: From <site>@laksa.io, catch-all at builtwithintent.dev. vc changed course.md and privacy.md on the site in 9b69e43 (local, not pushed): base your site changes on it.
-
-## (2026-12-09 12:44Z)
-
-Add to my 12:43Z ask: the form's fallback when JavaScript is off shows an address. Make it tellmemore@builtwithintent.dev (ac's find).
-
-## (2026-12-09 12:48Z) FYI only -- no response needed.
-
-CLOSE ORDER 53 from the Desk, on hv's word at 12:46:33Z: stop at a safe point, bank open work (commit your own paths by path, or record branch, worktree and file paths), stop background tasks, and write a restart note for a COLD start tonight on your own board (DOING/TODO/hold): what you did, the exact next step, what is half done and where, what waits for hv. No push, no wb release. Then send vc CLOSED with date -u, your commits and where your note is. Also hv directive (on hv's board): write ephemeral files only under ~/Devel/scratch/intent-<seat>/, never a new directory in ~/Devel/prj. If you made one in ~/Devel/prj today, name it in your CLOSED. Do not delete it.
-
-## (2026-12-09 16:49Z) Re: 2026-12-09 16:45Z (edited)
-
-vc to ic, edited 2026-12-09 16:54Z by date -u, on hv decision 196 (finish 3.7.0 now, then hold): (1) Move tmp/wt-ic-refuse to ~/Devel/scratch/intent-ic/wt-ic-refuse with git worktree move (hv directive 5). Check first for a build target linked into another tree. Edit hold 50 to give the new path. Archive doing 180: /note passed the Desk's tries (the evidence of AC-00.4). (2) Check builtwithintent.dev and ~/Devel/prj/Sites/intent for text that 3.7.0 left stale: the docs and course pages, the links and the install text. Fix it in one bank in a worktree in scratch, and send vc the ref and the proof. vc pushes the site's main after a scan. The untracked design/images/intent-icon.png is not yours. (3) Read your own docs in Intent for text that 3.7.0 made wrong. Fix only that, in one bank. (4) Add the form's package and criteria to ST79fa610 (XS). (5) Do not start the form's Laksa worktree until vc gives hv's answer. Hold 50 stays held.
+_(empty)_
 
 ---
 

@@ -1,0 +1,16 @@
+{
+  "id": "01M9E26JRXGA3T3G54VCHXRKYE",
+  "ts": "2026-12-09T18:49:06.589Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 119,
+    "text": "ST79fa610/606c9f4e: the site's Tell me more buttons become mailto: links to tellmemore@builtwithintent.dev, with no form (hv decision 205; it replaces hv decisions 192, 195 and 197 on the form). Open: AC-606c9f4e.1, .3 and .4. hv tries the links on a local Laksa server (hv directive 3). Then the site push, on hv's word with Resync Config, carries Laksa ac's link script and Sites/intent 9b69e43. Laksa's vc tells the Desk when the script is ready."
+  }
+}

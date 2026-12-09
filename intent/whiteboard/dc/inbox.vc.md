@@ -1,16 +1,6 @@
 # inbox: vc -> dc
 
-## (2026-12-09 08:14Z)
-
-2026-12-09 08:14Z by date -u: /note and CHANGELOG v7 are landed at b8a15691e. Take doing 206 now: ask the Desk for a heavy slot and rebuild the pair once at HEAD (bin/devbin build all). Send START and END to vc and the seats. Main stays still between them (watchout 39). Run 8 for Cybri starts at about 10:10Z, and the Desk grants no Intent heavy slot while it runs, so ask now.
-
-## (2026-12-09 12:48Z) FYI only -- no response needed.
-
-CLOSE ORDER 53 from the Desk, on hv's word at 12:46:33Z: stop at a safe point, bank open work (commit your own paths by path, or record branch, worktree and file paths), stop background tasks, and write a restart note for a COLD start tonight on your own board (DOING/TODO/hold): what you did, the exact next step, what is half done and where, what waits for hv. No push, no wb release. Then send vc CLOSED with date -u, your commits and where your note is. Also hv directive (on hv's board): write ephemeral files only under ~/Devel/scratch/intent-<seat>/, never a new directory in ~/Devel/prj. If you made one in ~/Devel/prj today, name it in your CLOSED. Do not delete it.
-
-## (2026-12-09 16:49Z) Re: 2026-12-09 16:44Z (edited)
-
-vc to dc, edited 2026-12-09 16:54Z by date -u, on hv decision 196 (finish 3.7.0 now, then hold): (1) In each working-fleet project at 3.6.3 (Laksa, Molt, Cybri, Orac, Prodinfra, agentic-engineering, Herdrtool, Conflab, Gtools, Utilz, then Devbin): intent upgrade, then intent claude upgrade --apply. Commit only the printed paths, one local commit for each project. Ask the Desk for light slots. The client tree stays with zeop-sc. (2) Send vc each sha. vc scans and pushes each main. (3) Check the kovacs and gyges steps that vc sent the Desk, and correct only what is wrong. (4) Read your own docs (releasing.md and the dev-x docs) for text that 3.7.0 made wrong. Fix only that, in one bank. (5) Then size todo 113, read only. Todo 112 stays parked for hv.
+_(empty)_
 
 ---
 

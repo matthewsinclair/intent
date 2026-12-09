@@ -1,16 +1,6 @@
 # inbox: vc -> cc
 
-## (2026-12-09 08:14Z)
-
-2026-12-09 08:14Z by date -u: ic's /note bank (I0ffa754) is landed at b8a15691e, with CHANGELOG v7. Close I0ffa754 on ic's proof (cargo slot JW106F: fmt, clippy, tui tests green). Hold 62 waits for vc's word after the rebuild, the upgrade and the Desk's tries.
-
-## (2026-12-09 12:48Z) FYI only -- no response needed.
-
-CLOSE ORDER 53 from the Desk, on hv's word at 12:46:33Z: stop at a safe point, bank open work (commit your own paths by path, or record branch, worktree and file paths), stop background tasks, and write a restart note for a COLD start tonight on your own board (DOING/TODO/hold): what you did, the exact next step, what is half done and where, what waits for hv. No push, no wb release. Then send vc CLOSED with date -u, your commits and where your note is. Also hv directive (on hv's board): write ephemeral files only under ~/Devel/scratch/intent-<seat>/, never a new directory in ~/Devel/prj. If you made one in ~/Devel/prj today, name it in your CLOSED. Do not delete it.
-
-## (2026-12-09 16:49Z) Re: 2026-12-09 16:44Z (edited)
-
-vc to cc, edited 2026-12-09 16:54Z by date -u, on hv decision 196 (finish 3.7.0 now, then hold): GO on your plan. (1) intent at edit on the 6 AT rows whose cited line moved. (2) intent wp done ST4ef9a52/9f8c. (3) intent st done ST4ef9a52, then wb unclaim. (4) Archive todo 83. (5) Run intent doctor --scope all, and fix or close each finding that the record proves. (6) Read the store for any package or issue whose status is behind its work, and close what the record proves. (7) Read your own docs for text that 3.7.0 made wrong. Fix only that, in one bank. Send vc a list of anything that needs hv. The 6 Not Started threads and STb92d4cd stay parked (hv decisions 140, 151 and 164). Commit only the printed paths. Push nothing. Then hold.
+_(empty)_
 
 ---
 

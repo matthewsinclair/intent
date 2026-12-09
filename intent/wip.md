@@ -1,5 +1,5 @@
 ---
-verblock: "09 Dec 2026:v5.11: vc - DOING and TODO only"
+verblock: "09 Dec 2026:v5.12: vc - DOING and TODO only"
 intent_version: 3.7.0
 ---
 
@@ -7,12 +7,12 @@ intent_version: 3.7.0
 
 ## DOING
 
-- The team holds on hv's word (hv decision 196), and the estate folds at 19:00Z (hv decision 206). Each seat waits for vc's go.
+- The team holds on hv's word (hv decisions 196 and 207). Each seat waits for vc's go, after the Desk's start line.
 - vc keeps the 3.7.1 index list (vc todo 121, hv decision 201).
 
 ## TODO
 
-- Tomorrow, first: on hv's push word, vc runs the name scan and pushes Intent main's record commits since e685a36e7.
+- Tomorrow, first: on hv's push word, vc runs the name scan and pushes Intent main's commits since e685a36e7 (checked against both remotes on 2026-12-09 18:49Z by date -u).
 - Tomorrow, second: vc drafts the 3.7.1 plan for hv's review: the index list (vc todo 121) by seat, then every other open issue.
 - The site's Tell me more buttons become mailto: links, with no form (hv decision 205). hv tries them on a local Laksa server, then the site push, on hv's word with Resync Config, carries Laksa ac's link script and Sites/intent 9b69e43.
 - Fleet: each team's vc pushes its 3.7.0 upgrade commit at its next start (hv decision 197): Laksa, Molt, Molt-matts, Prodinfra, agentic-engineering, Devbin and Cybri.

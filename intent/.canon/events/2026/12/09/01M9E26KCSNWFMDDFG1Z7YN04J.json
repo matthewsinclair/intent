@@ -1,0 +1,132 @@
+{
+  "id": "01M9E26KCSNWFMDDFG1Z7YN04J",
+  "ts": "2026-12-09T18:49:07.226Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.archive",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "message",
+    "messages": [
+      {
+        "id": "01M7SJRF49HDY8JY9SJDRV3QHR",
+        "to": "ac"
+      },
+      {
+        "id": "01M7SPP94E40TAMJR67FJY0B7Q",
+        "to": "ac"
+      },
+      {
+        "id": "01M7VVC4RJVHKNWK3EEPDY5FP3",
+        "to": "ac"
+      },
+      {
+        "id": "01M7VVCT9RKA207WK1KCXP9PN3",
+        "to": "ac"
+      },
+      {
+        "id": "01M7VYW36TNJE5CAJ4SC2TRS5C",
+        "to": "ac"
+      },
+      {
+        "id": "01M89KHQ46TA0GR2HHF2XGWM99",
+        "to": "ac"
+      },
+      {
+        "id": "01M89KV41WDHR7PH32QY04GA5R",
+        "to": "ac"
+      },
+      {
+        "id": "01M89S294HA6TY3P59G6H8NPF3",
+        "to": "ac"
+      },
+      {
+        "id": "01M8B60C2ZV417DGPHQDS2ZNTQ",
+        "to": "ac"
+      },
+      {
+        "id": "01M8BA1NTG8878K2XP690APCXA",
+        "to": "ac"
+      },
+      {
+        "id": "01M8RBNQBBZ7N7FNKJF0495F33",
+        "to": "ac"
+      },
+      {
+        "id": "01M8RCP7P2MRQV8ACY3VD3X67P",
+        "to": "ac"
+      },
+      {
+        "id": "01M8RD36T3NMEP3PYDWFV1MEJ2",
+        "to": "ac"
+      },
+      {
+        "id": "01M8RETV1EHGCGSJ1JK0KDJX28",
+        "to": "ac"
+      },
+      {
+        "id": "01M8RQAN3H8QXX1B1JVE4TW570",
+        "to": "ac"
+      },
+      {
+        "id": "01M9CXX6TRNC0XPERE7FSYA011",
+        "to": "dc"
+      },
+      {
+        "id": "01M9CXX70G9FTQQ6NAEF2KD76C",
+        "to": "ic"
+      },
+      {
+        "id": "01M9CXX76JVJEAR9111TX93PTG",
+        "to": "cc"
+      },
+      {
+        "id": "01M9DD9QGND7VQPBNE3FF09P90",
+        "to": "ac"
+      },
+      {
+        "id": "01M9DD9QRWBWHT4RE7BVDY5RA7",
+        "to": "ic"
+      },
+      {
+        "id": "01M9DDBNMCRZP52VEMV3XD7HKV",
+        "to": "ic"
+      },
+      {
+        "id": "01M9DDJNZEMZPNMRFS1NKQASV3",
+        "to": "cc"
+      },
+      {
+        "id": "01M9DDJNZEMZPNMRFS1NKQASV4",
+        "to": "dc"
+      },
+      {
+        "id": "01M9DDJNZEMZPNMRFS1NKQASV5",
+        "to": "ic"
+      },
+      {
+        "id": "01M9DDJNZEMZPNMRFS1NKQASV6",
+        "to": "ac"
+      },
+      {
+        "id": "01M9DVC4072TKDGHGZHJWGX4FN",
+        "to": "cc"
+      },
+      {
+        "id": "01M9DVC470Y681NK55GKC2A5DK",
+        "to": "dc"
+      },
+      {
+        "id": "01M9DVC4EVSGYFD4W0C8MVEQT6",
+        "to": "ic"
+      },
+      {
+        "id": "01M9DVC4MN3R404SDN956B26XW",
+        "to": "ac"
+      }
+    ]
+  }
+}
