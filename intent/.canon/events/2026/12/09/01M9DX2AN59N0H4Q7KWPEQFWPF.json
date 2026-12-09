@@ -1,0 +1,15 @@
+{
+  "id": "01M9DX2AN59N0H4Q7KWPEQFWPF",
+  "ts": "2026-12-09T17:19:24.325Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, in gladstone-desk's window, read by 17:17:16Z and 17:18:08Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-09 17:19Z by date -u; hv's words verbatim in quotes as the Desk relayed them, the rest the Desk's reading and vc's) THE 3.7.0 FLEET PUSHES, CYBRI, ORAC AND HERDRTOOL, GYGES, AND THE TELL ME MORE FORM. hv at 17:17:16Z: \"b, upgrade Cybri, also upgrade Orac/Herdrtool, do gyges too, form after hold\". hv at 17:18:08Z: \"form Yes, we need to do that in Laksa, in any case.\" The Desk's reading, by its numbered list to hv: (1) b: vc pushes only the projects where dc's 3.7.0 upgrade commit is the only unpushed commit (Orac, Herdrtool, Gtools, Utilz and Conflab), each after a client-name scan. Every other project keeps its upgrade commit local, and its own vc pushes it at that team's next start. (2) dc makes the local 3.7.0 upgrade commit in Cybri, with no push. This is hv's exception to Cybri's hold (Cybri decision 223), which stays on for all other work. (3) Orac and Herdrtool keep both changes: the new Claude canon files and the commit gate in .git/hooks. (4) gyges-sysadm restarts intentd on gyges under launchd. (5) The Tell me more form and ac's privacy text wait until after the hold. The form is built as Laksa work, a Laksa plugin with the Laksa deploy, and the Desk relays that to laksa-vc at Laksa's next start. Not answered yet: critic subagents on gyges and kovacs."
+  }
+}
