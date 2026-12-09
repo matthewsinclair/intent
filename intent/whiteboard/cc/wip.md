@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 7827aec3-974d-4444-8af0-5764eecf3604
-heartbeat_at: 2026-12-09 07:55Z
+heartbeat_at: 2026-12-09 08:30Z
 status: active
-focus: "2026-12-09 07:49Z by date -u: FOLDED on fold order 51, holding for the bounce. Open: hold 62, the 8 AT re-citations at the final code HEAD, on vc's word after ic's /note lands, dc rebuilds, and the second look passes. The gate waits only for AC-00.4."
+focus: "2026-12-09 08:30Z by date -u: hold 62 is done at 4e0198646; the gate passes 55/55 with no followed: line. cc has no open item and waits for vc."
 claims: [ST4ef9a52eb2147594]
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- The 8 AT re-citations, once, at the final code HEAD, in one commit with no run: AT-8d3b94c2.1, .2, .5 and .6, AT-bf168759.1, AT-f1c524c5.1 and .2, and AT-dce065c6.1. Each row's new line is the one that intent ac gate ST4ef9a52 prints for it. CONDITION: vc's word, after the Desk's two tries pass on the pair at 1becfabcb612 (the last code commit is b8a15691e). (edited)
+_(none)_
 
 ## Watch-outs
 
