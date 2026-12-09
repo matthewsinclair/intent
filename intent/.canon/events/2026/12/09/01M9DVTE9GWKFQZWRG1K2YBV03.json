@@ -1,0 +1,16 @@
+{
+  "id": "01M9DVTE9GWKFQZWRG1K2YBV03",
+  "ts": "2026-12-09T16:57:38.037Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 120,
+    "text": "hv decision 196: finish 3.7.0 now, then hold. Edited 2026-12-09 16:57Z by date -u. Done: main pushed at 7b828e993; kovacs and gyges on brew 3.7.0 (the Desk checks gyges's daemon); cc closed ST4ef9a52 at 46995e13b. Open: dc's fleet update (vc scans and pushes each main), cc's record check and advisories, ic's site check, ac's deck update, each seat's doc fixes. Then vc sends the Desk one report, and the team holds. Next release, not now: issue I379750f, ic hold 50 (hv decision 179), dc todos 112 and 113, the trope catalog's density unit and upstream, ic's CLI owner decisions."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M9DVTDQ3TVE0A4YEZ0GC41BF",
+  "ts": "2026-12-09T16:57:36.739Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 119,
+    "text": "ST79fa610, the Tell me more form (hv decisions 192 and 195). Edited 2026-12-09 16:57Z by date -u: it waits for hv's answer through the Desk: (a) after the hold, or (b) now. On (b): ic builds the Laksa plugin contact and the site changes in worktrees in scratch, and ac drafts the privacy text with the lines that it changes. vc lands the banks, then puts hv's local try (hv directive 3), the Fly secret LAKSA_ALTCHA_HMAC_KEY, each push and the Fly deploy to hv. Laksa main is 7 commits ahead of its local remote with Laksa's own work, so a Laksa push carries them."
+  }
+}

@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: f28dc635-4f00-4b15-af46-b077beb2320e
-heartbeat_at: 2026-12-09 16:42Z
+heartbeat_at: 2026-12-09 16:57Z
 status: active
-focus: "2026-12-09 12:49Z by date -u: CLOSED on close order 53. Cold start: read intent/wip.md and this board. Next: at the bounce, ic builds the Tell me more form (todo 119), then vc lands its banks and puts each push to hv."
+focus: "2026-12-09 16:56Z by date -u: hv decision 196: finish 3.7.0 now, then hold. dc runs the fleet update, cc closes ST4ef9a52 and checks the records, ic checks the site, ac updates the deck. The form waits for hv's (a) or (b). Main pushed at 7b828e993."
 claims: []
 ---
 
@@ -17,8 +17,8 @@ _(none)_
 
 ## TODO
 
-- ST79fa610, the Tell me more form (hv decisions 192 and 195): ic builds a Laksa plugin with a self-hosted spam check and the site button. The form's To address and its no-JavaScript address are tellmemore@builtwithintent.dev. The site's base is 9b69e43, pushed and live. At the start: read ic's restart note and bank refs, then land them and put each push and the Fly deploy to hv. hv sets the HMAC secret LAKSA_ALTCHA_HMAC_KEY on Fly. ac drafts the privacy paragraph, and hv approves it. (edited)
-- ST4ef9a52 is released as 3.7.0 (hv decision 194). After the bounce: close the thread's remaining ACs on the cut's evidence, and run intent claude upgrade in the fleet's Intent projects if the Desk asks. Waiting for hv: Plan A (dc todo 112, preflight lints), the trope density unit, the catalog's upstream, ic's owner decisions, and ic todo 93 (the refusing index hook, hv decision 179).
+- ST79fa610, the Tell me more form (hv decisions 192 and 195). Edited 2026-12-09 16:57Z by date -u: it waits for hv's answer through the Desk: (a) after the hold, or (b) now. On (b): ic builds the Laksa plugin contact and the site changes in worktrees in scratch, and ac drafts the privacy text with the lines that it changes. vc lands the banks, then puts hv's local try (hv directive 3), the Fly secret LAKSA_ALTCHA_HMAC_KEY, each push and the Fly deploy to hv. Laksa main is 7 commits ahead of its local remote with Laksa's own work, so a Laksa push carries them. (edited)
+- hv decision 196: finish 3.7.0 now, then hold. Edited 2026-12-09 16:57Z by date -u. Done: main pushed at 7b828e993; kovacs and gyges on brew 3.7.0 (the Desk checks gyges's daemon); cc closed ST4ef9a52 at 46995e13b. Open: dc's fleet update (vc scans and pushes each main), cc's record check and advisories, ic's site check, ac's deck update, each seat's doc fixes. Then vc sends the Desk one report, and the team holds. Next release, not now: issue I379750f, ic hold 50 (hv decision 179), dc todos 112 and 113, the trope catalog's density unit and upstream, ic's CLI owner decisions. (edited)
 
 ## Holds
 
