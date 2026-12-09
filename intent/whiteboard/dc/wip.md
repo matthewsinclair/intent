@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- Build ST4ef9a52 WP 9f8c7406 on vc's GO on hv decision 173 (started at 2026-12-09 07:13Z by date -u), in tmp/wt-dc-9f8c7406 from ce90643edf96, by refs/bank/dc/st4ef9a52/9f8c7406/plan.md. The WP body correction waits for cc's reinstate. The cargo and light checks wait for the C END of Cybri's run 7. Then the bank goes to vc, vc lands it, dc rebuilds the pair, and B1 and B3 run on the new pair.
 
 ## TODO
 
@@ -23,7 +23,7 @@ _(none)_
 
 ## Holds
 
-- Build ST4ef9a52 WP 9f8c7406 by refs/bank/dc/st4ef9a52/9f8c7406/plan.md, only if hv says build (recorded at 2026-12-09 07:03Z by date -u). vc's correction: the second grep that vc found ran in ic's worktree, on a file that ic's bank changed, which hv decision 171 allows. So D1 is at one, the cancel's premise holds, and vc now recommends to hv that the cancel stays. dc read the plan again at HEAD 557002d54ccd: none of its inputs changed. On a build: reinstate the WP and AC-9f8c7406.1 and .2 first, run the checks after Cybri's run 7, and rebuild the pair after the landing. Step 2's B1 and B3 wait for hv's answer and the second look. CONDITION: hv's answer, through vc. (edited)
+_(none)_
 
 ## Watch-outs
 

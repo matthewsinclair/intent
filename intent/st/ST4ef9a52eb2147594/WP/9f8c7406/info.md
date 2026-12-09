@@ -2,7 +2,7 @@
 wp_id: WP-9f8c
 title: A PreToolUse line names the index question before a one-name grep
 scope: M
-status: Not Started
+status: WIP
 status_reason: Reinstated on hv decision 173: hv chose to build it now, so dc builds the PreToolUse line before the cut, and its criteria AC-9f8c7406.1 and AC-9f8c7406.2 come back into scope. This replaces the cancel of hv decision 170.
 ---
 
@@ -15,7 +15,7 @@ Before a Grep or a Bash grep for one name, the Claude reads the index question t
 ## Deliverables
 
 - The hook `pre-tool-index-first`, with the matcher `Grep|Bash`. It returns `additionalContext` and no `permissionDecision`, so it changes no permission.
-- `bash_search_pattern` moves from `post-tool-symbol-context.sh` to a sourced `.bash` file beside `index-freshness.bash`, which both hooks use.
+- The recogniser `bash_search`, with `move_dir`, `resolve_path` and `in_project`, moves from `post-tool-symbol-context.sh` to `search-request.bash`, a sourced file beside `index-freshness.bash`. Its function `search_request` reads a Grep or Bash payload as one search for one name in the project, and both hooks use it.
 - An `install::HOOKS` entry and a template entry.
 
 ## Approach

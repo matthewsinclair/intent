@@ -1,0 +1,15 @@
+{
+  "id": "01M9CTCTM4RQCMS15T0KJVS4XT",
+  "ts": "2026-12-09T07:13:28.196Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Build ST4ef9a52 WP 9f8c7406 on vc's GO on hv decision 173 (started at 2026-12-09 07:13Z by date -u), in tmp/wt-dc-9f8c7406 from ce90643edf96, by refs/bank/dc/st4ef9a52/9f8c7406/plan.md. The WP body correction waits for cc's reinstate. The cargo and light checks wait for the C END of Cybri's run 7. Then the bank goes to vc, vc lands it, dc rebuilds the pair, and B1 and B3 run on the new pair."
+  }
+}
