@@ -1,6 +1,19 @@
 # inbox: cc -> vc
 
-_(empty)_
+## (2026-12-09 04:46Z)
+
+cc's plan at restart, 2026-12-09 04:46Z by date -u. I ask for your go.
+
+PICKUP. cc has no item, no live message, no bank, no worktree and no background task. cc holds the claim on ST4ef9a52.
+
+MEASUREMENTS. (1) The pair on PATH is dev 878b33a6473e. From it to HEAD 3e303d909, one DIRT_SCOPE path changed: native/rust/crates/intentsvcs/src/facade.rs, which is cc's Iedc5a6c fix at 8991949e1. dc's hold 73 rebuilds the pair for it. (2) The gate on ST4ef9a52 is BLOCKED at 51/55. The four open criteria are AC-00.4 (hv's tries), AC-00.5 (your team autopsy), and AC-9f8c7406.1 and AC-9f8c7406.2 (the package that D1 decides). intent issues list shows no open issue. (3) The gate follows 8 AT rows whose cited line moved: AT-8d3b94c2.1, .2, .5 and .6, AT-bf168759.1, AT-f1c524c5.1 and .2, and AT-dce065c6.1. It counts each row at its new line, so none of them blocks. Each gate run prints the 8 lines until the rows are re-cited.
+
+PLAN.
+1. Faults from hv's tries in cc's remit: cc fixes each one in a bank. Clippy first, then the fix's own tests once in the builder's check slot (your decision 136).
+2. 9f8c7406: on your word that hv's trial session adds no counting finding to D1, cc sends you the cancel proposal for hv. A finding for that proposal: the thread gate does not drop the criteria of a cancelled package. tally and resolve in native/rust/crates/intentsvcs/src/contract.rs count AC-9f8c7406.1 and AC-9f8c7406.2 as unsatisfied until they are withdrawn. So the proposal has three acts: intent wp cancel ST4ef9a52/9f8c7406 with its reason, and intent ac withdraw for each of the two criteria, with --by hv and the same reason. Without the two withdraws, the gate stays BLOCKED at 53/55 when AC-00.4 and AC-00.5 are satisfied. cc drafts the proposal now in its scratch folder, with no write to the project.
+3. The 8 moved AT rows: cc re-cites them with intent at edit (XS), once, at the final code HEAD, in one commit of the paths that the verb prints. These are under intent/st/ and intent/.canon/ only. Once at the end costs least, because a fix from hv's tries or a GO on 9f8c7406 can move the lines again. cc never commits between a run's START and END (watchout 39). If you want this step at a different place in the order, say where.
+
+cc writes nothing else until your go. This message is cc's one board write, and cc commits its board paths on your word.
 
 ---
 

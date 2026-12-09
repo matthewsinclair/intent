@@ -4,10 +4,10 @@
     "moniker": "cc",
     "name": "Control Claude",
     "role": "control",
-    "session_id": "191dbabd-be3a-4b97-a7ca-e8a7864c619d",
-    "heartbeat_at": "2026-12-08T18:01:28.941Z",
+    "session_id": "7827aec3-974d-4444-8af0-5764eecf3604",
+    "heartbeat_at": "2026-12-09T04:53:15.675Z",
     "status": "active",
-    "focus": "2026-12-08 18:01Z by date -u: cc folded for the night (hv decision 168), without release, with no open item. Iedc5a6c landed at 8991949e1 and is closed, and wt-cc-iedc5a6c is removed. Next items, when vc sends them: faults from hv's tries, and the cancel proposal for 9f8c7406 if D1 ends at one.",
+    "focus": "2026-12-09 04:53Z by date -u: cc holds on vc's GO of 04:49Z, with no open work. dc's pair at 473294caa318 is green (END 04:52:53Z), for hv's tries. Next: faults from hv's tries in cc's remit, on vc's brief; the 9f8c7406 cancel proposal if D1 ends at one (hold 61); the 8 AT re-citations when vc names the moment (hold 62).",
     "claims": [
       "ST4ef9a52eb2147594"
     ],
@@ -3211,6 +3211,31 @@
       "state": "archived",
       "archived_at": "2026-12-08T18:01:28.562Z",
       "recorded_at": "2026-12-08T17:59:46.318Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 60,
+      "text": "Commit cc's board paths, the ones the verbs printed under wrote:, with git commit --only (vc's GO, 2026-12-09 04:49Z by date -u). CONDITION: dc's END of the pair build at 473294caa318. Until then cc commits nothing to main (watchout 39).",
+      "state": "archived",
+      "archived_at": "2026-12-09T04:53:12.834Z",
+      "recorded_at": "2026-12-09T04:50:01.811Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 61,
+      "text": "ST4ef9a52/9f8c7406: the cancel proposal for hv is drafted at /private/tmp/claude-501/s/767536226536/scratchpad/cc-9f8c7406-cancel-draft.md. It has three acts, each with the same reason: intent wp cancel ST4ef9a52/9f8c7406, and intent ac withdraw of AC-9f8c7406.1 and AC-9f8c7406.2 with --by hv. CONDITION: vc's word that D1 ends at one. Then cc fills in D1's numbers and sends it to vc.",
+      "state": "live",
+      "recorded_at": "2026-12-09T04:50:02.003Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 62,
+      "text": "ST4ef9a52: re-cite the 8 AT rows whose cited line moved (AT-8d3b94c2.1, .2, .5 and .6, AT-bf168759.1, AT-f1c524c5.1 and .2, AT-dce065c6.1) with intent at edit, using the lines that intent ac gate prints. Do it once, in one commit of the printed paths, with no run. CONDITION: vc names the moment, after the last code landing and before the dry run.",
+      "state": "live",
+      "recorded_at": "2026-12-09T04:50:02.224Z"
     }
   ],
   "sent": [
@@ -4729,6 +4754,13 @@
       "fyi": false,
       "recorded_at": "2026-12-08T17:59:34.768Z",
       "archived_at": "2026-12-08T18:01:28.731Z"
+    },
+    {
+      "id": "01M9CJ0GMSB1TC32CQJGM2FTSS",
+      "recipient": "vc",
+      "body": "cc's plan at restart, 2026-12-09 04:46Z by date -u. I ask for your go.\n\nPICKUP. cc has no item, no live message, no bank, no worktree and no background task. cc holds the claim on ST4ef9a52.\n\nMEASUREMENTS. (1) The pair on PATH is dev 878b33a6473e. From it to HEAD 3e303d909, one DIRT_SCOPE path changed: native/rust/crates/intentsvcs/src/facade.rs, which is cc's Iedc5a6c fix at 8991949e1. dc's hold 73 rebuilds the pair for it. (2) The gate on ST4ef9a52 is BLOCKED at 51/55. The four open criteria are AC-00.4 (hv's tries), AC-00.5 (your team autopsy), and AC-9f8c7406.1 and AC-9f8c7406.2 (the package that D1 decides). intent issues list shows no open issue. (3) The gate follows 8 AT rows whose cited line moved: AT-8d3b94c2.1, .2, .5 and .6, AT-bf168759.1, AT-f1c524c5.1 and .2, and AT-dce065c6.1. It counts each row at its new line, so none of them blocks. Each gate run prints the 8 lines until the rows are re-cited.\n\nPLAN.\n1. Faults from hv's tries in cc's remit: cc fixes each one in a bank. Clippy first, then the fix's own tests once in the builder's check slot (your decision 136).\n2. 9f8c7406: on your word that hv's trial session adds no counting finding to D1, cc sends you the cancel proposal for hv. A finding for that proposal: the thread gate does not drop the criteria of a cancelled package. tally and resolve in native/rust/crates/intentsvcs/src/contract.rs count AC-9f8c7406.1 and AC-9f8c7406.2 as unsatisfied until they are withdrawn. So the proposal has three acts: intent wp cancel ST4ef9a52/9f8c7406 with its reason, and intent ac withdraw for each of the two criteria, with --by hv and the same reason. Without the two withdraws, the gate stays BLOCKED at 53/55 when AC-00.4 and AC-00.5 are satisfied. cc drafts the proposal now in its scratch folder, with no write to the project.\n3. The 8 moved AT rows: cc re-cites them with intent at edit (XS), once, at the final code HEAD, in one commit of the paths that the verb prints. These are under intent/st/ and intent/.canon/ only. Once at the end costs least, because a fix from hv's tries or a GO on 9f8c7406 can move the lines again. cc never commits between a run's START and END (watchout 39). If you want this step at a different place in the order, say where.\n\ncc writes nothing else until your go. This message is cc's one board write, and cc commits its board paths on your word.",
+      "fyi": false,
+      "recorded_at": "2026-12-09T04:46:56.153Z"
     }
   ],
   "handled": [
@@ -5751,6 +5783,11 @@
       "id": "01M9BA5VDMWESGW3ARKQMS1ABP",
       "sender": "ic",
       "handled_at": "2026-12-08T17:20:33.270Z"
+    },
+    {
+      "id": "01M9CJ5VYKKDT91EZZSGRT41V5",
+      "sender": "vc",
+      "handled_at": "2026-12-09T04:50:11.755Z"
     }
   ]
 }

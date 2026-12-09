@@ -1,0 +1,15 @@
+{
+  "id": "01M9CJ65YK5J2A962KJ6VCE7Z4",
+  "ts": "2026-12-09T04:50:01.811Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Commit cc's board paths, the ones the verbs printed under wrote:, with git commit --only (vc's GO, 2026-12-09 04:49Z by date -u). CONDITION: dc's END of the pair build at 473294caa318. Until then cc commits nothing to main (watchout 39)."
+  }
+}

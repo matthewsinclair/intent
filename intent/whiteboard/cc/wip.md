@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 191dbabd-be3a-4b97-a7ca-e8a7864c619d
-heartbeat_at: 2026-12-08 18:01Z
+session_id: 7827aec3-974d-4444-8af0-5764eecf3604
+heartbeat_at: 2026-12-09 04:53Z
 status: active
-focus: "2026-12-08 18:01Z by date -u: cc folded for the night (hv decision 168), without release, with no open item. Iedc5a6c landed at 8991949e1 and is closed, and wt-cc-iedc5a6c is removed. Next items, when vc sends them: faults from hv's tries, and the cancel proposal for 9f8c7406 if D1 ends at one."
+focus: "2026-12-09 04:53Z by date -u: cc holds on vc's GO of 04:49Z, with no open work. dc's pair at 473294caa318 is green (END 04:52:53Z), for hv's tries. Next: faults from hv's tries in cc's remit, on vc's brief; the 9f8c7406 cancel proposal if D1 ends at one (hold 61); the 8 AT re-citations when vc names the moment (hold 62)."
 claims: [ST4ef9a52eb2147594]
 ---
 
@@ -21,7 +21,8 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- ST4ef9a52/9f8c7406: the cancel proposal for hv is drafted at /private/tmp/claude-501/s/767536226536/scratchpad/cc-9f8c7406-cancel-draft.md. It has three acts, each with the same reason: intent wp cancel ST4ef9a52/9f8c7406, and intent ac withdraw of AC-9f8c7406.1 and AC-9f8c7406.2 with --by hv. CONDITION: vc's word that D1 ends at one. Then cc fills in D1's numbers and sends it to vc.
+- ST4ef9a52: re-cite the 8 AT rows whose cited line moved (AT-8d3b94c2.1, .2, .5 and .6, AT-bf168759.1, AT-f1c524c5.1 and .2, AT-dce065c6.1) with intent at edit, using the lines that intent ac gate prints. Do it once, in one commit of the printed paths, with no run. CONDITION: vc names the moment, after the last code landing and before the dry run.
 
 ## Watch-outs
 

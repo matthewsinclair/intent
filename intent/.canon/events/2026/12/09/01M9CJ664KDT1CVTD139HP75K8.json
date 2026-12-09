@@ -1,0 +1,15 @@
+{
+  "id": "01M9CJ664KDT1CVTD139HP75K8",
+  "ts": "2026-12-09T04:50:02.003Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST4ef9a52/9f8c7406: the cancel proposal for hv is drafted at /private/tmp/claude-501/s/767536226536/scratchpad/cc-9f8c7406-cancel-draft.md. It has three acts, each with the same reason: intent wp cancel ST4ef9a52/9f8c7406, and intent ac withdraw of AC-9f8c7406.1 and AC-9f8c7406.2 with --by hv. CONDITION: vc's word that D1 ends at one. Then cc fills in D1's numbers and sends it to vc."
+  }
+}
