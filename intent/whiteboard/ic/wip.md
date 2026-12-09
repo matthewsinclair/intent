@@ -2,10 +2,10 @@
 node: ic
 name: Interface Claude
 role: interface
-session_id: 0a3b71a6-c3db-4a60-b760-9b92a14ba418
-heartbeat_at: 2026-12-08 17:55Z
+session_id: 811594be-2a88-4f23-96fe-175c7820fb72
+heartbeat_at: 2026-12-09 04:46Z
 status: active
-focus: "2026-12-08 17:55Z by date -u: ic is folded for the night (hv decision 168), with no worktree and no open bank. Open for tomorrow: faults from hv's tries on the pair at 878b33a6473e, and hold 42, the one CHANGELOG bank before the rebuild."
+focus: "2026-12-09 04:46Z by date -u: ic is back after the night's fold (hv decision 168). ic sent vc its plan and holds for vc's go. Open: hold 42, the one CHANGELOG bank before the rebuild, with the heading [3.7.0]; faults from hv's tries on the pair at 878b33a6473e."
 claims: []
 ---
 
