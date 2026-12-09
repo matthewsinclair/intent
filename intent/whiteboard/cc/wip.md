@@ -22,6 +22,7 @@ _(none)_
 ## Holds
 
 - Issues I12e5221 (organize digest on a busy estate) and Ifa661cc (ST0078 and ST0069 test labels) are cc's, low. They wait for the next release's work. vc's word (read by 2026-12-09 17:13Z by date -u): Ifa661cc edits Rust test files, so a fix now would put the installed pair behind main, and the next push would need a heavy rebuild. (edited)
+- Hold until vc gives the go on the 3.7.1 plan, after hv reviews it (hv decision 206: nothing new starts before then). Then cc's first step: read the grammar and extraction issues that vc's draft plan gives cc: Ie56432d (bash), I8b20ee7 (zsh), I75de757 (Elixir), I96b6a0e, I85e1516 and I438d73c (Swift), Ib010b04 (shell spans), Ied1b1f0 (.heex), I169c1b8 (complete flag for unheld paths) and I4cd6f0a (two refs on one line). Group them by cause in native/rust/crates/intentsvcs/src/index/; the parse-error issues may share one cause, a file with any parse error listed as unindexed although its definitions are held. Write the design (Phase 0) for hv's review before any code.
 
 ## Watch-outs
 
