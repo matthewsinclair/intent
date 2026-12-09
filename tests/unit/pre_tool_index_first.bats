@@ -107,7 +107,7 @@ move_the_file() {
   run fire "{\"tool_name\":\"Grep\",\"tool_input\":{\"pattern\":\"kestrel\"},\"cwd\":\"$PROJ\"}"
   [ "$status" -eq 0 ]
   printf '%s' "$output" | jq -e '.hookSpecificOutput.hookEventName == "PreToolUse"'
-  printf '%s' "$output" | jq -e '.hookSpecificOutput.additionalContext | contains("intent search --kind def kestrel")'
+  printf '%s' "$output" | jq -e '.hookSpecificOutput.additionalContext | contains("Ask intent_search with kind def and query kestrel.")'
   printf '%s' "$output" | jq -e '(.hookSpecificOutput | has("permissionDecision") | not) and (has("decision") | not)'
 }
 

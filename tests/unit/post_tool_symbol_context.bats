@@ -296,10 +296,12 @@ move_the_file() {
   run fire '{"tool_name":"Grep","tool_input":{"pattern":"kestrel"}}'
   [ "$status" -eq 0 ]
   context="$(printf '%s' "$output" | jq -r '.hookSpecificOutput.additionalContext')"
-  [ "$(printf '%s\n' "$context" | grep -c '  kestrel$')" -eq "$max" ] || fail "not $max rows: $context"
-  printf '%s\n' "$context" | sed -n 2p | grep -q '  def  kestrel$' || fail "the first row is not the definition: $context"
-  [[ "$context" == *"$((total - max)) more row"*'`intent search --context kestrel` lists them all.' ]] \
-    || fail "the last line does not count the rows left out and name the command: $context"
+  [ "$(printf '%s\n' "$context" | grep -cE '^[^ ]+:[0-9]+  [a-z]+$')" -eq "$max" ] || fail "not $max rows: $context"
+  printf '%s\n' "$context" | sed -n 2p | grep -q '  def$' || fail "the first row is not the definition: $context"
+  [[ "$context" == *"$((total - max)) more row"*"." ]] \
+    || fail "the last line does not count the rows left out: $context"
+  [[ "$context" == 'Intent index, from `intent search --context kestrel`:'* ]] \
+    || fail "the header does not name the command: $context"
 }
 
 # ST4ef9a52 AT-c1952b57.1: the settings template wires the hook once, on PostToolUse for Grep and Bash.

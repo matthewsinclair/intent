@@ -4,7 +4,7 @@
 #
 # Purpose:
 #   Emit Intent project context as a system-reminder to Claude Code so every
-#   session knows which project, branch, and active steel thread it is
+#   session knows the active steel thread it is
 #   resuming. The focus is the first line of `intent/wip.md` that opens in bold,
 #   which the wip.md template leads with the thread id as Intent printed it, of
 #   either id family. No id pattern is read, so a git-style id whose hex opens
@@ -34,16 +34,6 @@
 set -u
 
 project_dir="${CLAUDE_PROJECT_DIR:-$PWD}"
-project_name="$(basename "$project_dir" 2>/dev/null || echo unknown)"
-
-git_branch=""
-git_sha=""
-if command -v git >/dev/null 2>&1 \
-  && git -C "$project_dir" rev-parse --is-inside-work-tree >/dev/null 2>&1
-then
-  git_branch="$(git -C "$project_dir" rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
-  git_sha="$(git -C "$project_dir" rev-parse --short HEAD 2>/dev/null || true)"
-fi
 
 wip_summary=""
 wip_file="$project_dir/intent/wip.md"
@@ -64,20 +54,16 @@ if [ -f "$wip_file" ]; then
   )"
 fi
 
-printf 'Intent project: %s\n' "$project_name"
-if [ -n "$git_branch" ]; then
-  printf 'Git: %s @ %s\n' "$git_branch" "${git_sha:-?}"
-fi
 if [ -n "$wip_summary" ]; then
   printf 'WIP: %s\n' "$wip_summary"
 fi
 # The same releaser path require-in-session.sh checks: with it absent the
 # gate fails open, so naming /in-session as the gate's release would be false.
 if [ -f "${CLAUDE_CONFIG_DIR:-${HOME:-}/.claude}/skills/in-session/scripts/release-gate.sh" ]; then
-  printf 'Next: run /in-session to load coding skills and the Intent index tool, and release the UserPromptSubmit gate.\n'
+  printf 'Next: run /in-session.\n'
 else
   # shellcheck disable=SC2016 # the backticks are the line's own markdown
-  printf 'Next: the in-session skill is not installed, so the Intent prompt gate is off on this machine; `intent claude skills install in-session` installs it, then /in-session loads coding skills and the Intent index tool.\n'
+  printf 'Next: the in-session skill is not installed, so the Intent prompt gate is off. Run `intent claude skills install in-session`, then /in-session.\n'
 fi
 
 exit 0

@@ -684,8 +684,8 @@ fn raw_text(node: tree_sitter::Node<'_>, bytes: &[u8]) -> bool {
 /// published surface uses, or `None` where nothing is known to be missing.
 ///
 /// **THE ONE HOME FOR THE CLAIM, AND THE REGISTER'S TEXT IS HELD TO IT**
-/// (ST0076 WP-04, AC-04.2). The search row's `when_to_use` and the MCP
-/// `instructions` line carry these sentences verbatim and a test in the CLI
+/// (ST0076 WP-04, AC-04.2). The search row's `when_to_use`, which is the
+/// search tool's description, carries these sentences verbatim and a test in the CLI
 /// crate fails when they differ, so the change that widens a language's
 /// references (WP-02 for Rust, WP-03 for Elixir) edits this and the register
 /// together, or does not build green.

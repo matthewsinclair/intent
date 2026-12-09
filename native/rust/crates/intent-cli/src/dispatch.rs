@@ -376,6 +376,12 @@ pub struct Arg {
   /// entry renders without one, and `spine`'s test names every such leaf.
   #[serde(default)]
   pub value_help: std::collections::BTreeMap<String, String>,
+  /// When to use each verb and when not to, keyed by the verb. A verb's MCP
+  /// tool publishes it in place of the row's `when_to_use`, which is about the
+  /// whole row and can be wrong for one verb. A verb with no entry publishes
+  /// none.
+  #[serde(default)]
+  pub value_when_to_use: std::collections::BTreeMap<String, String>,
   /// The flags each verb reads, keyed by the verb, each flag named by one of
   /// its spellings (issue 0661). A verb that takes no flag has an empty list.
   ///
@@ -2024,6 +2030,7 @@ mod tests {
       values: values.iter().map(|v| v.to_string()).collect(),
       default: Some(default.to_string()),
       value_help: Default::default(),
+      value_when_to_use: Default::default(),
       value_flags: Default::default(),
       value_refusals: Default::default(),
       value_args: Default::default(),
@@ -2289,6 +2296,7 @@ mod tests {
       values: vec![],
       default: None,
       value_help: Default::default(),
+      value_when_to_use: Default::default(),
       value_flags: Default::default(),
       value_refusals: Default::default(),
       value_args: Default::default(),

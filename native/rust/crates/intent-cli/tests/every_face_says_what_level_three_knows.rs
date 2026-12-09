@@ -339,10 +339,10 @@ fn the_register_quotes_level_threes_words_verbatim() {
     .when_to_use
     .as_deref()
     .expect("search declares when_to_use");
-  for (face, text) in [
-    ("when_to_use", when),
-    ("mcp_instructions", table.mcp_instructions.as_str()),
-  ] {
+  // The server's instructions point to the search tool's description and do
+  // not repeat it (3.7.1), so the description is the face that carries these.
+  {
+    let (face, text) = ("when_to_use", when);
     for words in [
       level_words(3),
       resolution_phrase(MISSING),

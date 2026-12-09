@@ -75,7 +75,7 @@ for reach in "${search_reach[@]}"; do
   intent_index_answers_for "$answer" "$reach" || exit 0
 done
 
-line="Intent index: \`$symbol\` has a definition in the index. Ask it first: mcp__intent__intent_search with kind def and query $symbol, or intent search --kind def $symbol."
+line="Intent index: \`$symbol\` is defined in the index. Ask intent_search with kind def and query $symbol."
 jq -n --arg context "$line" \
   '{hookSpecificOutput: {hookEventName: "PreToolUse", additionalContext: $context}}'
 exit 0

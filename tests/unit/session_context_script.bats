@@ -39,7 +39,7 @@ teardown() {
   [ -x "$SCRIPT" ]
 }
 
-@test "emits project name and git context for a git project with wip.md" {
+@test "emits the WIP line, and no project name or git line, for a git project with wip.md" {
   mkdir -p "$TEST_TEMP_DIR/proj/intent"
   cd "$TEST_TEMP_DIR/proj"
   git init -q .
@@ -54,8 +54,8 @@ EOF
 
   CLAUDE_PROJECT_DIR="$PWD" run bash "$SCRIPT" < /dev/null
   assert_success
-  assert_output_contains "Intent project: proj"
-  assert_output_contains "Git: "
+  refute_output_contains "Intent project:"
+  refute_output_contains "Git: "
   assert_output_contains "WIP: ST0035"
 }
 
@@ -90,7 +90,7 @@ EOF
   refute_output_contains "WIP: "
 }
 
-@test "emits project name and git context without wip.md" {
+@test "emits no project name or git line, and no WIP line, without wip.md" {
   mkdir -p "$TEST_TEMP_DIR/proj"
   cd "$TEST_TEMP_DIR/proj"
   git init -q .
@@ -98,9 +98,10 @@ EOF
 
   CLAUDE_PROJECT_DIR="$PWD" run bash "$SCRIPT" < /dev/null
   assert_success
-  assert_output_contains "Intent project: proj"
-  assert_output_contains "Git: "
+  refute_output_contains "Intent project:"
+  refute_output_contains "Git: "
   refute_output_contains "WIP: "
+  assert_output_contains "Next: "
 }
 
 @test "degrades gracefully with no git" {
@@ -109,7 +110,7 @@ EOF
 
   CLAUDE_PROJECT_DIR="$PWD" run bash "$SCRIPT" < /dev/null
   assert_success
-  assert_output_contains "Intent project: bare"
+  assert_output_contains "Next: "
   refute_output_contains "Git: "
 }
 
@@ -135,7 +136,7 @@ EOF
 
   HOME="$TEST_TEMP_DIR/home" CLAUDE_CONFIG_DIR="$config" CLAUDE_PROJECT_DIR="$PWD" run bash "$SCRIPT" < /dev/null
   assert_success
-  assert_output_contains "Next: run /in-session"
+  assert_output_contains "Next: run /in-session."
 
   HOME="$TEST_TEMP_DIR/home" CLAUDE_CONFIG_DIR="$TEST_TEMP_DIR/empty-config" CLAUDE_PROJECT_DIR="$PWD" run bash "$SCRIPT" < /dev/null
   assert_success

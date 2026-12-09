@@ -58,8 +58,8 @@
 # `intent wb show vc | grep commit`, each added the whole answer for `commit`;
 # `search-request.bash` now declines both). A common name has many references.
 # The definitions come first, so the cap cuts references before definitions.
-# When rows are left out, the last line says how many, and names the command
-# that lists them all.
+# When rows are left out, the last line says how many. The header names the
+# command that lists them all.
 
 set -u
 
@@ -110,7 +110,7 @@ EOF
 CONTEXT_ROWS_MAX=10
 
 # The definitions first, then the cap, then one line for the rows left out.
-rows="$(printf '%s' "$answer" | jq -r --argjson max "$CONTEXT_ROWS_MAX" --arg symbol "$symbol" '
+rows="$(printf '%s' "$answer" | jq -r --argjson max "$CONTEXT_ROWS_MAX" '
   [ .groups[]? | .hits[]? ] as $hits
   | ([ $hits[] | select(.kind == "def") ] + [ $hits[] | select(.kind != "def") ]) as $rows
   | if ($rows | length) == 0 then empty
@@ -118,18 +118,17 @@ rows="$(printf '%s' "$answer" | jq -r --argjson max "$CONTEXT_ROWS_MAX" --arg sy
       ( $rows[:$max][]
         | .path
           + ( if .span then ":" + (.span.start_line | tostring) else "" end )
-          + "  " + .kind
-          + "  " + .name ),
+          + "  " + .kind ),
       ( ($rows | length) - $max
         | select(. > 0)
-        | "\(.) more \(if . == 1 then "row" else "rows" end): `intent search --context \($symbol)` lists them all." )
+        | "\(.) more \(if . == 1 then "row" else "rows" end)." )
     end
 ' 2>/dev/null || true)"
 [ -z "$rows" ] && exit 0
 
 # The backticks are markdown for the reader, so the header is assembled first
 # rather than written into a format string where they read as substitution.
-header="Intent index -- \`$symbol\` (from \`intent search --context $symbol\`):"
+header="Intent index, from \`intent search --context $symbol\`:"
 jq -n --arg context "$(printf '%s\n%s' "$header" "$rows")" \
   '{hookSpecificOutput: {hookEventName: "PostToolUse", additionalContext: $context}}'
 exit 0

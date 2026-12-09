@@ -75,7 +75,7 @@ teardown_gate() {
   run --separate-stderr env INTENT_SKIP_IN_SESSION_GATE= CLAUDE_CODE_SESSION_ID="$GATE_SESSION_ID" \
     bash "$SCRIPT" <<< '{"prompt":"hello"}'
   [ "$status" -eq 2 ]
-  [[ "$stderr" == *"/in-session must run"* ]]
+  [[ "$stderr" == *"run /in-session in this session"* ]]
   teardown_gate
 }
 
@@ -85,7 +85,7 @@ teardown_gate() {
   run --separate-stderr env CLAUDE_CODE_SESSION_ID="$GATE_SESSION_ID" \
     bash "$SCRIPT" <<< '{"prompt":"hello"}'
   [ "$status" -eq 2 ]
-  [[ "$stderr" == *"/in-session must run"* ]]
+  [[ "$stderr" == *"run /in-session in this session"* ]]
   teardown_gate
 }
 
@@ -161,7 +161,7 @@ no_jq_path() {
   run --separate-stderr env PATH="$NOJQ_BIN" CLAUDE_CODE_SESSION_ID="$GATE_SESSION_ID" \
     "$NOJQ_BIN/bash" "$SCRIPT" <<< '{"prompt":"hello"}'
   [ "$status" -eq 2 ]
-  [[ "$stderr" == *"/in-session must run"* ]]
+  [[ "$stderr" == *"run /in-session in this session"* ]]
   [[ "$stderr" == *"jq is not on PATH"* ]]
   teardown_gate
 }
@@ -199,7 +199,6 @@ no_jq_path() {
   [ "$status" -eq 0 ] || fail "status $status, stderr: $stderr"
   [ -z "$stderr" ]
   [[ "$output" == '{"systemMessage":'* ]] || fail "not the JSON notice: $output"
-  [[ "$output" == *'"hookEventName":"UserPromptSubmit"'* ]]
   [[ "$output" == *"intent claude skills install in-session"* ]]
   [ -f "$GATE_SENTINEL" ]
 
@@ -211,12 +210,12 @@ no_jq_path() {
   teardown_gate
 }
 
-@test "without the releaser, the notice is one valid JSON object" {
+@test "without the releaser, the notice is a systemMessage with no additionalContext" {
   setup_gate
   require_tool jq "the notice's JSON shape" || return 1
   rm -f "$HOME/.claude/skills/in-session/scripts/release-gate.sh"
   run --separate-stderr env CLAUDE_CODE_SESSION_ID="$GATE_SESSION_ID" \
-    bash -c "bash '$SCRIPT' <<< '{\"prompt\":\"hello\"}' | jq -r '.hookSpecificOutput.additionalContext == .systemMessage'"
+    bash -c "bash '$SCRIPT' <<< '{\"prompt\":\"hello\"}' | jq -r '(.systemMessage | type == \"string\") and (has(\"hookSpecificOutput\") | not)'"
   [ "$status" -eq 0 ]
   [ "$output" = "true" ]
   teardown_gate
@@ -360,7 +359,7 @@ BOOTSTRAP_HEADER="# intent: languages /in-session loaded skills for"
   run --separate-stderr env PATH="$STUB_BIN:$PATH" STUB_DECLARED=$'elixir\nrust' \
     CLAUDE_CODE_SESSION_ID="$GATE_SESSION_ID" bash "$SCRIPT" <<< '{"prompt":"hello"}'
   [ "$status" -eq 0 ] || fail "status $status, stderr: $stderr"
-  [[ "$output" == *"declared [rust], and it now declares [elixir rust]"* ]] || fail "no notice: $output"
+  [[ "$output" == *"now declares [elixir rust], and /in-session loaded skills for [rust]"* ]] || fail "no notice: $output"
   [[ "$output" == *"Run /in-session again."* ]] || fail "the notice names no remedy: $output"
   teardown_gate
 }
@@ -372,7 +371,7 @@ BOOTSTRAP_HEADER="# intent: languages /in-session loaded skills for"
   run --separate-stderr env PATH="$STUB_BIN:$PATH" STUB_DECLARED="shell" \
     CLAUDE_CODE_SESSION_ID="$GATE_SESSION_ID" bash "$SCRIPT" <<< '{"prompt":"hello"}'
   [ "$status" -eq 0 ] || fail "status $status, stderr: $stderr"
-  [[ "$output" == *"declared [], and it now declares [shell]"* ]] || fail "no notice: $output"
+  [[ "$output" == *"now declares [shell], and /in-session loaded skills for []"* ]] || fail "no notice: $output"
   teardown_gate
 }
 

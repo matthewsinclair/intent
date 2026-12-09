@@ -196,9 +196,10 @@ pub mod rule {
   pub const LANGUAGE: &str = "the index finds a file's language by its extension, and for a file whose extension names none, by a #! line or a # shellcheck shell= line on its first line";
 }
 
-/// Every rule, for the two texts that carry them all: the `search` row's
-/// `when_to_use`, which is the tool's description, and the MCP server's
-/// instructions (WP 378a75d1).
+/// Every rule, for the text that carries them all: the `search` row's
+/// `when_to_use`, which is the tool's description (WP 378a75d1). The MCP
+/// server's instructions point to that description and do not repeat it
+/// (3.7.1).
 pub fn published_rules() -> &'static [&'static str] {
   &[
     rule::REACH,

@@ -174,17 +174,25 @@ fn description(entry: &Entry, verb: Option<&str>) -> String {
   let help = verb
     .and_then(|v| entry.valued_slot().and_then(|s| s.value_help.get(v)))
     .unwrap_or(&entry.help);
+  // Each part ends with a full stop, so the safety line does not run into
+  // the instruction after it.
   let head = format!(
-    "{} {}",
+    "{}. {}.",
     help.trim_end_matches('.'),
-    crate::guide::safety(entry, verb)
+    crate::guide::safety(entry, verb).trim_end_matches('.')
   );
   // **THE WHEN-AND-WHEN-NOT IS READ FROM THE ROW, NEVER WRITTEN HERE**
   // (AC-24.2). A model picks a tool from its description, and the half that
   // changes its behaviour is when NOT to reach for it -- so that text belongs
   // beside the row it describes, where a verb that changes meets it, rather
   // than in a match arm in this file that nobody re-reads when the verb moves.
-  match &entry.when_to_use {
+  // A verb's tool takes its verb's own text, because the row's text is about
+  // the row and can be wrong for one verb (eg `estate todo update` writes).
+  let when = match verb {
+    Some(v) => entry.valued_slot().and_then(|s| s.value_when_to_use.get(v)),
+    None => entry.when_to_use.as_ref(),
+  };
+  match when {
     Some(when) => format!("{head} {when}"),
     None => head,
   }
@@ -2571,10 +2579,10 @@ mod tests {
 
   /// AT-04.4 / AC-04.2 (ST0076 WP-04): **the published text says what the index's
   /// references do not cover, in the words of the one home that knows.** The
-  /// search row's `when_to_use` and the `instructions` line each carry every
-  /// language's sentence from `what_a_reference_misses` and level 1's meaning
-  /// verbatim, so a change that widens a language's references and leaves
-  /// either text claiming the old gap fails here.
+  /// search row's `when_to_use` carries every language's sentence from
+  /// `what_a_reference_misses` and the meanings of levels 1 and 2 verbatim, so
+  /// a change that widens a language's references and leaves the text claiming
+  /// the old gap fails here.
   #[test]
   fn the_published_text_carries_each_languages_reference_gap() {
     let table = crate::dispatch::table();
@@ -2589,10 +2597,8 @@ mod tests {
       intentsvcs::search::level_words(1),
       intentsvcs::search::level_words(2),
     ];
-    for (face, text) in [
-      ("when_to_use", when),
-      ("mcp_instructions", table.mcp_instructions.as_str()),
-    ] {
+    {
+      let (face, text) = ("when_to_use", when);
       for words in levels {
         assert!(
           text.contains(words),
@@ -2610,11 +2616,13 @@ mod tests {
     }
   }
 
-  /// ST4ef9a52 AT-378a75d1.1: **the published texts take the reader's rules
-  /// from one home.** The search row's `when_to_use` and the `instructions`
-  /// line each carry every rule of `intentsvcs::search::published_rules`, so a
-  /// text that drops a rule or words it differently fails here. The one
-  /// comparison is `intentsvcs::search::rules_missing_from`.
+  /// ST4ef9a52 AT-378a75d1.1: **the published text takes the reader's rules
+  /// from one home.** The search row's `when_to_use`, which is the search
+  /// tool's description, carries every rule of
+  /// `intentsvcs::search::published_rules`, so a text that drops a rule or
+  /// words it differently fails here. The server's instructions point to that
+  /// description and do not repeat it (3.7.1). The one comparison is
+  /// `intentsvcs::search::rules_missing_from`.
   #[test]
   fn the_published_text_carries_each_rule_from_its_one_home() {
     let table = crate::dispatch::table();
@@ -2625,17 +2633,53 @@ mod tests {
       .when_to_use
       .as_deref()
       .expect("search declares when_to_use");
-    for (face, text) in [
-      ("when_to_use", when),
-      ("mcp_instructions", table.mcp_instructions.as_str()),
-    ] {
-      let missing =
-        intentsvcs::search::rules_missing_from(text, intentsvcs::search::published_rules());
-      assert!(
-        missing.is_empty(),
-        "{face} does not carry the rules {missing:?}: {text}"
-      );
+    let missing =
+      intentsvcs::search::rules_missing_from(when, intentsvcs::search::published_rules());
+    assert!(
+      missing.is_empty(),
+      "when_to_use does not carry the rules {missing:?}: {when}"
+    );
+  }
+
+  /// 3.7.1: **A VERB'S TOOL SAYS WHEN TO USE THAT VERB, NOT ITS ROW.** The
+  /// row's `when_to_use` is about the whole row, and it told the tool for
+  /// `estate todo update`, which writes, to use it to read. Each verb that
+  /// declares `value_when_to_use` publishes those words at the end of its
+  /// tool's description, and none of the row's.
+  #[test]
+  fn a_verb_tool_says_when_to_use_its_verb_and_not_its_row() {
+    let table = crate::dispatch::table();
+    let published = all();
+    let mut checked = 0usize;
+    for entry in crate::dispatch::all_entries(&table) {
+      let Some(slot) = entry.valued_slot() else {
+        continue;
+      };
+      for (verb, when) in &slot.value_when_to_use {
+        let path = format!("{} {verb}", entry.path);
+        let tool = published
+          .iter()
+          .find(|t| t.path == path)
+          .unwrap_or_else(|| panic!("`{path}` declares value_when_to_use and is no tool"));
+        assert!(
+          tool.description.ends_with(when.as_str()),
+          "`{path}` does not end with its verb's words: {}",
+          tool.description
+        );
+        if let Some(row) = &entry.when_to_use {
+          assert!(
+            !tool.description.contains(row.as_str()),
+            "`{path}` still carries its row's when_to_use: {}",
+            tool.description
+          );
+        }
+        checked += 1;
+      }
     }
+    assert!(
+      checked > 0,
+      "no verb declares value_when_to_use, so this asserts nothing"
+    );
   }
 
   /// How many characters of a tool's description, and of a server's
@@ -2656,18 +2700,24 @@ mod tests {
       .into_iter()
       .find(|tool| tool.path == "search")
       .expect("the search tool");
+    // 3.7.1: each text fits whole, so no part of either is cut.
     for (face, text) in [
       ("the search tool's description", search.description.as_str()),
       ("mcp_instructions", table.mcp_instructions.as_str()),
     ] {
-      let given: String = text.chars().take(CLAUDE_CODE_CUT).collect();
-      let missing =
-        intentsvcs::search::rules_missing_from(&given, intentsvcs::search::published_rules());
       assert!(
-        missing.is_empty(),
-        "Claude Code gives the model the first {CLAUDE_CODE_CUT} characters of {face}, and these rules are after them: {missing:?}"
+        text.chars().count() <= CLAUDE_CODE_CUT,
+        "Claude Code gives the model the first {CLAUDE_CODE_CUT} characters of {face}, and it has {}",
+        text.chars().count()
       );
     }
+    let given: String = search.description.chars().take(CLAUDE_CODE_CUT).collect();
+    let missing =
+      intentsvcs::search::rules_missing_from(&given, intentsvcs::search::published_rules());
+    assert!(
+      missing.is_empty(),
+      "Claude Code gives the model the first {CLAUDE_CODE_CUT} characters of the search tool's description, and these rules are after them: {missing:?}"
+    );
   }
 
   /// **D37, ON THE NEW SURFACE, AS A SWEEP**: no Intent-internal tracker id

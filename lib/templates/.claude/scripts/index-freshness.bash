@@ -2,11 +2,10 @@
 #
 # index-freshness.bash -- can the index answer for these paths?
 #
-# ONE FUNCTION, AND NO HOOK OWNS A FRESHNESS RULE OF ITS OWN. The PostToolUse
-# hook beside this file appends nothing when the index is not complete for the
-# paths involved. A PreToolUse redirect of the same kind, if Intent ever ships
-# one, would fire only when it IS complete for the paths a pattern would have
-# reached. Same rule, and one implementation, so the two cannot drift.
+# ONE FUNCTION, AND NO HOOK OWNS A FRESHNESS RULE OF ITS OWN. Both index hooks
+# beside this file call it. The PostToolUse hook calls it with each path its
+# answer names, and the PreToolUse hook calls it with each path the search
+# reads. Same rule, and one implementation, so the two cannot drift.
 #
 # AND THE FIELD NAMED `complete` IS NOT THAT RULE, WHICH IS THE WHOLE REASON
 # THIS FILE EXISTS. `index.complete` is the index having read the whole tree

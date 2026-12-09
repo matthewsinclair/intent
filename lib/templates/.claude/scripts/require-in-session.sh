@@ -29,7 +29,7 @@
 #     installed on this machine: the gate is cooperative, so
 #     with no releaser nothing inside the session could ever release it.
 #     The first such prompt prints one JSON object naming the install verb
-#     (systemMessage for the user, additionalContext for the model) and
+#     (systemMessage for the user; the model got the same at SessionStart) and
 #     writes the sentinel, so later prompts pass silently.
 #   - Block (exit 2 + stderr message) when the sentinel is absent AND the
 #     prompt is not a slash command AND the releaser is installed.
@@ -115,9 +115,9 @@ name_moved_languages() {
   now="$(intent lang declared 2>/dev/null)" || return 0
   loaded="$(tail -n +2 "$sentinel")"
   [ "$(printf '%s\n' "$loaded" | sort -u)" = "$(printf '%s\n' "$now" | sort -u)" ] && return 0
-  printf 'Intent: this session ran /in-session when the project declared [%s], and it now declares [%s], so the skills and critics loaded are not the project'"'"'s. Run /in-session again.\n' \
-    "$(printf '%s' "$loaded" | tr '\n' ' ' | sed 's/ $//')" \
-    "$(printf '%s' "$now" | tr '\n' ' ' | sed 's/ $//')"
+  printf 'Intent: the project now declares [%s], and /in-session loaded skills for [%s]. Run /in-session again.\n' \
+    "$(printf '%s' "$now" | tr '\n' ' ' | sed 's/ $//')" \
+    "$(printf '%s' "$loaded" | tr '\n' ' ' | sed 's/ $//')"
 }
 
 if [ -f "$sentinel" ]; then
@@ -139,16 +139,15 @@ if [ ! -f "$releaser" ]; then
   # carries no quote or backslash, so it is JSON-safe as written.
   # shellcheck disable=SC2016
   notice='The Intent prompt gate is off on this machine: /in-session, the skill that releases it, is not installed. `intent claude skills install in-session` installs it.'
-  printf '{"systemMessage":"%s","hookSpecificOutput":{"hookEventName":"UserPromptSubmit","additionalContext":"%s"}}\n' "$notice" "$notice"
+  printf '{"systemMessage":"%s"}\n' "$notice"
   exit 0
 fi
 
 cat >&2 <<EOM
-Intent project: /in-session must run before your first prompt.
-Run /in-session now -- it loads project coding standards and releases this gate.
+Intent: run /in-session in this session. It loads the project's coding skills and releases this gate.
 (Expected sentinel: ${sentinel})
 EOM
 if [ -n "$jq_absent" ]; then
-  printf '%s\n' "note: jq is not on PATH. This gate and the pre-commit gate work without it; the opt-in post-tool hooks do nothing without it (docs/install.md)." >&2
+  printf '%s\n' "note: jq is not on PATH, so Intent's index hooks on Grep and Bash do nothing. The prompt gate and the pre-commit gate work without it." >&2
 fi
 exit 2

@@ -36,7 +36,8 @@
 //!
 //! 1. `read_or_mutate` -- the safety constraint, before the description.
 //! 2. the call, then what it does, then its flags.
-//! 3. `exposed_on_mcp` -- a ROUTING note, and nothing more.
+//! 3. `exposed_on_mcp` -- not rendered per row. One preamble line says the
+//!    CLI carries every command and the MCP tool list names its subset.
 //! 4. surface-wide facts, stated ONCE and never per row.
 //!
 //! **`exposed_on_mcp` was first in that list until D45**, glossed "may an
@@ -104,17 +105,15 @@ pub fn render(table: &Table) -> Result<String, Failure> {
 }
 
 const HOW_TO_READ: &str = "\
-The command reference below is generated from the dispatch table compiled into \
-this binary, so it lists every command this build ships -- no more, and nothing \
-missing -- and a command declared but not built in this release says so in its \
-`does` line. Each command carries, in this order:
+Every command this build ships is below. A command declared but not built says so in its `does` line. Each command carries:
 
-- **safety** -- `mutate` if invoking it can change durable state, `read` if not. A mutation also says whether this surface can put the estate back: **reversible** (another command undoes it), **idempotent** (running it again is the same state), or **ONE-WAY** (nothing here undoes it). Treat one-way as needing a human.
-- **call** -- the path and its positional arguments. `<x>` is required, `[x]` optional, `...` repeatable.
-- **does** -- what the command is for.
-- **when to use** -- when to reach for it and what to use instead; omitted when its row declares none.
-- **flags** -- omitted when the command takes none.
-- **mcp** -- whether the MCP tool surface also carries it. This is a note about ROUTING, not permission: the CLI is the precise surface and every command below is on it.
+- **safety**: `read` if it cannot change durable state, `mutate` if it can. A mutation also says whether this surface can undo it: **reversible** (another command undoes it), **idempotent** (running it again gives the same state), or **ONE-WAY** (nothing here undoes it).
+- **call**: the path and its positional arguments. `<x>` is required, `[x]` optional, `...` repeatable.
+- **does**: what the command is for.
+- **when to use**: when to use it and what to use instead. Absent when its row declares none.
+- **flags**: absent when the command takes none.
+
+Run each command through the CLI. The MCP server carries a subset, and its tool list names it.
 
 ";
 
@@ -151,21 +150,22 @@ fn surface_wide(table: &Table) -> Result<String, Failure> {
     "\
 ## Facts about the whole surface
 
-- **{}** ({}). `0` is success. `1` means the command RAN and the answer is no -- a refused verb, a blocked gate, a usage error. **`2` means this build cannot answer the question at all, and it NEVER carries a verdict about your work** -- which is exactly why the shipped pre-commit gate fails open on it. The two you will meet most often are a command that is declared but not implemented yet, which says `{UNWIRED_PHRASE}` on stderr, and `intent critic` rejecting an invocation it cannot act on, such as a language it does not know. **That is not a closed list, and this sentence deliberately no longer offers one**: what makes a `2` a `2` is the tool being unable to answer, not membership of an enumeration -- an OS call failing, a flag whose feature is unbuilt, and a `--daemon` that cannot be reached are all the same fact about the tool. **Never read `2` as a verdict about your code, and never read `1` as a broken run.**
-- **{}** ({}). Results go to stdout; failures go to stderr with a lowercase `error: ` prefix. Nothing is banner-wrapped.
-- **{}** ({}). A usage error -- an unknown flag, a missing argument -- exits `1`, and where it names an argument or a command, a `remedy:` line says what the command takes and which `--help` explains it; `intent critic`'s own usage errors exit `2`, so the gate that runs it fails open on them.
-- **{}** ({}). A command that needs to be inside an Intent project says so plainly when it is not, rather than half-working.
-- **`--help` works on every command**, at every level, and is not listed per row below. clap supplies it to all of them, while only some rows declare it -- so a per-row rendering would under-report it.
+- **{}**.
+  - `0`: success.
+  - `1`: the command ran and the answer is no, eg a refused verb, a blocked gate or a usage error. The commit gate blocks on it.
+  - `2`: this build cannot answer, and the code carries no verdict about your work. A declared command that is not built says `{UNWIRED_PHRASE}` on stderr. `intent critic` exits `2` when it cannot act on an invocation, eg a language it does not know. A `--daemon` that cannot be reached exits `2`. The shipped pre-commit gate fails OPEN on `2`.
+  - `3`: a rule this project armed could not be enforced (`intent critic`). The gate blocks on `3`.
+  - `4`: a reader could not judge the project, so nothing it printed is a verdict. `intent doctor`, `intent guards` and `intent lang declared` exit `4` this way, and the gate fails OPEN on it. `intent estate slots wait` exits `4` when its `--timeout` ends and the ask still stands.
+- **{}**. Results go to stdout. Failures go to stderr with a lowercase `error: ` prefix. Nothing is banner-wrapped.
+- **{}**. Where a usage error names an argument or a command, a `remedy:` line says what the command takes and which `--help` explains it.
+- **{}**. A command that needs an Intent project says so when it runs outside one.
+- `--help` works on every command. `--daemon` sends any command to a running intentd, and exits 2 when none answers.
 
 ",
     inv("INV-04")?,
-    "INV-04",
     inv("INV-01")?,
-    "INV-01",
     inv("INV-02")?,
-    "INV-02",
     inv("INV-03")?,
-    "INV-03",
   ))
 }
 
@@ -200,7 +200,7 @@ fn command_reference(table: &Table) -> String {
 fn entry_block(entry: &Entry) -> String {
   let mut out = format!("#### intent {}\n\n", entry.path);
 
-  out.push_str(&format!("- **safety:** {}\n", safety(entry, None)));
+  out.push_str(&format!("- **safety:** {}\n", compact_safety(entry)));
   out.push_str(&format!(
     "- **call:** `{}`{}\n",
     call(entry),
@@ -235,39 +235,8 @@ fn entry_block(entry: &Entry) -> String {
     ));
   }
 
-  out.push_str(&format!("- **mcp:** {}\n\n", mcp_line(entry)));
+  out.push('\n');
   out
-}
-
-/// Where a row is on MCP. On a row whose verb slot withholds verbs, the line
-/// names the verbs that are tools and the verbs that are CLI only, so the
-/// guide offers no verb as a tool that MCP does not publish (vc's ruling of
-/// 2026-12-01). It reads [`Arg::withholds`], the predicate the tool builder
-/// reads.
-fn mcp_line(entry: &Entry) -> String {
-  if !entry.exposed_on_mcp {
-    return "CLI only -- call it directly".to_string();
-  }
-  let Some(slot) = entry
-    .valued_slot()
-    .filter(|s| s.values.iter().any(|v| s.withholds(v)))
-  else {
-    return "also a tool on the MCP surface".to_string();
-  };
-  let named = |withheld: bool| {
-    slot
-      .values
-      .iter()
-      .filter(|v| slot.withholds(v.as_str()) == withheld)
-      .map(|v| format!("`{v}`"))
-      .collect::<Vec<_>>()
-      .join(", ")
-  };
-  format!(
-    "also a tool on the MCP surface for {}; CLI only for {}",
-    named(false),
-    named(true)
-  )
 }
 
 /// ` (taken by `ask`, `start`)`: the verbs that take a flag, on a row whose
@@ -349,19 +318,60 @@ pub(crate) fn safety(entry: &Entry, verb: Option<&str>) -> String {
     ),
     other => format!("`{other}` -- UNDECLARED VALUE; treat as a mutation until it is classified"),
   };
-  let others: Vec<String> = match (verb, entry.valued_slot()) {
-    (None, Some(slot)) => slot
-      .values
-      .iter()
-      .filter(|v| entry.read_or_mutate_of(Some(v.as_str())) != class)
-      .map(|v| format!("`{v}` is `{}`", entry.read_or_mutate_of(Some(v.as_str()))))
-      .collect(),
-    _ => Vec::new(),
+  let others = match verb {
+    None => verbs_of_another_class(entry, class),
+    Some(_) => Vec::new(),
   };
+  with_others(sentence, &others)
+}
+
+/// The guide row's safety line: `read`, or `mutate` with its recoverability
+/// word, eg `mutate, ONE-WAY`. The legend at the top of the guide explains
+/// the words once, so a row carries only the words. [`safety`] keeps the
+/// glossed sentence for the MCP tool descriptions, which have no legend.
+pub(crate) fn compact_safety(entry: &Entry) -> String {
+  let class = entry.read_or_mutate_of(None);
+  let head = match class {
+    "read" => "read".to_string(),
+    "mutate" => format!("mutate, {}", recoverability_word(entry)),
+    other => format!("`{other}` (UNDECLARED VALUE; treat as a mutation until it is classified)"),
+  };
+  with_others(head, &verbs_of_another_class(entry, class))
+}
+
+/// Each verb in the row's verb slot whose class differs from the row's, as
+/// `` `list` is `read` ``.
+fn verbs_of_another_class(entry: &Entry, class: &str) -> Vec<String> {
+  entry
+    .valued_slot()
+    .map(|slot| {
+      slot
+        .values
+        .iter()
+        .filter(|v| entry.read_or_mutate_of(Some(v.as_str())) != class)
+        .map(|v| format!("`{v}` is `{}`", entry.read_or_mutate_of(Some(v.as_str()))))
+        .collect()
+    })
+    .unwrap_or_default()
+}
+
+fn with_others(head: String, others: &[String]) -> String {
   if others.is_empty() {
-    sentence
+    head
   } else {
-    format!("{sentence}; {}", others.join(", "))
+    format!("{head}; {}", others.join(", "))
+  }
+}
+
+/// The recoverability as one word for [`compact_safety`]. An undeclared or
+/// unknown value says so, as [`recoverability`] does.
+fn recoverability_word(entry: &Entry) -> String {
+  match entry.recoverability.as_deref() {
+    Some("reversible") => "reversible".to_string(),
+    Some("idempotent") => "idempotent".to_string(),
+    Some("one-way") => "ONE-WAY".to_string(),
+    Some(other) => format!("`{other}` (UNDECLARED VALUE; treat as one-way until it is classified)"),
+    None => "recoverability UNDECLARED (treat as one-way until it is classified)".to_string(),
   }
 }
 
@@ -525,61 +535,50 @@ fn flag_line(flag: &Flag) -> String {
 const AUTHORED_HALF: &str = "\
 ## Workflows, methodology and conventions
 
-The reference above says what every command IS. It cannot say which you run in which order, or why a command that would obviously work is the wrong one to reach for. That is what follows.
+The reference above says what each command does. This section says the order to run them in, and which command not to use for a job.
 
 ### The unit of work is a steel thread, and it is written before it is built
 
-**A steel thread is one end-to-end slice of intent: something the project means to become true.** `intent st new` opens one, `intent st start` puts it in flight, `intent st done` closes it. **`intent st list` shows the threads IN PROGRESS, not all of them** -- reach for `--status all` when a thread you know exists does not appear.
+**A steel thread is one end-to-end slice of work: something the project means to make true.** `intent st new` opens one, `intent st start` puts it in progress, and `intent st done` closes it. **`intent st list` shows only the threads in progress.** Use `--status all` when a thread you know of does not appear.
 
-**Describe the thread before writing code for it.** A thread documented afterwards records what was built; the model exists to record what was INTENDED, so that what was built has something to be judged against. Those are only the same document when nothing was learned on the way.
+**Describe the thread before you write code for it.** The thread records what was intended, so that what was built can be judged against it.
 
-Three kinds of child hang off a thread, and they answer three different questions:
+A thread has three kinds of child:
 
-- **Work packages** -- `intent wp new`, then `wp start` and `wp done`. How the work is divided. A work package is a unit of delivery, sized so that finishing one means something.
-- **Acceptance criteria** -- `intent ac new`. What must be TRUE for the thread to be finished. A criterion is a claim about the world, not a task; if it reads like something to do, it is a work package wearing the wrong hat.
-- **Acceptance tests** -- `intent at new`, then `at green`, `at red` or `at na`. What EXECUTES to show a criterion holds. **A criterion with no test is an opinion**, which is why these are two objects and not one field.
+- **Work packages**: `intent wp new`, then `wp start` and `wp done`. They divide the work into units of delivery.
+- **Acceptance criteria**: `intent ac new`. Each one says what must be true for the thread to be finished. A criterion is a claim, not a task. A task is a work package.
+- **Acceptance tests**: `intent at new`, then `at green`, `at red` or `at na`. Each one is what runs to show that a criterion holds. **A criterion with no test is an opinion**, so the two are separate objects.
 
 ### Closing is gated on the criteria, never on the work
 
-**`intent st done` refuses a thread whose criteria are not satisfied**, and the refusal names criteria and nothing else. Finishing every work package does not close a thread; satisfying every criterion is what does:
+**`intent st done` refuses a thread whose criteria are not satisfied**, and the refusal names the criteria. Finishing every work package does not close a thread. Satisfying every criterion does:
 
     error: ST0000 is not ready to close -- gate: ST0000 BLOCKED -- 0/4 satisfied
       remedy: satisfy or formally descope the remaining criteria, then close again
 
-`intent ac gate` asks that question directly, and it is what to run before believing a thread is nearly done. `intent ac satisfy` records that a criterion holds. `intent ac withdraw` and `intent ac descope` are how a criterion leaves the count ON THE RECORD rather than by being quietly deleted -- **the criterion you would delete because it turned out to be hard is the one that mattered.**
+`intent ac gate` asks that question directly. Run it before you decide that a thread is nearly done. `intent ac satisfy` records that a criterion holds. `intent ac withdraw` and `intent ac descope` take a criterion out of the count on the record. Do not delete a criterion because it is hard.
 
-### Canon is the source of truth and the markdown is a view of it
+### The store is the truth, and the files are views of it
 
-**Intent keeps its state in a store, and the files under `intent/` are generated FROM that store.** A thread's `info.md`, the thread index and `todo.md` are views. **Never hand-edit a view.** Nothing merges the edit, the next render overwrites it, and in between there are two answers to one question with nothing comparing them.
+**Intent keeps its state in a store, and the files under `intent/` are generated from that store.** A thread's `info.md`, the thread index and `todo.md` are views. **Never hand-edit a view.** Nothing merges the edit, and the next render overwrites it.
 
-Change state through the verbs -- `st`, `wp`, `ac`, `at`, `issues` -- and let the views be produced. When a view looks wrong the fix is to correct the state and regenerate, never to correct the file.
+Change state through the verbs (`st`, `wp`, `ac`, `at`, `issues`), and the views follow. When a view looks wrong, correct the state and render again. Do not correct the file.
 
-**The committed extract is not the store.** `intent/.canon/` holds a JSON extract that goes into git so a clone can rebuild the state; the store itself is per-machine and is deliberately never committed. That split is exactly why the two can disagree, and why reconciling them is a verb rather than an assumption.
+**The committed extract is not the store.** `intent/.canon/` holds a JSON extract that goes into git, so that a clone can rebuild the state. The store is per machine and is never committed. So the two can disagree, and a verb reconciles them.
 
 ### The sync discipline: the flag names the DESTINATION
 
-`intent sync` moves state between the store and the committed extract, and the flag says where the data ENDS UP:
+`intent sync` moves state between the store and the committed extract. The flag says where the data goes:
 
-- **`intent sync --to-disk`** writes the extract from the store. This is the routine one: you changed state through the verbs, and the change now belongs in git.
-- **`intent sync --to-store`** replaces the store from the extract. This is the recovery one, and it is **destructive** -- anything the store holds that has not been written to disk is gone.
-- **`intent sync`**, with no direction, prints the plan for this clone and writes nothing, and **`intent sync --apply`** applies it. This is the one after a `git pull`, and the hooks `intent claude upgrade --apply` wires run it for you. Its step takes the extract into the store only where it says something the store did not write. That is the daemon's own pass, so it is safe beside a running daemon and beside a peer's write.
+- **`intent sync --to-disk`** re-renders the extract and the views from the store. The verbs already write both, so run it only when a remedy names it.
+- **`intent sync --to-store [id]...`** replaces the store from the extract. Bare, it replaces the whole store and loses history that the files cannot rebuild. Name the threads to scope it.
+- **`intent sync`**, with no flag, prints the plan for this clone and writes nothing. **`intent sync --apply`** applies it. Run it after a `git pull`. The hooks that `intent claude upgrade --apply` writes run it for you. It takes the extract into the store only where the extract says something that the store did not write. The daemon runs the same pass, so it is safe beside a running daemon and beside a peer's write.
 
-**Naming both flags chooses neither, and is refused.** They are opposite directions over the same two endpoints, so running both just makes whichever went last authoritative by accident of ordering.
+**Authored markdown has NO path into the store in this build.** `intent sync` reads the JSON extract and opens no markdown, and no other verb reads authored markdown.
 
-**Bare `--to-store`, with no thread named, replaces the WHOLE store**, including durable history that cannot be rebuilt from the files. **Naming threads scopes it**: only those are taken from the extract and every other thread keeps the store's value. Repairing one object with the bare form is how **a remedy whose blast radius exceeds the fault it repairs** gets reached for.
+### Gate semantics
 
-**Authored markdown has NO path into the store in this build**, and that is worth knowing BEFORE planning a repair around one. `intent sync` reads the JSON extract and opens no markdown at all, and no other verb reads authored markdown.
-
-### Gate semantics: an exit code is a verdict about a particular thing
-
-Read the codes as verdicts about DIFFERENT SUBJECTS rather than as degrees of bad:
-
-- **`1` -- the tool ran and the answer is no.** Your code, your criteria, or your arguments. Act on it.
-- **`2` -- this build could not answer at all.** The tool is unavailable; nothing has been said about your work. **The shipped pre-commit gate fails OPEN on `2`**, deliberately, because a check that could not run must not block a commit it never examined.
-- **`3` -- a rule this project armed could not be enforced.** Not a flavour of `1`: `1` says the answer is no, `3` says part of the question went unanswered. **The gate BLOCKS on `3`**, because a rule that silently goes unenforced is the failure a gate exists to prevent.
-- **`4` -- the estate could not be judged.** `intent doctor` could not read the project it was asked about, so nothing it printed is a verdict. **The gate fails OPEN on `4`**, as it does on `2`: a check that could not look must not block a commit it never examined.
-
-**So a passing gate is a claim about what RAN, and no more than that.** A skipped check says so in its own line, and that line is not decoration: an instrument that cannot report its own blindness is worse than no instrument, because it converts an unknown into a green.
+The exit codes, and what the commit gate does on each, are in the facts section at the top. The gate runs the project's guards, `intent critic` and `intent doctor`. **A passing gate is a claim about what ran, and no more.** A skipped check says so on its own line.
 ";
 
 #[cfg(test)]
@@ -891,6 +890,13 @@ mod tests {
       !rendered.contains("cannot change durable state"),
       "an unknown value defaulting to `read` presents an unclassified command as safe to call"
     );
+
+    // The guide row's compact line says the same, and does not read as `read`.
+    let compact = compact_safety(&entry);
+    assert!(
+      compact.contains("banana") && compact.contains("UNDECLARED") && !compact.starts_with("read"),
+      "the guide row must show an unrecognised safety value as itself, got: {compact}"
+    );
   }
 
   /// The four cited invariants are read from the table by ID, so a rename must
@@ -953,6 +959,7 @@ mod tests {
       values: vec![],
       default: None,
       value_help: Default::default(),
+      value_when_to_use: Default::default(),
       value_flags: Default::default(),
       value_refusals: Default::default(),
       value_args: Default::default(),
@@ -983,7 +990,7 @@ mod tests {
       .expect("`at green` is shipped and must appear");
     let block = &text[i..i + 400];
     assert!(
-      block.contains("ONE-WAY") && block.contains("nothing on this surface puts back"),
+      block.contains("- **safety:** mutate, ONE-WAY\n"),
       "a one-way mutation must be marked where the mutation is marked, got: {block}"
     );
   }
@@ -998,7 +1005,7 @@ mod tests {
       .map(|i| &text[i..i + 300])
       .unwrap();
     assert!(
-      mutation.contains("- **safety:** `mutate`") && mutation.contains("reversible"),
+      mutation.contains("- **safety:** mutate, reversible\n"),
       "a reversible mutation carries both halves on one line, got: {mutation}"
     );
 
@@ -1007,7 +1014,9 @@ mod tests {
       .map(|i| &text[i..i + 300])
       .unwrap();
     assert!(
-      !read.contains("reversible") && !read.contains("recoverability"),
+      read.contains("- **safety:** read\n")
+        && !read.contains("reversible")
+        && !read.contains("recoverability"),
       "a read changes nothing, so the question is vacuous and must not be answered: {read}"
     );
   }
@@ -1026,40 +1035,44 @@ mod tests {
       .clone();
 
     entry.recoverability = None;
-    let blank = safety(&entry, None);
-    assert!(
-      blank.contains("UNDECLARED") && blank.contains("treat as one-way"),
-      "an absent classification must present as unknown-and-assume-the-worst, got: {blank}"
-    );
+    for blank in [safety(&entry, None), compact_safety(&entry)] {
+      assert!(
+        blank.contains("UNDECLARED") && blank.contains("treat as one-way"),
+        "an absent classification must present as unknown-and-assume-the-worst, got: {blank}"
+      );
+    }
 
     entry.recoverability = Some("banana".to_string());
-    let bogus = safety(&entry, None);
-    assert!(
-      bogus.contains("banana") && bogus.contains("UNDECLARED"),
-      "an unrecognised value must reach the reader who can fix it, got: {bogus}"
-    );
+    for bogus in [safety(&entry, None), compact_safety(&entry)] {
+      assert!(
+        bogus.contains("banana") && bogus.contains("UNDECLARED"),
+        "an unrecognised value must reach the reader who can fix it, got: {bogus}"
+      );
+    }
   }
 
-  /// A row whose verbs differ from it in class or on MCP says so on its own
-  /// lines (vc's ruling of 2026-12-01), so the guide and the tools say one
-  /// thing: `estate todo` is a `mutate` row with read verbs, and some of its
-  /// verbs are CLI only.
+  /// A row whose verbs differ from it in class says so on its safety line
+  /// (vc's ruling of 2026-12-01), so the guide and the tools say one thing:
+  /// `estate todo` is a `mutate` row with read verbs. The MCP subset is named
+  /// once in the preamble and on no row.
   #[test]
   fn a_rows_lines_name_the_verbs_that_differ_from_it() {
     let table = dispatch::table();
     let row = dispatch::entry(&table, "estate todo").expect("`estate todo` is a row");
     let block = entry_block(row);
     assert!(
-      block.contains("- **safety:** `mutate` -- can change durable state;")
+      block.contains("- **safety:** mutate, idempotent;")
         && block.contains("`list` is `read`")
         && !block.contains("`update` is"),
       "the row line names each read verb, and only those: {block}"
     );
     assert!(
-      block.contains(
-        "- **mcp:** also a tool on the MCP surface for `list`, `update`; CLI only for `done`, `notdone`, `toggle`"
-      ),
-      "the mcp line names the verbs that are tools and the verbs that are CLI only: {block}"
+      !block.contains("- **mcp:**"),
+      "a row carries no mcp line; the preamble names the MCP subset once: {block}"
+    );
+    assert!(
+      guide().contains("The MCP server carries a subset, and its tool list names it."),
+      "the preamble must say once where the MCP subset is named"
     );
   }
 
