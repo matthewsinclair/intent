@@ -1,0 +1,15 @@
+{
+  "id": "01M9CQ4GDBMBBN0RMWM9NPSS8G",
+  "ts": "2026-12-09T06:16:29.875Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I784eb2a580043294"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The note for a stale level 3 names no verb, and says that the files changed when only the extractor did"
+  }
+}
