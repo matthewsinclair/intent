@@ -115,7 +115,7 @@ The estate is the machine rather than a project, so `/estate` works with no proj
 
 ![The search pane for the word card, listing a thread and files that match, each with the line it matched.](images/explorer/search.png)
 
-The search pane is the one view that does not follow the store. Its answer is the index's when you open the pane, so open it again to search afresh. When the index is incomplete or out of date, the status row says so, and when nothing is indexed yet it warns that an empty result proves nothing.
+The search pane is the one view that does not follow the store. Its answer is the index's when you open the pane, so open it again to search afresh. When the index is incomplete or out of date, the status row says so, and when nothing is indexed yet it warns that an empty result proves nothing. The row cuts a long note at the screen's width, so `/note` shows the whole note in the detail pane. The arrows scroll it, and Esc closes it.
 
 ## Keep up without pressing a key
 

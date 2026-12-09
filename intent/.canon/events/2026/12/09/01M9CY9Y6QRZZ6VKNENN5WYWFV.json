@@ -1,0 +1,15 @@
+{
+  "id": "01M9CY9Y6QRZZ6VKNENN5WYWFV",
+  "ts": "2026-12-09T08:21:47.863Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, first-hand in vc's window, in vc's question dialog, answered by 2026-12-09 08:21Z on vc's date -u; the options' wording vc's; the choice hv's) 3.7.0 SHIPS WITH THE INDEX HINT AS BUILT. AFTER THE CUT, A HOOK THAT REFUSES A GREP FOR NAMES IS TRIALLED ON INTENT AND MEASURED BEFORE IT SHIPS. hv chose 'Ship as is, trial a block after (Recommended)' (header 'Index rule'). hv first said: \"I think that needs fixing now. But just applying the fix without knowing it will make a difference is a folly that also wastes a lot of time and tokens.\" vc measured Intent's session transcripts: after a grep that the PostToolUse index hook answered, the next search was a grep 223 times and the index 5 times; after a grep with no hook answer, the index came next about 2% of the time too. So a hook's message did not change the next search. After the cut, ic makes a variant of pre-tool-index-first that refuses a grep for names the index defines (one name or several) and names the index question; the Desk trials it on Intent and measures it the same way. The other options were 'Block in 3.7.0', 'Widen the hint in 3.7.0' and 'No change'."
+  }
+}
