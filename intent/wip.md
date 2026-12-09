@@ -1,5 +1,5 @@
 ---
-verblock: "09 Dec 2026:v5.03: vc - DOING and TODO only"
+verblock: "09 Dec 2026:v5.04: vc - DOING and TODO only"
 intent_version: 3.6.3
 ---
 
@@ -7,7 +7,7 @@ intent_version: 3.6.3
 
 ## DOING
 
-- ST4ef9a52 release 3.7.0 (hv decisions 167, and 169 to 178): ic's /note check runs; then its landing, one rebuild, the hint's wiring in Intent and two tries (vc's doing 80).
+- ST4ef9a52 release 3.7.0 (hv decisions 167, and 169 to 178): at the bounce, vc lands ic's /note and CHANGELOG v7 on their proof; then one rebuild, the hint's wiring in Intent and two tries (vc's doing 80).
 
 ## TODO
 
