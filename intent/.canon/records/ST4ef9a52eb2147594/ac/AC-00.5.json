@@ -3,6 +3,7 @@
   "text": "Before the release run, vc runs the autopsy check grep_before_index across the team's sessions, and each finding is judged.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "intent/autopsy/20261209-team.md (vc's judgement of each grep_before_index lead of the run at 2026-12-09 06:54:36Z)"
   }
 }

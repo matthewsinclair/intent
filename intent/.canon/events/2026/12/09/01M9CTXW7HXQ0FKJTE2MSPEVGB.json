@@ -1,0 +1,14 @@
+{
+  "id": "01M9CTXW7HXQ0FKJTE2MSPEVGB",
+  "ts": "2026-12-09T07:22:46.899Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST4ef9a52eb2147594/AC-00.5"
+  },
+  "payload": {
+    "evidence": "intent/autopsy/20261209-team.md (vc's judgement of each grep_before_index lead of the run at 2026-12-09 06:54:36Z)"
+  }
+}
