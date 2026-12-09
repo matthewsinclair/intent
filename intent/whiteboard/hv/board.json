@@ -1740,6 +1740,14 @@
       "text": "(hv, 2026-12-09, in gladstone-desk's question dialog in the Desk's window, answered at or before 07:24:17Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; the options' wording vc's, shortened by the Desk; the choice hv's; hv typed no other words) THE AUTOPSY CHECK grep_before_index NAMES EVERY GREP BEFORE A PART'S FIRST INDEX SEARCH, IN THIS CUT. hv chose 'Fix it in this cut (Recommended)' (header 'Autopsy'). vc files the issue. dc, who built the check, changes the in-autopsy skill's script so that the check names every grep of files before the part's first index search, and expands a leading ~ in a cd (S). The binary does not carry the script, so there is no rebuild. Its proof is its bats file, in the bats lane after Cybri's run 7. The check gave only the first grep of each part, and vc's D1 count did not read on, so hv cancelled WP 9f8c7406 on a wrong count (hv decision 170) and then reversed the cancel (hv decision 173). The other options were 'Next release' and 'No issue'.",
       "state": "live",
       "recorded_at": "2026-12-09T07:25:05.290Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 177,
+      "text": "(hv, 2026-12-09, in gladstone-desk's question dialog in the Desk's window, answered at or before 07:38:13Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; the options' wording vc's; the choice hv's; hv typed no other words) vc COMMITS intent/autopsy/20261209.md AS IT IS. hv chose 'vc commits it (Recommended)'. hv's trial session 50ef6c7f-1181-4f27-b0d9-8f4dba14014d wrote the report at try 24, driven by the Desk on hv's word, on dc's sessions. hv decision 171 cites it. The cut's clean check refuses an untracked path. The commit names the session that wrote it, and the report goes upstream at the next push, after the usual scan. The other options were 'The trial session commits it' and 'Delete it'.",
+      "state": "live",
+      "recorded_at": "2026-12-09T07:38:55.607Z"
     }
   ],
   "sent": [],
