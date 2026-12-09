@@ -22,7 +22,7 @@ _(none)_
 
 ## Holds
 
-- intent index resolve (hv decision 203, 9a): released when AE's devvm build has ended, that is, its slot DM1J8C is gone from intent estate status. Then vc asks for a heavy lane, runs intent index resolve, and sends the Desk a note.
+- intent index resolve --lang rust (hv decision 203, 9a): released when the Desk grants slot ask 01M9E0Q4BCXSZEBE2KJ5369MPZ (heavy lane), which waits for AE's devvm build 01M9E03W70R00K77RQ8MDM1J8C. Check it with intent estate status. Then vc runs it in the slot, releases the slot, and sends the Desk the result. (edited)
 
 ## Watch-outs
 

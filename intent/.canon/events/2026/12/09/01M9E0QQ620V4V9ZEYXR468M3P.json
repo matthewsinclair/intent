@@ -1,0 +1,16 @@
+{
+  "id": "01M9E0QQ620V4V9ZEYXR468M3P",
+  "ts": "2026-12-09T18:23:31.010Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 16,
+    "text": "intent index resolve --lang rust (hv decision 203, 9a): released when the Desk grants slot ask 01M9E0Q4BCXSZEBE2KJ5369MPZ (heavy lane), which waits for AE's devvm build 01M9E03W70R00K77RQ8MDM1J8C. Check it with intent estate status. Then vc runs it in the slot, releases the slot, and sends the Desk the result."
+  }
+}
