@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 7827aec3-974d-4444-8af0-5764eecf3604
-heartbeat_at: 2026-12-09 08:30Z
+session_id: 0530f73c-e076-49b9-ba0e-5af91070b816
+heartbeat_at: 2026-12-09 10:35Z
 status: active
-focus: "2026-12-09 08:30Z by date -u: hold 62 is done at 4e0198646; the gate passes 55/55 with no followed: line. cc has no open item and waits for vc."
+focus: "2026-12-09 10:35Z by date -u: banks 0 to 5 and 1b are on main (8c97becb4, b1d94a3b1); the five 371 worktrees are removed with attic refs. Issue I47b7811 filed. cc holds until vc's one gate all on 3.7.0, after Cybri run 8."
 claims: [ST4ef9a52eb2147594]
 ---
 
