@@ -1081,7 +1081,8 @@
       "kind": "decision",
       "seq": 102,
       "text": "(hv, 2026-11-25, in zeop-sc's window; relayed by zeop-sc and read by vc at 12:54Z on vc's date -u; not heard first-hand by vc; the wording sc's) THE CLIENT REMOTE STAYS, AND IT MAY BE PUSHED. As relayed: Intent's checkout keeps the remote that points at a client's GitLab, and pushes through it are allowed, between releases too. This lifts devbin-vc's hold of 2026-11-25 on pushes to that remote, and it replaces hv's word of 2026-11-23 that the remote is frozen and never pushed. vc's reading, not hv's words: allowed is not required. The cut still pushes to release.remotes (local and upstream), and sc feeds the client's copy (synced to 3.5.3 on 2026-11-25, with its release files).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:41.754Z",
       "recorded_at": "2026-11-25T12:55:05.597Z"
     },
     {
@@ -1452,7 +1453,8 @@
       "kind": "decision",
       "seq": 142,
       "text": "(hv, 2026-12-07, first-hand in prose in vc's window, read by 12:27Z on vc's date -u; hv's words) THE NEXT CUT IS TONIGHT, WHEN hv IS HOME, ON hv's WORD THEN. UNTIL THEN THE TEAM BANKS ANY FINISHED CHANGE THAT IS NOT ON MAIN, FOLDS AND HOLDS. hv: \"I restarted the brew version of the app. Ok, what are we waiting for now? I don't want to do the cut now, but I do want to do it later tonight when I get home. So, get ready to bank, fold, and hold.\" This supersedes hv decision 136's wait for more work. Added at 2026-12-07 12:29Z by date -u: The Desk relayed hv's fuller words in its fold order 46, sent at 12:28Z on the Desk's date -u, and a Desk relay of hv's words is hv's word: \"I need to get ready to pack up to go home. I want to be out the door at 5pm today. Don't start anything big that is not already started, and then get everyone ready to bank, fold, and hold. And when they are, then please compact them all, then exit them, and then have them ready to restart fresh when I get home.\" The Desk's order adds: no push, no wb release and no new work until its bounce. Intent asks the cut's slots after the bounce.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:41.989Z",
       "recorded_at": "2026-12-07T12:27:35.873Z",
       "edited_at": "2026-12-07T12:29:56.951Z"
     },
@@ -1461,7 +1463,8 @@
       "kind": "decision",
       "seq": 143,
       "text": "(hv, 2026-12-07, first-hand in vc's question dialog in vc's window, read by 16:10Z on vc's date -u; the options' wording vc's, the choice hv's) TONIGHT'S CUT IS v3.6.3, A PATCH. hv chose \"3.6.3, a patch (Recommended)\": \"The cut carries one fix to shipped behaviour (the shell critic, I96a91ad) and the links to builtwithintent.dev. devbin 0.1.40 and the herdrtool rename touch dev tooling only. Nothing adds new surface, so your patch rule gives 3.6.3. ic and dc use it at once.\" The other option was \"3.7.0, a minor\". vc, cc, ic and dc all read the cut as a patch before hv chose.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:42.254Z",
       "recorded_at": "2026-12-07T16:10:35.200Z"
     },
     {
@@ -1469,7 +1472,8 @@
       "kind": "decision",
       "seq": 144,
       "text": "(hv, 2026-12-07, first-hand in vc's question dialog in vc's window, read by 16:26Z on vc's date -u; the options' wording vc's, the choices hv's) CUT v3.6.3 NOW, AND THE AFTER-CUT STEPS ARE PRE-APPROVED. hv chose \"Cut now (Recommended)\": \"vc tells the Desk, and the Desk grants Intent's heavy slot. vc then tells you in this window to run bin/devbin release v3.6.3 in your own terminal in ~/Devel/prj/Intent, and you type its one confirm. Size L with its legs. vc follows each leg and releases the slot at the end.\" The other option was \"Later tonight\". hv chose \"Yes, pre-approve (Recommended)\": \"dc upgrades brew Intent on rhadamanth and kovacs (3.6.2 on both now), runs intent use brew, intent doctor and the app swap. ic writes the site's db/release.json, pushes it and checks that builtwithintent.dev shows 3.6.3. vc tells zeop-sc the tag and its sha (hv decision 132). gyges stays your own act.\" The other option was \"Ask me at each step\". Executed: the cut stopped at its object step at 16:57:46Z, after the tag and the push, because gh run download of the Linux assets passed devbin's 120 s call bound (devbin issue I81940f3, for 0.1.41). hv resumed it with DEVBIN_RELEASE_CALL_SECONDS=600, and it sealed green at 17:24:14Z: v3.6.3 at 3b8c2cf89e65, 5 assets, the tap published, brew smoke passed. vc told zeop-sc at 17:24Z. Not executed: the site step's premise proved false, because its push would also deploy Laksa's unpushed commit 0082377 (Laksa hv decision 158), so vc put it to hv again as (a) or (b), and it waits for hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:42.483Z",
       "recorded_at": "2026-12-07T17:25:06.107Z"
     },
     {
@@ -1477,7 +1481,8 @@
       "kind": "decision",
       "seq": 145,
       "text": "(hv, 2026-12-07, first-hand in vc's window, read by 17:45Z on vc's date -u; the options' wording vc's, the choice hv's) THE SITE'S v3.6.3 VERSION GOES OUT IN ONE PUSH WITH LAKSA'S 0082377. hv's words: \"> site version (a)\". vc's options were: (a) \"One push puts out the 3.6.3 version and your canonical-link commit 0082377 together. I then tell laksa-vc that 0082377 is live.\" (b) \"You push 0082377 yourself first. The site shows 3.6.2 until ic pushes the version.\" So ic writes db/release.json in ~/Devel/prj/Sites/intent and pushes it with 0082377, by releasing.md step 5 (hv decision 47). After the push, vc tells laksa-vc through the Desk that 0082377 is live, for Laksa's hv decision 158. This executes the site step of hv decision 144, whose premise proved false. Executed: ic committed 473af43 on 0082377 and its dry run passed, but ic's own permission check refused the push at 17:47Z. hv ran bin/devbin sites gitpush --sites=intent from ~/Devel/prj/Laksa. hv's screenshot at 17:52:09Z shows v3.6.3 on builtwithintent.dev. ic read 473af43cd79d on local, origin and upstream at 17:52:55Z, with the canonical link on the page. vc told laksa-vc through the Desk at 17:54Z.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:42.729Z",
       "recorded_at": "2026-12-07T17:45:22.985Z",
       "edited_at": "2026-12-07T17:54:06.274Z"
     },
@@ -1486,7 +1491,8 @@
       "kind": "decision",
       "seq": 146,
       "text": "(hv, 2026-12-07, first-hand in vc's window: hv's words \"I'd actually prefer that you did the fleet upgrade directly.\", then hv's choice in vc's question dialog, read by 18:21Z on vc's date -u; the options' wording vc's, the choice hv's) INTENT-VC RUNS THE FLEET'S intent upgrade TO 3.6.3 ITSELF. hv chose \"The working fleet (Recommended)\": \"Projects with work going on: Laksa, Molt, Cybri, Orac, Prodinfra, agentic-engineering and Herdrtool. Also Conflab, Gtools and Utilz from past fleet orders. Then Devbin. Size M.\" The other option was \"Every Intent project here\". The question said: each project gets one local commit, and the pushes stay hv's; the client tree stays with zeop-sc; Devbin waits until its 0.1.41 cut ends; this replaces hv decision 114, under which Laksa and Conflab upgrade in their own sessions. It also replaces hv's word, relayed by the Desk at 10:12Z on 2026-12-04, that each team's vc runs the upgrade in its own project.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:42.971Z",
       "recorded_at": "2026-12-07T18:21:24.972Z"
     },
     {
@@ -1494,7 +1500,8 @@
       "kind": "decision",
       "seq": 147,
       "text": "(hv, 2026-12-07, in the Desk's window, relayed to vc by gladstone-desk, read by 18:31:45Z and 18:32:32Z on the Desk's date -u; hv's own words, quoted by the Desk) PUSH THE FLEET'S INTENT UPGRADES, AND WHATEVER ELSE CAN BE PUSHED. hv's words: \"push the intent upgrades too\", after \"push molt\", which molt-vc does; then \"yes, push whatwver can be pushed\", hv's answer to the Desk's question \"If you want Laksa and Orac pushed in full, D included, say so.\" The Desk's scope: each upgraded project's main in full, no force, no tag, no deploy; Laksa's main goes to laksa-vc. Executed by vc after its checks, each read back on every remote: Herdrtool 667c3232, Utilz ff346591, Conflab b45c6446, Cybri 9abb39ef, Prodinfra a5854aa9 and Orac 4965307a; then Gtools 1659e294 after its build, at 19:07Z, and Devbin 8f7d0dca7 after its cut and sweep ended, to local, upstream and archive, at 19:30Z. Each push carried its main's earlier unpushed commits, scanned with it. Not by vc: Laksa is laksa-vc's and Molt is molt-vc's. agentic-engineering's vc pushed 842776f4, under its vc decision 67.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:44.009Z",
       "recorded_at": "2026-12-07T18:36:04.474Z",
       "edited_at": "2026-12-07T19:30:57.057Z"
     },
@@ -1512,7 +1519,8 @@
       "kind": "decision",
       "seq": 148,
       "text": "(hv, 2026-12-07, two words on ST4ef9a52; the words in quotes are hv's, verbatim) (1) First-hand in vc's window, read by 18:58Z on vc's date -u: \"we're not going to get this done tonight  its a tomorrow job\". ST4ef9a52's work starts tomorrow, 2026-12-08. (2) Said in the Desk's window and relayed by the Desk, read by 18:58:42Z on the Desk's date -u: \"we need to index shell as part of the work of eneuring that Claude uses rhe index\". The shell grammar, and scripts with no extension, are in ST4ef9a52's scope. vc's reading, for hv to correct: issue I5296638 is in that scope too, because the index's complete flag can say true for a file that the index did not read, and directive 4's grep rule depends on that flag. Directive 4 is in force now. Until ST4ef9a52 lands, a Claude greps shell, zsh and scripts with no extension, whatever the flag says. The Desk gave every team that order at 19:00Z.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:44.269Z",
       "recorded_at": "2026-12-07T19:03:57.648Z"
     },
     {
@@ -1520,7 +1528,8 @@
       "kind": "decision",
       "seq": 149,
       "text": "(hv, 2026-12-08, in the Desk's window, read by 04:33:53Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; hv's words, verbatim) FINISH THE FLEET UPGRADES OF DEVBIN AND INTENT, QUIESCE MOLT AND DEVBIN, THEN FOCUS ON INTENT USING ITS INDEX. hv: \"I also noticed when doing that that laksa hadn't been devbin updated. What's left to do? We need to run the fleet upgrade for devbin and intent. Then I am hoping we can quiesce molt and devbin now and just focus on Intent properly using it's index, and getting the latest devvm shipped.\" The Desk's reading for Intent, in its relay: ST4ef9a52 is the estate's main focus, Intent asks the Desk for slots as it needs them, and Intent's tree takes devbin 0.1.41 with devbin-vc, the restore of bin/.devbin included. vc's answer to the Desk at 04:36Z: Intent 3.6.3 is on the brews of rhadamanth, kovacs and gyges and on every project of the working fleet (hv decision 146). The idle projects stay at 3.5.3 or older unless hv chooses them. dc fixes issue Ic77f9a1 first, so that the sweep's commit passes Intent's id-pattern guard.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:45.102Z",
       "recorded_at": "2026-12-08T04:36:59.564Z"
     },
     {
@@ -1528,7 +1537,8 @@
       "kind": "decision",
       "seq": 150,
       "text": "(hv, 2026-12-08, first-hand in vc's question dialog in vc's window, in three rounds, answered by 05:23Z on vc's date -u; the options' wording vc's, from cc's design.md section 2; the choices hv's) ST4ef9a52's DESIGN IS REVIEWED, AND THE SEATS BUILD IT. (a)+(b) 'Own query, bash parses all': Intent writes queries/shell.scm, which reverses ST0069's AC-20.2 for shell, and the bash grammar also parses zsh and bats. A file with a parse error is named as not fully read. cc puts (b) to hv again if its first measure shows many hidden zsh definitions. (c) 'HEEx plus ~H sigils', L: the index parses .heex files and each ~H sigil in an .ex file with the HEEx grammar, and each HEEx expression with the Elixir grammar. hv first chose 'Add the HEEx grammar now' (M). vc put it again when cc measured that about 7 in 10 component calls in Laksa and Conflab sit in ~H sigils (914 of 1286). (d) 'Yes, wire it at M': the settings template wires the capped PostToolUse index hook in every Intent project. hv first chose it at S, and vc put it again when cc and dc sized the cap at M. (e) 'Yes, canon adds it': canon adds the intent server to an existing .mcp.json, which changes AC-24.1. (f) 'AGENTS.md': the rule's home is a Finding code section in AGENTS.md, and CLAUDE.md points to it. Go: 'Go for code', with about 6 KB more context in each session for the search tool that loads at session start. cc folds the choices into design.md in one commit, then cc, dc and ic build in the design's order. Everything rides the next cut (directive 1). hv tries the CLI and TUI notes on the local build before the release run (directive 3).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:45.329Z",
       "recorded_at": "2026-12-08T05:23:36.465Z"
     },
     {
@@ -1544,7 +1554,8 @@
       "kind": "decision",
       "seq": 152,
       "text": "(hv, 2026-12-08, first-hand: hv's words in vc's window, then hv's choice in vc's question dialog, read by 07:36Z on vc's date -u; the options' wording vc's, the choice hv's) THE BOARD PUSH UP TO e0f824852 GOES WITH --no-verify, THIS PUSH ONLY. hv: \"push the board commits up to e0f824852\". Intent's pre-push hook refused it, because it checks the release binary against the tree at HEAD, and the day's landings put code in that tree. hv chose \"Push with --no-verify (Recommended)\": the 18 commits change board files only, and the name scan was clean. vc pushed e0f824852 to local and upstream at 07:36Z. A later board-only push meets the same hook while main carries code that the binary does not, so it waits for the cut or for hv's word.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:45.542Z",
       "recorded_at": "2026-12-08T07:36:24.352Z"
     },
     {
@@ -1552,7 +1563,8 @@
       "kind": "decision",
       "seq": 153,
       "text": "(hv, 2026-12-08, first-hand in vc's question dialog, read by 08:19Z on vc's date -u; the options' wording vc's, from cc's measure) INTENT'S BUILDS PARSE SHELL BY DEFAULT, AND THE BATS HEADER MASK STAYS. hv chose \"Shell on, mask kept (Recommended)\" for ST4ef9a52 WP 3397c337. cc turns shell parsing on in every build, keeps the bats header mask (hv's b1), and keeps calls to shell builtins in the index, in WP 3397c337's bank (S). The question put b1 to hv again, because its premise was false: a bats @test header parses as bash with no error. The mask stays because, without it, the index records @test and } as calls, and a test's variables as top-level variables. The question gave the binary's cost as 1.38 MB (11.7%), against September's release binary. After hv's answer, cc corrected the share: the same 1,378,576 bytes are 5.8% of today's release binary of 23,948,256 bytes. vc did not put the choice again, because the true cost is lower than the cost that hv chose with.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:45.763Z",
       "recorded_at": "2026-12-08T08:19:05.078Z"
     },
     {
@@ -1560,7 +1572,8 @@
       "kind": "decision",
       "seq": 154,
       "text": "(hv, 2026-12-08, first-hand in vc's question dialog, read by 08:19Z on vc's date -u; the options' wording vc's) hv chose \"vc removes it (Recommended)\": vc deletes the hooks key from Intent's .claude/settings.local.json, which wired the PostToolUse index hook a second time with a timeout of 5000 seconds, and changes nothing else in the file. .claude/settings.json still wires the hook, with its 30-second timeout.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:45.973Z",
       "recorded_at": "2026-12-08T08:19:05.309Z"
     },
     {
@@ -1568,7 +1581,8 @@
       "kind": "decision",
       "seq": 155,
       "text": "(hv, 2026-12-08, first-hand in vc's question dialog, read by 08:25Z on vc's date -u; the options' wording vc's, from cc's measure) INTENT'S BUILDS PARSE HEEX BY DEFAULT, BESIDE ELIXIR, WHEN WP 9aa3a24d's CODE LANDS. hv chose \"On when the code lands (Recommended)\" for ST4ef9a52 WP 9aa3a24d. cc builds the package's code behind a lang-heex feature and turns it on by default in the same bank, as design 5.6 says. The measure that hv ruled on: each binary grows 16,960 bytes (0.07%), and 3 of the fleet's 68 .heex files have parse errors, all of them layouts, which the index names so a Claude greps them. The bank's proof gives the store's growth and what the query finds, which were not measured when hv ruled.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:46.322Z",
       "recorded_at": "2026-12-08T08:25:22.589Z"
     },
     {
@@ -1576,7 +1590,8 @@
       "kind": "decision",
       "seq": 156,
       "text": "(hv, 2026-12-08, two acts: the word \"They can all be pushed.\" in the Desk's window, read by 08:25:10Z on the Desk's date -u and relayed to vc by gladstone-desk; then first-hand in vc's question dialog, read by 08:31Z on vc's date -u, the options' wording vc's) INTENT MAIN IS PUSHED PAST THE PRE-PUSH HOOK, THIS PUSH ONLY. The hook refused, because the build in native/rust/target/release was behind HEAD. hv chose \"--no-verify, this push (Recommended)\". vc pushed dcd1afb73 to upstream and local with no force, after a client-name scan of e0f824852..dcd1afb73 with 0 hits, and read both remotes back. The next push meets the hook again.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:47.255Z",
       "recorded_at": "2026-12-08T08:31:13.915Z"
     },
     {
@@ -1584,7 +1599,8 @@
       "kind": "decision",
       "seq": 157,
       "text": "(hv, 2026-12-08, three acts: the word \"push intent\" in the Desk's window, read by 11:40:12Z on the Desk's date -u and relayed to vc by gladstone-desk; hv's words \"Yes, push what we can.\" first-hand in vc's window, read by 11:41:03Z on vc's date -u; then first-hand in vc's question dialog, read by 11:43:48Z on vc's date -u, the options' wording vc's) INTENT MAIN IS PUSHED PAST THE PRE-PUSH HOOK, THIS PUSH ONLY. The hook refused, because the build in native/rust/target/release was behind HEAD, and its check covers every remote. hv chose \"Skip the hook once (Recommended)\". vc pushed 10e734a7c to upstream and local with no force, after a client-name scan of dcd1afb73..10e734a7c with 0 hits, and read both remotes back. The next push meets the hook again.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:48.000Z",
       "recorded_at": "2026-12-08T11:44:47.065Z"
     },
     {
@@ -1592,7 +1608,8 @@
       "kind": "decision",
       "seq": 158,
       "text": "(hv, 2026-12-08, first-hand in prose in vc's window, read by 12:06Z on vc's date -u; hv's words in quotes, verbatim, the rest vc's) THE DESK RUNS THE SWITCH TO THE DEV PAIR FOR ST4ef9a52's TRIAL THROUGH HERDR, AND THE SWITCH IS ONE-WAY. On the switch: \"I propose that we get Gladstone to coordinate this using 'herdrtool ctl...'. Gladstone can coordinate key entry into Herdr so this will be a) efficent and b) less prone to error. They just need the isntructions.\" On vc's point that the machine cannot go back to brew before the cut: \"No, we're fixing forward, as usual. Burn the boats, please.\" So every session on rhadamanth runs the dev pair from the switch until `brew upgrade intent` after the cut, and a defect found in the trial is fixed forward on dev. vc gives the Desk the steps from dc's trial plan, and the Desk starts them on vc's GO, after 9aa3a24d lands and dc's build all passes at HEAD.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:48.263Z",
       "recorded_at": "2026-12-08T12:06:07.115Z"
     },
     {
@@ -1600,7 +1617,8 @@
       "kind": "decision",
       "seq": 159,
       "text": "(hv, 2026-12-08, first-hand in vc's question dialog, read by 12:16Z on vc's date -u; the options' wording vc's, from cc's measure of 11:54Z to 12:03Z) HEEX STAYS ON BY DEFAULT, WITH TWO FIXES IN ONE REBANK OF ST4ef9a52 WP 9aa3a24d. hv chose \"On, with two fixes (Recommended)\". cc fixes the bank's fault with a case or cond block across directives (15 files), and an error inside a <script> or <style> body no longer flags its file, because Phoenix reads those bodies as raw text. Both come in one rebank, with an arm each, in one slot, size S. cc's measure read 611 files of hv's repos that HEEx reads. The bank found 3,526 of 3,529 component calls, and the 3 it did not find are inside HEEx comments. 47 files newly record parse-errors (26 .heex, 21 .ex). hv decision 155 used 3 of 68 .heex files, from the grammar alone. cc expects about 32 after the case fix and about 21 after the script and style fix, and the recount gives the true number. An Elixir search that reaches a flagged file says complete: false and names it. CORRECTION to vc's question: it said that the store grows 3.4 MB, not 17 KB. The +16,960 bytes of decision 155 is the growth of the release binary, and it still stands. The 3.4 MB is a new number: the growth of a store that holds only the files HEEx reads, about 295 bytes for each new row. The correction lowers the cost of the option hv chose.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:48.560Z",
       "recorded_at": "2026-12-08T12:16:58.569Z"
     },
     {
@@ -1608,7 +1626,8 @@
       "kind": "decision",
       "seq": 160,
       "text": "(hv, 2026-12-08, first-hand in vc's question dialog, read by 12:16Z on vc's date -u; the options' wording vc's, from dc's sample plan) D1 RUNS BEFORE THE RULING ON ST4ef9a52 WP 9f8c7406, THE LINE BEFORE A ONE-NAME GREP. hv chose \"A: D1 as written (Recommended)\". On the trial pair, dc runs eight headless drives (S, one light slot), and vc runs D1 on hv's trial session and on the team's sessions. Two or more counting findings: dc builds 9f8c7406 (M) before the cut. None: cc proposes its cancel. One: that question runs twice more. The kit and the sample are in dc's hold 69.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:48.783Z",
       "recorded_at": "2026-12-08T12:16:58.771Z"
     },
     {
@@ -1616,7 +1635,8 @@
       "kind": "decision",
       "seq": 161,
       "text": "(hv, 2026-12-08, in the Desk's window, read at 13:31:57Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; hv's words in quotes) THE DEV-PAIR SWITCH OF hv DECISION 158 GOES AHEAD. hv: \"go for the dev-pair switch\". The Desk asked hv to confirm before its step 1, because the switch is machine-wide and one-way. From the switch until `brew upgrade intent` after the cut, rhadamanth runs the Intent dev pair built at f8cfa924b35f, and no seat runs `intent use brew`.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:49.059Z",
       "recorded_at": "2026-12-08T13:46:01.655Z"
     },
     {
@@ -1624,7 +1644,8 @@
       "kind": "decision",
       "seq": 162,
       "text": "(hv, 2026-12-08, first-hand in vc's question dialog in vc's window, answered by 15:36Z on vc's date -u; the options' wording vc's, from cc's todo 117 report; the choice hv's) THE INDEX KEEPS READING zsh WITH THE BASH GRAMMAR, AND cc ADDS THE NAME FILTER IN THIS CUT. hv chose 'Bash grammar + name filter (Recommended)': 'cc adds a name filter (S, this cut): a question counts a file that failed to parse only if that file's text contains the name asked for. Most shell questions then answer complete, and the rest name only the failing files that contain the name. The 102 zsh definitions stay out of def answers. This also covers the Swift and HEEx files that fail to parse.' The other options were 'Add a zsh grammar + filter' (L) and 'Keep as is'. This answers hv decision 150's (b) again, and b1 stands. The question gave cc's measure: the bash grammar hides 102 of 366 zsh function definitions (46 in Herdrtool's lib/), and 11 of devbin's vendored bash files fail to parse in every project that vendors devbin. Added at 2026-12-08 15:55Z by vc's date -u: after hv answered, cc measured agentic-engineering too, which the report had missed. 5 of its 6 zsh files fail and hide 10 of 22 definitions, so the total is 112 of 388. The correction is in the same direction and does not change the choice.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:49.284Z",
       "recorded_at": "2026-12-08T15:38:01.841Z",
       "edited_at": "2026-12-08T15:55:46.482Z"
     },
@@ -1633,7 +1654,8 @@
       "kind": "decision",
       "seq": 163,
       "text": "(hv, 2026-12-08, first-hand in vc's question dialog in vc's window, answered by 15:36Z on vc's date -u; the options' wording vc's; the choice hv's) ic REMOVES THE EXPLORER'S DEAD LINE, AND AC-00.4's TUI PART IS THE NOT-READ NOTE. The question: AC-00.4 asks hv to try ST4ef9a52's search notes in intent explore as well as in the CLI, and the explorer's line that names up to 3 unread files can never show, because the explorer asks only text questions. hv chose 'Remove the dead line (Recommended)': 'ic removes it (XS), checked in one light slot with ic's two other small fixes. In the explorer you try only the 'not read yet' note, which shows while the daemon reads a project for the first time. The CHANGELOG drops the line.' The other options were 'Keep code, drop the try' and 'Make the line show' (M). ic's bank is refs/bank/ic/st4ef9a52/opt1/wip-v2.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:49.506Z",
       "recorded_at": "2026-12-08T15:38:02.381Z"
     },
     {
@@ -1649,7 +1671,8 @@
       "kind": "decision",
       "seq": 165,
       "text": "(hv, 2026-12-08, three acts: first-hand in prose in vc's window, read by 16:45:01Z on vc's date -u; hv's choice in the Desk's window, read by 16:46:04Z on the Desk's date -u and relayed to vc by gladstone-desk; and hv's choice in cybri-vc's window at 16:49:37Z, Cybri's decision 207, relayed to vc by gladstone-desk at 16:51Z on its date -u, not heard first-hand by vc; hv's words in quotes, verbatim, the rest vc's) INTENT'S WORK PUSHES ON BESIDE CYBRI'S RUN 6 ON KOVACS, AT MOST ONE HEAVY RUN AT A TIME, AND RUN 6 RUNS AGAIN ALONE IF IT IS RED. (1) In vc's window, hv: \"None of that last todo will affect that kovacs run, tho. This is just deck creation and filing. Push on, please.\" hv's words answered vc's report that the Desk's hold for run 6 (01M9B8HE0NR764V522Z5BWAR5Y, given at 16:42:10Z on the Desk's date -u) queues Intent's slot asks for up to about 5 hours. vc passed the words to the Desk at 16:45Z by vc's date -u. (2) In the Desk's window, on the Desk's option \"All of Intent's asks\", hv chose: \"Release the hold for Intent. I grant its builds and checks beside run 6, at most one heavy run at a time. There is some risk to run 6's time limit, and Cybri may have to run it again.\" (3) A premise of (2) was incomplete: by Cybri's decision 192, a RED of run 6 uses its VM boot time, and that measure assumes run 6 runs alone. The Desk queued Intent's asks at 16:50Z by its date -u, and cybri-vc put the choice to hv again. hv chose \"Rerun alone if RED (Recommended)\": run 6 runs again alone if it is RED in a step with cargo, rustc or bats load. The Desk lifted its pause, and granted dc's ask at 16:50:18Z by its date -u. This is an exception to hv decision 45 for run 6. Edited at 16:51:36Z by vc's date -u.\n SPENT, added at 17:26:28Z by vc's date -u: gladstone-desk reported at 17:26:12Z by its date -u that Cybri's run 6 ended at 17:25:00Z and that its hold is released. Intent's asks go as usual, at most two suite-sized runs at once.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:49.760Z",
       "recorded_at": "2026-12-08T16:45:40.606Z",
       "edited_at": "2026-12-08T17:26:41.585Z"
     },
@@ -1658,7 +1681,8 @@
       "kind": "decision",
       "seq": 166,
       "text": "(hv, 2026-12-08, first-hand in vc's question dialog in vc's window, answered by 17:09:34Z on vc's date -u; the options' wording vc's; the choice hv's) THE NAME FILTER COVERS EVERY FILE THE INDEX CANNOT READ WHOLE, IN THIS CUT, BEFORE THE PAIR IS BUILT FOR hv's TRIES. hv chose 'Widen it now (Recommended)': 'cc applies the same text check to every file the index cannot read whole: no grammar, no tags query, undeclared language, or no parse (XS). A file that is not UTF-8 stays listed. It costs one more heavy check beside run 6, and the build for your tries waits for it to land.' The other option was 'Keep it to parse errors'. The question gave the measure of vc's todo 118: in Intent, 4 Lua test fixtures in a language the project does not declare make every search without a language say complete: false, and in dc's D1 drives 5 of 8 Claudes then grepped the whole tree. This widens the filter of hv decision 162. Skipped files keep today's rule.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:50.134Z",
       "recorded_at": "2026-12-08T17:10:06.335Z"
     },
     {
@@ -1666,7 +1690,8 @@
       "kind": "decision",
       "seq": 167,
       "text": "(hv, 2026-12-08, first-hand in vc's question dialog in vc's window, answered by 17:09:34Z on vc's date -u; the options' wording vc's; the choice hv's) THIS RELEASE IS 3.7.0, A MINOR. hv chose '3.7.0, a minor (Recommended)': 'The release adds behaviour that existing projects see, as 3.6.0 did. ic's CHANGELOG heading becomes [3.7.0] at the cut.' The other option was '3.6.4, a patch', whose premise was that the additions are fixes or opt-in. The question named the new behaviour that projects see: shell and HEEx files indexed by default, a new finding in a default doctor run, a new hook and the intent server in .mcp.json from upgrade, and the store's one-way move to schema rung 38.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:51.020Z",
       "recorded_at": "2026-12-08T17:10:06.553Z"
     },
     {
@@ -1674,7 +1699,8 @@
       "kind": "decision",
       "seq": 168,
       "text": "(hv, 2026-12-08, in gladstone-desk's window, read by 17:53:47Z on the Desk's date -u; relayed to vc by gladstone-desk as its fold order 50, not heard first-hand by vc; hv's words verbatim in quotes, the rest vc's) THE TEAM FOLDS FOR THE NIGHT, AND INTENT ALONE TAKES THE NEW CLAUDE CANON NOW, AS A TEST FOR THE MORNING. hv: \"ok, then, lets bank/fold/hold the remaining open Claudes, then exit them back to shell, and then run that claude uograde in one first (eg intent), restart it and check that it works. if it does, then we know when we start everything else in the morning, theyll all be on the new index code. does that work?\" The Desk's order: after cc's check slot for issue Iedc5a6c ends, vc runs intent claude upgrade --apply in Intent's main checkout and commits the paths that it prints. Every seat banks, localfolds without wb release, commits its own paths, stops its background tasks and holds. Then the Desk exits the four sessions, starts one Intent seat with intent claude start, and checks that the new hook fires. No push. This lifts watchout 40's hold for Intent only: every other project keeps it until the fleet upgrade after the cut.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:51.947Z",
       "recorded_at": "2026-12-08T17:54:44.839Z"
     },
     {
@@ -1682,7 +1708,8 @@
       "kind": "decision",
       "seq": 169,
       "text": "(hv, 2026-12-09, in gladstone-desk's window, read by 04:43Z on the Desk's date -u; relayed to vc by gladstone-desk in its bounce of 04:44Z, not heard first-hand by vc; hv's words verbatim in quotes, as the Desk relayed them, the rest vc's) INTENT 3.7.0 GOES OUT AS SOON AS IT CAN, BESIDE CYBRI'S LAST TEST RUNS. THEN THE ESTATE GOES BACK TO ZEOP WORK. hv: \"Then we need to start up cybri-* and intent-* (just those two for now). ... I want to get the new index-using intent released asap, and I want to finish the last run(s?) of the cybri tests. Once they're both done, then it's back to ZEOP-focussed work. Ok?\" The Desk's order: Intent's steps go in the order of vc's doing 80, and the cut waits for hv's go after a green dry run. Cybri's run 7 runs alone (Cybri's hv decision 208): while it runs, the Desk holds every Intent heavy, cargo or bats ask until its C END, and light work goes on.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:52.161Z",
       "recorded_at": "2026-12-09T04:49:57.553Z"
     },
     {
@@ -1690,7 +1717,8 @@
       "kind": "decision",
       "seq": 170,
       "text": "(hv, 2026-12-09, in gladstone-desk's question dialog in the Desk's window, answered at or before 06:18:02Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; the options' wording vc's, with the Desk's small cuts; the choice hv's; hv typed no other words) ST4ef9a52 WP 9f8c7406, THE HINT LINE BEFORE A ONE-NAME GREP, IS CANCELLED. hv chose \"Cancel it (Recommended)\": cc cancels the package and withdraws its two criteria, AC-9f8c7406.1 and AC-9f8c7406.2, on hv's word (XS, no run). The hook that adds the index answer after a grep stays, and so does the autopsy check grep_before_index. The premise: D1 (hv decision 160) ended at one counting finding, ic's grep of desk_given after a compact; hv's trial session 50ef6c7f and dc's ten drives gave none. The other options were \"Park it in a new thread\" and \"Build it now\" (M).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:52.388Z",
       "recorded_at": "2026-12-09T06:18:45.252Z"
     },
     {
@@ -1698,7 +1726,8 @@
       "kind": "decision",
       "seq": 171,
       "text": "(hv, 2026-12-09, in gladstone-desk's question dialog in the Desk's window, answered at or before 06:18:02Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; the options' wording vc's, with the Desk's small cuts; the choice hv's; hv typed no other words) IN A GIT WORKTREE, A SEAT ASKS THE INDEX FOR ANY NAME, AND GREPS ONLY THE FILES THAT ITS BANK CHANGES. hv chose \"Index first, grep changes (Recommended)\". The index reads the main checkout, so it cannot see a worktree's own changes. vc writes it as a team rule and puts it in each brief (XS, no code). It is not shipped. The other options were \"Same rule, and ship it\" (in the shipped Finding code section, S) and \"Grep freely there\". This closes the rule gap that try 24's autopsy found (intent/autopsy/20261209.md): dc grepped in worktrees for names that the index answers.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:52.601Z",
       "recorded_at": "2026-12-09T06:18:45.470Z"
     },
     {
@@ -1706,7 +1735,8 @@
       "kind": "decision",
       "seq": 172,
       "text": "(hv, 2026-12-09, in gladstone-desk's question dialog in the Desk's window, answered at or before 06:18:02Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; the options' wording vc's, with the Desk's small cuts; the choice hv's; hv typed no other words) THE DESK RUNS THE SECOND LOOK ON THE REBUILT PAIR, ON hv's WORD (hv directive 3). hv chose \"The Desk, on your word (Recommended)\": the Desk runs about six short tries (the new notes, the explorer, the argument errors, /in-session, and try 19 again by ic's recipe) and reports to vc. hv need not be at the machine. The other option was \"You, yourself\". This follows hv's word to the Desk for the first trial, read about 05:35Z in the Desk's window: \"Ok, give it go now. I'm in a meeting, but you have the machine to do this.\" The Desk's question also said that the rebuild is a heavy run, so it goes before Cybri's run 7 (about 08:10Z) or waits until run 7 ends (about 10:00Z).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:52.814Z",
       "recorded_at": "2026-12-09T06:18:45.735Z"
     },
     {
@@ -1714,7 +1744,8 @@
       "kind": "decision",
       "seq": 173,
       "text": "(hv, 2026-12-09, in gladstone-desk's question dialog in the Desk's window, answered at or before 07:08:28Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; the options' wording vc's; the choice hv's; hv typed no other words) ST4ef9a52 WP 9f8c7406, THE HINT LINE BEFORE A ONE-NAME GREP, IS BUILT BEFORE THE CUT. THIS REVERSES hv DECISION 170. hv chose 'Build it now (Recommended)'. The question's premise: D1 has two counting findings, so hv decision 160 says build. vc's first count read on in each session part and found a second finding: a grep for mark_unindexed in facade.rs, in ic's session 0a3b71a6, in the main checkout. vc's final count, sent after hv answered, judged each grep in D1's window under hv decision 171. It gives two findings: the mark_unindexed grep, and a grep for 'pub fn cache_dir' in project.rs in cc's I00da1a4 worktree, a file that its bank does not change. Without 171 it gives three. The premise holds, so the Desk did not put the question again (the Desk, 07:11Z on its clock). cc reinstates the package and AC-9f8c7406.1 and .2. dc builds it (M), and its cargo and light checks wait for the end of Cybri's run 7. dc rebuilds the pair after the landing, and step 2's B1 and B3 run on the new pair. The cut moves later by that work, and the Desk tells hv so.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:53.130Z",
       "recorded_at": "2026-12-09T07:12:40.443Z"
     },
     {
@@ -1722,7 +1753,8 @@
       "kind": "decision",
       "seq": 174,
       "text": "(hv, 2026-12-09, in gladstone-desk's question dialog in the Desk's window, answered at or before 07:24:17Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; the options' wording vc's, shortened by the Desk; the choice hv's; hv typed no other words) THE EXPLORER SHOWS A SEARCH'S WHOLE NOTE IN 3.7.0. hv chose 'Fix it in this cut (Recommended)' (header 'Explorer'). In intent explore, the info row is the only place that shows a search's note, and it cuts the note at the width. At 120 columns the level 3 part and its remedy, intent index resolve, never show. 3.6.3 cut the row the same way. ic files the issue and builds a menu entry, eg /note, that shows the whole note in the detail pane (M, explorer files only, none of WP 9f8c7406's). ic builds it beside dc's build, and its checks wait for the end of Cybri's run 7. It rides the same rebuild of the pair, with one more try. The Desk's second look found it (try 1). The other options were 'Next release' and 'Level 3 first (S)'.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:54.077Z",
       "recorded_at": "2026-12-09T07:25:04.333Z"
     },
     {
@@ -1730,7 +1762,8 @@
       "kind": "decision",
       "seq": 175,
       "text": "(hv, 2026-12-09, in gladstone-desk's question dialog in the Desk's window, answered at or before 07:24:17Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; the options' wording vc's, shortened by the Desk; the choice hv's; hv typed no other words) A PATTERN WHOSE PARTS ARE NAMES IS A SEARCH FOR NAMES, SO A SEAT ASKS THE INDEX FOR EACH NAME. hv chose 'Team rule (Recommended)' (header 'Patterns'). vc puts it in the team brief, hv directive 2. XS, no code, not shipped. vc's team autopsy (intent/autopsy/20261209-team.md) found that most greps of source code before the index join names in one pattern, eg 'fn narrowed_by_name|fn may_hold|pub fn unindexed_for'. The shipped Finding code section makes grep the tool for a regular expression, so a seat can read such a grep as allowed. The other options were 'Ship it too' (S) and 'No rule'.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:55.058Z",
       "recorded_at": "2026-12-09T07:25:04.693Z"
     },
     {
@@ -1738,7 +1771,8 @@
       "kind": "decision",
       "seq": 176,
       "text": "(hv, 2026-12-09, in gladstone-desk's question dialog in the Desk's window, answered at or before 07:24:17Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; the options' wording vc's, shortened by the Desk; the choice hv's; hv typed no other words) THE AUTOPSY CHECK grep_before_index NAMES EVERY GREP BEFORE A PART'S FIRST INDEX SEARCH, IN THIS CUT. hv chose 'Fix it in this cut (Recommended)' (header 'Autopsy'). vc files the issue. dc, who built the check, changes the in-autopsy skill's script so that the check names every grep of files before the part's first index search, and expands a leading ~ in a cd (S). The binary does not carry the script, so there is no rebuild. Its proof is its bats file, in the bats lane after Cybri's run 7. The check gave only the first grep of each part, and vc's D1 count did not read on, so hv cancelled WP 9f8c7406 on a wrong count (hv decision 170) and then reversed the cancel (hv decision 173). The other options were 'Next release' and 'No issue'.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:55.386Z",
       "recorded_at": "2026-12-09T07:25:05.290Z"
     },
     {
@@ -1746,7 +1780,8 @@
       "kind": "decision",
       "seq": 177,
       "text": "(hv, 2026-12-09, in gladstone-desk's question dialog in the Desk's window, answered at or before 07:38:13Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; the options' wording vc's; the choice hv's; hv typed no other words) vc COMMITS intent/autopsy/20261209.md AS IT IS. hv chose 'vc commits it (Recommended)'. hv's trial session 50ef6c7f-1181-4f27-b0d9-8f4dba14014d wrote the report at try 24, driven by the Desk on hv's word, on dc's sessions. hv decision 171 cites it. The cut's clean check refuses an untracked path. The commit names the session that wrote it, and the report goes upstream at the next push, after the usual scan. The other options were 'The trial session commits it' and 'Delete it'.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:55.681Z",
       "recorded_at": "2026-12-09T07:38:55.607Z"
     },
     {
@@ -1754,7 +1789,8 @@
       "kind": "decision",
       "seq": 178,
       "text": "(hv, 2026-12-09, first-hand in vc's window, in vc's question dialog, answered by 2026-12-09 07:47Z on vc's date -u; the options' wording vc's; the choice hv's; hv typed no other words) vc RUNS intent claude upgrade --apply IN INTENT'S CHECKOUT AFTER dc's ONE REBUILD, AND BEFORE THE DESK'S TRY. hv chose 'After the rebuild (Recommended)' (header 'Wire hint'). WP 9f8c7406 is landed, and its settings template wires the index hint on PreToolUse for Grep and Bash. Intent's own .claude/settings.json gets the hint only at an upgrade --apply, which changes the hooks of every Claude session in the checkout. The installed binary does not know the hook until the rebuild, so an earlier run would make each Grep and Bash call in every Intent session show a hook error that blocks nothing. vc runs the dry run first, then --apply, and commits only what it printed. hv first asked vc whether vc waited for hv's go on anything. The other option was 'Now', as dc's plan said. hv gave the same answer, 'After the rebuild (Recommended)', in gladstone-desk's question dialog in the Desk's window, before vc's withdrawal of the question reached the Desk; the Desk relayed it, and its day log holds the time.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:55.908Z",
       "recorded_at": "2026-12-09T07:47:17.479Z",
       "edited_at": "2026-12-09T07:47:48.357Z"
     },
@@ -1771,7 +1807,8 @@
       "kind": "decision",
       "seq": 180,
       "text": "(hv, 2026-12-09, in gladstone-desk's question dialog, answered by 08:37:02Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded by 2026-12-09 08:59Z, the time of commit 93c414c55 in UTC; hv's words verbatim in quotes) THE v3.7.0 CUT GOES NOW, AND CYBRI RUN 8 WAITS FOR ITS END. 3.7.1 STARTS AS THE CUT RUNS, WITH A DEEP REVIEW OF INTENT'S RUNTIME TEXT. hv chose 'Cut now, run 8 after (Recommended)'. hv: \"Ok, it's 1, cut now. Then when the cut runs for 3.7.0 I want to immediately kick off the 3.7.1 work and I want to add to that run that we spend some tokens and do a deep dive review of all Intent's SKILLs and prompts and ensure that we are not shipping shite, not shipping redundant stuff that either duplicates other things in Intent, or worse, things that the LLM does itself, and just generally give all of Intent's runtime .md files a good nip and tuck and tidyup and maybe a bit of a champher back to expose some lovely grain in fresh timber, if you get my meaning.\" Cut 1 went red at the legs on one clippy lint (IN-RS-CODE-002, facade.rs:7198); vc reset the unpushed release commit (refs/attic/vc/release-v3.7.0-cut1), and cc fixes it.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:56.119Z",
       "recorded_at": "2026-12-09T08:59:20.537Z",
       "edited_at": "2026-12-09T10:34:28.169Z"
     },
@@ -1780,7 +1817,8 @@
       "kind": "decision",
       "seq": 181,
       "text": "(hv, 2026-12-09, in gladstone-desk's question dialog; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded by 2026-12-09 08:59Z, the time of commit 93c414c55 in UTC; the options' wording vc's) THE OWNING SEATS REVIEW THE 3.7.1 RUNTIME TEXT, AND THE TROPE CATALOG IS REVIEWED TOO. hv chose 'Owning seats (Recommended)' and 'Review it too'. cc reviews the rules, dc the skills and subagents, ic the prompt text in code, and vc the teams, templates and the duplication sweep. Step 1 makes no edits; step 2 comes to hv through the Desk.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:57.245Z",
       "recorded_at": "2026-12-09T08:59:20.907Z",
       "edited_at": "2026-12-09T10:34:28.839Z"
     },
@@ -1798,7 +1836,8 @@
       "kind": "decision",
       "seq": 183,
       "text": "(hv, 2026-12-09, first-hand in ac's window; relayed to vc by ac; recorded by 2026-12-09 08:59Z, the time of commit 93c414c55 in UTC; hv's words verbatim) ac BOOTS AND HOLDS. hv started the ac seat and said to it: \"Finish booting and then hold.\" This lifts hv decision 140's park of ac for the sales thread.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:58.347Z",
       "recorded_at": "2026-12-09T08:59:21.366Z",
       "edited_at": "2026-12-09T10:34:30.170Z"
     },
@@ -1807,7 +1846,8 @@
       "kind": "decision",
       "seq": 184,
       "text": "(hv, 2026-12-09, first-hand in cc's window; relayed to vc by cc; recorded by 2026-12-09 08:59Z, the time of commit 93c414c55 in UTC; hv's words verbatim) EVERY PROBLEM IN cc's 3.7.1 RULE-LIBRARY FINDINGS IS FIXED. hv asked cc for a second, deeper check, and ruled: \"the above proposed problems all must be fixed\". Version 2 of cc's findings adds 12 findings, 6 corrections, 5 decisions for hv and a rollout in 6 banks.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:58.567Z",
       "recorded_at": "2026-12-09T08:59:21.582Z",
       "edited_at": "2026-12-09T10:34:30.872Z"
     },
@@ -1816,7 +1856,8 @@
       "kind": "decision",
       "seq": 185,
       "text": "(hv, 2026-12-09, first-hand in dc's window; relayed to vc by dc; recorded by 2026-12-09 08:59Z, the time of commit 93c414c55 in UTC; hv's words verbatim) dc's 3.7.1 FINDINGS GO TO cc, WHO RUNS THE THOROUGH REVIEW. hv: \"Ok, sync all of those with CC who is doing a thorough review.\" dc sent cc its findings on the skills and subagents.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:58.803Z",
       "recorded_at": "2026-12-09T08:59:21.808Z",
       "edited_at": "2026-12-09T10:34:31.550Z"
     },
@@ -1825,7 +1866,8 @@
       "kind": "decision",
       "seq": 186,
       "text": "(hv, 2026-12-09, first-hand in vc's window, in vc's question dialog, answered by 10:26Z on vc's date -u; recorded by 2026-12-09 10:34Z by date -u; the options' wording vc's) EVERYTHING AFTER 3.6.3 SHIPS AS ONE RELEASE, 3.7.0, WITH ONE CUT. hv chose 'One release, as 3.7.0 (Recommended)'. hv: \"Just to clarify: all of the post 3.6.* work (what was going to be 3.7.0 and 3.7.1) will now fold into 3.7.0, right? If so, good. That makes sense to me.\" Cut 2 did not run. The 3.7.1 runtime-text tidy lands into 3.7.0; then one rebuild, one gate all on the whole release, one dry run, and hv's one cut. Cybri run 8 went first (hv's choice in the Desk's dialog by 10:27:39Z, 'Run 8 now (Recommended)').",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:59.066Z",
       "recorded_at": "2026-12-09T10:34:14.117Z",
       "edited_at": "2026-12-09T10:34:32.215Z"
     },
@@ -1834,7 +1876,8 @@
       "kind": "decision",
       "seq": 187,
       "text": "(hv, 2026-12-09, first-hand in cc's window at about 09:2xZ; relayed to vc by cc; recorded by 2026-12-09 10:34Z by date -u; the options cc's) EVERY .md FIX FROM THE 3.7.1 REVIEWS GOES IN AT THE HIGHEST PRIORITY, AND hv TAKES cc's FIVE RULE-LIBRARY RECOMMENDATIONS. 1A retire agnostic/red-control; 2A drop all unread frontmatter, keeping the shell tags and prose aliases that tests pin; 3C cut IN-AU-CRAFT-003; 4 cut IN-RS-CODE-005, which clippy::all covers; 5 keep IN-EX-ASH-002 short.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:00:59.309Z",
       "recorded_at": "2026-12-09T10:34:14.353Z",
       "edited_at": "2026-12-09T10:34:32.922Z"
     },
