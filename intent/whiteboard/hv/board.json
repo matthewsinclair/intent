@@ -1862,6 +1862,14 @@
       "text": "(hv, 2026-12-09, first-hand in ac's window, by 10:41Z on ac's date -u; relayed to vc by ac; recorded 2026-12-09 10:44Z by date -u; hv's words verbatim in quotes, the rest ac's) THE SALES DECK: PLUGINS, ONE CALL TO ACTION, A MULTI-AGENT SECTION, AND A BRANDBOOK FIRST. hv: \"Ok, go with your recs\": the deck says Intent ships as plugins, with your own packs on the roadmap, and has one call to action, book an intro call; the PDFs go to colateral/_out/. hv adds a multi-agent section: estate status and estate todo with screenshots, the roles and team profiles, and the whiteboard and inboxes. Before the deck, ac makes a simple Intent brandbook in Dropbox Projects/Intent/design/system, like the Apprvr and Orac brandbooks. Nothing goes in the repo.",
       "state": "live",
       "recorded_at": "2026-12-09T10:44:29.553Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 191,
+      "text": "(hv, 2026-12-09, first-hand in ac's window, read by ac by 11:19Z and 11:31Z on ac's date -u; relayed to vc by ac; recorded 2026-12-09 11:34Z by date -u; hv's words verbatim in quotes, the rest ac's) THE INTENT DESIGN SYSTEM IS APPROVED, AND IT IS THE ONE SYSTEM. hv: \"Ok, that design system (canvas) looks great. Let's go with that.\" The system states the use of STE (canvas board 09 and a README section). A local HTML copy is kept in Dropbox Projects/Intent/design/system. hv approves its collateral rules: slides at twice the site's size, and the mark's clear space. The mark's story is \"slow and steady wins the race\": rails slow each step, and the reflection makes the work faster. hv on the Apprvr and Orac canvases: ignore them, \"This is all we need.\" Nothing goes in the repo.",
+      "state": "live",
+      "recorded_at": "2026-12-09T11:34:30.188Z"
     }
   ],
   "sent": [],

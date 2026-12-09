@@ -1,0 +1,15 @@
+{
+  "id": "01M9D9ASHCWYZ3C8FRBT4SAT73",
+  "ts": "2026-12-09T11:34:30.188Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, first-hand in ac's window, read by ac by 11:19Z and 11:31Z on ac's date -u; relayed to vc by ac; recorded 2026-12-09 11:34Z by date -u; hv's words verbatim in quotes, the rest ac's) THE INTENT DESIGN SYSTEM IS APPROVED, AND IT IS THE ONE SYSTEM. hv: \"Ok, that design system (canvas) looks great. Let's go with that.\" The system states the use of STE (canvas board 09 and a README section). A local HTML copy is kept in Dropbox Projects/Intent/design/system. hv approves its collateral rules: slides at twice the site's size, and the mark's clear space. The mark's story is \"slow and steady wins the race\": rails slow each step, and the reflection makes the work faster. hv on the Apprvr and Orac canvases: ignore them, \"This is all we need.\" Nothing goes in the repo."
+  }
+}
