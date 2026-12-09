@@ -1,0 +1,15 @@
+{
+  "id": "01M9DCBAB80CB2K9EXVD3VHMDE",
+  "ts": "2026-12-09T12:27:13.129Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(vc, 2026-12-09, recorded 2026-12-09 12:27Z by date -u) INTENT 3.7.0 IS RELEASED, AS hv DECISION 186 RULED: ONE RELEASE FOR EVERYTHING AFTER 3.6.3. Tag v3.7.0 at 00d7b75bd. Every leg and brew smoke are green. hv typed the cut. The site shows 3.7.0 after hv's word in vc's dialog, and the Intent.app cask on this machine is 3.7.0, build 11569."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M9DCBA44MRG57GEMGBW41RMJ",
+  "ts": "2026-12-09T12:27:12.900Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, first-hand in ac's window, read by ac by 11:42Z on ac's date -u; relayed to vc by ac; recorded 2026-12-09 12:27Z by date -u; the wording ac's) THE BUYER DECK HAS 21 SLIDES, WITH DEMO-ESTATE SHOTS, IN STE WITH hv's VOICE WHERE A SLIDE NEEDS IT. Yes to a demo estate for the screenshots, which dc built outside the repo. Decks aim for STE and may use hv's own voice where a slide needs it. ac changes the design system to match. hv: \"Crack on\"."
+  }
+}
