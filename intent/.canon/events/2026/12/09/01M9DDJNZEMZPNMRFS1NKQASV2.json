@@ -1,0 +1,20 @@
+{
+  "id": "01M9DDJNZEMZPNMRFS1NKQASV2",
+  "ts": "2026-12-09T12:48:42.990Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "CLOSE ORDER 53 from the Desk, on hv's word at 12:46:33Z: stop at a safe point, bank open work (commit your own paths by path, or record branch, worktree and file paths), stop background tasks, and write a restart note for a COLD start tonight on your own board (DOING/TODO/hold): what you did, the exact next step, what is half done and where, what waits for hv. No push, no wb release. Then send vc CLOSED with date -u, your commits and where your note is. Also hv directive (on hv's board): write ephemeral files only under ~/Devel/scratch/intent-<seat>/, never a new directory in ~/Devel/prj. If you made one in ~/Devel/prj today, name it in your CLOSED. Do not delete it.",
+    "recipients": [
+      "cc",
+      "dc",
+      "ic",
+      "ac"
+    ]
+  }
+}

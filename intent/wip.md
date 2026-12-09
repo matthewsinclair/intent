@@ -1,15 +1,18 @@
 ---
-verblock: "09 Dec 2026:v5.04: vc - DOING and TODO only"
-intent_version: 3.6.3
+verblock: "09 Dec 2026:v5.05: vc - DOING and TODO only"
+intent_version: 3.7.0
 ---
 
 # Work In Progress
 
 ## DOING
 
-- ST4ef9a52 release 3.7.0 (hv decisions 167, and 169 to 178): at the bounce, vc lands ic's /note and CHANGELOG v7 on their proof; then one rebuild, the hint's wiring in Intent and two tries (vc's doing 80).
+- ST79fa610, the sales work: ic builds the Tell me more form as a new Laksa plugin `contact`, then the site's button and page (hv decision 192). No code is written yet. The form sends to tellmemore@builtwithintent.dev (hv decision 195). ac drafts the form's privacy paragraph, and hv approves it. vc lands ic's banks and puts each push and the Fly deploy to hv.
 
 ## TODO
 
-- Before the cut: two tries on the rebuilt pair (AC-00.4), cc's AT re-citations, releasing.md step 2 (dc), the dry run.
-- Parked for hv: STb92d4cd (Intent's repo moves to the builtwith-intent org, with a prod remote, hv decisions 151 and 164), ST9f245bf and the older Not Started threads (`intent st list --status tbc`).
+- hv sets the Fly secret `LAKSA_ALTCHA_HMAC_KEY` before the form's deploy.
+- ST4ef9a52: close its remaining ACs on the 3.7.0 cut's evidence (vc todo 120).
+- Waiting for hv: dc's Plan A (preflight lints, dc todo 112), ic todo 93 (the refusing index hook), the trope density unit, the trope catalog's upstream.
+- dc todo 113: the estate page always shows `uname -n` as the host name.
+- Parked for hv: STb92d4cd (the repo moves to the builtwith-intent org, hv decisions 151 and 164), ST9f245bf and the older Not Started threads (`intent st list --status tbc`).

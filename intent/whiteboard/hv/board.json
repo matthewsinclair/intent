@@ -1902,6 +1902,14 @@
       "text": "(hv, 2026-12-09, first-hand in prose in vc's window; recorded 2026-12-09 12:43Z by date -u; hv's words verbatim in quotes) EVERY INTENT CONTACT EMAIL IS tellmemore@builtwithintent.dev. hv: \"Please use \\\"tellmemore@builtwithintent.dev\\\" for all Intent contact emails.\" This releases ac hold 4: slide 01 and slide 21 of the buyer deck give this address. The Tell me more form sends to this address. The Laksa mail route (From <site>@laksa.io through MailerSend, catch-all at builtwithintent.dev) does not change. vc changed the course page and the privacy notice on the site in 9b69e43, a local commit, and the push waits for hv's word.",
       "state": "live",
       "recorded_at": "2026-12-09T12:43:49.427Z"
+    },
+    {
+      "node": "hv",
+      "kind": "directive",
+      "seq": 5,
+      "text": "(hv, 2026-12-09, in gladstone-desk's window at 12:46:33Z on the Desk's date -u; relayed to vc by the Desk in close order 53; recorded 2026-12-09 12:48Z by date -u; hv's words verbatim) WRITE NO EPHEMERAL DIRECTORY IN ~/Devel/prj. A seat writes ephemeral files under ~/Devel/scratch/<project>-<seat>/, eg ~/Devel/scratch/intent-ic/. hv: \"I need you to tell EVERY VC that they SHOULD NOT WRITE RANDOSHITE DIRECTORIES IN ~/Devel/prj. Use ~/Devel/scratch/{{prj}}-{{claudename}}/ to write out ephemeral gumpf. I noticed that Laksa had two or three RANDOSHITE dirs in prj/ earlier today, which I moved to scratch/\"",
+      "state": "live",
+      "recorded_at": "2026-12-09T12:48:33.005Z"
     }
   ],
   "sent": [],

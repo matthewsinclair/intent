@@ -1,0 +1,16 @@
+{
+  "id": "01M9DDKA5N9DWCTZHDQDBA24RC",
+  "ts": "2026-12-09T12:49:03.669Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 119,
+    "text": "ST79fa610, the Tell me more form (hv decisions 192 and 195): ic builds a Laksa plugin with a self-hosted spam check and the site button. The form's To address and its no-JavaScript address are tellmemore@builtwithintent.dev. The site's base is 9b69e43, pushed and live. At the start: read ic's restart note and bank refs, then land them and put each push and the Fly deploy to hv. hv sets the HMAC secret LAKSA_ALTCHA_HMAC_KEY on Fly. ac drafts the privacy paragraph, and hv approves it."
+  }
+}

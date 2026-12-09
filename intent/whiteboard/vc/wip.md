@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 76cb5d60-9a56-4fb3-9eb2-b332805d2b5b
-heartbeat_at: 2026-12-09 12:37Z
+heartbeat_at: 2026-12-09 12:49Z
 status: active
-focus: "2026-12-09 by date -u 12:33Z: FOLDED on fold order 52. 3.7.0 is released, the site shows it with the new tagline. At the bounce: ic's form banks, then hv's word on each push."
+focus: "2026-12-09 12:49Z by date -u: CLOSED on close order 53. Cold start: read intent/wip.md and this board. Next: at the bounce, ic builds the Tell me more form (todo 119), then vc lands its banks and puts each push to hv."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- ST79fa610, the Tell me more form (hv decision 192): ic builds a Laksa plugin with a self-hosted spam check and the site button. At the bounce, read ic's FOLDED bank refs, then land them and put each push and the Fly deploy to hv. hv sets the HMAC secret on Fly. ac drafts the privacy paragraph, and hv approves it.
+- ST79fa610, the Tell me more form (hv decisions 192 and 195): ic builds a Laksa plugin with a self-hosted spam check and the site button. The form's To address and its no-JavaScript address are tellmemore@builtwithintent.dev. The site's base is 9b69e43, pushed and live. At the start: read ic's restart note and bank refs, then land them and put each push and the Fly deploy to hv. hv sets the HMAC secret LAKSA_ALTCHA_HMAC_KEY on Fly. ac drafts the privacy paragraph, and hv approves it. (edited)
 - ST4ef9a52 is released as 3.7.0 (hv decision 194). After the bounce: close the thread's remaining ACs on the cut's evidence, and run intent claude upgrade in the fleet's Intent projects if the Desk asks. Waiting for hv: Plan A (dc todo 112, preflight lints), the trope density unit, the catalog's upstream, ic's owner decisions, and ic todo 93 (the refusing index hook, hv decision 179).
 
 ## Holds

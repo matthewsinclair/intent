@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "76cb5d60-9a56-4fb3-9eb2-b332805d2b5b",
-    "heartbeat_at": "2026-12-09T12:37:55.891Z",
+    "heartbeat_at": "2026-12-09T12:49:03.207Z",
     "status": "active",
-    "focus": "2026-12-09 by date -u 12:33Z: FOLDED on fold order 52. 3.7.0 is released, the site shows it with the new tagline. At the bounce: ic's form banks, then hv's word on each push.",
+    "focus": "2026-12-09 12:49Z by date -u: CLOSED on close order 53. Cold start: read intent/wip.md and this board. Next: at the bounce, ic builds the Tell me more form (todo 119), then vc lands its banks and puts each push to hv.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.873Z",
     "authored_at": "2026-09-13 10:18Z",
@@ -3726,9 +3726,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 119,
-      "text": "ST79fa610, the Tell me more form (hv decision 192): ic builds a Laksa plugin with a self-hosted spam check and the site button. At the bounce, read ic's FOLDED bank refs, then land them and put each push and the Fly deploy to hv. hv sets the HMAC secret on Fly. ac drafts the privacy paragraph, and hv approves it.",
+      "text": "ST79fa610, the Tell me more form (hv decisions 192 and 195): ic builds a Laksa plugin with a self-hosted spam check and the site button. The form's To address and its no-JavaScript address are tellmemore@builtwithintent.dev. The site's base is 9b69e43, pushed and live. At the start: read ic's restart note and bank refs, then land them and put each push and the Fly deploy to hv. hv sets the HMAC secret LAKSA_ALTCHA_HMAC_KEY on Fly. ac drafts the privacy paragraph, and hv approves it.",
       "state": "live",
-      "recorded_at": "2026-12-09T12:33:25.692Z"
+      "recorded_at": "2026-12-09T12:33:25.692Z",
+      "edited_at": "2026-12-09T12:49:03.669Z"
     },
     {
       "node": "vc",
@@ -7721,6 +7722,34 @@
       "body": "Add to my 12:43Z ask: the form's fallback when JavaScript is off shows an address. Make it tellmemore@builtwithintent.dev (ac's find).",
       "fyi": false,
       "recorded_at": "2026-12-09T12:44:53.260Z"
+    },
+    {
+      "id": "01M9DDJNZEMZPNMRFS1NKQASV3",
+      "recipient": "cc",
+      "body": "CLOSE ORDER 53 from the Desk, on hv's word at 12:46:33Z: stop at a safe point, bank open work (commit your own paths by path, or record branch, worktree and file paths), stop background tasks, and write a restart note for a COLD start tonight on your own board (DOING/TODO/hold): what you did, the exact next step, what is half done and where, what waits for hv. No push, no wb release. Then send vc CLOSED with date -u, your commits and where your note is. Also hv directive (on hv's board): write ephemeral files only under ~/Devel/scratch/intent-<seat>/, never a new directory in ~/Devel/prj. If you made one in ~/Devel/prj today, name it in your CLOSED. Do not delete it.",
+      "fyi": true,
+      "recorded_at": "2026-12-09T12:48:42.990Z"
+    },
+    {
+      "id": "01M9DDJNZEMZPNMRFS1NKQASV4",
+      "recipient": "dc",
+      "body": "CLOSE ORDER 53 from the Desk, on hv's word at 12:46:33Z: stop at a safe point, bank open work (commit your own paths by path, or record branch, worktree and file paths), stop background tasks, and write a restart note for a COLD start tonight on your own board (DOING/TODO/hold): what you did, the exact next step, what is half done and where, what waits for hv. No push, no wb release. Then send vc CLOSED with date -u, your commits and where your note is. Also hv directive (on hv's board): write ephemeral files only under ~/Devel/scratch/intent-<seat>/, never a new directory in ~/Devel/prj. If you made one in ~/Devel/prj today, name it in your CLOSED. Do not delete it.",
+      "fyi": true,
+      "recorded_at": "2026-12-09T12:48:42.990Z"
+    },
+    {
+      "id": "01M9DDJNZEMZPNMRFS1NKQASV5",
+      "recipient": "ic",
+      "body": "CLOSE ORDER 53 from the Desk, on hv's word at 12:46:33Z: stop at a safe point, bank open work (commit your own paths by path, or record branch, worktree and file paths), stop background tasks, and write a restart note for a COLD start tonight on your own board (DOING/TODO/hold): what you did, the exact next step, what is half done and where, what waits for hv. No push, no wb release. Then send vc CLOSED with date -u, your commits and where your note is. Also hv directive (on hv's board): write ephemeral files only under ~/Devel/scratch/intent-<seat>/, never a new directory in ~/Devel/prj. If you made one in ~/Devel/prj today, name it in your CLOSED. Do not delete it.",
+      "fyi": true,
+      "recorded_at": "2026-12-09T12:48:42.990Z"
+    },
+    {
+      "id": "01M9DDJNZEMZPNMRFS1NKQASV6",
+      "recipient": "ac",
+      "body": "CLOSE ORDER 53 from the Desk, on hv's word at 12:46:33Z: stop at a safe point, bank open work (commit your own paths by path, or record branch, worktree and file paths), stop background tasks, and write a restart note for a COLD start tonight on your own board (DOING/TODO/hold): what you did, the exact next step, what is half done and where, what waits for hv. No push, no wb release. Then send vc CLOSED with date -u, your commits and where your note is. Also hv directive (on hv's board): write ephemeral files only under ~/Devel/scratch/intent-<seat>/, never a new directory in ~/Devel/prj. If you made one in ~/Devel/prj today, name it in your CLOSED. Do not delete it.",
+      "fyi": true,
+      "recorded_at": "2026-12-09T12:48:42.990Z"
     }
   ],
   "handled": [
