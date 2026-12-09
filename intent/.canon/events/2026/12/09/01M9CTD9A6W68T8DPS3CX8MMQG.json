@@ -1,0 +1,16 @@
+{
+  "id": "01M9CTD9A6W68T8DPS3CX8MMQG",
+  "ts": "2026-12-09T07:13:43.238Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 80,
+    "text": "ST4ef9a52, release 3.7.0 (hv decisions 167, and 169 to 173). LANDED: the five fixes, I784eb2a (1072b783e), Id2eb82c (d295ab843), Ic762f42 (d4b6a7b81), I6166b34 (bce9a6291), I6582758 and I55a1c31 (e34138d99); ic's CHANGELOG bank v4 (ce90643ed). SECOND LOOK on the pair at eeaa5dda14c0 (the Desk, 06:55Z to 07:11Z, its summary.md under /Users/matts/Devel/agt/gladstone-desk/work/20261209/second-look-3.7.0/): tries 0 and 2 to 6 pass, and try 1's CLI step. Try 1's explorer step was not seen in full: the info row is cut at 120 columns before the stale note. vc asked ic three questions, and AC-00.4 waits for the answer. WP 9f8c7406 IS BUILT (hv decision 173, which reverses 170): cc reinstates it, and dc builds it (M), with its cargo and light checks after the C END of Cybri's run 7 (dc expects about 10:00Z). Then vc lands it, dc rebuilds the pair, and one try covers the hint. ON THE NEW PAIR: step 2's B1 and B3, cc's AT re-citations at the final code HEAD (hold 62), and ic's Added entry (hold 45). AFTER RUN 7: step 2's B2, the dry run, and the cut on hv's go, to local and upstream only (hv decision 164). ALSO: vc's AC-00.5 autopsy (scratch: autopsy-ac005.json, readon2.txt, window.txt). Worktree rule: hv decision 171."
+  }
+}

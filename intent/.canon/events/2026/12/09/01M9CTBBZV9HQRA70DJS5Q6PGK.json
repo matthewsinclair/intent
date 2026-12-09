@@ -1,0 +1,15 @@
+{
+  "id": "01M9CTBBZV9HQRA70DJS5Q6PGK",
+  "ts": "2026-12-09T07:12:40.443Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, in gladstone-desk's question dialog in the Desk's window, answered at or before 07:08:28Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; the options' wording vc's; the choice hv's; hv typed no other words) ST4ef9a52 WP 9f8c7406, THE HINT LINE BEFORE A ONE-NAME GREP, IS BUILT BEFORE THE CUT. THIS REVERSES hv DECISION 170. hv chose 'Build it now (Recommended)'. The question's premise: D1 has two counting findings, so hv decision 160 says build. vc's first count read on in each session part and found a second finding: a grep for mark_unindexed in facade.rs, in ic's session 0a3b71a6, in the main checkout. vc's final count, sent after hv answered, judged each grep in D1's window under hv decision 171. It gives two findings: the mark_unindexed grep, and a grep for 'pub fn cache_dir' in project.rs in cc's I00da1a4 worktree, a file that its bank does not change. Without 171 it gives three. The premise holds, so the Desk did not put the question again (the Desk, 07:11Z on its clock). cc reinstates the package and AC-9f8c7406.1 and .2. dc builds it (M), and its cargo and light checks wait for the end of Cybri's run 7. dc rebuilds the pair after the landing, and step 2's B1 and B3 run on the new pair. The cut moves later by that work, and the Desk tells hv so."
+  }
+}
