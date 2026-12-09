@@ -6,7 +6,7 @@ session_id: d7f51e67-d289-464f-ab99-cccb301ae9d3
 heartbeat_at: 2026-12-09 06:32Z
 status: active
 focus: "2026-12-09 06:32Z by date -u: dc holds for vc's word that ic's bank, the last one, has landed (due by 07:30Z). Then dc rebuilds the pair at once in the Desk's heavy slot (hold 73), to END before about 08:00Z. If no compiled change follows, that build is step 2's section A, and the Desk runs the second look on it. B1 and B3 run during Cybri's run 7, after the second look passes. B2 runs first after run 7 ends, before the dry run (vc, 06:29Z)."
-claims: [ISSUE:Id2eb82c6b192c585]
+claims: []
 ---
 
 # DevX Claude (dc)
@@ -23,7 +23,7 @@ _(none)_
 
 ## Holds
 
-- Rebuild the pair at once when vc says that the last bank has landed, in the Desk's heavy slot, by refs/bank/dc/step2/plan.md section A (vc's order (1), given at 06:22Z on 2026-12-09; edited at 2026-12-09 06:27Z by date -u). hv's tries found faults in compiled code (cc's stale-note fix, and ic's explorer sign of work and remedy line), and hv cancelled 9f8c7406 (hv decision 170). The rebuild must END before about 08:00Z, because Cybri's run 7 starts at about 08:10Z and holds Intent's heavy, cargo and bats asks until about 10:00Z (hv decision 172). If no compiled change follows, this build is step 2's section A. The Desk then runs the second look on it. CONDITION: vc's word that the last bank has landed. (edited)
+- Rebuild the pair at once when vc says that cc's bank, the last one, has landed (cc's fix for two defects of intent claude skills sync; vc's change of 06:45Z, recorded at 2026-12-09 06:45Z by date -u). Ask the Desk's heavy slot as soon as vc says: the Desk holds Cybri's run 7 for this rebuild until 07:45Z at the latest. Build by refs/bank/dc/step2/plan.md section A, then send vc the marker and the log. If no compiled change follows, this build is step 2's section A, and the Desk runs the second look on it. CONDITION: vc's word that cc's bank has landed. (edited)
 
 ## Watch-outs
 

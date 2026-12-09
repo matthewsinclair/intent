@@ -1,0 +1,16 @@
+{
+  "id": "01M9CRSXZ7NP9D6Q82RDKCAV0X",
+  "ts": "2026-12-09T06:45:40.455Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 73,
+    "text": "Rebuild the pair at once when vc says that cc's bank, the last one, has landed (cc's fix for two defects of intent claude skills sync; vc's change of 06:45Z, recorded at 2026-12-09 06:45Z by date -u). Ask the Desk's heavy slot as soon as vc says: the Desk holds Cybri's run 7 for this rebuild until 07:45Z at the latest. Build by refs/bank/dc/step2/plan.md section A, then send vc the marker and the log. If no compiled change follows, this build is step 2's section A, and the Desk runs the second look on it. CONDITION: vc's word that cc's bank has landed."
+  }
+}
