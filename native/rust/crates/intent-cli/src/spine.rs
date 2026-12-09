@@ -932,6 +932,9 @@ pub fn parse(argv: &[String]) -> Result<clap::ArgMatches, i32> {
           // is the gate's breakage, and the gate fails open on 2. Every other
           // command keeps INV-02's 1.
           eprintln!("error: {}", first_line(&e.render().to_string()));
+          if let Some(remedy) = usage_remedy(&e) {
+            eprintln!("{remedy}");
+          }
           let command = argv.iter().skip(1).find(|a| !a.starts_with('-'));
           if command.map(String::as_str) == Some("critic") {
             return Err(EXIT_UNAVAILABLE);
@@ -941,6 +944,57 @@ pub fn parse(argv: &[String]) -> Result<clap::ArgMatches, i32> {
       }
     }
   }
+}
+
+/// The remedy line of a usage error that no arm above words: what the command
+/// that refused takes, and the help that explains each part.
+///
+/// **INV-02 KEPT clap's FIRST LINE AND DROPPED THE FORM WITH THE REST.** clap
+/// puts the refusing command's usage on the error (`ContextKind::Usage`) for
+/// each kind that names an argument or a command, and the single line said what
+/// was wrong and never what was right: `intent ac show` with no ids printed the
+/// two names it lacked and nothing to type (issue I6166b34, found in hv's trial
+/// of 3.7.0). What the command takes is the usage's first line after the
+/// command's own words.
+///
+/// **THE LINE NAMES NO VERB TO RUN, ONLY ITS HELP.** clap refuses an unbuilt
+/// verb's arguments before render can say that the verb is unbuilt, and a
+/// remedy that named `intent ext new <NAME>` would send the reader to a verb
+/// that is not implemented (`remedies_are_reachable.rs`). Every command's
+/// `--help` answers, so the help is the reference.
+///
+/// `None` for a kind that carries no usage, eg a value that its parser refuses,
+/// because that refusal is the parser's own line and names the value.
+fn usage_remedy(e: &clap::Error) -> Option<String> {
+  use clap::error::{ContextKind, ContextValue};
+  let Some(ContextValue::StyledStr(usage)) = e.get(ContextKind::Usage) else {
+    return None;
+  };
+  let usage = usage.to_string();
+  let form = usage
+    .lines()
+    .next()?
+    .trim()
+    .trim_start_matches("Usage:")
+    .trim();
+  let words: Vec<&str> = form.split_whitespace().collect();
+  let first_argument = words
+    .iter()
+    .position(|word| word.starts_with(['[', '<', '-']))
+    .unwrap_or(words.len());
+  let (command, takes) = words.split_at(first_argument);
+  if command.is_empty() {
+    return None;
+  }
+  let help = format!("`{} --help`", command.join(" "));
+  Some(if takes.is_empty() {
+    format!("  remedy: the command takes no argument; {help} explains it")
+  } else {
+    format!(
+      "  remedy: the command takes `{}`; {help} explains each part",
+      takes.join(" ")
+    )
+  })
 }
 
 /// A flag refused on a row with a verb slot, named with the command it was

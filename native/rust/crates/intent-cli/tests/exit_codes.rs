@@ -142,6 +142,49 @@ fn usage_errors_speak_v2s_voice_on_stderr() {
   );
 }
 
+/// Issue I6166b34: a usage error says what is wrong on its first line, and on
+/// its second says what the command that refused takes and which help
+/// explains it, in the house form. The exits stay INV-02's: 1, and 2 for
+/// `critic` (issue 0328).
+#[test]
+fn a_usage_error_names_what_the_command_takes_and_its_help() {
+  let said = |args: &[&str]| {
+    let out = run(args);
+    let stderr = String::from_utf8_lossy(&out.stderr).into_owned();
+    let lines: Vec<String> = stderr.lines().map(str::to_string).collect();
+    (out.status.code(), lines)
+  };
+
+  let (code, lines) = said(&["ac", "show"]);
+  assert_eq!(code, Some(1), "{lines:?}");
+  assert_eq!(lines.len(), 2, "{lines:?}");
+  assert!(
+    lines[0].starts_with("error: the following required arguments were not provided"),
+    "{lines:?}"
+  );
+  assert!(
+    lines[1].starts_with("  remedy: the command takes `")
+      && lines[1].ends_with("<STID> <ACID>`; `intent ac show --help` explains each part"),
+    "{lines:?}"
+  );
+
+  let (code, lines) = said(&["critic", "--format", "json"]);
+  assert_eq!(code, Some(2), "{lines:?}");
+  assert!(
+    lines[1].starts_with("  remedy: the command takes `")
+      && lines[1].ends_with("`; `intent critic --help` explains each part"),
+    "{lines:?}"
+  );
+
+  let (code, lines) = said(&["st", "bogusverb"]);
+  assert_eq!(code, Some(1), "{lines:?}");
+  assert!(
+    lines[1].starts_with("  remedy: the command takes `")
+      && lines[1].ends_with("<COMMAND>`; `intent st --help` explains each part"),
+    "{lines:?}"
+  );
+}
+
 /// A successful invocation exits 0 and says so in v2's voice.
 #[test]
 fn success_exits_0() {
