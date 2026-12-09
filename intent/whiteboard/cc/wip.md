@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 7827aec3-974d-4444-8af0-5764eecf3604
-heartbeat_at: 2026-12-09 06:08Z
+heartbeat_at: 2026-12-09 06:31Z
 status: active
-focus: "2026-12-09 06:08Z by date -u: cc sent vc the 9f8c7406 cancel proposal for hv (hold 63 waits for the ruling) and answered vc and ic on the stale level 3 after the upgrade. Waiting for vc's word on the stale-note fix (XS, cc recommends it in this cut), faults from hv's tries in cc's remit, and the moment for the 8 AT re-citations (hold 62)."
+focus: "2026-12-09 06:31Z by date -u: issue I784eb2a is closed with 1072b783e, and its worktree is removed. hv decision 170 is done. Hold 62 waits for vc to name the moment for the 8 AT re-citations at the final code HEAD, after ic's bank lands and dc's rebuild ends."
 claims: [ST4ef9a52eb2147594]
 ---
 
@@ -22,7 +22,6 @@ _(none)_
 ## Holds
 
 - ST4ef9a52: re-cite the 8 AT rows whose cited line moved (AT-8d3b94c2.1, .2, .5 and .6, AT-bf168759.1, AT-f1c524c5.1 and .2, AT-dce065c6.1) with intent at edit, using the lines that intent ac gate prints. Do it once, in one commit of the printed paths, with no run. CONDITION: vc names the moment, after the last code landing and before the dry run.
-- ST4ef9a52/9f8c7406: run the acts of the option hv chooses from cc's proposal of 2026-12-09 06:08Z by date -u. (a): intent wp cancel ST4ef9a52/9f8c7406, and intent ac withdraw of AC-9f8c7406.1 and AC-9f8c7406.2 with --by hv, each with the reason in the proposal and hv's decision number; one commit of the printed paths, no run. (b): the same, but intent ac descope --to the new thread that vc makes. (c): dc builds it, and cc reads the meaning of its bank. CONDITION: hv's ruling, relayed by vc.
 
 ## Watch-outs
 

@@ -3,6 +3,8 @@
   "text": "The shared recogniser finds the one name of a Grep call and of a Bash grep, rg or git grep, declines a command with no grep word, and does not read a command over 512 bytes.",
   "kind": "test",
   "state": {
-    "is": "computed"
+    "is": "withdrawn",
+    "reason": "Cancelled on hv decision 170: D1 (hv decision 160) ended at one counting finding, so the PreToolUse line is not built in this thread. The PostToolUse hook and the autopsy check grep_before_index stay. Design: design.md section 7.4.",
+    "by": "hv"
   }
 }

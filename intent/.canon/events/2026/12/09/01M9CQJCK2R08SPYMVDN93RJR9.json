@@ -1,0 +1,15 @@
+{
+  "id": "01M9CQJCK2R08SPYMVDN93RJR9",
+  "ts": "2026-12-09T06:24:04.706Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "I784eb2a's bank waits for vc's landing (by 07:30Z for the second rebuild, vc's 06:22Z announce): refs/bank/cc/i784eb2a/v1, blob f6db2e5c, patch-id db7da9d675696b2c, base cae2fda3f, 4 paths; sent to vc at 2026-12-09 06:24Z by date -u. The worktree tmp/wt-cc-i784eb2a stays on disk until then. CONDITION: vc lands the bank, or sends a red. Then cc closes the issue and removes the worktree by the fold's checks."
+  }
+}

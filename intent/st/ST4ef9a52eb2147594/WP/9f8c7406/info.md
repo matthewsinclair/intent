@@ -2,7 +2,8 @@
 wp_id: WP-9f8c
 title: A PreToolUse line names the index question before a one-name grep
 scope: M
-status: Not Started
+status: Cancelled
+status_reason: Cancelled on hv decision 170: D1 (hv decision 160) ended at one counting finding, so the PreToolUse line is not built in this thread. The PostToolUse hook and the autopsy check grep_before_index stay. Design: design.md section 7.4.
 ---
 
 # WP-9f8c: A PreToolUse line names the index question before a one-name grep

@@ -1,0 +1,17 @@
+{
+  "id": "01M9CQQ2YG0R1F2C72J6AE144M",
+  "ts": "2026-12-09T06:26:38.672Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, 2026-12-09 06:26Z by date -u, FYI for your hold 42: the meaning of a Fixed entry for issue I784eb2a, whose bank went to vc now (refs/bank/cc/i784eb2a/v1). The words and the place are yours.\n\nMeaning: \"A search note for a stale level 3 now names intent index resolve, and no longer says that the files changed when only the extractor did (issue I784eb2a). For the stale state, the note said that the files it lists changed since they were resolved, and it named no verb. After an upgrade that moves the index's extractor, as this one does, every resolved file is stale and no file changed. The note now says that the files changed or the index's extractor did, and that a person resolves it by running `intent index resolve`, which runs the project's build. The MCP server's instructions and the search tool's description quote the same new phrase.\"\n\nThe shape does not change: no field moves in the JSON, and the explorer's INFO row reads the same function (resolution_words), so it shows the new words. The note is longer: 314 characters in the CLI test's case, against 168 before.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

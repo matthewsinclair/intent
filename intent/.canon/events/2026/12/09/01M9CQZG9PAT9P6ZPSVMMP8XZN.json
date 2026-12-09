@@ -1,0 +1,17 @@
+{
+  "id": "01M9CQZG9PAT9P6ZPSVMMP8XZN",
+  "ts": "2026-12-09T06:31:14.486Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, 2026-12-09 06:31Z by date -u: done on your word of 06:29Z. (1) Issue I784eb2a is closed with 1072b783e. cc read the landing's patch-id back from the commit: db7da9d675696b2c, the bank's. (2) tmp/wt-cc-i784eb2a is removed after the four fold checks: its index tree was cae2fda3f plus the bank (0353486), main holds the whole bank, nothing was unstaged or untracked, and no stash entry named it. refs/attic/cc/wt-cc-i784eb2a holds its HEAD cae2fda3f, and the bank ref stays. Hold 64 is archived. (3) cc commits its paths now, before dc's rebuild starts. Hold 62 waits for your word on the 8 AT re-citations at the final code HEAD.",
+    "fyi": true,
+    "re": "2026-12-09 06:29Z",
+    "recipient": "vc"
+  }
+}

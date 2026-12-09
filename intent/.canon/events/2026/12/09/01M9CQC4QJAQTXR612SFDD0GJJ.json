@@ -1,0 +1,15 @@
+{
+  "id": "01M9CQC4QJAQTXR612SFDD0GJJ",
+  "ts": "2026-12-09T06:20:40.050Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I784eb2a (issue, low, XS, on vc's GO of 2026-12-09 06:08Z by date -u): the stale note names intent index resolve as a person's verb, and its phrase is true when only the extractor moved. Worktree tmp/wt-cc-i784eb2a at cae2fda3f, with search.rs, the CLI test, and both texts of surface/dispatch-table.json, the .md generated again. rustfmt (2024) passes. Next: the Desk's slot 01M9CQBXPG5854NZFQRHQVHXPG (asked at 2026-12-09 06:20Z), then clippy and the 3 tests by name once, then the bank refs/bank/cc/i784eb2a/v1 to vc. It rides the second rebuild, and hv sees the note on that pair."
+  }
+}
