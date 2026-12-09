@@ -1,0 +1,16 @@
+{
+  "id": "01M9D5WWK7NS5M36TNEWM7CJRB",
+  "ts": "2026-12-09T10:34:28.839Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 181,
+    "text": "(hv, 2026-12-09, in gladstone-desk's question dialog; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded by 2026-12-09 08:59Z, the time of commit 93c414c55 in UTC; the options' wording vc's) THE OWNING SEATS REVIEW THE 3.7.1 RUNTIME TEXT, AND THE TROPE CATALOG IS REVIEWED TOO. hv chose 'Owning seats (Recommended)' and 'Review it too'. cc reviews the rules, dc the skills and subagents, ic the prompt text in code, and vc the teams, templates and the duplication sweep. Step 1 makes no edits; step 2 comes to hv through the Desk."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M9D5WXWSQHJY9BHWR7TYJT6F",
+  "ts": "2026-12-09T10:34:30.170Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 183,
+    "text": "(hv, 2026-12-09, first-hand in ac's window; relayed to vc by ac; recorded by 2026-12-09 08:59Z, the time of commit 93c414c55 in UTC; hv's words verbatim) ac BOOTS AND HOLDS. hv started the ac seat and said to it: \"Finish booting and then hold.\" This lifts hv decision 140's park of ac for the sales thread."
+  }
+}

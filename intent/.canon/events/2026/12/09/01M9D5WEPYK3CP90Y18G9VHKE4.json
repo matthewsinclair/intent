@@ -1,0 +1,15 @@
+{
+  "id": "01M9D5WEPYK3CP90Y18G9VHKE4",
+  "ts": "2026-12-09T10:34:14.622Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, first-hand in ac's window and ac's question dialog, by 10:27Z on ac's date -u; relayed to vc by ac, and the Dropbox rule relayed through ic; recorded by 2026-12-09 10:34Z by date -u; hv's words verbatim in quotes, the options ac's) THE SALES DECK GOES AHEAD NOW: ONE DECK FOR THE BUYER, WITH NO PRICE, AND NO DECK ASSET IN THE INTENT REPO. hv to ac: \"Ok, we're back and on a fresh account with 00sed. Let's crack on.\" hv chose 'One deck, for the buyer' (about 11 slides for the person who decides to buy, with two or three that show the toolchain working), 'Quoted per engagement' (no price and no durations), and 'Yes, one slide' on running several coding agents on one repository. Collateral goes to hv's Dropbox folder Projects/Intent/colateral."
+  }
+}

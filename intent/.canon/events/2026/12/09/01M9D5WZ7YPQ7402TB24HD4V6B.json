@@ -1,0 +1,16 @@
+{
+  "id": "01M9D5WZ7YPQ7402TB24HD4V6B",
+  "ts": "2026-12-09T10:34:31.550Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 185,
+    "text": "(hv, 2026-12-09, first-hand in dc's window; relayed to vc by dc; recorded by 2026-12-09 08:59Z, the time of commit 93c414c55 in UTC; hv's words verbatim) dc's 3.7.1 FINDINGS GO TO cc, WHO RUNS THE THOROUGH REVIEW. hv: \"Ok, sync all of those with CC who is doing a thorough review.\" dc sent cc its findings on the skills and subagents."
+  }
+}

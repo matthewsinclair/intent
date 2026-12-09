@@ -1,0 +1,16 @@
+{
+  "id": "01M9D5WX8NN202JA2HV9B0WCA9",
+  "ts": "2026-12-09T10:34:29.525Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 182,
+    "text": "(hv, 2026-12-09, first-hand in vc's window, in vc's question dialog, answered by about 08:50Z on vc's date -u; recorded by 2026-12-09 08:59Z, the time of commit 93c414c55 in UTC) A NEW STEEL THREAD CARRIES INTENT'S SALES WORK: ONE OR MORE DECKS, AND A 'TELL ME MORE' FORM ON builtwithintent.dev BEHIND A CAPTCHA THAT EMAILS tellmemore@builtwithintent.dev. hv chose 'ac decks, ic form (Recommended)'. ac, started for this work, writes the decks with the design skill; ic builds the form in ~/Devel/prj/Sites/intent; prodinfra-gc gives the mailbox and the captcha keys. The thread is created and started now; the work waits for the 3.7.1 review and hv's switch to another account. The toolchain is MIT and open source; the courseware, the course and hv's time are paid, case by case."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M9D5WVY9KGN222PRBFSM0A0H",
+  "ts": "2026-12-09T10:34:28.169Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 180,
+    "text": "(hv, 2026-12-09, in gladstone-desk's question dialog, answered by 08:37:02Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded by 2026-12-09 08:59Z, the time of commit 93c414c55 in UTC; hv's words verbatim in quotes) THE v3.7.0 CUT GOES NOW, AND CYBRI RUN 8 WAITS FOR ITS END. 3.7.1 STARTS AS THE CUT RUNS, WITH A DEEP REVIEW OF INTENT'S RUNTIME TEXT. hv chose 'Cut now, run 8 after (Recommended)'. hv: \"Ok, it's 1, cut now. Then when the cut runs for 3.7.0 I want to immediately kick off the 3.7.1 work and I want to add to that run that we spend some tokens and do a deep dive review of all Intent's SKILLs and prompts and ensure that we are not shipping shite, not shipping redundant stuff that either duplicates other things in Intent, or worse, things that the LLM does itself, and just generally give all of Intent's runtime .md files a good nip and tuck and tidyup and maybe a bit of a champher back to expose some lovely grain in fresh timber, if you get my meaning.\" Cut 1 went red at the legs on one clippy lint (IN-RS-CODE-002, facade.rs:7198); vc reset the unpushed release commit (refs/attic/vc/release-v3.7.0-cut1), and cc fixes it."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M9D5WE75X02QQEQTWKHCY0Q9",
+  "ts": "2026-12-09T10:34:14.118Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, first-hand in vc's window, in vc's question dialog, answered by 10:26Z on vc's date -u; recorded by 2026-12-09 10:34Z by date -u; the options' wording vc's) EVERYTHING AFTER 3.6.3 SHIPS AS ONE RELEASE, 3.7.0, WITH ONE CUT. hv chose 'One release, as 3.7.0 (Recommended)'. hv: \"Just to clarify: all of the post 3.6.* work (what was going to be 3.7.0 and 3.7.1) will now fold into 3.7.0, right? If so, good. That makes sense to me.\" Cut 2 did not run. The 3.7.1 runtime-text tidy lands into 3.7.0; then one rebuild, one gate all on the whole release, one dry run, and hv's one cut. Cybri run 8 went first (hv's choice in the Desk's dialog by 10:27:39Z, 'Run 8 now (Recommended)')."
+  }
+}

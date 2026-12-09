@@ -1,0 +1,15 @@
+{
+  "id": "01M9D5WEEH06DWJBJ38C9JJ270",
+  "ts": "2026-12-09T10:34:14.353Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, first-hand in cc's window at about 09:2xZ; relayed to vc by cc; recorded by 2026-12-09 10:34Z by date -u; the options cc's) EVERY .md FIX FROM THE 3.7.1 REVIEWS GOES IN AT THE HIGHEST PRIORITY, AND hv TAKES cc's FIVE RULE-LIBRARY RECOMMENDATIONS. 1A retire agnostic/red-control; 2A drop all unread frontmatter, keeping the shell tags and prose aliases that tests pin; 3C cut IN-AU-CRAFT-003; 4 cut IN-RS-CODE-005, which clippy::all covers; 5 keep IN-EX-ASH-002 short."
+  }
+}
