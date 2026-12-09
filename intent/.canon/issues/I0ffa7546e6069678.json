@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I0ffa7546e6069678",
+  "origin": "01M9CV5PW0D7DZSAHS52K7HHTA",
+  "realised": true,
+  "slug": "the-explorer-cuts-a-search-s-note-at-the-screen",
+  "title": "The explorer cuts a search's note at the screen's width, and nothing shows the rest",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-12-09",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nIn `intent explore`, a search's note shows only on the info row. The info row is one line, and the explorer cuts it at the screen's width. No key, pane or menu entry shows the rest.\n\nThe note names the level that answered, what each language's references miss, and the level 3 state with its remedy, in that order. For `/search parse` in Intent, the CLI prints the same note as 1,520 characters. The level 3 part starts at character 936, and `intent index resolve` at character 1,151. At 120 columns, the info row shows only part of the level 1 and level 2 words.\n\n## What it costs\n\nAfter the 3.7.0 upgrade, level 3 is stale in every file of a project that ran `intent index resolve` before. So every search in such a project carries the stale level 3 part and its remedy, and the person in the explorer cannot read either. 3.6.3 built the same note and cut the same row.\n\nThe Desk's second look of 3.7.0 found it (try 1).\n\n## What fixes it\n\nA menu entry, `/note`, shows the info row's note in the detail pane as a reading. The pane renders it to its width and scrolls it as it scrolls a reading now. Esc closes it. hv decision 174 puts the fix in 3.7.0.\n"
+}

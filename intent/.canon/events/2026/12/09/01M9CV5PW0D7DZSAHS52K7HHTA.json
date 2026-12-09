@@ -1,0 +1,15 @@
+{
+  "id": "01M9CV5PW0D7DZSAHS52K7HHTA",
+  "ts": "2026-12-09T07:27:03.564Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I0ffa7546e6069678"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "The explorer cuts a search's note at the screen's width, and nothing shows the rest"
+  }
+}

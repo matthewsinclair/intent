@@ -1,0 +1,15 @@
+{
+  "id": "01M9CV60J7PPGVH3MA549G4B19",
+  "ts": "2026-12-09T07:27:13.479Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Build /note for issue I0ffa754 (hv decision 174, vc's GO of 2026-12-09 07:25Z) in tmp/wt-ic-note from main at a87975b08 or later: a menu entry that shows the info row's note in the detail pane as a reading, scrolled as a reading is, and closed by Esc. Its checks (rustfmt, clippy, the explorer's tests by name) wait for the end of Cybri's run 7. Its Fixed entry goes as CHANGELOG bank v7 on top of v6. Send vc the bank with its proof and one try for hv on the rebuilt pair."
+  }
+}

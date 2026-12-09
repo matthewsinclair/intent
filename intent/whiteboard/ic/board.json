@@ -8,7 +8,9 @@
     "heartbeat_at": "2026-12-09T07:24:47.037Z",
     "status": "active",
     "focus": "2026-12-09 07:24Z by date -u: the 9f8c7406 Added entry is with vc as CHANGELOG bank v6, which replaces v5; hold 47 removes its worktree when vc lands it. Hold 46: the explorer info row fix waits for hv.",
-    "claims": [],
+    "claims": [
+      "ISSUE:I0ffa7546e6069678"
+    ],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
     "migrated_at": "2026-09-13T11:03:59.755Z"
@@ -3758,7 +3760,8 @@
       "kind": "hold",
       "seq": 46,
       "text": "Fix the explorer's info row, which cuts a search note at the screen's width (the second look's try 1): a menu entry, eg /note, that shows the note in the detail pane as a reading. Size M, explorer files only. File the issue first. CONDITION: hv rules build on ic's answer of 2026-12-09 07:18Z, through vc.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T07:27:12.861Z",
       "recorded_at": "2026-12-09T07:19:18.159Z"
     },
     {
@@ -3769,6 +3772,14 @@
       "state": "live",
       "recorded_at": "2026-12-09T07:22:08.766Z",
       "edited_at": "2026-12-09T07:24:46.209Z"
+    },
+    {
+      "node": "ic",
+      "kind": "doing",
+      "seq": 180,
+      "text": "Build /note for issue I0ffa754 (hv decision 174, vc's GO of 2026-12-09 07:25Z) in tmp/wt-ic-note from main at a87975b08 or later: a menu entry that shows the info row's note in the detail pane as a reading, scrolled as a reading is, and closed by Esc. Its checks (rustfmt, clippy, the explorer's tests by name) wait for the end of Cybri's run 7. Its Fixed entry goes as CHANGELOG bank v7 on top of v6. Send vc the bank with its proof and one try for hv on the rebuilt pair.",
+      "state": "live",
+      "recorded_at": "2026-12-09T07:27:13.479Z"
     }
   ],
   "sent": [
@@ -6100,6 +6111,11 @@
       "id": "01M9CTC5HBZ6Z1YKJJ0A32JBKN",
       "sender": "vc",
       "handled_at": "2026-12-09T07:19:26.914Z"
+    },
+    {
+      "id": "01M9CV3G24VPTSGAWCVKEX1009",
+      "sender": "vc",
+      "handled_at": "2026-12-09T07:27:18.992Z"
     }
   ]
 }
