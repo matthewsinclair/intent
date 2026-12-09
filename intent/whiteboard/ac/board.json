@@ -4,14 +4,122 @@
     "moniker": "ac",
     "name": "Authoring Claude",
     "role": "authoring",
-    "heartbeat_at": "2026-11-10T11:51:16.894Z",
-    "status": "paused",
-    "focus": "",
-    "claims": [],
+    "session_id": "cb23920e-2ba6-4de4-b4d0-0902fb68aff5",
+    "heartbeat_at": "2026-12-09T09:01:36.876Z",
+    "status": "active",
+    "focus": "2026-12-09 09:01Z by date -u: ac claims ST79fa610, the sales decks, and holds on hold 1 for vc's word.",
+    "claims": [
+      "ST79fa610fc0b4fdde"
+    ],
     "recorded_at": "2026-11-10T11:51:16.894Z",
     "migrated_at": "2026-11-10T11:51:16.894Z"
   },
-  "items": [],
+  "items": [
+    {
+      "node": "ac",
+      "kind": "hold",
+      "seq": 1,
+      "text": "ST79fa610's decks start on vc's word, after the 3.7.1 runtime-text review and hv's switch to another account.",
+      "state": "live",
+      "recorded_at": "2026-12-09T09:01:33.147Z"
+    }
+  ],
   "sent": [],
-  "handled": []
+  "handled": [
+    {
+      "id": "01M7SJRF49HDY8JY9SJDRV3QHR",
+      "sender": "vc",
+      "handled_at": "2026-12-09T09:01:26.734Z"
+    },
+    {
+      "id": "01M7SPP94E40TAMJR67FJY0B7Q",
+      "sender": "vc",
+      "handled_at": "2026-12-09T09:01:26.734Z"
+    },
+    {
+      "id": "01M7VVC4RJVHKNWK3EEPDY5FP3",
+      "sender": "vc",
+      "handled_at": "2026-12-09T09:01:26.734Z"
+    },
+    {
+      "id": "01M7VVCT9RKA207WK1KCXP9PN3",
+      "sender": "vc",
+      "handled_at": "2026-12-09T09:01:26.734Z"
+    },
+    {
+      "id": "01M7VY4NGJ3PTETH2RPY0J6BNX",
+      "sender": "dc",
+      "handled_at": "2026-12-09T09:01:26.902Z"
+    },
+    {
+      "id": "01M7VY9D762WGG621S4X4WE4PR",
+      "sender": "dc",
+      "handled_at": "2026-12-09T09:01:26.902Z"
+    },
+    {
+      "id": "01M7VYW36TNJE5CAJ4SC2TRS5C",
+      "sender": "vc",
+      "handled_at": "2026-12-09T09:01:26.734Z"
+    },
+    {
+      "id": "01M7WPV676RVBYVBP9T42AER36",
+      "sender": "dc",
+      "handled_at": "2026-12-09T09:01:26.902Z"
+    },
+    {
+      "id": "01M7WQ9MHH2F87FQ0DD9MZCSDT",
+      "sender": "dc",
+      "handled_at": "2026-12-09T09:01:26.902Z"
+    },
+    {
+      "id": "01M89KHQ46TA0GR2HHF2XGWM99",
+      "sender": "vc",
+      "handled_at": "2026-12-09T09:01:26.734Z"
+    },
+    {
+      "id": "01M89KV41WDHR7PH32QY04GA5R",
+      "sender": "vc",
+      "handled_at": "2026-12-09T09:01:26.734Z"
+    },
+    {
+      "id": "01M89S294HA6TY3P59G6H8NPF3",
+      "sender": "vc",
+      "handled_at": "2026-12-09T09:01:26.734Z"
+    },
+    {
+      "id": "01M8B60C2ZV417DGPHQDS2ZNTQ",
+      "sender": "vc",
+      "handled_at": "2026-12-09T09:01:26.734Z"
+    },
+    {
+      "id": "01M8BA1NTG8878K2XP690APCXA",
+      "sender": "vc",
+      "handled_at": "2026-12-09T09:01:26.734Z"
+    },
+    {
+      "id": "01M8RBNQBBZ7N7FNKJF0495F33",
+      "sender": "vc",
+      "handled_at": "2026-12-09T09:01:26.734Z"
+    },
+    {
+      "id": "01M8RCP7P2MRQV8ACY3VD3X67P",
+      "sender": "vc",
+      "handled_at": "2026-12-09T09:01:26.734Z"
+    },
+    {
+      "id": "01M8RD36T3NMEP3PYDWFV1MEJ2",
+      "sender": "vc",
+      "handled_at": "2026-12-09T09:01:26.734Z"
+    },
+    {
+      "id": "01M8RETV1EHGCGSJ1JK0KDJX28",
+      "sender": "vc",
+      "handled_at": "2026-12-09T09:01:26.734Z"
+    },
+    {
+      "id": "01M8RQAN3H8QXX1B1JVE4TW570",
+      "sender": "vc",
+      "handled_at": "2026-12-09T09:01:26.734Z"
+    }
+  ]
 }

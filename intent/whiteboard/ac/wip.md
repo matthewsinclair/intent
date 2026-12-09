@@ -2,11 +2,11 @@
 node: ac
 name: Authoring Claude
 role: authoring
-session_id: none
-heartbeat_at: 2026-11-10 11:51Z
-status: paused
-focus: ""
-claims: []
+session_id: cb23920e-2ba6-4de4-b4d0-0902fb68aff5
+heartbeat_at: 2026-12-09 09:01Z
+status: active
+focus: "2026-12-09 09:01Z by date -u: ac claims ST79fa610, the sales decks, and holds on hold 1 for vc's word."
+claims: [ST79fa610fc0b4fdde]
 ---
 
 # Authoring Claude (ac)
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- ST79fa610's decks start on vc's word, after the 3.7.1 runtime-text review and hv's switch to another account.
 
 ## Watch-outs
 
