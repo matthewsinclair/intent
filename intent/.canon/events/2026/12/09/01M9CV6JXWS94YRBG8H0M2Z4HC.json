@@ -1,0 +1,15 @@
+{
+  "id": "01M9CV6JXWS94YRBG8H0M2Z4HC",
+  "ts": "2026-12-09T07:27:32.284Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Issue I1be1212 on vc's go on hv decision 176 (2026-12-09 07:27Z by date -u): grep_before_index names every grep of files before the part's first index search, and a leading ~ in a cd is the home directory. Bank refs/bank/dc/i1be1212/v1, base 5a6bdbae6b39, in tmp/wt-dc-i1be1212. No rebuild: the binary does not carry the script. Proof: tests/unit/test_autopsy.bats in the bats lane after Cybri's run 7, beside the 9f8c7406 proof."
+  }
+}

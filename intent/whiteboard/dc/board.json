@@ -8,7 +8,9 @@
     "heartbeat_at": "2026-12-09T06:52:41.084Z",
     "status": "active",
     "focus": "2026-12-09 06:52Z by date -u: the pair is rebuilt green at eeaa5dda14c0 (log refs/bank/dc/build/eeaa5dda14c0.log), and it is step 2's section A. The Desk runs the second look on it. dc holds step 2 for vc's word: B1 and B3 during Cybri's run 7, after the second look passes, and B2 first after run 7 ends.",
-    "claims": [],
+    "claims": [
+      "ISSUE:I1be1212ac40c64a2"
+    ],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
     "migrated_at": "2026-09-13T11:03:59.755Z"
@@ -4096,6 +4098,14 @@
       "text": "Build ST4ef9a52 WP 9f8c7406 on vc's GO on hv decision 173 (started at 2026-12-09 07:13Z by date -u), in tmp/wt-dc-9f8c7406 from ce90643edf96, by refs/bank/dc/st4ef9a52/9f8c7406/plan.md. The WP body correction waits for cc's reinstate. The cargo and light checks wait for the C END of Cybri's run 7. Then the bank goes to vc, vc lands it, dc rebuilds the pair, and B1 and B3 run on the new pair.",
       "state": "live",
       "recorded_at": "2026-12-09T07:13:28.196Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 207,
+      "text": "Issue I1be1212 on vc's go on hv decision 176 (2026-12-09 07:27Z by date -u): grep_before_index names every grep of files before the part's first index search, and a leading ~ in a cd is the home directory. Bank refs/bank/dc/i1be1212/v1, base 5a6bdbae6b39, in tmp/wt-dc-i1be1212. No rebuild: the binary does not carry the script. Proof: tests/unit/test_autopsy.bats in the bats lane after Cybri's run 7, beside the 9f8c7406 proof.",
+      "state": "live",
+      "recorded_at": "2026-12-09T07:27:32.284Z"
     }
   ],
   "sent": [
@@ -6890,6 +6900,11 @@
       "id": "01M9CTC5HBZ6Z1YKJJ0A32JBKM",
       "sender": "vc",
       "handled_at": "2026-12-09T07:13:28.605Z"
+    },
+    {
+      "id": "01M9CV3G24VPTSGAWCVKEX1008",
+      "sender": "vc",
+      "handled_at": "2026-12-09T07:27:42.562Z"
     }
   ]
 }

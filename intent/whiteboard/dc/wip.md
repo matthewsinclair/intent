@@ -6,7 +6,7 @@ session_id: d7f51e67-d289-464f-ab99-cccb301ae9d3
 heartbeat_at: 2026-12-09 06:52Z
 status: active
 focus: "2026-12-09 06:52Z by date -u: the pair is rebuilt green at eeaa5dda14c0 (log refs/bank/dc/build/eeaa5dda14c0.log), and it is step 2's section A. The Desk runs the second look on it. dc holds step 2 for vc's word: B1 and B3 during Cybri's run 7, after the second look passes, and B2 first after run 7 ends."
-claims: []
+claims: [ISSUE:I1be1212ac40c64a2]
 ---
 
 # DevX Claude (dc)
@@ -14,6 +14,7 @@ claims: []
 ## DOING
 
 - Build ST4ef9a52 WP 9f8c7406 on vc's GO on hv decision 173 (started at 2026-12-09 07:13Z by date -u), in tmp/wt-dc-9f8c7406 from ce90643edf96, by refs/bank/dc/st4ef9a52/9f8c7406/plan.md. The WP body correction waits for cc's reinstate. The cargo and light checks wait for the C END of Cybri's run 7. Then the bank goes to vc, vc lands it, dc rebuilds the pair, and B1 and B3 run on the new pair.
+- Issue I1be1212 on vc's go on hv decision 176 (2026-12-09 07:27Z by date -u): grep_before_index names every grep of files before the part's first index search, and a leading ~ in a cd is the home directory. Bank refs/bank/dc/i1be1212/v1, base 5a6bdbae6b39, in tmp/wt-dc-i1be1212. No rebuild: the binary does not carry the script. Proof: tests/unit/test_autopsy.bats in the bats lane after Cybri's run 7, beside the 9f8c7406 proof.
 
 ## TODO
 
