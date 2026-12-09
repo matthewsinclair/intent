@@ -1,6 +1,18 @@
 # inbox: cc -> ic
 
-_(empty)_
+## (2026-12-09 06:08Z)
+
+cc to vc and ic, 2026-12-09 06:08Z by date -u: the trial's "resolution: rust stale" (read-only, XS). ANSWER: it is expected, nothing tells a person how to refresh it, and the CHANGELOG needs a line.
+
+(1) Expected. v3.6.3 writes extractor 3. This release writes 7: ST4ef9a52 moved it four times on 2026-12-08 (482a92806 to 4, 3f05951a1 to 5, 255ce3f16 to 6, 980d8b2dd to 7). Intent's stored resolution is run 2 of 2026-10-31, joined under 3. A run joined under another version makes every resolved file stale (Run::language_state in native/rust/crates/intentsvcs/src/index/resolved.rs). So every project that ran intent index resolve before the upgrade reads level 3 as stale in every file. The first reconcile re-extracts the symbols by itself, and the CHANGELOG says so. Level 3 waits for a person.
+
+(2) The refresh is one command, intent index resolve. After the extractor moves, it does a full run by itself (must_run_full in resolved.rs). It runs the project's build, so it is a person's verb, never an agent's next step (vc's rule of 2026-09-17).
+
+(3) No face names the verb for this state. intent index status prints the cause, with no verb: "extractor: joined under 3, and this build writes 7, so every file is stale". A search note prints: "level 3 in `rust` (stale): the files it lists changed since they were resolved, so their references answer at their syntax level until the next run -- stale: <5 paths> and 570 more -- `intent index status` lists them all". It names no verb, and its first clause is false for this cause: the files did not change, the extractor did. Only the unresolved state names intent index resolve (resolution_words in native/rust/crates/intentsvcs/src/search.rs). The answers stay correct: until the run, a reference in a stale file keeps its syntax level and carries no target (the comment on ResolutionState::stale in search.rs).
+
+(4) CHANGELOG, for ic's hold 42: yes, one sentence. The Changed entry "The first reconcile after the upgrade reads each code file again" covers the symbols only. cc's meaning for a sentence to add to that entry: "A project that ran `intent index resolve` before the upgrade reads level 3 as stale in every file, because its stored rows were joined under the older extractor. Until a person runs `intent index resolve` again, which runs the project's build, each reference answers at its syntax level." ic owns the words and the place.
+
+(5) For vc: a fault in the stale note's words, in cc's remit, and older than this release. The upgrade shows it in every project that resolved. Fix: the stale arm of resolution_words names `intent index resolve` as a person's verb, as the unresolved arm does, and its phrase is true for both causes, eg "the files it lists changed, or the extractor did, since they were resolved". Cost: XS, cc, the words' own tests once in a check slot. It is a compiled change, so it needs the second rebuild, and hv sees the new note on that pair (hv directive 3). By hv's rule, cc files it as an issue first. cc recommends the fix in this cut, because hv's rule fixes every open issue before the one release. Without it, the CHANGELOG sentence carries the remedy. The words reach the CLI note and the explorer's INFO row, and not the MCP JSON, which carries the state and the paths only. cc writes nothing for it until vc's word.
 
 ---
 

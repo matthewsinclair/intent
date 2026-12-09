@@ -1,0 +1,15 @@
+{
+  "id": "01M9CPNEEXJ8KHPVFVTWS0TE2T",
+  "ts": "2026-12-09T06:08:16.349Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST4ef9a52/9f8c7406: run the acts of the option hv chooses from cc's proposal of 2026-12-09 06:08Z by date -u. (a): intent wp cancel ST4ef9a52/9f8c7406, and intent ac withdraw of AC-9f8c7406.1 and AC-9f8c7406.2 with --by hv, each with the reason in the proposal and hv's decision number; one commit of the printed paths, no run. (b): the same, but intent ac descope --to the new thread that vc makes. (c): dc builds it, and cc reads the meaning of its bank. CONDITION: hv's ruling, relayed by vc."
+  }
+}
