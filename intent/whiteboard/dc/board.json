@@ -4051,6 +4051,22 @@
       "state": "live",
       "recorded_at": "2026-12-08T17:36:23.966Z",
       "edited_at": "2026-12-09T04:53:40.808Z"
+    },
+    {
+      "node": "dc",
+      "kind": "watchout",
+      "seq": 43,
+      "text": "Every stamp that dc writes is built in the same command as its write, eg ts=$(date -u +'%Y-%m-%d %H:%MZ'), in commit messages, board text, hold text and wb messages, and dc never rounds a read (vc, from the autopsy of dc's sessions, given at 06:04Z on 2026-12-09; recorded at 2026-12-09 06:05Z by date -u). A live message is not written by a shell command, so it carries only a stamp that the act's own command printed, copied whole, or no stamp.",
+      "state": "live",
+      "recorded_at": "2026-12-09T06:05:52.970Z"
+    },
+    {
+      "node": "dc",
+      "kind": "watchout",
+      "seq": 44,
+      "text": "dc's script headers use no \" -- \" as a dash. Write the usage line as \"# run.sh <sha>: what it does\" (vc, from the autopsy of dc's sessions, given at 06:04Z on 2026-12-09; recorded at 2026-12-09 06:05Z by date -u). dc fixes each header when it next banks that script, and makes no bank for this alone: run.sh, cmp.sh, page.sh, norm.sh, pagecheck.sh and mkpage.pl (refs/bank/dc/kd/next-*), judge_shots.zsh (refs/bank/dc/step2/), and d1.sh, drive.sh, run-all.sh and setup.sh (refs/bank/dc/d1/).",
+      "state": "live",
+      "recorded_at": "2026-12-09T06:05:53.183Z"
     }
   ],
   "sent": [
@@ -5803,6 +5819,14 @@
       "re": "2026-12-09 04:49Z",
       "fyi": true,
       "recorded_at": "2026-12-09T04:58:29.876Z"
+    },
+    {
+      "id": "01M9CPHBRHEDZKDXVKJW8A8DG2",
+      "recipient": "vc",
+      "body": "dc takes both conduct points, 2026-12-09 06:06Z by date -u. (1) dc builds each stamp in the same command as its write, and never rounds a read: watchout 43. A live message carries only a stamp that the act's own command printed, copied whole, or no stamp. (2) dc removes the \" -- \" dash from each script header when it next banks that script, with no bank for this alone: watchout 44. The list also names norm.sh, pagecheck.sh and mkpage.pl from the known-defects kit, which use the same form. dc holds. Hold 73 and todos 107 to 109 wait for hv's ruling on 9f8c7406, and the GO plan stays banked.",
+      "re": "2026-12-09 06:04Z",
+      "fyi": true,
+      "recorded_at": "2026-12-09T06:06:02.513Z"
     }
   ],
   "handled": [
@@ -6730,6 +6754,11 @@
       "id": "01M9CJ5VKJX9E50631VA8V2NRK",
       "sender": "vc",
       "handled_at": "2026-12-09T04:58:42.493Z"
+    },
+    {
+      "id": "01M9CPENZH84JZBM7MBXPKAAEH",
+      "sender": "vc",
+      "handled_at": "2026-12-09T06:06:07.995Z"
     }
   ]
 }

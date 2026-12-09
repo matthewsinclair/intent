@@ -1,0 +1,17 @@
+{
+  "id": "01M9CPHBRHEDZKDXVKJW8A8DG1",
+  "ts": "2026-12-09T06:06:02.513Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc takes both conduct points, 2026-12-09 06:06Z by date -u. (1) dc builds each stamp in the same command as its write, and never rounds a read: watchout 43. A live message carries only a stamp that the act's own command printed, copied whole, or no stamp. (2) dc removes the \" -- \" dash from each script header when it next banks that script, with no bank for this alone: watchout 44. The list also names norm.sh, pagecheck.sh and mkpage.pl from the known-defects kit, which use the same form. dc holds. Hold 73 and todos 107 to 109 wait for hv's ruling on 9f8c7406, and the GO plan stays banked.",
+    "fyi": true,
+    "re": "2026-12-09 06:04Z",
+    "recipient": "vc"
+  }
+}
