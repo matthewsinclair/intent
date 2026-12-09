@@ -8,7 +8,9 @@
     "heartbeat_at": "2026-12-09T04:58:39.529Z",
     "status": "active",
     "focus": "2026-12-09 04:58Z by date -u: dc holds for hv's tries on the pair at 473294caa318 (built green on vc's go; log refs/bank/dc/build/473294caa318.log), and takes any fault in dc's remit (A3). Hold 73: a second rebuild only on a compiled fault from the tries, or on GO for 9f8c7406, whose build plan is refs/bank/dc/st4ef9a52/9f8c7406/plan.md. Then step 2 (todos 107 to 109) on vc's word.",
-    "claims": [],
+    "claims": [
+      "ISSUE:Id2eb82c6b192c585"
+    ],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
     "migrated_at": "2026-09-13T11:03:59.755Z"

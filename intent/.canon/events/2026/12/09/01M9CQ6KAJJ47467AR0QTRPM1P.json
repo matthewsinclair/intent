@@ -1,0 +1,15 @@
+{
+  "id": "01M9CQ6KAJJ47467AR0QTRPM1P",
+  "ts": "2026-12-09T06:17:38.394Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Id2eb82c6b192c585"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "/in-session step 6 says that Claude Code defers intent_search, so a Claude calls ToolSearch that it does not need"
+  }
+}

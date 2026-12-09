@@ -6,7 +6,7 @@ session_id: d7f51e67-d289-464f-ab99-cccb301ae9d3
 heartbeat_at: 2026-12-09 04:58Z
 status: active
 focus: "2026-12-09 04:58Z by date -u: dc holds for hv's tries on the pair at 473294caa318 (built green on vc's go; log refs/bank/dc/build/473294caa318.log), and takes any fault in dc's remit (A3). Hold 73: a second rebuild only on a compiled fault from the tries, or on GO for 9f8c7406, whose build plan is refs/bank/dc/st4ef9a52/9f8c7406/plan.md. Then step 2 (todos 107 to 109) on vc's word."
-claims: []
+claims: [ISSUE:Id2eb82c6b192c585]
 ---
 
 # DevX Claude (dc)
