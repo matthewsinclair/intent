@@ -1,0 +1,15 @@
+{
+  "id": "01M9D0H9J34S39NG9006WP6E7Z",
+  "ts": "2026-12-09T09:00:46.019Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "3.7.1 step 2 (vc, read by 2026-12-09 09:00Z by date -u): act on ic's step 1 findings in /private/tmp/claude-501/s/981157471512/scratchpad/r371/ on vc's word, after cut 2 of 3.7.0 ends."
+  }
+}

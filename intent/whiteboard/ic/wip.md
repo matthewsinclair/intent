@@ -18,6 +18,8 @@ claims: []
 ## TODO
 
 - hv decision 179, relayed by vc and read by 2026-12-09 08:22Z by date -u: after the 3.7.0 cut, ic makes a variant of the pre-tool-index-first hook. It refuses a grep for names that the index defines, one name or several, and names the index question to ask. The Desk trials it on Intent and measures it before it ships. No work on it before the cut. (edited)
+- ST79fa610 (hv decision 182, relayed by vc, read by 2026-12-09 09:00Z by date -u): ic builds the Tell me more form on builtwithintent.dev (~/Devel/prj/Sites/intent): a short form behind a captcha that emails tellmemore@builtwithintent.dev. prodinfra-gc gives the mailbox and the captcha keys, and ac writes the decks. It starts after the 3.7.1 review and hv's account switch, not before.
+- 3.7.1 step 2 (vc, read by 2026-12-09 09:00Z by date -u): act on ic's step 1 findings in /private/tmp/claude-501/s/981157471512/scratchpad/r371/ on vc's word, after cut 2 of 3.7.0 ends.
 
 ## Holds
 
