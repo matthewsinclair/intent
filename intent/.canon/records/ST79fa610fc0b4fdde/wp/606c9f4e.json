@@ -2,9 +2,9 @@
   "id": "606c9f4e",
   "origin": "01M9DVNNC21695DVX9E1BP2KVT",
   "title": "Tell me more: mailto: links on the site's buttons",
-  "scope": "M",
+  "scope": "XS",
   "status": "not-started",
-  "objective": "Build the Tell me more form on builtwithintent.dev (hv decisions 192 and 195).\n\n1. A new Laksa plugin, `contact`. It serves the form at /tell-me-more, a proof-of-work challenge at /tell-me-more/challenge, and takes the post at /tell-me-more. The spam check is choice A: an ALTCHA proof-of-work that Laksa serves itself, a hidden trap field, and per-IP and per-site limits held in memory only. The per-IP key is an HMAC of the IP address, never the address. The HMAC key is the Fly secret LAKSA_ALTCHA_HMAC_KEY, which hv sets. Size M.\n2. The site changes in ~/Devel/prj/Sites/intent: the Tell me more buttons, plugin contact in laksa.yaml with tellmemore@builtwithintent.dev as its to and fallback_email, and a marked place in privacy.md for ac's paragraph, which hv approves. Size S.\n\nThe mail follows Laksa's existing route: From <site>@laksa.io through MailerSend, Reply-To from the site's config, To fixed in plugin_config. The site keeps no submission. ic builds and banks both parts. vc lands them, and puts each push and the Fly deploy to hv.",
+  "objective": "Make each Tell me more button on builtwithintent.dev a mailto: link to tellmemore@builtwithintent.dev, with no form (hv decision 205, from Laksa hv decision 186: \"Link now; no form\").\n\n1. The site: Sites/intent 9b69e43 makes tellmemore@builtwithintent.dev the site's contact email, and Laksa ac's link script makes each Tell me more button a mailto: link.\n2. hv tries the links on a local Laksa server with the Intent site (hv directive 3). Then the site push, on hv's word with Resync Config, carries the script and 9b69e43.\n\nA mailto: link sends Laksa nothing, so the site needs no plugin, no spam check and no privacy paragraph. vc puts the push to hv.",
   "body": "",
   "preamble": ""
 }
