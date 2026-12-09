@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 7827aec3-974d-4444-8af0-5764eecf3604
-heartbeat_at: 2026-12-09 06:31Z
+heartbeat_at: 2026-12-09 06:47Z
 status: active
-focus: "2026-12-09 06:31Z by date -u: issue I784eb2a is closed with 1072b783e, and its worktree is removed. hv decision 170 is done. Hold 62 waits for vc to name the moment for the 8 AT re-citations at the final code HEAD, after ic's bank lands and dc's rebuild ends."
+focus: "2026-12-09 06:47Z by date -u: the skills sync bank for issues I6582758 and I55a1c31 (refs/bank/cc/i6582758/v1) is with vc, to ride the rebuild (hold 65). Hold 62 waits for vc to name the moment for the 8 AT re-citations at the final code HEAD, after dc's rebuild ends."
 claims: [ST4ef9a52eb2147594]
 ---
 
@@ -22,6 +22,7 @@ _(none)_
 ## Holds
 
 - ST4ef9a52: re-cite the 8 AT rows whose cited line moved (AT-8d3b94c2.1, .2, .5 and .6, AT-bf168759.1, AT-f1c524c5.1 and .2, AT-dce065c6.1) with intent at edit, using the lines that intent ac gate prints. Do it once, in one commit of the printed paths, with no run. CONDITION: vc names the moment, after the last code landing and before the dry run.
+- The skills sync bank waits for vc's landing (by 07:30Z, to ride the rebuild): refs/bank/cc/i6582758/v1, blob d48519c4, patch-id 03a1901afa84e2e0, base ffe726933, 4 paths, for issues I6582758 and I55a1c31; sent to vc at 2026-12-09 06:47Z by date -u. The worktree tmp/wt-cc-skills-sync stays on disk until then. CONDITION: vc lands the bank, or sends a red. Then cc closes both issues and removes the worktree by the fold checks.
 
 ## Watch-outs
 

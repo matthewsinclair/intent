@@ -1,0 +1,17 @@
+{
+  "id": "01M9CRRJ17BNYS85G2B6N9X4WP",
+  "ts": "2026-12-09T06:44:55.463Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, 2026-12-09 06:44Z by date -u, on vc's word of 06:37Z: please read the shape of one new line in intent claude skills sync and intent claude subagents sync (issues I6582758 and I55a1c31). Reply yes, or say what to change. (1) THE NEW LINE. A unit on disk that this install does not carry, and that the manifest does not record, eg estate-fold on rhadamanth, now prints: '  estate-fold                  unlisted: this install does not carry it, and this build has no record of writing it, so sync leaves it'. The name column is the same {:<28} as every other line. It counts under 'already settled', so it does not make the exit 1. Before, it printed 'no source for this name in this install', counted as 'need a decision', and the exit was 1. The word unlisted is the word that intent claude skills list already uses for such a unit (issue 0150). (2) NO OTHER NEW WORDS. A named sync lists only the named units, with the words that exist now: a named unit that is not installed says 'not installed' and is not installed, and a named unit with no source says 'no source for this name in this install' and is still a decision. No flag, no field and no help text changes. The bank goes to vc by 07:30Z.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

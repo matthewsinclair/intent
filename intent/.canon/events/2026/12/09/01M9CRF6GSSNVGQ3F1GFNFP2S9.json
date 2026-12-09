@@ -1,0 +1,15 @@
+{
+  "id": "01M9CRF6GSSNVGQ3F1GFNFP2S9",
+  "ts": "2026-12-09T06:39:48.770Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I65827581495bf2ea"
+  },
+  "payload": {
+    "severity": "high",
+    "title": "A named skills sync reaches every installed skill, so the name narrows nothing"
+  }
+}

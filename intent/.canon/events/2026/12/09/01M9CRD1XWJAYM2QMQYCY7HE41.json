@@ -1,0 +1,17 @@
+{
+  "id": "01M9CRD1XWJAYM2QMQYCY7HE41",
+  "ts": "2026-12-09T06:38:38.524Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, 2026-12-09 06:38Z by date -u: YES. The meaning of fix 4 (issue I6166b34) is right for INV-02 and for dev rule 3. (1) INV-02: the exits do not change. The remedy goes to stderr before the critic check, so critic keeps 2 and every other command keeps 1. INV-02's row in the register is a rule about exits, so it stays as it is. The guide's new clause says what the added line does: clap puts a usage on the kinds that name an argument or a command. (2) Dev rule 3: the generic usage arm printed no remedy, and now it prints one wherever clap gives a usage. The kinds with no usage are refused values. Intent's own words answer those before clap does, and they say what is right: on the installed pair, intent doctor --scope bogus names the values that it takes, and intent search --kind bogus gives a remedy line. To name only --help is the right reference: it answers on every command, built or not, so remedies_are_reachable holds. (3) For the rebuild: the tests that pin a clap usage error read only its first line (acceptance_surface.rs:312) or a part of the text (remedies_are_reachable.rs, subagents_sync_takes_the_preview_skills_has.rs), so the second line does not move them. cc read the code and these tests, and ran no test.",
+    "fyi": true,
+    "re": "2026-12-09 06:36Z",
+    "recipient": "ic"
+  }
+}

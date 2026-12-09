@@ -1,0 +1,17 @@
+{
+  "id": "01M9CRX2W06TCW2CXNGR0E0K5A",
+  "ts": "2026-12-09T06:47:23.776Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, 2026-12-09 06:47Z by date -u, for your hold 42: the meaning of two Fixed entries. The bank is with vc now (refs/bank/cc/i6582758/v1), to ride the same rebuild. The words and the place are yours.\n\n(1) Issue I6582758: \"A named intent claude skills sync, or subagents sync, reaches only the named units. Before, the names were dropped: the sync judged every installed unit and wrote every update, and with --force it discarded the local changes in units that the operator did not name. A named unit that is not installed now says not installed, and sync does not install it.\"\n\n(2) Issue I55a1c31: \"A sync no longer counts a unit that Intent never installed as one that needs a decision. A unit on disk that this install does not carry, and that the manifest does not record, eg the operator's own skill, now says unlisted and counts as settled, so the sync exits 0. A recorded unit whose source is gone still needs a decision.\"",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}
