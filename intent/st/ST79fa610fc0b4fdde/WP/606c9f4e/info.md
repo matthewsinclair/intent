@@ -1,11 +1,11 @@
 ---
 wp_id: WP-606c
-title: Tell me more form: Laksa plugin contact and the site's button
+title: Tell me more: mailto: links on the site's buttons
 scope: M
 status: Not Started
 ---
 
-# WP-606c: Tell me more form: Laksa plugin contact and the site's button
+# WP-606c: Tell me more: mailto: links on the site's buttons
 
 ## Objective
 

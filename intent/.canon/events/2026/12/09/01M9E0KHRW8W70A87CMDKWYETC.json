@@ -1,0 +1,14 @@
+{
+  "id": "01M9E0KHRW8W70A87CMDKWYETC",
+  "ts": "2026-12-09T18:21:14.397Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST79fa610fc0b4fdde/AC-606c9f4e.4"
+  },
+  "payload": {
+    "text": "hv tries the Tell me more links on a local Laksa server with the Intent site before the site's push and the Fly deploy, and gives the word (hv directive 3). Evidence: hv's word, relayed by vc."
+  }
+}

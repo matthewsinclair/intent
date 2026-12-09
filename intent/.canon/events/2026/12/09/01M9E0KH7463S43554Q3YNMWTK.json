@@ -1,0 +1,14 @@
+{
+  "id": "01M9E0KH7463S43554Q3YNMWTK",
+  "ts": "2026-12-09T18:21:13.830Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.withdraw",
+  "subject": {
+    "type": "ac",
+    "id": "ST79fa610fc0b4fdde/AC-606c9f4e.2"
+  },
+  "payload": {
+    "reason": "hv dropped the form for mailto: links (hv decision 205, Laksa hv decision 186). A mailto: link posts nothing to Laksa, so no spam check applies."
+  }
+}

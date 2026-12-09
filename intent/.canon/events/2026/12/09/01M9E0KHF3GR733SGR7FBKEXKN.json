@@ -1,0 +1,14 @@
+{
+  "id": "01M9E0KHF3GR733SGR7FBKEXKN",
+  "ts": "2026-12-09T18:21:14.084Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST79fa610fc0b4fdde/AC-606c9f4e.3"
+  },
+  "payload": {
+    "text": "With JavaScript on or off, each Tell me more link opens a mail to tellmemore@builtwithintent.dev, and the page makes no request to another origin (design-system.md section 9). Evidence: the site's pages, and hv's try."
+  }
+}

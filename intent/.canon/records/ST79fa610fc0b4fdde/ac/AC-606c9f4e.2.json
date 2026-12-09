@@ -3,6 +3,8 @@
   "text": "The spam check (hv decision 192, choice A) refuses a post and sends no email when the proof-of-work is missing, wrong, expired or used before, when the hidden trap field is filled, or when the per-IP or per-site limit is reached. The proof-of-work runs on Laksa's own origin. Evidence: the Laksa test names and their run in a slot.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "withdrawn",
+    "reason": "hv dropped the form for mailto: links (hv decision 205, Laksa hv decision 186). A mailto: link posts nothing to Laksa, so no spam check applies.",
+    "by": "hv"
   }
 }
