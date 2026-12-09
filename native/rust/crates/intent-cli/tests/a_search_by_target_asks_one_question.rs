@@ -226,6 +226,7 @@ fn a_target_no_resolved_row_names_is_refused_near_or_answered_empty() {
       INITIALIZE,
       r#"{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"intent_search","arguments":{"target":"helper"}}}"#,
       r#"{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"intent_search","arguments":{"target":"nothing::here()"}}}"#,
+      r#"{"jsonrpc":"2.0","id":4,"method":"tools/list","params":{}}"#,
     ],
   );
   assert!(session.status.success());
@@ -244,16 +245,30 @@ fn a_target_no_resolved_row_names_is_refused_near_or_answered_empty() {
     "the tool's empty answer carries the note: {answer}"
   );
 
+  // The rule's one home is the search row's `when_to_use`, and the MCP tool
+  // publishes it in `intent_search`'s description. The server's instructions
+  // only point to that tool, so the description is the face a model reads.
   let table = intent_cli::dispatch::table();
   let search = intent_cli::dispatch::all_entries(&table)
     .find(|entry| entry.path == "search")
     .expect("the search row");
+  let described = frames
+    .iter()
+    .find(|f| f["id"] == 4)
+    .expect("a response to tools/list")["result"]["tools"]
+    .as_array()
+    .expect("a tool list")
+    .iter()
+    .find(|t| t["name"] == "intent_search")
+    .and_then(|t| t["description"].as_str())
+    .expect("intent_search has a description")
+    .to_string();
   for (face, text) in [
     (
       "when_to_use",
       search.when_to_use.as_deref().unwrap_or_default(),
     ),
-    ("mcp_instructions", table.mcp_instructions.as_str()),
+    ("the intent_search description", described.as_str()),
   ] {
     assert!(
       text.contains(UNKNOWN_TARGET),
