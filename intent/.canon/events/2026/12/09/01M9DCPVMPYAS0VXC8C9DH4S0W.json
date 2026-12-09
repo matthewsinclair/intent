@@ -1,0 +1,16 @@
+{
+  "id": "01M9DCPVMPYAS0VXC8C9DH4S0W",
+  "ts": "2026-12-09T12:33:31.381Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 94,
+    "text": "ST79fa610 Tell me more form (hv decision 182; hv's choices relayed by vc, read by 2026-12-09 12:33Z by date -u). Done: the design, hv's choices (captcha A, a self-hosted ALTCHA proof-of-work with a honeypot and per-IP and daily limits; From <site>@laksa.io, Reply-To info@builtwithintent.dev from site config; To fixed in plugin_config; ac drafts the privacy paragraph), and ac's privacy answers. Next: write the Laksa plugin 'contact' in a new Laksa worktree off main (no code written yet), then the site changes on site 6629742, test in slots, bank both, tell vc the secret name LAKSA_ALTCHA_HMAC_KEY. Push nothing."
+  }
+}

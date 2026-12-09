@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 99e68430-2fca-48e5-a9c7-3fdfad790aee
-heartbeat_at: 2026-12-09 12:18Z
+heartbeat_at: 2026-12-09 12:33Z
 status: active
-focus: "2026-12-09 12:18Z by date -u: Intent 3.7.0 is released at 00d7b75bd, with ic's fix at 8f42517f9. Next: a short design for the ST79fa610 Tell me more form, sent to vc before any build. Todo 93 waits (hold 50)."
+focus: "2026-12-09 12:33Z by date -u: fold order 52 done; holding for vc's word. Next is the Laksa contact plugin for the ST79fa610 form (todo 94)."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ claims: []
 
 ## TODO
 
-- ST79fa610 (hv decision 182, relayed by vc, read by 2026-12-09 09:00Z by date -u): ic builds the Tell me more form on builtwithintent.dev (~/Devel/prj/Sites/intent): a short form behind a captcha that emails tellmemore@builtwithintent.dev. prodinfra-gc gives the mailbox and the captcha keys, and ac writes the decks. It starts after the 3.7.1 review and hv's account switch, not before.
+- ST79fa610 Tell me more form (hv decision 182; hv's choices relayed by vc, read by 2026-12-09 12:33Z by date -u). Done: the design, hv's choices (captcha A, a self-hosted ALTCHA proof-of-work with a honeypot and per-IP and daily limits; From <site>@laksa.io, Reply-To info@builtwithintent.dev from site config; To fixed in plugin_config; ac drafts the privacy paragraph), and ac's privacy answers. Next: write the Laksa plugin 'contact' in a new Laksa worktree off main (no code written yet), then the site changes on site 6629742, test in slots, bank both, tell vc the secret name LAKSA_ALTCHA_HMAC_KEY. Push nothing. (edited)
 
 ## Holds
 
