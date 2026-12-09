@@ -3,6 +3,8 @@
   "text": "The notice gives tellmemore@builtwithintent.dev as the contact address (hv decision 195). No other line of the notice contradicts the text on the form.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "withdrawn",
+    "reason": "hv decision 205: no form, so no privacy text",
+    "by": "hv"
   }
 }

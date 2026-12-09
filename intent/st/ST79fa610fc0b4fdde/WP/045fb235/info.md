@@ -2,7 +2,8 @@
 wp_id: WP-045f
 title: ac: the privacy text for the Tell me more form
 scope: S
-status: Not Started
+status: Cancelled
+status_reason: hv decision 205: no form, so no privacy text
 ---
 
 # WP-045f: ac: the privacy text for the Tell me more form

@@ -3,7 +3,8 @@
   "origin": "01M9DW2N459GZV9PSR4QJGNG4V",
   "title": "ac: the privacy text for the Tell me more form",
   "scope": "S",
-  "status": "not-started",
+  "status": "cancelled",
+  "status_reason": "hv decision 205: no form, so no privacy text",
   "objective": "Add the Tell me more form to the site's privacy notice, ~/Devel/prj/Sites/intent/privacy.md (hv decision 192). The text says what the form collects, what the site keeps, for how long, and who else handles it. It also changes each line of the notice that the form makes wrong: the cookie list, \"Your connection\", \"Why we use it\", \"Who else handles it\" and \"How long we keep it\" (vc's option (a)). The contact address is tellmemore@builtwithintent.dev (hv decision 195).\n\nac drafts the text in STE from ic's answers, which ic confirms after the form's build is tested. vc puts the draft to hv. The page is vc's file, so vc lands the text after hv approves it.",
   "body": "",
   "preamble": ""

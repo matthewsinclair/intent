@@ -3,6 +3,8 @@
   "text": "hv approves the privacy text before the site publishes it (hv decision 192).",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "withdrawn",
+    "reason": "hv decision 205: no form, so no privacy text",
+    "by": "hv"
   }
 }
