@@ -1464,3 +1464,91 @@ fn a_preview_reports_a_held_skill_exactly_as_the_run_does() {
     Outcome::Conflicted
   );
 }
+
+// ---------------------------------------------------------------------------
+// Issues I6582758 and I55a1c31, found in hv's trial of 3.7.0.
+// ---------------------------------------------------------------------------
+
+/// **A NAMED SYNC REACHES THE NAMED UNIT AND NO OTHER** (issue I6582758). Both
+/// installed skills have an update upstream, and the sync names one. The other
+/// stays as it was installed, and the report names only the one.
+#[test]
+fn a_named_sync_reaches_only_the_named_unit() {
+  let f = Fixture::new();
+  f.source("in-named", &[("SKILL.md", "# named\n")]);
+  f.source("in-other", &[("SKILL.md", "# other\n")]);
+  let s = f.skills();
+  s.install(&["in-named".to_string(), "in-other".to_string()], false)
+    .unwrap();
+  fs::write(f.canon().join("in-named/SKILL.md"), "# named, moved\n").unwrap();
+  fs::write(f.canon().join("in-other/SKILL.md"), "# other, moved\n").unwrap();
+
+  let report = s.sync_named(&one("in-named"), false).unwrap();
+  let reached: Vec<&str> = report.steps.iter().map(|step| step.name.as_str()).collect();
+  assert_eq!(
+    reached,
+    ["in-named"],
+    "a named sync reached more than its name"
+  );
+  assert!(
+    matches!(outcome(&report.steps, "in-named"), Outcome::Updated { .. }),
+    "the named skill was not updated: {:?}",
+    report.steps
+  );
+  assert_eq!(
+    read(&f.target.join("in-named/SKILL.md")),
+    "# named, moved\n"
+  );
+  assert_eq!(
+    read(&f.target.join("in-other/SKILL.md")),
+    "# other\n",
+    "a sync that named in-named wrote in-other"
+  );
+}
+
+/// **SYNC INSTALLS NOTHING THAT THE OPERATOR ONLY NAMED** (issue I6582758). A
+/// named unit that this install carries, and that is not installed, is
+/// reported as not installed and stays off disk. A named unit with no source
+/// keeps the answer that `install` gives it.
+#[test]
+fn a_named_sync_installs_nothing_and_names_a_missing_source() {
+  let f = Fixture::new();
+  f.source("in-carried", &[("SKILL.md", "# carried\n")]);
+  let names = ["in-carried".to_string(), "in-absent".to_string()];
+  let report = f.skills().sync_named(&names, false).unwrap();
+  assert_eq!(outcome(&report.steps, "in-carried"), Outcome::NotInstalled);
+  assert!(
+    !f.target.join("in-carried").exists(),
+    "a named sync installed a skill that was not installed"
+  );
+  assert_eq!(outcome(&report.steps, "in-absent"), Outcome::SourceMissing);
+}
+
+/// **A UNIT THIS TOOL NEVER INSTALLED IS UNLISTED, NOT A DECISION** (issue
+/// I55a1c31). The operator's own skill is on disk, with no source in this
+/// install and no record in the manifest. Sync leaves it as it is and records
+/// nothing for it. The retirement arm above is the control: a recorded unit
+/// whose source is gone stays `SourceMissing`.
+#[test]
+fn a_unit_this_tool_never_installed_is_unlisted_and_left_as_it_is() {
+  let f = Fixture::new();
+  write_tree(
+    &f.target.join("in-own"),
+    &[("SKILL.md", "# the operator's own\n")],
+  );
+  let report = f.skills().sync(false).unwrap();
+  assert_eq!(outcome(&report.steps, "in-own"), Outcome::Unlisted);
+  assert_eq!(
+    read(&f.target.join("in-own/SKILL.md")),
+    "# the operator's own\n"
+  );
+  assert!(
+    f.skills()
+      .manifest()
+      .expect("the manifest reads back")
+      .installed
+      .iter()
+      .all(|e| e.name != "in-own"),
+    "sync recorded a unit that it did not install"
+  );
+}

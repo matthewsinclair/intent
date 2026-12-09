@@ -546,6 +546,18 @@ pub enum Outcome {
   },
   NotInstalled,
   SourceMissing,
+  /// On disk, but this install does not carry it and the manifest does not
+  /// record it: a unit this tool never installed, eg the operator's own skill
+  /// linked in from another config. `sync` leaves it, and it needs no
+  /// decision (issue I55a1c31).
+  ///
+  /// **NOT [`Outcome::SourceMissing`], WHICH IS A DECISION.** A unit that the
+  /// manifest records and whose source is gone is one this tool installed and
+  /// canon has retired, so the operator decides whether to uninstall it. A unit
+  /// this tool never installed offers no decision that `--force` or any verb
+  /// of this tool settles, and counting it as one made every sync on such a
+  /// machine exit 1. `list` calls the same unit unlisted (issue 0150).
+  Unlisted,
 }
 
 /// One skill's result, plus anything the operator should know about it.
@@ -1020,7 +1032,7 @@ impl Payload {
   /// changes nothing about what they report; what it adds is the installs and
   /// updates, which a real run has already performed by the time it prints.
   pub fn sync(&self, force: bool) -> Result<Report, PayloadError> {
-    self.run_sync(force, false)
+    self.run_sync(None, force, false)
   }
 
   /// The same decisions as [`Self::sync`], reported without being performed.
@@ -1036,31 +1048,86 @@ impl Payload {
   /// It reveals the installs and the updates -- the writes a real run has
   /// already made by the time it prints them.
   pub fn sync_preview(&self, force: bool) -> Result<Report, PayloadError> {
-    self.run_sync(force, true)
+    self.run_sync(None, force, true)
   }
 
-  fn run_sync(&self, force: bool, dry_run: bool) -> Result<Report, PayloadError> {
+  /// [`Self::sync`] for the named units alone (issue I6582758).
+  ///
+  /// **A NAME NARROWS WHAT SYNC REACHES, WHAT IT REPORTS AND ITS EXIT.** The
+  /// CLI took names for `sync` and called [`Self::sync`] without them, so a
+  /// sync that named one skill updated every skill, and with `--force` it
+  /// discarded the local changes of every held one. A named unit is decided by
+  /// the same body as every other unit.
+  pub fn sync_named(&self, names: &[String], force: bool) -> Result<Report, PayloadError> {
+    self.run_sync(Some(names), force, false)
+  }
+
+  /// [`Self::sync_preview`] for the named units alone (issue I6582758).
+  pub fn sync_named_preview(&self, names: &[String], force: bool) -> Result<Report, PayloadError> {
+    self.run_sync(Some(names), force, true)
+  }
+
+  fn run_sync(
+    &self,
+    named: Option<&[String]>,
+    force: bool,
+    dry_run: bool,
+  ) -> Result<Report, PayloadError> {
     let mut manifest = self.manifest()?;
     let scope = manifest.scope();
+    let recorded: BTreeSet<String> = manifest.installed.iter().map(|e| e.name.clone()).collect();
     // **THE UNION, NOT THE MANIFEST.** A skill present on disk that this build
     // has no entry for is exactly the baseline-less case ruling 4 governs, and
     // iterating the manifest alone would walk straight past it -- reporting a
     // clean sync over a skill it cannot account for.
-    let mut names: BTreeSet<String> = manifest.installed.iter().map(|e| e.name.clone()).collect();
-    names.extend(self.installed()?);
+    //
+    // **A NAME NARROWS IT TO THE NAMED UNITS** (issue I6582758), and the loop
+    // decides each of them as it decides a unit of the union.
+    let names: BTreeSet<String> = match named {
+      Some(names) => names.iter().cloned().collect(),
+      None => {
+        let mut all = recorded.clone();
+        all.extend(self.installed()?);
+        all
+      }
+    };
     let mut steps = Vec::new();
 
     for name in names {
       let origins = self.origins(&name)?;
       let shadowed = shadow(&origins);
+      let on_disk = self.is_installed(&name);
       let Some(origin) = origins.into_iter().next() else {
+        // **A UNIT THIS TOOL NEVER INSTALLED IS NOT A DECISION** (issue
+        // I55a1c31): see [`Outcome::Unlisted`]. A recorded unit whose source
+        // is gone stays one.
+        let outcome = if on_disk && !recorded.contains(&name) {
+          Outcome::Unlisted
+        } else {
+          Outcome::SourceMissing
+        };
         steps.push(Step {
           name,
-          outcome: Outcome::SourceMissing,
+          outcome,
           shadowed,
         });
         continue;
       };
+
+      // **SYNC INSTALLS NOTHING THAT THE OPERATOR ONLY NAMED** (issue
+      // I6582758). `settle` installs a unit that is not on disk. That is right
+      // for a recorded unit whose tree went missing, and wrong for a name given
+      // to a verb that does not install: `install` is that verb. The union
+      // never reaches this arm, because each of its units is recorded or on
+      // disk.
+      if !on_disk && !recorded.contains(&name) {
+        steps.push(Step {
+          name,
+          outcome: Outcome::NotInstalled,
+          shadowed,
+        });
+        continue;
+      }
 
       let outcome = self.settle(&name, &origin, scope, force, dry_run, &mut manifest)?;
 

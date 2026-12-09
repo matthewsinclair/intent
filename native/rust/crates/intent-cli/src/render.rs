@@ -15430,7 +15430,8 @@ fn payload_change(
   //
   // `sync` takes no `--all`: it already visits every unit this build
   // installed. Its `value_flags` leave the flag off, so `sync --help` does not
-  // offer it and `sync --all` is refused at parse.
+  // offer it and `sync --all` is refused at parse. A name narrows `sync` to
+  // the named units (issue I6582758).
   let all = given(a, "all");
   if all && !names.is_empty() {
     return Err(Failure::Error(format!(
@@ -15486,8 +15487,13 @@ fn payload_change(
 
   let report = match verb {
     ChangeVerb::Install => lib.install(&names, force),
-    ChangeVerb::Sync if dry_run => lib.sync_preview(force),
-    ChangeVerb::Sync => lib.sync(force),
+    // **THE NAMES REACH THE ENGINE** (issue I6582758). These arms called the
+    // engine's sync without them, so a sync that named one unit judged and
+    // wrote every unit.
+    ChangeVerb::Sync if names.is_empty() && dry_run => lib.sync_preview(force),
+    ChangeVerb::Sync if names.is_empty() => lib.sync(force),
+    ChangeVerb::Sync if dry_run => lib.sync_named_preview(&names, force),
+    ChangeVerb::Sync => lib.sync_named(&names, force),
     ChangeVerb::Uninstall => lib.uninstall(&names, force),
   }
   .map_err(payload_fail)?;
@@ -15672,6 +15678,12 @@ fn payload_change(
       Outcome::SourceMissing => {
         needs_decision += 1;
         "no source for this name in this install".to_string()
+      }
+      // **SETTLED, BECAUSE NO DECISION EXISTS** (issue I55a1c31): the unit is
+      // the operator's own, and no verb of this tool settles it.
+      Outcome::Unlisted => {
+        settled += 1;
+        "unlisted: this install does not carry it, and this build has no record of writing it, so sync leaves it".to_string()
       }
     };
     println!("  {:<28} {line}", step.name);

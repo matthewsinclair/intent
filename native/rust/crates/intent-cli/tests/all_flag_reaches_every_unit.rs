@@ -178,3 +178,51 @@ fn sync_neither_offers_nor_takes_all() {
     );
   }
 }
+
+/// **A NAMED SYNC REACHES ITS NAME, AND THE OPERATOR'S OWN SKILL NEEDS NO
+/// DECISION** (issues I6582758 and I55a1c31, found in hv's trial of 3.7.0).
+/// The operator's own skill is on disk beside one that Intent installed. A sync
+/// that named the installed skill judged both, and the own skill made it exit
+/// 1, as it did a sync with no name. Now the named sync reports the name alone,
+/// the unnamed one reports the own skill as unlisted, and both exit 0.
+#[test]
+fn a_named_sync_reaches_its_name_and_an_own_skill_needs_no_decision() {
+  let home = tempfile::tempdir().expect("temp HOME");
+  let (rc, out) = run(
+    home.path(),
+    &["claude", "skills", "install", "in-essentials"],
+  );
+  assert_eq!(rc, 0, "could not install the fixture skill:\n{out}");
+  let own = home.path().join(".claude/skills/in-own");
+  std::fs::create_dir_all(&own).expect("make the operator's own skill");
+  std::fs::write(own.join("SKILL.md"), "# the operator's own\n").expect("write it");
+
+  let (rc, out) = run(
+    home.path(),
+    &["claude", "skills", "sync", "in-essentials", "--dry-run"],
+  );
+  assert_eq!(
+    rc, 0,
+    "a named sync judged a skill it was not given:\n{out}"
+  );
+  assert!(
+    out.contains("in-essentials"),
+    "the named skill is not in the report:\n{out}"
+  );
+  assert!(
+    !out.contains("in-own"),
+    "a named sync reached a skill it was not given:\n{out}"
+  );
+
+  let (rc, out) = run(home.path(), &["claude", "skills", "sync", "--dry-run"]);
+  assert_eq!(
+    rc, 0,
+    "the operator's own skill was counted as a decision:\n{out}"
+  );
+  assert!(
+    out
+      .lines()
+      .any(|line| line.contains("in-own") && line.contains("unlisted")),
+    "the operator's own skill is not reported as unlisted:\n{out}"
+  );
+}
