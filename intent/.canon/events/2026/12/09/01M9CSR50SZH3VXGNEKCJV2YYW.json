@@ -1,0 +1,16 @@
+{
+  "id": "01M9CSR50SZH3VXGNEKCJV2YYW",
+  "ts": "2026-12-09T07:02:10.713Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 80,
+    "text": "ST4ef9a52, release 3.7.0 (hv decisions 167, and 169 to 172). ALL FIVE FIXES LANDED, by hv's rule: I784eb2a (1072b783e), Id2eb82c (d295ab843), Ic762f42 (d4b6a7b81), I6166b34 (bce9a6291), I6582758 and I55a1c31 (e34138d99). THE PAIR: dc rebuilt it green at eeaa5dda14c0 (06:50:17Z to 06:52:28Z, refs/bank/dc/build/eeaa5dda14c0.log), step 2's section A. NOW: (1) the Desk runs the second look by vc's six tries (sent 06:53Z); it satisfies AC-00.4 if it passes. (2) HV DECISION 170 IS BACK WITH hv (asked through the Desk at 07:01Z): its premise, D1 at one counting finding, is false. vc's D1 count did not read on in each session part. Reading on finds a second one-name grep of source before the index: ic's session 0a3b71a6, after its third compact, line 5207 (mark_unindexed in facade.rs, main checkout). By hv decision 160, two findings means dc builds 9f8c7406 (M, refs/bank/dc/st4ef9a52/9f8c7406/plan.md) before the cut; vc recommends that. (3) vc's AC-00.5 autopsy (scratch: autopsy-ac005.json, readon2.txt). Cybri's run 7 holds the heavy, cargo and bats lanes from 06:52:39Z for about 1.5 h. WAITING FOR hv: cc's AT re-citations (hold 62) and step 2's B1 and B3. GOING ON: ic's CHANGELOG bank (hold 42). AFTER RUN 7: 9f8c7406's checks and one more rebuild if hv says build; step 2's B2; the dry run; the cut on hv's go, to local and upstream only (hv decision 164). Worktree rule: hv decision 171."
+  }
+}
