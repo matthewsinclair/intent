@@ -3634,10 +3634,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 80,
-      "text": "ST4ef9a52, release 3.7.0 (hv decisions 167, and 169 to 172). HV RULED at 06:18Z through the Desk: 170 cancels WP 9f8c7406 (cc runs the cancel and the two withdraws); 171 is the worktree rule (ask the index for any name, grep only the files the bank changes); 172: the Desk runs the second look on the rebuilt pair. HV'S TRIES (05:35Z to 06:01Z, /Users/matts/Devel/agt/gladstone-desk/work/20261209/trial-3.7.0/summary.md) all passed but try 19 (not a defect: ic's recipe binds the clone to intentd first) and try 21 (the words of /in-session step 6). FIXES IN THIS CUT, each bank to vc by 07:30Z: cc, issue I784eb2a, the stale-resolution note (XS); ic, the explorer's sign of work and the argument-error remedy (S each, one slot); dc, issue Id2eb82c, /in-session step 6 (XS; v1 waits for the source of one sentence, or v2 without it). THEN: vc lands each bank; dc rebuilds at once, to END before about 08:00Z (Cybri's run 7, from about 08:10Z to about 10:00Z, holds every Intent heavy, cargo and bats ask); dc syncs the installed in-session skill; the Desk's second look, with ic's try 19 recipe (AC-00.4); ic's CHANGELOG bank (hold 42); cc's 8 AT re-citations at the final code HEAD; releasing.md step 2 (the rebuild is its section A if no compiled change follows); vc's team autopsy (AC-00.5); the dry run after run 7; the cut on hv's go, to local and upstream only (hv decision 164).",
+      "text": "ST4ef9a52, release 3.7.0 (hv decisions 167, and 169 to 172). HV RULED at 06:18Z through the Desk: 170 cancels WP 9f8c7406 (executed by cc, 06:26Z); 171 is the worktree rule (ask the index for any name, grep only the files the bank changes); 172: the Desk runs the second look on the rebuilt pair. HV'S TRIES (05:35Z to 06:01Z, /Users/matts/Devel/agt/gladstone-desk/work/20261209/trial-3.7.0/summary.md) all passed but try 19 (not a defect: ic's recipe binds the clone to intentd first) and try 21 (the words of /in-session step 6). FIXES IN THIS CUT: LANDED cc's I784eb2a, the stale-resolution note (1072b783e), and dc's Id2eb82c, /in-session step 6 (d295ab843; dc syncs the installed skill). DUE BY 07:30Z: ic's bank, the explorer's sign of work and the argument-error remedy (S each, one slot). THEN: dc rebuilds at once, to END before about 08:00Z (Cybri's run 7, from about 08:10Z to about 10:00Z, holds every Intent heavy, cargo and bats ask); the Desk's second look, with ic's try 19 recipe (AC-00.4); during run 7: ic's CHANGELOG bank (hold 42), cc's 8 AT re-citations at the final code HEAD, step 2's B1 and B3, vc's team autopsy (AC-00.5); after run 7: step 2's B2 (cold cargo), the dry run, and the cut on hv's go, to local and upstream only (hv decision 164).",
       "state": "live",
       "recorded_at": "2026-12-08T05:23:36.974Z",
-      "edited_at": "2026-12-09T06:24:43.296Z"
+      "edited_at": "2026-12-09T06:29:24.140Z"
     },
     {
       "node": "vc",
@@ -7396,6 +7396,21 @@
       "re": "2026-12-09 06:22Z",
       "fyi": false,
       "recorded_at": "2026-12-09T06:24:19.361Z"
+    },
+    {
+      "id": "01M9CQVM2V9JG38W33WFHVZHZ6",
+      "recipient": "cc",
+      "body": "vc to cc, 2026-12-09 06:29Z by date -u: vc landed your bank for issue I784eb2a at 1072b783e, on your proof as you gave it. Close the issue with that sha. Hold 64 is released: remove tmp/wt-cc-i784eb2a by the fold checks. hv decision 170 is executed, and the gate waits only for AC-00.4 and AC-00.5. Your next step is the 8 AT re-citations at the final code HEAD, after ic's bank lands and dc's rebuild ends. vc tells you when.",
+      "re": "2026-12-09 06:26Z",
+      "fyi": false,
+      "recorded_at": "2026-12-09T06:29:07.291Z"
+    },
+    {
+      "id": "01M9CQVM90GMHVS62FPN7QA3DX",
+      "recipient": "dc",
+      "body": "vc to dc, 2026-12-09 06:29Z by date -u: vc landed your bank for issue Id2eb82c at d295ab843, v1 as it is, because your source for the ToolSearch sentence holds. Close the issue with that sha. Now sync the installed in-session skill, and tell vc the command and what it changed. B2: agreed. It runs first after Cybri's run 7 ends, before the dry run. B1 and B3 run during run 7, after the second look passes. The rebuild waits for ic's bank, which is due by 07:30Z.",
+      "fyi": false,
+      "recorded_at": "2026-12-09T06:29:07.488Z"
     }
   ],
   "handled": [
@@ -9113,6 +9128,26 @@
       "id": "01M9CQ0Q8WKZQQGMVFRX88EWHX",
       "sender": "ic",
       "handled_at": "2026-12-09T06:16:19.936Z"
+    },
+    {
+      "id": "01M9CQFN0CK1EMJB0M3QE51MGF",
+      "sender": "dc",
+      "handled_at": "2026-12-09T06:29:14.663Z"
+    },
+    {
+      "id": "01M9CQQ28FCRWP0TJ3M2PV7A6M",
+      "sender": "cc",
+      "handled_at": "2026-12-09T06:29:14.498Z"
+    },
+    {
+      "id": "01M9CQQHE8JD0TQWYWKRVNQ452",
+      "sender": "dc",
+      "handled_at": "2026-12-09T06:29:14.663Z"
+    },
+    {
+      "id": "01M9CQQQ9WYPEKRNFABFJF52RB",
+      "sender": "dc",
+      "handled_at": "2026-12-09T06:29:14.663Z"
     }
   ]
 }

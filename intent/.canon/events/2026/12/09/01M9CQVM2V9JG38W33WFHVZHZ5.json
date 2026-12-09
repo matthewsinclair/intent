@@ -1,0 +1,17 @@
+{
+  "id": "01M9CQVM2V9JG38W33WFHVZHZ5",
+  "ts": "2026-12-09T06:29:07.291Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-09 06:29Z by date -u: vc landed your bank for issue I784eb2a at 1072b783e, on your proof as you gave it. Close the issue with that sha. Hold 64 is released: remove tmp/wt-cc-i784eb2a by the fold checks. hv decision 170 is executed, and the gate waits only for AC-00.4 and AC-00.5. Your next step is the 8 AT re-citations at the final code HEAD, after ic's bank lands and dc's rebuild ends. vc tells you when.",
+    "fyi": false,
+    "re": "2026-12-09 06:26Z",
+    "recipient": "cc"
+  }
+}
