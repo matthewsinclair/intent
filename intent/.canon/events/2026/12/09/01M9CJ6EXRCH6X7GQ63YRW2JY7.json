@@ -1,0 +1,16 @@
+{
+  "id": "01M9CJ6EXRCH6X7GQ63YRW2JY7",
+  "ts": "2026-12-09T04:50:11.463Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 42,
+    "text": "The one CHANGELOG bank of 3.7.0, before releasing.md step 2. It carries the Fixed entry for issue Iedc5a6c, banked as the blob refs/bank/ic/st4ef9a52/chlog/iedc5a6c-draft (git cat-file -p prints it), checked against cc's landing at 8991949e1. It changes the heading `## [X.Y.Z] - in progress` to `## [3.7.0] - in progress` (hv decision 167, vc's yes at 2026-12-09 04:49Z), because the cut's notes_check refuses a version with no heading of its own. It also takes any entry that hv's tries or the ruling on WP 9f8c7406 add. CONDITION: vc says that no other entry is due, after hv's tries and hv's ruling on 9f8c7406. Then, at main's tip: put each entry in its section, check each new entry against its landing, bank with no run (no code changes), and send vc the bank."
+  }
+}

@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 811594be-2a88-4f23-96fe-175c7820fb72
-heartbeat_at: 2026-12-09 04:46Z
+heartbeat_at: 2026-12-09 04:50Z
 status: active
-focus: "2026-12-09 04:46Z by date -u: ic is back after the night's fold (hv decision 168). ic sent vc its plan and holds for vc's go. Open: hold 42, the one CHANGELOG bank before the rebuild, with the heading [3.7.0]; faults from hv's tries on the pair at 878b33a6473e."
+focus: "2026-12-09 04:50Z by date -u: vc gave ic its GO at 04:49Z. dc builds the pair at 473294caa318 for hv's tries, and ic commits nothing until dc's END. Hold 42 stands, with the heading [3.7.0], until vc's word after hv's tries and the ruling on 9f8c7406. Faults from hv's tries in ic's remit come on vc's brief."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- The next CHANGELOG bank, one bank before the rebuild (vc's message after dc's END at 17:36Z). It carries the Fixed entry for issue Iedc5a6c, banked as the blob refs/bank/ic/st4ef9a52/chlog/iedc5a6c-draft (git cat-file -p prints it). ic checked it against cc's landing at 8991949e1 and cc's measures in its message, on vc's word after the fold. It also takes any entry that hv's tries or the ruling on WP 9f8c7406 add. This hold releases when vc says that no other entry is due before the rebuild. Then, at main's tip: put the entry in the release's Fixed section, check each new entry against its landing, bank with no run (no code changes), and send vc the bank. (edited)
+- The one CHANGELOG bank of 3.7.0, before releasing.md step 2. It carries the Fixed entry for issue Iedc5a6c, banked as the blob refs/bank/ic/st4ef9a52/chlog/iedc5a6c-draft (git cat-file -p prints it), checked against cc's landing at 8991949e1. It changes the heading `## [X.Y.Z] - in progress` to `## [3.7.0] - in progress` (hv decision 167, vc's yes at 2026-12-09 04:49Z), because the cut's notes_check refuses a version with no heading of its own. It also takes any entry that hv's tries or the ruling on WP 9f8c7406 add. CONDITION: vc says that no other entry is due, after hv's tries and hv's ruling on 9f8c7406. Then, at main's tip: put each entry in its section, check each new entry against its landing, bank with no run (no code changes), and send vc the bank. (edited)
 
 ## Watch-outs
 
