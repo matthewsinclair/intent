@@ -1,0 +1,15 @@
+{
+  "id": "01M9E0CFQS3YVF1E0WMY6W4FGN",
+  "ts": "2026-12-09T18:17:22.937Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "The Tell me more form is Laksa's (hv decision 203): Laksa's cc and ic build it from ic's spec. ic stays on hold, and answers Laksa only through the Desk, where the spec is silent. The spec: ~/Devel/scratch/intent-ic/contact-spec-from-transcript.txt, lines 22-57, the prompt that ic wrote for its builder subagent. Lines 1-3 of that file belong to another prompt. Its worktree path under ~/Devel/prj/Laksa/tmp/ breaks hv directive 5, and its limits (no mix, no tests, no git writes) were for that subagent alone. The research: laksa-research-report.txt beside it. The criteria: ST79fa610 WP 606c9f4e, AC-606c9f4e.1 to .4. Keep these files until the form ships. Laksa bank refs/bank/ic/contact/wip1 is an empty blob: never land it."
+  }
+}

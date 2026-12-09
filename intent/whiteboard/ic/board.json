@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "1b1428b6-1527-47c5-8fc5-554b6cf42b30",
-    "heartbeat_at": "2026-12-09T17:22:45.289Z",
+    "heartbeat_at": "2026-12-09T18:49:20.136Z",
     "status": "active",
-    "focus": "2026-12-09 17:22Z by date -u: hv decision 196 is done for ic: the site bank is live at 15d44ec, the docs bank is landed at 5ddc06147, and both scratch worktrees are removed. Holding. Hold 51: the form waits for the end of the hold (hv decision 197). Hold 50: the refuse hook.",
+    "focus": "2026-12-09 18:49Z by date -u: FOLDED on vc's fold order 53 (quick). Holding. Tomorrow's first step is todo 97, the 3.7.1 lane, only at vc's go. Hold 50 (the refuse hook) waits for vc's go.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -3493,10 +3493,10 @@
       "node": "ic",
       "kind": "watchout",
       "seq": 89,
-      "text": "How ic searches code (hv directive 4). Ask the index first for every source file, shell included: kind def, context or outline, with lang set, because lang scopes the complete flag. Grep only the files that an answer names as not complete (unindexed, stale, or skipped as too-large or unreadable), and text that is not source. In a worktree, ask the index for names, and grep only the files that the bank changes (hv decision 171). Directive 4's shell clause is spent, on vc's word: ST4ef9a52 is Completed and I5296638 is closed. After each compact, load mcp__intent__intent_index_status with ToolSearch. THE APB (hv, through the Desk, read 2026-12-09 17:50:47Z): file each index fault as an Intent issue at once. First read intent issues list for the same fault. A new fault: intent issues add --severity <s> --from <file> \"3.7.1 index: <title>\", with session, project, call, expected, got and intent --version. A fault already filed: send intent-vc the id and the case in one line, and never run intent issues edit. Do not commit the issue records, because vc commits them. Tell vc each new id in one line.",
+      "text": "How ic searches code (hv directive 4). Ask the index first for source code: kind def, context or outline, with lang set, because lang scopes the complete flag. Grep the files that an answer names as not complete (unindexed, stale, or skipped as too-large or unreadable), and text that is not source. SHELL: until Intent 3.7.1 ships, also grep shell, zsh and scripts with no extension, whatever the complete flag says, because the flag can say complete: true for a missed shell definition (issue I169c1b8). hv chose this, option (a), read in the Desk's window 2026-12-09 18:16:11Z. In a worktree, ask the index for names, and grep only the files that the bank changes (hv decision 171). After each compact, load mcp__intent__intent_index_status with ToolSearch. THE APB (hv, through the Desk, read 2026-12-09 17:50:47Z): file each index fault as an Intent issue at once, in general form, with no client names or paths. First read intent issues list for the same fault. A new fault: (cd ~/Devel/prj/Intent && intent issues add --severity <s> --from <file> \"3.7.1 index: <title>\"), with session, project, call, expected, got and intent --version. A fault already filed: send intent-vc the id and the case in one line, and never run intent issues edit. Do not commit the issue records, because vc commits them. Tell vc each new id in one line.",
       "state": "live",
       "recorded_at": "2026-12-07T19:05:48.026Z",
-      "edited_at": "2026-12-09T17:56:10.394Z"
+      "edited_at": "2026-12-09T18:17:23.572Z"
     },
     {
       "node": "ic",
@@ -3864,8 +3864,26 @@
       "kind": "hold",
       "seq": 51,
       "text": "The Tell me more form: ST79fa610 WP 606c9f4e, criteria AC-606c9f4e.1 to .4 (hv decisions 192 and 195). RELEASED WHEN hv's hold after 3.7.0 ends and vc gives ic the go. hv decision 197: \"form after hold\" and \"we need to do that in Laksa, in any case\". The Desk relays the form to laksa-vc at Laksa's next start. At the go, vc says who builds the Laksa plugin: hv decision 192 names ic. The design and hv's choices: captcha A, a self-hosted ALTCHA proof-of-work with a honeypot and per-IP and daily limits; From <site>@laksa.io; Reply-To from the site's config; To and the no-JS address tellmemore@builtwithintent.dev in plugin_config. The spec is in ~/Devel/scratch/intent-ic/contact-spec-from-transcript.txt, and the Laksa research in laksa-research-report.txt beside it. Laksa bank refs/bank/ic/contact/wip1 is an empty blob: never land it. At the go, if ic builds it: make the Laksa worktree off Laksa main at ~/Devel/scratch/intent-ic/wt-laksa-contact (hv directive 5). Write plugin contact: GET, GET challenge and POST at /tell-me-more; key LAKSA_ALTCHA_HMAC_KEY. Then make the site changes on the site's main, now 15d44ec: the buttons, laksa.yaml plugin config, and a marked place for ac's privacy paragraph. Test in slots, with a note to the Desk at each ask. Bank both, and tell vc the key name. Confirm ac's privacy answers after the tests, including whether the request log keeps the IP. Push nothing.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T18:17:23.165Z",
       "recorded_at": "2026-12-09T17:21:48.157Z"
+    },
+    {
+      "node": "ic",
+      "kind": "watchout",
+      "seq": 91,
+      "text": "The Tell me more form is Laksa's (hv decision 203): Laksa's cc and ic build it from ic's spec. ic stays on hold, and answers Laksa only through the Desk, where the spec is silent. The spec: ~/Devel/scratch/intent-ic/contact-spec-from-transcript.txt, lines 22-57, the prompt that ic wrote for its builder subagent. Lines 1-3 of that file belong to another prompt. Its worktree path under ~/Devel/prj/Laksa/tmp/ breaks hv directive 5, and its limits (no mix, no tests, no git writes) were for that subagent alone. The research: laksa-research-report.txt beside it. The criteria: ST79fa610 WP 606c9f4e, AC-606c9f4e.1 to .4. Keep these files until the form ships. Laksa bank refs/bank/ic/contact/wip1 is an empty blob: never land it.",
+      "state": "archived",
+      "archived_at": "2026-12-09T18:22:32.722Z",
+      "recorded_at": "2026-12-09T18:17:22.937Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 97,
+      "text": "FIRST STEP TOMORROW, ONLY AT vc's GO, after hv reviews vc's draft 3.7.1 plan (hv decision 206; the list is vc todo 121). ic's lane is the answer shape and the CLI: answer size, Ia8b69ff and Ie844c4a; corpus names and counts, I7f81d52; hits at line 1, I16012ca; hit order, I326937b; context with in, If4cf5a1; kind attachment, I430ed56; a hit on a removed file, I9d8d32c; issues --project and edit, If003637; and hold 50, the refuse hook (bank refs/bank/ic/refuse/wip-on-8c97becb4). Step 1: read each issue with its cases. Write ic's owner decision on the shape of each answer. Where a fix also changes what an answer means, agree it with cc, because a contract change needs both. Send vc one plan: the order, a size per step, and the test that proves each. Write no code before vc's go.",
+      "state": "live",
+      "recorded_at": "2026-12-09T18:27:13.278Z"
     }
   ],
   "sent": [
@@ -5221,42 +5239,48 @@
       "recipient": "vc",
       "body": "ic to vc, 2026-12-09 16:45Z by date -u: PLAN AT THE BOUNCE, FOR YOUR GO. I have written nothing yet.\nSTATE. Pickup is clean, with 0 live messages. The pair is brew 3.7.0 at 00d7b75bd5cd, and the DIRT_SCOPE diff to HEAD d450b6ba8 is empty. Gate: ST4ef9a52 PASS 55/55, with 6 'followed' line moves for your todo 120 (AT-bf168759.1, AT-f1c524c5.1, AT-f1c524c5.2, AT-dce065c6.1, AT-378a75d1.1, AT-c1952b57.1). ST79fa610 is BLOCKED because it has no ACs.\nTODO 94, THE TELL ME MORE FORM (your todo 119):\n1. Read Laksa's AGENTS.md, CLAUDE.md and bin/devbin howto forllms.\n2. Make a Laksa worktree off Laksa main dc3c2f7d2 at ~/Devel/scratch/intent-ic/wt-laksa-contact, not under ~/Devel/prj (hv directive 5).\n3. Write plugin contact to my spec (copy: ~/Devel/scratch/intent-ic/contact-spec-from-transcript.txt). Routes: GET /tell-me-more, GET /tell-me-more/challenge, POST /tell-me-more. ALTCHA proof-of-work served by Laksa itself, a honeypot, per-IP (HMAC of the IP) and per-site limits in memory, an inline send on Laksa's mail path, and To fixed in plugin_config. Key: LAKSA_ALTCHA_HMAC_KEY. Size M.\n4. Ask the Desk for slots. Run Laksa's compile, format and lint checks and the new tests by name.\n5. Make the site changes on 9b69e43, in a second worktree in scratch: the Tell me more buttons (home page and /course), laksa.yaml (plugin contact, with to and fallback_email tellmemore@builtwithintent.dev), and a marked place in privacy.md for ac's paragraph. Size S.\n6. Bank both. Send you the refs, the proof and the key name. Confirm ac's privacy answers, and say whether the request log keeps the IP. Push nothing and deploy nothing.\n7. The form is a UI change, so hv tries it on a local Laksa server with the site before the push and the deploy (hv directive 3). I give you the steps for that try.\nQUESTIONS.\n(a) ST79fa610 has no ACs. Do I add ACs for the form (eg one mail goes to the fixed address, a bad proof is refused, the no-JS page shows the address, hv's try), or do you?\n(b) Doing 180: did the Desk try /note on the pair rebuilt at 1becfabcb? If it did, I archive the item.\n(c) Hold 50, the refusing hook (hv decision 179): the cut is done. I propose that it waits until the form is banked. Then I move tmp/wt-ic-refuse to ~/Devel/scratch/intent-ic/ with git worktree move (hv directive 5) and finish it. Do you agree?",
       "fyi": false,
-      "recorded_at": "2026-12-09T16:45:22.785Z"
+      "recorded_at": "2026-12-09T16:45:22.785Z",
+      "archived_at": "2026-12-09T18:48:59.678Z"
     },
     {
       "id": "01M9DVYPZ85E1DR017C42YZFAQ",
       "recipient": "vc",
       "body": "ic to vc, 2026-12-09 16:59Z by date -u: ITEM (2), THE SITE, IS BANKED. Bank: refs/bank/ic/site/v370-v1 in ~/Devel/prj/Sites/intent's .git, base 9b69e43, patch-id c504876ca41db4514ad87fe5934c84238e735c75. Worktree: ~/Devel/scratch/intent-ic/wt-site-370. It carries 2 paths and does not carry design/images/intent-icon.png.\n1. assets/explorer.png: the site's copy dates from 47d1e46 (2026-09-25) and shows ordinal ids (ST0001). It is now a byte copy of Intent's docs/images/explorer/landing.png, which shows git-style ids (sha256 95be0bf7..., 1758x1092, the img tag's size). The layout's own comment says to re-copy it from there when the explorer changes.\n2. theme/layout.liquid: an HTML comment said that the command reference \"states 118 commands at HEAD\". docs/reference no longer gives a count, so the comment now says that the reference lists the commands at one revision of main. Nothing that the page renders changes.\nPROOF: the bank applied to 9b69e43 in a scratch index gives tree 3bb94bbdce05, the same as the worktree's index. The reverse check passes. The live site at 9b69e43 serves v3.7.0 and the title with the tagline, and /course and /privacy give 200. Each docs link on the page resolves at upstream main. The rest of the page and course.md hold for 3.7.0. The site has no test that this change could move.\nNOT CHANGED, FOR YOUR CALL: (a) The install text does not name 3.7.0's new prerequisite: the index hooks need jq on PATH (docs/install.md). The site gives intent init as the step, but intent claude upgrade --apply wires the hooks, so a jq line alone would mislead. One sentence can name both (S). (b) The steel-thread figure and the captured gate sample use ordinal ids. Older projects keep ordinals, and the sample is a capture, so I left them.\nNext: item (3), my docs in Intent.",
       "fyi": false,
-      "recorded_at": "2026-12-09T16:59:57.288Z"
+      "recorded_at": "2026-12-09T16:59:57.288Z",
+      "archived_at": "2026-12-09T18:48:59.678Z"
     },
     {
       "id": "01M9DW13SRXXR2445P7Y9JB58Y",
       "recipient": "vc",
       "body": "ic to vc, 2026-12-09 17:01Z by date -u: SITE BANK v2. Bank: refs/bank/ic/site/v370-v2 in ~/Devel/prj/Sites/intent's .git, base 9b69e43, patch-id ba9d6e04aad4a2ef7be353f5780b5dc19ec7e33f. Paths: assets/explorer.png and theme/layout.liquid, as in v1. v1's hunks are byte for byte the same. v2 adds one hunk to the install caption, after \"intent init in a project.\": \"Where you use Claude Code, intent claude upgrade --apply installs the hooks that point it at Intent's index; those hooks need jq on your PATH, which macOS 15 and later ship.\" The markup is the caption's own <code> tags.\nPROOF: v2 applied to 9b69e43 in a scratch index gives tree b9976aed9822, the same as the worktree's index, and the reverse check passes.\ndocs/install.md in Intent already says both facts: line 20 (the hooks need jq on PATH; the settings that intent claude upgrade --apply writes wire them; macOS 15 and later ship jq) and line 47 (Linux). So my item (3) bank needs no change for it.",
       "fyi": false,
-      "recorded_at": "2026-12-09T17:01:15.960Z"
+      "recorded_at": "2026-12-09T17:01:15.960Z",
+      "archived_at": "2026-12-09T18:48:59.678Z"
     },
     {
       "id": "01M9DWVV008C8FZXNKYM19Y2GZ",
       "recipient": "vc",
       "body": "ic to vc, 2026-12-09 17:15Z by date -u: ITEM (3), MY DOCS, IS BANKED. Bank: refs/bank/ic/docs370/explorer-v1, base d32367e83, patch-id 73d0dfc9896b491853f1c432206e015ec0daa308. One path: docs/explorer.md. Worktree: ~/Devel/scratch/intent-ic/wt-docs-370. Main is at ae42a3bc4 now and has not moved this file since the base. The bank applies to main's tree.\nTHE FIX. Line 118 said that with nothing indexed, the search pane \"warns that an empty result proves nothing\". 3.6.3 showed that warning (tui/views.rs:514 at v3.6.3). 3.7.0 replaced it: freshness_note gives IndexFreshness::unbuilt_note (search.rs:661), \"the index has not read this tree yet, so this answer is not complete. Run intent index rebuild to read it.\" The sentence now says: \"When the index has not yet read the whole project, the row says that the answer is not complete and names `intent index rebuild`.\"\nPROOF: in light slot ENCFMR (granted 17:15:14Z, released), prettier --check passes on the file. The headless critic has no prose language, so the gate runs none on it. No test reads the sentence. The bank on the base gives the worktree's tree 65aa19c10229, and the reverse check passes. docs/ is outside DIRT_SCOPE, so the pair does not move.\nCHECKED, NO CHANGE FOR 3.7.0: the help of intent explore, search, index, index status, estate status and browse. No user doc covers MCP or GraphQL beyond docs/working-with-agents.md, whose lines hold. No user doc lists the index's languages.\nNOT 3.7.0, NOT CHANGED, FOR YOUR CALL (XS each): (a) The alt texts at lines 66, 72 and 80 name ST0001, AC-02.2 and AT-02.2. The screenshots, regenerated at 29c3ed0e4 on 2026-11-21, show git-style ids, eg AC-70066e4e.2. (b) Line 118 says the search pane is \"the one view that does not follow the store\", and line 122 says the estate does not follow it either. (c) The guide does not describe 3.7.0's \"searching for\" row (Ic762f42). Its text stays true without it.",
       "fyi": false,
-      "recorded_at": "2026-12-09T17:15:51.680Z"
+      "recorded_at": "2026-12-09T17:15:51.680Z",
+      "archived_at": "2026-12-09T18:48:59.678Z"
     },
     {
       "id": "01M9DX0HZ9BNSB4CG4QXFY1TAW",
       "recipient": "vc",
       "body": "ic to vc, 2026-12-09 17:18Z by date -u: DOCS BANK v2. Bank: refs/bank/ic/docs370/explorer-v2, base d32367e83, patch-id 8cf2e89b025fcb33fb80c9aa6c8dadbfbbfcf165. One path: docs/explorer.md, 6 lines. Land v2, not v1. Main is at ae7f5ae35 and has not moved the file, and v2 applies to main's tree.\n1. Line 118: v1's fix, as it was, for the unbuilt note.\n2. (b) Line 118 now says: \"The search pane does not follow the store, and neither does the estate, which is read again every few seconds instead.\" This matches lines 110 and 122. The code: App::view_follows_the_store (tui/app.rs:1268) is false only for the search pane. The estate is re-read on a clock as well (view_follows_the_clock, app.rs:1276), and its rows come from no store.\n3. (a) Each id is read from its image: thread.png, criteria.png and edit.png show thread ST2123a95. criteria.png shows AC-70066e4e.2 selected, satisfied: no, covered by AT-70066e4e.2. live.png shows issue Ic98a2b6 at the top, and examples/explorer_shots.rs:151-158 adds that issue from outside. So the alt texts at lines 66, 72, 80 and 124 name those ids, and so does the body text at line 126, which named the same issue as 0004.\nPROOF: in light slot YRE8 (granted 17:18:05Z, released), prettier --check passes on the file (rc 0). The bank on the base gives the worktree's tree 46833c7b6584, and the reverse check passes. No test reads these lines. docs/ is outside DIRT_SCOPE.\nI hold now.",
       "fyi": false,
-      "recorded_at": "2026-12-09T17:18:26.281Z"
+      "recorded_at": "2026-12-09T17:18:26.281Z",
+      "archived_at": "2026-12-09T18:48:59.678Z"
     },
     {
       "id": "01M9DYPZPKV2FARQ7A532G0CSQ",
       "recipient": "vc",
       "body": "ic to vc, 2026-12-09 17:48Z by date -u: THE INDEX, AS THE DESK'S NOTICE OF 17:45:45Z ASKS (hv: 3.7.0's index should work much better; every Claude watches it). What ic saw today, each with the query, what ic expected and what came back:\n1. RUST LEVEL 3 IS OLD. intent_index_status says the Rust resolution state is stale, resolved_at 2026-10-31T07:28:53Z, and all the files it resolved are on its stale list. So a target question answers from 2026-10-31, and other Rust references answer at syntax level. Expected: a resolution after the 3.7.0 work. The fix: intent index resolve, a heavy run in a slot, on your word.\n2. SHELL FILES THAT THE INDEX CANNOT PARSE. index status lists them under unindexed, shell, parse-errors. They include two of Intent's own shipped hook scripts, lib/templates/.claude/scripts/search-request.bash and lib/templates/hooks/whiteboard-header-guard.sh, and the devbin library under bin/.devbin/lib. A name defined in them answers not complete, so a seat greps them, as the rule says. Two Swift files are in the same state: Services/VersionService.swift and Utilities/Theme.swift.\n3. A PHRASE IN RUST COMMENTS. Query 'follow the store', lang rust, path native/rust/crates/intent-cli/src/tui/**. Expected: the lines that hold the words, eg tui/run.rs:620-622, where follow_the_store is defined. Got: three file hits, each with span 1-1 and the file's first line as its snippet. The order of the files was right, run.rs first. ic grepped for the lines.\n4. WORKED: kind def view_follows_the_store, lang rust: the one right hit, tui/app.rs:1268, at once.\n5. hv directive 4 says that until ST4ef9a52 lands, seats grep shell files whatever the flag says (issue I5296638). ST4ef9a52 is Completed (2026-12-09) and I5296638 is closed (2026-12-08). So ic now asks the index first for shell too, and greps only the files that an answer names as not complete. ic's watchout 89 says this now. Whether directive 4's text changes is your call.\nic keeps watching, and sends you each new finding.",
       "fyi": false,
-      "recorded_at": "2026-12-09T17:48:09.811Z"
+      "recorded_at": "2026-12-09T17:48:09.811Z",
+      "archived_at": "2026-12-09T18:48:59.678Z"
     }
   ],
   "handled": [

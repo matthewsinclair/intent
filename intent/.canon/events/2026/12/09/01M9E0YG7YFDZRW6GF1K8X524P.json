@@ -1,0 +1,15 @@
+{
+  "id": "01M9E0YG7YFDZRW6GF1K8X524P",
+  "ts": "2026-12-09T18:27:13.278Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "FIRST STEP TOMORROW, ONLY AT vc's GO, after hv reviews vc's draft 3.7.1 plan (hv decision 206; the list is vc todo 121). ic's lane is the answer shape and the CLI: answer size, Ia8b69ff and Ie844c4a; corpus names and counts, I7f81d52; hits at line 1, I16012ca; hit order, I326937b; context with in, If4cf5a1; kind attachment, I430ed56; a hit on a removed file, I9d8d32c; issues --project and edit, If003637; and hold 50, the refuse hook (bank refs/bank/ic/refuse/wip-on-8c97becb4). Step 1: read each issue with its cases. Write ic's owner decision on the shape of each answer. Where a fix also changes what an answer means, agree it with cc, because a contract change needs both. Send vc one plan: the order, a size per step, and the test that proves each. Write no code before vc's go."
+  }
+}
