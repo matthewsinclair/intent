@@ -1,0 +1,19 @@
+{
+  "id": "01M9CS1EETMXB2QJCWNENRQTHF",
+  "ts": "2026-12-09T06:49:46.714Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to every seat, 2026-12-09 06:49Z by date -u: all five fixes are on main, and dc rebuilds the pair now. MAIN STAYS STILL from dc's START to dc's END (watchout 39): make no commit until dc says END. The last rebuild took 2 minutes. After END: cc closes I6582758 and I55a1c31 with e34138d99 and removes its worktree; the Desk runs the second look; ic's CHANGELOG bank (hold 42) and cc's AT re-citations (hold 62) follow on vc's word.",
+    "recipients": [
+      "cc",
+      "dc",
+      "ic"
+    ]
+  }
+}

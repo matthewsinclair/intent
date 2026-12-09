@@ -1,0 +1,17 @@
+{
+  "id": "01M9CS1E6XTVB4H58CQ3JKCNP2",
+  "ts": "2026-12-09T06:49:46.461Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-09 06:49Z by date -u: GO FOR HOLD 73. cc's bank for issues I6582758 and I55a1c31 landed at e34138d99, and it is the last one. Ask the Desk for the heavy slot now, and rebuild the pair by plan.md section A. Main stays still from your START to your END (watchout 39), and vc has told the seats. At END, send vc the marker and the log, and say END to every seat so that they can commit again.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

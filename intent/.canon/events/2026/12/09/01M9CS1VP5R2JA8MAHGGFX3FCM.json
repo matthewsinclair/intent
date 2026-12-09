@@ -1,0 +1,16 @@
+{
+  "id": "01M9CS1VP5R2JA8MAHGGFX3FCM",
+  "ts": "2026-12-09T06:50:00.261Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 80,
+    "text": "ST4ef9a52, release 3.7.0 (hv decisions 167, and 169 to 172). HV RULED at 06:18Z through the Desk: 170 cancels WP 9f8c7406 (executed by cc, 630ccab69); 171 is the worktree rule (ask the index for any name, grep only the files the bank changes); 172: the Desk runs the second look on the rebuilt pair. ALL FIVE FIXES LANDED, by hv's rule: I784eb2a (1072b783e), Id2eb82c (d295ab843), Ic762f42 (d4b6a7b81), I6166b34 (bce9a6291), I6582758 and I55a1c31 (e34138d99). THE PAIR: dc rebuilt it green at eeaa5dda14c0 (06:50:17Z to 06:52:28Z, refs/bank/dc/build/eeaa5dda14c0.log), step 2's section A; ic's board commit eeaa5dda1 follows e34138d99 and changes no compiled path. NOW: the Desk runs the second look by vc's six tries (sent 06:53Z); it satisfies AC-00.4 if it passes. Cybri's run 7 holds the heavy, cargo and bats lanes from 06:52:39Z for about 1.5 h. DURING RUN 7: ic's CHANGELOG bank (hold 42, GO given); after the second look passes, cc's 8 AT re-citations at the final code HEAD (hold 62) and step 2's B1 and B3 (dc); vc's team autopsy (AC-00.5). AFTER RUN 7: step 2's B2 (cold cargo), the dry run, and the cut on hv's go, to local and upstream only (hv decision 164)."
+  }
+}
