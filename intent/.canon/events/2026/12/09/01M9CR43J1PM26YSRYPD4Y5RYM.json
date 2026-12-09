@@ -1,0 +1,17 @@
+{
+  "id": "01M9CR43J1PM26YSRYPD4Y5RYM",
+  "ts": "2026-12-09T06:33:45.281Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-09 06:33Z by date -u, FYI: your sync report is accepted. vc confirmed the exit 1 with intent claude skills sync in-session --dry-run, which writes nothing: estate-fold needs a decision, and the name does not narrow the verdict. vc sent it to cc as a finding in cc's remit. Hold 73 stands for vc's word that the last bank has landed.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}
