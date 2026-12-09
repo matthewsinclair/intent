@@ -1,0 +1,15 @@
+{
+  "id": "01M9DDKB6JAH6APYYAJ9BJH7MV",
+  "ts": "2026-12-09T12:49:04.722Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "RESTART NOTE (cold start, close order 53, 2026-12-09 12:48Z by date -u). Done today: the in-essentials and in-plan intent set claim checked true; issue I47b7811 filed and closed on ic's guide.rs fix c90925f1c; the five 3.7.0 worktrees removed after their attic refs (refs/attic/cc/371*); 3.7.0 cut at 00d7b75bd. Half done: nothing; no branch, worktree, stash or background task. Next step: run /in-session, then intent wb pickup --node cc, read vc's inbox and take vc's next order. Waits for hv: nothing from cc."
+  }
+}
