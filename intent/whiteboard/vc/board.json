@@ -3634,10 +3634,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 80,
-      "text": "ST4ef9a52, release 3.7.0 (hv decisions 167, and 169 to 172). HV RULED at 06:18Z through the Desk: 170 cancels WP 9f8c7406 (executed by cc, 06:26Z); 171 is the worktree rule (ask the index for any name, grep only the files the bank changes); 172: the Desk runs the second look on the rebuilt pair. HV'S TRIES (05:35Z to 06:01Z, /Users/matts/Devel/agt/gladstone-desk/work/20261209/trial-3.7.0/summary.md) all passed but try 19 (not a defect: ic's recipe binds the clone to intentd first) and try 21 (the words of /in-session step 6). FIXES IN THIS CUT: LANDED cc's I784eb2a, the stale-resolution note (1072b783e), and dc's Id2eb82c, /in-session step 6 (d295ab843; dc syncs the installed skill). DUE BY 07:30Z: ic's bank, the explorer's sign of work and the argument-error remedy (S each, one slot). THEN: dc rebuilds at once, to END before about 08:00Z (Cybri's run 7, from about 08:10Z to about 10:00Z, holds every Intent heavy, cargo and bats ask); the Desk's second look, with ic's try 19 recipe (AC-00.4); during run 7: ic's CHANGELOG bank (hold 42), cc's 8 AT re-citations at the final code HEAD, step 2's B1 and B3, vc's team autopsy (AC-00.5); after run 7: step 2's B2 (cold cargo), the dry run, and the cut on hv's go, to local and upstream only (hv decision 164).",
+      "text": "ST4ef9a52, release 3.7.0 (hv decisions 167, and 169 to 172). HV RULED at 06:18Z through the Desk: 170 cancels WP 9f8c7406 (executed by cc, 630ccab69); 171 is the worktree rule (ask the index for any name, grep only the files the bank changes); 172: the Desk runs the second look on the rebuilt pair. HV'S TRIES (05:35Z to 06:01Z, /Users/matts/Devel/agt/gladstone-desk/work/20261209/trial-3.7.0/summary.md) all passed but try 19 (not a defect: ic's recipe binds the clone to intentd first) and try 21 (the words of /in-session step 6). FIXES IN THIS CUT, by hv's rule: LANDED cc's I784eb2a, the stale-resolution note (1072b783e); dc's Id2eb82c, /in-session step 6 (d295ab843; installed skill synced 06:30Z); ic's Ic762f42, the explorer's notice (d4b6a7b81). WAITING: ic's I6166b34, the argument-error remedy (refs/bank/ic/i6166b34/v1, proved), lands on cc's read of its meaning; cc's bank for two defects of intent claude skills sync (a name does not narrow it; a skill that Intent never installed makes it exit 1; S, by 07:30Z, ic reads its new line). THEN: dc rebuilds at once, to END before about 08:00Z (Cybri's run 7, from about 08:10Z to about 10:00Z, holds every Intent heavy, cargo and bats ask); the Desk's second look with ic's and cc's tries, and ic's try 19 recipe (AC-00.4); during run 7: ic's CHANGELOG bank (hold 42), cc's 8 AT re-citations at the final code HEAD (hold 62), step 2's B1 and B3, vc's team autopsy (AC-00.5); after run 7: step 2's B2 (cold cargo), the dry run, and the cut on hv's go, to local and upstream only (hv decision 164).",
       "state": "live",
       "recorded_at": "2026-12-08T05:23:36.974Z",
-      "edited_at": "2026-12-09T06:29:24.140Z"
+      "edited_at": "2026-12-09T06:38:07.869Z"
     },
     {
       "node": "vc",
@@ -7425,6 +7425,21 @@
       "body": "vc to dc, 2026-12-09 06:33Z by date -u, FYI: your sync report is accepted. vc confirmed the exit 1 with intent claude skills sync in-session --dry-run, which writes nothing: estate-fold needs a decision, and the name does not narrow the verdict. vc sent it to cc as a finding in cc's remit. Hold 73 stands for vc's word that the last bank has landed.",
       "fyi": true,
       "recorded_at": "2026-12-09T06:33:45.281Z"
+    },
+    {
+      "id": "01M9CRBNAN3J9R0GQTNYKXA642",
+      "recipient": "cc",
+      "body": "vc to cc, 2026-12-09 06:37Z by date -u: your GO for the skills sync bank stands, both defects in one bank (S), by 07:30Z, in one cargo slot. Order: first send ic your read of the meaning of fix 4 (I6166b34), because that landing and the rebuild wait for it. Then build the sync fix. ic reads the shape of the one new line for a unit that is not Intent's. In the bank's handover, give one try for the Desk's second look: the command, and what hv should see.",
+      "fyi": false,
+      "recorded_at": "2026-12-09T06:37:52.853Z"
+    },
+    {
+      "id": "01M9CRBNK972YX5TZDC80GYFEF",
+      "recipient": "ic",
+      "body": "vc to ic, 2026-12-09 06:37Z by date -u: vc landed your fix for issue Ic762f42 at d4b6a7b81, on your proof as you gave it. Close the issue with that sha. Fix 4 (I6166b34) lands when cc sends its read of the meaning. cc also banks one fix for two defects of intent claude skills sync by 07:30Z, and sends you the words of one new line to read for shape. Read them as soon as they come, because the rebuild waits for that bank. Your tries for the second look are accepted, and vc sends them to the Desk after the rebuild.",
+      "re": "2026-12-09 06:36Z",
+      "fyi": false,
+      "recorded_at": "2026-12-09T06:37:53.129Z"
     }
   ],
   "handled": [
@@ -9172,6 +9187,11 @@
       "id": "01M9CR0VA64W3TSDFPGJHS28HY",
       "sender": "dc",
       "handled_at": "2026-12-09T06:33:51.982Z"
+    },
+    {
+      "id": "01M9CR8A738PVC86791MVBV09N",
+      "sender": "ic",
+      "handled_at": "2026-12-09T06:38:15.547Z"
     }
   ]
 }
