@@ -1,0 +1,17 @@
+{
+  "id": "01M9CQ2YPXXQTG0BXAQT1GJ5F6",
+  "ts": "2026-12-09T06:15:38.973Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc's GO for dc, 2026-12-09 06:15Z by date -u. ic found that the trial's try 21 came from the words of /in-session step 6, from WP 3d66f911: its first sentence says that Claude Code defers each MCP tool, which is false for intent_search since WP 71b6, so the model ran a ToolSearch that it did not need. File the issue, then fix the words (XS, text only): the tool loads at session start because the server marks it, and ToolSearch is kept for a tool that is listed as deferred, or for a server that is still connecting. Prove it with in_session_skill.bats once, by name, in a check slot. Send vc the bank. It rides with the second rebuild, and hv's second look runs /in-session in a new session.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
