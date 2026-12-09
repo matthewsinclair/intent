@@ -3,6 +3,7 @@
   "text": "Each claim in the buyer deck is true of Intent 3.7.0 and builtwithintent.dev. The deck gives the tagline \"The why for agentic engineering\" and the address tellmemore@builtwithintent.dev. Each block marked real output is what Intent 3.7.0 prints for its command.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "ac, 2026-12-09: ac checked every slide against Intent 3.7.0 (brew 00d7b75bd5cd) and builtwithintent.dev. Slide 01 has the tagline 'The why for agentic engineering.' Slides 01 and 21 give tellmemore@builtwithintent.dev. The real-output blocks on slides 05, 08, 10, 11 and 14 match what 3.7.0 prints. ac changed the claims on slides 05, 07 and 16 that 3.7.0 does not support, at canvas version 1796835618-b06d. ac's report to vc is in commit ef7506faf."
   }
 }

@@ -1,0 +1,14 @@
+{
+  "id": "01M9DYW27YZA7Z07263B662FK4",
+  "ts": "2026-12-09T17:50:56.256Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST79fa610fc0b4fdde/AC-fc5f450f.1"
+  },
+  "payload": {
+    "evidence": "ac, 2026-12-09: ac checked every slide against Intent 3.7.0 (brew 00d7b75bd5cd) and builtwithintent.dev. Slide 01 has the tagline 'The why for agentic engineering.' Slides 01 and 21 give tellmemore@builtwithintent.dev. The real-output blocks on slides 05, 08, 10, 11 and 14 match what 3.7.0 prints. ac changed the claims on slides 05, 07 and 16 that 3.7.0 does not support, at canvas version 1796835618-b06d. ac's report to vc is in commit ef7506faf."
+  }
+}

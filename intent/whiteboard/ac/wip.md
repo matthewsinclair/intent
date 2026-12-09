@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: 062cff51-5de4-4e02-a5e2-cae3a6934b78
-heartbeat_at: 2026-12-09 17:24Z
+heartbeat_at: 2026-12-09 17:50Z
 status: active
-focus: "2026-12-09 17:24Z by date -u: on hv's word, the rebuilt PDF replaces hv's two exports in _out. Holding (hv decision 196): hold 5 waits for hv to call the deck final; hold 6 waits for the hold to end and the Laksa form work to start."
+focus: "2026-12-09 17:50Z by date -u: hv decision 200: the buyer deck is final. The PDF in _out has the title 'Intent buyer deck, 2026-12-09', and package fc5f450f is done. Holding (hv decision 196): hold 6 waits for the team's hold to end and the Laksa form work to start."
 claims: [ST79fa610fc0b4fdde]
 ---
 
@@ -21,7 +21,6 @@ _(none)_
 
 ## Holds
 
-- ST79fa610/fc5f450f, the buyer deck (WIP, size M): all 21 slides are done as a draft, and hv has not called the deck final. Releases when hv calls the deck final (AC-fc5f450f.3) or asks for a change. The source is the deck canvas, https://claude.ai/artifact/NkH7K9SzCsrdk5fRLmzmAX, at version 1796835618-b06d. Invited outside guests can open it. Dropbox Projects/Intent/colateral holds the copies: deck-buyer/src (the slides, equal to the canvas by sha256), deck-buyer/images and deck-buyer/deck.html. The PDF is in _out under two names, intent--the-why-for-agentic-engineering.pdf and its -comp copy. On hv's word to ac, both hold the PDF that ac built from version 1796835618-b06d. hv's earlier canvas exports are in /Users/matts/Devel/scratch/intent-ac/old-exports. The PDF's title still says 'draft'. To change a slide: read it on the canvas, change it with edit_version on path project/<slide>, make the same edit in deck-buyer/src, and compare the sha256 with list_files. Then run deck-buyer/build-deck.sh, whose header gives the PDF step for both names. When hv calls the deck final, take 'draft' out of the title in build-deck.sh, rebuild the PDF, and satisfy AC-fc5f450f.1, .2 and .3, with the final canvas version as evidence. The design system is the canvas https://claude.ai/artifact/G2MVazXTXmd2xDmtknrjg8 at version 1796819467-d641, with a copy in Dropbox Projects/Intent/design/system. (edited)
 - ST79fa610/045fb235, the privacy text for the Tell me more form (hv decisions 192 and 195; Not Started, size S). Releases when the team's hold ends (hv decision 196) and the Laksa form work starts. hv's word, relayed by vc: the form comes after the hold, and it is built in Laksa, as a Laksa plugin with the Laksa deploy. Then do vc's option (a): one paragraph in STE and the lines of the notice that it makes wrong (the cookie list, 'Your connection', 'Why we use it', 'Who else handles it' and 'How long we keep it'), as one change. Inputs: ic's answers in /Users/matts/Devel/scratch/intent-ac/privacy-inputs.md. Contact address: tellmemore@builtwithintent.dev. /Users/matts/Devel/prj/Sites/intent/privacy.md is vc's file: read it only. Write the draft to /Users/matts/Devel/scratch/intent-ac/privacy-draft.md, run critic-prose on it, and send it to vc. One sentence waits on ic's check of whether the request log keeps the IP address: give its words for each answer. Confirm each answer with the form's builder after the Laksa build is tested. (edited)
 
 ## Watch-outs

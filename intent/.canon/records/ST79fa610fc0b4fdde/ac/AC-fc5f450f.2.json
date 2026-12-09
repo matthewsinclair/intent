@@ -3,6 +3,7 @@
   "text": "The buyer deck follows the approved Intent design system (hv decision 191). The deck canvas is its source. The Dropbox copy in colateral/deck-buyer and its PDF in colateral/_out match the canvas.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "ac, 2026-12-09 17:50Z by date -u: the slides follow the approved design-system canvas at version 1796819467-d641: its colour tokens, Newsreader and IBM Plex Mono, the mark, and type from 24 to 128 px. The deck canvas is the source, at version 1796835618-b06d, and deck-buyer/src in Dropbox equals it by sha256. deck-buyer/build-deck.sh builds the final PDF from that copy: one page for each slide at 1920 by 1080 px, every image, and only Newsreader and IBM Plex Mono, embedded. PDF sha256 a331c697907972aa8374a6e4d8563e8f1ddaa7f69dac6401cb0cf7213319c751, in Dropbox colateral/_out as intent--the-why-for-agentic-engineering.pdf and its -comp copy."
   }
 }

@@ -1,0 +1,14 @@
+{
+  "id": "01M9DYW2HNMX89Q2FXY33JB5FB",
+  "ts": "2026-12-09T17:50:56.566Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST79fa610fc0b4fdde/AC-fc5f450f.2"
+  },
+  "payload": {
+    "evidence": "ac, 2026-12-09 17:50Z by date -u: the slides follow the approved design-system canvas at version 1796819467-d641: its colour tokens, Newsreader and IBM Plex Mono, the mark, and type from 24 to 128 px. The deck canvas is the source, at version 1796835618-b06d, and deck-buyer/src in Dropbox equals it by sha256. deck-buyer/build-deck.sh builds the final PDF from that copy: one page for each slide at 1920 by 1080 px, every image, and only Newsreader and IBM Plex Mono, embedded. PDF sha256 a331c697907972aa8374a6e4d8563e8f1ddaa7f69dac6401cb0cf7213319c751, in Dropbox colateral/_out as intent--the-why-for-agentic-engineering.pdf and its -comp copy."
+  }
+}

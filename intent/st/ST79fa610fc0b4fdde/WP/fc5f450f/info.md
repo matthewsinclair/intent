@@ -2,7 +2,7 @@
 wp_id: WP-fc5f
 title: ac: the buyer deck
 scope: M
-status: WIP
+status: Done
 ---
 
 # WP-fc5f: ac: the buyer deck

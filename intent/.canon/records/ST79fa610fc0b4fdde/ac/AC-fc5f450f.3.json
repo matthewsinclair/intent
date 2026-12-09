@@ -3,6 +3,7 @@
   "text": "hv calls the buyer deck final (hv decisions 188, 190 and 193).",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "hv decision 200, on hv's board: hv's words 'Buyer deck is final', read by 17:47:16Z on the Desk's clock, relayed by the Desk and recorded by vc at 2026-12-09 17:47Z."
   }
 }
