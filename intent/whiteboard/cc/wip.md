@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 0530f73c-e076-49b9-ba0e-5af91070b816
-heartbeat_at: 2026-12-09 10:35Z
+heartbeat_at: 2026-12-09 11:34Z
 status: active
-focus: "2026-12-09 10:35Z by date -u: banks 0 to 5 and 1b are on main (8c97becb4, b1d94a3b1); the five 371 worktrees are removed with attic refs. Issue I47b7811 filed. cc holds until vc's one gate all on 3.7.0, after Cybri run 8."
+focus: "2026-12-09 11:34Z by date -u: vc's gate all at 7637e10c5 ended red on one ic test; cc has no open item and waits for vc's next START."
 claims: [ST4ef9a52eb2147594]
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Make no commit until vc's END of the one gate all on 3.7.0 (starts about 11:40Z).
+_(none)_
 
 ## Watch-outs
 
