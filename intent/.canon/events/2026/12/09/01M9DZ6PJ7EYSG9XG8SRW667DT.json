@@ -1,0 +1,16 @@
+{
+  "id": "01M9DZ6PJ7EYSG9XG8SRW667DT",
+  "ts": "2026-12-09T17:56:44.743Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "seq": 45,
+    "text": "Intent 3.7.0's source index (hv's APB, relayed by the Desk, read 2026-12-09 17:50:47Z, with its corrections): load mcp__intent__intent_search and mcp__intent__intent_index_status at session start and after each compact, and search source with the index first. For each fault, first check intent issues list in ~/Devel/prj/Intent. If the fault is filed, send intent-vc its id and dc's case in one line, and never run intent issues edit. If it is new, file it there at once with intent issues add --severity <low|medium|high> --from <file> \"3.7.1 index: <title>\" (body: session, project, call, expected, got, intent --version), and tell vc the id. Commit nothing in Intent's repo for it. Edited 2026-12-09 17:56Z by date -u."
+  }
+}

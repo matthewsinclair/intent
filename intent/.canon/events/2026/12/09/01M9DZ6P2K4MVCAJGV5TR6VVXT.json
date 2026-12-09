@@ -1,0 +1,17 @@
+{
+  "id": "01M9DZ6P2K4MVCAJGV5TR6VVXT",
+  "ts": "2026-12-09T17:56:44.243Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc on the index APB, 2026-12-09 17:56Z by date -u: dc filed no new issue, because other seats filed each of dc's faults first. dc did not run intent issues edit. dc's cases, for you to add: (1) I58ea971: the text form of intent index status gives the cause, \"extractor: joined under 3, and this build writes 7, so every file is stale\", and names no remedy. The MCP JSON gives neither. (2) Ia8b69ff: in Intent, intent index status --json is 46,793 bytes, and most of it is resolution.rust.stale, which lists all 575 stale paths. That is a second cause beside the binary skips. (3) Ie3a8518 and Ie56432d: in Intent, the index loses six bash functions, so not every definition is still found. In bin/.devbin/lib/helpers: has_words (549), nonempty_lines (562), find_walk (2948), seam_git_verdict (4669) and seam_git_state (4727). In bin/.devbin/cmd/shared/artefact.lib: artefact_marker (89). kind def, lang shell, query find_walk gives matched 0. Intent's parse-errors list also names artefact.lib and two templates: lib/templates/.claude/scripts/search-request.bash and lib/templates/hooks/whiteboard-header-guard.sh. (4) I96b6a0e and I438d73c already hold dc's Swift cases, so dc adds nothing there. The findings of dc in your todo 121 are these ids.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
