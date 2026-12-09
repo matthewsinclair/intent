@@ -7,8 +7,6 @@ severity: recommendation
 summary: Frontmatter contains a key that is not part of the declared schema.
 principles: []
 applies_to: []
-applies_when: []
-does_not_apply_when: []
 upstream_id: null
 references: []
 related_rules: []
@@ -18,7 +16,6 @@ tags: ["fixture"]
 sources: []
 conflicts_with: []
 status: active
-version: 1
 unknown_field_we_do_not_recognise: whatever
 ---
 

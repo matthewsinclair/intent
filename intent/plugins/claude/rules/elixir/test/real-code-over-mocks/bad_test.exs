@@ -1,18 +1,11 @@
 # EXPECTED: passes
-# BAD PRACTICE: stubbing an internal module (`Accounts`) so the test never
-#   exercises the real get_user!/1 path.
-#   The Critic subagent (critic-elixir, mode test) detects this by reading the
-#   source — a test that swaps out its own app's Accounts-like module with a
-#   hand-rolled stub or a Mox expectation. ExUnit passes fine; the antipattern
-#   is that the test is green because the stub returned the shape the caller
-#   expected, not because the real code actually works. Refactors of Accounts
-#   break this test even when the real behaviour is unchanged.
+# BAD PRACTICE: the test stubs an internal module (Accounts), so the real get_user!/1 never runs.
 Mix.install([])
 
 ExUnit.start(autorun: true)
 
 defmodule RealCodeOverMocksBadTest do
-  use ExUnit.Case, async: false
+  use ExUnit.Case, async: true
 
   defmodule Accounts do
     @callback get_user!(id :: integer()) :: map()
@@ -20,7 +13,7 @@ defmodule RealCodeOverMocksBadTest do
 
   # Antipattern: a stub for an internal module, returning a fabricated user.
   # A refactor that drops :name from the real user shape would not fail this
-  # test — the stub keeps returning the old shape.
+  # test: the stub keeps returning the old shape.
   defmodule StubAccounts do
     @behaviour Accounts
 

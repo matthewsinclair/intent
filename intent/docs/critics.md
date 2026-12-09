@@ -107,7 +107,7 @@ Rules applied: N agnostic, N language-specific.
 Parse-stable properties of the code critics (critic-elixir, critic-rust, critic-swift, critic-lua, critic-shell). `critic-prose` differs: it prints every severity section with `(none)` when empty, and follows `Summary:` with `Rules applied: N agnostic, N prose, N <discipline>.`, `Target files reviewed: N.` and `Config: .intent_critic.yml (present|absent).`
 
 - A report begins at its `## Critic Report:` heading.
-- Every rule finding begins with a leading `- ` and names a rule id matching `^IN-[A-Z]{2}-[A-Z0-9-]+-[0-9]{3}$` followed by `(<slug>)` in parentheses, then `<file>:<line>` with the path relative to the project root, exactly as on disk. Under it come one line of description, at most 120 characters, and the suggested fix, which `critic-prose` labels `suggested fix:`. The handoff advisories are the exception and carry no rule id: `- (test-spec-missing)` and `- (architectural-review)` below, and `critic-prose`'s closing `/in-detrope` handoff for a discipline with no full-trope rule to cite.
+- Every rule finding begins with a leading `- ` and names a rule id matching `^IN-[A-Z]{2}-[A-Z0-9-]+-[0-9]{3}$` followed by `(<slug>)` in parentheses, then `<file>:<line>` with the path relative to the project root, exactly as on disk. Under it come one line of description, at most 120 characters, and the suggested fix, which `critic-prose` labels `suggested fix:`. The handoff advisories are the exception and carry no rule id: `- (test-spec-missing)` and `- (architectural-review)` below, and `critic-prose`'s closing `/in-detrope` handoff, which cites no rule id.
 - Severity headers are uppercase bareword lines (`CRITICAL`, `WARNING`, `RECOMMENDATION`, `STYLE`).
 - Sections with zero findings are omitted from the body.
 - The `Summary:` line always appears, always at the end, always lists every severity (critical, warning, recommendation, style) in descending order with `N <severity>` counts. Counts include severities filtered out of the body.
@@ -126,7 +126,7 @@ Per-project config lives at the project root as `.intent_critic.yml`. All keys a
 ```yaml
 disabled:
   - IN-EX-CODE-003 # reason: <why this project opts out>
-  - IN-RS-CODE-005 # reason: explicit lifetimes preferred in our domain code
+  - IN-RS-CODE-003 # reason: our handler sets are closed, so enum dispatch fits
 
 severity_min: warning
 

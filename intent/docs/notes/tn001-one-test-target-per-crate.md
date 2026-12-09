@@ -64,7 +64,7 @@ A census that walks the file system also counts each crate once for each git wor
 
 - `native/rust/crates/intentsvcs/tests/test_target_topology_guard.rs` walks every crate manifest with comments stripped. It asserts that a crate with `tests/*.rs` declares `autotests = false` and a `[[test]]` target, and that `autotests = false` never stands without one. It asserts its own population first.
 - `testkit::assert_no_orphan_suite_members` is the one orphan guard. Each crate calls it from a thin `tests/no_orphan_suite_member.rs`.
-- `IN-RS-TEST-003` (one declared test target per crate) and `IN-RS-TEST-004` (trim debuginfo, never fail fast) are in the rule library. The headless gate cannot answer them, because each violation is an absent key and the runner matches only what is present. `critic-rust` applies them in review, and the test above enforces them.
+- `IN-RS-TEST-003` (one declared test target per crate) and `IN-RS-TEST-004` (trim test debuginfo) are in the rule library. The headless gate cannot answer them, because each violation is an absent key and the runner matches only what is present. `critic-rust` applies them in review, and the test above enforces them.
 - `test rust` in `bin/.devbin/config.yaml` and the test step in `.github/workflows/rust.yml` both run `cargo test --workspace --no-fail-fast`. `--workspace` with no `--lib` builds and runs the `suite` targets and the orphan guards.
 
 ## Intent's separate targets

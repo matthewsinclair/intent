@@ -1,11 +1,5 @@
 # EXPECTED: passes
 # BAD PRACTICE: nested if/else on struct fields that could be a multi-clause match.
-#   The Critic subagent (critic-elixir, mode code) detects this by reading the
-#   source and flagging the `if user.status == ...` chain as an unfolded pattern
-#   match. Elixir itself runs the code fine — runtime exit is 0 per the schema
-#   exit-code contract. Adding `:suspended` as a fourth status silently falls
-#   through to the `:inactive` branch because the author forgot to extend the
-#   chain. Adding `:editor` as a fourth role means another nested `if`.
 Mix.install([])
 
 defmodule PatternMatchOverConditionals.BadExample do
@@ -42,4 +36,4 @@ alias PatternMatchOverConditionals.BadExample, as: B
 "42" = B.format(42)
 ":atom" = B.format(:atom)
 
-IO.puts("pattern-match-over-conditionals: bad example ran (antipattern — see RULE.md)")
+IO.puts("pattern-match-over-conditionals: bad example ran (antipattern: see RULE.md)")

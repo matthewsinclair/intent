@@ -8,42 +8,23 @@ summary: >
   Unit tests that exercise private items live inside the module they test,
   behind `#[cfg(test)] mod tests { ... }`. The `tests/` directory is for
   integration tests against the public API only.
-principles:
-  - public-interface
-  - highlander
-applies_when:
-  - "Writing a unit test that calls a `pub(crate)` or private function"
-  - "Adding regression tests alongside a fix"
-  - "Deciding between `#[cfg(test)]` vs `tests/` for a new test file"
 applies_to:
   - "src/**/*.rs"
   - "tests/**/*.rs"
-does_not_apply_when:
-  - "Integration tests that exercise only the public API and read like a consumer would"
-  - "Benchmarks under `benches/`"
-  - "Doc tests in `///` comments (already colocated by definition)"
-references:
-  - IN-AG-HIGHLANDER-001
 related_rules:
   - IN-RS-TEST-002
-aliases: []
-tags:
-  - rust
-  - testing
-  - cfg-test
 status: active
-version: 1
 ---
 
 # Colocated cfg(test) modules for unit tests
 
-Unit tests belong next to the unit. Integration tests belong in `tests/`. Confusing the two is why people say "Rust makes testing hard".
+Unit tests belong next to the unit. Integration tests belong in `tests/`.
 
 ## Problem
 
-Rust's `tests/` directory is a special place: each file there is compiled as a separate crate that depends on the main crate as an external library. That means `tests/` files can only call `pub` items — private helpers, `pub(crate)` utilities, and module-internal details are invisible. Authors who put every test under `tests/` hit this wall, then widen visibility to make tests compile, gradually turning implementation details into parts of the public API.
+Rust's `tests/` directory is a special place: each file there is compiled as a separate crate that depends on the main crate as an external library. That means `tests/` files can only call `pub` items. Private helpers, `pub(crate)` utilities, and module-internal details are invisible. Authors who put every test under `tests/` hit this wall, then widen visibility to make tests compile, gradually turning implementation details into parts of the public API.
 
-The correct split is structural: `#[cfg(test)] mod tests { use super::*; }` inside the module under test has full access to private items and is excluded from release builds. `tests/` exists specifically for tests that read like a downstream crate — instantiating public types, calling public functions, asserting on public behaviour. Putting a unit test in `tests/` either leaks visibility or duplicates the thing under test.
+The correct split is structural: `#[cfg(test)] mod tests { use super::*; }` inside the module under test has full access to private items and is excluded from release builds. `tests/` exists specifically for tests that read like a downstream crate: instantiating public types, calling public functions, asserting on public behaviour. Putting a unit test in `tests/` either leaks visibility or duplicates the thing under test.
 
 ## Detection
 
@@ -54,7 +35,7 @@ Static signals:
 - Source files with no colocated `#[cfg(test)] mod tests { ... }` despite having non-trivial internal logic.
 - Tests in `tests/` whose first action is to call a setup function that exists only to reach private state.
 
-**No greppable proxy is authoritative for this rule.** Its central signal -- _"source files with no colocated `#[cfg(test)] mod tests`"_ -- is an ABSENCE, and the headless runner can express only a positive match. **No clippy lint asks it either**: clippy reports on code that is present, and _this file should have contained a test module_ is a judgement about what is missing. Apply this rule via the LLM-driven `critic-rust` subagent during `/in-review`, not in the headless pre-commit gate.
+No greppable proxy is authoritative for this rule: its main signal is an absence, which neither a grep nor clippy reports. `critic-rust` applies it by reading.
 
 ## Bad
 
@@ -62,7 +43,7 @@ Static signals:
 // src/parser.rs
 pub fn parse(input: &str) -> Result<Ast, Error> { /* ... */ }
 
-// Private helpers — but widened to `pub` so tests/ can reach them.
+// Private helpers, but widened to `pub` so tests/ can reach them.
 pub fn tokenize(input: &str) -> Vec<Token> { /* ... */ }
 pub fn build_ast(tokens: &[Token]) -> Result<Ast, Error> { /* ... */ }
 
@@ -104,7 +85,7 @@ mod tests {
   }
 }
 
-// tests/public_api.rs — only public API.
+// tests/public_api.rs: only public API.
 use my_crate::parse;
 
 #[test]
@@ -120,14 +101,16 @@ Private helpers stay private. Unit tests reach them via `use super::*;`. Integra
 - Any unit test that needs access to a private function, type, or constant.
 - Regression tests for fixes inside a module.
 - Tests that mock or stub internal collaborators by replacing private types.
+- The choice between `#[cfg(test)]` and `tests/` for a new test.
 
 ## When This Does Not Apply
 
-- Integration tests modelled as "what would a user of this crate see?" — put those in `tests/`.
-- Benchmarks — `benches/` is the right place, not `#[cfg(test)]`.
+- Integration tests modelled as "what would a user of this crate see?": put those in `tests/`.
+- Benchmarks: `benches/` is the right place, not `#[cfg(test)]`.
+- Doc tests in `///` comments, which are colocated already.
 - Tests that depend on features compiled only for the test binary (eg `#[cfg(feature = "test-util")]` exposed types).
 
 ## Further Reading
 
 - The Rust Programming Language, ch. 11 "Writing Automated Tests" (<https://doc.rust-lang.org/book/ch11-00-testing.html>)
-- IN-RS-TEST-002 — use `assert_matches!` to test variants rather than `assert_eq!` on long literals
+- IN-RS-TEST-002: use `assert_matches!` to test variants rather than `assert_eq!` on long literals.

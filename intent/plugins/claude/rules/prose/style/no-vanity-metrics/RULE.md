@@ -6,31 +6,17 @@ severity: warning
 title: No vanity metrics; size in T-shirts, not clocks
 summary: >
   Project meta-prose (module intros, progress notes, release notes) never
-  reports counts as achievement -- words written, chapters drafted, tests
-  passing -- and never estimates in clock-time. Size in T-shirts (XS-XXL).
-  Counts inflate the work; clock estimates are false precision.
-principles:
-  - honest-prose
-  - no-tells
-applies_when:
-  - "Project meta-prose: module/chapter intros, progress notes, release notes, changelogs"
-  - "Any place the author is tempted to quantify effort or output as a mark of merit"
+  reports counts as achievement, eg words written, chapters drafted or tests
+  passing. It never estimates in clock-time. Size in T-shirts (XS to XXL).
+  Counts inflate the work, and clock estimates are false precision.
 applies_to:
   - "**/*.md"
-does_not_apply_when:
-  - "Content where a count IS the subject (a data chapter reporting real figures, a statistics lesson)"
-  - "Bibliographic or index counts that serve navigation, not self-congratulation"
-tags:
-  - prose
-  - vanity-metrics
-  - mechanical
 references: []
 related_rules:
   - IN-PR-STYLE-001
 aliases:
   - IN-AU-STYLE-002
 status: active
-version: 1
 ---
 
 # No vanity metrics; size in T-shirts, not clocks
@@ -39,7 +25,7 @@ Effort and output are not achievements to be counted, and estimates are T-shirt 
 
 ## Problem
 
-"Drafted 12,000 words across 6 chapters, 40 exercises, 3 review passes" reads as padding: it quantifies activity, not value, and it is the kind of self-congratulatory metric an LLM reaches for to signal diligence. Clock-time estimates ("this module takes 2 hours to write") are false precision -- the number is invented and immediately wrong. Sizing work in T-shirts (XS / S / M / L / XL / XXL) carries the useful signal (relative effort) without the fake accuracy.
+"Drafted 12,000 words across 6 chapters, 40 exercises, 3 review passes" reads as padding. It counts activity, not value, and an LLM uses this kind of self-congratulatory metric to signal diligence. Clock-time estimates ("this module takes 2 hours to write") are false precision: the number is invented and soon wrong. A T-shirt size (XS, S, M, L, XL, XXL) gives the useful signal, relative effort, without the false accuracy.
 
 ## Detection
 
@@ -64,7 +50,7 @@ This week: chapters 3-6 drafted (size: L). Chapter 4 needs a second pass.
 
 ## When This Applies
 
-- Progress notes, module and chapter intros, release notes, changelogs -- the meta-prose around the content.
+- Progress notes, module and chapter intros, release notes, changelogs: the meta-prose around the content.
 - Anywhere effort or output is quantified to signal merit.
 
 ## When This Does Not Apply
@@ -74,5 +60,5 @@ This week: chapters 3-6 drafted (size: L). Chapter 4 needs a second pass.
 
 ## Further Reading
 
-- The project's `CLAUDE.md`, where it states a sizing rule (Intent's says "T-shirt sizing only"); the canon `CLAUDE.md` carries no vanity-metric rule, so this rule is its home.
-- IN-PR-STYLE-001 -- the sibling house-style rule.
+- The project's `CLAUDE.md`, where it states a sizing rule. The canon `CLAUDE.md` has no vanity-metric rule, so this rule is its home.
+- IN-PR-STYLE-001: the sibling house-style rule.

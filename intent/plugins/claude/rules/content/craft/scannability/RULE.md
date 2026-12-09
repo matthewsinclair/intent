@@ -7,33 +7,17 @@ title: Web copy is scannable and front-loaded
 summary: >
   Web readers scan before they read: they take the first line, the headings,
   the bolded phrases, and the bullets, then decide whether to read the prose.
-  Content is written for that behaviour -- the conclusion first, short
-  paragraphs, meaningful subheadings, and lists where the shape is a list --
-  not as an undifferentiated wall inherited from print.
-principles:
-  - reader-first
-  - web-native
-applies_when:
-  - "Any web content page meant to be read on screen (landing pages, posts, docs)"
-  - "Prose ported from a print or long-form source into a web page"
-does_not_apply_when:
-  - "Long-form narrative deliberately written to be read start-to-finish (an essay, a story)"
-  - "Reference material whose structure is dictated by an external spec"
+  Content is written for that behaviour: the conclusion first, short
+  paragraphs, meaningful subheadings, and lists where the shape is a list. It
+  is not an undifferentiated wall inherited from print.
 applies_to:
   - "**/*.md"
   - "**/*.mdx"
   - "**/*.html"
-tags:
-  - content
-  - web
-  - voice
-  - scannability
 references: []
 related_rules:
   - IN-PR-STYLE-003
-aliases: []
 status: active
-version: 1
 ---
 
 # Web copy is scannable and front-loaded
@@ -42,7 +26,7 @@ Write for the reader who scans first and reads second: put the point up top and 
 
 ## Problem
 
-Web reading is not print reading. A visitor scans the first sentence, the subheadings, and the emphasised phrases, then decides in seconds whether the page is worth their attention. Copy that buries its conclusion under three paragraphs of preamble, runs 200-word paragraphs, or offers no subheadings to scan loses that visitor before the payoff. This is not a mechanical tell a grep can catch -- it is a judgement about whether the page rewards a scan: does the first line state the value, do the headings carry the argument on their own, is a set of parallel items actually a list.
+Web reading is not print reading. A visitor scans the first sentence, the subheadings, and the emphasised phrases, then decides in seconds whether the page is worth their attention. Copy that buries its conclusion under three paragraphs of preamble, runs 200-word paragraphs, or offers no subheadings to scan loses that visitor before the payoff.
 
 ## Detection
 
@@ -70,8 +54,8 @@ Acme is a project management tool that cuts status meetings by half.
 
 ## Why teams switch
 
-- **See blockers early** -- risks surface before they slip the date.
-- **One source of truth** -- no more reconciling three trackers.
+- See blockers early: risks surface before they slip the date.
+- One source of truth: no more reconciling three trackers.
 
 Founded in 2019, we have learned one thing above all: teams want fewer meetings.
 ```
@@ -88,4 +72,4 @@ Founded in 2019, we have learned one thing above all: teams want fewer meetings.
 
 ## Further Reading
 
-- IN-PR-STYLE-003 -- heading hygiene; scannable headings depend on a clean heading tree.
+- IN-PR-STYLE-003: heading hygiene; scannable headings depend on a clean heading tree.

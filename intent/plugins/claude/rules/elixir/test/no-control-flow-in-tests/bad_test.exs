@@ -1,10 +1,5 @@
 # EXPECTED: passes
 # BAD PRACTICE: `case` / `if` inside test bodies deciding which assertion fires.
-#   The Critic subagent (critic-elixir, mode test) detects this by reading the
-#   source — `case`, `if`, `unless`, or `cond` at the top level of a `test`
-#   block. ExUnit passes fine here; the antipattern is that each test is
-#   really two tests sharing one body, and a failure prints a branch-internal
-#   assertion rather than the contract the test was supposed to pin.
 Mix.install([])
 
 ExUnit.start(autorun: true)

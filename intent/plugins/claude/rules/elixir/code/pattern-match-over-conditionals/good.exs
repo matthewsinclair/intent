@@ -1,8 +1,4 @@
 # EXPECTED: passes
-#   Demonstrates the GOOD pattern for IN-EX-CODE-001 (pattern-match-over-conditionals):
-#   multi-clause function heads destructure on the shape of the argument; guards
-#   handle the type-class tail. Adding a new role is one new clause, not a nested
-#   refactor. An unhandled shape raises FunctionClauseError at the binding site.
 Mix.install([])
 
 defmodule PatternMatchOverConditionals.GoodExample do

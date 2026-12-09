@@ -53,9 +53,9 @@
 //!
 //! # The lever, and the control that proves it reached
 //!
-//! Per `IN-AG-RED-CONTROL-001`, whose own worked example is a negative control
-//! that set `INTENT_HOME` to a directory without templates and never reached the
-//! resolver: **`$INTENT_HOME` is deliberately not read here** (`rules.rs:16` --
+//! A negative control that sets `INTENT_HOME` to a directory without templates
+//! never reaches the resolver. **`$INTENT_HOME` is deliberately not read
+//! here** (`rules.rs:16` --
 //! roots come from the install), so the lever is the install path handed to
 //! `Library::new`, not the environment.
 //!

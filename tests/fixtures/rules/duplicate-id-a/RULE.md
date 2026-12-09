@@ -7,8 +7,6 @@ severity: warning
 summary: Shares an id with duplicate-id-b to exercise duplicate-id detection.
 principles: []
 applies_to: []
-applies_when: []
-does_not_apply_when: []
 upstream_id: null
 references: []
 related_rules: []
@@ -18,7 +16,6 @@ tags: ["fixture"]
 sources: []
 conflicts_with: []
 status: active
-version: 1
 ---
 
 # Duplicate-id fixture A

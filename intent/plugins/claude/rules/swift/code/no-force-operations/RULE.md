@@ -11,31 +11,15 @@ summary: >
   failure reaches code that can answer it.
 principles:
   - no-silent-errors
-  - honest-data
-applies_when:
-  - "Calling a throwing function"
-  - "Casting a value to a narrower type"
-  - "Reading the value out of an optional"
-  - "Declaring a stored property or variable of an implicitly unwrapped optional type"
 applies_to:
   - "**/*.swift"
-does_not_apply_when:
-  - "`fatalError(` as the exit of a `guard`'s `else`, which IN-SW-CODE-001 names as a legitimate exit"
-  - "`@IBOutlet` properties, which the framework declares implicitly unwrapped and fills before use"
 references:
   - IN-AG-NO-SILENT-001
 related_rules:
   - IN-RS-CODE-001
   - IN-SW-CODE-001
   - IN-SW-CODE-002
-aliases: []
-tags:
-  - swift
-  - error-handling
-  - optionals
-  - no-silent-errors
 status: active
-version: 1
 ---
 
 # No force operations
@@ -60,19 +44,15 @@ Static signals:
 - A type written with a trailing `!`: an implicitly unwrapped optional.
 - `fatalError(` outside a `guard`'s `else`. Inside one it is the guard's exit, which IN-SW-CODE-001 allows, and only a reading can tell the two apart. So this signal is the `critic-swift` subagent's, not the runner's.
 
-**GREPPABLE PROXY, ARMED FOR THREE SIGNALS. `fatalError(` IS NOT ONE OF THEM.** A line grep cannot see whether the line sits in a `guard`'s `else`, so arming it would set this rule against IN-SW-CODE-001, which names it as a legitimate exit.
+The proxy is armed for `try!`, `as!` and a postfix `!`. `fatalError(` is not armed: only a reading can tell if it is a `guard`'s exit (IN-SW-CODE-001). Known costs:
 
-**WHAT THE POSTFIX PATTERN SEES WRONGLY, AND WHAT IT CANNOT SEE.** The runner keeps only each line's single-quoted pattern and runs it as an extended regex with no lookbehind, so the postfix `!` is written as a bracket of what can precede it, the `!`, then anything but `=` or the end of the line:
+- A `!` after a word in a string or a comment fires, eg `print("done!")`. That is the false positive.
+- `x!= y`, a force unwrap with no space before the `=`, does not fire. That is the false negative.
+- `!=`, `!==` and a prefix `!` do not fire.
 
-- A `!` inside a string literal or a comment directly after a word fires: `print("done!")` and `// ready!` are findings. They are false positives, and the author answers them by reading the line.
-- `!=` and `!==` do not fire: the `=` that follows is excluded. So `x!= y`, a force unwrap assigned through with no space before the `=`, does not fire either, and that is a false negative. With the space, `x! = y` fires.
-- A prefix `!`, logical not, does not fire: `!x` and `if !done` have no identifier, `)` or `]` before the `!`.
-- An implicitly unwrapped optional's declaration fires: `var name: String!`. That is in scope, not a cost, because the declaration is the deferred force unwrap.
-- `try!` and `as!` also match the postfix pattern, since `y` and `s` precede the `!`. The runner reports one finding per rule per line, so such a line is one finding, not two.
+Scope is every `.swift` file, tests included. In a test, use `try XCTUnwrap(value)`.
 
-**SCOPE IS `**/*.swift`, TESTS INCLUDED, AND THAT IS STATED RATHER THAN HIDDEN.** The runner reaches a file by `applies_to` alone, the glob language cannot subtract a directory, and an Xcode project has no production-only glob the way a cargo crate has `src/`. `Sources/**` would miss an app laid out under its own name. In a test, the answer to a force operation is `try XCTUnwrap(value)` in a test method marked `throws`, which fails that test and names the line, where `value!` crashes the whole test run. The `does_not_apply_when` list above is read by the `critic-swift` subagent; the headless runner reports every matching line in every `.swift` file.
-
-Greppable proxy (the headless `intent critic swift` runner, which is the pre-commit gate, reports every matching line in a file `applies_to` admits as a finding at this rule's severity; only the `critic-swift` subagent confirms by reading the body):
+Greppable proxy (the headless `intent critic swift` runner reports each matching line):
 
 ```bash
 grep -rnE 'try!' .
@@ -141,5 +121,5 @@ func testTheFixtureNamesItsProject() throws {
 - The Swift Programming Language, "Error Handling" (<https://docs.swift.org/swift-book/documentation/the-swift-programming-language/errorhandling/>)
 - The Swift Programming Language, "Optionals" and "Implicitly Unwrapped Optionals" (<https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics/>)
 - XCTest, `XCTUnwrap(_:_:file:line:)` (<https://developer.apple.com/documentation/xctest/3380195-xctunwrap>)
-- IN-RS-CODE-001 -- the Rust form of the same decision (`.unwrap()`, `panic!()`)
-- IN-AG-NO-SILENT-001 -- the agnostic no-silent-errors principle this rule concretises
+- IN-RS-CODE-001: the Rust form of the same decision (`.unwrap()`, `panic!()`).
+- IN-AG-NO-SILENT-001: the agnostic no-silent-errors principle this rule concretises.

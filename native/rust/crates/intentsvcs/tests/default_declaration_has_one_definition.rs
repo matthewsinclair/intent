@@ -44,8 +44,8 @@
 //! carries WIP, Not Started, On Hold, Completed and Cancelled precisely so the
 //! candidates disagree, and
 //! `control_the_corpus_can_tell_the_candidate_definitions_apart` asserts that
-//! it does -- **a comparison that cannot go red is not a comparison**
-//! (`IN-AG-RED-CONTROL-001`), and an all-WIP corpus would degrade this file to
+//! it does -- **a comparison that cannot go red is not a comparison**,
+//! and an all-WIP corpus would degrade this file to
 //! decoration without changing a line of it.
 //!
 //! The two candidates are not hypothetical. `!is_closed()` is what this

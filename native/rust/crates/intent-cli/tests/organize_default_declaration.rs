@@ -284,8 +284,7 @@ fn force_without_a_tty_writes_nothing_and_exits_non_zero() {
   // guard gone, the confirmation read hits EOF on a null stdin, the answer is
   // not `y`, and the run refuses anyway. **Two different refusals sharing one
   // exit code, and the version of this test that read only the code could not
-  // tell them apart** -- IN-AG-RED-CONTROL-001 in the file written to prove a
-  // criterion. Only the tty guard can produce this wording.
+  // tell them apart**. Only the tty guard can produce this wording.
   let said = String::from_utf8_lossy(&out.stderr).into_owned();
   assert!(
     said.contains("terminal"),

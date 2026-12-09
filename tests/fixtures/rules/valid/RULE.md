@@ -7,8 +7,6 @@ severity: recommendation
 summary: Minimal fixture that passes every validator check.
 principles: []
 applies_to: []
-applies_when: []
-does_not_apply_when: []
 upstream_id: null
 references: []
 related_rules: []
@@ -18,7 +16,6 @@ tags: ["fixture"]
 sources: []
 conflicts_with: []
 status: active
-version: 1
 ---
 
 # Valid fixture rule

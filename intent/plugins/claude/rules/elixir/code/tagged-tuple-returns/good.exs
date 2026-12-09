@@ -1,8 +1,4 @@
 # EXPECTED: passes
-#   Demonstrates the GOOD pattern for IN-EX-CODE-002 (tagged-tuple-returns):
-#   every fallible function returns `{:ok, value}` or `{:error, reason}`. The
-#   caller composes with `with` and pattern matches on the tag — no nil-checks,
-#   no silent failures.
 Mix.install([])
 
 defmodule TaggedTupleReturns.GoodExample do

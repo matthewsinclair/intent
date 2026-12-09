@@ -36,9 +36,9 @@ fn plant(base: &Path, pack: &str, slug: &str, body: &str) -> PathBuf {
   path
 }
 
-const GOOD: &str = "---\nid: IN-AG-EXTOK-001\ntitle: An ext rule\nlanguage: agnostic\ncategory: fixt\nseverity: recommendation\nsummary: Fine.\nprinciples: []\napplies_when: []\n---\n\n# An ext rule\n";
+const GOOD: &str = "---\nid: IN-AG-EXTOK-001\ntitle: An ext rule\nlanguage: agnostic\ncategory: fixt\nseverity: recommendation\nsummary: Fine.\n---\n\n# An ext rule\n";
 
-const BAD_ID: &str = "---\nid: NOT-AN-INTENT-ID\ntitle: An ext rule\nlanguage: agnostic\ncategory: fixt\nseverity: recommendation\nsummary: Fine.\nprinciples: []\napplies_when: []\n---\n\n# An ext rule\n";
+const BAD_ID: &str = "---\nid: NOT-AN-INTENT-ID\ntitle: An ext rule\nlanguage: agnostic\ncategory: fixt\nseverity: recommendation\nsummary: Fine.\n---\n\n# An ext rule\n";
 
 #[test]
 fn an_ext_packs_rules_are_validated_and_a_defective_one_is_named() {

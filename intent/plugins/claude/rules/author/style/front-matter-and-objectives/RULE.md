@@ -9,28 +9,13 @@ summary: >
   title and an ordering key) and, for courseware, an explicit learning-
   objectives section. Structural metadata is what lets the work be sequenced,
   navigated, and assessed.
-principles:
-  - structural-integrity
-applies_when:
-  - "A manuscript chapter or courseware module maintained as an individual file"
-  - "Courseware, where each module should state what the learner will be able to do"
 applies_to:
   - "**/*.md"
   - "**/*.mdx"
-does_not_apply_when:
-  - "Front-matter-free formats where a manifest carries the ordering instead (documented)"
-  - "Narrative fiction, where learning objectives are not a concept"
-tags:
-  - author
-  - courseware
-  - structure
-  - front-matter
 references: []
 related_rules:
   - IN-PR-STYLE-003
-aliases: []
 status: active
-version: 1
 ---
 
 # Chapters and modules carry front-matter and objectives
@@ -39,7 +24,7 @@ A chapter or module declares its metadata; a courseware module also declares wha
 
 ## Problem
 
-A chapter file with no front-matter cannot be reliably ordered, titled in a generated table of contents, or cross-linked -- the ordering ends up encoded in filenames and drifts. A courseware module with no stated learning objectives cannot be assessed against its own goal: the reader (and the author) has no contract for what the module delivers. The metadata is scaffolding; without it the structure is implicit and fragile.
+A chapter file with no front-matter cannot be reliably ordered, titled in a generated table of contents, or cross-linked. The ordering ends up encoded in filenames and drifts. A courseware module with no stated learning objectives cannot be assessed against its own goal: the reader (and the author) has no contract for what the module delivers. The metadata is scaffolding; without it the structure is implicit and fragile.
 
 ## Detection
 
@@ -74,7 +59,7 @@ Recursion is when a function calls itself...
 ## When This Applies
 
 - Every chapter or module maintained as its own file.
-- Courseware especially -- objectives are the module's contract with the learner.
+- Courseware especially: objectives are the module's contract with the learner.
 
 ## When This Does Not Apply
 
@@ -83,4 +68,4 @@ Recursion is when a function calls itself...
 
 ## Further Reading
 
-- IN-PR-STYLE-003 -- heading hygiene, the sibling structural rule.
+- IN-PR-STYLE-003: heading hygiene, the sibling structural rule.

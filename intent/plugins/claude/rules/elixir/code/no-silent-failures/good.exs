@@ -1,8 +1,4 @@
 # EXPECTED: passes
-#   Demonstrates the GOOD pattern for IN-EX-CODE-005 (no-silent-failures):
-#   every failure is either propagated as `{:error, _}`, rescued with
-#   attribution (inspect + log + tagged return), or explicitly handled by the
-#   caller. No catch-all rescues returning :ok, no `_ = ...` discards.
 Mix.install([])
 
 defmodule NoSilentFailures.GoodExample do

@@ -4,7 +4,7 @@ Project-specific rules for Intent. They extend the agnostic principles and never
 
 ## Canon (cross-language)
 
-The cross-language principles (Highlander, PFIC, Thin Coordinator and No Silent Errors) are in `AGENTS.md` under "Rules of the Road", with their rule IDs. The agnostic pack also carries two procedural rules: `IN-AG-RED-CONTROL-001` (a control is only a control if it can go red) and `IN-AG-FIAT-001` (fiat close is the human's verb). `intent claude rules list --lang agnostic` lists the pack, and `intent claude rules show <id>` reads a rule.
+The cross-language principles (Highlander, PFIC, Thin Coordinator and No Silent Errors) are in `AGENTS.md` under "Rules of the Road", with their rule IDs. The agnostic pack also carries one procedural rule: `IN-AG-FIAT-001` (fiat close is the human's verb). `intent claude rules list --lang agnostic` lists the pack, and `intent claude rules show <id>` reads a rule.
 
 The terse DO / NEVER summary is in `usage-rules.md` at the project root. Language-specific rules are at `intent/plugins/claude/rules/<lang>/`. `intent claude rules list --lang <lang>` lists a pack, and `intent lang list` names the languages a project can declare.
 

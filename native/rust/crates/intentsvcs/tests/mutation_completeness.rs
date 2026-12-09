@@ -1890,9 +1890,9 @@ fn the_transition_table_transcribes_the_ratified_machines_edge_for_edge() {
       // one -- reporting a divergence that did not exist while silently not
       // checking the edge it was actually looking at.
       //
-      // A property holding because another mechanism happened to make its key
-      // unique is the class `IN-AG-RED-CONTROL-001` names: enforcement
-      // inherited from an accident expires silently when the accident does.
+      // A property can hold because another mechanism happened to make its key
+      // unique. Enforcement inherited from an accident expires silently when
+      // the accident does.
       // Matching on all three makes existence the check that `from` used to be,
       // and the guard assertion below stays the part a success path never sees.
       let found = implemented

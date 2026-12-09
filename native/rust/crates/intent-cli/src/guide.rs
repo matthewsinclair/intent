@@ -85,7 +85,7 @@ use crate::spine::Failure;
 /// `Failure` rather than a `thiserror` enum of this module's own, for two
 /// reasons that point the same way. `intent-cli` is a BINARY and carries no
 /// `thiserror` dependency; adding one to give a single-variant error its own type
-/// is ceremony the rule's own `does_not_apply_when` disclaims. And `Failure` is
+/// is ceremony the rule's own `## When This Does Not Apply` disclaims. And `Failure` is
 /// already this crate's one error vocabulary, carrying the exit code with it --
 /// a second type beside it would be the Highlander violation, and the call site
 /// in `render.rs` was already converting into it by hand.

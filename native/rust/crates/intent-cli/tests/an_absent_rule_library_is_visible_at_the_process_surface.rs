@@ -32,9 +32,8 @@
 //! different purpose (a PATH shim) and that is correct there; here it would
 //! quietly defeat the test.
 //!
-//! Under `IN-AG-RED-CONTROL-001` a negative control has to be shown capable of
-//! going red, and the failure mode this one is exposed to is passing for the
-//! wrong reason -- **a fixture install so broken that the binary refuses for
+//! A negative control can pass for the wrong reason, and this one is exposed
+//! to that: **a fixture install so broken that the binary refuses for
 //! some cause other than the empty library would still produce rc=2.** So the
 //! control is the SAME copied binary, in the SAME fixture, with the same cwd,
 //! differing in exactly one thing: whether `intent/plugins/claude/rules/shell`
@@ -172,7 +171,7 @@ fn the_same_fixture_with_a_rules_tree_does_not_refuse() {
   //
   // **COPIED RECURSIVELY AT WHATEVER DEPTH THE RULES SIT.** The first version of
   // this walked one level and joined `RULE.md`, because that is the shape
-  // `agnostic/red-control/RULE.md` shows; the real layout carries a CATEGORY
+  // `agnostic/<slug>/RULE.md` shows; the real layout carries a CATEGORY
   // level (`shell/code/<name>/RULE.md`) and nothing was copied. The guard below
   // is what reported it -- the control would otherwise have run against an empty
   // tree and tested the empty case twice while reading as a pass.

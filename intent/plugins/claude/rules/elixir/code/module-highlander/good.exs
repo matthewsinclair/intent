@@ -1,8 +1,4 @@
 # EXPECTED: passes
-#   Demonstrates the GOOD pattern for IN-EX-CODE-006 (module-highlander):
-#   one canonical module owns email-address validation and normalisation;
-#   every caller routes through it. A single change to the regex updates
-#   every caller.
 Mix.install([])
 
 defmodule ModuleHighlander.GoodExample do

@@ -1,8 +1,4 @@
 # EXPECTED: passes
-#   Demonstrates the GOOD pattern for IN-EX-TEST-001 (strong-assertions):
-#   pattern-match assertion that pins every field the function is contracted
-#   to produce. Any regression in id, name, or role fails this test with a
-#   precise diagnostic at the binding site.
 Mix.install([])
 
 ExUnit.start(autorun: true)

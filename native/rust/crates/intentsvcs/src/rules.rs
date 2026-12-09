@@ -456,7 +456,7 @@ fn collect(dir: &Path, out: &mut Vec<PathBuf>) -> Result<(), RulesError> {
 ///
 /// **TOP-LEVEL-ONLY IS THE CORRECTNESS PROPERTY, NOT A SHORTCUT, and the rule
 /// bodies are what make it one.** Rule frontmatter carries folded scalars
-/// (`summary: >`) and block lists (`applies_when:`, `applies_to:`) whose items
+/// (`summary: >`) and block lists (`concretised_by:`, `applies_to:`) whose items
 /// are prose in quotes -- and prose contains colons. A reader that splits every
 /// line on its first colon inserts those list items as keys, and the day one of
 /// them begins with `title:` or `severity:` it SHADOWS the real field with a

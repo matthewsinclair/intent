@@ -35,9 +35,6 @@ YAML frontmatter between `---` delimiters. Every key is a column-zero scalar, st
 | `critic_tool`         | string       | An external tool that enforces the rule (`shellcheck`, `clippy`). `classify` in `critic.rs` reads it, and it takes precedence over a greppable proxy.                                           |
 | `critic_tool_context` | enum         | `per-file` (the default) or `workspace`. Any value but `per-file` reports the rule `not-run:out-of-context` in a per-file run.                                                                  |
 | `critic_tool_codes`   | list[string] | The tool's diagnostic codes that the rule claims (`[SC2086, SC2046]`). The runner keeps only these. With no codes, the rule reports nothing.                                                    |
-| `applies_when`        | list[string] | Being removed in 3.7.1. The body section `## When This Applies` holds this text.                                                                                                                |
-| `does_not_apply_when` | list[string] | Being removed in 3.7.1. The body section `## When This Does Not Apply` holds this text.                                                                                                         |
-| `version`             | integer      | Being removed in 3.7.1. Nothing reads it.                                                                                                                                                       |
 
 When `intent claude rules validate` refuses a key that `critic.rs` reads, declare the key here. Do not delete it from the rules: the runner depends on it.
 

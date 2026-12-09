@@ -433,7 +433,7 @@ Lives at the project root. `intent claude upgrade --apply` seeds it from `lib/te
 ```yaml
 disabled:
   - IN-EX-TEST-003 # reason: our DB-backed suites share a sandbox and run serially
-  - IN-RS-CODE-005 # reason: explicit lifetimes preferred in our domain code
+  - IN-RS-CODE-003 # reason: our handler sets are closed, so enum dispatch fits
 # show_all: true    # uncomment to render recommendation + style in the body
 ```
 

@@ -1,9 +1,5 @@
 # EXPECTED: passes
 # BAD PRACTICE: nested `case` blocks over tagged tuples instead of `with`.
-#   The Critic subagent (critic-elixir, mode code) detects this by reading the
-#   source — nested `case` levels with `error -> error` forwarders. Elixir
-#   runs the code fine; the antipattern is that the happy path is buried deep
-#   and every new fallible step adds another indent and another forwarder.
 Mix.install([])
 
 defmodule WithForRailway.BadExample do
@@ -50,4 +46,4 @@ alias WithForRailway.BadExample, as: B
 
 {:error, :invalid_params} = B.create_order(%{amount: -5})
 
-IO.puts("with-for-railway: bad example ran (antipattern — see RULE.md)")
+IO.puts("with-for-railway: bad example ran (antipattern: see RULE.md)")

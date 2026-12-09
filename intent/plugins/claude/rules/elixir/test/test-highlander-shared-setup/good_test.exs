@@ -1,9 +1,4 @@
 # EXPECTED: passes
-#   Demonstrates the GOOD pattern for IN-EX-TEST-007 (test-highlander-shared-setup):
-#   the common "register admin + log in + build conn" precondition lives in a
-#   single `setup` block. Each test body is the variation (URL + expected body
-#   fragment). The fixture helper uses `System.unique_integer/1` so multiple
-#   async tests never collide on identity.
 Mix.install([])
 
 ExUnit.start(autorun: true)
@@ -11,7 +6,7 @@ ExUnit.start(autorun: true)
 defmodule TestHighlanderSharedSetupGoodTest do
   use ExUnit.Case, async: true
 
-  # --- Fixture helper — one canonical home, async-safe identity.
+  # --- Fixture helper: one canonical home, async-safe identity.
   defmodule Fixtures do
     def user_fixture(attrs \\ %{}) do
       unique = System.unique_integer([:positive])

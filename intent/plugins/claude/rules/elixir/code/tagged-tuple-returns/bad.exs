@@ -1,10 +1,5 @@
 # EXPECTED: passes
 # BAD PRACTICE: fallible functions returning `nil` or bare atoms for failure.
-#   The Critic subagent (critic-elixir, mode code) detects this by reading the
-#   source — functions named fetch/find/load that return `nil` as the failure
-#   signal, or `:error` as a bare atom. Elixir runs the code fine; the
-#   antipattern is that callers cannot distinguish "not found" from "something
-#   genuinely went wrong", and nil-chained access crashes far from the cause.
 Mix.install([])
 
 defmodule TaggedTupleReturns.BadExample do
@@ -40,4 +35,4 @@ nil = B.Store.fetch(99)
 %{persisted: true} = B.create_account(%{email: "bob@test"})
 nil = B.create_account(%{})
 
-IO.puts("tagged-tuple-returns: bad example ran (antipattern — see RULE.md)")
+IO.puts("tagged-tuple-returns: bad example ran (antipattern: see RULE.md)")

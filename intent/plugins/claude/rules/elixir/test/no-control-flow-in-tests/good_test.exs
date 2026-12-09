@@ -1,8 +1,4 @@
 # EXPECTED: passes
-#   Demonstrates the GOOD pattern for IN-EX-TEST-005 (no-control-flow-in-tests):
-#   each test body is straight-line (setup, action, assert). Pattern-match
-#   assertions (`assert {:ok, _} = call()`) replace `case`-with-flunk. Separate
-#   roles produce separate tests instead of a single `if/else` test.
 Mix.install([])
 
 ExUnit.start(autorun: true)

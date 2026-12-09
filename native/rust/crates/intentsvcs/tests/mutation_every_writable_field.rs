@@ -3060,9 +3060,7 @@ fn a_thread_body_that_mentions_the_field_it_changes_still_writes() {
 /// by searching every test file in both crates for the refusal's own message
 /// text: zero hits.
 ///
-/// **THIS IS `IN-AG-RED-CONTROL-001` ARRIVING FROM THE OTHER END.** The rule
-/// says a control is only a control if it can go red; the corollary this missed
-/// is that a GUARD is only a guard if something goes red when you remove it.
+/// A GUARD is only a guard if something goes red when you remove it.
 ///
 /// # Why it asserts the message and not merely the refusal
 ///

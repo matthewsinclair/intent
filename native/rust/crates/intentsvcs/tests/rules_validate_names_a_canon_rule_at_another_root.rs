@@ -10,7 +10,7 @@ use std::path::{Path, PathBuf};
 
 const RULES: &str = "intent/plugins/claude/rules";
 
-const RULE: &str = "---\nid: IN-AG-TWIN-001\ntitle: A rule\nlanguage: agnostic\ncategory: fixt\nseverity: recommendation\nsummary: Fine.\nprinciples: []\napplies_when: []\n---\n\n# A rule\n";
+const RULE: &str = "---\nid: IN-AG-TWIN-001\ntitle: A rule\nlanguage: agnostic\ncategory: fixt\nseverity: recommendation\nsummary: Fine.\n---\n\n# A rule\n";
 
 /// An install root whose rules directory carries the real schema, so the
 /// validator reads the vocabulary it ships with.

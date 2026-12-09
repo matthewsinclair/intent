@@ -20,7 +20,6 @@ code/result-over-panic|IN-RS-CODE-001|rust
 code/ownership-before-clone|IN-RS-CODE-002|rust
 code/traits-over-enums-for-behaviour|IN-RS-CODE-003|rust
 code/error-types-thiserror-anyhow|IN-RS-CODE-004|rust
-code/lifetime-elision-first|IN-RS-CODE-005|rust
 test/cfg-test-colocated|IN-RS-TEST-001|rust
 test/assert-matches-for-variants|IN-RS-TEST-002|rust
 test/one-declared-test-target|IN-RS-TEST-003|toml

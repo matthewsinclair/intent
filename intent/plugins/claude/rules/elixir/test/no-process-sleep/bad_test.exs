@@ -1,11 +1,5 @@
 # EXPECTED: passes
 # BAD PRACTICE: Process.sleep used to synchronise with an async cast.
-#   The Critic subagent (critic-elixir, mode test) detects this by reading the
-#   source — `Process.sleep(N)` in a test body, followed by an assertion that
-#   reads state from another process. ExUnit passes (the 50ms is enough on a
-#   developer laptop) — runtime exit is 0 per the schema exit-code contract.
-#   The antipattern is that this test is a race: it fails on slow CI or under
-#   load, and wastes 50ms on every run on fast machines regardless.
 Mix.install([])
 
 ExUnit.start(autorun: true)

@@ -496,7 +496,7 @@ fn a_daemon_whose_socket_was_replaced_does_not_unlink_the_replacement() {
 }
 
 // ==========================================================================
-// AC-08.3 / IN-AG-RED-CONTROL-001: the UNREADABLE arm, which had no test.
+// AC-08.3: the UNREADABLE arm, which had no test.
 //
 // **`UnreadableAddress` WAS CONSTRUCTED IN ONE PLACE AND ASSERTED IN NONE**
 // (vc, 2026-08-30). Everything above drives publish, drop, panic, hard kill,

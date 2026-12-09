@@ -132,7 +132,7 @@ Every agnostic rule must be pinned to something concrete, so that it cannot drif
 - A **pattern** agnostic rule governs a code shape, and pins itself with `concretised_by:`, which lists every language rule that cites it in `references:`, and at least two.
 - A **procedural** agnostic rule governs an ACTION rather than a code shape, so there is no language-specific spelling of it to point at. It discharges the same obligation through its `## When This Applies` section, which must name the SITUATIONS the rule fires in, never virtues. _Do not fabricate authority_ is vague wisdom; _any moment a row is blocking you and closing it would unblock you_ is a situation a reader can recognise they are standing in.
 
-A procedural rule with an empty or aspirational `## When This Applies` fails the requirement exactly as a pattern rule with no `concretised_by:` would. `IN-AG-RED-CONTROL-001` and `IN-AG-FIAT-001` are the procedural members.
+A procedural rule with an empty or aspirational `## When This Applies` fails the requirement exactly as a pattern rule with no `concretised_by:` would. `IN-AG-FIAT-001` is the procedural member.
 
 When you author a new language-specific rule, check first whether an agnostic rule already covers the principle. If yes, set `references:` to the agnostic rule, name its principle in `principles:`, and add your new rule's ID to the agnostic rule's `concretised_by:`. `intent claude rules validate` refuses the rule, naming the file to edit, while any of the three disagrees; `references:` is the home of record, and the short-name is the principle's directory (`highlander` for `IN-AG-HIGHLANDER-001`). If no agnostic rule exists, consider whether the principle is genuinely cross-language, and if so author the agnostic rule first.
 

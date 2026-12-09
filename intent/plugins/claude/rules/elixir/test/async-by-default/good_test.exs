@@ -1,8 +1,4 @@
 # EXPECTED: passes
-#   Demonstrates the GOOD pattern for IN-EX-TEST-003 (async-by-default):
-#   the test module declares `async: true`. ExUnit is free to run this case
-#   concurrently with any other async case — there is no shared mutable state,
-#   so isolation is preserved by construction.
 Mix.install([])
 
 ExUnit.start(autorun: true)

@@ -1,11 +1,5 @@
 # EXPECTED: passes
-# BAD PRACTICE: duplicated setup across multiple tests + hard-coded identity.
-#   The Critic subagent (critic-elixir, mode test) detects this by reading the
-#   source — two or more tests where the first N lines are identical fixture
-#   creation, with hard-coded emails that would collide under `async: true`.
-#   ExUnit passes fine in isolation; the antipattern is that a fixture-shape
-#   change means editing every test, and the hard-coded emails would deadlock
-#   under concurrent DB inserts in a real Mix project.
+# BAD PRACTICE: duplicated setup across tests, and hard-coded identities.
 Mix.install([])
 
 ExUnit.start(autorun: true)

@@ -1,11 +1,5 @@
 # EXPECTED: passes
 # BAD PRACTICE: each module carries its own email-validation regex.
-#   The Critic subagent (critic-elixir, mode code) detects this by reading the
-#   source — more than one module with a `valid_email?/1` function, each
-#   containing its own regex. Elixir runs the code fine; the antipattern is
-#   that the regexes have already drifted (one accepts "a@b" without a
-#   TLD; the other requires one), so "is this email valid?" depends on which
-#   module you asked.
 Mix.install([])
 
 defmodule ModuleHighlander.BadExample do
@@ -21,7 +15,7 @@ defmodule ModuleHighlander.BadExample do
   end
 
   defmodule Webhooks do
-    # Forked copy — looser regex, nobody remembers why
+    # Forked copy: looser regex, nobody remembers why
     def valid_email?(s) when is_binary(s) do
       Regex.match?(~r/^\S+@\S+$/, s)
     end
@@ -39,4 +33,4 @@ true = B.Webhooks.valid_email?("a@b")
 true = B.Accounts.valid_email?("alice@test.com")
 true = B.Webhooks.valid_email?("alice@test.com")
 
-IO.puts("module-highlander: bad example ran (antipattern — see RULE.md)")
+IO.puts("module-highlander: bad example ran (antipattern: see RULE.md)")

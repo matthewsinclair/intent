@@ -56,7 +56,7 @@
 **Is the principle language-agnostic?** (Highlander, PFIC, Thin Coordinator, No Silent Errors)
 
 - `intent/plugins/claude/rules/agnostic/<slug>/RULE.md`
-- A pattern rule (one governing a code shape) lists at least two `concretised_by:` language-specific rule IDs; a procedural rule (one governing an action, eg `IN-AG-RED-CONTROL-001`) carries none
+- A pattern rule (one governing a code shape) lists at least two `concretised_by:` language-specific rule IDs; a procedural rule (one governing an action, eg `IN-AG-FIAT-001`) carries none
 
 **Is it Elixir-specific?**
 

@@ -1,15 +1,10 @@
 # EXPECTED: passes
-#   Demonstrates the GOOD pattern for IN-EX-CODE-003 (impl-true-on-callbacks):
-#   every GenServer callback is annotated with `@impl true`. A typo in the
-#   callback name now draws a compile-time warning (an error under
-#   --warnings-as-errors) rather than silently dispatching to a custom
-#   function.
 Mix.install([])
 
 defmodule ImplTrueOnCallbacks.GoodExample do
   use GenServer
 
-  # --- Public API (not callbacks — correctly unannotated)
+  # --- Public API (not callbacks, so not annotated)
   def start_link(initial), do: GenServer.start_link(__MODULE__, initial)
   def ping(pid), do: GenServer.call(pid, :ping)
   def count(pid), do: GenServer.call(pid, :count)

@@ -1,11 +1,5 @@
 # EXPECTED: passes
-# BAD PRACTICE: catch-all rescues returning :ok, discarded side-effect results,
-#   and case-fallback arms that convert errors to nil.
-#   The Critic subagent (critic-elixir, mode code) detects this by reading the
-#   source — `rescue _ -> :ok`, `_ = fallible_call()`, `_ -> nil` on a case
-#   fallback after a call with a failure mode. Elixir runs the code fine; the
-#   antipattern is that every failure becomes success-shaped and operators
-#   never learn the system is broken.
+# BAD PRACTICE: catch-all rescues that return :ok, discarded results, and case arms that turn errors into nil.
 Mix.install([])
 
 defmodule NoSilentFailures.BadExample do
@@ -22,7 +16,7 @@ defmodule NoSilentFailures.BadExample do
   def charge(%{card: "declined"}), do: {:error, :declined}
   def charge(%{card: _}), do: {:ok, %{receipt_id: "r-1"}}
 
-  # Antipattern #1 — catch-all rescue returning :ok.
+  # Antipattern #1: catch-all rescue returning :ok.
   def record_event(event) do
     try do
       _ = risky_insert(event)
@@ -32,13 +26,13 @@ defmodule NoSilentFailures.BadExample do
     end
   end
 
-  # Antipattern #2 — discarded fallible result.
+  # Antipattern #2: discarded fallible result.
   def process(params) do
     _ = notify_stakeholders(params)
     {:ok, :done}
   end
 
-  # Antipattern #3 — case fallback swallows errors to nil.
+  # Antipattern #3: case fallback swallows errors to nil.
   def maybe_charge(card) do
     case charge(%{card: card}) do
       {:ok, receipt} -> receipt
@@ -58,4 +52,4 @@ alias NoSilentFailures.BadExample, as: B
 %{receipt_id: "r-1"} = B.maybe_charge("4242")
 nil = B.maybe_charge("declined")
 
-IO.puts("no-silent-failures: bad example ran (antipattern — see RULE.md)")
+IO.puts("no-silent-failures: bad example ran (antipattern: see RULE.md)")

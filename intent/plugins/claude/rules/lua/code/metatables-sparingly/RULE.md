@@ -6,41 +6,26 @@ severity: warning
 title: Metatables sparingly, document when used
 summary: >
   Every `setmetatable` call must carry a comment explaining which hook is
-  being installed and why. Metatables are action-at-a-distance — silent
+  being installed and why. Metatables are action-at-a-distance: silent
   `__index` / `__newindex` / operator overloads surprise readers who
   expected ordinary table access.
-principles:
-  - public-interface
-applies_when:
-  - "Installing `__index`, `__newindex`, `__call`, `__add`, `__eq`, `__tostring`, or other metamethods"
-  - "Using metatables to implement inheritance, proxies, or lazy fields"
-  - "Writing libraries others will consume (metatable surprises bite consumers hardest)"
 applies_to:
   - "**/*.lua"
-does_not_apply_when:
-  - "Idiomatic uses in frameworks (Love2D `Object`, OO via metatable chains in Defold) where the pattern is the convention"
-  - "Operator overloading for domain types (vectors, currency) where the overload is the point"
 references: []
 related_rules:
   - IN-LU-CODE-002
-aliases: []
-tags:
-  - lua
-  - metatables
-  - action-at-a-distance
 status: active
-version: 1
 ---
 
 # Metatables sparingly, document when used
 
-A reader can tell what a table does by looking at it — unless it has a metatable. Every `setmetatable` call changes that, so label it.
+A reader can tell what a table does by looking at it, unless it has a metatable. Every `setmetatable` call changes that, so label it.
 
 ## Problem
 
-Metatables let Lua customise fundamental operations: indexing, assignment, iteration, arithmetic, equality, stringification. They are powerful precisely because they are invisible at the call site — `obj.name` with a metatable installed might walk a lookup chain, fetch a computed value, or proxy to a remote object. The caller sees normal table access. A future reader debugging a mysterious behaviour has no way to tell from the call site that anything unusual is happening; they must go find the metatable.
+Metatables let Lua customise fundamental operations: indexing, assignment, iteration, arithmetic, equality, stringification. They are powerful precisely because they are invisible at the call site: `obj.name` with a metatable installed might walk a lookup chain, fetch a computed value, or proxy to a remote object. The caller sees normal table access. A future reader debugging a mysterious behaviour has no way to tell from the call site that anything unusual is happening; they must go find the metatable.
 
-The solution is not "never use metatables" — they are central to Lua's design for polymorphism, operator overloading, and controlled default-provision. The solution is to name them. Every `setmetatable` call carries a comment: which metamethods are installed, what they do, why they are needed. The cost is one line of comment; the benefit is that readers can navigate without trial-and-error.
+The solution is not "never use metatables": they are central to Lua's design for polymorphism, operator overloading, and controlled default-provision. The solution is to name them. Every `setmetatable` call carries a comment: which metamethods are installed, what they do, why they are needed. The cost is one line of comment; the benefit is that readers can navigate without trial-and-error.
 
 ## Detection
 
@@ -48,10 +33,10 @@ Static signals:
 
 - `setmetatable(obj, ...)` calls with no adjacent comment (within 2 lines) explaining the installed metamethods.
 - Metatables assembled inline (`setmetatable({}, {__index = ...})`) in code that is not obviously a constructor.
-- Chained metatables where each level is an extension of the previous — frequently a sign of inheritance ceremony copied from other languages.
+- Chained metatables where each level is an extension of the previous: frequently a sign of inheritance ceremony copied from other languages.
 - Proxy patterns (`__index` returning values from another object) in code that has no documentation of the proxying.
 
-**No greppable proxy is authoritative for this rule.** Its signals are about structure -- which scope, which code path, which call shape -- that a single line match cannot see without also firing on the forms this rule allows, so the headless runner declares it rather than guessing. The `critic-lua` subagent applies it by reading.
+No greppable proxy is authoritative for this rule. `critic-lua` applies it by reading.
 
 ## Bad
 
@@ -96,7 +81,8 @@ Same code. The comment block names what the metatable does. A reviewer can decid
 
 - Every `setmetatable` call in committed code.
 - Library authors: metatables in public-consumable objects are the riskiest because consumers cannot see the wrapper without reading source.
-- Any use of `__index`, `__newindex`, `__call`, `__tostring` — especially when the hook differs from what the reader would guess.
+- Any use of `__index`, `__newindex`, `__call`, `__tostring`, especially when the hook differs from what the reader would guess.
+- Metatables that implement inheritance, proxies, or lazy fields.
 
 ## When This Does Not Apply
 
@@ -109,4 +95,4 @@ Same code. The comment block names what the metatable does. A reviewer can decid
 - Programming in Lua (Ierusalimschy), ch. 13 "Metatables and Metamethods" (<https://www.lua.org/pil/13.html>)
 - Lua 5.3 Reference Manual §2.4 "Metatables and Metamethods" (<https://www.lua.org/manual/5.3/manual.html#2.4>)
 - "Lua Style Guide" (<https://github.com/Olivine-Labs/lua-style-guide>)
-- IN-LU-CODE-002 — tables-as-structs is the default; metatables are the escape hatch
+- IN-LU-CODE-002: tables-as-structs is the default; metatables are the escape hatch.

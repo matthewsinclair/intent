@@ -9,29 +9,13 @@ summary: >
   `if`/`case`/`cond` that branch on struct or map fields. Each clause
   is a single expression keyed on shape; guards handle type or range
   decisions.
-principles:
-  - pattern-matching
-  - public-interface
-applies_when:
-  - "Dispatching on the shape of a struct, map, or tuple"
-  - "Switching behaviour based on a field value or a type class"
-  - "Any chain of nested `if ... else if ... else` on the same data"
 applies_to:
   - "lib/**/*.ex"
-does_not_apply_when:
-  - "Single-branch conditionals used once for clarity"
-  - "Boolean gates where each branch of the `if/else` is a single pure expression"
-  - "Branches on computed values where pattern-match would require match specs outside the core language"
 references: []
 related_rules:
   - IN-EX-CODE-003
   - IN-EX-CODE-004
-aliases: []
-tags:
-  - elixir
-  - pattern-matching
 status: active
-version: 1
 ---
 
 # Pattern matching over conditionals
@@ -40,7 +24,7 @@ Nested `if`/`case`/`cond` on struct or map fields reads like an unfolded pattern
 
 ## Problem
 
-Conditionals hide the decision space. A function that dispatches on `user.status` with an `if/else if/else` chain reads top-to-bottom; you have to read every branch to learn what shapes the function handles. The unhandled case is the `else` — implicit, and likely wrong.
+Conditionals hide the decision space. A function that dispatches on `user.status` with an `if/else if/else` chain reads top-to-bottom; you have to read every branch to learn what shapes the function handles. The unhandled case is the `else`: implicit, and likely wrong.
 
 Failure modes:
 
@@ -59,7 +43,7 @@ Signals:
 - `cond` blocks where every arm is a predicate on one input struct.
 - A function body whose first line is `user = ...; if user.role == :admin do ...`.
 
-Greppable proxy (the headless `intent critic elixir` runner, which is the pre-commit gate, reports every matching line in a file `applies_to` admits as a finding at this rule's severity; only the `critic-elixir` subagent confirms by reading the body):
+Greppable proxy:
 
 ```bash
 grep -rnE '^[[:space:]]+if[[:space:]]+[a-z_]+\.(status|role|state|kind)' lib/
@@ -119,12 +103,9 @@ def format(value), do: inspect(value)
 - **Single-branch conditionals used once for clarity.** A one-off `if condition?, do: expensive_computation()` is fine; turning it into a single-clause function just adds noise.
 - **Boolean gates where every arm is a pure expression.** `if approved?, do: :accept, else: :reject` is already at the minimal form; a pattern match would not help.
 - **Computed predicates that the language cannot match directly.** `case user_age > 65 do ... end` compares a dynamic value; fall back to `cond` or guards. Pattern matching is for _shapes_, not for arbitrary Boolean expressions.
-- **Top-level CLI arg parsing.** `System.argv` is an unstructured list; pattern-match it once at the entry point, not throughout the program.
 
 A good test: "if I add a new struct to handle, is it one new clause or a refactor?" Pattern matching keeps it to one new clause.
 
 ## Further Reading
 
-- [Intent `IN-AG-PFIC-001`](../../../agnostic/pfic/RULE.md) — pattern matching is what turns a coordinator-style conditional chain into a pure-core dispatch.
-- [Elixir docs — Pattern matching](https://hexdocs.pm/elixir/pattern-matching.html) — the language reference for what is matchable.
-- [Elixir docs — "Code-related anti-patterns"](https://hexdocs.pm/elixir/code-anti-patterns.html#complex-else-clauses-in-with) — "Complex `else` clauses in `with`" touches the same nerve as this rule from the `with` side.
+- [Elixir docs: Pattern matching](https://hexdocs.pm/elixir/pattern-matching.html): the language reference for what is matchable.

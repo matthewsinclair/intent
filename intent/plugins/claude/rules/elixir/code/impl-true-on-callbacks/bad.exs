@@ -1,11 +1,5 @@
 # EXPECTED: passes
 # BAD PRACTICE: GenServer callbacks with no @impl true annotation.
-#   The Critic subagent (critic-elixir, mode code) detects this by reading the
-#   source — a module that `use`s a behaviour but has un-annotated `init/1`,
-#   `handle_call/3`, `handle_cast/2`, `handle_info/2`, etc. Elixir runs the
-#   code fine — runtime exit is 0 per the schema exit-code contract. The
-#   antipattern is that a one-letter typo in a callback name would silently
-#   dispatch to a custom function rather than drawing a compile-time warning.
 Mix.install([])
 
 defmodule ImplTrueOnCallbacks.BadExample do
@@ -27,4 +21,4 @@ alias ImplTrueOnCallbacks.BadExample, as: B
 :pong = B.ping(pid)
 41 = B.count(pid)
 
-IO.puts("impl-true-on-callbacks: bad example ran (antipattern — see RULE.md)")
+IO.puts("impl-true-on-callbacks: bad example ran (antipattern: see RULE.md)")

@@ -1,7 +1,4 @@
 # EXPECTED: passes
-#   Demonstrates the GOOD pattern for IN-EX-TEST-004 (start-supervised):
-#   setup uses `start_supervised!/2` so ExUnit tears the process down when
-#   the test ends. No leak between tests; no name collision with later tests.
 Mix.install([])
 
 ExUnit.start(autorun: true)

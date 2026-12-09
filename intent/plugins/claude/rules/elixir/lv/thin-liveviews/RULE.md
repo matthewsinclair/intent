@@ -3,7 +3,7 @@ id: IN-EX-LV-003
 language: elixir
 category: lv
 severity: warning
-title: Thin LiveViews -- delegate domain logic to the domain
+title: "Thin LiveViews: delegate domain logic to the domain"
 summary: >
   LiveViews are coordinators. They assign state, dispatch events to domain
   functions, and update assigns from the result. No business logic, no
@@ -11,55 +11,43 @@ summary: >
   view.
 principles:
   - thin-coordinator
-applies_when:
-  - "A LiveView event handler does more than parse → call → update assigns"
-  - "A LiveView does domain queries beyond what is needed to render"
-  - "A LiveView branches on domain state to decide business outcomes"
+  - pfic
 applies_to:
   - "lib/**/live/**/*.ex"
-does_not_apply_when:
-  - "Purely presentational computation (formatting a date, building a CSS class, ordering assigns for display)"
-  - "Framework-level LiveView concerns (handling navigation, flashes, redirects)"
-  - "LiveViews that are effectively components with tiny amounts of state"
 references:
   - IN-AG-THIN-COORD-001
+  - IN-AG-PFIC-001
 related_rules:
   - IN-EX-PHX-001
   - IN-EX-LV-001
-aliases: []
-tags:
-  - elixir
-  - liveview
-  - thin-coordinator
 status: active
-version: 1
 ---
 
-# Thin LiveViews -- delegate domain logic to the domain
+# Thin LiveViews: delegate domain logic to the domain
 
-A LiveView is an HTTP controller with a socket. Everything that was true of `IN-EX-PHX-001` for controllers — parse, call, shape — is true here, with one addition: LiveViews also hold per-session state and react to events. That does not make them a home for business logic; it makes them the _coordinator_ that has more state to juggle. The domain is still where the logic lives.
+LiveViews coordinate: parse the event, call the domain, update assigns. `IN-EX-PHX-001` applies, plus per-session state.
 
 ## Problem
 
 Failure modes when LiveViews fatten:
 
 1. **Domain logic invisible to non-LiveView callers.** A `handle_event("publish", ...)` that computes "is this publishable?" inline duplicates logic that Oban workers, controllers, and mix tasks all need. The workaround is usually copy-paste. The rule ends up in three places.
-2. **Untestable via LiveViewTest.** Business logic inside `handle_event/3` can only be tested by simulating the event. The same logic as a domain function is testable by calling it directly, with real inputs and real expected outputs.
+2. **Testable only through LiveViewTest.** Business logic inside `handle_event/3` can only be tested by simulating the event. The same logic as a domain function is testable by calling it directly, with real inputs and real expected outputs.
 3. **Assign explosion.** LiveViews that do aggregation queries (`total_spend`, `active_users_by_role`, etc.) end up with 20 assigns because every stat lives in the view. The socket is carrying the data model instead of rendering it.
 
-The discipline is identical to controllers: parse the event, call the domain, update assigns from the result, render. If the handler is more than ~10 lines, it is doing too much.
+The discipline is identical to controllers: parse the event, call the domain, update assigns from the result, render. A handler that does more than parse, call, render does too much.
 
 ## Detection
 
 Signals:
 
-- `handle_event/3` longer than ~10 lines.
+- A `handle_event/3` that does more than parse, call, render.
 - `if`, `case`, or `cond` on domain state inside a `handle_event` to decide what to update.
 - Aggregation queries (`Repo.aggregate/3`, `Ash.Query.aggregate(...)`) inside `mount/3` or `handle_info/2`.
 - Data transformation (group-by, pivot, percentile) in the LiveView's helpers.
-- `Repo.*` or `Ash.*` calls outside a domain wrapper (see `IN-EX-ASH-001`).
+- `Ash.*` calls in the LiveView (`IN-EX-ASH-001`).
 
-**No greppable proxy is authoritative for this rule.** The signal — "a `handle_event/3` longer than ~10 lines, or `Repo.*` / `Ash.*` calls outside a domain wrapper" — requires line-counting state machines (awk) the headless mechanical runner deliberately rejects. The reliable structural signal is "would an Oban worker or a controller need this same logic?" Apply this rule via the LLM-driven `critic-elixir` subagent during `/in-review`, not in the headless pre-commit gate.
+**No greppable proxy is authoritative for this rule.** The structural signal: "would an Oban worker or a controller need this same logic?"
 
 ## Bad
 
@@ -103,23 +91,23 @@ def handle_event("publish", %{"id" => id}, socket) do
 end
 ```
 
-The handler is coordination only. `MyApp.Content.publish_post/2` does validation, update, notification, and analytics — and any Oban worker or mix task can call it.
+The handler is coordination only. `MyApp.Content.publish_post/2` does validation, update, notification, and analytics, and any Oban worker or mix task can call it.
 
 ## When This Applies
 
 - Every LiveView event handler, `handle_info/2`, and `mount/3`.
-- Any LiveView that finds itself reaching for `Repo.*` or `Ash.*` primitives.
+- A LiveView that runs domain queries beyond what it needs to render.
+- A LiveView that branches on domain state to decide a business outcome.
 
 ## When This Does Not Apply
 
-- **Presentational computation.** `format_currency/1`, `status_badge_class/1`, `active_tab_class/2` — helpers that format rendered output. These live in the LiveView or a component module.
+- **Presentational computation.** `format_currency/1`, `status_badge_class/1`, `active_tab_class/2`: helpers that format rendered output. These live in the LiveView or a component module.
 - **Navigation and flash orchestration.** `push_patch`, `push_navigate`, `put_flash` are LiveView-specific response mechanisms. Orchestrating them in handlers is coordination, not business logic.
 - **Effectively-stateless components.** A tiny LiveView that is really a live component with a bit of session state may not have enough logic to move; leave it alone.
 
-A good test: "could a mix task trigger this behaviour without going through a WebSocket?" If the behaviour is reusable outside LiveView, it belongs in the domain.
-
 ## Further Reading
 
-- [Intent `IN-AG-THIN-COORD-001`](../../../agnostic/thin-coordinator/RULE.md) — the agnostic principle.
-- [Intent `IN-EX-PHX-001` thin-controllers](../../phoenix/thin-controllers/RULE.md) — the controller-layer equivalent.
-- [Intent `IN-EX-LV-001` two-phase-mount](../two-phase-mount/RULE.md) — the related LiveView-lifecycle rule.
+- `IN-AG-THIN-COORD-001`: the agnostic principle.
+- `IN-AG-PFIC-001`: the LiveView is the impure coordination; the domain holds the pure logic.
+- `IN-EX-PHX-001`, thin controllers: the controller-layer equivalent.
+- `IN-EX-LV-001`, two-phase mount: the related LiveView-lifecycle rule.

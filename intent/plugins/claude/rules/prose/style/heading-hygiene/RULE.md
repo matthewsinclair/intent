@@ -6,30 +6,17 @@ severity: recommendation
 title: One H1, no skipped heading levels
 summary: >
   Each document has exactly one H1 (its title) and never skips a heading
-  level on the way down (no H2 straight to H4). A clean heading tree is what
-  generated tables of contents, navigation, and screen readers depend on.
-principles:
-  - structural-integrity
-applies_when:
-  - "Any prose document with headings (chapters, modules, articles, long-form)"
+  level on the way down (no H2 straight to H4). Generated tables of contents,
+  navigation and screen readers depend on a clean heading tree.
 applies_to:
   - "**/*.md"
   - "**/*.mdx"
-does_not_apply_when:
-  - "Fragments included into a parent document, where the parent owns the H1"
-  - "Formats where the H1 is supplied by front-matter/template rather than the body"
-tags:
-  - prose
-  - structure
-  - headings
-  - accessibility
-  - mechanical
+  - "**/*.html"
 references: []
 related_rules: []
 aliases:
   - IN-AU-STYLE-004
 status: active
-version: 1
 ---
 
 # One H1, no skipped heading levels
@@ -38,7 +25,7 @@ A document has one title-level heading and a heading tree that descends one leve
 
 ## Problem
 
-Two H1s in one document mean two competing titles: a generated table of contents cannot tell which is the page title, and screen readers announce a confusing structure. Skipping a level -- an H2 followed directly by an H4 -- breaks the outline: the H4 has no H3 parent, so the document tree is malformed and navigation tools mis-nest it. The reader may not notice, but every tool that consumes the structure does.
+Two H1s in one document mean two competing titles. A generated table of contents cannot tell which is the page title, and screen readers announce a confusing structure. A skipped level, eg an H2 followed directly by an H4, breaks the outline. The H4 has no H3 parent, so the document tree is malformed and navigation tools nest it wrongly. The reader may not notice, but every tool that reads the structure does.
 
 ## Detection
 
@@ -77,5 +64,4 @@ Two H1s in one document mean two competing titles: a generated table of contents
 
 ## Further Reading
 
-- Each prose discipline's front-matter rule (eg `IN-AU-STYLE-003` in the author pack) -- headings and front-matter together define a document's structure.
-- A shared `IN-PR-*` prose-base rule: it applies to author and content alike.
+- Each prose discipline's front-matter rule (eg `IN-AU-STYLE-003` in the author pack): headings and front-matter together define a document's structure.

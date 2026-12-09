@@ -18608,8 +18608,8 @@ mod tests {
   /// for `st list`, and it kept passing on the day `dehydrate` was wired, which
   /// is the exact moment a test with this name should have gone red.
   ///
-  /// **`IN-AG-RED-CONTROL-001` in its quietest form** -- not a control that
-  /// broke, but one that never could break, wearing a name that says it does.
+  /// It was not a control that broke. It was one that never could break,
+  /// with a name that says it does.
   ///
   /// The table holds no real unwired verb under a wired family, so **the
   /// subject is SYNTHETIC**: a copy of the table with a verb declared under

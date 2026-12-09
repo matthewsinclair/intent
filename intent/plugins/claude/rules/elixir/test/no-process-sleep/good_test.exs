@@ -1,7 +1,4 @@
 # EXPECTED: passes
-#   Demonstrates the GOOD pattern for IN-EX-TEST-002 (no-process-sleep):
-#   synchronise by `GenServer.call` (serialises after any pending cast) or by
-#   `assert_receive` (explicit message wait). No wall-clock sleeping.
 Mix.install([])
 
 ExUnit.start(autorun: true)

@@ -1,15 +1,10 @@
 # EXPECTED: passes
-#   Demonstrates the GOOD pattern for IN-EX-TEST-006 (real-code-over-mocks):
-#   the real `Accounts` module is exercised directly; only the external mailer
-#   boundary is stubbed. The test verifies the actual integration path —
-#   Accounts.get_user!/1 really runs, Notifications really pulls a real user's
-#   email, the mailer sees the real shape.
 Mix.install([])
 
 ExUnit.start(autorun: true)
 
 defmodule RealCodeOverMocksGoodTest do
-  use ExUnit.Case, async: false
+  use ExUnit.Case, async: true
 
   # --- Real domain code (not mocked)
   defmodule Accounts do

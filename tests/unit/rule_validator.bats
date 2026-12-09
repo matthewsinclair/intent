@@ -84,10 +84,9 @@ EXEMPLAR_RULE="${INTENT_PROJECT_ROOT}/intent/plugins/claude/rules/elixir/test/st
 # ====================================================================
 
 @test "rules validate against strong-assertions exemplar passes" {
-  # IN-EX-TEST-001 references IN-AG-HIGHLANDER-001. Prior to WP04 the
-  # reference failed validation; after WP04 the agnostic pack defines
-  # IN-AG-HIGHLANDER-001 so it resolves. This test also guards the
-  # WP05 archetype-to-production promotion — the rule used to live
+  # IN-EX-TEST-001 is the exemplar rule. It must validate clean, and no
+  # id that it names may fail to resolve. This test also guards the
+  # WP05 archetype-to-production promotion: the rule used to live
   # under _schema/archetype/ and was moved to its real home under
   # rules/elixir/test/ at WP05 start.
   run run_intent claude rules validate "$EXEMPLAR_RULE"

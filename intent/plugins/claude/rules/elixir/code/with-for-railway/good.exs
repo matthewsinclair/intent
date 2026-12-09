@@ -1,7 +1,4 @@
 # EXPECTED: passes
-#   Demonstrates the GOOD pattern for IN-EX-CODE-004 (with-for-railway):
-#   fallible steps composed with `with`. The happy path reads top-to-
-#   bottom; any `{:error, _}` short-circuits and is returned as-is.
 Mix.install([])
 
 defmodule WithForRailway.GoodExample do

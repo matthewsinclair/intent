@@ -8,33 +8,17 @@ summary: >
   Every function that implements a behaviour callback must be annotated with
   `@impl true`. The annotation catches typos in the callback name at compile
   time and makes callback-vs-custom distinction self-evident.
-principles:
-  - compile-time-enforcement
-applies_when:
-  - "A module `use`s a behaviour (GenServer, LiveView, Phoenix.Controller, Plug, Ash.Resource.Change, etc.)"
-  - "A module implements a behaviour with `@behaviour MyBehaviour`"
-  - "A function name matches a known callback name for a behaviour the module uses"
 applies_to:
   - "lib/**/*.ex"
-does_not_apply_when:
-  - "Plain custom functions in a module that does not `use` or `@behaviour` anything"
-  - "Private helper functions (`defp`)"
-  - "Functions in modules using a behaviour whose callbacks are not being implemented by that function"
 references: []
 related_rules:
   - IN-EX-CODE-001
-aliases: []
-tags:
-  - elixir
-  - callbacks
-  - compile-time
 status: active
-version: 1
 ---
 
 # `@impl true` on behaviour callbacks
 
-An unannotated callback is a bug waiting to happen. `handel_event/3` (one-letter typo) compiles cleanly, silently fails to dispatch, and you spend ten minutes staring at a LiveView that does nothing when the user clicks. `@impl true` turns the typo into a compile-time warning (an error under `--warnings-as-errors`) and makes the callback obvious to the next reader.
+`@impl true` turns a misspelt callback into a compile-time warning.
 
 ## Problem
 
@@ -54,7 +38,7 @@ Signals:
 - Functions matching the behaviour's known callback names (`init/1`, `handle_call/3`, `mount/3`, `render/1`, `handle_event/3`, `action/2`, `change/3`, `atomic/3`).
 - No `@impl true` directly above the `def`.
 
-**No greppable proxy is authoritative for this rule.** The signal — "a `def` of a known callback name without an `@impl true` immediately above" — requires `-B1` context plus a negative filter (`grep -v '@impl'`) that the headless mechanical runner cannot honour. The reliable structural signal is "does this `def` implement a callback of any behaviour this module uses?" Apply this rule via the LLM-driven `critic-elixir` subagent during `/in-review`, not in the headless pre-commit gate.
+**No greppable proxy is authoritative for this rule.** The structural signal: "does this `def` implement a callback of any behaviour this module uses?"
 
 ## Bad
 
@@ -68,8 +52,6 @@ defmodule MyServer do
   def handle_call(:ping, _from, state), do: {:reply, :pong, state}
 end
 ```
-
-No `@impl true`. A typo (`def handle_cal(...)`) would compile silently and never be invoked.
 
 ## Good
 
@@ -87,7 +69,7 @@ defmodule MyServer do
 end
 ```
 
-A typo now warns at compile time (and fails the build under `--warnings-as-errors`): `got "@impl true" for function handle_cal/3 but no behaviour specifies such callback`.
+A typo now warns at compile time, and fails the build under `--warnings-as-errors`.
 
 For multiple behaviours in one module, use `@impl BehaviourName` to disambiguate:
 
@@ -115,12 +97,12 @@ end
 
 - **Plain Elixir modules.** A utility module with no behaviour has no callbacks; there is nothing to annotate.
 - **Private helpers.** `defp` cannot be a callback; `@impl true` is invalid on `defp`.
-- **Non-callback functions on a behaviour module.** A LiveView may have `apply_action/3` that is not a callback — leave it unannotated. Annotate only functions that actually match callback names.
+- **Non-callback functions on a behaviour module.** A LiveView may have `apply_action/3` that is not a callback. Leave it unannotated. Annotate only functions that actually match callback names.
 
 A good test: "if I rename this function by one letter, should the compiler complain?" If yes, it is a callback and needs `@impl true`.
 
 ## Further Reading
 
-- [Elixir docs — behaviours](https://hexdocs.pm/elixir/typespecs.html#behaviours) — the language reference, including `@impl` semantics.
-- [Phoenix LiveView — lifecycle](https://hexdocs.pm/phoenix_live_view/Phoenix.LiveView.html) — the authoritative list of LiveView callbacks that need annotating.
-- [Ash Framework — changes](https://hexdocs.pm/ash/changes.html) — `change/3` and `atomic/3` are the most-missed Ash callbacks.
+- [Elixir docs: behaviours](https://hexdocs.pm/elixir/typespecs.html#behaviours): the language reference, including `@impl` semantics.
+- [Phoenix LiveView: lifecycle](https://hexdocs.pm/phoenix_live_view/Phoenix.LiveView.html): the authoritative list of LiveView callbacks that need annotating.
+- [Ash Framework: changes](https://hexdocs.pm/ash/changes.html): `change/3` and `atomic/3` are the most-missed Ash callbacks.

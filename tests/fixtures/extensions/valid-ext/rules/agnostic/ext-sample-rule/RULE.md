@@ -7,8 +7,6 @@ severity: recommendation
 summary: Placeholder ext rule used exclusively by WP02 fixtures.
 principles: []
 applies_to: []
-applies_when: []
-does_not_apply_when: []
 upstream_id: null
 references: []
 related_rules: []
@@ -18,7 +16,6 @@ tags: ["fixture", "ext"]
 sources: []
 conflicts_with: []
 status: active
-version: 1
 ---
 
 # Sample ext rule
