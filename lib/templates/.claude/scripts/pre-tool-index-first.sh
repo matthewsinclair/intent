@@ -7,7 +7,7 @@
 #   index question for that name, when the index holds a definition of it. The
 #   search is the Grep tool, or a Bash command that runs one `grep`, `rg` or
 #   `git grep`. The line goes into the model's context, and the search still
-#   runs (ST4ef9a52 WP 9f8c7406, design.md section 7.4).
+#   runs.
 #
 # Status:
 #   ON IN EACH INTENT PROJECT. The settings template wires it on PreToolUse

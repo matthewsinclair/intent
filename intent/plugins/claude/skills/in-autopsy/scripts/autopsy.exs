@@ -939,7 +939,7 @@ defmodule Autopsy.Events do
   # the home directory of the reader, which is the seat's: autopsy reads the
   # transcripts from the reader's own Claude config directory, so the seat ran on
   # this machine as this user. So `cd ~/Devel/prj/Intent` matches `--checkout`
-  # (issue I1be1212). A `~user` form is left as it is.
+  # as well. A `~user` form is left as it is.
   defp join(_cwd, "~"), do: System.user_home!()
   defp join(_cwd, "~/" <> rest), do: Path.join(System.user_home!(), rest)
   defp join(nil, dir), do: dir
@@ -1559,7 +1559,7 @@ defmodule Autopsy.Checks do
   # came before it in that part. A grep that a pipe feeds reads the output of a
   # command, not files.
   #
-  # EVERY SUCH GREP, NOT THE PART'S FIRST (issue I1be1212). The check once gave
+  # EVERY SUCH GREP, NOT THE PART'S FIRST. The check once gave
   # only the first, and when the rules allowed that one, eg it read a board, a
   # count that did not read on missed a grep after it that broke hv directive 4.
   # hv decision 170 cancelled a package on such a count, and hv decision 173

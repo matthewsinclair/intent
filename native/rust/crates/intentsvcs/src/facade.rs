@@ -7029,7 +7029,7 @@ impl Facade {
     } else {
       Vec::new()
     };
-    let structural = self.structural_hits(symbols, ask, &level_three, &mut index)?;
+    let structural = self.structural_hits(&symbols, ask, &level_three, &mut index)?;
     // Issue 0548: a question only the structural tier answers names the
     // languages it could not see. That tier reads the symbols named by the
     // query, so the query is the name (hv decision 162).
@@ -7195,7 +7195,7 @@ impl Facade {
   /// rows given.
   fn structural_hits(
     &self,
-    symbols: Vec<crate::index::symbols::Symbol>,
+    symbols: &[crate::index::symbols::Symbol],
     ask: &crate::search::SearchQuery,
     level_three: &LevelThree,
     index: &mut crate::search::IndexFreshness,
@@ -7535,14 +7535,14 @@ impl Facade {
       kinds: Vec::new(),
       ..ask.clone()
     };
-    let symbols = self
+    let symbols: Vec<_> = self
       .store
       .symbols_in(path)
       .map_err(FacadeError::Store)?
       .into_iter()
       .filter(|s| refs || s.kind == crate::index::symbols::SymbolKind::Def)
       .collect();
-    self.structural_answer(path, symbols, &narrowing, Asked::Outline(path))
+    self.structural_answer(path, &symbols, &narrowing, Asked::Outline(path))
   }
 
   /// `intent search --context <name>` -- a definition and its name-matched
@@ -7566,7 +7566,7 @@ impl Facade {
     ask: &crate::search::SearchQuery,
   ) -> Result<crate::search::SearchAnswer, FacadeError> {
     let symbols = self.store.symbols_named(name).map_err(FacadeError::Store)?;
-    self.structural_answer(name, symbols, ask, Asked::Name(name))
+    self.structural_answer(name, &symbols, ask, Asked::Name(name))
   }
 
   /// `intent search --subkind <subkind>` or `--in <container>` with nothing
@@ -7605,7 +7605,7 @@ impl Facade {
     if let Some(container) = &ask.container {
       asked.push(format!("in {container}"));
     }
-    self.structural_answer(&asked.join(", "), symbols, ask, Asked::Filters)
+    self.structural_answer(&asked.join(", "), &symbols, ask, Asked::Filters)
   }
 
   /// The envelope for a question only the structural tier answers.
@@ -7623,7 +7623,7 @@ impl Facade {
   fn structural_answer(
     &self,
     query: &str,
-    symbols: Vec<crate::index::symbols::Symbol>,
+    symbols: &[crate::index::symbols::Symbol],
     ask: &crate::search::SearchQuery,
     asked: Asked<'_>,
   ) -> Result<crate::search::SearchAnswer, FacadeError> {

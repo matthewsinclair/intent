@@ -6,11 +6,11 @@
 # hook `post-tool-symbol-context.sh` adds the index's answer after a grep for a
 # name, and the PreToolUse hook `pre-tool-index-first.sh` names the index
 # question before one. Both must agree on what a search for one name is, so the
-# recogniser and its declines live here, once (ST4ef9a52 WP 9f8c7406).
+# recogniser and its declines live here, once.
 #
 # NOT A HOOK, AND THE EXTENSION IS WHY. Every `*.sh` in this directory is a hook
 # that `intent claude hook <name>` can run. This file is sourced by hooks, so it
-# carries `.bash`, as `index-freshness.bash` does (AC-24.4).
+# carries `.bash`, as `index-freshness.bash` does.
 #
 # Sourced, never executed:
 #   . "${BASH_SOURCE[0]%/*}/search-request.bash"
