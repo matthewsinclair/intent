@@ -127,7 +127,19 @@ pub enum Act {
   /// **A PUSH, NOT A LEND, FOR [`Act::Outstanding`]'S REASON**, and it needs no
   /// project open: the estate is the host, so the lobby offers it too.
   Estate,
+  /// `/note`: the info row's whole note, as a reading in the detail pane (issue
+  /// I0ffa754, hv decision 174).
+  ///
+  /// **THE INFO ROW IS ONE LINE, AND A SEARCH'S NOTE IS NOT.** The row is cut
+  /// at the screen's width, so the level 3 part of a search's note and its
+  /// remedy were on no screen at all. The pane renders the same text to its
+  /// width and scrolls it as it scrolls every reading. Esc closes it.
+  Note,
 }
+
+/// The name `/note` is typed by, and the label of the pane it opens: the pane
+/// names the command that opened it, so the two cannot differ.
+pub const NOTE: &str = "note";
 
 /// The `intent` verbs the palette will run: **AN ALLOW-LIST, AND THE ONLY
 /// DECISION ABOUT WHAT IS RUNNABLE.**
@@ -274,6 +286,11 @@ fn acts() -> Vec<Command> {
       act: Act::Search,
     },
     Command {
+      name: NOTE.into(),
+      blurb: "the info row's whole note, in a pane: esc closes it".into(),
+      act: Act::Note,
+    },
+    Command {
       name: "projects".into(),
       blurb: "every project this machine knows -- Enter switches to one".into(),
       act: Act::Projects,
@@ -318,8 +335,9 @@ pub enum Start {
   NotAView,
 }
 
-/// Is this act a PLACE the explorer can open at? `quit`, `back` and a lent
-/// `intent` verb are not: the first two have nowhere to go on a fresh stack,
+/// Is this act a PLACE the explorer can open at? `quit`, `back`, `note` and a
+/// lent `intent` verb are not: the first two have nowhere to go on a fresh
+/// stack, `note` reads an info row that a fresh explorer has not written yet,
 /// and a verb run before the first frame would print over a screen nobody has
 /// seen yet. Written as a match with no wildcard, so a new act has to say
 /// which it is.
@@ -332,7 +350,7 @@ fn is_place(act: &Act) -> bool {
     | Act::Collection { .. }
     | Act::Outstanding
     | Act::Estate => true,
-    Act::Quit | Act::Back | Act::Cli(_) => false,
+    Act::Quit | Act::Back | Act::Note | Act::Cli(_) => false,
   }
 }
 
@@ -928,6 +946,7 @@ mod tests {
     for word in [
       "quit",
       "back",
+      "note",
       "st",
       "doctor",
       "",

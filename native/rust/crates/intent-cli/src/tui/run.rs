@@ -278,15 +278,13 @@ pub fn screen_for(app: &App, rows: &[Row], width: usize) -> Screen {
     // **THE SELECTED ROW DECIDES, AND NOTHING ELSE DOES.** No view kind is
     // consulted here and none should be: `tui-design.md` section 6 says the
     // split is triggered by the row CARRYING detail, because a list of kinds is
-    // a second place to update and *it is the half that gets forgotten*.
-    detail: app
-      .focused_row(rows)
-      .filter(|r| r.has_detail())
-      .and_then(|r| r.detail.as_ref())
-      .map(|d| d.plan(width)),
+    // a second place to update and *it is the half that gets forgotten*. The
+    // one exception is an act, not a kind: an open `/note` takes the pane
+    // (issue I0ffa754), and [`App::shown_detail`] is where that is decided.
+    detail: app.shown_detail(rows).map(|d| d.plan(width)),
     // **A READING SCROLLS BY ITS OWN OFFSET** (issue 0399); a rows pane follows
     // its cursor instead (`detail_selected`), so it needs none.
-    detail_first: match app.focused_row(rows).and_then(|r| r.detail.as_ref()) {
+    detail_first: match app.shown_detail(rows) {
       Some(layout::Detail::Contents(_)) => app.detail_scroll,
       _ => 0,
     },
@@ -301,18 +299,22 @@ pub fn screen_for(app: &App, rows: &[Row], width: usize) -> Screen {
     // draws it reversed or underlined by `detail_focused`.
     selected: app.focus.map(|f| f.index()),
     detail_focused: matches!(app.pane(rows), super::app::Pane::Detail),
-    detail_selected: match app.focused_row(rows).and_then(|r| r.detail.as_ref()) {
+    detail_selected: match app.shown_detail(rows) {
       Some(layout::Detail::Rows(_)) => app.detail_focus.map(|f| f.index()),
       _ => None,
     },
-    // **THE RULE NAMES WHAT THE PANE SHOWS** (hv, 2026-09-15, issue 0399).
-    detail_label: app
-      .focused_row(rows)
-      .map(|r| r.title.trim())
-      .filter(|t| !t.is_empty())
-      .unwrap_or(layout::DETAIL_LABEL)
-      .to_string(),
-    noticed: !app.notice.is_empty(),
+    // **THE RULE NAMES WHAT THE PANE SHOWS** (hv, 2026-09-15, issue 0399), and
+    // an open note is named by the command that opened it.
+    detail_label: match app.note {
+      Some(_) => super::commands::NOTE,
+      None => app
+        .focused_row(rows)
+        .map(|r| r.title.trim())
+        .filter(|t| !t.is_empty())
+        .unwrap_or(layout::DETAIL_LABEL),
+    }
+    .to_string(),
+    noticed: app.shows_notice(),
   }
 }
 
@@ -424,7 +426,7 @@ fn hint_row(app: &App, rows: &[Row]) -> String {
   if app.vi_normal {
     parts.push("NORMAL".into());
   }
-  if !app.notice.is_empty() {
+  if app.shows_notice() {
     parts.push(app.notice.clone());
     return parts.join("  ");
   }
@@ -438,6 +440,11 @@ fn hint_row(app: &App, rows: &[Row]) -> String {
         "\u{23ce} go \u{b7} \u{2191}\u{2193} pick \u{b7} esc clear \u{b7} \u{232b} delete".into(),
       );
     }
+    // **THE NOTE'S WAY OUT IS ON THE ROW THAT NO LONGER REPEATS IT** (issue
+    // I0ffa754): the pane holds the whole note, so the row names its keys. *A
+    // way back that is wired and unlabelled is a way back nobody finds.*
+    super::mode::Mode::Omni if app.note.is_some() => parts
+      .push("\u{2191}\u{2193} scroll \u{b7} esc close \u{b7} / menu \u{b7} \u{232b} back".into()),
     super::mode::Mode::Omni => {
       if let Some(f) = app.focus
         && let Some(row) = rows.get(f.index())
@@ -467,10 +474,7 @@ fn hint_row(app: &App, rows: &[Row]) -> String {
         }
       }
       // The arrows scroll a field's contents and browse everything else.
-      let arrows = match (
-        app.pane(rows),
-        app.focused_row(rows).and_then(|r| r.detail.as_ref()),
-      ) {
+      let arrows = match (app.pane(rows), app.shown_detail(rows)) {
         (Pane::Detail, Some(layout::Detail::Contents(_))) => "scroll",
         _ => "browse",
       };
@@ -1933,6 +1937,70 @@ mod tests {
     assert!(
       hint.contains("title saved"),
       "the notice did not reach the hint line: {hint:?}"
+    );
+  }
+
+  /// Issue I0ffa754 (hv decision 174): **THE INFO ROW CUTS A LONG NOTE AT THE
+  /// SCREEN'S WIDTH, AND `/note` SHOWS ALL OF IT IN THE PANE.** The note has a
+  /// search note's shape: the level words first, and the remedy at the end,
+  /// where the row cut it. The first assertion is the control: it shows that
+  /// the cut hides the remedy before `/note` runs.
+  #[test]
+  fn slash_note_shows_the_whole_note_that_the_info_row_cuts() {
+    const WIDTH: usize = 120;
+    const HEIGHT: usize = 24;
+    const REMEDY: &str = "intent index resolve";
+    let levels = "level 1: read from the file's syntax and matched by name; ".repeat(3);
+    let note = format!("{levels}level 3: stale in every file; run `{REMEDY}` to read them again");
+    assert!(
+      note.chars().count() > WIDTH,
+      "the note fits on one row, so this test cannot see a cut"
+    );
+    let mut app = App::explore();
+    app.notice = note.clone();
+    let shows = |lines: &[String]| lines.iter().any(|l| l.contains(REMEDY));
+    assert!(
+      !shows(&screen_for(&app, &[], WIDTH).compose(0, HEIGHT)),
+      "the info row showed the whole note, so this test cannot see the defect"
+    );
+
+    app.commands = super::super::commands::vocabulary(&crate::spine::surface());
+    app.on_key(key(KeyCode::Char('/')), &[]);
+    for c in super::super::commands::NOTE.chars() {
+      app.on_key(key(KeyCode::Char(c)), &[]);
+    }
+    app.on_key(key(KeyCode::Enter), &[]);
+    let screen = screen_for(&app, &[], WIDTH);
+    let pane = screen.detail.as_ref().expect("`/note` opened no pane");
+    assert!(
+      pane.rows.join(" ").contains(REMEDY),
+      "the pane does not show the note's remedy: {:?}",
+      pane.rows
+    );
+    assert!(
+      pane.rows.iter().all(|l| l.chars().count() <= WIDTH),
+      "a line of the note is wider than the screen: {:?}",
+      pane.rows
+    );
+    assert!(
+      screen
+        .compose(0, HEIGHT)
+        .contains(&layout::labelled_rule(WIDTH, super::super::commands::NOTE)),
+      "the pane is not labelled with the command that opened it"
+    );
+    assert!(
+      screen.hint.contains("esc close") && !screen.noticed,
+      "the info row does not name the note's way out: {:?}",
+      screen.hint
+    );
+
+    app.on_key(esc(), &[]);
+    let closed = screen_for(&app, &[], WIDTH);
+    assert!(closed.detail.is_none(), "Esc left the note's pane open");
+    assert!(
+      closed.hint.contains("level 3") && closed.noticed,
+      "the closed note did not go back to the info row: {:?}",
+      closed.hint
     );
   }
 

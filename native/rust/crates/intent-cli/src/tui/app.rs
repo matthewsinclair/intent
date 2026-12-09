@@ -39,7 +39,7 @@ use super::commands::{self, Act, Command};
 use super::edit::Handoff;
 use super::focus::{Focus, Motion};
 use super::keys;
-use super::layout::Row;
+use super::layout::{Detail, Row};
 use super::mode::{self, Mode};
 use super::nav::{Stack, View};
 use super::omnibox::{Entry, Go, Omnibox};
@@ -49,7 +49,7 @@ use super::omnibox::{Entry, Go, Omnibox};
 /// palette, which must offer every act**
 /// (`an_empty_query_offers_the_top_of_the_vocabulary_in_declared_order`), so a
 /// new act raises it, and that test fails until it does.
-pub const MATCH_CAP: usize = 10;
+pub const MATCH_CAP: usize = 11;
 
 /// What the loop should do next.
 ///
@@ -183,6 +183,14 @@ pub struct App {
   /// this one statement before the draw. Zero headless, where nothing has been
   /// drawn and a scroll has nowhere to go until a test says how long the text is.
   pub detail_rows: usize,
+  /// The info row's note, opened whole in the detail pane by `/note` (issue
+  /// I0ffa754). `None` while the pane shows the focused row's own detail.
+  ///
+  /// **A COPY, TAKEN WHEN `/note` RUNS**, so the pane keeps the note the
+  /// operator asked to read when a later act puts its own news on the info row.
+  /// It is a reading, so it scrolls by [`App::detail_scroll`], and
+  /// [`App::point_at`] closes it with the rest of the pane's state.
+  pub note: Option<Detail>,
   /// News from the last thing that happened, for the INFO row. Empty most of
   /// the time.
   ///
@@ -272,6 +280,7 @@ impl App {
       detail_focus: None,
       detail_scroll: 0,
       detail_rows: 0,
+      note: None,
       notice: String::new(),
       project: String::new(),
       page_rows: 0,
@@ -429,6 +438,30 @@ impl App {
         );
         Step::Continue
       }
+      // **THE NOTE IS READ WHOLE, IN THE PANE** (issue I0ffa754, hv decision
+      // 174): the info row is cut at the screen's width, and a search's note is
+      // longer than any screen is wide. An argument is refused for
+      // `/outstanding`'s reason, and an empty info row is refused by name,
+      // because a pane with nothing in it would say nothing about why.
+      Act::Note if !argument.is_empty() => {
+        self.notice = format!(
+          "`/{}` shows the info row's note and takes no argument",
+          self.commands[at].name
+        );
+        Step::Continue
+      }
+      Act::Note if self.notice.is_empty() => {
+        self.notice = format!(
+          "`/{}` has nothing to show: the info row holds no note",
+          self.commands[at].name
+        );
+        Step::Continue
+      }
+      Act::Note => {
+        self.note = Some(Detail::Contents(self.notice.clone()));
+        self.detail_scroll = 0;
+        Step::Continue
+      }
       // **THE ARGV IS SPLIT HERE AND RUN THERE**, for the reason every
       // other act splits that way: turning a buffer into `["intent",
       // "st", "list"]` is a pure function of what was typed and is
@@ -524,11 +557,50 @@ impl App {
   /// nothing saying so. `wants_detail` records what they ASKED for; this
   /// answers what they GOT, and the two can only disagree in the safe
   /// direction.
+  ///
+  /// **AN OPEN NOTE HOLDS THE KEYS** (issue I0ffa754): it was opened to be read,
+  /// so the arrows scroll it, and Esc and Tab are its ways out.
   pub fn pane(&self, rows: &[Row]) -> Pane {
-    if self.wants_detail && self.focused_row(rows).is_some_and(Row::has_detail) {
+    if self.note.is_some()
+      || (self.wants_detail && self.focused_row(rows).is_some_and(Row::has_detail))
+    {
       Pane::Detail
     } else {
       Pane::List
+    }
+  }
+
+  /// What the detail pane shows: the note `/note` opened, else the focused
+  /// row's own detail.
+  ///
+  /// **ONE ANSWER FOR EVERY READER OF THE PANE.** The screen draws it, the
+  /// arrows scroll it and the hint names its keys. Each of them asked the
+  /// focused row before the note existed, and a reader that still did would
+  /// scroll or name a detail that is not on the screen.
+  pub fn shown_detail<'r>(&'r self, rows: &'r [Row]) -> Option<&'r Detail> {
+    self.note.as_ref().or_else(|| {
+      self
+        .focused_row(rows)
+        .filter(|r| r.has_detail())
+        .and_then(|r| r.detail.as_ref())
+    })
+  }
+
+  /// Does the info row show the notice?
+  ///
+  /// **NOT WHILE THE PANE SHOWS THE SAME TEXT WHOLE** (issue I0ffa754): the row
+  /// would repeat the note cut short, so it names the note's keys instead. Any
+  /// other news still shows, so an act done with the note open is not silent.
+  pub fn shows_notice(&self) -> bool {
+    !self.notice.is_empty()
+      && !matches!(&self.note, Some(Detail::Contents(note)) if *note == self.notice)
+  }
+
+  /// Close the note `/note` opened, if one is open. The pane goes back to the
+  /// focused row's own detail from its top, because the offset was the note's.
+  fn close_note(&mut self) {
+    if self.note.take().is_some() {
+      self.detail_scroll = 0;
     }
   }
 
@@ -547,6 +619,13 @@ impl App {
   /// the keystroke teaches the operator the key does not work rather than that
   /// this row has no detail.
   fn cross_panes(&mut self, rows: &[Row]) {
+    // **TAB LEAVES THE NOTE FOR THE LIST, AND THE NOTE CLOSES** (issue
+    // I0ffa754): it is no row's detail, so no row crosses back to it.
+    if self.note.is_some() {
+      self.close_note();
+      self.wants_detail = false;
+      return;
+    }
     let Some(row) = self.focused_row(rows).filter(|r| r.has_detail()) else {
       return;
     };
@@ -664,12 +743,6 @@ impl App {
           self.edit_line(key);
           return Step::Continue;
         }
-        // **ESC CLEARS THE QUERY, AND ON AN ALREADY-EMPTY COMPOSER IT IS A
-        // NO-OP BECAUSE YOU ARE ALREADY HOME.** Stated as one unconditional
-        // call rather than as a branch with an empty arm: the no-op is the
-        // behaviour, not a case nobody got round to. It never navigates --
-        // popping the stack is `Back`'s job, and the collapse deliberately did
-        // not overload Esc with it.
         // **`/` SEEDS THE COMPOSER WITH THE SIGIL AND OPENS THE PALETTE.**
         // Reached only on an empty buffer, since the guard above turned a
         // mid-query slash into a character. The sigil STAYS in the buffer:
@@ -682,8 +755,18 @@ impl App {
           self.mode = Mode::Menu;
           return Step::Continue;
         }
+        // **ESC CLEARS THE QUERY, AND ON AN EMPTY COMPOSER IT CLOSES THE NOTE**
+        // (issue I0ffa754). With no note open it changes nothing, because you
+        // are already home. Each press is one step nearer rest, so repeated Esc
+        // still ends: the query first, then the note, then nothing. It never
+        // navigates: popping the stack is `Back`'s job, and the collapse
+        // deliberately did not overload Esc with it.
         "Esc" => {
-          self.omnibox.clear();
+          if self.omnibox.is_empty() {
+            self.close_note();
+          } else {
+            self.omnibox.clear();
+          }
           return Step::Continue;
         }
         "Move" if !self.omnibox.is_empty() => {
@@ -968,7 +1051,7 @@ impl App {
         // `PageDown` would quietly behave as `End` and look like it worked.
         // Asking `divide` rather than halving `page_rows` keeps one home for
         // how the split is sized.
-        Pane::Detail => match self.focused_row(rows).and_then(|r| r.detail.as_ref()) {
+        Pane::Detail => match self.shown_detail(rows) {
           // **A READING SCROLLS AND STOPS AT ITS ENDS** (issue 0399): the pane is
           // half the body, and the text is as long as the last frame drew it.
           Some(super::layout::Detail::Contents(_)) => {
@@ -1109,6 +1192,7 @@ impl App {
     self.wants_detail = false;
     self.detail_focus = None;
     self.detail_scroll = 0;
+    self.note = None;
   }
 
   /// Re-read the same view: keep the cursor where the operator left it.
@@ -3686,6 +3770,101 @@ mod tests {
       "an argument was not refused in words: {:?}",
       app.notice
     );
+  }
+
+  /// Issue I0ffa754 (hv decision 174): **`/note` OPENS THE INFO ROW'S NOTE AS A
+  /// READING, THE ARROWS SCROLL IT, AND ESC CLOSES IT.** The second Esc is the
+  /// control on the first: with nothing open, Esc must still change nothing.
+  #[test]
+  fn slash_note_opens_the_info_rows_note_scrolls_it_and_esc_closes_it() {
+    let mut app = App::explore();
+    app.notice = "level 1: by name; level 3: stale; run `intent index resolve`".into();
+    assert_eq!(run_palette(&mut app, commands::NOTE), Step::Continue);
+    assert_eq!(
+      app.note,
+      Some(Detail::Contents(app.notice.clone())),
+      "`/note` did not open the info row's note"
+    );
+    assert_eq!(
+      app.pane(&[]),
+      Pane::Detail,
+      "the open note does not hold the keys"
+    );
+    assert!(
+      !app.shows_notice(),
+      "the info row still repeats the note that the pane shows whole"
+    );
+
+    app.page_rows = 4;
+    app.detail_rows = 5;
+    app.on_key(key(KeyCode::Down), &[]);
+    assert_eq!(app.detail_scroll, 1, "Down did not scroll the note");
+
+    app.on_key(esc(), &[]);
+    assert_eq!(app.note, None, "Esc did not close the note");
+    assert_eq!(app.detail_scroll, 0, "the note's offset outlived the note");
+    assert!(
+      app.shows_notice(),
+      "the closed note left the info row empty"
+    );
+    let closed = app.clone();
+    app.on_key(esc(), &[]);
+    assert_eq!(app, closed, "Esc with nothing open changed something");
+  }
+
+  /// Issue I0ffa754: **AN EMPTY INFO ROW AND AN ARGUMENT ARE REFUSED IN WORDS,
+  /// AND NEWS THAT COMES WHILE THE NOTE IS OPEN STILL SHOWS.** A pane opened on
+  /// nothing would say nothing about why.
+  #[test]
+  fn slash_note_refuses_an_empty_row_and_an_argument_and_hides_no_news() {
+    let mut app = App::explore();
+    run_palette(&mut app, commands::NOTE);
+    assert_eq!(app.note, None, "`/note` opened a pane on an empty info row");
+    assert!(
+      app.notice.contains("holds no note"),
+      "an empty info row was not refused in words: {:?}",
+      app.notice
+    );
+
+    app.notice = "level 3: stale".into();
+    run_palette(&mut app, "note now");
+    assert_eq!(app.note, None, "`/note now` opened the note");
+    assert!(
+      app.notice.contains("takes no argument"),
+      "an argument was not refused in words: {:?}",
+      app.notice
+    );
+
+    app.notice = "level 3: stale".into();
+    run_palette(&mut app, commands::NOTE);
+    app.notice = "title saved".into();
+    assert!(
+      app.shows_notice(),
+      "news that came while the note was open did not reach the info row"
+    );
+  }
+
+  /// Issue I0ffa754: **TAB LEAVES THE NOTE FOR THE LIST, AND A NEW VIEW CLOSES
+  /// IT**, as a new view closes every pane. The rows carry detail of their own,
+  /// so the list is where the keys must land, not the row's pane.
+  #[test]
+  fn tab_and_a_new_view_close_the_note() {
+    let rows = reading_rows();
+    let mut app = on_rows(rows.len());
+    app.notice = "level 3: stale".into();
+    run_palette(&mut app, commands::NOTE);
+    app.on_key(tab(), &rows);
+    assert_eq!(app.note, None, "Tab did not close the note");
+    assert_eq!(
+      app.pane(&rows),
+      Pane::List,
+      "Tab from the note did not land in the list"
+    );
+
+    run_palette(&mut app, commands::NOTE);
+    assert!(app.note.is_some(), "`/note` did not open the note again");
+    app.point_at(rows.len());
+    assert_eq!(app.note, None, "a new view kept the last view's note");
   }
 
   /// `AT-04.1` (ST0074 WP-04, issue 0418): `/projects` opens the registry's
