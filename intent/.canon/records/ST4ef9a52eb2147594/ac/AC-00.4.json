@@ -3,6 +3,7 @@
   "text": "hv tries the CLI and TUI search notes on the local build before the release run (hv directive 3).",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "/Users/matts/Devel/agt/gladstone-desk/work/20261209/tries-ac004/summary.md: the Desk's tries on hv's word (hv decisions 172 and 178) on the pair at 1becfabcb612, 08:23Z to 08:28Z; the hint PASS, /note PASS, its scroll proved by ic's tui tests in cargo slot JW106F"
   }
 }
