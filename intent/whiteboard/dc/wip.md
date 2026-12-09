@@ -2,10 +2,10 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: d7f51e67-d289-464f-ab99-cccb301ae9d3
-heartbeat_at: 2026-12-09 08:28Z
+session_id: aae5f24d-be2d-47b9-99a2-54630d0dbcfd
+heartbeat_at: 2026-12-09 10:32Z
 status: active
-focus: "2026-12-09 08:28Z by date -u: release step 2 is done and landed (7380a2d33, c8b4a3647, 8c0953394) on the pair at 1becfabcb612. dc waits for vc's next order."
+focus: "2026-12-09 10:32Z by date -u: the pair is rebuilt at 8c97becb474e (with cc's bank 0). dc's 3.7.1 text banks landed at f310e743b. Todo 112 waits for hv."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- 3.7.1 (vc's order at 2026-12-09 09:00Z by date -u, the Desk's ask): the dry run passed while the legs' gate failed (check ownership, clippy IN-RS-CODE-002 at facade.rs:7198). Size a fix so that the dry run runs the gate the legs run, or names the gate it does not run, and send vc the plan. Do not build it until vc's go.
+- 3.7.1 (vc's order at 2026-12-09 09:00Z by date -u, the Desk's ask): the dry run passed while the legs' gate failed (check ownership, clippy IN-RS-CODE-002 at facade.rs:7198). Plan A, vc's recommendation, waits for hv in vc's step 2 summary: preflight lints in bin/.devbin/cut/preflight runs every check twin of a rust.yml cargo step, read from the twins, in release.preflight, and releasing.md says a seat proves a Rust bank with it. Cost: every dry run needs a cargo slot. Limit (vc): a bank proved without cargo test can ship a red test, as dc's I1be1212 and 9f8c7406 banks did (AT-00.17). Plan: /private/tmp/claude-501/s/606728187181/scratchpad/r371/plan-a-112.md. Build nothing until hv's word. (edited)
 
 ## Holds
 
