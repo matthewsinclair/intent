@@ -63,13 +63,13 @@ The up and down arrows move between the matches, Enter opens the one selected, a
 
 Enter on a row opens it. A thread's fields fill the top of the screen, and the field you select is shown in full in the pane below, rendered as markdown:
 
-![Thread ST0001 open, its fields listed with the objective selected, and the whole objective shown in the pane below.](images/explorer/thread.png)
+![Thread ST2123a95 open, its fields listed with the objective selected, and the whole objective shown in the pane below.](images/explorer/thread.png)
 
 A field too long for the pane scrolls: Tab moves into the pane, and Tab again moves back.
 
 Some rows lead further. `work pkgs`, `criteria` and `tests` open their lists, and the pane then shows the item you select. A criterion shows whether it is satisfied and which tests cover it:
 
-![The criteria of thread ST0001, with AC-02.2 selected and the pane below showing that it is not satisfied and is covered by test AT-02.2.](images/explorer/criteria.png)
+![The criteria of thread ST2123a95, with AC-70066e4e.2 selected and the pane below showing that it is not satisfied and is covered by test AT-70066e4e.2.](images/explorer/criteria.png)
 
 With the box empty, Backspace goes back one view. The header traces the views you came through, the one you are on last.
 
@@ -77,7 +77,7 @@ With the box empty, Backspace goes back one view. The header traces the views yo
 
 Enter on a short field edits it in place. Enter again saves the change, and Esc throws it away:
 
-![The title of thread ST0001 being edited in place, with the status row in EDIT mode offering Enter to commit and Esc to discard.](images/explorer/edit.png)
+![The title of thread ST2123a95 being edited in place, with the status row in EDIT mode offering Enter to commit and Esc to discard.](images/explorer/edit.png)
 
 The line editor takes emacs keys unless you switch it to vi, under [Settings](#settings).
 
@@ -115,15 +115,15 @@ The estate is the machine rather than a project, so `/estate` works with no proj
 
 ![The search pane for the word card, listing a thread and files that match, each with the line it matched.](images/explorer/search.png)
 
-The search pane is the one view that does not follow the store. Its answer is the index's when you open the pane, so open it again to search afresh. When the index is incomplete or out of date, the status row says so, and when nothing is indexed yet it warns that an empty result proves nothing. The row cuts a long note at the screen's width, so `/note` shows the whole note in the detail pane. The arrows scroll it, and Esc closes it.
+The search pane does not follow the store, and neither does the estate, which is read again every few seconds instead. The pane's answer is the index's when you open it, so open it again to search afresh. When the index is incomplete or out of date, the status row says so. When the index has not yet read the whole project, the row says that the answer is not complete and names `intent index rebuild`. The row cuts a long note at the screen's width, so `/note` shows the whole note in the detail pane. The arrows scroll it, and Esc closes it.
 
 ## Keep up without pressing a key
 
 Every view except the search pane and the estate follows the project's store. When something else writes to it, such as a command in another terminal or an agent working beside you, the screen catches up within half a second:
 
-![The issues list with issue 0004 at the top, added from another terminal while the list was open, and the selection still on the row it was on.](images/explorer/live.png)
+![The issues list with issue Ic98a2b6 at the top, added from another terminal while the list was open, and the selection still on the row it was on.](images/explorer/live.png)
 
-Issue 0004 in that screen was added from another terminal while the list was open, and no key was pressed after it.
+Issue Ic98a2b6 in that screen was added from another terminal while the list was open, and no key was pressed after it.
 
 Two things wait for you. A field you are editing is never changed under you: the view catches up once you have saved or discarded it. And new threads and issues join the box's matches only while the box is empty, so the list you are picking from never shifts under you.
 
