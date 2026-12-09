@@ -1748,6 +1748,15 @@
       "text": "(hv, 2026-12-09, in gladstone-desk's question dialog in the Desk's window, answered at or before 07:38:13Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; the options' wording vc's; the choice hv's; hv typed no other words) vc COMMITS intent/autopsy/20261209.md AS IT IS. hv chose 'vc commits it (Recommended)'. hv's trial session 50ef6c7f-1181-4f27-b0d9-8f4dba14014d wrote the report at try 24, driven by the Desk on hv's word, on dc's sessions. hv decision 171 cites it. The cut's clean check refuses an untracked path. The commit names the session that wrote it, and the report goes upstream at the next push, after the usual scan. The other options were 'The trial session commits it' and 'Delete it'.",
       "state": "live",
       "recorded_at": "2026-12-09T07:38:55.607Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 178,
+      "text": "(hv, 2026-12-09, first-hand in vc's window, in vc's question dialog, answered by 2026-12-09 07:47Z on vc's date -u; the options' wording vc's; the choice hv's; hv typed no other words) vc RUNS intent claude upgrade --apply IN INTENT'S CHECKOUT AFTER dc's ONE REBUILD, AND BEFORE THE DESK'S TRY. hv chose 'After the rebuild (Recommended)' (header 'Wire hint'). WP 9f8c7406 is landed, and its settings template wires the index hint on PreToolUse for Grep and Bash. Intent's own .claude/settings.json gets the hint only at an upgrade --apply, which changes the hooks of every Claude session in the checkout. The installed binary does not know the hook until the rebuild, so an earlier run would make each Grep and Bash call in every Intent session show a hook error that blocks nothing. vc runs the dry run first, then --apply, and commits only what it printed. hv first asked vc whether vc waited for hv's go on anything. The other option was 'Now', as dc's plan said. hv gave the same answer, 'After the rebuild (Recommended)', in gladstone-desk's question dialog in the Desk's window, before vc's withdrawal of the question reached the Desk; the Desk relayed it, and its day log holds the time.",
+      "state": "live",
+      "recorded_at": "2026-12-09T07:47:17.479Z",
+      "edited_at": "2026-12-09T07:47:48.357Z"
     }
   ],
   "sent": [],
