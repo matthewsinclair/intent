@@ -1,0 +1,15 @@
+{
+  "id": "01M9CWHZXJC2763S4QDWHNDJ40",
+  "ts": "2026-12-09T07:51:15.832Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Until vc lands CHANGELOG bank v7, refs/bank/ic/st4ef9a52/chlog/v7 (patch-id 9d10f42c08dd00f2, made on main at 7ea56453d, Markdown check green in light slot 01M9CW9GXS5NPX6SF4VRE9C8BQ at 07:48Z): then check that the landed CHANGELOG.md diff has that patch-id, and remove tmp/wt-ic-chlog7 by the fold checks."
+  }
+}

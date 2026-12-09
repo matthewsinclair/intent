@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 811594be-2a88-4f23-96fe-175c7820fb72
-heartbeat_at: 2026-12-09 07:46Z
+heartbeat_at: 2026-12-09 07:53Z
 status: active
-focus: "2026-12-09 07:46Z by date -u: /note (I0ffa754) is written in tmp/wt-ic-note and waits for its cargo slot. CHANGELOG bank v7 (the /note Fixed entry and dc's two I1be1212 changes) waits for its Markdown check. v6 landed at 7a116542b."
+focus: "2026-12-09 07:53Z by date -u: folded for fold order 51, holding until the bounce. /note (I0ffa754) is banked at refs/bank/ic/i0ffa754/v1 with rustfmt, clippy and the tui tests green. CHANGELOG bank v7 is banked with its Markdown check green. Both wait for vc's landing."
 claims: [ISSUE:I0ffa7546e6069678]
 ---
 
@@ -13,7 +13,7 @@ claims: [ISSUE:I0ffa7546e6069678]
 
 ## DOING
 
-- Build /note for issue I0ffa754 (hv decision 174, vc's GO of 2026-12-09 07:25Z) in tmp/wt-ic-note from main at a87975b08 or later: a menu entry that shows the info row's note in the detail pane as a reading, scrolled as a reading is, and closed by Esc. Its checks (rustfmt, clippy, the explorer's tests by name) wait for the end of Cybri's run 7. Its Fixed entry goes as CHANGELOG bank v7, which applies on top of v6. By vc's word, read by 2026-12-09 07:35Z by date -u, v7 also carries dc's I1be1212 changes: the grep_before_index sentence says the check reports each grep of files before the part's first index search, and a Fixed entry says a leading ~ or ~/ in a cd is the home directory. Send vc both banks with their proof and one try for hv on the rebuilt pair. (edited)
+- Issue I0ffa754 (hv decision 174, vc's GO of 2026-12-09 07:25Z): /note shows the info row's whole note in the detail pane. The arrows scroll it, and Esc closes it. The bank is refs/bank/ic/i0ffa754/v1 (patch-id dfdfe5752933eccb), made on ca7b85256. It applies to main at e77936e1f. Proof: cargo slot 01M9CW7FA4CC0TBYJC3CJW106F, 07:50Z to 07:52Z by date -u. bin/devbin fmt rust, check clippy and test rust -- tui:: exit 0, and the four new /note tests pass. The logs are refs/bank/ic/i0ffa754/fmt.log, clippy.log and tests.log. The Fixed entry is in CHANGELOG bank v7 (hold 48). Both banks wait for vc to land them after the bounce of fold order 51. Then hv or the Desk tries /note on the rebuilt pair (hv directive 3). (edited)
 
 ## TODO
 
@@ -21,7 +21,8 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Until vc lands CHANGELOG bank v7, refs/bank/ic/st4ef9a52/chlog/v7 (patch-id 9d10f42c08dd00f2, made on main at 7ea56453d, Markdown check green in light slot 01M9CW9GXS5NPX6SF4VRE9C8BQ at 07:48Z): then check that the landed CHANGELOG.md diff has that patch-id, and remove tmp/wt-ic-chlog7 by the fold checks.
+- Until vc lands the /note bank, refs/bank/ic/i0ffa754/v1 (patch-id dfdfe5752933eccb): then check that the landed diff of the three tui files has that patch-id, and remove tmp/wt-ic-note by the fold checks. Its build target is a directory in the worktree, not a link.
 
 ## Watch-outs
 

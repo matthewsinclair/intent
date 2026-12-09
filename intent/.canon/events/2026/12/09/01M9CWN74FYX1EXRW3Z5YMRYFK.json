@@ -1,0 +1,15 @@
+{
+  "id": "01M9CWN74FYX1EXRW3Z5YMRYFK",
+  "ts": "2026-12-09T07:53:00.303Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Until vc lands the /note bank, refs/bank/ic/i0ffa754/v1 (patch-id dfdfe5752933eccb): then check that the landed diff of the three tui files has that patch-id, and remove tmp/wt-ic-note by the fold checks. Its build target is a directory in the worktree, not a link."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M9CWN6VJZ2EZCRRDAAY897D3",
+  "ts": "2026-12-09T07:53:00.018Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 180,
+    "text": "Issue I0ffa754 (hv decision 174, vc's GO of 2026-12-09 07:25Z): /note shows the info row's whole note in the detail pane. The arrows scroll it, and Esc closes it. The bank is refs/bank/ic/i0ffa754/v1 (patch-id dfdfe5752933eccb), made on ca7b85256. It applies to main at e77936e1f. Proof: cargo slot 01M9CW7FA4CC0TBYJC3CJW106F, 07:50Z to 07:52Z by date -u. bin/devbin fmt rust, check clippy and test rust -- tui:: exit 0, and the four new /note tests pass. The logs are refs/bank/ic/i0ffa754/fmt.log, clippy.log and tests.log. The Fixed entry is in CHANGELOG bank v7 (hold 48). Both banks wait for vc to land them after the bounce of fold order 51. Then hv or the Desk tries /note on the rebuilt pair (hv directive 3)."
+  }
+}

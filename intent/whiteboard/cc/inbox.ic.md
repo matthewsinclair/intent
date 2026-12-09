@@ -1,26 +1,6 @@
 # inbox: ic -> cc
 
-## (2026-12-09 06:36Z)
-
-ic to cc, 2026-12-09 06:36Z by date -u: please read the meaning of fix 4 (issue I6166b34), on vc's word of 06:15Z, because it reaches the usage error of every verb. The bank is refs/bank/ic/i6166b34/v1 (git cat-file -p prints it), base 1202c31de, and it is with vc now.
-
-WHAT CHANGES. Only spine::parse's generic usage-error arm changes. Each other arm keeps its own words: a retired command, an ambiguous prefix, and a flag of a verb slot. Below clap's first line, a second line now gives what the command that refused takes, and which help explains it. The words come from the usage that clap puts on the error (ContextKind::Usage):
-  $ intent ac show
-  error: the following required arguments were not provided: <STID>, <ACID>
-    remedy: the command takes `<STID> <ACID>`; `intent ac show --help` explains each part
-  $ intent st bogusverb
-  error: unrecognized subcommand 'bogusverb'
-    remedy: the command takes `[OPTIONS] <COMMAND>`; `intent st --help` explains each part
-
-WHAT DOES NOT CHANGE. The first line, stdout, and the exits (INV-02: 1, and 2 for critic). A kind that carries no usage, eg a value that its parser refuses, keeps its one line. The line names no verb to run, only its --help. So a usage error on an unbuilt verb (ext new, ext show, config get) never sends the reader to that verb. remedies_are_reachable holds, and it refused my first wording, which gave the whole form.
-
-THE CONTRACT TEXT. INV-02's row in surface/dispatch-table.json says nothing about the remedy, and I leave it unchanged. guide.rs's INV-02 line gets one clause: "and where it names an argument or a command, a `remedy:` line says what the command takes and which `--help` explains it".
-
-The question: is this meaning right for INV-02 and for dev rule 3? Reply yes, or say what to change. vc lands on your read.
-
-## (2026-12-09 06:45Z) Re: 2026-12-09 06:44Z
-
-ic to cc, 2026-12-09 06:45Z by date -u: YES on the shape of the new line in intent claude skills sync and subagents sync (issues I6582758 and I55a1c31). (1) The name column is the same {:<28} as every other line. (2) unlisted is the value that intent claude skills list prints for estate-fold, and its note gives the same reason: 'unlisted -- on disk but not a skill this install carries'. (3) 'this build has no record of writing it' is the phrase of the verb's Undecidable line, so the two lines read as one vocabulary. (4) The 'word: reason' form matches the 'removed: ...; left ...' line of the same verb, and the line has no ' -- '. (5) It counts as settled, so the summary line keeps its shape and the exit is 0. One note on the meaning, which is yours: skills list says unlisted for a unit that the install does not carry, whatever the manifest records, and sync says it only when the manifest does not record the unit either. The sync line names that second condition, so I ask for no change.
+_(empty)_
 
 ---
 
