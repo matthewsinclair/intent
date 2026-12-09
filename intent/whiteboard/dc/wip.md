@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: d7f51e67-d289-464f-ab99-cccb301ae9d3
-heartbeat_at: 2026-12-09 08:20Z
+heartbeat_at: 2026-12-09 08:28Z
 status: active
-focus: "2026-12-09 08:20Z by date -u: the pair is rebuilt at 1becfabcb612 (doing 206). dc holds step 2 (todo 107, 108 and 109) for vc's word."
+focus: "2026-12-09 08:28Z by date -u: release step 2 is done and landed (7380a2d33, c8b4a3647, 8c0953394) on the pair at 1becfabcb612. dc waits for vc's next order."
 claims: []
 ---
 
@@ -13,13 +13,11 @@ claims: []
 
 ## DOING
 
-- The pair is rebuilt at 1becfabcb612 in heavy slot 01M9CXYWM4BMCKA05SYS3WTNCH, SET done and promoted, daemon restarted, END at 2026-12-09 08:20Z by date -u. The first build at 9fdc59be8 was SET-refused after cc's board commit, and the second ran in the same slot on vc's order. Logs: refs/bank/dc/build/1becfabcb612.log and refs/bank/dc/build/9fdc59be8202-set-refused.log. Next: vc runs intent claude upgrade --apply (hv decision 178), the Desk tries the hint and /note, then step 2 on vc's word. (edited)
+_(none)_
 
 ## TODO
 
-- Pre-cut, releasing.md step 2, once at the final HEAD, after hv's trial and the ruling on 9f8c7406 (vc's order): re-drive docs/known-defects.md whole against the pair that hold 73 leaves (473294caa318 unless hold 73 rebuilds it), in a fresh scratch project under an isolated HOME. Retitle it for the release and bank the page. The release is 3.7.0 (hv, through vc at 17:09Z): page.sh takes v3.7.0, and the check is DEVBIN_RELEASE_VERSION=3.7.0 bin/devbin preflight defects. Bank with it the fix to step 2's pointer to earlier kits: git for-each-ref 'refs/bank/*/kd*/**' lists the nested ones (vc's yes). The kit is ready and self-tested: refs/bank/dc/kd/next-notes.md. Until then: no drive. (edited)
-- Pre-cut, releasing.md step 2, from ic's todo 91 on vc's word: the explorer's screenshots (gen_explorer_shots.sh) once at the final HEAD, after hv's trial and the ruling on 9f8c7406, because WP dce065c6 changed the TUI's info row and the trial may change it again. Judge each changed PNG with magick compare and commit only one that differs. In the slot it needs, with main still. The judge is refs/bank/dc/step2/judge_shots.zsh, self-tested in a scratch repository, and the commands are in refs/bank/dc/step2/plan.md, section B2. (edited)
-- Pre-cut, releasing.md step 2, on vc's word: regenerate both reference halves at the final HEAD, after the page commit, against --baseline of the last tag. Read the diff and commit both halves together, as at 3.6.3 (d92b1f76d). With main still. The commands are in refs/bank/dc/step2/plan.md, section B3. The baseline is v3.6.3 and reads, and each committed page reports against v3.6.2, so each page's baseline row moves. (edited)
+_(none)_
 
 ## Holds
 
