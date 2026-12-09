@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: ae64e16f-33e5-4f62-973e-a2ec5237f899
-heartbeat_at: 2026-12-09 12:20Z
+heartbeat_at: 2026-12-09 12:35Z
 status: active
-focus: "2026-12-09 12:20Z by date -u: the ST79fa610 buyer deck is drafted on ic's canvas. Slides 12, 15 and 16 wait for dc's demo-estate shots."
+focus: "2026-12-09 12:35Z by date -u: folded on vc's order 52. The ST79fa610 buyer deck is complete on the canvas, apart from slide 21's address. Next: the privacy paragraph for the Tell me more form."
 claims: [ST79fa610fc0b4fdde]
 ---
 
@@ -13,15 +13,15 @@ claims: [ST79fa610fc0b4fdde]
 
 ## DOING
 
-- ST79fa610 buyer deck on ic's canvas: put dc's demo-estate shots in slides 12, 15 and 16, then print the PDF.
+_(none)_
 
 ## TODO
 
-_(none)_
+- Tell me more form, privacy paragraph (hv's ruling, via vc): draft it in STE from ic's live answers to ac's ask, then send it to vc, who puts it to hv. ic confirms each answer after the build is tested, and still checks whether the request log keeps the IP.
 
 ## Holds
 
-- New tagline 'The why for agentic engineering' for the deck, the design system and the Intent site. Releases when hv says yes or no.
+- ST79fa610 slide 21: which address the call to book an intro call gives. Slide 01 gives hello@matthewsinclair.com, and slide 21 gives hello@geodica.com. Releases when hv picks one.
 
 ## Watch-outs
 

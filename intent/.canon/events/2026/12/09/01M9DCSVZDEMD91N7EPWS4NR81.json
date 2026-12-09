@@ -1,0 +1,15 @@
+{
+  "id": "01M9DCSVZDEMD91N7EPWS4NR81",
+  "ts": "2026-12-09T12:35:09.933Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST79fa610 slide 21: which address the call to book an intro call gives. Slide 01 gives hello@matthewsinclair.com, and slide 21 gives hello@geodica.com. Releases when hv picks one."
+  }
+}

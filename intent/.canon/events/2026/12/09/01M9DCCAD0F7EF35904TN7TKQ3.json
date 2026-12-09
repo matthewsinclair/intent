@@ -1,0 +1,17 @@
+{
+  "id": "01M9DCCAD0F7EF35904TN7TKQ3",
+  "ts": "2026-12-09T12:27:45.952Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "body": "Tell me more form, privacy paragraph (hv's ruling via vc): what does the form keep? 1. Does it keep a submission, or any field of one, after it sends the email (a log, a file, a queue, a retry store)? 2. The per-IP rate limit: does it keep the address in full or hashed, in memory or on disk, and for how long? 3. Do server or error logs record the request or its IP? 4. What sends the email, and does that service keep a copy? 5. Any cookie, script or third party (eg a captcha) on the form?",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

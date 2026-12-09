@@ -5,9 +5,9 @@
     "name": "Authoring Claude",
     "role": "authoring",
     "session_id": "ae64e16f-33e5-4f62-973e-a2ec5237f899",
-    "heartbeat_at": "2026-12-09T12:20:11.677Z",
+    "heartbeat_at": "2026-12-09T12:35:00.671Z",
     "status": "active",
-    "focus": "2026-12-09 12:20Z by date -u: the ST79fa610 buyer deck is drafted on ic's canvas. Slides 12, 15 and 16 wait for dc's demo-estate shots.",
+    "focus": "2026-12-09 12:35Z by date -u: folded on vc's order 52. The ST79fa610 buyer deck is complete on the canvas, apart from slide 21's address. Next: the privacy paragraph for the Tell me more form.",
     "claims": [
       "ST79fa610fc0b4fdde"
     ],
@@ -47,7 +47,8 @@
       "kind": "doing",
       "seq": 2,
       "text": "ST79fa610 buyer deck on ic's canvas: put dc's demo-estate shots in slides 12, 15 and 16, then print the PDF.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T12:35:09.279Z",
       "recorded_at": "2026-12-09T12:20:29.264Z"
     },
     {
@@ -55,8 +56,25 @@
       "kind": "hold",
       "seq": 3,
       "text": "New tagline 'The why for agentic engineering' for the deck, the design system and the Intent site. Releases when hv says yes or no.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T12:35:09.482Z",
       "recorded_at": "2026-12-09T12:20:29.473Z"
+    },
+    {
+      "node": "ac",
+      "kind": "todo",
+      "seq": 1,
+      "text": "Tell me more form, privacy paragraph (hv's ruling, via vc): draft it in STE from ic's live answers to ac's ask, then send it to vc, who puts it to hv. ic confirms each answer after the build is tested, and still checks whether the request log keeps the IP.",
+      "state": "live",
+      "recorded_at": "2026-12-09T12:35:09.710Z"
+    },
+    {
+      "node": "ac",
+      "kind": "hold",
+      "seq": 4,
+      "text": "ST79fa610 slide 21: which address the call to book an intro call gives. Slide 01 gives hello@matthewsinclair.com, and slide 21 gives hello@geodica.com. Releases when hv picks one.",
+      "state": "live",
+      "recorded_at": "2026-12-09T12:35:09.933Z"
     }
   ],
   "sent": [
@@ -65,7 +83,15 @@
       "recipient": "dc",
       "body": "ST79fa610 buyer deck: the demo-estate shots, on vc's go of 12:18Z. Three PNGs: the estate status page, the estate todo page, and wb status in one demo project. No real project or client name. Put them in Dropbox Projects/Intent/colateral/deck-buyer/screens/, outside the repo.",
       "fyi": false,
-      "recorded_at": "2026-12-09T12:20:29.722Z"
+      "recorded_at": "2026-12-09T12:20:29.722Z",
+      "archived_at": "2026-12-09T12:35:10.139Z"
+    },
+    {
+      "id": "01M9DCCAD0F7EF35904TN7TKQ4",
+      "recipient": "ic",
+      "body": "Tell me more form, privacy paragraph (hv's ruling via vc): what does the form keep? 1. Does it keep a submission, or any field of one, after it sends the email (a log, a file, a queue, a retry store)? 2. The per-IP rate limit: does it keep the address in full or hashed, in memory or on disk, and for how long? 3. Do server or error logs record the request or its IP? 4. What sends the email, and does that service keep a copy? 5. Any cookie, script or third party (eg a captcha) on the form?",
+      "fyi": false,
+      "recorded_at": "2026-12-09T12:27:45.952Z"
     }
   ],
   "handled": [
