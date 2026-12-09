@@ -7238,6 +7238,23 @@ impl tui::run::Source for Live {
     self.note.clone()
   }
 
+  /// A search that brings the index up to date in this process says so before
+  /// it reads (issue Ic762f42). After an upgrade, that read takes each code
+  /// file again, and the explorer drew nothing while it ran. A project that a
+  /// daemon watches does not reconcile here, so its search says nothing.
+  fn before_rows(&mut self, view: &intentsvcs::nav::View) -> Option<String> {
+    match view {
+      intentsvcs::nav::View::Search { query }
+        if a_search_here_reconciles(self.facade.project().root()) =>
+      {
+        Some(format!(
+          "searching for `{query}`: the index first reads each file that changed since its last read"
+        ))
+      }
+      _ => None,
+    }
+  }
+
   fn moved(&mut self) -> Result<bool, tui::edit::Refused> {
     self.catch_up()?;
     Ok(std::mem::take(&mut self.moved_unasked))

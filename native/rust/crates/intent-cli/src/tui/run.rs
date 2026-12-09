@@ -59,6 +59,14 @@ pub trait Source: edit::Model {
     None
   }
 
+  /// A sentence for the info row when the read of `view`'s rows must first do
+  /// work that the person waits on, eg a search that brings the index up to
+  /// date in this process (issue Ic762f42). [`read_rows`] paints it on a frame
+  /// of the view with no rows, and then reads. Default: no such work.
+  fn before_rows(&mut self, _view: &View) -> Option<String> {
+    None
+  }
+
   /// Whether the store moved since this was last asked, catching up with it
   /// if it did (issue 0520). A change that a read caught first counts: the
   /// omnibox is rebuilt on this answer, and a read that kept it to itself left
@@ -952,7 +960,7 @@ pub fn run(app: &mut App, source: &mut impl Source, mut session: impl Session) -
     // FROM THEM IS PAINTED.** Repainting a new view from the old rows is the
     // same class as `AC-17.10`'s stale-model save, one keystroke earlier.
     if *app.stack.current() != was {
-      rows = source.rows(app.stack.current());
+      rows = read_rows(app, source, |app| paint_waiting(&mut term, app))?;
       // **THE FRESHNESS LINE ARRIVES WITH THE PANE, WHICH IS THE ONLY MOMENT IT
       // HELPS** (AC-21.1): the reader decides whether to trust a list before
       // reading it, not after. [`arrive`] sets it, so nothing after the
@@ -984,6 +992,44 @@ pub fn arrive(app: &mut App, rows: &[Row], here: Option<&std::path::Path>, note:
   if let Some(at) = here.and_then(|here| views::nearest_project(rows, here)) {
     app.focus = app.focus.and_then(|f| f.at(at));
   }
+}
+
+/// The rows of the view just reached. When the source says that the read must
+/// first do work that the person waits on, its sentence goes on the info row of
+/// a frame with no rows, and `paint` draws that frame before the read (issue
+/// Ic762f42).
+///
+/// **THE FRAME IS PAINTED BEFORE THE READ, AND THAT ORDER IS THE FIX.** The
+/// loop reads a view's rows before it draws, so a slow read kept the frame of
+/// the key before it on screen: in hv's trial of 3.7.0, Enter on `/search
+/// parse` seemed to do nothing while the index read its files, and the keys
+/// typed after it ran when the read ended. [`arrive`] then sets the cursor and
+/// the view's own note, so the sentence goes when the read ends.
+pub fn read_rows(
+  app: &mut App,
+  source: &mut impl Source,
+  paint: impl FnOnce(&App) -> io::Result<()>,
+) -> io::Result<Vec<Row>> {
+  if let Some(why) = source.before_rows(app.stack.current()) {
+    app.notice = why;
+    app.point_at(0);
+    paint(&*app)?;
+  }
+  Ok(source.rows(app.stack.current()))
+}
+
+/// One frame of the view just reached, with no rows yet and the notice on its
+/// info row: what [`read_rows`] shows while a slow read runs.
+fn paint_waiting<W: io::Write>(
+  term: &mut Terminal<CrosstermBackend<W>>,
+  app: &App,
+) -> io::Result<()> {
+  let area = term.size()?;
+  let screen = screen_for(app, &[], area.width as usize);
+  let first = screen.first_row(area.height as usize);
+  draw_frame(term, |f| {
+    draw::render(&screen, first, f.area(), f.buffer_mut())
+  })
 }
 
 /// The first read, before the loop draws anything: the view's rows, then the
@@ -2181,6 +2227,90 @@ mod tests {
       "the reason is not on the first frame: {}",
       screen.hint
     );
+  }
+
+  /// A source whose reads first do slow work, and a tape of what happened in
+  /// what order: each frame painted, with its info row, and each read.
+  struct Slow<'t> {
+    tape: &'t std::cell::RefCell<Vec<String>>,
+  }
+
+  impl edit::Model for Slow<'_> {
+    fn read(&mut self, _h: &Handoff) -> Result<String, Refused> {
+      Err(Refused::new("no edits here"))
+    }
+
+    fn write(&mut self, _h: &Handoff, _value: &str) -> Result<(), Refused> {
+      Err(Refused::new("no edits here"))
+    }
+
+    fn artefact(
+      &mut self,
+      _kind: &str,
+      _id: &str,
+      _name: &str,
+    ) -> Result<std::path::PathBuf, Refused> {
+      Err(Refused::new("no artefacts here"))
+    }
+  }
+
+  impl Source for Slow<'_> {
+    fn rows(&mut self, _view: &View) -> Vec<Row> {
+      self.tape.borrow_mut().push("read".into());
+      issues(&["0001"])
+    }
+
+    fn before_rows(&mut self, _view: &View) -> Option<String> {
+      Some("reading the index first".into())
+    }
+  }
+
+  /// Issue Ic762f42: a read that the person waits on is announced on a frame
+  /// painted before it runs, and the frame has no rows of the view before.
+  #[test]
+  fn a_slow_read_paints_its_notice_before_it_runs() {
+    let tape = std::cell::RefCell::new(Vec::new());
+    let mut app = App::explore();
+    app.point_at(3);
+    let mut source = Slow { tape: &tape };
+    let rows = read_rows(&mut app, &mut source, |app| {
+      let screen = screen_for(app, &[], 100);
+      let notice = screen
+        .hint
+        .contains("reading the index first")
+        .then_some("the notice");
+      tape
+        .borrow_mut()
+        .push(format!("paint: {notice:?}, selected {:?}", screen.selected));
+      Ok(())
+    })
+    .expect("the paint does not fail here");
+    assert_eq!(
+      *tape.borrow(),
+      vec![
+        "paint: Some(\"the notice\"), selected None".to_string(),
+        "read".to_string()
+      ]
+    );
+    assert_eq!(rows, issues(&["0001"]));
+  }
+
+  /// The control for the arm above: a read with no slow work paints nothing.
+  #[test]
+  fn a_read_with_no_slow_work_paints_nothing() {
+    let mut app = App::explore();
+    let mut source = Moved {
+      rows: issues(&["0001"]),
+      pending: false,
+      asked: 0,
+    };
+    let mut painted = 0;
+    let rows = read_rows(&mut app, &mut source, |_| {
+      painted += 1;
+      Ok(())
+    })
+    .expect("nothing is painted, so nothing fails");
+    assert_eq!((painted, rows), (0, issues(&["0001"])));
   }
 
   fn issues(ids: &[&str]) -> Vec<Row> {
