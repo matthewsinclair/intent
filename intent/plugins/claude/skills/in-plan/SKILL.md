@@ -16,7 +16,7 @@ ALWAYS create or update steel thread and work package docs BEFORE coding:
 - If no ST exists for this work, create one: `intent st new "Title"`
 - If no WP exists, create one: `intent wp new <STID> "Title"`
 - Write the plan into the record: the thread's objective with `intent set <STID> objective --from <file>`, a WP's with `intent set <STID>/<pkg> objective --from <file>`, the package's address as `wp new` prints it, or a design document attached with `intent st attach <STID> design.md --from <file>`. `WP/<pkg>/info.md` is a generated view; never write into it
-- If the thread has an `acceptance.md`, ratify its Acceptance Criteria first -- the open-gate. The verifier owns the boundary; settle it before writing code. `/in-verify` carries the AC/AT steps.
+- If the thread has acceptance criteria, agree them with the user before you write code. `/in-verify` carries the AC/AT steps.
 
 ### 2. Show detailed workplan
 
@@ -24,7 +24,7 @@ Present the workplan with:
 
 - What will be built or changed
 - Which files will be modified -- search for an existing owner before adding a new one
-- What new modules are needed. To check for prior art, search with Intent's index first, as the "Finding code" section of AGENTS.md says. Where the project keeps a registry, `intent modules find <name>` searches that as well. Where the project keeps a `intent/llm/MODULES.md` registry, register the new row before creating the file. Most projects have no registry: `intent init` does not create one, and its absence is normal. That is why the index is the first question.
+- What new modules are needed. To check for prior art, search with Intent's index first, as the "Finding code" section of AGENTS.md says. Where the project keeps a registry, `intent modules find <name>` searches that as well. Where the project keeps a `intent/llm/MODULES.md` registry, register the new row before creating the file.
 - Expected test approach
 
 ### 3. Plan quality standards
@@ -46,12 +46,6 @@ The skills `/in-session` loaded for the project's declared languages are the one
 ### 5. Wait for user review
 
 Present the plan and wait for approval before proceeding. Do not start coding until the user confirms.
-
-## Skill Chain
-
-After planning is approved, pick the first work unit from the plan:
-
-- `intent outstanding` -- the outstanding threads, work packages and issues in one table, read from their real status.
 
 ## Red Flags
 

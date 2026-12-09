@@ -6,7 +6,7 @@ description: "Session forensics: reads a seat's Claude Code sessions as evidence
 
 Autopsy reads Claude Code session transcripts and reports where a session broke a rule that was in force. A script extracts the facts. This procedure reads the rules and judges.
 
-The script reads a session as a 3.5.x session is: who wrote each entry, which `intent` verbs and git commands ran, what they printed and refused, what was committed, and which timestamps no clock gave. It keeps no rule. Each finding names where its rule lives, and you read the rule there.
+The script reads a session: who wrote each entry, which `intent` verbs and git commands ran, what they printed and refused, what was committed, and which timestamps no clock gave. It keeps no rule. Each finding names where its rule lives, and you read the rule there.
 
 The skill is read-only. It writes one findings file and one report. It writes no memory, files no issue, and edits no rule.
 
@@ -129,9 +129,9 @@ Write the report to `intent/autopsy/YYYYMMDD.md`, with the date from the clock r
 
 ### 9. Send the report's path to the mediator
 
-Send the path to the mediator in at most five lines. The mediator puts it to hv. On a board with no team, give the path to the person.
+Send the path to the mediator. The mediator puts it to hv. On a board with no team, give the path to the person.
 
-Propose a tool gap as an issue for hv to rule on. Propose a rule gap as a memory note only when it is a standing rule of hv. The mediator is the one writer of memory.
+Propose a tool gap as an issue for hv to rule on. Propose a rule gap as a memory note only when it is a standing rule of hv.
 
 ## Report format
 
@@ -181,14 +181,11 @@ Events that this session could not judge.
 - Session files are at `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/<project-key>/*.jsonl`.
 - The script reads the files and never changes them. It writes only the file that `-o` names.
 - The script reads one session at a time.
-- A report proposes. It applies nothing.
 
 ## Red flags
 
-| Rationalisation                              | Reality                                                                        |
-| -------------------------------------------- | ------------------------------------------------------------------------------ |
-| "I know the rules, so I can skip step 2."    | A rule changes between sessions. Read it at its source.                        |
-| "The script found it, so it is a failure."   | A finding is a lead. Read the rule and the transcript before you keep it.      |
-| "No finding means the rule held."            | Only for a check in `checks_run` that ran. Report the checks that did not run. |
-| "I will add the memory note for this gap."   | The skill writes no memory. The mediator does, when hv rules.                  |
-| "A summary of totals makes a better report." | A count is not evidence. Give each finding with its quote.                     |
+| Rationalisation                            | Reality                                                                        |
+| ------------------------------------------ | ------------------------------------------------------------------------------ |
+| "I know the rules, so I can skip step 2."  | A rule changes between sessions. Read it at its source.                        |
+| "No finding means the rule held."          | Only for a check in `checks_run` that ran. Report the checks that did not run. |
+| "I will add the memory note for this gap." | The skill writes no memory. It proposes the note.                              |

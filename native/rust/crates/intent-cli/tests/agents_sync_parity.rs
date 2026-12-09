@@ -478,8 +478,9 @@ fn agents_validate_separates_absent_from_symlinked_from_well_formed() {
 /// `AGENTS.md` into the session, so the copy reached the agent twice and its
 /// reason was gone; hv retired it on 2026-10-16. A byte-identity check over one
 /// carrier would pass for free, so this arm asserts the arrangement instead:
-/// `_AGENTS.md` carries the index whole, `_CLAUDE.md` imports `AGENTS.md`, names
-/// the section, and carries no bullet of the index.
+/// `_AGENTS.md` carries the index whole, `_CLAUDE.md` imports `AGENTS.md`, and
+/// carries no bullet of the index. In 3.7.1 `_CLAUDE.md` lost its section that
+/// named the index: the `@AGENTS.md` import is the pointer.
 #[test]
 fn the_four_rule_index_lives_in_agents_md_and_claude_md_points_at_it() {
   const BULLETS: [&str; 4] = [
@@ -514,15 +515,6 @@ fn the_four_rule_index_lives_in_agents_md_and_claude_md_points_at_it() {
     claude.lines().next(),
     Some("@AGENTS.md"),
     "_CLAUDE.md does not open by importing AGENTS.md, so the pointer would not reach a Claude Code session"
-  );
-  let section = claude
-    .split("\n## Rules of the road\n")
-    .nth(1)
-    .and_then(|rest| rest.split("\n## ").next())
-    .expect("_CLAUDE.md keeps its `## Rules of the road` section");
-  assert!(
-    section.contains("\"Rules of the Road\" in `AGENTS.md`"),
-    "_CLAUDE.md's `## Rules of the road` section does not point at AGENTS.md's:\n{section}"
   );
 }
 

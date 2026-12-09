@@ -7,19 +7,6 @@ chains_to: ["in-detrope"]
 
 Load the authoring discipline for a project that writes prose or courseware -- books, courses, long-form articles. Chained from `/in-session` when `author` is a declared language. The rules live in the `author` rule pack (`intent claude rules list --lang author`); this skill is the pipeline that applies them, and `critic-prose` is the reviewer.
 
-## When to invoke
-
-- Chained from `/in-session` when `author` is in the project's `languages`.
-- At the start of an authoring session, before drafting.
-- When the user asks to write, edit, or review a chapter, module, or article.
-
-## The two tiers
-
-The `author` pack splits by how a rule is checked -- mirrored by `critic-prose`'s two modes:
-
-- **style (mechanical, default)** -- greppable checks, cheap, run on every draft (`critic-prose review`).
-- **craft (judgment, on instruction)** -- a read: voice, continuity, citation, and the full `/in-detrope` diagnosis (`critic-prose craft-check`, or `/in-detrope`).
-
 ## The authoring pipeline
 
 Detrope at every step -- do not save it for the end:
@@ -28,11 +15,11 @@ Detrope at every step -- do not save it for the end:
 2. **Draft** -- write the unit in one voice and register throughout.
 3. **Mechanical detrope** -- `Task(subagent_type="critic-prose", prompt="review <unit>.md")`: the mechanical trope pass + house-style checks. Fix the greppable tells before a human read.
 4. **Revise** -- read for craft: voice, continuity against earlier units, citations. On instruction, `Task(subagent_type="critic-prose", prompt="craft-check <work>/")` and the full `/in-detrope <unit>.md`.
-5. **Structural check** -- one H1, no skipped heading levels; front-matter and objectives present; a clean heading tree.
+5. **Structural check**: clear every IN-PR-STYLE-003 and IN-AU-STYLE-003 finding from step 3.
 
 ## Detrope
 
-The trope catalogue has one home and two forms, a mechanical pass critic-prose runs on every `review` and the full diagnosis `/in-detrope` runs on instruction; both read `/in-detrope`'s `data/trope-catalog.md`, and that skill's "Two forms, one home" section says how they divide.
+The trope catalog has one home and two forms. critic-prose runs the mechanical pass on every `review`, and `/in-detrope` runs the full diagnosis on instruction. Both read `/in-detrope`'s `data/trope-catalog.md`, and that skill's "Two forms, one home" section says how they divide.
 
 ## Rules
 
@@ -54,16 +41,14 @@ Author-specific -- craft (judgment):
 
 - `IN-AU-CRAFT-001` -- voice and register consistency
 - `IN-AU-CRAFT-002` -- cross-chapter continuity
-- `IN-AU-CRAFT-003` -- full `/in-detrope` diagnosis (on-instruction handoff)
 - `IN-AU-CRAFT-004` -- citation and attribution
 
-Declare the language with `intent lang init author`; its rules are then served by the installed Intent tool -- `intent claude rules list --lang author`, `intent claude rules show <id>`.
+For the full trope diagnosis, run `/in-detrope` on instruction.
 
 ## Red Flags
 
 | Rationalisation                                     | Reality                                                                         |
 | --------------------------------------------------- | ------------------------------------------------------------------------------- |
-| "I'll detrope at the very end."                     | Detrope every step -- tells compound and get baked in.                          |
 | "The mechanical pass was clean, so it reads human." | The grep misses the contextual tells. Run `/in-detrope` before publishing.      |
 | "It's just prose, no need to review."               | Voice drift, broken continuity, and fabricated citations are real defects.      |
 | "One quote is fine without a source."               | A single fabricated citation poisons trust in the whole work (IN-AU-CRAFT-004). |

@@ -14,7 +14,7 @@ rules:
 
 Load the Intent Elixir test-rule pack into context. Invoke before writing ExUnit tests or during code review of test code.
 
-**NEVER worry about test counts.** Do not count tests, do not report coverage percentages, do not set numeric targets. Quality over quantity, always. One strong test that proves a domain invariant is worth more than twenty shape tests that pass for any implementation.
+Never count tests, report coverage percentages or set numeric targets. One strong test of a domain invariant beats many shape tests.
 
 ## Procedure
 
@@ -32,19 +32,13 @@ Read each rule on demand when the situation matches. The full text is served by 
 | `IN-EX-TEST-006` | `real-code-over-mocks`         | Mock only at external boundaries; never your own modules.             |
 | `IN-EX-TEST-007` | `test-highlander-shared-setup` | No duplicated setup; fixtures with async-safe identity.               |
 
-Rules 002, 003 and 004 are upstream-derived from `elixir-test-critic` (each carries `upstream_id:` in its frontmatter). Full MIT attribution ships with the rule library at the Intent install (`rules/_attribution/elixir-test-critic.md`).
-
 ### 2. Additional operational conventions
 
 Not yet first-class rules in the library:
 
-- **One assertion focus per test.** Each test verifies one outcome. Name with `success:`, `failure:`, or `invariant:` prefix. If the test would need two `describe` blocks, it is two tests. (Implicit in IN-EX-TEST-001.)
-- **Test the domain contract, not the implementation.** Test through public API (Ash code interfaces). Never test private functions. (Supports IN-EX-TEST-006.)
-- **Spec-driven tests when a spec exists.** When `*_test.spec.md` exists, test names match spec assertions exactly -- no tests without a spec counterpart, no spec assertions without a test. (Diogenes-adjacent discipline.)
-
-### 3. Run the tests often
-
-Tests only protect against regressions if they are green. Run `mix test` after each meaningful change; stop and fix before moving on.
+- **One outcome per test.** Name it with a `success:`, `failure:` or `invariant:` prefix.
+- **Test through the public API.** Never test private functions.
+- **Spec-driven tests when a spec exists.** When `*_test.spec.md` exists, test names match spec assertions exactly: no tests without a spec counterpart, no spec assertions without a test.
 
 ## Red Flags
 

@@ -1,6 +1,6 @@
 //! **SHIPPED PROSE THAT RESTATES AN ID CONSTANT IS HELD TO IT** (ST1c2db93
 //! P28a). The root-file template every project's `AGENTS.md` renders from and
-//! the skills an agent loads each tell a reader how an id is spelled: how many
+//! the whiteboard skill each tell a reader how an id is spelled: how many
 //! hex a git-style id shows, how few a typed prefix may carry, what an
 //! ordinal looks like. Those numbers live in `intentsvcs::id`, and the prose
 //! is written by hand, so a change to a constant would leave the prose
@@ -27,8 +27,6 @@ use testkit::repo_root;
 
 /// The root-file template `AGENTS.md` renders from.
 const AGENTS_TEMPLATE: &str = "lib/templates/llm/_AGENTS.md";
-/// The essentials skill every session loads.
-const IN_ESSENTIALS: &str = "intent/plugins/claude/skills/in-essentials/SKILL.md";
 /// The whiteboard skill, which teaches a claim's address.
 const IN_WHITEBOARD: &str = "intent/plugins/claude/skills/in-whiteboard/SKILL.md";
 /// The template a project's `intent/wip.md` starts from.
@@ -124,37 +122,6 @@ fn the_agents_template_states_the_id_constants() {
     ),
   ] {
     assert_states(AGENTS_TEMPLATE, &text, &phrase);
-  }
-}
-
-#[test]
-fn the_essentials_skill_states_the_id_constants() {
-  let text = read(IN_ESSENTIALS);
-  for phrase in [
-    prefix_phrase(),
-    format!(
-      "a thread shows as `{THREAD_PREFIX}` and {} hex, eg `{}`",
-      word(SHOWN_HEX),
-      shown_thread()
-    ),
-    format!(
-      "an issue as `{ISSUE_MARKER}` and {} hex, eg `{}`",
-      word(SHOWN_HEX),
-      shown_issue()
-    ),
-    format!(
-      "a slash and {} hex, eg `{}`",
-      word(WP_SHOWN_HEX),
-      shown_package()
-    ),
-    format!(
-      "`{}`, issue `{}`, work package `{}`",
-      ordinal_thread(),
-      ordinal_issue(),
-      ordinal_package()
-    ),
-  ] {
-    assert_states(IN_ESSENTIALS, &text, &phrase);
   }
 }
 

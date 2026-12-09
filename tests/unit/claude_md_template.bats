@@ -21,9 +21,8 @@ AGENTS_TEMPLATE="${INTENT_PROJECT_ROOT}/lib/templates/llm/_AGENTS.md"
   [ "$n" -le 100 ] || fail "template exceeds 100 lines ($n)"
 }
 
-@test "template references AGENTS.md as the primary contract" {
+@test "template references AGENTS.md as the contract it adds to" {
   assert_file_contains "$TEMPLATE" "AGENTS.md"
-  assert_file_contains "$TEMPLATE" "primary"
 }
 
 @test "template directs Claude to run /in-session" {
@@ -31,21 +30,15 @@ AGENTS_TEMPLATE="${INTENT_PROJECT_ROOT}/lib/templates/llm/_AGENTS.md"
   assert_file_contains "$TEMPLATE" "compact"
 }
 
-@test "template references persistent memory directory under the config dir" {
-  assert_file_contains "$TEMPLATE" "\${CLAUDE_CONFIG_DIR:-\$HOME/.claude}/projects"
-  assert_file_contains "$TEMPLATE" "memory"
-}
-
 @test "template references .claude/settings.json hooks" {
   assert_file_contains "$TEMPLATE" ".claude/settings.json"
-  assert_file_contains "$TEMPLATE" "session-hook-architecture"
+  assert_file_contains "$TEMPLATE" "intent claude hook"
 }
 
 # ST0088 AT-03.1: the file map has one home, _AGENTS.md, which _CLAUDE.md loads
 # through its @AGENTS.md line.
 @test "the file map lives in _AGENTS.md, which _CLAUDE.md imports" {
   assert_file_contains "$AGENTS_TEMPLATE" "usage-rules.md"
-  assert_file_contains "$AGENTS_TEMPLATE" "working-with-llms.md"
   assert_file_contains "$AGENTS_TEMPLATE" "intent/llm/MODULES.md"
   assert_file_contains "$AGENTS_TEMPLATE" "intent/llm/DECISION_TREE.md"
   run grep -F "intent/llm/MODULES.md" "$TEMPLATE"
@@ -54,10 +47,9 @@ AGENTS_TEMPLATE="${INTENT_PROJECT_ROOT}/lib/templates/llm/_AGENTS.md"
 
 # ST0088 AT-03.1: critic dispatch has one home, _AGENTS.md.
 @test "critic dispatch lives in _AGENTS.md, not _CLAUDE.md" {
-  assert_file_contains "$AGENTS_TEMPLATE" "critic-"
-  assert_file_contains "$AGENTS_TEMPLATE" "Task(subagent_type"
-  assert_file_contains "$AGENTS_TEMPLATE" "intent/docs/critics.md"
-  run grep -F "Task(subagent_type" "$TEMPLATE"
+  assert_file_contains "$AGENTS_TEMPLATE" "\`critic-<lang>\` reviews code"
+  assert_file_contains "$AGENTS_TEMPLATE" "intent claude subagents list"
+  run grep -F "critic-<lang>" "$TEMPLATE"
   assert_failure
 }
 
@@ -97,12 +89,13 @@ AGENTS_TEMPLATE="${INTENT_PROJECT_ROOT}/lib/templates/llm/_AGENTS.md"
 
 @test "template routes rule access through the CLI, not a local rules directory" {
   # Regression guard for v2.11.11: the rules library is served by the installed
-  # Intent tool, not vendored into a consuming project. The template must point
-  # agents at `intent claude rules show/list`, never at a local
-  # `intent/plugins/claude/rules/` path that does not exist in consumers.
-  assert_file_contains "$TEMPLATE" "intent claude rules show"
-  assert_file_contains "$TEMPLATE" "intent claude rules list"
-  run grep -F 'intent/plugins/claude/rules' "$TEMPLATE"
+  # Intent tool, not vendored into a consuming project. _AGENTS.md, which
+  # _CLAUDE.md imports, points agents at `intent claude rules show/list`.
+  # Neither template names a local `intent/plugins/claude/rules/` path, which
+  # does not exist in consumers.
+  assert_file_contains "$AGENTS_TEMPLATE" "intent claude rules show"
+  assert_file_contains "$AGENTS_TEMPLATE" "intent claude rules list"
+  run grep -F 'intent/plugins/claude/rules' "$TEMPLATE" "$AGENTS_TEMPLATE"
   [ "$status" -ne 0 ] || fail "template still points at a local rules directory"
 }
 

@@ -43,14 +43,15 @@ critics_matching() {
   [ "${found}" = "critic-elixir/agent.md" ] || { echo "handoff section in: ${found}"; false; }
 }
 
-# ST0088 AT-03.2: each code critic says the commit gate runs the headless
-# runner for its own language, not the subagent.
-@test "every code critic says the gate runs intent critic for its language" {
-  local c bad=""
-  for c in $(code_critics); do
-    grep -qF "it runs the headless \`intent critic ${c#critic-}\`" "${SUBAGENTS}/${c}/agent.md" || bad="${bad} ${c}"
-  done
-  [ -z "${bad}" ] || { echo "no gate sentence:${bad}"; false; }
+# ST0088 AT-03.2: the critic contract says that the commit gate runs the
+# headless runner, not the subagent. That sentence has one home, the contract
+# that each critic reads first, so no critic says it again.
+@test "the contract alone says the gate runs intent critic" {
+  grep -qF 'The pre-commit gate does not run a Critic subagent. It runs the headless `intent critic <lang>`' \
+    "${INTENT_PROJECT_ROOT}/intent/docs/critics.md"
+  local found
+  found="$(critics_matching -F 'it runs the headless `intent critic')"
+  [ -z "${found}" ] || { echo "gate sentence restated in: ${found}"; false; }
 }
 
 # ST0088 AT-03.2: a critic's description names the pack the installed tool

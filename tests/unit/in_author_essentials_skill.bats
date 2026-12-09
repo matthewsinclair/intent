@@ -30,7 +30,7 @@ SKILL="${INTENT_PROJECT_ROOT}/intent/plugins/claude/skills/in-author-essentials/
   # Prose base (shared, ST0053 WP01) + the author-specific style rule + craft tier.
   for id in IN-PR-STYLE-001 IN-PR-STYLE-002 IN-PR-STYLE-003 IN-PR-STYLE-004 \
             IN-AU-STYLE-003 \
-            IN-AU-CRAFT-001 IN-AU-CRAFT-002 IN-AU-CRAFT-003 IN-AU-CRAFT-004; do
+            IN-AU-CRAFT-001 IN-AU-CRAFT-002 IN-AU-CRAFT-004; do
     assert_file_contains "$SKILL" "$id"
   done
 }

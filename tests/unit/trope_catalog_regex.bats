@@ -72,7 +72,6 @@ quote_samples() {
 TN-01|apos|Here@s the thing about caching.
 TN-02|apos|It@s like a library for your data.
 TN-04|apos|I@ll admit the first draft was rough.
-TN-04|apos|If I@m being honest, it took a week.
 TN-05|apos|It@s clear that the cache is the bottleneck.
 TN-07|apos|Let@s unpack this one step at a time.
 ASR-01|apos|I@m an AI, so I cannot taste coffee.
@@ -140,4 +139,32 @@ straight_form() {
     run trope_matches "$id" "$line"
     [ "$status" -eq 0 ] || fail "$id missed its phrase typed with ASCII quotes (status $status): $line $output"
   done < <(quote_samples)
+}
+
+# id|a line the trope's regex must not match. 3.7.1 took these arms out:
+# ASR-02, ASR-03 and WC-04 lost arms that hit ordinary nonfiction, and each
+# phrase that two tropes shared now has one home, so one line gives one hit.
+non_hits() {
+  cat <<'EOF'
+ASR-02|The author of this module wrote the tests.
+ASR-02|The player sends a request to the server.
+ASR-03|We fine-tuned the query plan.
+ASR-03|I'm not allowed to park there, she said.
+ASR-03|The content policy is on the wiki.
+WC-04|Pass functions as arguments to the mapper.
+TN-07|Let me explain the cache.
+NAR-07|It should be noted that the cache is warm.
+TN-04|If I'm being honest, it took a week.
+TN-02|Picture a world where builds never fail.
+CMP-01|To sum up what we've seen, the cache is warm.
+EOF
+}
+
+@test "trope catalog: a narrowed or rehomed arm leaves its line alone (3.7.1)" {
+  require_utf8_grep
+  local id line
+  while IFS='|' read -r id line; do
+    run trope_matches "$id" "$line"
+    [ "$status" -eq 1 ] || fail "$id matched a line it must leave alone (status $status): $line $output"
+  done < <(non_hits)
 }

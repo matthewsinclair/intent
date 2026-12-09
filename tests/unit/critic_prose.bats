@@ -91,8 +91,8 @@ AGENT_MD="$CRITIC_DIR/agent.md"
   assert_file_contains "$AGENT_MD" 'trope-catalog.md'
 }
 
-@test "critic-prose: agent.md emits the CRAFT-003 /in-detrope handoff, not an invocation" {
-  assert_file_contains "$AGENT_MD" 'IN-AU-CRAFT-003'
+@test "critic-prose: agent.md emits the /in-detrope handoff, not an invocation" {
+  assert_file_contains "$AGENT_MD" '(detrope-handoff)'
   assert_file_contains "$AGENT_MD" '/in-detrope'
   run grep -iE 'does NOT (run|invoke).*(skill|/in-detrope)|never invokes' "$AGENT_MD"
   assert_success

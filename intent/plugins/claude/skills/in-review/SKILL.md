@@ -41,9 +41,7 @@ Read the project's declared languages, one per line, with the binary that parses
 intent lang declared
 ```
 
-For each language listed, dispatch to its critic subagent. Code languages map directly: `elixir` -> `critic-elixir`, `rust` -> `critic-rust`, `swift` -> `critic-swift`, `lua` -> `critic-lua`, `shell` -> `critic-shell`. The prose disciplines both map to the one `critic-prose`: `author` (books + courseware) and `content` (web pages + posts) each dispatch to `critic-prose`, which reviews prose (`.md`/`.mdx`/`.html`), not code, and resolves which discipline pack to apply from the declared `languages` -- see Prose projects below.
-
-A mixed project (multiple entries in `languages`) dispatches to each critic whose language matches the files being reviewed. If `languages` is empty, no language-specific critic runs; only the agnostic checklist below applies.
+For each language listed, dispatch to its critic subagent. Code languages map directly: `elixir` -> `critic-elixir`, `rust` -> `critic-rust`, `swift` -> `critic-swift`, `lua` -> `critic-lua`, `shell` -> `critic-shell`. The prose disciplines both map to the one `critic-prose`: `author` (books + courseware) and `content` (web pages + posts) each dispatch to `critic-prose`.
 
 #### Generic rule checklist (applies to every language)
 
@@ -70,23 +68,14 @@ Task(subagent_type="critic-prose",  prompt="review docs/**/*.md")
 
 The pre-commit gate runs the headless `intent critic <lang>` over the staged files at commit. It applies only the rules armed with a greppable proxy or a named tool, so it is a floor under this review, not a second copy of it.
 
-**Prose projects (`author` and/or `content` in `languages`)**: `critic-prose` reviews prose, not code, and resolves its discipline pack from the declared `languages`. Under `/in-review` run its mechanical `review` tier (house style, structure, the mechanical trope pass, plus the discipline's mechanics -- author front-matter/objectives, or content page-meta/alt-text/links) on the prose targets (`.md`/`.mdx`/`.html`). Its judgment tier -- `craft-check` (author: voice, continuity, citation; content: scannability, CTA, reading level) and the full `/in-detrope` diagnosis -- is on instruction, not part of the automatic pass. Per the per-language loop above, a prose-only project (`languages: [author]` or `[content]`) runs no code critic; a mixed project (eg `[elixir, content]`) runs `critic-elixir` on the code subtree and `critic-prose` on the prose subtree -- dispatch is scoped to the declared `languages`, so a critic whose language nobody declared never runs. A project declaring both `author` and `content` applies both discipline packs.
+**Prose projects (`author` or `content` in `languages`)**: run `critic-prose`'s mechanical `review` tier on the prose targets (`.md`/`.mdx`/`.html`). Its `craft-check` tier and `/in-detrope` run only on instruction. A prose-only project runs no code critic.
 
-**Polyglot projects**: when `languages` has more than one entry, the user has explicitly declared a polyglot. Invoke each critic with a target glob narrowed to its own subtree. Array order is the explicit declaration; the first entry is the primary where a primary is needed.
+**Polyglot projects**: invoke each critic with a target glob narrowed to its own subtree. If `languages` is empty, no language critic runs; only the checklist above applies.
 
-**Project-local config**: critics honour `.intent_critic.yml` at the project root for `disabled:` and `severity_min:` overrides. The full contract and a worked sample config are served by the INSTALL, not by the project: read the rules the install carries with `intent claude rules list` / `intent claude rules show <id>`, and the sample config ships beside them in the install's own `rules/_schema/` directory. **A path into the Intent repository would be wrong here twice over** -- it does not exist in a project Intent was installed into, and this file IS the installed payload.
+**Project-local config**: critics honour `.intent_critic.yml` at the project root for `disabled:` and `severity_min:`. `intent claude rules contract` prints the critic contract, and `intent claude upgrade --apply` seeds a `.intent_critic.yml` that shows a `disabled:` example.
 
 ### Stage 3: After both stages
 
 - Fix critical issues before proceeding
 - Log non-critical issues with `intent issues add "<title>" --severity low --body "<detail>"` (or in the thread's attached `tasks.md`, if it carries one)
 - Invoke `/in-verify` to confirm fixes
-
-## Red Flags
-
-| Rationalisation                           | Reality                                                |
-| ----------------------------------------- | ------------------------------------------------------ |
-| "The code works, review is unnecessary."  | Working code can still be wrong. Review catches drift. |
-| "I wrote it, I know it's correct."        | Author blindness is real. Review with fresh eyes.      |
-| "Review will slow us down."               | Rework from missed issues is slower than review.       |
-| "Stage 1 is enough, skip quality review." | Correct-but-messy code becomes tomorrow's bug.         |

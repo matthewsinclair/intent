@@ -15,13 +15,7 @@ chains_to:
 
 # Session Bootstrap
 
-Thin coordinator that loads the right coding skills for the current project. Invoke once after `/compact`, context reset, or at the start of a coding session. One command replaces the manual skill-reload list.
-
-## When to invoke
-
-- Immediately after `/compact` or any context reset.
-- At the start of a coding session before touching code.
-- Whenever the user says "reload the skills" or equivalent.
+Thin coordinator that loads the right coding skills for the current project. Invoke once after `/compact`, context reset, or at the start of a coding session.
 
 ## Procedure
 
@@ -43,7 +37,7 @@ intent lang declared
 
 **NOT AN INTENT PROJECT IS NOT A FAILURE.** When that command fails with `no Intent project found`, or when there is no `intent` on PATH at all, this session is outside an Intent project. Say `Not an Intent project, reestablishing context`, keep the skills step 1 loaded, skip the rest of this step and steps 3, 5 and 6, run step 4, and continue with what the user was already asking for, from the context the compact carried. **Never run `intent init`, and never install Intent or anything else**, whatever the error's remedy suggests: a remedy that names `intent init` is for someone making a project, and nobody here asked for one. Key on the text, not the exit code: `lang declared` exits 4 for that refusal and also for a config this binary cannot read inside a real project, which is a fault to report, not a reason to skip.
 
-For each language listed, invoke the matching essentials skill if one exists. Elixir, `author` and `content` have an essentials skill; the other languages get their coding rules via the rule library served by the installed Intent tool (`intent claude rules list --lang <lang>`, `intent claude rules show <id>`) plus the `critic-<lang>` subagent applied on demand.
+For each language listed, invoke the matching essentials skill if one exists.
 
 | Language  | Skills to invoke (if listed in config)                                           |
 | --------- | -------------------------------------------------------------------------------- |
@@ -66,7 +60,7 @@ If the array is empty or missing, no language-specific essentials skills load. T
 
 ### 4. Release the UserPromptSubmit gate
 
-Where `.claude/settings.json` was installed by `intent claude upgrade --apply`, a strict `UserPromptSubmit` hook (`intent claude hook require-in-session`, whose body `require-in-session.sh` is served from the Intent install) blocks the first prompt until `/in-session` has run. Releasing the gate is cooperative: this skill writes a per-session sentinel that the hook looks for. The sentinel records the languages this run loaded skills for, and when the project's declaration moves later, the hook and `intent wb pickup` say so on every prompt and pickup until `/in-session` runs again.
+A strict `UserPromptSubmit` hook blocks the first prompt until `/in-session` has run. This step writes the per-session sentinel that releases it. The sentinel records the languages this run loaded skills for, and the hook and `intent wb pickup` say so when the declaration moves.
 
 Run the helper script (idempotent, fast):
 
@@ -78,9 +72,7 @@ If after running `/in-session` the gate is **still** firing on the next prompt -
 
 ### 5. Pickup the whiteboard
 
-If `intent/whiteboard/` exists in the project root, invoke `/in-whiteboard pickup`. This reads your node's board + inboxes, surfaces peer-node state + any inbound asks, and touches this session's heartbeat. After a compact that carried `/in-whiteboard` whole, run `intent wb pickup --node <you>` instead: the same pickup, without loading the skill again. If the directory doesn't exist, skip silently -- the whiteboard is opt-in per project.
-
-The whiteboard is the live cross-session coordination channel; `wip.md` is the post-session snapshot. See `/in-whiteboard` for protocol details.
+If `intent/whiteboard/` exists, invoke `/in-whiteboard pickup`. After a compact that carried `/in-whiteboard` whole, run `intent wb pickup --node <you>` instead. If the directory does not exist, skip this step.
 
 ### 6. Load Intent's index tool
 
@@ -89,25 +81,16 @@ Intent's server marks `intent_search` to load at session start. Claude Code then
 - If the session lists `mcp__intent__intent_search` as a tool that you can call, it is loaded. Do not call ToolSearch for it.
 - If the session lists `mcp__intent__intent_search` as a deferred tool, eg in a Claude Code older than 2.1.285, load it with ToolSearch: `select:mcp__intent__intent_search`.
 - If the session says that the `intent` server is still connecting, load the tool with ToolSearch: `select:mcp__intent__intent_search`. ToolSearch waits for the server to connect.
-- If the session has no `mcp__intent__` tools and no `intent` server is connecting, the project declares no `intent` server in `.mcp.json`, or the user has not approved it. Ask the CLI the same questions through Bash: `intent search --kind def --lang <lang> <name> --json`, `intent search --context <name> --lang <lang> --json` or `intent search --outline <path> --json`. The CLI gives the same answer as the tool.
+- If the session has no `mcp__intent__` tools and no `intent` server is connecting, the project declares no `intent` server in `.mcp.json`, or the user has not approved it. Use the CLI, as the "Finding code" section of `AGENTS.md` says.
 
 ### 7. Confirm and proceed
 
 Report the skill set loaded in one line so the user can spot an unexpected match. Name only the skills for the declared languages, and report nothing as failed for a language the project does not declare. Do not wait for further instructions; proceed with whatever the user was already asking for.
 
-## Persistent reminders
-
-Hold these regardless of which language skills get loaded above. They do not expire at the end of `/in-session`; they apply for the rest of the session.
-
-- Be diligent for any Highlander, Thin Coordinator, and PFIC violations (adjust for language-specifics, ie Elixir, Rust, Lua, and Swift, as appropriate).
-- NEVER MANUALLY WRAP .MD FILES.
-
 ## Red Flags
 
-| Rationalisation                                | Reality                                                                   |
-| ---------------------------------------------- | ------------------------------------------------------------------------- |
-| "The skills loaded once already this session." | Only a skill the compact carried whole is active. Invoke the rest.        |
-| "I loaded the index tool before the compact."  | Step 6 runs again, and calls ToolSearch only in the cases it names.       |
-| "I can read each rule file on demand."         | Skills carry procedural orchestration, not just rule prose. Load them.    |
-| "Not a project, so run `intent init`."         | Never. Say `Not an Intent project, reestablishing context` and go on.     |
-| "Elixir-only -- no need for agnostic rules."   | Every language concretises the agnostic Rules of the Road in `AGENTS.md`. |
+| Rationalisation                                | Reality                                                               |
+| ---------------------------------------------- | --------------------------------------------------------------------- |
+| "The skills loaded once already this session." | Only a skill the compact carried whole is active. Invoke the rest.    |
+| "I loaded the index tool before the compact."  | Step 6 runs again, and calls ToolSearch only in the cases it names.   |
+| "Not a project, so run `intent init`."         | Never. Say `Not an Intent project, reestablishing context` and go on. |

@@ -35,17 +35,16 @@ Run the test or check that covers the change. Nothing tests a test, and no posit
 
 If the steel thread carries an `acceptance.md`, "done" is bound to it:
 
-- An Acceptance Test reaches green only from red, and the red is the code as it was, never a planted fault. `intent at green` refuses a row that is not `red`.
-- A test-backed AC is satisfied by a green covering AT; a non-test AC by `intent ac satisfy`. The close-gate computes the verdict: `intent ac status <id>` or `intent ac gate`.
+- An Acceptance Test reaches green only from red, and the red is the code as it was, never a planted fault.
+- A test-backed AC is satisfied by a green covering AT; a non-test AC by `intent ac satisfy`. The close-gate computes the verdict: `intent ac status <id>` or `intent ac gate <id>`.
 - Cite the test **file**, repo-relative, with `--file`, and put the AT's own id inside the test it cites.
 
-See the AC/AT five-step in `working-with-llms.md` (D11).
+`intent llm guide`, "Closing is gated on the criteria, never on the work", says the order.
 
 ## Red Flags
 
-| Rationalization                        | Reality                                                        |
+| Rationalisation                        | Reality                                                        |
 | -------------------------------------- | -------------------------------------------------------------- |
 | "Context was compacted, so run again." | Quote the result you recorded. The code did not change.        |
-| "Another seat proved it; I'll re-run." | Its measured green is the evidence. Read it and land.          |
 | "Tests pass." (nothing shown)          | Name the run and quote its line.                               |
 | "One more check to be safe."           | Name what it catches that the first did not, or do not run it. |
