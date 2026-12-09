@@ -1,0 +1,15 @@
+{
+  "id": "01M9D75YKSPYT3T0YSA9DS1RSF",
+  "ts": "2026-12-09T10:56:54.393Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Todo 93's refuse mode for the index-first hook (hv decision 179), banked work in progress in tmp/wt-ic-refuse: the reader's names mode is written; the hook's mode and its bats tests are not. Released when the 3.7.0 cut has ended and vc says go."
+  }
+}

@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 99e68430-2fca-48e5-a9c7-3fdfad790aee
-heartbeat_at: 2026-12-09 10:32Z
+heartbeat_at: 2026-12-09 10:56Z
 status: active
-focus: "2026-12-09 10:32Z by date -u: banks A, C v2 and B landed at c74a86d34 and their worktrees are removed. Building the todo 93 bank (refuse mode for the index-first hook) in tmp/wt-ic-refuse."
+focus: "2026-12-09 10:56Z by date -u: CHANGELOG v8 and I47b7811 landed at c90925f1c, and their worktrees are removed. Holding on vc's word until the cut ends. tmp/wt-ic-refuse (todo 93) stays."
 claims: []
 ---
 
@@ -14,7 +14,6 @@ claims: []
 ## DOING
 
 - Issue I0ffa754 (hv decision 174): /note is landed at b8a15691e with CHANGELOG v7, and its docs/explorer.md sentence at 0f7c93770. cc closed the issue at 1becfabcb. Open until hv or the Desk tries /note on the pair rebuilt at 1becfabcb (hv directive 3). (edited)
-- Todo 93 (hv decision 179), on vc's order received after the landing at c74a86d34: a bank only, in tmp/wt-ic-refuse, for the Desk's trial after the cut. The pre-tool-index-first hook gains a refuse mode, INTENT_INDEX_FIRST=refuse, that denies a grep for names that the index defines, one name or several, and names the index question. The default stays the hint. (edited)
 
 ## TODO
 
@@ -22,7 +21,7 @@ claims: []
 
 ## Holds
 
-_(none)_
+- Todo 93's refuse mode for the index-first hook (hv decision 179), banked work in progress in tmp/wt-ic-refuse: the reader's names mode is written; the hook's mode and its bats tests are not. Released when the 3.7.0 cut has ended and vc says go.
 
 ## Watch-outs
 
