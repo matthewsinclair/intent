@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 811594be-2a88-4f23-96fe-175c7820fb72
-heartbeat_at: 2026-12-09 07:33Z
+heartbeat_at: 2026-12-09 07:46Z
 status: active
-focus: "2026-12-09 07:24Z by date -u: the 9f8c7406 Added entry is with vc as CHANGELOG bank v6, which replaces v5; hold 47 removes its worktree when vc lands it. Hold 46: the explorer info row fix waits for hv."
+focus: "2026-12-09 07:46Z by date -u: /note (I0ffa754) is written in tmp/wt-ic-note and waits for its cargo slot. CHANGELOG bank v7 (the /note Fixed entry and dc's two I1be1212 changes) waits for its Markdown check. v6 landed at 7a116542b."
 claims: [ISSUE:I0ffa7546e6069678]
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Remove tmp/wt-ic-chlog5 by the fold checks, and check the landed CHANGELOG.md against the bank. CONDITION: vc lands refs/bank/ic/st4ef9a52/chlog/v6 (patch-id 93544d0d10fd680f, the 9f8c7406 Added entry, sent to vc at 2026-12-09 07:24Z; it replaces v5) with dc's bank, after Cybri's run 7. (edited)
+_(none)_
 
 ## Watch-outs
 
