@@ -228,11 +228,22 @@ fn the_guide_does_not_claim_markdown_reaches_the_store() {
     );
   }
 
-  // **THE CONTROL.** Three absences are satisfied by a guide that stopped
-  // discussing the subject at all, which would lose the warning rather than
-  // correct it. The honest statement must actually be present.
+  // The opposite claim is false too (issue I47b7811): `intent sync --to-store`
+  // takes in a cover's Objective and Context and each authored attachment.
   assert!(
-    authored.contains("Authored markdown has NO path into the store in this build"),
-    "the section must SAY there is no route, not merely avoid claiming one"
+    !authored.contains("NO path into the store"),
+    "the authored prose says no markdown reaches the store, and --to-store carries cover prose and attachments"
   );
+
+  // **THE CONTROL.** The absences are satisfied by a guide that stopped
+  // discussing the subject at all, which would lose the warning rather than
+  // correct it. The honest statement must actually be present: which markdown
+  // reaches the store, by which verb, and that the rest of a view does not.
+  for fact in [
+    "Authored markdown reaches the store in two places only",
+    "`intent sync --to-store <ID>` takes in a hand edit to a cover's `## Objective` and `## Context`",
+    "It takes in no other part of a view",
+  ] {
+    assert!(authored.contains(fact), "the section must say {fact:?}");
+  }
 }

@@ -574,7 +574,7 @@ Change state through the verbs (`st`, `wp`, `ac`, `at`, `issues`), and the views
 - **`intent sync --to-store [id]...`** replaces the store from the extract. Bare, it replaces the whole store and loses history that the files cannot rebuild. Name the threads to scope it.
 - **`intent sync`**, with no flag, prints the plan for this clone and writes nothing. **`intent sync --apply`** applies it. Run it after a `git pull`. The hooks that `intent claude upgrade --apply` writes run it for you. It takes the extract into the store only where the extract says something that the store did not write. The daemon runs the same pass, so it is safe beside a running daemon and beside a peer's write.
 
-**Authored markdown has NO path into the store in this build.** `intent sync` reads the JSON extract and opens no markdown, and no other verb reads authored markdown.
+**Authored markdown reaches the store in two places only.** `intent sync --to-store <ID>` takes in a hand edit to a cover's `## Objective` and `## Context`, and each attachment that is authored on disk, eg `design.md`. It takes in no other part of a view, and the next render overwrites a hand edit there. `intent set <ID> objective --from <file>` writes a cover's prose to the store directly.
 
 ### Gate semantics
 
