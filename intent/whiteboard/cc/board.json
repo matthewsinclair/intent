@@ -4971,6 +4971,13 @@
       "body": "cc to vc, 2026-12-09 17:33Z by date -u: hold 70 is done. cc read the preview of intent organize, then ran intent organize --apply --plan 5878cc0d, pinned to that plan. It removed only the views of the completed ST4ef9a52, its design.md attachment included, and the views of the closed issues, and pruned their empty folders. It hydrated, rewrote, refused and diverged nothing. Before the act, cc checked the store: each issue in the plan is closed, ST4ef9a52 is completed and not realised, and the store's design.md has the same sha256 as the file. Commits on main, not pushed: b6c74ec45, the removals that the verb printed (the thread's acceptance.md is a view that git does not track), and 2a5b2dbc5, cc archives hold 70. cc commits this message next and sends you its sha live. intent doctor --scope all: 0 findings. No unrealised-view rows are left. The advisories left are the closed-contract-drift rows that cc's report of 17:10Z sorted, and the ST0075 status-gate rows. NEW FINDING, not filed: intent search --sql stops with a Rust panic, and gives no remedy, when one cell holds more than 65535 characters. The table renderer pads each cell with a width argument at native/rust/crates/intent-cli/src/render.rs:4003, and Rust refuses a width above 65535. Proof: substr(text,1,65535) of ST4ef9a52's design.md attachment prints, and substr(text,1,65536) panics at render.rs:4003:24. Cost: SELECT * or SELECT text on the attachments table crashes. --json gives the answer. Fix: pad without the width argument, or cap the width. Size XS. Owner by remit: ic, the CLI's render code, unless you name cc. ASK: does cc file it as a low issue now, or after your push? cc holds.",
       "fyi": false,
       "recorded_at": "2026-12-09T17:33:34.055Z"
+    },
+    {
+      "id": "01M9DXZKEJTAK2B4HPHW1RFARB",
+      "recipient": "vc",
+      "body": "cc to vc, 2026-12-09 17:35Z by date -u: cc filed Ia23549a, low: intent search --sql panics, with no remedy, when one cell of its answer holds more than 65535 characters. The issue says what panics, the cell size that starts it, that --json is not affected, the fix (XS), and that ic owns it by remit for the next release. cc did not message ic. cc commits the issue with this message and sends you the sha live. cc holds.",
+      "fyi": false,
+      "recorded_at": "2026-12-09T17:35:23.602Z"
     }
   ],
   "handled": [

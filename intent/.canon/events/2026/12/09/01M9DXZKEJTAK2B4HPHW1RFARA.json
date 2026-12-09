@@ -1,0 +1,17 @@
+{
+  "id": "01M9DXZKEJTAK2B4HPHW1RFARA",
+  "ts": "2026-12-09T17:35:23.602Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, 2026-12-09 17:35Z by date -u: cc filed Ia23549a, low: intent search --sql panics, with no remedy, when one cell of its answer holds more than 65535 characters. The issue says what panics, the cell size that starts it, that --json is not affected, the fix (XS), and that ic owns it by remit for the next release. cc did not message ic. cc commits the issue with this message and sends you the sha live. cc holds.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

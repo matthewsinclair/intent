@@ -1,0 +1,15 @@
+{
+  "id": "01M9DXZK74D7Q2GXSTHNKDFYDT",
+  "ts": "2026-12-09T17:35:23.376Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ia23549ad460ff707"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "intent search --sql panics, with no remedy, when one cell of its answer holds more than 65535 characters"
+  }
+}
