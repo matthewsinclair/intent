@@ -1,0 +1,15 @@
+{
+  "id": "01M9E07J25H3AM34CQ5VKR52HJ",
+  "ts": "2026-12-09T18:14:41.477Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "intent index resolve (hv decision 203, 9a): released when AE's devvm build has ended, that is, its slot DM1J8C is gone from intent estate status. Then vc asks for a heavy lane, runs intent index resolve, and sends the Desk a note."
+  }
+}

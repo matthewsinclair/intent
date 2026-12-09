@@ -1509,10 +1509,10 @@
       "node": "hv",
       "kind": "directive",
       "seq": 4,
-      "text": "(hv, 2026-12-07, first-hand in vc's window, read by 18:55Z on vc's date -u; hv's wording) \"it is _critical_ that Claudes use this index for all source code forms.\" This index is Intent's tree-sitter source index: intent search, and the MCP tool mcp__intent__intent_search. Every Claude in an Intent project loads the tool at session start and after each compact, and searches source code with it first: kind def, context and outline, with lang set to the language of the code, because lang scopes the answer's complete flag. It uses grep only for what the index's answer names as not complete, or for text that is not source code. Until ST4ef9a52 lands, it also greps shell, zsh and scripts with no extension, whatever the complete flag says, because the flag can say true for a file that the index did not read (issue I5296638). ST4ef9a52 closes the gaps that still force grep, the shell grammar included (hv decision 148).",
+      "text": "(hv, 2026-12-07, first-hand in vc's window, read by 18:55Z on vc's date -u; hv's wording) \"it is _critical_ that Claudes use this index for all source code forms.\" This index is Intent's tree-sitter source index: intent search, and the MCP tool mcp__intent__intent_search. Every Claude in an Intent project loads the tool at session start and after each compact, and searches source code with it first: kind def, context and outline, with lang set to the language of the code, because lang scopes the answer's complete flag. It uses grep only for what the index's answer names as not complete, or for text that is not source code. Until Intent 3.7.1 ships, it also greps shell, zsh and scripts with no extension, whatever the complete flag says, because the flag can say complete: true when the index missed a shell definition (issue I169c1b8; hv decision 204). 3.7.1 fixes the faults in the 3.7.1 index list, the shell grammar included (hv decision 201).",
       "state": "live",
       "recorded_at": "2026-12-07T18:55:43.321Z",
-      "edited_at": "2026-12-07T19:03:58.131Z"
+      "edited_at": "2026-12-09T18:17:35.449Z"
     },
     {
       "node": "hv",
@@ -2018,6 +2018,14 @@
       "text": "(hv, 2026-12-09, in gladstone-desk's window, read by 17:59:28Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-09 18:01Z by date -u; hv's words verbatim in quotes as the Desk relayed them, the rest the Desk's reading for Intent and vc's) HV'S ANSWERS ON THE DESK'S PLAN, FOR INTENT. hv: \"2a 6a 7a 8a 9a 10a 11a 12A 14a\". For Intent, by the Desk's reading: 9a: intent index resolve runs for the Rust level-3 references after AE's devvm build, on a free heavy lane. vc queues the slot ask then and sends the Desk a note; it is one more task under the hold. 10a: gyges and kovacs stay without the critic subagents. 11a: dc todo 113 takes no product change: the demo kit swaps the host name in each shot. 12A(d): Laksa's cc and ic build the Tell me more form from intent-ic's spec. intent-ic stays on hold, and Laksa asks it through the Desk only where the spec is silent. intent-ac's privacy paragraph waits for Laksa's answer on the IP. For who builds the form, this replaces hv decision 192's naming of ic.",
       "state": "live",
       "recorded_at": "2026-12-09T18:01:16.441Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 204,
+      "text": "(hv, 2026-12-09, in gladstone-desk's window, read by 18:16:11Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-09 18:17Z by date -u; hv's word verbatim in quotes as the Desk relayed it, the rest vc's question and the Desk's reading) CLAUDES KEEP THE SHELL GREP UNTIL 3.7.1 SHIPS. hv: \"a\", to vc's question through the Desk: until 3.7.1 ships, do Claudes still grep shell code whatever the index says? (a): yes. Until Intent 3.7.1 ships, every Claude also greps shell, zsh and scripts with no extension, whatever the index's complete flag says, and uses the index first for all other source. vc changes hv directive 4's clause to name 3.7.1 in place of ST4ef9a52, and intent-ic takes back its watchout 89. The Desk tells the other teams. Why: ST4ef9a52 landed on 2026-12-09, but two cases on issue I169c1b8 show that the complete flag can say true when the index missed a shell definition.",
+      "state": "live",
+      "recorded_at": "2026-12-09T18:17:34.995Z"
     }
   ],
   "sent": [],

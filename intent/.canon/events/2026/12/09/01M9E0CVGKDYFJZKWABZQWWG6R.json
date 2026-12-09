@@ -1,0 +1,15 @@
+{
+  "id": "01M9E0CVGKDYFJZKWABZQWWG6R",
+  "ts": "2026-12-09T18:17:34.995Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, in gladstone-desk's window, read by 18:16:11Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-09 18:17Z by date -u; hv's word verbatim in quotes as the Desk relayed it, the rest vc's question and the Desk's reading) CLAUDES KEEP THE SHELL GREP UNTIL 3.7.1 SHIPS. hv: \"a\", to vc's question through the Desk: until 3.7.1 ships, do Claudes still grep shell code whatever the index says? (a): yes. Until Intent 3.7.1 ships, every Claude also greps shell, zsh and scripts with no extension, whatever the index's complete flag says, and uses the index first for all other source. vc changes hv directive 4's clause to name 3.7.1 in place of ST4ef9a52, and intent-ic takes back its watchout 89. The Desk tells the other teams. Why: ST4ef9a52 landed on 2026-12-09, but two cases on issue I169c1b8 show that the complete flag can say true when the index missed a shell definition."
+  }
+}

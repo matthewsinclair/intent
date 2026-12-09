@@ -1,0 +1,16 @@
+{
+  "id": "01M9E0CVYS9E7G1HF5RG6FR367",
+  "ts": "2026-12-09T18:17:35.449Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "directive",
+    "seq": 4,
+    "text": "(hv, 2026-12-07, first-hand in vc's window, read by 18:55Z on vc's date -u; hv's wording) \"it is _critical_ that Claudes use this index for all source code forms.\" This index is Intent's tree-sitter source index: intent search, and the MCP tool mcp__intent__intent_search. Every Claude in an Intent project loads the tool at session start and after each compact, and searches source code with it first: kind def, context and outline, with lang set to the language of the code, because lang scopes the answer's complete flag. It uses grep only for what the index's answer names as not complete, or for text that is not source code. Until Intent 3.7.1 ships, it also greps shell, zsh and scripts with no extension, whatever the complete flag says, because the flag can say complete: true when the index missed a shell definition (issue I169c1b8; hv decision 204). 3.7.1 fixes the faults in the 3.7.1 index list, the shell grammar included (hv decision 201)."
+  }
+}
