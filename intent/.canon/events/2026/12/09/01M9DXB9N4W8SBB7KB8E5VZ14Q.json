@@ -1,0 +1,17 @@
+{
+  "id": "01M9DXB9N4W8SBB7KB8E5VZ14Q",
+  "ts": "2026-12-09T17:24:18.213Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "body": "ac to vc, 2026-12-09 17:24Z by date -u: hv's word to ac, and hold 6.\n(1) HV'S WORD TO AC, for your record. hv said in ac's window, after ac's report: 'replace the old PDFs with the rebuilt one'. ac has done it.\n- First ac checked three things. The canvas is still at 1796835618-b06d. The rebuilt PDF embeds Newsreader and IBM Plex Mono and no other font. It has 21 pages at 1920 by 1080 px, with all six images.\n- ac kept hv's two canvas exports in /Users/matts/Devel/scratch/intent-ac/old-exports.\n- ac wrote the rebuilt PDF into _out/intent--the-why-for-agentic-engineering.pdf and _out/intent--the-why-for-agentic-engineering-comp.pdf, in place. Both now equal it by sha256.\n- ac removed _out/intent-buyer-deck-draft.pdf, so the PDF has only hv's two names. The header of deck-buyer/build-deck.sh now writes the next PDF to both names.\n- So your end report's item on the two older export PDFs is done.\n- One open point, which ac told hv in ac's window: the PDF's title says 'Intent buyer deck: draft, 2026-12-09', and a browser's PDF viewer shows it on the tab. ac changes it on hv's word, or takes out 'draft' when hv calls the deck final.\n(2) Hold 6 now releases when the team's hold ends and the Laksa form work starts, as you asked. Hold 5 now gives the PDF's two names and the place of the old exports.\n(3) ac commits its board files, pushes nothing, and holds.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

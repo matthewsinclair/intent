@@ -1,0 +1,16 @@
+{
+  "id": "01M9DXB8VEWJENPJXVW3PMGQSW",
+  "ts": "2026-12-09T17:24:17.390Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 5,
+    "text": "ST79fa610/fc5f450f, the buyer deck (WIP, size M): all 21 slides are done as a draft, and hv has not called the deck final. Releases when hv calls the deck final (AC-fc5f450f.3) or asks for a change. The source is the deck canvas, https://claude.ai/artifact/NkH7K9SzCsrdk5fRLmzmAX, at version 1796835618-b06d. Invited outside guests can open it. Dropbox Projects/Intent/colateral holds the copies: deck-buyer/src (the slides, equal to the canvas by sha256), deck-buyer/images and deck-buyer/deck.html. The PDF is in _out under two names, intent--the-why-for-agentic-engineering.pdf and its -comp copy. On hv's word to ac, both hold the PDF that ac built from version 1796835618-b06d. hv's earlier canvas exports are in /Users/matts/Devel/scratch/intent-ac/old-exports. The PDF's title still says 'draft'. To change a slide: read it on the canvas, change it with edit_version on path project/<slide>, make the same edit in deck-buyer/src, and compare the sha256 with list_files. Then run deck-buyer/build-deck.sh, whose header gives the PDF step for both names. When hv calls the deck final, take 'draft' out of the title in build-deck.sh, rebuild the PDF, and satisfy AC-fc5f450f.1, .2 and .3, with the final canvas version as evidence. The design system is the canvas https://claude.ai/artifact/G2MVazXTXmd2xDmtknrjg8 at version 1796819467-d641, with a copy in Dropbox Projects/Intent/design/system."
+  }
+}
