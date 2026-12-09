@@ -1,0 +1,16 @@
+{
+  "id": "01M9CV0MB705ASCENMS4E6P99S",
+  "ts": "2026-12-09T07:24:17.127Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 80,
+    "text": "ST4ef9a52, release 3.7.0 (hv decisions 167, and 169 to 173). The gate waits on AC-00.4, AC-9f8c7406.1 and AC-9f8c7406.2. LANDED: the five fixes, I784eb2a (1072b783e), Id2eb82c (d295ab843), Ic762f42 (d4b6a7b81), I6166b34 (bce9a6291), I6582758 and I55a1c31 (e34138d99); ic's CHANGELOG bank v4 (ce90643ed). AC-00.5 SATISFIED at a87975b08: vc's team autopsy, intent/autopsy/20261209-team.md. SECOND LOOK on the pair at eeaa5dda14c0 (the Desk, 06:55Z to 07:11Z): every try passes except try 1's explorer step, where the info row cuts the search note at the width. WP 9f8c7406 (hv decision 173): cc reinstated it (b4f548910); dc's Phase 0 is 0b27967b1 and its bank is refs/bank/dc/st4ef9a52/9f8c7406/v1 (patch-id 46191319973a38bf), read by vc against the design; its cargo check and AC .1 drive wait for the end of Cybri's run 7 (dc expects about 10:00Z). ic banks the Added entry as chlog v6. WITH hv, THROUGH THE DESK: (1) 'Explorer note': ic's /note menu entry (M) in this cut, or next release; AC-00.4 waits for it. (2) 'Name patterns': a rule that a pattern made of names is a name search. (3) 'Autopsy check': the check names every grep before the index (S, dc). AFTER RUN 7: dc's proof, vc lands 9f8c7406 and the CHANGELOG, any fix hv says, one rebuild, one try each, step 2's B1, B2 and B3, cc's AT re-citations (hold 62), the dry run, and the cut on hv's go, to local and upstream only (hv decision 164). Worktree rule: hv decision 171."
+  }
+}
