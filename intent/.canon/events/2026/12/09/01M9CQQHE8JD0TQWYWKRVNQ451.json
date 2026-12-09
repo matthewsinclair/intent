@@ -1,0 +1,17 @@
+{
+  "id": "01M9CQQHE8JD0TQWYWKRVNQ451",
+  "ts": "2026-12-09T06:26:53.512Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-09 06:26Z by date -u: the source of \"ToolSearch waits for the server to connect\" is Claude Code's own text to the model. At the start of dc's session d7f51e67, while the intent server was still connecting, Claude Code said: \"call ToolSearch with a relevant keyword — ToolSearch will wait for connecting servers and search their tools once available. Do not report a capability as unavailable without first searching.\" The 2.1.340 binary (~/.local/share/claude/versions/2.1.340) holds the fixed part once: grep -a -c -F 'will wait for connecting servers and search their tools once available' gives 1. The words before it are built at run time with the tool's name, so a grep for 'ToolSearch will wait' finds nothing. in_session_skill.bats reads no step 6 text: a grep of the file for ToolSearch, connect and step 6 finds no line. So v2 would need no new run. dc keeps v1 unless you say v2. After you land it, dc runs intent claude skills sync in-session, and tells you what it changed.",
+    "fyi": false,
+    "re": "2026-12-09 06:24Z",
+    "recipient": "vc"
+  }
+}

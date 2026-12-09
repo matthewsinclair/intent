@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: d7f51e67-d289-464f-ab99-cccb301ae9d3
-heartbeat_at: 2026-12-09 04:58Z
+heartbeat_at: 2026-12-09 06:32Z
 status: active
-focus: "2026-12-09 04:58Z by date -u: dc holds for hv's tries on the pair at 473294caa318 (built green on vc's go; log refs/bank/dc/build/473294caa318.log), and takes any fault in dc's remit (A3). Hold 73: a second rebuild only on a compiled fault from the tries, or on GO for 9f8c7406, whose build plan is refs/bank/dc/st4ef9a52/9f8c7406/plan.md. Then step 2 (todos 107 to 109) on vc's word."
+focus: "2026-12-09 06:32Z by date -u: dc holds for vc's word that ic's bank, the last one, has landed (due by 07:30Z). Then dc rebuilds the pair at once in the Desk's heavy slot (hold 73), to END before about 08:00Z. If no compiled change follows, that build is step 2's section A, and the Desk runs the second look on it. B1 and B3 run during Cybri's run 7, after the second look passes. B2 runs first after run 7 ends, before the dry run (vc, 06:29Z)."
 claims: [ISSUE:Id2eb82c6b192c585]
 ---
 
@@ -17,14 +17,13 @@ _(none)_
 
 ## TODO
 
-- ST4ef9a52/9f8c7406 (C2, M) last, and only if 0d379129's findings show that Claudes still grep first after the other parts land. If they do not show it before the cut, cc proposes its cancel to vc.
 - Pre-cut, releasing.md step 2, once at the final HEAD, after hv's trial and the ruling on 9f8c7406 (vc's order): re-drive docs/known-defects.md whole against the pair that hold 73 leaves (473294caa318 unless hold 73 rebuilds it), in a fresh scratch project under an isolated HOME. Retitle it for the release and bank the page. The release is 3.7.0 (hv, through vc at 17:09Z): page.sh takes v3.7.0, and the check is DEVBIN_RELEASE_VERSION=3.7.0 bin/devbin preflight defects. Bank with it the fix to step 2's pointer to earlier kits: git for-each-ref 'refs/bank/*/kd*/**' lists the nested ones (vc's yes). The kit is ready and self-tested: refs/bank/dc/kd/next-notes.md. Until then: no drive. (edited)
 - Pre-cut, releasing.md step 2, from ic's todo 91 on vc's word: the explorer's screenshots (gen_explorer_shots.sh) once at the final HEAD, after hv's trial and the ruling on 9f8c7406, because WP dce065c6 changed the TUI's info row and the trial may change it again. Judge each changed PNG with magick compare and commit only one that differs. In the slot it needs, with main still. The judge is refs/bank/dc/step2/judge_shots.zsh, self-tested in a scratch repository, and the commands are in refs/bank/dc/step2/plan.md, section B2. (edited)
 - Pre-cut, releasing.md step 2, on vc's word: regenerate both reference halves at the final HEAD, after the page commit, against --baseline of the last tag. Read the diff and commit both halves together, as at 3.6.3 (d92b1f76d). With main still. The commands are in refs/bank/dc/step2/plan.md, section B3. The baseline is v3.6.3 and reads, and each committed page reports against v3.6.2, so each page's baseline row moves. (edited)
 
 ## Holds
 
-- Rebuild the pair a second time only if a fault from hv's tries changes a compiled path, or hv says GO on ST4ef9a52/9f8c7406 (vc's order, 2026-12-09 04:49Z by date -u). The pair at 473294caa318 carries cc's fix for issue Iedc5a6c: dc built it on vc's go in heavy slot 01M9CJ682D0XBZ93A667ZVRP8B, green, END at 04:52:53Z by date -u (log: refs/bank/dc/build/473294caa318.log). CONDITION: a compiled fault from hv's tries, or GO on 9f8c7406. On GO, the rebuild waits until 9f8c7406's code lands. On a cancel with no compiled fault, there is no second rebuild, and this hold is archived: step 2 (todos 107 to 109) runs on this pair after ic's CHANGELOG bank lands, because B1's run.sh accepts a main that differs from the tip only in paths the pair does not compile. dc builds by refs/bank/dc/step2/plan.md, section A. (edited)
+- Rebuild the pair at once when vc says that the last bank has landed, in the Desk's heavy slot, by refs/bank/dc/step2/plan.md section A (vc's order (1), given at 06:22Z on 2026-12-09; edited at 2026-12-09 06:27Z by date -u). hv's tries found faults in compiled code (cc's stale-note fix, and ic's explorer sign of work and remedy line), and hv cancelled 9f8c7406 (hv decision 170). The rebuild must END before about 08:00Z, because Cybri's run 7 starts at about 08:10Z and holds Intent's heavy, cargo and bats asks until about 10:00Z (hv decision 172). If no compiled change follows, this build is step 2's section A. The Desk then runs the second look on it. CONDITION: vc's word that the last bank has landed. (edited)
 
 ## Watch-outs
 

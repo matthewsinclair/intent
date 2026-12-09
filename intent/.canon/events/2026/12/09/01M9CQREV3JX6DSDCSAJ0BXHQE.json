@@ -1,0 +1,16 @@
+{
+  "id": "01M9CQREV3JX6DSDCSAJ0BXHQE",
+  "ts": "2026-12-09T06:27:23.619Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 73,
+    "text": "Rebuild the pair at once when vc says that the last bank has landed, in the Desk's heavy slot, by refs/bank/dc/step2/plan.md section A (vc's order (1), given at 06:22Z on 2026-12-09; edited at 2026-12-09 06:27Z by date -u). hv's tries found faults in compiled code (cc's stale-note fix, and ic's explorer sign of work and remedy line), and hv cancelled 9f8c7406 (hv decision 170). The rebuild must END before about 08:00Z, because Cybri's run 7 starts at about 08:10Z and holds Intent's heavy, cargo and bats asks until about 10:00Z (hv decision 172). If no compiled change follows, this build is step 2's section A. The Desk then runs the second look on it. CONDITION: vc's word that the last bank has landed."
+  }
+}

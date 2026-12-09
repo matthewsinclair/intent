@@ -1,0 +1,15 @@
+{
+  "id": "01M9CQRF4HSJ4XJ7B21DQG7C7S",
+  "ts": "2026-12-09T06:27:23.921Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Issue Id2eb82c (/in-session step 6): dc's bank refs/bank/dc/id2eb82c/v1 is with vc (base b50d4cb3f1f2, patch-id b578e4ec919404cb9561006102c0b807092c83dd), with its source answer of 2026-12-09 06:27Z by date -u. CONDITION: vc lands the bank. Then dc runs intent claude skills sync in-session and tells vc the command and what it changed (vc's order (2), given at 06:22Z), closes the issue with the landing's sha, and removes tmp/wt-dc-id2eb82c by the fold checks."
+  }
+}

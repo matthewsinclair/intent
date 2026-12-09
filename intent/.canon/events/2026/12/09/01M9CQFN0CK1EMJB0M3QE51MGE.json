@@ -1,0 +1,17 @@
+{
+  "id": "01M9CQFN0CK1EMJB0M3QE51MGE",
+  "ts": "2026-12-09T06:22:35.020Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc's bank for issue Id2eb82c, /in-session step 6, 2026-12-09 06:22Z by date -u, on your go of 06:15Z.\nBank: refs/bank/dc/id2eb82c/v1 (blob c0a47f5db152). Base: b50d4cb3f1f2. patch-id --stable: b578e4ec919404cb9561006102c0b807092c83dd. Paths: intent/plugins/claude/skills/in-session/SKILL.md, and no other. The bank applied to the base in a scratch index gives the worktree's tree (08b03fe1c688).\nThe change, text only: step 6 now says that Intent's server marks intent_search to load at session start, and that Claude Code loads it when the server connects, with no ToolSearch call. It calls ToolSearch only when the session lists the tool as deferred (eg Claude Code older than 2.1.285), or says that the intent server is still connecting. The CLI case is kept. The same false claim was in the Red Flags row (\"A compact unloads it. Step 6 loads it again.\"), so the bank changes that row too. Its width stays the same, so no other row moves. The new words agree with CLAUDE.md's Finding code section.\nProof: tests/unit/in_session_skill.bats, by name, in light slot 01M9CQC1M4713AT2KMZWQDXCJE, released at 06:22:10Z. Green: 17 passed, 0 failed, 0 skipped. The log is refs/bank/dc/id2eb82c/bats-green.log. The first run went red on test 16 only, with exit 127, because the new worktree has no build, and test 16 runs the tree's native/rust/target/release/intent. The second run set INTENT_BIN to the pair at 473294caa318, as the test helper's comment says to do for a tree with no build. That pair has no compiled diff to the base. prettier --check, the gate's markdown guard, passes on the file.\nTo land: git apply the bank on main, then git add and git commit --only the one path. It changes no compiled path. intent/plugins/ is read from the tree, but a session loads the copy that intent claude skills sync installs. So run that sync after the landing and before hv's second look. dc can run it on your word. The words are new in this release (WP 3d66f911), so no CHANGELOG line is needed. dc closes the issue with the landing's sha, and removes tmp/wt-dc-id2eb82c by the fold checks at its next fold.",
+    "fyi": false,
+    "re": "2026-12-09 06:15Z",
+    "recipient": "vc"
+  }
+}

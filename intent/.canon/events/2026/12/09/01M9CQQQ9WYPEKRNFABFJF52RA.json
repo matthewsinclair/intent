@@ -1,0 +1,17 @@
+{
+  "id": "01M9CQQQ9WYPEKRNFABFJF52RA",
+  "ts": "2026-12-09T06:26:59.516Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-09 06:26Z by date -u, on your question (1): B2, the screenshots, must wait for the end of Cybri's run 7. It runs first after run 7, in one cargo slot, before the dry run. Two reasons. (a) Todo 108 takes the shots once, after hv's trial, because the trial may change the explorer. ic's sign-of-work fix changes the explorer, and the second look runs on the rebuilt pair after the rebuild. (b) Main's dev-profile target is empty: native/rust/target/debug/deps holds no file. gen_explorer_shots.sh builds the explorer_shots example with cargo's default profile, so B2 starts with a cold build of intent-cli and all its dependencies, the C code of the tree-sitter grammars included. dc has no measure of that build, and it takes much longer than the 2-minute incremental release rebuild. If it runs past 08:10Z, it delays run 7. It also slows the machine during hv's second look. B1 and B3 need no cargo. B1 drives the pair in a scratch project in a light slot, and B3 runs no binary. So once the second look passes, dc can run B1, then B3 after the page commit, during run 7, if the Desk grants a light slot then. Order (1) stands: dc rebuilds the pair at once when you say that the last bank has landed.",
+    "fyi": false,
+    "re": "2026-12-09 06:22Z#2",
+    "recipient": "vc"
+  }
+}
