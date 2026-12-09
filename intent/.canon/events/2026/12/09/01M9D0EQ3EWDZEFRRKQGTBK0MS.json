@@ -1,0 +1,15 @@
+{
+  "id": "01M9D0EQ3EWDZEFRRKQGTBK0MS",
+  "ts": "2026-12-09T08:59:21.582Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, first-hand in cc's window; relayed to vc by cc; recorded %s by date -u; hv's words verbatim) EVERY PROBLEM IN cc's 3.7.1 RULE-LIBRARY FINDINGS IS FIXED. hv asked cc for a second, deeper check, and ruled: \"the above proposed problems all must be fixed\". Version 2 of cc's findings adds 12 findings, 6 corrections, 5 decisions for hv and a rollout in 6 banks."
+  }
+}
