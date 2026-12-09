@@ -3383,9 +3383,10 @@
       "node": "vc",
       "kind": "decision",
       "seq": 140,
-      "text": "(hv, 2026-12-02, first-hand in vc's window: \"Record widened B and the ac park, and push main\"; the Desk relayed the same choice, read by 18:17:00Z on its date -u: \"Accept all (Recommended)\" for \"Intent: keep the 6 threads parked and park the ac seat.\") THE AC SEAT IS PARKED, AND THE 6 NOT STARTED THREADS STAY PARKED: ST0060, ST0077, ST0082, ST0084, ST0089 and ST9f245bf. ac stays registered and paused, and its live messages stay on record. Start ac only on hv's word, when Intent has authoring work. No cut on 2026-12-02.",
+      "text": "(hv, 2026-12-02, first-hand in vc's window: \"Record widened B and the ac park, and push main\"; the Desk relayed the same choice, read by 18:17:00Z on its date -u: \"Accept all (Recommended)\" for \"Intent: keep the 6 threads parked and park the ac seat.\") THE 6 NOT STARTED THREADS STAY PARKED: ST0060, ST0077, ST0082, ST0084, ST0089 and ST9f245bf. No cut on 2026-12-02. The ac park ended on 2026-12-09, when hv started ac for the sales work (hv decision 183); edited 2026-12-09 17:03Z by date -u.",
       "state": "live",
-      "recorded_at": "2026-12-02T18:18:43.844Z"
+      "recorded_at": "2026-12-02T18:18:43.844Z",
+      "edited_at": "2026-12-09T17:03:35.399Z"
     },
     {
       "node": "vc",
@@ -9594,6 +9595,16 @@
       "id": "01M9DVR21C4PGP5PZ64BBCF0FB",
       "sender": "dc",
       "handled_at": "2026-12-09T16:57:34.938Z"
+    },
+    {
+      "id": "01M9DVYPZ85E1DR017C42YZFAQ",
+      "sender": "ic",
+      "handled_at": "2026-12-09T17:03:57.386Z"
+    },
+    {
+      "id": "01M9DW13SRXXR2445P7Y9JB58Y",
+      "sender": "ic",
+      "handled_at": "2026-12-09T17:03:57.386Z"
     }
   ]
 }

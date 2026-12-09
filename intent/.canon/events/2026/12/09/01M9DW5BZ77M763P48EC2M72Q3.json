@@ -1,0 +1,16 @@
+{
+  "id": "01M9DW5BZ77M763P48EC2M72Q3",
+  "ts": "2026-12-09T17:03:35.399Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 140,
+    "text": "(hv, 2026-12-02, first-hand in vc's window: \"Record widened B and the ac park, and push main\"; the Desk relayed the same choice, read by 18:17:00Z on its date -u: \"Accept all (Recommended)\" for \"Intent: keep the 6 threads parked and park the ac seat.\") THE 6 NOT STARTED THREADS STAY PARKED: ST0060, ST0077, ST0082, ST0084, ST0089 and ST9f245bf. No cut on 2026-12-02. The ac park ended on 2026-12-09, when hv started ac for the sales work (hv decision 183); edited 2026-12-09 17:03Z by date -u."
+  }
+}
