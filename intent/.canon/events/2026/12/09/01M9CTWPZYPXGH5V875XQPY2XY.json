@@ -1,0 +1,15 @@
+{
+  "id": "01M9CTWPZYPXGH5V875XQPY2XY",
+  "ts": "2026-12-09T07:22:08.766Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Remove tmp/wt-ic-chlog5 by the fold checks, and check the landed CHANGELOG.md against the bank. CONDITION: vc lands refs/bank/ic/st4ef9a52/chlog/v5 (patch-id c0bf3017c56213aa, the 9f8c7406 Added entry, sent to vc at 2026-12-09 07:21Z) with dc's bank, or asks for v6."
+  }
+}
