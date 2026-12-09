@@ -7,7 +7,7 @@ class Intent < Formula
   RELEASE_VERSION = "@@VERSION@@".freeze
   SOURCE_COMMIT = "@@REVISION@@".freeze
 
-  desc "Steel thread process for helping LLMs help you work with your code"
+  desc "Toolchain that keeps the why of agentic engineering in your repository"
   homepage "https://builtwithintent.dev/"
   # THE URL IS AT TOP LEVEL, NOT INSIDE `on_macos do on_arm do`. Until 3.0.1 it
   # was nested there, and `brew tap` validates a tap's formulae under EVERY

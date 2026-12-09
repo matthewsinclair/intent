@@ -1,5 +1,7 @@
 # Intent
 
+The _why_ for agentic engineering.
+
 **Intent captures why your code exists, in the repository, in a form your team and your coding agents can both read.**
 
 Your code says what it does. Version control says when it changed and who changed it. Neither says what you were trying to achieve, what you considered and ruled out, or what breaks if someone changes it. That reasoning usually lives in a head, a chat log, or a design doc that stopped matching the code months ago.
