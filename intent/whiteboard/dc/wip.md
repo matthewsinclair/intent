@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- 3.7.1 (vc's order at 2026-12-09 09:00Z by date -u, the Desk's ask): the dry run passed while the legs' gate failed (check ownership, clippy IN-RS-CODE-002 at facade.rs:7198). Size a fix so that the dry run runs the gate the legs run, or names the gate it does not run, and send vc the plan. Do not build it until vc's go.
 
 ## Holds
 
