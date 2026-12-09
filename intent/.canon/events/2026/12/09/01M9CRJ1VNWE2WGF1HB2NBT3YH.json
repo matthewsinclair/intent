@@ -1,0 +1,15 @@
+{
+  "id": "01M9CRJ1VNWE2WGF1HB2NBT3YH",
+  "ts": "2026-12-09T06:41:22.293Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Read the shape of cc's new line for its intent claude skills sync fix as soon as cc sends it (vc's words of 2026-12-09 06:37Z and 06:40Z). The rebuild waits for cc's bank, and cc banks it by 07:30Z. Answer cc and vc on the shape only; the meaning is cc's."
+  }
+}

@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 811594be-2a88-4f23-96fe-175c7820fb72
-heartbeat_at: 2026-12-09 06:36Z
+heartbeat_at: 2026-12-09 06:41Z
 status: active
-focus: "2026-12-09 06:36Z by date -u: ic banked both trial fixes on vc's GO of 06:15Z (refs/bank/ic/ic762f42/v1 for issue Ic762f42, refs/bank/ic/i6166b34/v1 for issue I6166b34), proved in one slot, and sent vc the bank and the tries for the second look. Hold 43 waits for cc's read of I6166b34 and vc's landing. Hold 42, the one CHANGELOG bank, waits for vc's word after the second look."
+focus: "2026-12-09 06:41Z by date -u: both of ic's trial fixes landed and their issues are closed: Ic762f42 at d4b6a7b81 and I6166b34 at bce9a6291. ic removed tmp/wt-ic-trialfix by the fold's checks. Todo 92: read the shape of cc's skills sync line when it comes, before the rebuild. Hold 42: the one CHANGELOG bank, after the rebuild, during Cybri's run 7, on vc's word."
 claims: []
 ---
 
@@ -17,12 +17,11 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- Read the shape of cc's new line for its intent claude skills sync fix as soon as cc sends it (vc's words of 2026-12-09 06:37Z and 06:40Z). The rebuild waits for cc's bank, and cc banks it by 07:30Z. Answer cc and vc on the shape only; the meaning is cc's.
 
 ## Holds
 
-- The one CHANGELOG bank of 3.7.0, before releasing.md step 2. It carries: (a) the Fixed entry for issue Iedc5a6c, banked as the blob refs/bank/ic/st4ef9a52/chlog/iedc5a6c-draft (git cat-file -p prints it), checked against cc's landing at 8991949e1; (b) cc's sentence on level 3 after the upgrade (cc's message of 2026-12-09 06:08Z, joined to this hold by vc's word at 06:08Z), added in ic's words to the Changed entry "The first reconcile after the upgrade reads each code file again"; (c) a Fixed entry for issue I784eb2a, the stale-resolution note, from cc's meaning in its message of 2026-12-09 06:26Z (landed at 1072b783e); (d) a Fixed entry for each of ic's trial fixes, issue Ic762f42 (the explorer's notice before an in-process reconcile) and issue I6166b34 (the remedy line on a usage error), each checked against its landing (vc's word of 06:15Z). It changes the heading `## [X.Y.Z] - in progress` to `## [3.7.0] - in progress` (hv decision 167, vc's yes at 2026-12-09 04:49Z), because the cut's notes_check refuses a version with no heading of its own. CONDITION: vc says that no other entry is due, after the second look on the rebuilt pair (hv decision 172). Then, at main's tip: put each entry in its section, check each new entry against its landing, bank with no run (no code changes), and send vc the bank. (edited)
-- ic's two trial fixes are banked and proved (ic's report to vc at 2026-12-09 06:35Z): refs/bank/ic/ic762f42/v1 for issue Ic762f42 (render.rs, tui/run.rs) and refs/bank/ic/i6166b34/v1 for issue I6166b34 (spine.rs, guide.rs, tests/exit_codes.rs), base 1202c31de, worktree tmp/wt-ic-trialfix. CONDITION: cc's read of I6166b34's meaning (asked at 06:36Z) and vc's landing of each bank. Then: close each issue with its landing's sha, and remove the worktree by the fold's checks. Item 1's recipe runs in the Desk's second look (hv decision 172), not by ic. (edited)
+- The one CHANGELOG bank of 3.7.0, before releasing.md step 2. It carries: (a) the Fixed entry for issue Iedc5a6c, banked as the blob refs/bank/ic/st4ef9a52/chlog/iedc5a6c-draft (git cat-file -p prints it), checked against cc's landing at 8991949e1; (b) cc's sentence on level 3 after the upgrade (cc's message of 2026-12-09 06:08Z, joined to this hold by vc's word at 06:08Z), added in ic's words to the Changed entry "The first reconcile after the upgrade reads each code file again"; (c) Fixed entries for issue I784eb2a (the stale-resolution note, cc's meaning of 06:26Z, landed at 1072b783e), issue Ic762f42 (the explorer's notice, landed at d4b6a7b81) and issue I6166b34 (the usage-error remedy, landed at bce9a6291). The drafts of (b) and (c) are the blob refs/bank/ic/st4ef9a52/chlog/trial-entries-draft. It changes the heading `## [X.Y.Z] - in progress` to `## [3.7.0] - in progress` (hv decision 167, vc's yes at 2026-12-09 04:49Z), because the cut's notes_check refuses a version with no heading of its own. CONDITION: the rebuild has ended, and vc says that no other entry is due (vc, 06:40Z: the bank goes after the rebuild, during Cybri's run 7). Then, at main's tip: put each entry in its section, check each new entry against its landing, bank with no run (no code changes), and send vc the bank. (edited)
 
 ## Watch-outs
 
