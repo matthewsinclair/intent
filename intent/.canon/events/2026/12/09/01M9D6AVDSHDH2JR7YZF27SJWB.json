@@ -1,0 +1,15 @@
+{
+  "id": "01M9D6AVDSHDH2JR7YZF27SJWB",
+  "ts": "2026-12-09T10:42:06.393Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST79fa610: the Intent brandbook in Dropbox design/system and on its own canvas, then the buyer deck."
+  }
+}

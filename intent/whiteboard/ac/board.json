@@ -4,10 +4,10 @@
     "moniker": "ac",
     "name": "Authoring Claude",
     "role": "authoring",
-    "session_id": "cb23920e-2ba6-4de4-b4d0-0902fb68aff5",
-    "heartbeat_at": "2026-12-09T09:01:36.876Z",
+    "session_id": "ae64e16f-33e5-4f62-973e-a2ec5237f899",
+    "heartbeat_at": "2026-12-09T10:42:12.509Z",
     "status": "active",
-    "focus": "2026-12-09 09:01Z by date -u: ac claims ST79fa610, the sales decks, and holds on hold 1 for vc's word.",
+    "focus": "2026-12-09 10:42Z by date -u: ac builds the Intent brandbook in Dropbox design/system and on its own canvas, then the buyer deck for ST79fa610.",
     "claims": [
       "ST79fa610fc0b4fdde"
     ],
@@ -20,8 +20,17 @@
       "kind": "hold",
       "seq": 1,
       "text": "ST79fa610's decks start on vc's word, after the 3.7.1 runtime-text review and hv's switch to another account.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T10:42:06.185Z",
       "recorded_at": "2026-12-09T09:01:33.147Z"
+    },
+    {
+      "node": "ac",
+      "kind": "doing",
+      "seq": 1,
+      "text": "ST79fa610: the Intent brandbook in Dropbox design/system and on its own canvas, then the buyer deck.",
+      "state": "live",
+      "recorded_at": "2026-12-09T10:42:06.393Z"
     }
   ],
   "sent": [],

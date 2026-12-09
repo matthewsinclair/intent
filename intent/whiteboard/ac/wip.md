@@ -2,10 +2,10 @@
 node: ac
 name: Authoring Claude
 role: authoring
-session_id: cb23920e-2ba6-4de4-b4d0-0902fb68aff5
-heartbeat_at: 2026-12-09 09:01Z
+session_id: ae64e16f-33e5-4f62-973e-a2ec5237f899
+heartbeat_at: 2026-12-09 10:42Z
 status: active
-focus: "2026-12-09 09:01Z by date -u: ac claims ST79fa610, the sales decks, and holds on hold 1 for vc's word."
+focus: "2026-12-09 10:42Z by date -u: ac builds the Intent brandbook in Dropbox design/system and on its own canvas, then the buyer deck for ST79fa610."
 claims: [ST79fa610fc0b4fdde]
 ---
 
@@ -13,7 +13,7 @@ claims: [ST79fa610fc0b4fdde]
 
 ## DOING
 
-_(none)_
+- ST79fa610: the Intent brandbook in Dropbox design/system and on its own canvas, then the buyer deck.
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- ST79fa610's decks start on vc's word, after the 3.7.1 runtime-text review and hv's switch to another account.
+_(none)_
 
 ## Watch-outs
 
