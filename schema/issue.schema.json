@@ -80,6 +80,6 @@
   ],
   "title": "Issue",
   "type": "object",
-  "x-intent-ver": "3.6.3",
+  "x-intent-ver": "3.7.0",
   "x-schema-json-ver": 28
 }
