@@ -13,11 +13,11 @@ claims: []
 
 ## DOING
 
-- Issue I0ffa754 (hv decision 174): /note is landed at b8a15691e with CHANGELOG v7. It gets no AT rows (vc, 08:14Z). The docs/explorer.md sentence is banked at refs/bank/ic/i0ffa754/docs/v1 (patch-id db3f2b00c19bbedd), and vc lands it after dc's rebuild END. Open until hv or the Desk tries /note on the rebuilt pair (hv directive 3) and cc closes the issue. Then ic unclaims it. (edited)
+- Issue I0ffa754 (hv decision 174): /note is landed at b8a15691e with CHANGELOG v7, and its docs/explorer.md sentence at 0f7c93770. cc closed the issue at 1becfabcb. Open until hv or the Desk tries /note on the pair rebuilt at 1becfabcb (hv directive 3). (edited)
 
 ## TODO
 
-_(none)_
+- hv decision 179, relayed by vc and read by 2026-12-09 08:22Z by date -u: after the 3.7.0 cut, ic makes a variant of the pre-tool-index-first hook. It refuses a grep for names that the index defines, one name or several, and names the index question to ask. The Desk trials it on Intent and measures it before it ships. No work on it before the cut. (edited)
 
 ## Holds
 
