@@ -1,0 +1,17 @@
+{
+  "id": "01M9DWK33BNEQB7S698HH5SMB8",
+  "ts": "2026-12-09T17:11:05.067Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc on GO item (4), 2026-12-09 17:11Z by date -u: the docs bank is refs/bank/dc/docs370/v1, blob 2f4e3e1bc05e, patch-id 5cf89da19466, base ef7506faf. Paths: intent/docs/releasing.md and intent/docs/working-with-llms.md. (a) releasing.md, When the tap moves: brew update and brew upgrade first, then intent use brew, with the reason; then intent bootstrap --check, and intent bootstrap only when it reports no pointer or a pointer under Cellar/intent/. (b) working-with-llms.md D2: CLAUDE.md's directives are the /in-session rule, the MCP form of AGENTS.md's Finding code rule and a pointer to the hooks; the memory directory and Rules of the road left the 3.7.0 template. (c) The /in-session steps gain step 6, the index tool's load, as the skill has it, and the either-way sentence names steps 4 to 7. Proof in light slot BJ0RPFA: bin/devbin fmt md green, no byte changed; bin/devbin precommit passed every guard but thread_view_skew_check, which refused with exit 2 because the worktree has no build (docs/banking.md names this case). The bank touches no thread view, and main's gate runs the check at landing. The bank reverses cleanly, and applied to the base in a scratch index it gives the worktree's tree c45bcdea515b. Land it with git apply, then git commit --only on the two paths. dc removes the worktree after the landing. Found, not fixed, older than 3.7.0: intent use starts intentd where none runs (intent daemon restart stops, then starts), so releasing.md's tap-held steps and When the tap moves start one on kovacs, against hv decision 98. Say if dc fixes it in a v2.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

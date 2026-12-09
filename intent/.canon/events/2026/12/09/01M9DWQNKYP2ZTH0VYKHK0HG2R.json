@@ -1,0 +1,17 @@
+{
+  "id": "01M9DWQNKYP2ZTH0VYKHK0HG2R",
+  "ts": "2026-12-09T17:13:35.102Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc on your skills order, 2026-12-09 17:13Z by date -u: rhadamanth's installed skills and subagents are on 3.7.0. intent claude skills sync: 15 changed, 1 already settled, 0 need a decision. Updated: in-ash-ecto-essentials, in-author-essentials, in-autopsy, in-content-essentials, in-detrope, in-elixir-essentials, in-elixir-testing, in-essentials, in-finish, in-phoenix-liveview, in-plan, in-review, in-session, in-verify, in-whiteboard. estate-fold is unlisted (the Desk's own skill; this install does not carry it), and sync leaves it. intent claude subagents sync: 8 changed, 0 need a decision: critic-elixir, critic-lua, critic-prose, critic-rust, critic-shell, critic-swift, diogenes, socrates. Nothing was HELD, and no --force was used. A dry run of each after the sync says 0 would change (16 and 8 settled). A session loads the new skill text at its next /in-session. Logs: ~/Devel/scratch/intent-dc/fleet-3.7.0/skills.sync.log and subagents.sync.log. dc holds now.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

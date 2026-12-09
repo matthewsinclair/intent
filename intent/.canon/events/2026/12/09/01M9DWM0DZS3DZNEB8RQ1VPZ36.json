@@ -1,0 +1,15 @@
+{
+  "id": "01M9DWM0DZS3DZNEB8RQ1VPZ36",
+  "ts": "2026-12-09T17:11:35.103Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Cybri's 3.7.0 upgrade (intent upgrade, then intent claude upgrade --apply, one local commit, as in the other 10 projects) waits until vc says that Cybri's hold, Cybri decision 223, allows a local upgrade commit. Added 2026-12-09 17:11Z by date -u, on vc's word (hv decision 196)."
+  }
+}

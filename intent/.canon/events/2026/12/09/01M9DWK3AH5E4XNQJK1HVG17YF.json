@@ -1,0 +1,17 @@
+{
+  "id": "01M9DWK3AH5E4XNQJK1HVG17YF",
+  "ts": "2026-12-09T17:11:05.297Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc on GO item (5), todo 113, read only, 2026-12-09 17:11Z by date -u. The estate's host name has one source: read_host in intentsvcs/src/estate.rs:871 runs /usr/bin/uname -n, and status_with (estate.rs:990) puts it in the host field. Three faces print that field: intentd's page (shell.html: the host line, the summary and the tab title), the CLI's estate header (render.rs:11100) and the MCP estate tool's JSON. No setting or variable changes it. Options for hv: (1) No product change, dc's recommendation. The demo kit's shot.mjs swaps the name in each page shot by script, and the kit is kept in ~/Devel/scratch/intent-dc/demo-shots/. Premise: shots are rare. A terminal shot needs the same swap on its text. (2) A display name in the user config, size S, dc builds it. A new key, eg estate_name, in the user's intent/config.json under XDG_CONFIG_HOME; status_with shows it in place of uname -n when it is set and not empty. One key covers the page, the CLI and the MCP answer, and the demo estate's own config sets it, so no swap. It is free text, so it stays out of the explorer's /settings, which takes only declared values. It rides the next release, and hv tries the page on the local build first (directive 3). Not recommended: an environment variable (a new ALLOWED row in no_intent_home.rs needs a ruling, and it must be set for the shell and for intentd's LaunchAgent both), or a page-only URL parameter (XS, but the CLI and MCP still print the real name).",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

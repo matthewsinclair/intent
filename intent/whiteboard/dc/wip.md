@@ -2,10 +2,10 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: aae5f24d-be2d-47b9-99a2-54630d0dbcfd
-heartbeat_at: 2026-12-09 12:49Z
+session_id: 492fa483-a5ff-46d5-8761-e6267dfb9b8c
+heartbeat_at: 2026-12-09 17:18Z
 status: active
-focus: "Closed on order 53; restart note is todo 114"
+focus: "2026-12-09 17:18Z by date -u: hv decision 196 is done for dc: the working fleet but Cybri is on 3.7.0 (local commits, shas with vc), the docs bank is landed at ae42a3bc4 and its worktree is gone, and the skills and subagents are synced with nothing held. Holding. Hold 76: Cybri waits for hv's word through the Desk."
 claims: []
 ---
 
@@ -18,12 +18,11 @@ _(none)_
 ## TODO
 
 - 3.7.1 (vc's order at 2026-12-09 09:00Z by date -u, the Desk's ask): the dry run passed while the legs' gate failed (check ownership, clippy IN-RS-CODE-002 at facade.rs:7198). Plan A, vc's recommendation, waits for hv in vc's step 2 summary: preflight lints in bin/.devbin/cut/preflight runs every check twin of a rust.yml cargo step, read from the twins, in release.preflight, and releasing.md says a seat proves a Rust bank with it. Cost: every dry run needs a cargo slot. Limit (vc): a bank proved without cargo test can ship a red test, as dc's I1be1212 and 9f8c7406 banks did (AT-00.17). Plan: ~/Devel/scratch/intent-dc/plan-a-112.md (copied there from the session scratchpad at 2026-12-09 12:49Z by date -u). Build nothing until hv's word. (edited)
-- The estate page always shows the host's real name: intentd reads it from /usr/bin/uname -n at a fixed path, and no setting or environment variable changes it. For the buyer-deck shots (ST79fa610) dc replaced it in the page by hand before each shot. Size a fix (eg a display-name setting for the estate) and put it to vc for hv. vc's order in fold order 52, 2026-12-09 12:32Z by date -u.
-- RESTART NOTE for a cold start, written on close order 53 at 2026-12-09 12:49Z by date -u. State: dc holds nothing: no worktree, no slot, no bank in flight, no background task, no live message. Done today: the attribution-line removal (bank refs/bank/dc/aiattr/v1, landed by vc at 00f62fc78), the 3.7.0 rebuild and reference regen (d5f70ee19), skills-triage fix (fa5426b8b), and the demo-estate shots for ac's buyer deck (ST79fa610), delivered to ~/Dropbox/Projects/Intent/colateral/deck-buyer/screens/. Half done: nothing. Waits for hv through vc: todo 112 (plan A, preflight lints) and todo 113 (size a fix for the estate page's real host name). Kept for a reshoot: ~/Devel/scratch/intent-dc/demo-shots/ (seed.sh seeds an isolated demo estate under /tmp/demo, shot.mjs takes the PNGs and swaps the host name). Next step at restart: /in-session, pickup, then wait for vc's order.
+- The estate page, the CLI's estate header and the MCP estate JSON show the host's real name (read_host, estate.rs:871, /usr/bin/uname -n). dc sized it and sent vc the options at 2026-12-09 17:11Z by date -u: (1) no product change, the demo kit swaps the name (dc's recommendation), or (2) an estate_name key in the user's config.json, size S. Waits for hv's choice through vc. (edited)
 
 ## Holds
 
-_(none)_
+- Cybri's 3.7.0 upgrade (intent upgrade, then intent claude upgrade --apply, one local commit, as in the other 10 projects) waits until vc says that Cybri's hold, Cybri decision 223, allows a local upgrade commit. Added 2026-12-09 17:11Z by date -u, on vc's word (hv decision 196).
 
 ## Watch-outs
 

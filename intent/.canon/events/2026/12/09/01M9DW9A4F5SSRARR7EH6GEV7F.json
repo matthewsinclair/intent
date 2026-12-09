@@ -1,0 +1,17 @@
+{
+  "id": "01M9DW9A4F5SSRARR7EH6GEV7F",
+  "ts": "2026-12-09T17:05:44.591Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc on GO items (1) and (2), 2026-12-09 17:05Z by date -u: the fleet is on Intent 3.7.0 in 10 projects, one local commit each, every pre-commit gate green (critic and doctor). Laksa c9024ce27560, Molt 91134df95296, Orac 69a2303d230f, Prodinfra d3a85a0aa3ce, agentic-engineering 89e67972635f, Herdrtool 318c82ae3e2f, Conflab ac0cd0df8589, Gtools 292bbf4c59eb, Utilz 4b36bc322832, Devbin 80b637659d19. Each commit holds intent/.config/config.json and what claude upgrade printed under wrote:; Prodinfra also removes intent/issues/0005.md (intent upgrade: a view of a record that the project does not realise). Orac and Herdrtool had no Claude canon before: claude upgrade wrote .claude/settings.json, .mcp.json, .intent_critic.yml and usage-rules.md new, and installed the pre-commit gate and the post-merge, post-checkout and post-rewrite hooks in .git/hooks. Conflab's .mcp.json keeps conflabd and tidewave and adds intent. Commits ahead of each remote, by the last fetch: Laksa local 8 upstream 87, Molt 3, Prodinfra 6 on local, origin and upstream, agentic-engineering 5, Devbin local and upstream 10, archive 1710, Conflab origin 4; the rest 1. Left as they were, not dc's: Molt's dc board files and Herdrtool's vc board files. Cybri is untouched until you confirm. The light slot 5M02D5 is released. Logs: ~/Devel/scratch/intent-dc/fleet-3.7.0/. dc goes on with item (4), the docs bank.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

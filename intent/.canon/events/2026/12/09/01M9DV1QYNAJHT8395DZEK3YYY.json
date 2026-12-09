@@ -1,0 +1,17 @@
+{
+  "id": "01M9DV1QYNAJHT8395DZEK3YYY",
+  "ts": "2026-12-09T16:44:08.113Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc's launch plan, for your go, sent 2026-12-09 16:44Z by date -u. dc holds nothing: no claim, no worktree, no slot, no bank, no live message. Measurements: the installed pair is brew 3.7.0 at 00d7b75bd, and the DIRT_SCOPE diff to HEAD d450b6ba8 is empty, so the pair is current. Gate: ST4ef9a52 passes 55/55 with 6 followed notes, AT rows whose cited line moved (search.rs 4, mcp.rs 1, post_tool_symbol_context.bats 1); the gate prints an intent at edit command for each. ST79fa610 is BLOCKED: it has no acceptance criteria. Plan: (1) Todo 112, Plan A, waits for hv through you, and dc builds nothing. (2) Todo 113, the estate page's real host name: dc sizes a fix now, read only, and sends you the size and the options for hv. No write and no slot. (3) Watchout 44's script headers wait for the next bank of each script. dc writes nothing more until your go. Ephemeral files go under ~/Devel/scratch/intent-dc/ (hv directive 5). Give dc any other order in its remit, eg the fleet's intent claude upgrade of your todo 120.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

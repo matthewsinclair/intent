@@ -1,0 +1,15 @@
+{
+  "id": "01M9DWM0M5A512VV3M4BBXY3W5",
+  "ts": "2026-12-09T17:11:35.301Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The worktree ~/Devel/scratch/intent-dc/wt-docs-370 goes after vc lands refs/bank/dc/docs370/v2 (base ef7506faf, patch-id c610b1c9ae51; v2 replaces v1), by the checks in /in-whiteboard Folding, with refs/attic/dc/wt-docs-370 at its HEAD first. Edited 2026-12-09 17:13Z by date -u."
+  }
+}

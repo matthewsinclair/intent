@@ -1,0 +1,17 @@
+{
+  "id": "01M9DVR21C4PGP5PZ64BBCF0FA",
+  "ts": "2026-12-09T16:56:19.244Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc on GO item (3), the host steps, 2026-12-09 16:56Z by date -u. kovacs: correct as written. gyges: two corrections. (a) Move intent use brew to after brew upgrade: brew update; brew upgrade matthewsinclair/intent/intent; intent use brew; then the version line. intent use brew always ends with the brew binary's intent daemon restart (switch.rs unlink_for_brew and restart_through), so run first it restarts intentd on 3.6.3, and nothing in the steps restarts it after the upgrade. A 3.6.3 daemon then serves stores that the 3.7.0 CLI moves to schema 38. (b) Run intent bootstrap --check first, and run intent bootstrap only if it reports no pointer or a pointer under Cellar/intent/. bootstrap republishes the running binary's root (install.rs publish_home), so from brew it repoints a pointer that names a source checkout, and a brew-to-brew upgrade from 3.6.3 needs no bootstrap (the formula's caveat). Optional, from releasing.md step 4: after intent app start, intent app status, and plutil -p /Applications/Intent.app/Contents/Info.plist | grep -E 'CFBundleShortVersionString|IntentCommit' reads 3.7.0 and 00d7b75bd. releasing.md's paragraph When the tap moves has the same order fault as (a): dc puts its fix in the item (4) bank unless you say no. dc starts the fleet now.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

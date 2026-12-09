@@ -1,0 +1,16 @@
+{
+  "id": "01M9DWM105MEYSEETF7DQPEJB9",
+  "ts": "2026-12-09T17:11:35.686Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 113,
+    "text": "The estate page, the CLI's estate header and the MCP estate JSON show the host's real name (read_host, estate.rs:871, /usr/bin/uname -n). dc sized it and sent vc the options at 2026-12-09 17:11Z by date -u: (1) no product change, the demo kit swaps the name (dc's recommendation), or (2) an estate_name key in the user's config.json, size S. Waits for hv's choice through vc."
+  }
+}

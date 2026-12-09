@@ -1,0 +1,17 @@
+{
+  "id": "01M9DWPSWDYDNC6YTX3T4PK7KB",
+  "ts": "2026-12-09T17:13:07.311Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc on your v2 order, 2026-12-09 17:13Z by date -u: the docs bank v2 is refs/bank/dc/docs370/v2, blob fff302f4af44, patch-id c610b1c9ae51, base ef7506faf, paths intent/docs/releasing.md (1/1) and intent/docs/working-with-llms.md (5/4). It replaces v1 for the landing. v2 adds one sentence to releasing.md's When the tap moves, after the reason for the order: On kovacs, skip intent use brew and run only the upgrade and intent --version, because kovacs runs no intentd (hv decision 98). v1's hunks are unchanged: the v1 and v2 trees (c45bcdea515b and 7323aa9cd15e) differ only by that sentence. Proof in light slot BRX46, released: bin/devbin fmt md green with no byte changed, and the reverse check is clean. main has not changed either doc since ef7506faf. dc holds now.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
