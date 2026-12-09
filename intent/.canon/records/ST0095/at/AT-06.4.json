@@ -1,7 +1,7 @@
 {
   "id": "AT-06.4",
   "kind": "test",
-  "file": "native/rust/crates/intentsvcs/tests/canon_round_trip.rs:405",
+  "file": "native/rust/crates/intentsvcs/tests/canon_round_trip.rs:398",
   "covers": [
     "AC-06.4"
   ],

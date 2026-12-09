@@ -1,7 +1,7 @@
 {
   "id": "AT-05.3",
   "kind": "test",
-  "file": "native/rust/crates/intent-cli/tests/a_pull_is_repaired_by_one_command.rs:202",
+  "file": "native/rust/crates/intent-cli/tests/a_pull_is_repaired_by_one_command.rs:204",
   "covers": [
     "AC-05.3"
   ],

@@ -1,7 +1,7 @@
 {
   "id": "AT-10.12",
   "kind": "test",
-  "file": "native/rust/crates/intent-cli/tests/cli_end_to_end.rs:1174",
+  "file": "native/rust/crates/intent-cli/tests/cli_end_to_end.rs:1178",
   "covers": [
     "AC-10.3"
   ],

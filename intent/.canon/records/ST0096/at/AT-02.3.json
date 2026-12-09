@@ -1,7 +1,7 @@
 {
   "id": "AT-02.3",
   "kind": "test",
-  "file": "native/rust/crates/intent-cli/tests/the_aggregate_views_stay_out_of_git.rs:312",
+  "file": "native/rust/crates/intent-cli/tests/the_aggregate_views_stay_out_of_git.rs:321",
   "covers": [
     "AC-02.3"
   ],

@@ -1,7 +1,7 @@
 {
   "id": "AT-09.2",
   "kind": "test",
-  "file": "native/rust/crates/intentsvcs/tests/a_hashed_package_is_judged_by_its_own_criteria.rs:54",
+  "file": "native/rust/crates/intentsvcs/tests/a_hashed_package_is_judged_by_its_own_criteria.rs:57",
   "covers": [
     "AC-09.2"
   ],
