@@ -1,0 +1,15 @@
+{
+  "id": "01M9CQ8MM4HEP3SFKEBD5HSQ43",
+  "ts": "2026-12-09T06:18:45.252Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, in gladstone-desk's question dialog in the Desk's window, answered at or before 06:18:02Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; the options' wording vc's, with the Desk's small cuts; the choice hv's; hv typed no other words) ST4ef9a52 WP 9f8c7406, THE HINT LINE BEFORE A ONE-NAME GREP, IS CANCELLED. hv chose \"Cancel it (Recommended)\": cc cancels the package and withdraws its two criteria, AC-9f8c7406.1 and AC-9f8c7406.2, on hv's word (XS, no run). The hook that adds the index answer after a grep stays, and so does the autopsy check grep_before_index. The premise: D1 (hv decision 160) ended at one counting finding, ic's grep of desk_given after a compact; hv's trial session 50ef6c7f and dc's ten drives gave none. The other options were \"Park it in a new thread\" and \"Build it now\" (M)."
+  }
+}

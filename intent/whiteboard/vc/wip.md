@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 1679fa02-d9a5-416a-89a9-5809ed0dcb45
-heartbeat_at: 2026-12-09 04:44Z
+heartbeat_at: 2026-12-09 06:21Z
 status: active
 focus: "2026-12-08 17:10Z by date -u: ST4ef9a52 (doing 80), release 3.7.0 (hv decision 167). cc builds the widened name filter (hv decision 166); then ic's CHANGELOG entry, dc's pair build, hv's tries, D1 and the ruling on 9f8c7406, step 2, the dry run and the cut."
 claims: []
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- ST4ef9a52, release 3.7.0 (hv decisions 167 and 169). Every WP is done but 9f8c7406. D1 ENDS AT ONE (vc, 2026-12-09 06:04Z by date -u): vc's autopsy of the team's sessions found one (ic's one-name grep of desk_given in seat.rs, session 0a3b71a6, line 1969), dc's ten drives none, and hv's trial session 50ef6c7f none. HV's TRIES: the Desk ran them on hv's word, 05:35Z to 06:01Z (/Users/matts/Devel/agt/gladstone-desk/work/20261209/trial-3.7.0/summary.md). All pass but try 19 (not a defect: the explorer read the clone in-process, so the note could not show; ic's recipe binds the clone to intentd first) and try 21. WITH hv NOW, through the Desk since 2026-12-09 06:16Z by date -u: Q1 9f8c7406 (cc proposes the cancel; dc's GO plan is refs/bank/dc/st4ef9a52/9f8c7406/plan.md, M), Q2 the worktree search rule (try 24's autopsy), Q3 who runs the second look. FIXES IN THIS CUT, by hv's rule that every open issue is fixed first: cc the stale-resolution note (XS); ic the explorer's sign of work and the argument-error remedy (S each, one slot); dc the words of /in-session step 6 (XS). THEN: vc lands each bank; ONE more pair rebuild (dc); the second look on it, with ic's try 19 recipe; ic's one CHANGELOG bank (hold 42); cc's 8 AT re-citations at the final code HEAD; releasing.md step 2 (dc's todos 107 to 109); vc's team autopsy (AC-00.5); the dry run; the cut on hv's go, to local and upstream only (hv decision 164). (edited)
+- ST4ef9a52, release 3.7.0 (hv decisions 167, and 169 to 172). HV RULED at 06:18Z through the Desk: 170 cancels WP 9f8c7406 (cc runs the cancel and the two withdraws); 171 is the worktree rule (ask the index for any name, grep only the files the bank changes); 172: the Desk runs the second look on the rebuilt pair. HV'S TRIES (05:35Z to 06:01Z, /Users/matts/Devel/agt/gladstone-desk/work/20261209/trial-3.7.0/summary.md) all passed but try 19 (not a defect: ic's recipe binds the clone to intentd first) and try 21 (the words of /in-session step 6). FIXES IN THIS CUT, each bank to vc by 07:30Z: cc, issue I784eb2a, the stale-resolution note (XS); ic, the explorer's sign of work and the argument-error remedy (S each, one slot); dc, issue Id2eb82c, /in-session step 6 (XS; v1 waits for the source of one sentence, or v2 without it). THEN: vc lands each bank; dc rebuilds at once, to END before about 08:00Z (Cybri's run 7, from about 08:10Z to about 10:00Z, holds every Intent heavy, cargo and bats ask); dc syncs the installed in-session skill; the Desk's second look, with ic's try 19 recipe (AC-00.4); ic's CHANGELOG bank (hold 42); cc's 8 AT re-citations at the final code HEAD; releasing.md step 2 (the rebuild is its section A if no compiled change follows); vc's team autopsy (AC-00.5); the dry run after run 7; the cut on hv's go, to local and upstream only (hv decision 164). (edited)
 
 ## TODO
 

@@ -1,0 +1,17 @@
+{
+  "id": "01M9CQFPNF5JRA7Z6HDHBD64CX",
+  "ts": "2026-12-09T06:22:36.720Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-09 06:22Z by date -u, two orders for after the landings. (1) When vc says that the last bank has landed, rebuild the pair at once, on the Desk's heavy slot. If no compiled change follows, this build is section A of your releasing.md step 2 plan. Tell vc now whether section B2, the screenshots that need cargo, can run between the rebuild and 08:10Z, or must wait for the end of Cybri's run 7. (2) When vc has landed your bank for /in-session step 6, sync the installed in-session skill, so that the second look reads the new words. Tell vc the command that you ran.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

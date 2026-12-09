@@ -1,0 +1,16 @@
+{
+  "id": "01M9CQKJ907X3GPHMT6BDPVWHN",
+  "ts": "2026-12-09T06:24:43.296Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 80,
+    "text": "ST4ef9a52, release 3.7.0 (hv decisions 167, and 169 to 172). HV RULED at 06:18Z through the Desk: 170 cancels WP 9f8c7406 (cc runs the cancel and the two withdraws); 171 is the worktree rule (ask the index for any name, grep only the files the bank changes); 172: the Desk runs the second look on the rebuilt pair. HV'S TRIES (05:35Z to 06:01Z, /Users/matts/Devel/agt/gladstone-desk/work/20261209/trial-3.7.0/summary.md) all passed but try 19 (not a defect: ic's recipe binds the clone to intentd first) and try 21 (the words of /in-session step 6). FIXES IN THIS CUT, each bank to vc by 07:30Z: cc, issue I784eb2a, the stale-resolution note (XS); ic, the explorer's sign of work and the argument-error remedy (S each, one slot); dc, issue Id2eb82c, /in-session step 6 (XS; v1 waits for the source of one sentence, or v2 without it). THEN: vc lands each bank; dc rebuilds at once, to END before about 08:00Z (Cybri's run 7, from about 08:10Z to about 10:00Z, holds every Intent heavy, cargo and bats ask); dc syncs the installed in-session skill; the Desk's second look, with ic's try 19 recipe (AC-00.4); ic's CHANGELOG bank (hold 42); cc's 8 AT re-citations at the final code HEAD; releasing.md step 2 (the rebuild is its section A if no compiled change follows); vc's team autopsy (AC-00.5); the dry run after run 7; the cut on hv's go, to local and upstream only (hv decision 164)."
+  }
+}

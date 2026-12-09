@@ -1,0 +1,15 @@
+{
+  "id": "01M9CQ8MTXEPFHBFFKVDBCDBT7",
+  "ts": "2026-12-09T06:18:45.470Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, in gladstone-desk's question dialog in the Desk's window, answered at or before 06:18:02Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; the options' wording vc's, with the Desk's small cuts; the choice hv's; hv typed no other words) IN A GIT WORKTREE, A SEAT ASKS THE INDEX FOR ANY NAME, AND GREPS ONLY THE FILES THAT ITS BANK CHANGES. hv chose \"Index first, grep changes (Recommended)\". The index reads the main checkout, so it cannot see a worktree's own changes. vc writes it as a team rule and puts it in each brief (XS, no code). It is not shipped. The other options were \"Same rule, and ship it\" (in the shipped Finding code section, S) and \"Grep freely there\". This closes the rule gap that try 24's autopsy found (intent/autopsy/20261209.md): dc grepped in worktrees for names that the index answers."
+  }
+}
