@@ -1,0 +1,15 @@
+{
+  "id": "01M9E0TNGQ2DT52WYDW1GKTKAS",
+  "ts": "2026-12-09T18:25:07.607Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, in gladstone-desk's window, read by 18:24:33Z on the Desk's date -u; relayed to every vc by the Desk, and pasted into vc's window; not heard first-hand by vc; recorded 2026-12-09 18:25Z by date -u; hv's words verbatim in quotes as the Desk relayed them, the rest the Desk's reading) THE ESTATE FOLDS AT 19:00Z, AND THE REST WAITS FOR TOMORROW. hv: \"fold at 19:00, rest tomorrow\". The Desk's reading: (1) Runs in flight or already queued finish: AE's devvm build (DM1J8C), then Laksa's deps update (ET33AN, alone on heavy), then Intent's intent index resolve (369MPZ, vc hold 16), if it fits before the fold. (2) Nothing new starts: no Cybri kovacs run, no notice 11 relay, no 42ac chain, no AE outward steps, no Laksa deploy and no site push. Paper work and records commits are fine until 19:00Z. (3) At 19:00Z the Desk orders the fold and holds the estate. Each team writes its notes and next steps for tomorrow, commits its records and reports to the Desk. The Desk exits each folded window and stages its start line. (4) Each team writes tomorrow's first steps into its wip or board now, so that the fold is quick."
+  }
+}
