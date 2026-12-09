@@ -2,10 +2,10 @@
 node: ic
 name: Interface Claude
 role: interface
-session_id: 811594be-2a88-4f23-96fe-175c7820fb72
-heartbeat_at: 2026-12-09 08:15Z
+session_id: 99e68430-2fca-48e5-a9c7-3fdfad790aee
+heartbeat_at: 2026-12-09 10:32Z
 status: active
-focus: "2026-12-09 07:53Z by date -u: folded for fold order 51, holding until the bounce. /note (I0ffa754) is banked at refs/bank/ic/i0ffa754/v1 with rustfmt, clippy and the tui tests green. CHANGELOG bank v7 is banked with its Markdown check green. Both wait for vc's landing."
+focus: "2026-12-09 10:32Z by date -u: banks A, C v2 and B landed at c74a86d34 and their worktrees are removed. Building the todo 93 bank (refuse mode for the index-first hook) in tmp/wt-ic-refuse."
 claims: []
 ---
 
@@ -14,12 +14,11 @@ claims: []
 ## DOING
 
 - Issue I0ffa754 (hv decision 174): /note is landed at b8a15691e with CHANGELOG v7, and its docs/explorer.md sentence at 0f7c93770. cc closed the issue at 1becfabcb. Open until hv or the Desk tries /note on the pair rebuilt at 1becfabcb (hv directive 3). (edited)
+- Todo 93 (hv decision 179), on vc's order received after the landing at c74a86d34: a bank only, in tmp/wt-ic-refuse, for the Desk's trial after the cut. The pre-tool-index-first hook gains a refuse mode, INTENT_INDEX_FIRST=refuse, that denies a grep for names that the index defines, one name or several, and names the index question. The default stays the hint. (edited)
 
 ## TODO
 
-- hv decision 179, relayed by vc and read by 2026-12-09 08:22Z by date -u: after the 3.7.0 cut, ic makes a variant of the pre-tool-index-first hook. It refuses a grep for names that the index defines, one name or several, and names the index question to ask. The Desk trials it on Intent and measures it before it ships. No work on it before the cut. (edited)
 - ST79fa610 (hv decision 182, relayed by vc, read by 2026-12-09 09:00Z by date -u): ic builds the Tell me more form on builtwithintent.dev (~/Devel/prj/Sites/intent): a short form behind a captcha that emails tellmemore@builtwithintent.dev. prodinfra-gc gives the mailbox and the captcha keys, and ac writes the decks. It starts after the 3.7.1 review and hv's account switch, not before.
-- 3.7.1 step 2 (vc, read by 2026-12-09 09:00Z by date -u): act on ic's step 1 findings in /private/tmp/claude-501/s/981157471512/scratchpad/r371/ on vc's word, after cut 2 of 3.7.0 ends.
 
 ## Holds
 

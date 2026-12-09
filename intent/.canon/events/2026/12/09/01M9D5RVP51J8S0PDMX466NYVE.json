@@ -1,0 +1,15 @@
+{
+  "id": "01M9D5RVP51J8S0PDMX466NYVE",
+  "ts": "2026-12-09T10:32:17.405Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Todo 93 (hv decision 179), on vc's order received after the landing at c74a86d34: a bank only, in tmp/wt-ic-refuse, for the Desk's trial after the cut. The pre-tool-index-first hook gains a refuse mode, INTENT_INDEX_FIRST=refuse, that denies a grep for names that the index defines, one name or several, and names the index question. The default stays the hint."
+  }
+}

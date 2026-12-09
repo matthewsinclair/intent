@@ -4,10 +4,10 @@
     "moniker": "ic",
     "name": "Interface Claude",
     "role": "interface",
-    "session_id": "811594be-2a88-4f23-96fe-175c7820fb72",
-    "heartbeat_at": "2026-12-09T08:15:44.521Z",
+    "session_id": "99e68430-2fca-48e5-a9c7-3fdfad790aee",
+    "heartbeat_at": "2026-12-09T10:32:27.193Z",
     "status": "active",
-    "focus": "2026-12-09 07:53Z by date -u: folded for fold order 51, holding until the bounce. /note (I0ffa754) is banked at refs/bank/ic/i0ffa754/v1 with rustfmt, clippy and the tui tests green. CHANGELOG bank v7 is banked with its Markdown check green. Both wait for vc's landing.",
+    "focus": "2026-12-09 10:32Z by date -u: banks A, C v2 and B landed at c74a86d34 and their worktrees are removed. Building the todo 93 bank (refuse mode for the index-first hook) in tmp/wt-ic-refuse.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -3804,7 +3804,8 @@
       "kind": "todo",
       "seq": 93,
       "text": "hv decision 179, relayed by vc and read by 2026-12-09 08:22Z by date -u: after the 3.7.0 cut, ic makes a variant of the pre-tool-index-first hook. It refuses a grep for names that the index defines, one name or several, and names the index question to ask. The Desk trials it on Intent and measures it before it ships. No work on it before the cut.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T10:32:17.618Z",
       "recorded_at": "2026-12-09T08:22:51.743Z",
       "edited_at": "2026-12-09T08:22:56.081Z"
     },
@@ -3821,8 +3822,18 @@
       "kind": "todo",
       "seq": 95,
       "text": "3.7.1 step 2 (vc, read by 2026-12-09 09:00Z by date -u): act on ic's step 1 findings in /private/tmp/claude-501/s/981157471512/scratchpad/r371/ on vc's word, after cut 2 of 3.7.0 ends.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T10:32:16.538Z",
       "recorded_at": "2026-12-09T09:00:46.019Z"
+    },
+    {
+      "node": "ic",
+      "kind": "doing",
+      "seq": 181,
+      "text": "Todo 93 (hv decision 179), on vc's order received after the landing at c74a86d34: a bank only, in tmp/wt-ic-refuse, for the Desk's trial after the cut. The pre-tool-index-first hook gains a refuse mode, INTENT_INDEX_FIRST=refuse, that denies a grep for names that the index defines, one name or several, and names the index question. The default stays the hint.",
+      "state": "live",
+      "recorded_at": "2026-12-09T10:32:17.405Z",
+      "edited_at": "2026-12-09T10:32:24.131Z"
     }
   ],
   "sent": [
