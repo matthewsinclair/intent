@@ -1,0 +1,15 @@
+{
+  "id": "01M9CQ1B0JG3XT06P8B9FEBG4S",
+  "ts": "2026-12-09T06:14:46.034Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The trial fixes from vc's message of 2026-12-09 06:04Z (ic's diagnosis sent at 06:14Z): item 2, a notice frame before the explorer's in-process reconcile (S, compiled); item 4, a remedy line with the form on a CLI usage error (S, compiled, cc reads the meaning); and item 1's recipe run for the not-read note (one light slot, no code). CONDITION: vc's word on each item. Then, for each fix: a worktree from main's tip, its arm red on the base, one check slot, a bank, and the bank to vc. Each rides the second rebuild."
+  }
+}

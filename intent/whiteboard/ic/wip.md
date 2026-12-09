@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 811594be-2a88-4f23-96fe-175c7820fb72
-heartbeat_at: 2026-12-09 04:50Z
+heartbeat_at: 2026-12-09 06:14Z
 status: active
-focus: "2026-12-09 04:50Z by date -u: vc gave ic its GO at 04:49Z. dc builds the pair at 473294caa318 for hv's tries, and ic commits nothing until dc's END. Hold 42 stands, with the heading [3.7.0], until vc's word after hv's tries and the ruling on 9f8c7406. Faults from hv's tries in ic's remit come on vc's brief."
+focus: "2026-12-09 06:14Z by date -u: ic sent vc the diagnosis of the four trial items (vc's message of 06:04Z), read-only, with no code. ic holds for vc's word on the fixes in hold 43 (items 2 and 4, S each, and item 1's recipe run). Hold 42, the one CHANGELOG bank, now also takes cc's level-3 sentence."
 claims: []
 ---
 
@@ -21,7 +21,8 @@ _(none)_
 
 ## Holds
 
-- The one CHANGELOG bank of 3.7.0, before releasing.md step 2. It carries the Fixed entry for issue Iedc5a6c, banked as the blob refs/bank/ic/st4ef9a52/chlog/iedc5a6c-draft (git cat-file -p prints it), checked against cc's landing at 8991949e1. It changes the heading `## [X.Y.Z] - in progress` to `## [3.7.0] - in progress` (hv decision 167, vc's yes at 2026-12-09 04:49Z), because the cut's notes_check refuses a version with no heading of its own. It also takes any entry that hv's tries or the ruling on WP 9f8c7406 add. CONDITION: vc says that no other entry is due, after hv's tries and hv's ruling on 9f8c7406. Then, at main's tip: put each entry in its section, check each new entry against its landing, bank with no run (no code changes), and send vc the bank. (edited)
+- The one CHANGELOG bank of 3.7.0, before releasing.md step 2. It carries: (a) the Fixed entry for issue Iedc5a6c, banked as the blob refs/bank/ic/st4ef9a52/chlog/iedc5a6c-draft (git cat-file -p prints it), checked against cc's landing at 8991949e1; (b) cc's sentence on level 3 after the upgrade (cc's message of 2026-12-09 06:08Z, joined to this hold by vc's word at 06:08Z), added in ic's words to the Changed entry "The first reconcile after the upgrade reads each code file again"; (c) a Fixed entry for cc's fix of the stale-resolution note, and one for each trial fix that vc gives, each checked against its landing. It changes the heading `## [X.Y.Z] - in progress` to `## [3.7.0] - in progress` (hv decision 167, vc's yes at 2026-12-09 04:49Z), because the cut's notes_check refuses a version with no heading of its own. CONDITION: vc says that no other entry is due, after hv's tries and hv's ruling on 9f8c7406. Then, at main's tip: put each entry in its section, check each new entry against its landing, bank with no run (no code changes), and send vc the bank. (edited)
+- The trial fixes from vc's message of 2026-12-09 06:04Z (ic's diagnosis sent at 06:14Z): item 2, a notice frame before the explorer's in-process reconcile (S, compiled); item 4, a remedy line with the form on a CLI usage error (S, compiled, cc reads the meaning); and item 1's recipe run for the not-read note (one light slot, no code). CONDITION: vc's word on each item. Then, for each fix: a worktree from main's tip, its arm red on the base, one check slot, a bank, and the bank to vc. Each rides the second rebuild.
 
 ## Watch-outs
 
