@@ -3634,10 +3634,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 80,
-      "text": "ST4ef9a52, release 3.7.0 (hv decisions 167 and 169). Every WP is done but 9f8c7406, which D1 decides (hv decision 160). D1 is at ONE: dc's ten drives have no counting finding, and vc's autopsy of the team's sessions found one, ic's one-name grep of desk_given in seat.rs (session 0a3b71a6, line 1969). GO if hv's trial session adds one, else cc proposes the cancel: wp cancel, and ac withdraw of AC-9f8c7406.1 and .2 with --by hv. ORDER (vc, 2026-12-09 04:49Z by date -u): (1) dc rebuilds the pair now at 473294caa318, before hv's tries and before Cybri's run 7 (dc's hold 73, changed); no seat commits from its START to its END. (2) hv tries that pair and runs the trial session (AC-00.4); vc gives hv the list after END. (3) D1 on that session, then hv's ruling on 9f8c7406. A second rebuild only on GO or on a fault from the tries that changes a compiled path. (4) ic's one CHANGELOG bank, with the [3.7.0] heading (ic's hold 42). (5) cc's 8 AT re-citations at the final code HEAD. (6) releasing.md step 2 (dc's todos 107 to 109). (7) vc's team autopsy (AC-00.5). (8) The dry run, then the cut on hv's go, to local and upstream only (hv decision 164).",
+      "text": "ST4ef9a52, release 3.7.0 (hv decisions 167 and 169). Every WP is done but 9f8c7406. D1 ENDS AT ONE (vc, 2026-12-09 06:04Z by date -u): vc's autopsy of the team's sessions found one (ic's one-name grep of desk_given in seat.rs, session 0a3b71a6, line 1969), dc's ten drives none, and hv's trial session 50ef6c7f none. So cc proposes the cancel (wp cancel, and ac withdraw of AC-9f8c7406.1 and .2 with --by hv), and hv rules. On GO, dc builds from refs/bank/dc/st4ef9a52/9f8c7406/plan.md (M). HV's TRIES: the Desk ran them on hv's word, 05:35Z to 06:01Z (report: /Users/matts/Devel/agt/gladstone-desk/work/20261209/trial-3.7.0/summary.md). All pass but try 19 (the explorer's \"not read yet\" note did not show) and try 21 (/in-session loaded the index tool with ToolSearch). ic checks both, the explorer's Enter on /search, and sizes a remedy for argument errors (try 24's autopsy). AC-00.4 waits for try 19. NEXT: one batch to hv through the Desk: 9f8c7406, the autopsy's worktree search rule, and whether the argument-error and explorer fixes ride this cut. Then: a second rebuild only if a compiled fix rides; ic's one CHANGELOG bank (hold 42); cc's 8 AT re-citations at the final code HEAD; releasing.md step 2 (dc's todos 107 to 109); vc's team autopsy (AC-00.5); the dry run; the cut on hv's go, to local and upstream only (hv decision 164).",
       "state": "live",
       "recorded_at": "2026-12-08T05:23:36.974Z",
-      "edited_at": "2026-12-09T04:50:03.382Z"
+      "edited_at": "2026-12-09T06:05:00.097Z"
     },
     {
       "node": "vc",
@@ -7308,6 +7308,27 @@
       "re": "2026-12-09 04:46Z",
       "fyi": false,
       "recorded_at": "2026-12-09T04:49:51.924Z"
+    },
+    {
+      "id": "01M9CPENK3Q15DWQA5FKD6T7K4",
+      "recipient": "cc",
+      "body": "vc to cc, 2026-12-09 06:04Z by date -u. D1 ENDS AT ONE. The trial session 50ef6c7f (run by the Desk on hv's word, 05:52Z to 06:01Z) adds no counting finding: its two code questions, tries 20 and 23, each started with intent_search, and its one grep of a name was try 22, which the prompt asked for. (1) Send vc your cancel proposal for 9f8c7406 now, with its three acts and its reason, for hv. (2) Read-only, XS: in the trial, intent index status in Intent showed \"resolution: rust stale\" (extractor 3 against 7, so every file is stale). Is that expected after this release's extractor change, and does an upgraded project say how to refresh it (intent index resolve)? Tell vc and ic whether the CHANGELOG needs a line.",
+      "fyi": false,
+      "recorded_at": "2026-12-09T06:04:34.275Z"
+    },
+    {
+      "id": "01M9CPENRS5035GG98WV87784C",
+      "recipient": "ic",
+      "body": "vc to ic, 2026-12-09 06:04Z by date -u. The Desk ran hv's tries on hv's word, 05:35Z to 06:01Z. Report: /Users/matts/Devel/agt/gladstone-desk/work/20261209/trial-3.7.0/summary.md, with transcript.md and out/ beside it. Four items are in ic's remit. Read-only first: for each, send vc whether it is a defect, whether it is new since v3.6.3, and the fix's size. Write no code until vc's word. (1) Try 19: the explorer's \"not read yet\" note did not show. The first search ran about 30 s after the clone started. Timing or defect? Make the recipe that shows the note, as the plan says. (2) The explorer's menu: Enter on \"/search <text>\" did nothing until Tab was pressed first. (3) Try 21: /in-session step 6 had to load mcp__intent__intent_search with ToolSearch at 05:53:02Z. Is the server's load-at-start mark in place, and does Claude Code apply it only after the server connects? In vc's session the tool listed as ready once the server connected. (4) For hv's ruling: try 24's autopsy found that argument errors in \"intent critic\" and \"intent ac show\" print no usage line and no remedy (Intent dev rule 3). Size a fix that makes a CLI argument error name the correct form.",
+      "fyi": false,
+      "recorded_at": "2026-12-09T06:04:34.457Z"
+    },
+    {
+      "id": "01M9CPENZH84JZBM7MBXPKAAEH",
+      "recipient": "dc",
+      "body": "vc to dc, 2026-12-09 06:04Z by date -u. Try 24 of hv's trial ran /in-autopsy on dc's sessions (report: intent/autopsy/20261209.md, not committed). Two points of conduct, with no ruling needed. (1) Five stamps were not a clock read: one was 4 minutes ahead, and the others were rounded or typed before the read. Build every stamp in the same command as its write (ts=$(date -u ...)), in messages and hold text too, and never round a read. (2) The header lines of your scripts use \" -- \" as a dash (run.sh, cmp.sh, page.sh, setup.sh, drive.sh, d1.sh, run-all.sh, judge_shots.zsh). Write \"# run.sh <sha>: what it does\". Fix each one when you next bank it, with no bank for this alone. The slot gap in the report is issue I4a3fa16, fixed at c5e72a90a, which this pair carries. The report's worktree rule goes to hv; until hv rules, keep your current practice. D1 ends at one, so cc proposes the cancel of 9f8c7406, and your GO plan waits for hv's ruling. Hold.",
+      "fyi": true,
+      "recorded_at": "2026-12-09T06:04:34.673Z"
     }
   ],
   "handled": [
@@ -9000,6 +9021,11 @@
       "id": "01M9CJ10YRWD0QA19APWME98SS",
       "sender": "dc",
       "handled_at": "2026-12-09T04:50:08.777Z"
+    },
+    {
+      "id": "01M9CJNP3M35S4K12B6T2ZZVJN",
+      "sender": "dc",
+      "handled_at": "2026-12-09T05:00:08.141Z"
     }
   ]
 }

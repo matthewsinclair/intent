@@ -1,0 +1,16 @@
+{
+  "id": "01M9CJRKV5SNTQNZXVWCFCMNP5",
+  "ts": "2026-12-09T05:00:05.862Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 80,
+    "text": "ST4ef9a52, release 3.7.0 (hv decisions 167 and 169). Every WP is done but 9f8c7406. D1 ENDS AT ONE (vc, 2026-12-09 06:04Z by date -u): vc's autopsy of the team's sessions found one (ic's one-name grep of desk_given in seat.rs, session 0a3b71a6, line 1969), dc's ten drives none, and hv's trial session 50ef6c7f none. So cc proposes the cancel (wp cancel, and ac withdraw of AC-9f8c7406.1 and .2 with --by hv), and hv rules. On GO, dc builds from refs/bank/dc/st4ef9a52/9f8c7406/plan.md (M). HV's TRIES: the Desk ran them on hv's word, 05:35Z to 06:01Z (report: /Users/matts/Devel/agt/gladstone-desk/work/20261209/trial-3.7.0/summary.md). All pass but try 19 (the explorer's \"not read yet\" note did not show) and try 21 (/in-session loaded the index tool with ToolSearch). ic checks both, the explorer's Enter on /search, and sizes a remedy for argument errors (try 24's autopsy). AC-00.4 waits for try 19. NEXT: one batch to hv through the Desk: 9f8c7406, the autopsy's worktree search rule, and whether the argument-error and explorer fixes ride this cut. Then: a second rebuild only if a compiled fix rides; ic's one CHANGELOG bank (hold 42); cc's 8 AT re-citations at the final code HEAD; releasing.md step 2 (dc's todos 107 to 109); vc's team autopsy (AC-00.5); the dry run; the cut on hv's go, to local and upstream only (hv decision 164)."
+  }
+}

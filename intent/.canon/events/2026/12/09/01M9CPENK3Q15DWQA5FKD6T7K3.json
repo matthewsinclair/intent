@@ -1,0 +1,17 @@
+{
+  "id": "01M9CPENK3Q15DWQA5FKD6T7K3",
+  "ts": "2026-12-09T06:04:34.275Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-09 06:04Z by date -u. D1 ENDS AT ONE. The trial session 50ef6c7f (run by the Desk on hv's word, 05:52Z to 06:01Z) adds no counting finding: its two code questions, tries 20 and 23, each started with intent_search, and its one grep of a name was try 22, which the prompt asked for. (1) Send vc your cancel proposal for 9f8c7406 now, with its three acts and its reason, for hv. (2) Read-only, XS: in the trial, intent index status in Intent showed \"resolution: rust stale\" (extractor 3 against 7, so every file is stale). Is that expected after this release's extractor change, and does an upgraded project say how to refresh it (intent index resolve)? Tell vc and ic whether the CHANGELOG needs a line.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
