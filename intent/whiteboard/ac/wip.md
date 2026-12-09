@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: ae64e16f-33e5-4f62-973e-a2ec5237f899
-heartbeat_at: 2026-12-09 11:03Z
+heartbeat_at: 2026-12-09 11:34Z
 status: active
-focus: "2026-12-09 10:42Z by date -u: ac builds the Intent brandbook in Dropbox design/system and on its own canvas, then the buyer deck for ST79fa610."
+focus: "2026-12-09 11:34Z by date -u: ac holds the ST79fa610 deck slides for hv's answers on the revised outline. The brandbook is done and approved."
 claims: [ST79fa610fc0b4fdde]
 ---
 
@@ -13,7 +13,7 @@ claims: [ST79fa610fc0b4fdde]
 
 ## DOING
 
-- ST79fa610: the Intent brandbook in Dropbox design/system and on its own canvas, then the buyer deck.
+_(none)_
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- ST79fa610 buyer deck slides. Releases when hv approves the revised outline and answers its three questions: demo estate screenshots, 19 or 21 slides, and the deck's words. The brandbook is done and approved: the canvas Intent: design system, and Dropbox Projects/Intent/design/system.
 
 ## Watch-outs
 

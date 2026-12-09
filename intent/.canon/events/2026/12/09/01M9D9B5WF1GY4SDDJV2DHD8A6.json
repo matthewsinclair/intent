@@ -1,0 +1,15 @@
+{
+  "id": "01M9D9B5WF1GY4SDDJV2DHD8A6",
+  "ts": "2026-12-09T11:34:42.831Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST79fa610 buyer deck slides. Releases when hv approves the revised outline and answers its three questions: demo estate screenshots, 19 or 21 slides, and the deck's words. The brandbook is done and approved: the canvas Intent: design system, and Dropbox Projects/Intent/design/system."
+  }
+}
