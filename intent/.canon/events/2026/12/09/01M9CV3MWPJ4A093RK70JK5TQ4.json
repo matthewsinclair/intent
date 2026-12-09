@@ -1,0 +1,16 @@
+{
+  "id": "01M9CV3MWPJ4A093RK70JK5TQ4",
+  "ts": "2026-12-09T07:25:55.990Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 62,
+    "text": "The AT re-citations. (A) The 8 ATs, once, at the final code HEAD, in one commit with no run, when vc names the moment: after 9f8c7406 and /note land, dc rebuilds, and the second look passes. (B) When vc lands dc's bank refs/bank/dc/i1be1212/v1 (issue I1be1212, hv decision 176), in one commit: re-cite AT-0d379129.2's id line (:396 to :400 in tests/unit/test_autopsy.bats) and replace its note (red = dc's run of the new arm on the base, green = dc's run on the bank, which dc sends); re-cite AT-0d379129.1's line (:390 to :394) with no new run; and edit AC-0d379129.1 to cc's words of vc's yes (one finding for each grep before the part's first index search, none after it, a compact starts a new part), satisfying it again with dc's green if the edit unsatisfies it. CONDITION: vc's landing for (B), vc's word for (A)."
+  }
+}

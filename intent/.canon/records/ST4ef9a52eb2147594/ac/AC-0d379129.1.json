@@ -1,6 +1,6 @@
 {
   "id": "AC-0d379129.1",
-  "text": "The check gives one finding for a grep-class search before any index-class search in a part of a session, none when an index search comes first, and one in each part when a compact falls between the two.",
+  "text": "The check gives one finding for each grep-class search that comes before the first index-class search in its part of a session, and none for one that comes after it. A compact starts a new part, so each part is judged on its own.",
   "kind": "test",
   "state": {
     "is": "computed"

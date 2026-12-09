@@ -1,0 +1,14 @@
+{
+  "id": "01M9CW5E74Z1QS7CQXC99HC7N4",
+  "ts": "2026-12-09T07:44:23.270Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST4ef9a52eb2147594/AC-0d379129.1"
+  },
+  "payload": {
+    "text": "The check gives one finding for each grep-class search that comes before the first index-class search in its part of a session, and none for one that comes after it. A compact starts a new part, so each part is judged on its own."
+  }
+}

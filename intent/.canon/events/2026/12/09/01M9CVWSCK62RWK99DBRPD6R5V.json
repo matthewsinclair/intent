@@ -1,0 +1,15 @@
+{
+  "id": "01M9CVWSCK62RWK99DBRPD6R5V",
+  "ts": "2026-12-09T07:39:39.795Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "dc's runs for the AT records. AT-0d379129.2: RED on main with only bank i1be1212/v1's test_autopsy.bats (test 38 at line 407, no finding for grep_second; test 18, the ~ arm, at line 375; log refs/bank/dc/i1be1212/bats-slot.log); GREEN on the bank, all of test_autopsy.bats. AT-9f8c7406.2 (cc mints it, for AC-9f8c7406.2): RED on main c2c0a5c18 with only the bank's tests/unit/pre_tool_index_first.bats (every test fails; test 1 at line 79, no hook script); GREEN on bank st4ef9a52/9f8c7406/v1 (patch-id 46191319973a38bf, base ce90643edf96) in cargo slot 5473KT, pre_tool_index_first.bats all passed (log refs/bank/dc/st4ef9a52/9f8c7406/cargo-slot.log). AT-9f8c7406.1 (cc mints it, for AC-9f8c7406.1, non-test: the headless claude -p drive): evidence from dc's light slot 01M9CVWYSP4XN0Q0SPWC02ZJ9B, still to come. CONDITION: vc lands each bank; then cc mints and records the rows in the landing's commit."
+  }
+}
