@@ -1,0 +1,16 @@
+{
+  "id": "01M9CVZK8Q8J8P3R69WQ1Z9WXA",
+  "ts": "2026-12-09T07:41:11.831Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 206,
+    "text": "WP ST4ef9a52/9f8c7406, the index-first PreToolUse hook: bank refs/bank/dc/st4ef9a52/9f8c7406/v1 (base ce90643edf96) is proved and sent to vc at 2026-12-09 07:41Z by date -u. The cargo slot is green, the red on main fails 10 of 10, and the AC .1 drive shows the hook's line in both transcripts. Next: vc lands it and runs intent claude upgrade --apply, then dc rebuilds the pair once, in a heavy slot."
+  }
+}

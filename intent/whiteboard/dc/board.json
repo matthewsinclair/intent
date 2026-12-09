@@ -4095,17 +4095,19 @@
       "node": "dc",
       "kind": "doing",
       "seq": 206,
-      "text": "Build ST4ef9a52 WP 9f8c7406 on vc's GO on hv decision 173 (started at 2026-12-09 07:13Z by date -u), in tmp/wt-dc-9f8c7406 from ce90643edf96, by refs/bank/dc/st4ef9a52/9f8c7406/plan.md. The WP body correction waits for cc's reinstate. The cargo and light checks wait for the C END of Cybri's run 7. Then the bank goes to vc, vc lands it, dc rebuilds the pair, and B1 and B3 run on the new pair.",
+      "text": "WP ST4ef9a52/9f8c7406, the index-first PreToolUse hook: bank refs/bank/dc/st4ef9a52/9f8c7406/v1 (base ce90643edf96) is proved and sent to vc at 2026-12-09 07:41Z by date -u. The cargo slot is green, the red on main fails 10 of 10, and the AC .1 drive shows the hook's line in both transcripts. Next: vc lands it and runs intent claude upgrade --apply, then dc rebuilds the pair once, in a heavy slot.",
       "state": "live",
-      "recorded_at": "2026-12-09T07:13:28.196Z"
+      "recorded_at": "2026-12-09T07:13:28.196Z",
+      "edited_at": "2026-12-09T07:41:11.831Z"
     },
     {
       "node": "dc",
       "kind": "doing",
       "seq": 207,
-      "text": "Issue I1be1212 on vc's go on hv decision 176 (2026-12-09 07:27Z by date -u): grep_before_index names every grep of files before the part's first index search, and a leading ~ in a cd is the home directory. Bank refs/bank/dc/i1be1212/v1, base 5a6bdbae6b39, in tmp/wt-dc-i1be1212. No rebuild: the binary does not carry the script. Proof: tests/unit/test_autopsy.bats in the bats lane after Cybri's run 7, beside the 9f8c7406 proof.",
+      "text": "Issue I1be1212, the autopsy grep_before_index and ~ fix: bank refs/bank/dc/i1be1212/v1 (base 5a6bdbae6b39) is proved and sent to vc at 2026-12-09 07:41Z by date -u: 43 of 43 on the bank, and on main the 2 new arms fail. No rebuild. Next: vc lands it, and cc records AT-0d379129.2 (hold 62).",
       "state": "live",
-      "recorded_at": "2026-12-09T07:27:32.284Z"
+      "recorded_at": "2026-12-09T07:27:32.284Z",
+      "edited_at": "2026-12-09T07:41:12.806Z"
     }
   ],
   "sent": [

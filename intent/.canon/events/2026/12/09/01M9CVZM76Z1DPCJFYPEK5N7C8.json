@@ -1,0 +1,16 @@
+{
+  "id": "01M9CVZM76Z1DPCJFYPEK5N7C8",
+  "ts": "2026-12-09T07:41:12.806Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 207,
+    "text": "Issue I1be1212, the autopsy grep_before_index and ~ fix: bank refs/bank/dc/i1be1212/v1 (base 5a6bdbae6b39) is proved and sent to vc at 2026-12-09 07:41Z by date -u: 43 of 43 on the bank, and on main the 2 new arms fail. No rebuild. Next: vc lands it, and cc records AT-0d379129.2 (hold 62)."
+  }
+}
