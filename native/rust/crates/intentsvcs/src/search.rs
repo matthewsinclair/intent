@@ -377,8 +377,13 @@ pub fn resolution_phrase(state: &str) -> &'static str {
     resolved::FAILED => {
       "its last resolution run failed, so only what an earlier run stored answers at level 3"
     }
+    // **BOTH CAUSES, BECAUSE THE STATE DOES NOT SAY WHICH** (issue I784eb2a):
+    // a file is stale when its bytes moved, or when the extractor did and the
+    // stored run was joined under the older version (`Run::language_state`).
+    // An upgrade that moves the extractor makes every resolved file stale, and
+    // "the files it lists changed" was then false for every one of them.
     resolved::STALE => {
-      "the files it lists changed since they were resolved, so their references answer at their syntax level until the next run"
+      "the files it lists changed, or the index's extractor did, since they were resolved, so their references answer at their syntax level until the next run"
     }
     resolved::UNRESOLVED => {
       "no resolution run has stored its references here, so they answer at their syntax level"
@@ -423,7 +428,12 @@ pub fn resolution_words(lang: &str, state: &ResolutionState) -> String {
     // 2026-09-17): it runs the project's build, which is why it is withheld
     // from the MCP tool tier, so an agent reading this is told what resolves
     // the language and not invited to resolve it.
-    resolved::UNRESOLVED => {
+    //
+    // **A STALE LEVEL 3 NAMES IT TOO** (issue I784eb2a). The same run makes a
+    // stale file current again, and no other face named it for this state:
+    // `intent index status` gives the cause, and the note said only "until
+    // the next run".
+    resolved::UNRESOLVED | resolved::STALE => {
       if let Some(tool) = &state.tool {
         facts.push(format!(
           "a person resolves it by running `intent index resolve`, which runs the project's build through {tool}"
@@ -2424,9 +2434,10 @@ mod tests {
     assert_eq!(
       resolution_words("rust", &stale),
       format!(
-        "level 3 in `rust` (stale): {} -- stale: src/a.rs",
+        "level 3 in `rust` (stale): {} -- a person resolves it by running `intent index resolve`, which runs the project's build through rust-analyzer -- stale: src/a.rs",
         resolution_phrase(resolved::STALE)
-      )
+      ),
+      "a stale level 3 names the person's verb, as an unresolved one does (issue I784eb2a)"
     );
 
     // **THE ENVELOPE BOUNDS THE LIST THE WAY THE WORDS DO** (issue 0549). Every

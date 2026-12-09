@@ -159,7 +159,7 @@ fn a_stale_file_keeps_its_syntax_level_and_each_state_is_named() {
     "{answer}"
   );
   let stale_words = format!(
-    "level 3 in `rust` (stale): {} -- stale: src/two.rs",
+    "level 3 in `rust` (stale): {} -- a person resolves it by running `intent index resolve`, which runs the project's build through fixture-analyzer -- stale: src/two.rs",
     resolution_phrase(STALE)
   );
   let (_, err, code) = run(&["search", "--context", "helper"], root);
