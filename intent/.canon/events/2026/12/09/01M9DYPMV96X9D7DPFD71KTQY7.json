@@ -1,0 +1,15 @@
+{
+  "id": "01M9DYPMV96X9D7DPFD71KTQY7",
+  "ts": "2026-12-09T17:47:58.697Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, in gladstone-desk's window, read by 17:47:16Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-09 17:47Z by date -u; hv's words verbatim in quotes as the Desk relayed them, the rest the Desk's reading and vc's) THE BUYER DECK IS FINAL. hv: \"Buyer deck is final\". The Desk's reading: the word lifts the hold for one task only. ac takes \"draft\" out of the PDF's title, rebuilds the PDF into _out under hv's two names, and commits under its gate. With the same word, ac satisfies the deck package's criteria on their evidence and closes ST79fa610's deck package (AC-fc5f450f.3 is this call). vc pushes only Intent's main, after the client-name scan. Then ac and vc hold again. Supersedes the open point in hv decision 198 on the PDF's draft title."
+  }
+}

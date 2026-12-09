@@ -1,0 +1,15 @@
+{
+  "id": "01M9DZEZWSWXX9RMA2TP46F0EF",
+  "ts": "2026-12-09T18:01:16.441Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, in gladstone-desk's window, read by 17:59:28Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-09 18:01Z by date -u; hv's words verbatim in quotes as the Desk relayed them, the rest the Desk's reading for Intent and vc's) HV'S ANSWERS ON THE DESK'S PLAN, FOR INTENT. hv: \"2a 6a 7a 8a 9a 10a 11a 12A 14a\". For Intent, by the Desk's reading: 9a: intent index resolve runs for the Rust level-3 references after AE's devvm build, on a free heavy lane. vc queues the slot ask then and sends the Desk a note; it is one more task under the hold. 10a: gyges and kovacs stay without the critic subagents. 11a: dc todo 113 takes no product change: the demo kit swaps the host name in each shot. 12A(d): Laksa's cc and ic build the Tell me more form from intent-ic's spec. intent-ic stays on hold, and Laksa asks it through the Desk only where the spec is silent. intent-ac's privacy paragraph waits for Laksa's answer on the IP. For who builds the form, this replaces hv decision 192's naming of ic."
+  }
+}

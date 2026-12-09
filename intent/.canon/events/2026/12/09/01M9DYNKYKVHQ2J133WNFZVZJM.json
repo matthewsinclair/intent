@@ -1,0 +1,15 @@
+{
+  "id": "01M9DYNKYKVHQ2J133WNFZVZJM",
+  "ts": "2026-12-09T17:47:25.012Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Index watch (hv decision 199). Edited 2026-12-09 17:49Z by date -u. Every Claude searches source with Intent's index and notes each miss, stale or wrong hit, or slow answer, with its query, what it expected and what it got. Intent's seats send theirs to vc on the whiteboard. Other teams' vcs send a short list to the Desk at their next fold, and the Desk passes it to vc. vc keeps the list here. At the hold's end, cc files each confirmed finding as an issue for the next release, on vc's go. FINDINGS: (1) Rust level-3 references were last resolved on 2026-10-31 and are stale for every Rust file, so context and target answers stay at syntax level until a person runs intent index resolve, a heavy run that needs a slot (vc, dc, cc, ic, ac). (2) intent_index_status lists every stale level-3 path in full, so its answer is very large; the search answer gives five paths and a total, and the status answer could do the same (dc, vc). (3) A file that does not parse is not indexed at all: devbin's bash libraries under bin/.devbin/, two of Intent's own shipped scripts (lib/templates/.claude/scripts/search-request.bash and lib/templates/hooks/whiteboard-header-guard.sh), VersionService.swift and Theme.swift. A def search misses every function in them, and the answer names them for grep. Expected: what parses is indexed. Owners: cc (index), dc (devbin files), ic (app and hooks) (vc, dc, cc, ic, ac). (4) kind attachment matches nothing: query design with kind attachment gives no hit, though ST0056 holds realised attachments; without the filter, an attachment comes back as kind thread. Owner: cc (cc). (5) A hit names a file that is no longer on disk: query index under intent/st/ST4ef9a52eb2147594/ gives its design.md, which organize removed at 17:29Z. The index reconciled later, at 17:36Z, and still gives it. Expected: the hit says that the record is in the store and names intent st hydrate. Owners: cc (meaning), ic (shape) (cc). (6) Minor: two .sh.pending archives under intent/whiteboard/ic/.history/ are read as shell (cc). (7) A session outside an Intent project has no intent MCP tools: expected, because each project declares the server in its .mcp.json, and the server runs in the intent process with no intentd (kovacs-sysadm, through the Desk). (8) A phrase search for words in Rust comments gives whole-file hits at line 1, not the lines that hold the words (ic). WORKS: def searches for read_host, SCHEMA_VERSION and scan (in sync.rs) answer at once and complete (dc, vc, cc, ic). No slow answer seen."
+  }
+}

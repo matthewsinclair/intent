@@ -1,0 +1,15 @@
+{
+  "id": "01M9DZ0B3JQ01X4GMNWRGT9863",
+  "ts": "2026-12-09T17:53:16.402Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, in gladstone-desk's window, read by 17:50:47Z and 17:52:19Z on the Desk's date -u; relayed to every Claude by the Desk as an APB, which reached vc pasted into its window; not heard first-hand by vc; recorded 2026-12-09 17:53Z by date -u; hv's words verbatim in quotes as the Desk relayed them, the rest the Desk's APB and vc's) EVERY CLAUDE FILES AN INTENT ISSUE AT ONCE FOR EACH INDEX FAULT, AND 3.7.1 FIXES THEM IN ONE GO. hv at 17:50:47Z: \"Ok, put out an APB to all Claudes to be very diligent using intent's treesitter index and to raise issues immediately in the intent project for anything that doesn't work (at all or as expected). Then we will collate of these and fix them in one go for 3.7.1.\" hv at 17:52:19Z: \"The Claudes can just cd to ~/Devel/prj/Intent and run \"intent issues...\" there.\" The APB: search source with the index first. For each fault (a missed definition, a wrong or stale hit, a file that does not parse, an error, a slow answer, or output that is hard to use), check intent issues list in ~/Devel/prj/Intent, and file there at once with intent issues add, titled \"3.7.1 index: <title>\", with the session, the project, the exact query, what was expected, what came back and intent --version. No Claude runs intent issues edit, because --body and --from replace the whole body: a case for an issue already filed goes to intent-vc as the issue id and the case in one line, and vc adds it (the Desk's correction, from vc). File only: no fix, and no commit in Intent's repo. Tell your vc the id. intent-vc commits the records and keeps one 3.7.1 index list (vc todo 121). This replaces hv decision 199's report route. The next release is 3.7.1."
+  }
+}

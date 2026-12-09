@@ -1,0 +1,15 @@
+{
+  "id": "01M9DYPMMR6XBG0F34J2KCPM9R",
+  "ts": "2026-12-09T17:47:58.488Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, in gladstone-desk's window, read by 17:45:45Z on the Desk's date -u; relayed to every Claude by the Desk as a notice, which reached vc pasted into its window; not heard first-hand by vc; recorded 2026-12-09 17:47Z by date -u; hv's words verbatim in quotes as the Desk relayed them, the rest the Desk's notice and vc's) EVERY CLAUDE SEARCHES SOURCE WITH INTENT 3.7.0'S INDEX AND WATCHES IT. hv: \"Can you also let all Claudes know that Intent 3.7.0 should work much better for indexing and searching over the codebase using the treesitter index, and to keep an eye on it to make sure that it's doing what is needed.\" The Desk's notice: search source with the index first (mcp__intent__intent_search, and mcp__intent__intent_index_status to check it), loading both at session start and after each compact; use grep only where the index is not complete, or for text that is not source; note each miss, stale or wrong hit, or slow answer, with its query, what was expected and what came back; tell your vc. Each vc sends a short list to the Desk at its next fold, and the Desk passes it to intent-vc. Intent's seats send theirs to vc on the whiteboard. It starts no work and changes no hold. vc keeps the list in vc todo 121, and at the hold's end files each confirmed finding as an issue for the next release."
+  }
+}

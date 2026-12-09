@@ -1,0 +1,15 @@
+{
+  "id": "01M9DZ0BD1G45NTFHZB15KQYXB",
+  "ts": "2026-12-09T17:53:16.705Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, in gladstone-desk's window, read by 17:51:41Z on the Desk's date -u; relayed to each vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-09 17:53Z by date -u; hv's words verbatim in quotes as the Desk relayed them, with a first sentence about one team left out, the rest the Desk's reading and vc's) SCRATCH WORK, WORKTREES INCLUDED, GOES IN ~/Devel/scratch/. hv: \"I think everyone should use scratch/ for ... <checks notes> ... scratch stuff. Right?\" The Desk's reading widens hv's scratch rule: a worktree, and a scratch dir that is git-ignored inside a repo under ~/Devel/prj, moves to ~/Devel/scratch/<prj>-<claude>/ when no run uses it, a worktree by git worktree move. A worktree that a live slot or a running seat holds is never moved. Each vc tells the Desk in one line what it moved."
+  }
+}

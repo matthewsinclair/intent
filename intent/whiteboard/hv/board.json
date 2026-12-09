@@ -1977,6 +1977,47 @@
       "text": "(hv, 2026-12-09, in ac's window, after ac's report on the buyer deck and before 17:24Z by ac's date -u; relayed to vc by ac's board message of 17:24Z, not heard first-hand by vc; recorded 2026-12-09 17:25Z by date -u; hv's words verbatim in quotes as ac relayed them, the rest vc's) THE REBUILT BUYER DECK PDF REPLACES HV'S TWO OLDER EXPORTS. hv: \"replace the old PDFs with the rebuilt one\". ac wrote the rebuilt PDF over _out/intent--the-why-for-agentic-engineering.pdf and its -comp copy in the deck's Dropbox folder, kept the two old exports in ~/Devel/scratch/intent-ac/old-exports, and removed the draft-named copy. The PDF's title still says draft: ac changes it on hv's word, or when hv calls the deck final (ac hold 5).",
       "state": "live",
       "recorded_at": "2026-12-09T17:25:47.914Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 199,
+      "text": "(hv, 2026-12-09, in gladstone-desk's window, read by 17:45:45Z on the Desk's date -u; relayed to every Claude by the Desk as a notice, which reached vc pasted into its window; not heard first-hand by vc; recorded 2026-12-09 17:47Z by date -u; hv's words verbatim in quotes as the Desk relayed them, the rest the Desk's notice and vc's) EVERY CLAUDE SEARCHES SOURCE WITH INTENT 3.7.0'S INDEX AND WATCHES IT. hv: \"Can you also let all Claudes know that Intent 3.7.0 should work much better for indexing and searching over the codebase using the treesitter index, and to keep an eye on it to make sure that it's doing what is needed.\" The Desk's notice: search source with the index first (mcp__intent__intent_search, and mcp__intent__intent_index_status to check it), loading both at session start and after each compact; use grep only where the index is not complete, or for text that is not source; note each miss, stale or wrong hit, or slow answer, with its query, what was expected and what came back; tell your vc. Each vc sends a short list to the Desk at its next fold, and the Desk passes it to intent-vc. Intent's seats send theirs to vc on the whiteboard. It starts no work and changes no hold. vc keeps the list in vc todo 121, and at the hold's end files each confirmed finding as an issue for the next release.",
+      "state": "live",
+      "recorded_at": "2026-12-09T17:47:58.488Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 200,
+      "text": "(hv, 2026-12-09, in gladstone-desk's window, read by 17:47:16Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-09 17:47Z by date -u; hv's words verbatim in quotes as the Desk relayed them, the rest the Desk's reading and vc's) THE BUYER DECK IS FINAL. hv: \"Buyer deck is final\". The Desk's reading: the word lifts the hold for one task only. ac takes \"draft\" out of the PDF's title, rebuilds the PDF into _out under hv's two names, and commits under its gate. With the same word, ac satisfies the deck package's criteria on their evidence and closes ST79fa610's deck package (AC-fc5f450f.3 is this call). vc pushes only Intent's main, after the client-name scan. Then ac and vc hold again. Supersedes the open point in hv decision 198 on the PDF's draft title.",
+      "state": "live",
+      "recorded_at": "2026-12-09T17:47:58.697Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 201,
+      "text": "(hv, 2026-12-09, in gladstone-desk's window, read by 17:50:47Z and 17:52:19Z on the Desk's date -u; relayed to every Claude by the Desk as an APB, which reached vc pasted into its window; not heard first-hand by vc; recorded 2026-12-09 17:53Z by date -u; hv's words verbatim in quotes as the Desk relayed them, the rest the Desk's APB and vc's) EVERY CLAUDE FILES AN INTENT ISSUE AT ONCE FOR EACH INDEX FAULT, AND 3.7.1 FIXES THEM IN ONE GO. hv at 17:50:47Z: \"Ok, put out an APB to all Claudes to be very diligent using intent's treesitter index and to raise issues immediately in the intent project for anything that doesn't work (at all or as expected). Then we will collate of these and fix them in one go for 3.7.1.\" hv at 17:52:19Z: \"The Claudes can just cd to ~/Devel/prj/Intent and run \"intent issues...\" there.\" The APB: search source with the index first. For each fault (a missed definition, a wrong or stale hit, a file that does not parse, an error, a slow answer, or output that is hard to use), check intent issues list in ~/Devel/prj/Intent, and file there at once with intent issues add, titled \"3.7.1 index: <title>\", with the session, the project, the exact query, what was expected, what came back and intent --version. No Claude runs intent issues edit, because --body and --from replace the whole body: a case for an issue already filed goes to intent-vc as the issue id and the case in one line, and vc adds it (the Desk's correction, from vc). File only: no fix, and no commit in Intent's repo. Tell your vc the id. intent-vc commits the records and keeps one 3.7.1 index list (vc todo 121). This replaces hv decision 199's report route. The next release is 3.7.1.",
+      "state": "live",
+      "recorded_at": "2026-12-09T17:53:16.402Z",
+      "edited_at": "2026-12-09T17:53:32.190Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 202,
+      "text": "(hv, 2026-12-09, in gladstone-desk's window, read by 17:51:41Z on the Desk's date -u; relayed to each vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-09 17:53Z by date -u; hv's words verbatim in quotes as the Desk relayed them, with a first sentence about one team left out, the rest the Desk's reading and vc's) SCRATCH WORK, WORKTREES INCLUDED, GOES IN ~/Devel/scratch/. hv: \"I think everyone should use scratch/ for ... <checks notes> ... scratch stuff. Right?\" The Desk's reading widens hv's scratch rule: a worktree, and a scratch dir that is git-ignored inside a repo under ~/Devel/prj, moves to ~/Devel/scratch/<prj>-<claude>/ when no run uses it, a worktree by git worktree move. A worktree that a live slot or a running seat holds is never moved. Each vc tells the Desk in one line what it moved.",
+      "state": "live",
+      "recorded_at": "2026-12-09T17:53:16.705Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 203,
+      "text": "(hv, 2026-12-09, in gladstone-desk's window, read by 17:59:28Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-09 18:01Z by date -u; hv's words verbatim in quotes as the Desk relayed them, the rest the Desk's reading for Intent and vc's) HV'S ANSWERS ON THE DESK'S PLAN, FOR INTENT. hv: \"2a 6a 7a 8a 9a 10a 11a 12A 14a\". For Intent, by the Desk's reading: 9a: intent index resolve runs for the Rust level-3 references after AE's devvm build, on a free heavy lane. vc queues the slot ask then and sends the Desk a note; it is one more task under the hold. 10a: gyges and kovacs stay without the critic subagents. 11a: dc todo 113 takes no product change: the demo kit swaps the host name in each shot. 12A(d): Laksa's cc and ic build the Tell me more form from intent-ic's spec. intent-ic stays on hold, and Laksa asks it through the Desk only where the spec is silent. intent-ac's privacy paragraph waits for Laksa's answer on the IP. For who builds the form, this replaces hv decision 192's naming of ic.",
+      "state": "live",
+      "recorded_at": "2026-12-09T18:01:16.441Z"
     }
   ],
   "sent": [],
