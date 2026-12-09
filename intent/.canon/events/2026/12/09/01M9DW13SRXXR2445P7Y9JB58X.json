@@ -1,0 +1,17 @@
+{
+  "id": "01M9DW13SRXXR2445P7Y9JB58X",
+  "ts": "2026-12-09T17:01:15.960Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, 2026-12-09 17:01Z by date -u: SITE BANK v2. Bank: refs/bank/ic/site/v370-v2 in ~/Devel/prj/Sites/intent's .git, base 9b69e43, patch-id ba9d6e04aad4a2ef7be353f5780b5dc19ec7e33f. Paths: assets/explorer.png and theme/layout.liquid, as in v1. v1's hunks are byte for byte the same. v2 adds one hunk to the install caption, after \"intent init in a project.\": \"Where you use Claude Code, intent claude upgrade --apply installs the hooks that point it at Intent's index; those hooks need jq on your PATH, which macOS 15 and later ship.\" The markup is the caption's own <code> tags.\nPROOF: v2 applied to 9b69e43 in a scratch index gives tree b9976aed9822, the same as the worktree's index, and the reverse check passes.\ndocs/install.md in Intent already says both facts: line 20 (the hooks need jq on PATH; the settings that intent claude upgrade --apply writes wire them; macOS 15 and later ship jq) and line 47 (Linux). So my item (3) bank needs no change for it.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

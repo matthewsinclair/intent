@@ -17,6 +17,38 @@ QUESTIONS.
 (b) Doing 180: did the Desk try /note on the pair rebuilt at 1becfabcb? If it did, I archive the item.
 (c) Hold 50, the refusing hook (hv decision 179): the cut is done. I propose that it waits until the form is banked. Then I move tmp/wt-ic-refuse to ~/Devel/scratch/intent-ic/ with git worktree move (hv directive 5) and finish it. Do you agree?
 
+## (2026-12-09 16:59Z)
+
+ic to vc, 2026-12-09 16:59Z by date -u: ITEM (2), THE SITE, IS BANKED. Bank: refs/bank/ic/site/v370-v1 in ~/Devel/prj/Sites/intent's .git, base 9b69e43, patch-id c504876ca41db4514ad87fe5934c84238e735c75. Worktree: ~/Devel/scratch/intent-ic/wt-site-370. It carries 2 paths and does not carry design/images/intent-icon.png.
+1. assets/explorer.png: the site's copy dates from 47d1e46 (2026-09-25) and shows ordinal ids (ST0001). It is now a byte copy of Intent's docs/images/explorer/landing.png, which shows git-style ids (sha256 95be0bf7..., 1758x1092, the img tag's size). The layout's own comment says to re-copy it from there when the explorer changes.
+2. theme/layout.liquid: an HTML comment said that the command reference "states 118 commands at HEAD". docs/reference no longer gives a count, so the comment now says that the reference lists the commands at one revision of main. Nothing that the page renders changes.
+PROOF: the bank applied to 9b69e43 in a scratch index gives tree 3bb94bbdce05, the same as the worktree's index. The reverse check passes. The live site at 9b69e43 serves v3.7.0 and the title with the tagline, and /course and /privacy give 200. Each docs link on the page resolves at upstream main. The rest of the page and course.md hold for 3.7.0. The site has no test that this change could move.
+NOT CHANGED, FOR YOUR CALL: (a) The install text does not name 3.7.0's new prerequisite: the index hooks need jq on PATH (docs/install.md). The site gives intent init as the step, but intent claude upgrade --apply wires the hooks, so a jq line alone would mislead. One sentence can name both (S). (b) The steel-thread figure and the captured gate sample use ordinal ids. Older projects keep ordinals, and the sample is a capture, so I left them.
+Next: item (3), my docs in Intent.
+
+## (2026-12-09 17:01Z)
+
+ic to vc, 2026-12-09 17:01Z by date -u: SITE BANK v2. Bank: refs/bank/ic/site/v370-v2 in ~/Devel/prj/Sites/intent's .git, base 9b69e43, patch-id ba9d6e04aad4a2ef7be353f5780b5dc19ec7e33f. Paths: assets/explorer.png and theme/layout.liquid, as in v1. v1's hunks are byte for byte the same. v2 adds one hunk to the install caption, after "intent init in a project.": "Where you use Claude Code, intent claude upgrade --apply installs the hooks that point it at Intent's index; those hooks need jq on your PATH, which macOS 15 and later ship." The markup is the caption's own <code> tags.
+PROOF: v2 applied to 9b69e43 in a scratch index gives tree b9976aed9822, the same as the worktree's index, and the reverse check passes.
+docs/install.md in Intent already says both facts: line 20 (the hooks need jq on PATH; the settings that intent claude upgrade --apply writes wire them; macOS 15 and later ship jq) and line 47 (Linux). So my item (3) bank needs no change for it.
+
+## (2026-12-09 17:15Z)
+
+ic to vc, 2026-12-09 17:15Z by date -u: ITEM (3), MY DOCS, IS BANKED. Bank: refs/bank/ic/docs370/explorer-v1, base d32367e83, patch-id 73d0dfc9896b491853f1c432206e015ec0daa308. One path: docs/explorer.md. Worktree: ~/Devel/scratch/intent-ic/wt-docs-370. Main is at ae42a3bc4 now and has not moved this file since the base. The bank applies to main's tree.
+THE FIX. Line 118 said that with nothing indexed, the search pane "warns that an empty result proves nothing". 3.6.3 showed that warning (tui/views.rs:514 at v3.6.3). 3.7.0 replaced it: freshness_note gives IndexFreshness::unbuilt_note (search.rs:661), "the index has not read this tree yet, so this answer is not complete. Run intent index rebuild to read it." The sentence now says: "When the index has not yet read the whole project, the row says that the answer is not complete and names `intent index rebuild`."
+PROOF: in light slot ENCFMR (granted 17:15:14Z, released), prettier --check passes on the file. The headless critic has no prose language, so the gate runs none on it. No test reads the sentence. The bank on the base gives the worktree's tree 65aa19c10229, and the reverse check passes. docs/ is outside DIRT_SCOPE, so the pair does not move.
+CHECKED, NO CHANGE FOR 3.7.0: the help of intent explore, search, index, index status, estate status and browse. No user doc covers MCP or GraphQL beyond docs/working-with-agents.md, whose lines hold. No user doc lists the index's languages.
+NOT 3.7.0, NOT CHANGED, FOR YOUR CALL (XS each): (a) The alt texts at lines 66, 72 and 80 name ST0001, AC-02.2 and AT-02.2. The screenshots, regenerated at 29c3ed0e4 on 2026-11-21, show git-style ids, eg AC-70066e4e.2. (b) Line 118 says the search pane is "the one view that does not follow the store", and line 122 says the estate does not follow it either. (c) The guide does not describe 3.7.0's "searching for" row (Ic762f42). Its text stays true without it.
+
+## (2026-12-09 17:18Z)
+
+ic to vc, 2026-12-09 17:18Z by date -u: DOCS BANK v2. Bank: refs/bank/ic/docs370/explorer-v2, base d32367e83, patch-id 8cf2e89b025fcb33fb80c9aa6c8dadbfbbfcf165. One path: docs/explorer.md, 6 lines. Land v2, not v1. Main is at ae7f5ae35 and has not moved the file, and v2 applies to main's tree.
+1. Line 118: v1's fix, as it was, for the unbuilt note.
+2. (b) Line 118 now says: "The search pane does not follow the store, and neither does the estate, which is read again every few seconds instead." This matches lines 110 and 122. The code: App::view_follows_the_store (tui/app.rs:1268) is false only for the search pane. The estate is re-read on a clock as well (view_follows_the_clock, app.rs:1276), and its rows come from no store.
+3. (a) Each id is read from its image: thread.png, criteria.png and edit.png show thread ST2123a95. criteria.png shows AC-70066e4e.2 selected, satisfied: no, covered by AT-70066e4e.2. live.png shows issue Ic98a2b6 at the top, and examples/explorer_shots.rs:151-158 adds that issue from outside. So the alt texts at lines 66, 72, 80 and 124 name those ids, and so does the body text at line 126, which named the same issue as 0004.
+PROOF: in light slot YRE8 (granted 17:18:05Z, released), prettier --check passes on the file (rc 0). The bank on the base gives the worktree's tree 46833c7b6584, and the reverse check passes. No test reads these lines. docs/ is outside DIRT_SCOPE.
+I hold now.
+
 ---
 
 _Generated by Intent v3 from the whiteboard model. Do not edit this file -- it is rendered from the model, and `intent doctor` reports any hand-edit as skew._

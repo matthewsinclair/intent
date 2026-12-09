@@ -1,0 +1,17 @@
+{
+  "id": "01M9DWVV008C8FZXNKYM19Y2GY",
+  "ts": "2026-12-09T17:15:51.680Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, 2026-12-09 17:15Z by date -u: ITEM (3), MY DOCS, IS BANKED. Bank: refs/bank/ic/docs370/explorer-v1, base d32367e83, patch-id 73d0dfc9896b491853f1c432206e015ec0daa308. One path: docs/explorer.md. Worktree: ~/Devel/scratch/intent-ic/wt-docs-370. Main is at ae42a3bc4 now and has not moved this file since the base. The bank applies to main's tree.\nTHE FIX. Line 118 said that with nothing indexed, the search pane \"warns that an empty result proves nothing\". 3.6.3 showed that warning (tui/views.rs:514 at v3.6.3). 3.7.0 replaced it: freshness_note gives IndexFreshness::unbuilt_note (search.rs:661), \"the index has not read this tree yet, so this answer is not complete. Run intent index rebuild to read it.\" The sentence now says: \"When the index has not yet read the whole project, the row says that the answer is not complete and names `intent index rebuild`.\"\nPROOF: in light slot ENCFMR (granted 17:15:14Z, released), prettier --check passes on the file. The headless critic has no prose language, so the gate runs none on it. No test reads the sentence. The bank on the base gives the worktree's tree 65aa19c10229, and the reverse check passes. docs/ is outside DIRT_SCOPE, so the pair does not move.\nCHECKED, NO CHANGE FOR 3.7.0: the help of intent explore, search, index, index status, estate status and browse. No user doc covers MCP or GraphQL beyond docs/working-with-agents.md, whose lines hold. No user doc lists the index's languages.\nNOT 3.7.0, NOT CHANGED, FOR YOUR CALL (XS each): (a) The alt texts at lines 66, 72 and 80 name ST0001, AC-02.2 and AT-02.2. The screenshots, regenerated at 29c3ed0e4 on 2026-11-21, show git-style ids, eg AC-70066e4e.2. (b) Line 118 says the search pane is \"the one view that does not follow the store\", and line 122 says the estate does not follow it either. (c) The guide does not describe 3.7.0's \"searching for\" row (Ic762f42). Its text stays true without it.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

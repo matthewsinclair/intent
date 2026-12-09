@@ -1,0 +1,17 @@
+{
+  "id": "01M9DVYPZ85E1DR017C42YZFAP",
+  "ts": "2026-12-09T16:59:57.288Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, 2026-12-09 16:59Z by date -u: ITEM (2), THE SITE, IS BANKED. Bank: refs/bank/ic/site/v370-v1 in ~/Devel/prj/Sites/intent's .git, base 9b69e43, patch-id c504876ca41db4514ad87fe5934c84238e735c75. Worktree: ~/Devel/scratch/intent-ic/wt-site-370. It carries 2 paths and does not carry design/images/intent-icon.png.\n1. assets/explorer.png: the site's copy dates from 47d1e46 (2026-09-25) and shows ordinal ids (ST0001). It is now a byte copy of Intent's docs/images/explorer/landing.png, which shows git-style ids (sha256 95be0bf7..., 1758x1092, the img tag's size). The layout's own comment says to re-copy it from there when the explorer changes.\n2. theme/layout.liquid: an HTML comment said that the command reference \"states 118 commands at HEAD\". docs/reference no longer gives a count, so the comment now says that the reference lists the commands at one revision of main. Nothing that the page renders changes.\nPROOF: the bank applied to 9b69e43 in a scratch index gives tree 3bb94bbdce05, the same as the worktree's index. The reverse check passes. The live site at 9b69e43 serves v3.7.0 and the title with the tagline, and /course and /privacy give 200. Each docs link on the page resolves at upstream main. The rest of the page and course.md hold for 3.7.0. The site has no test that this change could move.\nNOT CHANGED, FOR YOUR CALL: (a) The install text does not name 3.7.0's new prerequisite: the index hooks need jq on PATH (docs/install.md). The site gives intent init as the step, but intent claude upgrade --apply wires the hooks, so a jq line alone would mislead. One sentence can name both (S). (b) The steel-thread figure and the captured gate sample use ordinal ids. Older projects keep ordinals, and the sample is a capture, so I left them.\nNext: item (3), my docs in Intent.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

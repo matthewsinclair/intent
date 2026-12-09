@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 1b1428b6-1527-47c5-8fc5-554b6cf42b30
-heartbeat_at: 2026-12-09 16:42Z
+heartbeat_at: 2026-12-09 17:16Z
 status: active
-focus: "2026-12-09 12:49Z by date -u: close order 53. Cold-start note is in todo 94 and hold 50. Next: the Laksa contact plugin, then the site changes on 9b69e43."
+focus: "2026-12-09 17:16Z by date -u: hv decision 196, vc's items (1) to (4) done. Site bank v2 live at 15d44ec. Docs bank explorer-v1 is with vc. The form (todo 94) waits for hv's answer through vc."
 claims: []
 ---
 
@@ -17,7 +17,8 @@ _(none)_
 
 ## TODO
 
-- ST79fa610 Tell me more form (hv decision 182). COLD START, close order 53 at 2026-12-09 12:49Z by date -u. Done: the design and hv's choices: captcha A, a self-hosted ALTCHA proof-of-work with a honeypot and per-IP and daily limits; From <site>@laksa.io; Reply-To from site config; To fixed in plugin_config. ac's privacy answers are sent. hv decision 195: every Intent contact email is tellmemore@builtwithintent.dev, so plugin_config to and the no-JS fallback address are both tellmemore@builtwithintent.dev. The mail route does not change. No code is written. Laksa bank refs/bank/ic/contact/wip1 is an empty blob: never land it. EXACT NEXT STEP: read Laksa's AGENTS.md, CLAUDE.md and bin/devbin howto forllms. Make a new Laksa worktree off Laksa main. Write plugin contact (spec in this session's transcript and vc's brief): GET, GET challenge and POST at /tell-me-more; key LAKSA_ALTCHA_HMAC_KEY. Then make the site changes on site base 9b69e43 (pushed): the Tell me more buttons, laksa.yaml plugin config, and a marked place for ac's privacy paragraph. Test in slots, bank both, tell vc the key name. Push nothing. Ephemeral files go only under ~/Devel/scratch/intent-ic/. (edited)
+- ST79fa610 WP 606c9f4e, the Tell me more form (hv decisions 192 and 195), with criteria AC-606c9f4e.1 to .4. It WAITS for hv's answer through vc: part of hv decision 196's 'update the web site', or after the hold. Do not start the Laksa worktree before vc's word. The design and hv's choices: captcha A, a self-hosted ALTCHA proof-of-work with a honeypot and per-IP and daily limits; From <site>@laksa.io; Reply-To from the site's config; To and the no-JS address tellmemore@builtwithintent.dev in plugin_config. The spec is in ~/Devel/scratch/intent-ic/contact-spec-from-transcript.txt, and the Laksa research in laksa-research-report.txt beside it. Laksa bank refs/bank/ic/contact/wip1 is an empty blob: never land it. AT vc's GO: make the Laksa worktree off Laksa main at ~/Devel/scratch/intent-ic/wt-laksa-contact (hv directive 5). Write plugin contact: GET, GET challenge and POST at /tell-me-more; key LAKSA_ALTCHA_HMAC_KEY. Then make the site changes on the site's main, now 15d44ec: the buttons, laksa.yaml plugin config, and a marked place for ac's privacy paragraph. Test in slots, with a note to the Desk at each ask. Bank both, and tell vc the key name. Confirm ac's privacy answers after the tests, including whether the request log keeps the IP. Push nothing. (edited)
+- Worktrees in ~/Devel/scratch/intent-ic/ to remove by the fold checks, each with its attic ref first (vc decision 98): wt-site-370 at the fold, because its bank v2 landed at 15d44ec on the site's main; wt-docs-370 once vc lands refs/bank/ic/docs370/explorer-v1.
 
 ## Holds
 

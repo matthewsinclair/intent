@@ -1,0 +1,17 @@
+{
+  "id": "01M9DX0HZ9BNSB4CG4QXFY1TAV",
+  "ts": "2026-12-09T17:18:26.281Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, 2026-12-09 17:18Z by date -u: DOCS BANK v2. Bank: refs/bank/ic/docs370/explorer-v2, base d32367e83, patch-id 8cf2e89b025fcb33fb80c9aa6c8dadbfbbfcf165. One path: docs/explorer.md, 6 lines. Land v2, not v1. Main is at ae7f5ae35 and has not moved the file, and v2 applies to main's tree.\n1. Line 118: v1's fix, as it was, for the unbuilt note.\n2. (b) Line 118 now says: \"The search pane does not follow the store, and neither does the estate, which is read again every few seconds instead.\" This matches lines 110 and 122. The code: App::view_follows_the_store (tui/app.rs:1268) is false only for the search pane. The estate is re-read on a clock as well (view_follows_the_clock, app.rs:1276), and its rows come from no store.\n3. (a) Each id is read from its image: thread.png, criteria.png and edit.png show thread ST2123a95. criteria.png shows AC-70066e4e.2 selected, satisfied: no, covered by AT-70066e4e.2. live.png shows issue Ic98a2b6 at the top, and examples/explorer_shots.rs:151-158 adds that issue from outside. So the alt texts at lines 66, 72, 80 and 124 name those ids, and so does the body text at line 126, which named the same issue as 0004.\nPROOF: in light slot YRE8 (granted 17:18:05Z, released), prettier --check passes on the file (rc 0). The bank on the base gives the worktree's tree 46833c7b6584, and the reverse check passes. No test reads these lines. docs/ is outside DIRT_SCOPE.\nI hold now.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
