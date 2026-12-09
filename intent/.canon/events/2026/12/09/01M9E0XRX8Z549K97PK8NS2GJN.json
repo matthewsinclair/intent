@@ -1,0 +1,16 @@
+{
+  "id": "01M9E0XRX8Z549K97PK8NS2GJN",
+  "ts": "2026-12-09T18:26:49.384Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 113,
+    "text": "The estate page, the CLI's estate header and the MCP estate JSON show the host's real name (read_host, estate.rs:871, /usr/bin/uname -n). dc sized it and sent vc the options. hv decision 203 (11a), relayed by vc at 2026-12-09 18:17Z: no product change, because the demo kit swaps the host name in each shot. Closed 2026-12-09 18:26Z by date -u."
+  }
+}

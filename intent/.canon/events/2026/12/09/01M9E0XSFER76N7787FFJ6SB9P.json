@@ -1,0 +1,15 @@
+{
+  "id": "01M9E0XSFER76N7787FFJ6SB9P",
+  "ts": "2026-12-09T18:26:49.966Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Tomorrow's first step, on vc's order of 2026-12-09 18:25Z (hv decision 206: the estate folds at 19:00Z, and nothing new starts): pick up, then wait for vc's go on the 3.7.1 plan, which hv reviews first. In vc's draft, dc has the pipeline side: I2f02b16 (the Bash hooks), I379750f (intent use and intentd), I58ea971 (the stale level-3 status and its remedy text) and todo 112 (Plan A). With the go, read each issue and todo 112, then send vc an order of work with a size for each. Start nothing before the go. Written 2026-12-09 18:26Z by date -u."
+  }
+}

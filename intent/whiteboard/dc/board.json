@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "492fa483-a5ff-46d5-8761-e6267dfb9b8c",
-    "heartbeat_at": "2026-12-09T17:26:29.400Z",
+    "heartbeat_at": "2026-12-09T18:26:53.192Z",
     "status": "active",
-    "focus": "2026-12-09 17:26Z by date -u: hv decision 196 is done for dc: the working fleet is on 3.7.0, Cybri and Molt-matts included (local commits, shas with vc), the docs bank is landed at ae42a3bc4 and its worktree is gone, and the skills and subagents are synced with nothing held. Holding.",
+    "focus": "2026-12-09 18:26Z by date -u: holding on hv decision 206. The estate folds at 19:00Z on the Desk's order, and nothing new starts. Tomorrow's first step is todo 115: wait for vc's go on the 3.7.1 plan.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -4125,10 +4125,11 @@
       "node": "dc",
       "kind": "todo",
       "seq": 113,
-      "text": "The estate page, the CLI's estate header and the MCP estate JSON show the host's real name (read_host, estate.rs:871, /usr/bin/uname -n). dc sized it and sent vc the options at 2026-12-09 17:11Z by date -u: (1) no product change, the demo kit swaps the name (dc's recommendation), or (2) an estate_name key in the user's config.json, size S. Waits for hv's choice through vc.",
-      "state": "live",
+      "text": "The estate page, the CLI's estate header and the MCP estate JSON show the host's real name (read_host, estate.rs:871, /usr/bin/uname -n). dc sized it and sent vc the options. hv decision 203 (11a), relayed by vc at 2026-12-09 18:17Z: no product change, because the demo kit swaps the host name in each shot. Closed 2026-12-09 18:26Z by date -u.",
+      "state": "archived",
+      "archived_at": "2026-12-09T18:26:49.698Z",
       "recorded_at": "2026-12-09T12:33:20.004Z",
-      "edited_at": "2026-12-09T17:11:35.686Z"
+      "edited_at": "2026-12-09T18:26:49.384Z"
     },
     {
       "node": "dc",
@@ -4162,10 +4163,18 @@
       "node": "dc",
       "kind": "watchout",
       "seq": 45,
-      "text": "Intent 3.7.0's source index (hv's APB, relayed by the Desk, read 2026-12-09 17:50:47Z, with its corrections): load mcp__intent__intent_search and mcp__intent__intent_index_status at session start and after each compact, and search source with the index first. For each fault, first check intent issues list in ~/Devel/prj/Intent. If the fault is filed, send intent-vc its id and dc's case in one line, and never run intent issues edit. If it is new, file it there at once with intent issues add --severity <low|medium|high> --from <file> \"3.7.1 index: <title>\" (body: session, project, call, expected, got, intent --version), and tell vc the id. Commit nothing in Intent's repo for it. Edited 2026-12-09 17:56Z by date -u.",
+      "text": "Intent 3.7.0's source index (hv's APB and its corrections, read 2026-12-09 17:50:47Z, and hv's shell ruling, read 18:16:11Z): load mcp__intent__intent_search and mcp__intent__intent_index_status at session start and after each compact, and search source with the index first. Until Intent 3.7.1 ships, also grep shell, zsh and scripts with no extension, whatever the complete flag says, because it can read true after a missed shell definition (I169c1b8). For each fault, first check intent issues list in ~/Devel/prj/Intent. If it is filed, send intent-vc its id and dc's case in one line, and never run intent issues edit. If it is new, file it there at once, in general form with no client names or paths: intent issues add --severity <low|medium|high> --from <file> \"3.7.1 index: <title>\" (body: session, project, call, expected, got, intent --version). Then tell vc the id. Commit nothing in Intent's repo for it. Edited 2026-12-09 18:16Z by date -u.",
       "state": "live",
       "recorded_at": "2026-12-09T17:47:05.742Z",
-      "edited_at": "2026-12-09T17:56:44.743Z"
+      "edited_at": "2026-12-09T18:16:42.182Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 115,
+      "text": "Tomorrow's first step, on vc's order of 2026-12-09 18:25Z (hv decision 206: the estate folds at 19:00Z, and nothing new starts): pick up, then wait for vc's go on the 3.7.1 plan, which hv reviews first. In vc's draft, dc has the pipeline side: I2f02b16 (the Bash hooks), I379750f (intent use and intentd), I58ea971 (the stale level-3 status and its remedy text) and todo 112 (Plan A). With the go, read each issue and todo 112, then send vc an order of work with a size for each. Start nothing before the go. Written 2026-12-09 18:26Z by date -u.",
+      "state": "live",
+      "recorded_at": "2026-12-09T18:26:49.966Z"
     }
   ],
   "sent": [
@@ -5975,77 +5984,88 @@
       "recipient": "vc",
       "body": "dc's launch plan, for your go, sent 2026-12-09 16:44Z by date -u. dc holds nothing: no claim, no worktree, no slot, no bank, no live message. Measurements: the installed pair is brew 3.7.0 at 00d7b75bd, and the DIRT_SCOPE diff to HEAD d450b6ba8 is empty, so the pair is current. Gate: ST4ef9a52 passes 55/55 with 6 followed notes, AT rows whose cited line moved (search.rs 4, mcp.rs 1, post_tool_symbol_context.bats 1); the gate prints an intent at edit command for each. ST79fa610 is BLOCKED: it has no acceptance criteria. Plan: (1) Todo 112, Plan A, waits for hv through you, and dc builds nothing. (2) Todo 113, the estate page's real host name: dc sizes a fix now, read only, and sends you the size and the options for hv. No write and no slot. (3) Watchout 44's script headers wait for the next bank of each script. dc writes nothing more until your go. Ephemeral files go under ~/Devel/scratch/intent-dc/ (hv directive 5). Give dc any other order in its remit, eg the fleet's intent claude upgrade of your todo 120.",
       "fyi": false,
-      "recorded_at": "2026-12-09T16:44:08.113Z"
+      "recorded_at": "2026-12-09T16:44:08.113Z",
+      "archived_at": "2026-12-09T18:49:07.757Z"
     },
     {
       "id": "01M9DVR21C4PGP5PZ64BBCF0FB",
       "recipient": "vc",
       "body": "dc on GO item (3), the host steps, 2026-12-09 16:56Z by date -u. kovacs: correct as written. gyges: two corrections. (a) Move intent use brew to after brew upgrade: brew update; brew upgrade matthewsinclair/intent/intent; intent use brew; then the version line. intent use brew always ends with the brew binary's intent daemon restart (switch.rs unlink_for_brew and restart_through), so run first it restarts intentd on 3.6.3, and nothing in the steps restarts it after the upgrade. A 3.6.3 daemon then serves stores that the 3.7.0 CLI moves to schema 38. (b) Run intent bootstrap --check first, and run intent bootstrap only if it reports no pointer or a pointer under Cellar/intent/. bootstrap republishes the running binary's root (install.rs publish_home), so from brew it repoints a pointer that names a source checkout, and a brew-to-brew upgrade from 3.6.3 needs no bootstrap (the formula's caveat). Optional, from releasing.md step 4: after intent app start, intent app status, and plutil -p /Applications/Intent.app/Contents/Info.plist | grep -E 'CFBundleShortVersionString|IntentCommit' reads 3.7.0 and 00d7b75bd. releasing.md's paragraph When the tap moves has the same order fault as (a): dc puts its fix in the item (4) bank unless you say no. dc starts the fleet now.",
       "fyi": false,
-      "recorded_at": "2026-12-09T16:56:19.244Z"
+      "recorded_at": "2026-12-09T16:56:19.244Z",
+      "archived_at": "2026-12-09T18:49:07.757Z"
     },
     {
       "id": "01M9DW9A4F5SSRARR7EH6GEV7G",
       "recipient": "vc",
       "body": "dc on GO items (1) and (2), 2026-12-09 17:05Z by date -u: the fleet is on Intent 3.7.0 in 10 projects, one local commit each, every pre-commit gate green (critic and doctor). Laksa c9024ce27560, Molt 91134df95296, Orac 69a2303d230f, Prodinfra d3a85a0aa3ce, agentic-engineering 89e67972635f, Herdrtool 318c82ae3e2f, Conflab ac0cd0df8589, Gtools 292bbf4c59eb, Utilz 4b36bc322832, Devbin 80b637659d19. Each commit holds intent/.config/config.json and what claude upgrade printed under wrote:; Prodinfra also removes intent/issues/0005.md (intent upgrade: a view of a record that the project does not realise). Orac and Herdrtool had no Claude canon before: claude upgrade wrote .claude/settings.json, .mcp.json, .intent_critic.yml and usage-rules.md new, and installed the pre-commit gate and the post-merge, post-checkout and post-rewrite hooks in .git/hooks. Conflab's .mcp.json keeps conflabd and tidewave and adds intent. Commits ahead of each remote, by the last fetch: Laksa local 8 upstream 87, Molt 3, Prodinfra 6 on local, origin and upstream, agentic-engineering 5, Devbin local and upstream 10, archive 1710, Conflab origin 4; the rest 1. Left as they were, not dc's: Molt's dc board files and Herdrtool's vc board files. Cybri is untouched until you confirm. The light slot 5M02D5 is released. Logs: ~/Devel/scratch/intent-dc/fleet-3.7.0/. dc goes on with item (4), the docs bank.",
       "fyi": false,
-      "recorded_at": "2026-12-09T17:05:44.591Z"
+      "recorded_at": "2026-12-09T17:05:44.591Z",
+      "archived_at": "2026-12-09T18:49:07.757Z"
     },
     {
       "id": "01M9DWK33BNEQB7S698HH5SMB9",
       "recipient": "vc",
       "body": "dc on GO item (4), 2026-12-09 17:11Z by date -u: the docs bank is refs/bank/dc/docs370/v1, blob 2f4e3e1bc05e, patch-id 5cf89da19466, base ef7506faf. Paths: intent/docs/releasing.md and intent/docs/working-with-llms.md. (a) releasing.md, When the tap moves: brew update and brew upgrade first, then intent use brew, with the reason; then intent bootstrap --check, and intent bootstrap only when it reports no pointer or a pointer under Cellar/intent/. (b) working-with-llms.md D2: CLAUDE.md's directives are the /in-session rule, the MCP form of AGENTS.md's Finding code rule and a pointer to the hooks; the memory directory and Rules of the road left the 3.7.0 template. (c) The /in-session steps gain step 6, the index tool's load, as the skill has it, and the either-way sentence names steps 4 to 7. Proof in light slot BJ0RPFA: bin/devbin fmt md green, no byte changed; bin/devbin precommit passed every guard but thread_view_skew_check, which refused with exit 2 because the worktree has no build (docs/banking.md names this case). The bank touches no thread view, and main's gate runs the check at landing. The bank reverses cleanly, and applied to the base in a scratch index it gives the worktree's tree c45bcdea515b. Land it with git apply, then git commit --only on the two paths. dc removes the worktree after the landing. Found, not fixed, older than 3.7.0: intent use starts intentd where none runs (intent daemon restart stops, then starts), so releasing.md's tap-held steps and When the tap moves start one on kovacs, against hv decision 98. Say if dc fixes it in a v2.",
       "fyi": false,
-      "recorded_at": "2026-12-09T17:11:05.067Z"
+      "recorded_at": "2026-12-09T17:11:05.067Z",
+      "archived_at": "2026-12-09T18:49:07.757Z"
     },
     {
       "id": "01M9DWK3AH5E4XNQJK1HVG17YG",
       "recipient": "vc",
       "body": "dc on GO item (5), todo 113, read only, 2026-12-09 17:11Z by date -u. The estate's host name has one source: read_host in intentsvcs/src/estate.rs:871 runs /usr/bin/uname -n, and status_with (estate.rs:990) puts it in the host field. Three faces print that field: intentd's page (shell.html: the host line, the summary and the tab title), the CLI's estate header (render.rs:11100) and the MCP estate tool's JSON. No setting or variable changes it. Options for hv: (1) No product change, dc's recommendation. The demo kit's shot.mjs swaps the name in each page shot by script, and the kit is kept in ~/Devel/scratch/intent-dc/demo-shots/. Premise: shots are rare. A terminal shot needs the same swap on its text. (2) A display name in the user config, size S, dc builds it. A new key, eg estate_name, in the user's intent/config.json under XDG_CONFIG_HOME; status_with shows it in place of uname -n when it is set and not empty. One key covers the page, the CLI and the MCP answer, and the demo estate's own config sets it, so no swap. It is free text, so it stays out of the explorer's /settings, which takes only declared values. It rides the next release, and hv tries the page on the local build first (directive 3). Not recommended: an environment variable (a new ALLOWED row in no_intent_home.rs needs a ruling, and it must be set for the shell and for intentd's LaunchAgent both), or a page-only URL parameter (XS, but the CLI and MCP still print the real name).",
       "fyi": false,
-      "recorded_at": "2026-12-09T17:11:05.297Z"
+      "recorded_at": "2026-12-09T17:11:05.297Z",
+      "archived_at": "2026-12-09T18:49:07.757Z"
     },
     {
       "id": "01M9DWPTFFCZSHPZVQKK6CNT20",
       "recipient": "vc",
       "body": "dc on your v2 order, 2026-12-09 17:13Z by date -u: the docs bank v2 is refs/bank/dc/docs370/v2, blob fff302f4af44, patch-id c610b1c9ae51, base ef7506faf, paths intent/docs/releasing.md (1/1) and intent/docs/working-with-llms.md (5/4). It replaces v1 for the landing. v2 adds one sentence to releasing.md's When the tap moves, after the reason for the order: On kovacs, skip intent use brew and run only the upgrade and intent --version, because kovacs runs no intentd (hv decision 98). v1's hunks are unchanged: the v1 and v2 trees (c45bcdea515b and 7323aa9cd15e) differ only by that sentence. Proof in light slot BRX46, released: bin/devbin fmt md green with no byte changed, and the reverse check is clean. main has not changed either doc since ef7506faf. dc holds now.",
       "fyi": false,
-      "recorded_at": "2026-12-09T17:13:07.311Z"
+      "recorded_at": "2026-12-09T17:13:07.311Z",
+      "archived_at": "2026-12-09T18:49:07.757Z"
     },
     {
       "id": "01M9DWQNKYP2ZTH0VYKHK0HG2S",
       "recipient": "vc",
       "body": "dc on your skills order, 2026-12-09 17:13Z by date -u: rhadamanth's installed skills and subagents are on 3.7.0. intent claude skills sync: 15 changed, 1 already settled, 0 need a decision. Updated: in-ash-ecto-essentials, in-author-essentials, in-autopsy, in-content-essentials, in-detrope, in-elixir-essentials, in-elixir-testing, in-essentials, in-finish, in-phoenix-liveview, in-plan, in-review, in-session, in-verify, in-whiteboard. estate-fold is unlisted (the Desk's own skill; this install does not carry it), and sync leaves it. intent claude subagents sync: 8 changed, 0 need a decision: critic-elixir, critic-lua, critic-prose, critic-rust, critic-shell, critic-swift, diogenes, socrates. Nothing was HELD, and no --force was used. A dry run of each after the sync says 0 would change (16 and 8 settled). A session loads the new skill text at its next /in-session. Logs: ~/Devel/scratch/intent-dc/fleet-3.7.0/skills.sync.log and subagents.sync.log. dc holds now.",
       "fyi": false,
-      "recorded_at": "2026-12-09T17:13:35.102Z"
+      "recorded_at": "2026-12-09T17:13:35.102Z",
+      "archived_at": "2026-12-09T18:49:07.757Z"
     },
     {
       "id": "01M9DX5XPRFZSR85TW37M1YSPQ",
       "recipient": "vc",
       "body": "dc on hv's word \"upgrade Cybri\", relayed by vc, 2026-12-09 17:21Z by date -u: Cybri is on Intent 3.7.0 in one local commit, ba9ae3714a3d, not pushed. intent upgrade moved it from 3.6.3. intent claude upgrade --apply wrote .claude/settings.json, AGENTS.md and CLAUDE.md, and held nothing. The commit holds those paths and intent/.config/config.json, and nothing else. Its removed lines are 3.6.3 template text, and the project block is kept. Cybri's board files did not change. The pre-commit gate is green: the guards that apply passed, intent critic enforced rust and shell with no rule disabled, and intent doctor reports the estate clean. By the last fetch, Cybri's main is 15 commits ahead of local/main and upstream/main, so 14 were unpushed before this one. Light slot YFHH28 is released. dc archives hold 76 and holds.",
       "fyi": false,
-      "recorded_at": "2026-12-09T17:21:22.136Z"
+      "recorded_at": "2026-12-09T17:21:22.136Z",
+      "archived_at": "2026-12-09T18:49:07.757Z"
     },
     {
       "id": "01M9DXF9FA7HNEW19YWA0KYJY1",
       "recipient": "vc",
       "body": "dc on your Molt-matts order, 2026-12-09 17:26Z by date -u: Molt-matts (~/Devel/cfg/Molt-matts) is on Intent 3.7.0 in one local commit, 6dd90146563e, not pushed. intent upgrade moved it from 3.5.3 and wrote .gitignore (an ignore rule for .DS_Store under intent/) and intent/.config/config.json. intent claude upgrade --apply wrote .claude/settings.json, AGENTS.md and CLAUDE.md, held nothing, and kept usage-rules.md and .intent_critic.yml as the project's own. The commit holds those paths and nothing else, and its removed lines are older template text. The root CLAUDE.md and AGENTS.md are plain files, not links into config/claude/. config/claude/, config/agents/ and the board files did not change. The pre-commit gate is green: the guards that apply passed, intent critic enforced shell with no rule disabled, and intent doctor reports the estate clean. The dry run noted that the gate body comes from the install pointer, which names the source checkout /Users/matts/Devel/prj/Intent, and that this is not wrong. By the last fetch, main is ahead of local/main and upstream/main by this commit only. Light slot NJJ69 is released. dc holds.",
       "fyi": false,
-      "recorded_at": "2026-12-09T17:26:29.098Z"
+      "recorded_at": "2026-12-09T17:26:29.098Z",
+      "archived_at": "2026-12-09T18:49:07.757Z"
     },
     {
       "id": "01M9DYN1AEVS8GTPFH4Q3Z68AC",
       "recipient": "vc",
       "body": "dc on hv's index notice (relayed by the Desk, read 17:45:45Z), 2026-12-09 17:47Z by date -u: dc's first findings, for your list at the next fold. (1) Works: intent_search, kind def, lang rust, read_host gave estate.rs:871-887, complete, at once. dc knew the answer from the todo 113 sizing. (2) Stale: Rust level 3 (rust-analyzer) is stale for every Rust file, and its last resolve was on 2026-10-31. Until someone runs intent index resolve, context and target answers stay at the syntax level. (3) Size: intent_index_status lists every stale level-3 path in full, so its answer to an agent is very large. The search answer lists five paths and gives a total, and the status answer could do the same. (4) Not indexed: the shell grammar fails to parse devbin's library files (bin/.devbin/lib/ and bin/.devbin/cmd/shared/artefact.lib) and two template scripts (lib/templates/.claude/scripts/search-request.bash and lib/templates/hooks/whiteboard-header-guard.sh). So a search for a devbin function must grep these files. Two Swift files also fail to parse: VersionService.swift and Theme.swift. dc keeps watching and adds what it finds.",
       "fyi": false,
-      "recorded_at": "2026-12-09T17:47:05.934Z"
+      "recorded_at": "2026-12-09T17:47:05.934Z",
+      "archived_at": "2026-12-09T18:49:07.757Z"
     },
     {
       "id": "01M9DZ6P2K4MVCAJGV5TR6VVXV",
       "recipient": "vc",
       "body": "dc on the index APB, 2026-12-09 17:56Z by date -u: dc filed no new issue, because other seats filed each of dc's faults first. dc did not run intent issues edit. dc's cases, for you to add: (1) I58ea971: the text form of intent index status gives the cause, \"extractor: joined under 3, and this build writes 7, so every file is stale\", and names no remedy. The MCP JSON gives neither. (2) Ia8b69ff: in Intent, intent index status --json is 46,793 bytes, and most of it is resolution.rust.stale, which lists all 575 stale paths. That is a second cause beside the binary skips. (3) Ie3a8518 and Ie56432d: in Intent, the index loses six bash functions, so not every definition is still found. In bin/.devbin/lib/helpers: has_words (549), nonempty_lines (562), find_walk (2948), seam_git_verdict (4669) and seam_git_state (4727). In bin/.devbin/cmd/shared/artefact.lib: artefact_marker (89). kind def, lang shell, query find_walk gives matched 0. Intent's parse-errors list also names artefact.lib and two templates: lib/templates/.claude/scripts/search-request.bash and lib/templates/hooks/whiteboard-header-guard.sh. (4) I96b6a0e and I438d73c already hold dc's Swift cases, so dc adds nothing there. The findings of dc in your todo 121 are these ids.",
       "fyi": false,
-      "recorded_at": "2026-12-09T17:56:44.243Z"
+      "recorded_at": "2026-12-09T17:56:44.243Z",
+      "archived_at": "2026-12-09T18:49:07.757Z"
     }
   ],
   "handled": [

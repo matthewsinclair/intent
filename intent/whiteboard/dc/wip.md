@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 492fa483-a5ff-46d5-8761-e6267dfb9b8c
-heartbeat_at: 2026-12-09 17:26Z
+heartbeat_at: 2026-12-09 18:26Z
 status: active
-focus: "2026-12-09 17:26Z by date -u: hv decision 196 is done for dc: the working fleet is on 3.7.0, Cybri and Molt-matts included (local commits, shas with vc), the docs bank is landed at ae42a3bc4 and its worktree is gone, and the skills and subagents are synced with nothing held. Holding."
+focus: "2026-12-09 18:26Z by date -u: holding on hv decision 206. The estate folds at 19:00Z on the Desk's order, and nothing new starts. Tomorrow's first step is todo 115: wait for vc's go on the 3.7.1 plan."
 claims: []
 ---
 
@@ -18,7 +18,7 @@ _(none)_
 ## TODO
 
 - 3.7.1 (vc's order at 2026-12-09 09:00Z by date -u, the Desk's ask): the dry run passed while the legs' gate failed (check ownership, clippy IN-RS-CODE-002 at facade.rs:7198). Plan A, vc's recommendation, waits for hv in vc's step 2 summary: preflight lints in bin/.devbin/cut/preflight runs every check twin of a rust.yml cargo step, read from the twins, in release.preflight, and releasing.md says a seat proves a Rust bank with it. Cost: every dry run needs a cargo slot. Limit (vc): a bank proved without cargo test can ship a red test, as dc's I1be1212 and 9f8c7406 banks did (AT-00.17). Plan: ~/Devel/scratch/intent-dc/plan-a-112.md (copied there from the session scratchpad at 2026-12-09 12:49Z by date -u). Build nothing until hv's word. (edited)
-- The estate page, the CLI's estate header and the MCP estate JSON show the host's real name (read_host, estate.rs:871, /usr/bin/uname -n). dc sized it and sent vc the options at 2026-12-09 17:11Z by date -u: (1) no product change, the demo kit swaps the name (dc's recommendation), or (2) an estate_name key in the user's config.json, size S. Waits for hv's choice through vc. (edited)
+- Tomorrow's first step, on vc's order of 2026-12-09 18:25Z (hv decision 206: the estate folds at 19:00Z, and nothing new starts): pick up, then wait for vc's go on the 3.7.1 plan, which hv reviews first. In vc's draft, dc has the pipeline side: I2f02b16 (the Bash hooks), I379750f (intent use and intentd), I58ea971 (the stale level-3 status and its remedy text) and todo 112 (Plan A). With the go, read each issue and todo 112, then send vc an order of work with a size for each. Start nothing before the go. Written 2026-12-09 18:26Z by date -u.
 
 ## Holds
 
@@ -28,7 +28,7 @@ _(none)_
 
 - Every stamp that dc writes is built in the same command as its write, eg ts=$(date -u +'%Y-%m-%d %H:%MZ'), in commit messages, board text, hold text and wb messages, and dc never rounds a read (vc, from the autopsy of dc's sessions, given at 06:04Z on 2026-12-09; recorded at 2026-12-09 06:05Z by date -u). A live message is not written by a shell command, so it carries only a stamp that the act's own command printed, copied whole, or no stamp.
 - dc's script headers use no " -- " as a dash. Write the usage line as "# run.sh <sha>: what it does" (vc, from the autopsy of dc's sessions, given at 06:04Z on 2026-12-09; recorded at 2026-12-09 06:05Z by date -u). dc fixes each header when it next banks that script, and makes no bank for this alone: run.sh, cmp.sh, page.sh, norm.sh, pagecheck.sh and mkpage.pl (refs/bank/dc/kd/next-*), judge_shots.zsh (refs/bank/dc/step2/), and d1.sh, drive.sh, run-all.sh and setup.sh (refs/bank/dc/d1/).
-- Intent 3.7.0's source index (hv's APB, relayed by the Desk, read 2026-12-09 17:50:47Z, with its corrections): load mcp__intent__intent_search and mcp__intent__intent_index_status at session start and after each compact, and search source with the index first. For each fault, first check intent issues list in ~/Devel/prj/Intent. If the fault is filed, send intent-vc its id and dc's case in one line, and never run intent issues edit. If it is new, file it there at once with intent issues add --severity <low|medium|high> --from <file> "3.7.1 index: <title>" (body: session, project, call, expected, got, intent --version), and tell vc the id. Commit nothing in Intent's repo for it. Edited 2026-12-09 17:56Z by date -u. (edited)
+- Intent 3.7.0's source index (hv's APB and its corrections, read 2026-12-09 17:50:47Z, and hv's shell ruling, read 18:16:11Z): load mcp__intent__intent_search and mcp__intent__intent_index_status at session start and after each compact, and search source with the index first. Until Intent 3.7.1 ships, also grep shell, zsh and scripts with no extension, whatever the complete flag says, because it can read true after a missed shell definition (I169c1b8). For each fault, first check intent issues list in ~/Devel/prj/Intent. If it is filed, send intent-vc its id and dc's case in one line, and never run intent issues edit. If it is new, file it there at once, in general form with no client names or paths: intent issues add --severity <low|medium|high> --from <file> "3.7.1 index: <title>" (body: session, project, call, expected, got, intent --version). Then tell vc the id. Commit nothing in Intent's repo for it. Edited 2026-12-09 18:16Z by date -u. (edited)
 
 ## Decisions
 
