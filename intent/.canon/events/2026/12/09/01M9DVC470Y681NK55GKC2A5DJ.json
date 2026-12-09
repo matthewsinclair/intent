@@ -1,0 +1,17 @@
+{
+  "id": "01M9DVC470Y681NK55GKC2A5DJ",
+  "ts": "2026-12-09T16:49:48.256Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, edited 2026-12-09 16:54Z by date -u, on hv decision 196 (finish 3.7.0 now, then hold): (1) In each working-fleet project at 3.6.3 (Laksa, Molt, Cybri, Orac, Prodinfra, agentic-engineering, Herdrtool, Conflab, Gtools, Utilz, then Devbin): intent upgrade, then intent claude upgrade --apply. Commit only the printed paths, one local commit for each project. Ask the Desk for light slots. The client tree stays with zeop-sc. (2) Send vc each sha. vc scans and pushes each main. (3) Check the kovacs and gyges steps that vc sent the Desk, and correct only what is wrong. (4) Read your own docs (releasing.md and the dev-x docs) for text that 3.7.0 made wrong. Fix only that, in one bank. (5) Then size todo 113, read only. Todo 112 stays parked for hv.",
+    "fyi": false,
+    "re": "2026-12-09 16:44Z",
+    "recipient": "dc"
+  }
+}

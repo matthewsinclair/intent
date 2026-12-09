@@ -1,0 +1,17 @@
+{
+  "id": "01M9DVC3EJN5XVGQWNEYZKFBH2",
+  "ts": "2026-12-09T16:49:48.039Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, edited 2026-12-09 16:54Z by date -u, on hv decision 196 (finish 3.7.0 now, then hold): GO on your plan. (1) intent at edit on the 6 AT rows whose cited line moved. (2) intent wp done ST4ef9a52/9f8c. (3) intent st done ST4ef9a52, then wb unclaim. (4) Archive todo 83. (5) Run intent doctor --scope all, and fix or close each finding that the record proves. (6) Read the store for any package or issue whose status is behind its work, and close what the record proves. (7) Read your own docs for text that 3.7.0 made wrong. Fix only that, in one bank. Send vc a list of anything that needs hv. The 6 Not Started threads and STb92d4cd stay parked (hv decisions 140, 151 and 164). Commit only the printed paths. Push nothing. Then hold.",
+    "fyi": false,
+    "re": "2026-12-09 16:44Z",
+    "recipient": "cc"
+  }
+}

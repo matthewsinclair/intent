@@ -1910,6 +1910,14 @@
       "text": "(hv, 2026-12-09, in gladstone-desk's window at 12:46:33Z on the Desk's date -u; relayed to vc by the Desk in close order 53; recorded 2026-12-09 12:48Z by date -u; hv's words verbatim) WRITE NO EPHEMERAL DIRECTORY IN ~/Devel/prj. A seat writes ephemeral files under ~/Devel/scratch/<project>-<seat>/, eg ~/Devel/scratch/intent-ic/. hv: \"I need you to tell EVERY VC that they SHOULD NOT WRITE RANDOSHITE DIRECTORIES IN ~/Devel/prj. Use ~/Devel/scratch/{{prj}}-{{claudename}}/ to write out ephemeral gumpf. I noticed that Laksa had two or three RANDOSHITE dirs in prj/ earlier today, which I moved to scratch/\"",
       "state": "live",
       "recorded_at": "2026-12-09T12:48:33.005Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 196,
+      "text": "196 (hv, 2026-12-09, in gladstone-desk's window, read by 16:49:36Z on the Desk's date -u; relayed to vc by gladstone-desk, not heard first-hand by vc; recorded 2026-12-09 16:54Z by date -u; hv's words verbatim in quotes as the Desk relayed them, with each line break shown as ' / ', the rest vc's) INTENT 3.7.0 IS FINISHED NOW, AND THEN THE TEAM HOLDS. hv: \"Laser focus: doing whatever it is we need to do to get intent 3.7.0 finished now: / - fleet update / - push to wherever it needs pushing / - update all docs / - close out anything that can be closed out / - aggressively update all intent and project docs, todos, sts, wps, issues, etc / - update the web site / - finish any other updates to the decks / Then hold when done.\" The Desk's reading, in its relay: the relay is hv's word for pushes of main after a clean client-name scan. A force push, a tag push, a branch delete, a release or a Fly deploy still needs hv in vc's window. The sysadms of gyges and kovacs run those hosts' steps. This replaces the Desk's sync ask of 16:42Z. Open: vc asked hv through the Desk whether the Tell me more form is part of 'update the web site' or waits until after the hold.",
+      "state": "live",
+      "recorded_at": "2026-12-09T16:54:10.754Z"
     }
   ],
   "sent": [],

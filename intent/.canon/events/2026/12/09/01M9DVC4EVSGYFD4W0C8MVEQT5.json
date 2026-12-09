@@ -1,0 +1,17 @@
+{
+  "id": "01M9DVC4EVSGYFD4W0C8MVEQT5",
+  "ts": "2026-12-09T16:49:48.507Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic, edited 2026-12-09 16:54Z by date -u, on hv decision 196 (finish 3.7.0 now, then hold): (1) Move tmp/wt-ic-refuse to ~/Devel/scratch/intent-ic/wt-ic-refuse with git worktree move (hv directive 5). Check first for a build target linked into another tree. Edit hold 50 to give the new path. Archive doing 180: /note passed the Desk's tries (the evidence of AC-00.4). (2) Check builtwithintent.dev and ~/Devel/prj/Sites/intent for text that 3.7.0 left stale: the docs and course pages, the links and the install text. Fix it in one bank in a worktree in scratch, and send vc the ref and the proof. vc pushes the site's main after a scan. The untracked design/images/intent-icon.png is not yours. (3) Read your own docs in Intent for text that 3.7.0 made wrong. Fix only that, in one bank. (4) Add the form's package and criteria to ST79fa610 (XS). (5) Do not start the form's Laksa worktree until vc gives hv's answer. Hold 50 stays held.",
+    "fyi": false,
+    "re": "2026-12-09 16:45Z",
+    "recipient": "ic"
+  }
+}

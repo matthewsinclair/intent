@@ -1,0 +1,17 @@
+{
+  "id": "01M9DVC4MN3R404SDN956B26XV",
+  "ts": "2026-12-09T16:49:48.693Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ac, edited 2026-12-09 16:54Z by date -u, on hv decision 196 (finish 3.7.0 now, then hold): (1) Check the buyer deck against today's facts: Intent 3.7.0, the tagline 'The why for agentic engineering', tellmemore@builtwithintent.dev and the approved design system. Make each update that it needs, rebuild the PDF, and send vc the list of changes and the PDF's path. Hold 5 stays held until hv calls the deck final. (2) Add the packages and criteria of ST79fa610 for the deck and the privacy text (XS). ic adds the form's. (3) The privacy paragraph waits for hv's answer on the form. If the form goes ahead, your option (a) stands. Question: is the untracked design/images/intent-icon.png in the site's checkout yours?",
+    "fyi": false,
+    "re": "2026-12-09 16:45Z",
+    "recipient": "ac"
+  }
+}
