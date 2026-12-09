@@ -1,0 +1,15 @@
+{
+  "id": "01M9DWG4XV3JM766WWGT74B9N2",
+  "ts": "2026-12-09T17:09:28.644Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ifa661cc31a2be65c"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Three AT rows on closed threads name no test line over their arms: ST0078 AT-05.2 and AT-05.3, and ST0069 AT-24.1"
+  }
+}

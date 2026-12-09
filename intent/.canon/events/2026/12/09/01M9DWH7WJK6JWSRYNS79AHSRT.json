@@ -1,0 +1,15 @@
+{
+  "id": "01M9DWH7WJK6JWSRYNS79AHSRT",
+  "ts": "2026-12-09T17:10:04.434Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Run intent organize --apply, and commit the removals it prints, once every seat holds and nothing writes the checkout (estate status: every Intent seat idle). It removes the views of ST4ef9a52 and of the closed issues (vc decision 108). Two runs on 2026-12-09, while the seats worked, were refused: issue I12e5221. vc may take it at its fold instead."
+  }
+}

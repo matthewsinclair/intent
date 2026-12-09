@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 5e0c4b3c-4f9f-41ef-954b-a9c822ec8805
-heartbeat_at: 2026-12-09 16:42Z
+heartbeat_at: 2026-12-09 17:10Z
 status: active
-focus: "2026-12-09 12:37Z holding after fold order 52; no open item"
+focus: "2026-12-09 17:10Z by date -u: ST4ef9a52 closed; report sent to vc; holding on holds 70 and 71, and on vc's answer to asks (a) and (b)"
 claims: []
 ---
 
@@ -21,7 +21,8 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Run intent organize --apply, and commit the removals it prints, once every seat holds and nothing writes the checkout (estate status: every Intent seat idle). It removes the views of ST4ef9a52 and of the closed issues (vc decision 108). Two runs on 2026-12-09, while the seats worked, were refused: issue I12e5221. vc may take it at its fold instead. (edited)
+- Issues I12e5221 (organize digest on a busy estate) and Ifa661cc (ST0078 and ST0069 test labels) are cc's, low. They wait until vc or hv opens the next release's work (hv decision 196 holds the team).
 
 ## Watch-outs
 

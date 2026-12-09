@@ -1,0 +1,15 @@
+{
+  "id": "01M9DWG4G6K1SDF405M09EK25V",
+  "ts": "2026-12-09T17:09:28.431Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I12e522178b387db6"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "intent organize --apply is refused on a busy estate, because its tree digest covers files that the plan does not touch"
+  }
+}

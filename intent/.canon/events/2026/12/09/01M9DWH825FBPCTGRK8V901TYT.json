@@ -1,0 +1,15 @@
+{
+  "id": "01M9DWH825FBPCTGRK8V901TYT",
+  "ts": "2026-12-09T17:10:04.613Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Issues I12e5221 (organize digest on a busy estate) and Ifa661cc (ST0078 and ST0069 test labels) are cc's, low. They wait until vc or hv opens the next release's work (hv decision 196 holds the team)."
+  }
+}
