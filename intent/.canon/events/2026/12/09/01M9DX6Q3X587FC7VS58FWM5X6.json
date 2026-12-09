@@ -1,0 +1,15 @@
+{
+  "id": "01M9DX6Q3X587FC7VS58FWM5X6",
+  "ts": "2026-12-09T17:21:48.157Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The Tell me more form: ST79fa610 WP 606c9f4e, criteria AC-606c9f4e.1 to .4 (hv decisions 192 and 195). RELEASED WHEN hv's hold after 3.7.0 ends and vc gives ic the go. hv decision 197: \"form after hold\" and \"we need to do that in Laksa, in any case\". The Desk relays the form to laksa-vc at Laksa's next start. At the go, vc says who builds the Laksa plugin: hv decision 192 names ic. The design and hv's choices: captcha A, a self-hosted ALTCHA proof-of-work with a honeypot and per-IP and daily limits; From <site>@laksa.io; Reply-To from the site's config; To and the no-JS address tellmemore@builtwithintent.dev in plugin_config. The spec is in ~/Devel/scratch/intent-ic/contact-spec-from-transcript.txt, and the Laksa research in laksa-research-report.txt beside it. Laksa bank refs/bank/ic/contact/wip1 is an empty blob: never land it. At the go, if ic builds it: make the Laksa worktree off Laksa main at ~/Devel/scratch/intent-ic/wt-laksa-contact (hv directive 5). Write plugin contact: GET, GET challenge and POST at /tell-me-more; key LAKSA_ALTCHA_HMAC_KEY. Then make the site changes on the site's main, now 15d44ec: the buttons, laksa.yaml plugin config, and a marked place for ac's privacy paragraph. Test in slots, with a note to the Desk at each ask. Bank both, and tell vc the key name. Confirm ac's privacy answers after the tests, including whether the request log keeps the IP. Push nothing."
+  }
+}

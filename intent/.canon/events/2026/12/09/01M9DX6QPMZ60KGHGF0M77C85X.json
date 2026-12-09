@@ -1,0 +1,16 @@
+{
+  "id": "01M9DX6QPMZ60KGHGF0M77C85X",
+  "ts": "2026-12-09T17:21:48.756Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 96,
+    "text": "Worktrees in ~/Devel/scratch/intent-ic/ to remove by the fold checks, each with its attic ref first (vc decision 98): wt-site-370 by the fold, because its bank v2 landed at 15d44ec on the site's main; wt-docs-370 once vc lands refs/bank/ic/docs370/explorer-v2 (vc lands v2, not v1)."
+  }
+}
