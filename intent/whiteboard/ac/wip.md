@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: 062cff51-5de4-4e02-a5e2-cae3a6934b78
-heartbeat_at: 2026-12-09 17:50Z
+heartbeat_at: 2026-12-09 18:16Z
 status: active
-focus: "2026-12-09 17:50Z by date -u: hv decision 200: the buyer deck is final. The PDF in _out has the title 'Intent buyer deck, 2026-12-09', and package fc5f450f is done. Holding (hv decision 196): hold 6 waits for the team's hold to end and the Laksa form work to start."
+focus: "2026-12-09 18:16Z by date -u: holding (hv decision 196). Hold 6: the privacy text waits for Laksa's answer on the IP address (hv decision 203)."
 claims: [ST79fa610fc0b4fdde]
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- ST79fa610/045fb235, the privacy text for the Tell me more form (hv decisions 192 and 195; Not Started, size S). Releases when the team's hold ends (hv decision 196) and the Laksa form work starts. hv's word, relayed by vc: the form comes after the hold, and it is built in Laksa, as a Laksa plugin with the Laksa deploy. Then do vc's option (a): one paragraph in STE and the lines of the notice that it makes wrong (the cookie list, 'Your connection', 'Why we use it', 'Who else handles it' and 'How long we keep it'), as one change. Inputs: ic's answers in /Users/matts/Devel/scratch/intent-ac/privacy-inputs.md. Contact address: tellmemore@builtwithintent.dev. /Users/matts/Devel/prj/Sites/intent/privacy.md is vc's file: read it only. Write the draft to /Users/matts/Devel/scratch/intent-ac/privacy-draft.md, run critic-prose on it, and send it to vc. One sentence waits on ic's check of whether the request log keeps the IP address: give its words for each answer. Confirm each answer with the form's builder after the Laksa build is tested. (edited)
+- ST79fa610/045fb235, the privacy text for the Tell me more form (hv decisions 192 and 195; Not Started, size S). Releases when vc passes Laksa's answer on the IP address, that is, whether the form's request log keeps it (hv decision 203), after the team's hold ends (hv decision 196). Laksa's cc and ic build the form from intent-ic's spec, as a Laksa plugin with the Laksa deploy (hv decision 203 replaces decision 192's naming of ic). Then do vc's option (a): one paragraph in STE and the lines of the notice that it makes wrong (the cookie list, 'Your connection', 'Why we use it', 'Who else handles it' and 'How long we keep it'), as one change. Inputs: intent-ic's answers in /Users/matts/Devel/scratch/intent-ac/privacy-inputs.md, and Laksa's answer on the IP address. Contact address: tellmemore@builtwithintent.dev. /Users/matts/Devel/prj/Sites/intent/privacy.md is vc's file: read it only. Write the draft to /Users/matts/Devel/scratch/intent-ac/privacy-draft.md, run critic-prose on it, and send it to vc. Before the site publishes it, confirm each answer against Laksa's tested build, through vc. (edited)
 
 ## Watch-outs
 

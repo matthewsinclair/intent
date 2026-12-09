@@ -1,0 +1,16 @@
+{
+  "id": "01M9E0BE70ZRAS0YSJQVFSKX1J",
+  "ts": "2026-12-09T18:16:48.608Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 6,
+    "text": "ST79fa610/045fb235, the privacy text for the Tell me more form (hv decisions 192 and 195; Not Started, size S). Releases when vc passes Laksa's answer on the IP address, that is, whether the form's request log keeps it (hv decision 203), after the team's hold ends (hv decision 196). Laksa's cc and ic build the form from intent-ic's spec, as a Laksa plugin with the Laksa deploy (hv decision 203 replaces decision 192's naming of ic). Then do vc's option (a): one paragraph in STE and the lines of the notice that it makes wrong (the cookie list, 'Your connection', 'Why we use it', 'Who else handles it' and 'How long we keep it'), as one change. Inputs: intent-ic's answers in /Users/matts/Devel/scratch/intent-ac/privacy-inputs.md, and Laksa's answer on the IP address. Contact address: tellmemore@builtwithintent.dev. /Users/matts/Devel/prj/Sites/intent/privacy.md is vc's file: read it only. Write the draft to /Users/matts/Devel/scratch/intent-ac/privacy-draft.md, run critic-prose on it, and send it to vc. Before the site publishes it, confirm each answer against Laksa's tested build, through vc."
+  }
+}
