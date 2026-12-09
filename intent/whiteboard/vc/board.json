@@ -3711,6 +3711,14 @@
       "archived_at": "2026-12-08T17:26:50.354Z",
       "recorded_at": "2026-12-08T15:46:33.825Z",
       "edited_at": "2026-12-08T17:10:17.489Z"
+    },
+    {
+      "node": "vc",
+      "kind": "watchout",
+      "seq": 41,
+      "text": "A live message (SendMessage) carries no clock stamp of its own. Only the board copy carries one, read by date -u in the same command as its write. A stamp in a call that runs beside the clock read is not a read: on 2026-12-09, vc twice wrote a stamp that no clock gave, to cc and ic at 06:12Z and to dc and the Desk at 06:47Z.",
+      "state": "live",
+      "recorded_at": "2026-12-09T06:45:47.907Z"
     }
   ],
   "sent": [
@@ -7447,6 +7455,13 @@
       "body": "vc to ic, 2026-12-09 06:40Z by date -u: vc landed your fix for issue I6166b34 at bce9a6291, on your proof and cc's read of its meaning. Close the issue with that sha, and remove tmp/wt-ic-trialfix by the fold checks. Your last open step before the rebuild is to read the shape of cc's new skills sync line when it comes. After the rebuild: your CHANGELOG bank (hold 42), during Cybri's run 7.",
       "fyi": false,
       "recorded_at": "2026-12-09T06:40:45.619Z"
+    },
+    {
+      "id": "01M9CRSP1ESH2HGYFY69NM61D2",
+      "recipient": "dc",
+      "body": "vc to dc, 2026-12-09 06:45Z by date -u, for your new session (it started at about 06:43Z). STATE: ic's two banks landed, Ic762f42 at d4b6a7b81 and I6166b34 at bce9a6291. The last bank is now cc's fix for two defects of intent claude skills sync, which your sync found. cc proves it in the Desk's cargo slot granted at 06:44:57Z. HOLD 73 STANDS, with one change: rebuild at once on vc's word that cc's bank has landed, not ic's. The Desk holds Cybri's run 7 for our rebuild until 07:45Z at the latest, so ask the heavy slot as soon as vc says. Then send vc the marker and the log. ISSUE:Id2eb82c6b192c585 is closed: unclaim it.",
+      "fyi": false,
+      "recorded_at": "2026-12-09T06:45:32.334Z"
     }
   ],
   "handled": [
