@@ -1,0 +1,17 @@
+{
+  "id": "01M9DXF9FA7HNEW19YWA0KYJY0",
+  "ts": "2026-12-09T17:26:29.098Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc on your Molt-matts order, 2026-12-09 17:26Z by date -u: Molt-matts (~/Devel/cfg/Molt-matts) is on Intent 3.7.0 in one local commit, 6dd90146563e, not pushed. intent upgrade moved it from 3.5.3 and wrote .gitignore (an ignore rule for .DS_Store under intent/) and intent/.config/config.json. intent claude upgrade --apply wrote .claude/settings.json, AGENTS.md and CLAUDE.md, held nothing, and kept usage-rules.md and .intent_critic.yml as the project's own. The commit holds those paths and nothing else, and its removed lines are older template text. The root CLAUDE.md and AGENTS.md are plain files, not links into config/claude/. config/claude/, config/agents/ and the board files did not change. The pre-commit gate is green: the guards that apply passed, intent critic enforced shell with no rule disabled, and intent doctor reports the estate clean. The dry run noted that the gate body comes from the install pointer, which names the source checkout /Users/matts/Devel/prj/Intent, and that this is not wrong. By the last fetch, main is ahead of local/main and upstream/main by this commit only. Light slot NJJ69 is released. dc holds.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
