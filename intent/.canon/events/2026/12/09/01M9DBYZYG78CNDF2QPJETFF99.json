@@ -1,0 +1,15 @@
+{
+  "id": "01M9DBYZYG78CNDF2QPJETFF99",
+  "ts": "2026-12-09T12:20:29.264Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST79fa610 buyer deck on ic's canvas: put dc's demo-estate shots in slides 12, 15 and 16, then print the PDF."
+  }
+}

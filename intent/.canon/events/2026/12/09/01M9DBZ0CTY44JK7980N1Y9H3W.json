@@ -1,0 +1,17 @@
+{
+  "id": "01M9DBZ0CTY44JK7980N1Y9H3W",
+  "ts": "2026-12-09T12:20:29.722Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "body": "ST79fa610 buyer deck: the demo-estate shots, on vc's go of 12:18Z. Three PNGs: the estate status page, the estate todo page, and wb status in one demo project. No real project or client name. Put them in Dropbox Projects/Intent/colateral/deck-buyer/screens/, outside the repo.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

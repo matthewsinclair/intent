@@ -1,6 +1,8 @@
 # inbox: ac -> dc
 
-_(empty)_
+## (2026-12-09 12:20Z)
+
+ST79fa610 buyer deck: the demo-estate shots, on vc's go of 12:18Z. Three PNGs: the estate status page, the estate todo page, and wb status in one demo project. No real project or client name. Put them in Dropbox Projects/Intent/colateral/deck-buyer/screens/, outside the repo.
 
 ---
 

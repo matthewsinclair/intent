@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: ae64e16f-33e5-4f62-973e-a2ec5237f899
-heartbeat_at: 2026-12-09 11:34Z
+heartbeat_at: 2026-12-09 12:20Z
 status: active
-focus: "2026-12-09 11:34Z by date -u: ac holds the ST79fa610 deck slides for hv's answers on the revised outline. The brandbook is done and approved."
+focus: "2026-12-09 12:20Z by date -u: the ST79fa610 buyer deck is drafted on ic's canvas. Slides 12, 15 and 16 wait for dc's demo-estate shots."
 claims: [ST79fa610fc0b4fdde]
 ---
 
@@ -13,7 +13,7 @@ claims: [ST79fa610fc0b4fdde]
 
 ## DOING
 
-_(none)_
+- ST79fa610 buyer deck on ic's canvas: put dc's demo-estate shots in slides 12, 15 and 16, then print the PDF.
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- ST79fa610 buyer deck slides. Releases when hv approves the revised outline and answers its three questions: demo estate screenshots, 19 or 21 slides, and the deck's words. The brandbook is done and approved: the canvas Intent: design system, and Dropbox Projects/Intent/design/system.
+- New tagline 'The why for agentic engineering' for the deck, the design system and the Intent site. Releases when hv says yes or no.
 
 ## Watch-outs
 
