@@ -1,0 +1,16 @@
+{
+  "id": "01M9CY2R0C7HM6CDSGYS16PGAZ",
+  "ts": "2026-12-09T08:17:52.140Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 180,
+    "text": "Issue I0ffa754 (hv decision 174): /note is landed at b8a15691e with CHANGELOG v7. It gets no AT rows (vc, 08:14Z). The docs/explorer.md sentence is banked at refs/bank/ic/i0ffa754/docs/v1 (patch-id db3f2b00c19bbedd), and vc lands it after dc's rebuild END. Open until hv or the Desk tries /note on the rebuilt pair (hv directive 3) and cc closes the issue. Then ic unclaims it."
+  }
+}
