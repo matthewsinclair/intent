@@ -23,7 +23,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Build ST4ef9a52 WP 9f8c7406 by refs/bank/dc/st4ef9a52/9f8c7406/plan.md, on a GO (vc's message after the rebuild; recorded at 2026-12-09 07:02Z by date -u). vc's D1 count found a second one-name grep before the index (ic's session 0a3b71a6, line 5207), so by hv decision 160 vc put hv decision 170 back to hv and recommends the build. dc read the plan again at HEAD 557002d54ccd: none of its inputs changed since 0bbc0a27a. On a GO, the WP and AC-9f8c7406.1 and .2 must be reinstated first (cc's cancel). The checks wait for the end of Cybri's run 7. The landing changes install.rs, so the pair is rebuilt after it. Step 2's B1 and B3 wait for this answer and the second look. CONDITION: hv's answer, through vc.
 
 ## Watch-outs
 
