@@ -935,8 +935,13 @@ defmodule Autopsy.Events do
   defp text(value) when is_binary(value), do: value
   defp text(_value), do: ""
 
-  # A path is resolved from the transcript's own text. `~` is left as it is,
-  # because the home directory of the reader is not the seat's.
+  # A path is resolved from the transcript's own text. A leading `~` or `~/` is
+  # the home directory of the reader, which is the seat's: autopsy reads the
+  # transcripts from the reader's own Claude config directory, so the seat ran on
+  # this machine as this user. So `cd ~/Devel/prj/Intent` matches `--checkout`
+  # (issue I1be1212). A `~user` form is left as it is.
+  defp join(_cwd, "~"), do: System.user_home!()
+  defp join(_cwd, "~/" <> rest), do: Path.join(System.user_home!(), rest)
   defp join(nil, dir), do: dir
   defp join(_cwd, "~" <> _ = dir), do: dir
   defp join(cwd, dir), do: Path.expand(dir, cwd)
@@ -1550,21 +1555,24 @@ defmodule Autopsy.Checks do
   # --- the index ------------------------------------------------------------
 
   # A compact starts a new part of a session, because it unloads the index
-  # tool. In each part, the first grep of files is a finding when no index
-  # search came before it in that part. A grep that a pipe feeds reads the
-  # output of a command, not files.
+  # tool. In each part, each grep of files is a finding when no index search
+  # came before it in that part. A grep that a pipe feeds reads the output of a
+  # command, not files.
+  #
+  # EVERY SUCH GREP, NOT THE PART'S FIRST (issue I1be1212). The check once gave
+  # only the first, and when the rules allowed that one, eg it read a board, a
+  # count that did not read on missed a grep after it that broke hv directive 4.
+  # hv decision 170 cancelled a package on such a count, and hv decision 173
+  # reversed it. The judge decides which greps the rules allow.
   defp grep_before_index(session) do
     searches =
       for %{noun: noun} = search <- kind(session, "intent"), noun in ~w(search index), do: search
 
-    detail =
-      "no index search came before this grep in its part of the session. " <>
-        "It is the part's first grep of files: if the rule allows it, read on in the part"
+    detail = "no index search came before this grep of files in its part of the session"
 
     session
     |> kind("grep")
     |> Enum.reject(& &1.piped)
-    |> Enum.uniq_by(& &1.ci)
     |> Enum.reject(fn grep -> Enum.any?(searches, &(&1.ci == grep.ci and &1.seq < grep.seq)) end)
     |> Enum.map(&finding(&1, &1.command, detail))
   end

@@ -266,6 +266,8 @@ _fixture() {
   _bash commit_rerendered 10:31:00 'git commit --only intent/todo.md -m "todo"'
   _bash commit_wt 10:31:10 'git commit -m "in a worktree"' "$FX_CHECKOUT/tmp/wt"
   _bash commit_no_only 10:31:20 'git commit -m "all of it"'
+  # A `cd ~/main` reaches the checkout, because the run sets HOME to /fx (issue I1be1212).
+  _bash commit_home 10:31:25 'cd ~/main && git commit -m "from home"' /fx/elsewhere
   _bash verb_uncommitted 10:31:30 'intent wb add todo "y" --node dc'
   _result verb_uncommitted $'ok: dc todo 2\nwrote: intent/whiteboard/dc/wip.md'
 
@@ -332,7 +334,7 @@ _fixture() {
 }
 
 _autopsy() {
-  CLAUDE_CONFIG_DIR="$FX_CONFIG" elixir "$AUTOPSY" "$@"
+  HOME=/fx CLAUDE_CONFIG_DIR="$FX_CONFIG" elixir "$AUTOPSY" "$@"
 }
 
 setup_file() {
@@ -369,6 +371,8 @@ _arm() {
 @test "autopsy check stamp_without_z" { _arm stamp_without_z stamp_noz stamp_good; }
 @test "autopsy check commit_without_only" { _arm commit_without_only commit_no_only commit_good; }
 @test "autopsy check commit_without_only leaves a worktree's commit" { _arm commit_without_only commit_no_only commit_wt; }
+# Issue I1be1212: a leading ~ in a cd is the seat's home, so the commit's directory is the checkout.
+@test "autopsy check commit_without_only reads ~ in a cd as the home directory" { _arm commit_without_only commit_home commit_good; }
 @test "autopsy check add_all" { _arm add_all add_all add_good; }
 @test "autopsy check commit_path_not_printed" { _arm commit_path_not_printed commit_stray commit_good; }
 @test "autopsy check printed_path_not_committed" { _arm printed_path_not_committed verb_uncommitted_r verb_out_r; }
@@ -390,17 +394,19 @@ _arm() {
 # ST4ef9a52 AT-0d379129.1: grep_before_index finds a grep before the first index search, and not one after it.
 @test "autopsy check grep_before_index" { _arm grep_before_index grep_first grep_after; }
 
-# In each part of a session the check gives at most the part's first grep of files. So a second grep
-# and a grep that a pipe feeds give none, and the part that a compact starts after an index search
-# gives one of its own.
-# ST4ef9a52 AT-0d379129.2: grep_before_index gives one finding in each part of a session, and none
-# for a second grep or a piped grep.
-@test "autopsy check grep_before_index gives one finding in each part of a session" {
+# In each part of a session the check gives each grep of files that comes before the part's first
+# index search. So the second grep before the search gives a finding too (issue I1be1212), a grep
+# that a pipe feeds gives none, and the part that a compact starts after an index search gives its own.
+# ST4ef9a52 AT-0d379129.2: grep_before_index gives a finding for each grep of files before the first
+# index search in each part of a session, and none for a piped grep.
+@test "autopsy check grep_before_index gives a finding for each grep before the index in each part" {
   require_elixir "what the grep_before_index check finds in each part"
   [ -s "$OUT" ] || fail "autopsy.exs wrote no output: $(cat "$RUN_LOG")"
-  _found grep_before_index grep_tool || fail "no finding in the part that the second compact starts"
   local name
-  for name in grep_second grep_piped; do
+  for name in grep_first grep_second grep_tool; do
+    _found grep_before_index "$name" || fail "no finding for $name"
+  done
+  for name in grep_piped grep_after; do
     ! _found grep_before_index "$name" || fail "grep_before_index fired on $name"
   done
 }
