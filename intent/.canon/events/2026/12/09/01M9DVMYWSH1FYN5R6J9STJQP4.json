@@ -1,0 +1,16 @@
+{
+  "id": "01M9DVMYWSH1FYN5R6J9STJQP4",
+  "ts": "2026-12-09T16:54:37.721Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 180,
+    "text": "Issue I0ffa754 (hv decision 174): /note is landed at b8a15691e with CHANGELOG v7, and its docs/explorer.md sentence at 0f7c93770. cc closed the issue at 1becfabcb. CLOSED at 2026-12-09 16:54Z by date -u: /note passed the Desk's tries on the rebuilt pair, the evidence of AC-00.4 (vc)."
+  }
+}

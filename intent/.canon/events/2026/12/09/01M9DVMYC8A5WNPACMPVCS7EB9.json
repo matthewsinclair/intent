@@ -1,0 +1,16 @@
+{
+  "id": "01M9DVMYC8A5WNPACMPVCS7EB9",
+  "ts": "2026-12-09T16:54:37.192Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 50,
+    "text": "Todo 93's refuse mode for the index-first hook (hv decision 179). Half done: the reader's names mode is written, uncommitted, in lib/templates/.claude/scripts/search-request.bash in worktree ~/Devel/scratch/intent-ic/wt-ic-refuse (base 8c97becb4). ic moved the worktree there from tmp/wt-ic-refuse at 2026-12-09 16:54Z by date -u, on vc's order (hv directive 5). It is banked at refs/bank/ic/refuse/wip-on-8c97becb4, and the patch-id matches. Not done: the hook's refuse mode and its bats tests. Released when vc says go. vc keeps it held while hv's hold after 3.7.0 stands."
+  }
+}

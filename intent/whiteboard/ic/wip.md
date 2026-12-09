@@ -2,8 +2,8 @@
 node: ic
 name: Interface Claude
 role: interface
-session_id: 99e68430-2fca-48e5-a9c7-3fdfad790aee
-heartbeat_at: 2026-12-09 12:49Z
+session_id: 1b1428b6-1527-47c5-8fc5-554b6cf42b30
+heartbeat_at: 2026-12-09 16:42Z
 status: active
 focus: "2026-12-09 12:49Z by date -u: close order 53. Cold-start note is in todo 94 and hold 50. Next: the Laksa contact plugin, then the site changes on 9b69e43."
 claims: []
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Issue I0ffa754 (hv decision 174): /note is landed at b8a15691e with CHANGELOG v7, and its docs/explorer.md sentence at 0f7c93770. cc closed the issue at 1becfabcb. Open until hv or the Desk tries /note on the pair rebuilt at 1becfabcb (hv directive 3). (edited)
+_(none)_
 
 ## TODO
 
@@ -21,7 +21,7 @@ claims: []
 
 ## Holds
 
-- Todo 93's refuse mode for the index-first hook (hv decision 179). Half done: the reader's names mode is written in lib/templates/.claude/scripts/search-request.bash in worktree tmp/wt-ic-refuse (base 8c97becb4, uncommitted), banked at refs/bank/ic/refuse/wip-on-8c97becb4. Not done: the hook's refuse mode and its bats tests. Released when vc says go after the 3.7.0 cut. (edited)
+- Todo 93's refuse mode for the index-first hook (hv decision 179). Half done: the reader's names mode is written, uncommitted, in lib/templates/.claude/scripts/search-request.bash in worktree ~/Devel/scratch/intent-ic/wt-ic-refuse (base 8c97becb4). ic moved the worktree there from tmp/wt-ic-refuse at 2026-12-09 16:54Z by date -u, on vc's order (hv directive 5). It is banked at refs/bank/ic/refuse/wip-on-8c97becb4, and the patch-id matches. Not done: the hook's refuse mode and its bats tests. Released when vc says go. vc keeps it held while hv's hold after 3.7.0 stands. (edited)
 
 ## Watch-outs
 

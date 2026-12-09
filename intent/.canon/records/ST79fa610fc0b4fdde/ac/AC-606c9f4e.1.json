@@ -1,0 +1,8 @@
+{
+  "id": "AC-606c9f4e.1",
+  "text": "A valid post of the Tell me more form sends exactly one email. Its To is the address fixed in plugin_config.contact (tellmemore@builtwithintent.dev), its From is the site's <subdomain>@laksa.io address, and its Reply-To comes from the site's config. No form field can change the recipient. Evidence: the Laksa test names and their run in a slot.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M9DVNNC21695DVX9E1BP2KVT",
+  "ts": "2026-12-09T16:55:00.840Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST79fa610fc0b4fdde/606c9f4e"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "Tell me more form: Laksa plugin contact and the site's button"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-606c9f4e.4",
+  "text": "hv tries the form on a local Laksa server with the Intent site before the site's push and the Fly deploy, and gives the word (hv directive 3). Evidence: hv's word, relayed by vc.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

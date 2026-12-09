@@ -1,0 +1,8 @@
+{
+  "id": "AC-606c9f4e.3",
+  "text": "With JavaScript off, the Tell me more page shows tellmemore@builtwithintent.dev as a mailto link in place of the form. With JavaScript on or off, the page makes no request to another origin (design-system.md section 9). Evidence: the Laksa test of the page, and hv's try.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

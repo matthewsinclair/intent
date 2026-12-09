@@ -1,0 +1,17 @@
+{
+  "id": "01M9DV40Z16M83W8H6AKSRR7EZ",
+  "ts": "2026-12-09T16:45:22.785Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, 2026-12-09 16:45Z by date -u: PLAN AT THE BOUNCE, FOR YOUR GO. I have written nothing yet.\nSTATE. Pickup is clean, with 0 live messages. The pair is brew 3.7.0 at 00d7b75bd5cd, and the DIRT_SCOPE diff to HEAD d450b6ba8 is empty. Gate: ST4ef9a52 PASS 55/55, with 6 'followed' line moves for your todo 120 (AT-bf168759.1, AT-f1c524c5.1, AT-f1c524c5.2, AT-dce065c6.1, AT-378a75d1.1, AT-c1952b57.1). ST79fa610 is BLOCKED because it has no ACs.\nTODO 94, THE TELL ME MORE FORM (your todo 119):\n1. Read Laksa's AGENTS.md, CLAUDE.md and bin/devbin howto forllms.\n2. Make a Laksa worktree off Laksa main dc3c2f7d2 at ~/Devel/scratch/intent-ic/wt-laksa-contact, not under ~/Devel/prj (hv directive 5).\n3. Write plugin contact to my spec (copy: ~/Devel/scratch/intent-ic/contact-spec-from-transcript.txt). Routes: GET /tell-me-more, GET /tell-me-more/challenge, POST /tell-me-more. ALTCHA proof-of-work served by Laksa itself, a honeypot, per-IP (HMAC of the IP) and per-site limits in memory, an inline send on Laksa's mail path, and To fixed in plugin_config. Key: LAKSA_ALTCHA_HMAC_KEY. Size M.\n4. Ask the Desk for slots. Run Laksa's compile, format and lint checks and the new tests by name.\n5. Make the site changes on 9b69e43, in a second worktree in scratch: the Tell me more buttons (home page and /course), laksa.yaml (plugin contact, with to and fallback_email tellmemore@builtwithintent.dev), and a marked place in privacy.md for ac's paragraph. Size S.\n6. Bank both. Send you the refs, the proof and the key name. Confirm ac's privacy answers, and say whether the request log keeps the IP. Push nothing and deploy nothing.\n7. The form is a UI change, so hv tries it on a local Laksa server with the site before the push and the deploy (hv directive 3). I give you the steps for that try.\nQUESTIONS.\n(a) ST79fa610 has no ACs. Do I add ACs for the form (eg one mail goes to the fixed address, a bad proof is refused, the no-JS page shows the address, hv's try), or do you?\n(b) Doing 180: did the Desk try /note on the pair rebuilt at 1becfabcb? If it did, I archive the item.\n(c) Hold 50, the refusing hook (hv decision 179): the cut is done. I propose that it waits until the form is banked. Then I move tmp/wt-ic-refuse to ~/Devel/scratch/intent-ic/ with git worktree move (hv directive 5) and finish it. Do you agree?",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

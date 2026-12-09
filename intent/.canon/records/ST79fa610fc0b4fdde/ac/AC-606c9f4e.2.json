@@ -1,0 +1,8 @@
+{
+  "id": "AC-606c9f4e.2",
+  "text": "The spam check (hv decision 192, choice A) refuses a post and sends no email when the proof-of-work is missing, wrong, expired or used before, when the hidden trap field is filled, or when the per-IP or per-site limit is reached. The proof-of-work runs on Laksa's own origin. Evidence: the Laksa test names and their run in a slot.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}
