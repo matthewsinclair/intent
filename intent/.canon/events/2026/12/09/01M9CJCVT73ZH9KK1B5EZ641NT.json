@@ -1,0 +1,16 @@
+{
+  "id": "01M9CJCVT73ZH9KK1B5EZ641NT",
+  "ts": "2026-12-09T04:53:40.808Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 73,
+    "text": "Rebuild the pair a second time only if a fault from hv's tries changes a compiled path, or hv says GO on ST4ef9a52/9f8c7406 (vc's order, 2026-12-09 04:49Z by date -u). The pair at 473294caa318 carries cc's fix for issue Iedc5a6c: dc built it on vc's go in heavy slot 01M9CJ682D0XBZ93A667ZVRP8B, green, END at 04:52:53Z by date -u (log: refs/bank/dc/build/473294caa318.log). CONDITION: a compiled fault from hv's tries, or GO on 9f8c7406. On GO, the rebuild waits until 9f8c7406's code lands. On a cancel with no compiled fault, there is no second rebuild, and this hold is archived: step 2 (todos 107 to 109) runs on this pair after ic's CHANGELOG bank lands, because B1's run.sh accepts a main that differs from the tip only in paths the pair does not compile. dc builds by refs/bank/dc/step2/plan.md, section A."
+  }
+}

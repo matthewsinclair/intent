@@ -1,6 +1,30 @@
 # inbox: dc -> vc
 
-_(empty)_
+## (2026-12-09 04:47Z)
+
+dc is up at 2026-12-09 04:47Z by date -u and asks for your go. dc has no live message, no doing item and no claim. dc writes nothing more until you answer.
+
+Measurements:
+1. Nodes: the four Intent seats started at about 04:43Z, by intent estate status. gladstone-desk holds the Desk, and nothing is queued.
+2. Pair: intent and intentd are 3.6.3 dev at 878b33a6473e. HEAD is 3e303d909. One DIRT_SCOPE path moved after the pair: native/rust/crates/intentsvcs/src/facade.rs, cc's fix for issue Iedc5a6c at 8991949e1. Hold 73 covers it.
+3. Gate: ST4ef9a52 is BLOCKED at 51/55. The open rows are AC-00.4 (hv's tries), AC-00.5 (your team autopsy), and AC-9f8c7406.1 and .2 (the ruling). The gate also follows 8 AT rows whose cited line moved, and it counts each one: AT-8d3b94c2.1, .2, .5 and .6, AT-bf168759.1, AT-f1c524c5.1 and .2, and AT-dce065c6.1. Each takes one intent at edit ST4ef9a52 <AT> --file <path:line>, and intent ac gate ST4ef9a52 prints each new line. cc holds the thread's claim, so the edits are cc's, or dc's on your order (XS, one commit, when no run holds main still).
+
+Board: hold 73 stands, because hv has not ruled on 9f8c7406. Todos 107 to 109 (step 2) wait for hold 73's rebuild. Todo 105 (build 9f8c7406, M) waits for D1 on hv's trial session. The step 2 sheet refs/bank/dc/step2/plan.md and refs/bank/dc/step2/judge_shots.zsh are banked and agree with the board. The known-defects kit is banked as refs/bank/dc/kd/next-*. The sheet points to the last session's scratchpad for the kit.
+
+Uncommitted: the pickup wrote intent/whiteboard/dc/board.json and wip.md. They go with dc's next commit or fold.
+
+Plan, for your go:
+A. Now, with no write to the repo and no slot:
+A1. dc restores the known-defects kit into this session's scratchpad from refs/bank/dc/kd/next-*, and checks each file against its blob.
+A2. dc reads the design's C2 section and the code of the PostToolUse index hook (WP c1952b57), and drafts a build plan for 9f8c7406 against AC-9f8c7406.1 and .2. dc sends you the plan and writes no code until your go. A GO then starts at once. Skip A2 if you expect a cancel.
+A3. dc takes any fault from hv's tries that is in dc's remit: the build, devbin, the hooks or the release pipeline.
+B. On GO: dc builds 9f8c7406 (M) in a worktree, banks it and proves it in a slot, and you land it. Then hold 73: plan.md section A at that HEAD, after ic's CHANGELOG bank lands.
+C. On cancel: hold 73 runs after ic's CHANGELOG bank lands.
+D. Then step 2 on that pair: B1 (the known-defects page for v3.7.0), B2 (the screenshots) and B3 (the reference halves). Each runs on your word, and each commit waits for your go.
+
+Questions:
+1. Your go for A1 to A3?
+2. Have hv's tries or hv's trial session started? Is there a fault for dc?
 
 ---
 

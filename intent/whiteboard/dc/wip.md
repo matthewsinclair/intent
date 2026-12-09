@@ -2,10 +2,10 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: a5c2edc1-c731-4085-973a-9933b1c6908a
-heartbeat_at: 2026-12-08 17:57Z
+session_id: d7f51e67-d289-464f-ab99-cccb301ae9d3
+heartbeat_at: 2026-12-09 04:53Z
 status: active
-focus: "2026-12-08 17:57Z by date -u: dc is folded for the night on hv decision 168, and holds. The pair on PATH and intentd run 878b33a6473e, for hv's tries (build log: refs/bank/dc/build/878b33a6473e.log). Open for dc: hold 73, the pair rebuild on either ruling on 9f8c7406, because Iedc5a6c lands after 878b33a64; then releasing.md step 2 for 3.7.0 (todos 107 to 109) on that pair, on vc's word; todo 105 on D1."
+focus: "2026-12-09 04:53Z by date -u: dc built the pair at 473294caa318 on vc's go, green, for hv's tries (log: refs/bank/dc/build/473294caa318.log). Hold 73: a second rebuild only on a compiled fault from the tries, or on GO for 9f8c7406. Now: A2, the read-only build plan for 9f8c7406, to vc. Then step 2 (todos 107 to 109) on vc's word."
 claims: []
 ---
 
@@ -18,13 +18,13 @@ _(none)_
 ## TODO
 
 - ST4ef9a52/9f8c7406 (C2, M) last, and only if 0d379129's findings show that Claudes still grep first after the other parts land. If they do not show it before the cut, cc proposes its cancel to vc.
-- Pre-cut, releasing.md step 2, once at the final HEAD, after hv's trial and the ruling on 9f8c7406 (vc's order): re-drive docs/known-defects.md whole against the pair built at that HEAD, in a fresh scratch project under an isolated HOME. Retitle it for the release and bank the page. The release is 3.7.0 (hv, through vc at 17:09Z): page.sh takes v3.7.0, and the check is DEVBIN_RELEASE_VERSION=3.7.0 bin/devbin preflight defects. Bank with it the fix to step 2's pointer to earlier kits: git for-each-ref 'refs/bank/*/kd*/**' lists the nested ones (vc's yes). The kit is ready and self-tested: refs/bank/dc/kd/next-notes.md. Until then: no drive. (edited)
+- Pre-cut, releasing.md step 2, once at the final HEAD, after hv's trial and the ruling on 9f8c7406 (vc's order): re-drive docs/known-defects.md whole against the pair that hold 73 leaves (473294caa318 unless hold 73 rebuilds it), in a fresh scratch project under an isolated HOME. Retitle it for the release and bank the page. The release is 3.7.0 (hv, through vc at 17:09Z): page.sh takes v3.7.0, and the check is DEVBIN_RELEASE_VERSION=3.7.0 bin/devbin preflight defects. Bank with it the fix to step 2's pointer to earlier kits: git for-each-ref 'refs/bank/*/kd*/**' lists the nested ones (vc's yes). The kit is ready and self-tested: refs/bank/dc/kd/next-notes.md. Until then: no drive. (edited)
 - Pre-cut, releasing.md step 2, from ic's todo 91 on vc's word: the explorer's screenshots (gen_explorer_shots.sh) once at the final HEAD, after hv's trial and the ruling on 9f8c7406, because WP dce065c6 changed the TUI's info row and the trial may change it again. Judge each changed PNG with magick compare and commit only one that differs. In the slot it needs, with main still. The judge is refs/bank/dc/step2/judge_shots.zsh, self-tested in a scratch repository, and the commands are in refs/bank/dc/step2/plan.md, section B2. (edited)
 - Pre-cut, releasing.md step 2, on vc's word: regenerate both reference halves at the final HEAD, after the page commit, against --baseline of the last tag. Read the diff and commit both halves together, as at 3.6.3 (d92b1f76d). With main still. The commands are in refs/bank/dc/step2/plan.md, section B3. The baseline is v3.6.3 and reads, and each committed page reports against v3.6.2, so each page's baseline row moves. (edited)
 
 ## Holds
 
-- Rebuild the pair before step 2, on EITHER ruling on ST4ef9a52/9f8c7406, because cc's fix for issue Iedc5a6c landed at 8991949e1, after 878b33a64, and changes native/rust, so the pair at 878b33a6473e does not carry it (vc's correction, 2026-12-08). CONDITION: hv's ruling on 9f8c7406, after hv's tries and D1, then vc's word. On GO: the rebuild waits until 9f8c7406's code lands. On cancel: it runs after ic's one CHANGELOG bank lands. dc builds as todo 111 did at 878b33a6473e (refs/bank/dc/step2/plan.md, section A), and step 2 (todos 107 to 109) runs on that pair. (edited)
+- Rebuild the pair a second time only if a fault from hv's tries changes a compiled path, or hv says GO on ST4ef9a52/9f8c7406 (vc's order, 2026-12-09 04:49Z by date -u). The pair at 473294caa318 carries cc's fix for issue Iedc5a6c: dc built it on vc's go in heavy slot 01M9CJ682D0XBZ93A667ZVRP8B, green, END at 04:52:53Z by date -u (log: refs/bank/dc/build/473294caa318.log). CONDITION: a compiled fault from hv's tries, or GO on 9f8c7406. On GO, the rebuild waits until 9f8c7406's code lands. On a cancel with no compiled fault, there is no second rebuild, and this hold is archived: step 2 (todos 107 to 109) runs on this pair after ic's CHANGELOG bank lands, because B1's run.sh accepts a main that differs from the tip only in paths the pair does not compile. dc builds by refs/bank/dc/step2/plan.md, section A. (edited)
 
 ## Watch-outs
 
