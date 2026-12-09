@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "7827aec3-974d-4444-8af0-5764eecf3604",
-    "heartbeat_at": "2026-12-09T06:52:52.714Z",
+    "heartbeat_at": "2026-12-09T07:13:34.782Z",
     "status": "active",
-    "focus": "2026-12-09 06:52Z by date -u: issues I6582758 and I55a1c31 are closed with e34138d99, and their worktree is removed. Hold 62 waits for vc's word, after the Desk's second look, to re-cite the 8 ATs at the final code HEAD.",
+    "focus": "2026-12-09 07:13Z by date -u: WP 9f8c7406 and AC-9f8c7406.1 and .2 are reinstated on hv decision 173, for dc to build. Hold 62 waits for vc's word after dc's next rebuild and the second look.",
     "claims": [
       "ST4ef9a52eb2147594"
     ],
@@ -3234,9 +3234,10 @@
       "node": "cc",
       "kind": "hold",
       "seq": 62,
-      "text": "ST4ef9a52: re-cite the 8 AT rows whose cited line moved (AT-8d3b94c2.1, .2, .5 and .6, AT-bf168759.1, AT-f1c524c5.1 and .2, AT-dce065c6.1) with intent at edit, using the lines that intent ac gate prints. Do it once, in one commit of the printed paths, with no run. CONDITION: vc names the moment, after the last code landing and before the dry run.",
+      "text": "The 8 AT re-citations, once, at the final code HEAD, in one commit with no run. CONDITION: vc names the moment: after WP 9f8c7406 lands (hv decision 173), dc rebuilds the pair, and the Desk's second look passes.",
       "state": "live",
-      "recorded_at": "2026-12-09T04:50:02.224Z"
+      "recorded_at": "2026-12-09T04:50:02.224Z",
+      "edited_at": "2026-12-09T07:13:34.228Z"
     },
     {
       "node": "cc",
@@ -3273,6 +3274,15 @@
       "state": "archived",
       "archived_at": "2026-12-09T06:52:46.103Z",
       "recorded_at": "2026-12-09T06:47:23.276Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 66,
+      "text": "WP 9f8c7406 of ST4ef9a52 goes back to hv (vc, after 06:54Z): vc's D1 count missed a second finding (ic's session 0a3b71a6, line 5207), and by hv decision 160 two findings mean dc builds it before the cut. CONDITION: hv rules, relayed by vc. If build: cc runs intent wp reinstate ST4ef9a52/9f8c7406 and intent ac reinstate for AC-9f8c7406.1 and AC-9f8c7406.2, each with the reason and hv's new decision number (XS, no run). If cancel stands: cc archives this hold.",
+      "state": "archived",
+      "archived_at": "2026-12-09T07:13:33.567Z",
+      "recorded_at": "2026-12-09T07:02:07.485Z"
     }
   ],
   "sent": [

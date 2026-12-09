@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 7827aec3-974d-4444-8af0-5764eecf3604
-heartbeat_at: 2026-12-09 06:52Z
+heartbeat_at: 2026-12-09 07:13Z
 status: active
-focus: "2026-12-09 06:52Z by date -u: issues I6582758 and I55a1c31 are closed with e34138d99, and their worktree is removed. Hold 62 waits for vc's word, after the Desk's second look, to re-cite the 8 ATs at the final code HEAD."
+focus: "2026-12-09 07:13Z by date -u: WP 9f8c7406 and AC-9f8c7406.1 and .2 are reinstated on hv decision 173, for dc to build. Hold 62 waits for vc's word after dc's next rebuild and the second look."
 claims: [ST4ef9a52eb2147594]
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- ST4ef9a52: re-cite the 8 AT rows whose cited line moved (AT-8d3b94c2.1, .2, .5 and .6, AT-bf168759.1, AT-f1c524c5.1 and .2, AT-dce065c6.1) with intent at edit, using the lines that intent ac gate prints. Do it once, in one commit of the printed paths, with no run. CONDITION: vc names the moment, after the last code landing and before the dry run.
+- The 8 AT re-citations, once, at the final code HEAD, in one commit with no run. CONDITION: vc names the moment: after WP 9f8c7406 lands (hv decision 173), dc rebuilds the pair, and the Desk's second look passes. (edited)
 
 ## Watch-outs
 

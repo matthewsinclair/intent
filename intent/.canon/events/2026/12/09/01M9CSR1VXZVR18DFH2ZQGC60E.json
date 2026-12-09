@@ -1,0 +1,15 @@
+{
+  "id": "01M9CSR1VXZVR18DFH2ZQGC60E",
+  "ts": "2026-12-09T07:02:07.485Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "WP 9f8c7406 of ST4ef9a52 goes back to hv (vc, after 06:54Z): vc's D1 count missed a second finding (ic's session 0a3b71a6, line 5207), and by hv decision 160 two findings mean dc builds it before the cut. CONDITION: hv rules, relayed by vc. If build: cc runs intent wp reinstate ST4ef9a52/9f8c7406 and intent ac reinstate for AC-9f8c7406.1 and AC-9f8c7406.2, each with the reason and hv's new decision number (XS, no run). If cancel stands: cc archives this hold."
+  }
+}

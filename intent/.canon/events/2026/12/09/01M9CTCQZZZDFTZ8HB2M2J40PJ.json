@@ -1,0 +1,16 @@
+{
+  "id": "01M9CTCQZZZDFTZ8HB2M2J40PJ",
+  "ts": "2026-12-09T07:13:25.507Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wp.reinstate",
+  "subject": {
+    "type": "wp",
+    "id": "ST4ef9a52eb2147594/9f8c7406"
+  },
+  "payload": {
+    "from": "cancelled",
+    "reason": "Reinstated on hv decision 173: hv chose to build it now, so dc builds the PreToolUse line before the cut, and its criteria AC-9f8c7406.1 and AC-9f8c7406.2 come back into scope. This replaces the cancel of hv decision 170.",
+    "to": "not-started"
+  }
+}

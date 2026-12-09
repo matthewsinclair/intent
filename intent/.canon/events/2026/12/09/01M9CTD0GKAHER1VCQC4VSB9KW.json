@@ -1,0 +1,16 @@
+{
+  "id": "01M9CTD0GKAHER1VCQC4VSB9KW",
+  "ts": "2026-12-09T07:13:34.228Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 62,
+    "text": "The 8 AT re-citations, once, at the final code HEAD, in one commit with no run. CONDITION: vc names the moment: after WP 9f8c7406 lands (hv decision 173), dc rebuilds the pair, and the Desk's second look passes."
+  }
+}
