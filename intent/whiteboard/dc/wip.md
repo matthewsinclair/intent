@@ -6,15 +6,14 @@ session_id: d7f51e67-d289-464f-ab99-cccb301ae9d3
 heartbeat_at: 2026-12-09 06:52Z
 status: active
 focus: "2026-12-09 06:52Z by date -u: the pair is rebuilt green at eeaa5dda14c0 (log refs/bank/dc/build/eeaa5dda14c0.log), and it is step 2's section A. The Desk runs the second look on it. dc holds step 2 for vc's word: B1 and B3 during Cybri's run 7, after the second look passes, and B2 first after run 7 ends."
-claims: [ISSUE:I1be1212ac40c64a2]
+claims: []
 ---
 
 # DevX Claude (dc)
 
 ## DOING
 
-- WP ST4ef9a52/9f8c7406, the index-first PreToolUse hook: bank refs/bank/dc/st4ef9a52/9f8c7406/v1 (base ce90643edf96) is proved and sent to vc at 2026-12-09 07:41Z by date -u. The cargo slot is green, the red on main fails 10 of 10, and the AC .1 drive shows the hook's line in both transcripts. Next: vc lands it and runs intent claude upgrade --apply, then dc rebuilds the pair once, in a heavy slot. (edited)
-- Issue I1be1212, the autopsy grep_before_index and ~ fix: bank refs/bank/dc/i1be1212/v1 (base 5a6bdbae6b39) is proved and sent to vc at 2026-12-09 07:41Z by date -u: 43 of 43 on the bank, and on main the 2 new arms fail. No rebuild. Next: vc lands it, and cc records AT-0d379129.2 (hold 62). (edited)
+- Rebuild the pair once in a heavy slot, by plan section A with START and END, after vc's GO: WP 9f8c7406 landed at 7a116542b and I1be1212 at a49c23285. The rebuild waits for ic's /note to land, so one rebuild takes both. Then the Desk tries the hint and /note, and step 2's B1, B2 and B3 run on the new pair. Worktrees removed at 2026-12-09 07:46Z by date -u. (edited)
 
 ## TODO
 

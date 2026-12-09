@@ -1,0 +1,16 @@
+{
+  "id": "01M9CW9A4RCGGESPA545KASEDH",
+  "ts": "2026-12-09T07:46:30.168Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 206,
+    "text": "Rebuild the pair once in a heavy slot, by plan section A with START and END, after vc's GO: WP 9f8c7406 landed at 7a116542b and I1be1212 at a49c23285. The rebuild waits for ic's /note to land, so one rebuild takes both. Then the Desk tries the hint and /note, and step 2's B1, B2 and B3 run on the new pair. Worktrees removed at 2026-12-09 07:46Z by date -u."
+  }
+}
