@@ -14,6 +14,6 @@ intent_version: 3.7.0
 - After the hold: the Tell me more form, as Laksa work (hv decision 197). hv says who builds it: ic or Laksa's seats. ac's privacy text goes with it, and hv sets `LAKSA_ALTCHA_HMAC_KEY` before its deploy.
 - The buyer deck waits for hv to call it final (ac hold 5).
 - Fleet: each team's vc pushes its 3.7.0 upgrade commit at its next start (hv decision 197): Laksa, Molt, Molt-matts, Prodinfra, agentic-engineering, Devbin and Cybri.
-- Next release (one cut, hv directive 1): issues I379750f, I12e5221 and Ifa661cc, ic hold 50 (the refusing index hook, hv decision 179), dc todos 112 (Plan A) and 113 (the estate host name), the trope catalog's density unit and upstream, ic's CLI owner decisions.
+- Next release (one cut, hv directive 1): every open issue (`intent outstanding`), ic hold 50 (the refusing index hook, hv decision 179), dc todos 112 (Plan A) and 113 (the estate host name), the trope catalog's density unit and upstream, ic's CLI owner decisions.
 - For hv: critic subagents on gyges and kovacs, which have none.
 - Parked for hv: STb92d4cd (the repo moves to the builtwith-intent org, hv decisions 151 and 164), ST9f245bf and the older Not Started threads (`intent st list --status tbc`).
