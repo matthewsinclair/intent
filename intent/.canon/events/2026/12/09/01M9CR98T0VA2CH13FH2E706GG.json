@@ -1,0 +1,16 @@
+{
+  "id": "01M9CR98T0VA2CH13FH2E706GG",
+  "ts": "2026-12-09T06:36:34.496Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 42,
+    "text": "The one CHANGELOG bank of 3.7.0, before releasing.md step 2. It carries: (a) the Fixed entry for issue Iedc5a6c, banked as the blob refs/bank/ic/st4ef9a52/chlog/iedc5a6c-draft (git cat-file -p prints it), checked against cc's landing at 8991949e1; (b) cc's sentence on level 3 after the upgrade (cc's message of 2026-12-09 06:08Z, joined to this hold by vc's word at 06:08Z), added in ic's words to the Changed entry \"The first reconcile after the upgrade reads each code file again\"; (c) a Fixed entry for issue I784eb2a, the stale-resolution note, from cc's meaning in its message of 2026-12-09 06:26Z (landed at 1072b783e); (d) a Fixed entry for each of ic's trial fixes, issue Ic762f42 (the explorer's notice before an in-process reconcile) and issue I6166b34 (the remedy line on a usage error), each checked against its landing (vc's word of 06:15Z). It changes the heading `## [X.Y.Z] - in progress` to `## [3.7.0] - in progress` (hv decision 167, vc's yes at 2026-12-09 04:49Z), because the cut's notes_check refuses a version with no heading of its own. CONDITION: vc says that no other entry is due, after the second look on the rebuilt pair (hv decision 172). Then, at main's tip: put each entry in its section, check each new entry against its landing, bank with no run (no code changes), and send vc the bank."
+  }
+}

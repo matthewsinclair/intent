@@ -1,0 +1,12 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ic762f42cff41bdd9",
+  "origin": "01M9CQQVMT2MWJW1TE386RVHRK",
+  "realised": true,
+  "slug": "the-explorer-shows-no-sign-of-work-while-a-searc",
+  "title": "The explorer shows no sign of work while a search first brings the index up to date",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-12-09",
+  "body": "## What is broken\n\nIn `intent explore`, a search in a project that intentd does not watch first brings the index up to date in the explorer's own process (issue 0372). The explorer's key loop does this before it draws the next frame (`native/rust/crates/intent-cli/src/tui/run.rs`: the key, then the view's rows, then the draw). While the index reads the changed files, the screen does not change. Keys typed in that time wait in the terminal, and they run after the read.\n\n## What it costs\n\nIn try 19 of hv's trial of 3.7.0 (2026-12-09), Enter on `/search parse` seemed to do nothing for up to about 12 s. The Tab and Enter typed after it ran after the read: they moved into the hits and opened a hit in the editor. The first reconcile after the upgrade to 3.7.0 reads each code file again. So the first explorer search in each project that intentd does not watch stalls once, and for longer in a larger project.\n\n## When it came in\n\n3.6.3 has the same loop: the search pane has reconciled before it answers since issue 0372. This release makes the stall reach each project once, after the upgrade.\n\n## The fix (size S)\n\nThe explorer's `Source` gets one question: must the read of this view's rows first do work that the person waits on? The live source says yes for a search that reconciles in this process. Before such a read, the loop paints one frame of the new view with no rows and a notice on the info row, and then reads. On a current index the notice shows only for the time of a stat pass. A project that intentd watches shows no notice, because its search does not reconcile in the explorer. Proof: one TUI arm that shows the frame is painted before the read, red on the base."
+}

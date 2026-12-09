@@ -1,0 +1,12 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I6166b34482a0697e",
+  "origin": "01M9CQQVGGXNNKBNZV3NKNRDKV",
+  "realised": true,
+  "slug": "a-usage-error-prints-what-is-wrong-and-not-the-f",
+  "title": "A usage error prints what is wrong and not the form of the command",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-12-09",
+  "body": "## What is broken\n\nA usage error, eg a missing argument or an unknown subcommand, prints one line and no remedy. `spine::parse` (`native/rust/crates/intent-cli/src/spine.rs`) keeps only the first line of clap's error, for INV-02's single `error:` line, and clap's usage block below that line goes with the rest. So the line says what is wrong and never what is right:\n\n```\n$ intent ac show\nerror: the following required arguments were not provided: <STID>, <ACID>\n```\n\nThis breaks Intent dev rule 3: every error path carries a remedy.\n\n## What it costs\n\nA person or an agent must guess that `--help` gives the form, because the error does not say so. Try 24 of hv's trial of 3.7.0 (2026-12-09) found it in `intent critic` and `intent ac show`. It reaches the usage error of each verb that no special arm words. A retired command, an ambiguous prefix and a flag of a verb slot have their own lines and remedies.\n\n## When it came in\n\nv3.0. Brew's 3.6.3 prints the same line, with the same exit codes.\n\n## The fix (size S)\n\nThe generic arm of `spine::parse` adds a remedy line in the house form. The form is the first line of the usage that clap puts on the error (`ContextKind::Usage`), without its title:\n\n```\nerror: the following required arguments were not provided: <STID>, <ACID>\n  remedy: the form is `intent ac show [OPTIONS] <STID> <ACID>`; `intent ac show --help` explains each part of it\n```\n\nA kind that carries no usage, eg a value that its parser refuses, keeps its one line, because that line names the value. The exit codes do not change (INV-02: 1, and 2 for `critic`). Proof: one CLI arm, red on the base. cc reads the meaning, because the change reaches the usage error of every verb."
+}
