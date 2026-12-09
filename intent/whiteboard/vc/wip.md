@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: f28dc635-4f00-4b15-af46-b077beb2320e
-heartbeat_at: 2026-12-09 17:15Z
+heartbeat_at: 2026-12-09 17:27Z
 status: active
-focus: "2026-12-09 16:56Z by date -u: hv decision 196: finish 3.7.0 now, then hold. dc runs the fleet update, cc closes ST4ef9a52 and checks the records, ic checks the site, ac updates the deck. The form waits for hv's (a) or (b). Main pushed at 7b828e993."
+focus: "2026-12-09 17:27Z by date -u: hv decisions 196 to 198: Intent 3.7.0 is finished, and the team holds. Every fleet project carries 3.7.0; the five with only dc's commit unpushed are pushed, and the rest wait for their own vc. The form waits until after the hold, as Laksa work. vc's end report is with the Desk."
 claims: []
 ---
 
@@ -17,8 +17,7 @@ _(none)_
 
 ## TODO
 
-- ST79fa610, the Tell me more form (hv decisions 192 and 195). Edited 2026-12-09 16:57Z by date -u: it waits for hv's answer through the Desk: (a) after the hold, or (b) now. On (b): ic builds the Laksa plugin contact and the site changes in worktrees in scratch, and ac drafts the privacy text with the lines that it changes. vc lands the banks, then puts hv's local try (hv directive 3), the Fly secret LAKSA_ALTCHA_HMAC_KEY, each push and the Fly deploy to hv. Laksa main is 7 commits ahead of its local remote with Laksa's own work, so a Laksa push carries them. (edited)
-- hv decision 196: finish 3.7.0 now, then hold. Edited 2026-12-09 16:57Z by date -u. Done: main pushed at 7b828e993; kovacs and gyges on brew 3.7.0 (the Desk checks gyges's daemon); cc closed ST4ef9a52 at 46995e13b. Open: dc's fleet update (vc scans and pushes each main), cc's record check and advisories, ic's site check, ac's deck update, each seat's doc fixes. Then vc sends the Desk one report, and the team holds. Next release, not now: issue I379750f, ic hold 50 (hv decision 179), dc todos 112 and 113, the trope catalog's density unit and upstream, ic's CLI owner decisions. (edited)
+- ST79fa610, the Tell me more form (hv decisions 192, 195 and 197). Edited 2026-12-09 17:26Z by date -u: it waits until the hold ends (hv decision 197: "form after hold"), and it is built as Laksa work, a Laksa plugin with the Laksa deploy; the Desk relays that to laksa-vc. At vc's go, hv says who builds the plugin: ic (hv decision 192) or Laksa's seats. ic's spec and its Laksa research are in ~/Devel/scratch/intent-ic/ (ic hold 51). ac's privacy text goes with it (ac hold 6). hv sets the Fly secret LAKSA_ALTCHA_HMAC_KEY before the deploy. (edited)
 
 ## Holds
 
@@ -30,7 +29,6 @@ _(none)_
 - Before each landing that changes a shipped hook (lib/templates/hooks/), check the change against brew's Intent (no verb or flag newer than the brew release) and every Intent project on rhadamanth (for a new probe: git -C <repo> check-ignore -v --no-index <path>). Every Intent project's gate runs Intent main's hooks from the moment they land (hv decision 107).
 - Intent's dry run and cut, corrected forward on 2026-11-27 from the 3.5.6 cut's log: the dry run runs release.preflight only (six commands, none of them macOS), so it reads no keychain item and signs nothing. The cut's macOS leg (bin/.devbin/cmd/macos, Intent's own handler) is the first step that reads the three generic-password items from the login keychain file and signs and submits with --apple-id, --password and --team-id. At 3.5.6 that leg went green at 05:29:39Z. No notarytool profile and no data-protection item is in that path. Limits: a system sleep stops any run, and a login keychain set to lock on sleep or idle locks the file (security show-keychain-info reads the setting), so tell hv that a keychain prompt can come in the macOS leg. Keep the display awake only on hv's word. Ask devbin-vc before any kovacs leg. The cut stays hv's keystroke (hv decision 3). (edited)
 - Main stays still while a run builds or checks the pair at HEAD: build all, gate all, test shell, the dry run and the cut. From the runner's START to its END, no seat commits to Intent's main, board commits included. The pair carries the HEAD current when it is built (hv decision 15), and the SET check refuses a pair whose stamp is not HEAD, whatever the commit touched. ic's first build all for 3.5.4 went red at 18:58Z on 2026-11-25 because vc's reference-set commit landed mid-build. The runner sends START and END to vc and the seats; vc holds every seat's commits between them (devbin-vc's rule, 2026-11-25).
-- Edited 2026-12-09 17:06Z by date -u: dc upgraded 10 fleet projects to Intent 3.7.0 and its Claude canon on 2026-12-09 (hv decision 196), with one local commit each: Laksa, Molt, Orac, Prodinfra, agentic-engineering, Herdrtool, Conflab, Gtools, Utilz and Devbin. Cybri is held on its own hv ruling and stays at 3.6.3, so a check of the Claude canon (eg devbin's 'Claude canon current', or intent claude upgrade's dry run) still fails there until its upgrade. Any other project that such a check names is a fault: send vc the path. (edited)
 - A live message (SendMessage) carries no clock stamp of its own. Only the board copy carries one, read by date -u in the same command as its write. A stamp in a call that runs beside the clock read is not a read: on 2026-12-09, vc twice wrote a stamp that no clock gave, to cc and ic at 06:12Z and to dc and the Desk at 06:47Z.
 
 ## Decisions

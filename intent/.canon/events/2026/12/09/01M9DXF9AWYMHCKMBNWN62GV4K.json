@@ -1,0 +1,16 @@
+{
+  "id": "01M9DXF9AWYMHCKMBNWN62GV4K",
+  "ts": "2026-12-09T17:26:28.956Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 119,
+    "text": "ST79fa610, the Tell me more form (hv decisions 192, 195 and 197). Edited 2026-12-09 17:26Z by date -u: it waits until the hold ends (hv decision 197: \"form after hold\"), and it is built as Laksa work, a Laksa plugin with the Laksa deploy; the Desk relays that to laksa-vc. At vc's go, hv says who builds the plugin: ic (hv decision 192) or Laksa's seats. ic's spec and its Laksa research are in ~/Devel/scratch/intent-ic/ (ic hold 51). ac's privacy text goes with it (ac hold 6). hv sets the Fly secret LAKSA_ALTCHA_HMAC_KEY before the deploy."
+  }
+}

@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "f28dc635-4f00-4b15-af46-b077beb2320e",
-    "heartbeat_at": "2026-12-09T17:15:13.758Z",
+    "heartbeat_at": "2026-12-09T17:27:09.336Z",
     "status": "active",
-    "focus": "2026-12-09 16:56Z by date -u: hv decision 196: finish 3.7.0 now, then hold. dc runs the fleet update, cc closes ST4ef9a52 and checks the records, ic checks the site, ac updates the deck. The form waits for hv's (a) or (b). Main pushed at 7b828e993.",
+    "focus": "2026-12-09 17:27Z by date -u: hv decisions 196 to 198: Intent 3.7.0 is finished, and the team holds. Every fleet project carries 3.7.0; the five with only dc's commit unpushed are pushed, and the rest wait for their own vc. The form waits until after the hold, as Laksa work. vc's end report is with the Desk.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.873Z",
     "authored_at": "2026-09-13 10:18Z",
@@ -3701,7 +3701,8 @@
       "kind": "watchout",
       "seq": 40,
       "text": "Edited 2026-12-09 17:06Z by date -u: dc upgraded 10 fleet projects to Intent 3.7.0 and its Claude canon on 2026-12-09 (hv decision 196), with one local commit each: Laksa, Molt, Orac, Prodinfra, agentic-engineering, Herdrtool, Conflab, Gtools, Utilz and Devbin. Cybri is held on its own hv ruling and stays at 3.6.3, so a check of the Claude canon (eg devbin's 'Claude canon current', or intent claude upgrade's dry run) still fails there until its upgrade. Any other project that such a check names is a fault: send vc the path.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:27:08.827Z",
       "recorded_at": "2026-12-08T15:19:48.490Z",
       "edited_at": "2026-12-09T17:06:25.538Z"
     },
@@ -3727,17 +3728,18 @@
       "node": "vc",
       "kind": "todo",
       "seq": 119,
-      "text": "ST79fa610, the Tell me more form (hv decisions 192 and 195). Edited 2026-12-09 16:57Z by date -u: it waits for hv's answer through the Desk: (a) after the hold, or (b) now. On (b): ic builds the Laksa plugin contact and the site changes in worktrees in scratch, and ac drafts the privacy text with the lines that it changes. vc lands the banks, then puts hv's local try (hv directive 3), the Fly secret LAKSA_ALTCHA_HMAC_KEY, each push and the Fly deploy to hv. Laksa main is 7 commits ahead of its local remote with Laksa's own work, so a Laksa push carries them.",
+      "text": "ST79fa610, the Tell me more form (hv decisions 192, 195 and 197). Edited 2026-12-09 17:26Z by date -u: it waits until the hold ends (hv decision 197: \"form after hold\"), and it is built as Laksa work, a Laksa plugin with the Laksa deploy; the Desk relays that to laksa-vc. At vc's go, hv says who builds the plugin: ic (hv decision 192) or Laksa's seats. ic's spec and its Laksa research are in ~/Devel/scratch/intent-ic/ (ic hold 51). ac's privacy text goes with it (ac hold 6). hv sets the Fly secret LAKSA_ALTCHA_HMAC_KEY before the deploy.",
       "state": "live",
       "recorded_at": "2026-12-09T12:33:25.692Z",
-      "edited_at": "2026-12-09T16:57:36.739Z"
+      "edited_at": "2026-12-09T17:26:28.956Z"
     },
     {
       "node": "vc",
       "kind": "todo",
       "seq": 120,
       "text": "hv decision 196: finish 3.7.0 now, then hold. Edited 2026-12-09 16:57Z by date -u. Done: main pushed at 7b828e993; kovacs and gyges on brew 3.7.0 (the Desk checks gyges's daemon); cc closed ST4ef9a52 at 46995e13b. Open: dc's fleet update (vc scans and pushes each main), cc's record check and advisories, ic's site check, ac's deck update, each seat's doc fixes. Then vc sends the Desk one report, and the team holds. Next release, not now: issue I379750f, ic hold 50 (hv decision 179), dc todos 112 and 113, the trope catalog's density unit and upstream, ic's CLI owner decisions.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T17:27:09.074Z",
       "recorded_at": "2026-12-09T12:33:25.956Z",
       "edited_at": "2026-12-09T16:57:38.037Z"
     }
@@ -9612,9 +9614,59 @@
       "handled_at": "2026-12-09T17:16:03.134Z"
     },
     {
+      "id": "01M9DW9A4F5SSRARR7EH6GEV7G",
+      "sender": "dc",
+      "handled_at": "2026-12-09T17:27:08.640Z"
+    },
+    {
       "id": "01M9DWHSERCETV2SSG7DDM7J8T",
       "sender": "cc",
       "handled_at": "2026-12-09T17:16:03.323Z"
+    },
+    {
+      "id": "01M9DWK33BNEQB7S698HH5SMB9",
+      "sender": "dc",
+      "handled_at": "2026-12-09T17:27:08.640Z"
+    },
+    {
+      "id": "01M9DWK3AH5E4XNQJK1HVG17YG",
+      "sender": "dc",
+      "handled_at": "2026-12-09T17:27:08.640Z"
+    },
+    {
+      "id": "01M9DWPTFFCZSHPZVQKK6CNT20",
+      "sender": "dc",
+      "handled_at": "2026-12-09T17:27:08.640Z"
+    },
+    {
+      "id": "01M9DWQNKYP2ZTH0VYKHK0HG2S",
+      "sender": "dc",
+      "handled_at": "2026-12-09T17:27:08.640Z"
+    },
+    {
+      "id": "01M9DWVV008C8FZXNKYM19Y2GZ",
+      "sender": "ic",
+      "handled_at": "2026-12-09T17:26:05.107Z"
+    },
+    {
+      "id": "01M9DX0HZ9BNSB4CG4QXFY1TAW",
+      "sender": "ic",
+      "handled_at": "2026-12-09T17:26:05.107Z"
+    },
+    {
+      "id": "01M9DX5XPRFZSR85TW37M1YSPQ",
+      "sender": "dc",
+      "handled_at": "2026-12-09T17:27:08.640Z"
+    },
+    {
+      "id": "01M9DXB9N4W8SBB7KB8E5VZ14R",
+      "sender": "ac",
+      "handled_at": "2026-12-09T17:26:04.943Z"
+    },
+    {
+      "id": "01M9DXF9FA7HNEW19YWA0KYJY1",
+      "sender": "dc",
+      "handled_at": "2026-12-09T17:27:08.640Z"
     }
   ]
 }

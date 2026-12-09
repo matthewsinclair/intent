@@ -1,0 +1,15 @@
+{
+  "id": "01M9DXE18A8T7A5B1BSFS88SVF",
+  "ts": "2026-12-09T17:25:47.915Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, in ac's window, after ac's report on the buyer deck and before 17:24Z by ac's date -u; relayed to vc by ac's board message of 17:24Z, not heard first-hand by vc; recorded 2026-12-09 17:25Z by date -u; hv's words verbatim in quotes as ac relayed them, the rest vc's) THE REBUILT BUYER DECK PDF REPLACES HV'S TWO OLDER EXPORTS. hv: \"replace the old PDFs with the rebuilt one\". ac wrote the rebuilt PDF over _out/intent--the-why-for-agentic-engineering.pdf and its -comp copy in the deck's Dropbox folder, kept the two old exports in ~/Devel/scratch/intent-ac/old-exports, and removed the draft-named copy. The PDF's title still says draft: ac changes it on hv's word, or when hv calls the deck final (ac hold 5)."
+  }
+}
