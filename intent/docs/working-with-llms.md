@@ -177,9 +177,9 @@ Regenerate with `intent agents sync`; never edit manually. The file is regenerat
 
 ## D2. CLAUDE.md is a Claude-specific overlay
 
-`CLAUDE.md`, beside `AGENTS.md` in either layout, opens with an `@AGENTS.md` line, which makes Claude Code load `AGENTS.md` with it, and adds Claude-specific directives: the `/in-session` requirement, the index-first rule for finding code, the memory directory and the session-hook wiring. It is generated from `lib/templates/llm/_CLAUDE.md` by `intent init` and `intent claude upgrade --apply`. The project's own directives go between `<!-- user:start -->` and `<!-- user:end -->`, and regeneration carries that block across. A `CLAUDE.md` without the generated footer is treated as hand-authored and held back unless `--force` is given.
+`CLAUDE.md`, beside `AGENTS.md` in either layout, opens with an `@AGENTS.md` line, which makes Claude Code load `AGENTS.md` with it, and adds Claude-specific directives: the `/in-session` requirement, the MCP form of `AGENTS.md`'s "Finding code" rule, and a pointer to the session-hook wiring. It is generated from `lib/templates/llm/_CLAUDE.md` by `intent init` and `intent claude upgrade --apply`. The project's own directives go between `<!-- user:start -->` and `<!-- user:end -->`, and regeneration carries that block across. A `CLAUDE.md` without the generated footer is treated as hand-authored and held back unless `--force` is given.
 
-It does not repeat `AGENTS.md`'s index of the cross-language principles (Highlander, PFIC, Thin Coordinator and No Silent Errors): the import loads that index, and `CLAUDE.md`'s "Rules of the road" names the four and points at it. The rule bodies themselves stay in the rule library, served by `intent claude rules show <id>`, and the agnostic pack holds more rules than the index names: `intent claude rules list --lang agnostic` lists them.
+It does not repeat `AGENTS.md`'s index of the cross-language principles (Highlander, PFIC, Thin Coordinator and No Silent Errors): the import loads that index. The rule bodies themselves stay in the rule library, served by `intent claude rules show <id>`, and the agnostic pack holds more rules than the index names: `intent claude rules list --lang agnostic` lists them.
 
 Why: Anthropic positions `CLAUDE.md` as complementary, not competing. Treating the two as parallel sources of truth guarantees divergence over time; treating `CLAUDE.md` as an overlay removes that risk.
 
@@ -465,11 +465,12 @@ The session-bootstrap flow handled by the `/in-session` skill:
    - `:phoenix_live_view` in `mix.exs` → `/in-phoenix-liveview`.
 4. Release the `UserPromptSubmit` gate by running the skill's `scripts/release-gate.sh`, which writes the session's sentinel.
 5. When `intent/whiteboard/` exists, invoke `/in-whiteboard pickup`, or run `intent wb pickup --node <node>` after a compact that carried `/in-whiteboard` whole.
-6. Report the loaded skill set in one line so the user can spot an unexpected match.
+6. Make sure that Intent's index tool, `mcp__intent__intent_search`, is loaded. The `intent` server marks it to load at session start. Where the session lists it as deferred, or the server is still connecting, load it with ToolSearch (`select:mcp__intent__intent_search`). Where the session has no `intent` MCP tools, ask the CLI, `intent search`, the same questions.
+7. Report the loaded skill set in one line so the user can spot an unexpected match.
 
 Languages are declared with `intent lang init <lang>` and removed with `intent lang remove <lang>`; D1 says why the set is declared rather than detected.
 
-Why auto-load: a new session starts with no skills loaded, and a `/compact` carries only the skills invoked before it, each up to a size limit, marking any it had to truncate. The `/in-session` skill is a thin coordinator that reads the project's declared languages and calls the right skills in one command. After a compact it invokes only the skills the compact did not carry whole, because a skill carried in full is still active and invoking it again loads it twice; where nothing says what the compact carried, it invokes them all. The gate release and the whiteboard pickup run either way.
+Why auto-load: a new session starts with no skills loaded, and a `/compact` carries only the skills invoked before it, each up to a size limit, marking any it had to truncate. The `/in-session` skill is a thin coordinator that reads the project's declared languages and calls the right skills in one command. After a compact it invokes only the skills the compact did not carry whole, because a skill carried in full is still active and invoking it again loads it twice; where nothing says what the compact carried, it invokes them all. The gate release, the whiteboard pickup, the index tool's load and the report run either way.
 
 To extend:
 
