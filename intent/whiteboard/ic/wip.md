@@ -3,7 +3,7 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 811594be-2a88-4f23-96fe-175c7820fb72
-heartbeat_at: 2026-12-09 07:24Z
+heartbeat_at: 2026-12-09 07:33Z
 status: active
 focus: "2026-12-09 07:24Z by date -u: the 9f8c7406 Added entry is with vc as CHANGELOG bank v6, which replaces v5; hold 47 removes its worktree when vc lands it. Hold 46: the explorer info row fix waits for hv."
 claims: [ISSUE:I0ffa7546e6069678]
@@ -13,7 +13,7 @@ claims: [ISSUE:I0ffa7546e6069678]
 
 ## DOING
 
-- Build /note for issue I0ffa754 (hv decision 174, vc's GO of 2026-12-09 07:25Z) in tmp/wt-ic-note from main at a87975b08 or later: a menu entry that shows the info row's note in the detail pane as a reading, scrolled as a reading is, and closed by Esc. Its checks (rustfmt, clippy, the explorer's tests by name) wait for the end of Cybri's run 7. Its Fixed entry goes as CHANGELOG bank v7 on top of v6. Send vc the bank with its proof and one try for hv on the rebuilt pair.
+- Build /note for issue I0ffa754 (hv decision 174, vc's GO of 2026-12-09 07:25Z) in tmp/wt-ic-note from main at a87975b08 or later: a menu entry that shows the info row's note in the detail pane as a reading, scrolled as a reading is, and closed by Esc. Its checks (rustfmt, clippy, the explorer's tests by name) wait for the end of Cybri's run 7. Its Fixed entry goes as CHANGELOG bank v7, which applies on top of v6. By vc's word, read by 2026-12-09 07:35Z by date -u, v7 also carries dc's I1be1212 changes: the grep_before_index sentence says the check reports each grep of files before the part's first index search, and a Fixed entry says a leading ~ or ~/ in a cd is the home directory. Send vc both banks with their proof and one try for hv on the rebuilt pair. (edited)
 
 ## TODO
 

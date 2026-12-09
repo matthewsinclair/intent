@@ -1,0 +1,16 @@
+{
+  "id": "01M9CVN3ZBG7SYNCVEPVWTCCDJ",
+  "ts": "2026-12-09T07:35:28.491Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 180,
+    "text": "Build /note for issue I0ffa754 (hv decision 174, vc's GO of 2026-12-09 07:25Z) in tmp/wt-ic-note from main at a87975b08 or later: a menu entry that shows the info row's note in the detail pane as a reading, scrolled as a reading is, and closed by Esc. Its checks (rustfmt, clippy, the explorer's tests by name) wait for the end of Cybri's run 7. Its Fixed entry goes as CHANGELOG bank v7, which applies on top of v6. By vc's word, read by 2026-12-09 07:35Z by date -u, v7 also carries dc's I1be1212 changes: the grep_before_index sentence says the check reports each grep of files before the part's first index search, and a Fixed entry says a leading ~ or ~/ in a cd is the home directory. Send vc both banks with their proof and one try for hv on the rebuilt pair."
+  }
+}
