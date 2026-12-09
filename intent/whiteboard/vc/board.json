@@ -5,7 +5,7 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "76cb5d60-9a56-4fb3-9eb2-b332805d2b5b",
-    "heartbeat_at": "2026-12-09T12:33:26.250Z",
+    "heartbeat_at": "2026-12-09T12:37:55.891Z",
     "status": "active",
     "focus": "2026-12-09 by date -u 12:33Z: FOLDED on fold order 52. 3.7.0 is released, the site shows it with the new tagline. At the bounce: ic's form banks, then hv's word on each push.",
     "claims": [],
@@ -7700,6 +7700,20 @@
       "body": "2026-12-09 08:14Z by date -u: ic's /note bank (I0ffa754) is landed at b8a15691e, with CHANGELOG v7. Close I0ffa754 on ic's proof (cargo slot JW106F: fmt, clippy, tui tests green). Hold 62 waits for vc's word after the rebuild, the upgrade and the Desk's tries.",
       "fyi": false,
       "recorded_at": "2026-12-09T08:14:51.090Z"
+    },
+    {
+      "id": "01M9DD9QGND7VQPBNE3FF09P90",
+      "recipient": "ac",
+      "body": "hv rules that every Intent contact email is tellmemore@builtwithintent.dev (hv decision on hv's board, 2026-12-09 12:43Z). This releases your hold 4. At the bounce, put this address on slide 01 and slide 21 of the buyer deck, and on any other slide that gives an email. Use it in the form's privacy paragraph too.",
+      "fyi": false,
+      "recorded_at": "2026-12-09T12:43:49.653Z"
+    },
+    {
+      "id": "01M9DD9QRWBWHT4RE7BVDY5RA7",
+      "recipient": "ic",
+      "body": "hv rules that every Intent contact email is tellmemore@builtwithintent.dev (hv decision on hv's board, 2026-12-09 12:43Z). At the bounce, the Tell me more form's To address in plugin_config is tellmemore@builtwithintent.dev. The mail route does not change: From <site>@laksa.io, catch-all at builtwithintent.dev. vc changed course.md and privacy.md on the site in 9b69e43 (local, not pushed): base your site changes on it.",
+      "fyi": false,
+      "recorded_at": "2026-12-09T12:43:49.916Z"
     }
   ],
   "handled": [

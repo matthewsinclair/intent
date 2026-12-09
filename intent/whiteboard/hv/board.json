@@ -1894,6 +1894,14 @@
       "text": "(vc, 2026-12-09, recorded 2026-12-09 12:27Z by date -u) INTENT 3.7.0 IS RELEASED, AS hv DECISION 186 RULED: ONE RELEASE FOR EVERYTHING AFTER 3.6.3. Tag v3.7.0 at 00d7b75bd. Every leg and brew smoke are green. hv typed the cut. The site shows 3.7.0 after hv's word in vc's dialog, and the Intent.app cask on this machine is 3.7.0, build 11569.",
       "state": "live",
       "recorded_at": "2026-12-09T12:27:13.128Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 195,
+      "text": "(hv, 2026-12-09, first-hand in prose in vc's window; recorded 2026-12-09 12:43Z by date -u; hv's words verbatim in quotes) EVERY INTENT CONTACT EMAIL IS tellmemore@builtwithintent.dev. hv: \"Please use \\\"tellmemore@builtwithintent.dev\\\" for all Intent contact emails.\" This releases ac hold 4: slide 01 and slide 21 of the buyer deck give this address. The Tell me more form sends to this address. The Laksa mail route (From <site>@laksa.io through MailerSend, catch-all at builtwithintent.dev) does not change. vc changed the course page and the privacy notice on the site in 9b69e43, a local commit, and the push waits for hv's word.",
+      "state": "live",
+      "recorded_at": "2026-12-09T12:43:49.427Z"
     }
   ],
   "sent": [],

@@ -1,0 +1,15 @@
+{
+  "id": "01M9DD9Q9KAS6M7T9429F5K3RZ",
+  "ts": "2026-12-09T12:43:49.427Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, first-hand in prose in vc's window; recorded 2026-12-09 12:43Z by date -u; hv's words verbatim in quotes) EVERY INTENT CONTACT EMAIL IS tellmemore@builtwithintent.dev. hv: \"Please use \\\"tellmemore@builtwithintent.dev\\\" for all Intent contact emails.\" This releases ac hold 4: slide 01 and slide 21 of the buyer deck give this address. The Tell me more form sends to this address. The Laksa mail route (From <site>@laksa.io through MailerSend, catch-all at builtwithintent.dev) does not change. vc changed the course page and the privacy notice on the site in 9b69e43, a local commit, and the push waits for hv's word."
+  }
+}

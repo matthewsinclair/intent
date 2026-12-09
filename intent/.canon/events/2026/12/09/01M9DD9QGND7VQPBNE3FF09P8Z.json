@@ -1,0 +1,17 @@
+{
+  "id": "01M9DD9QGND7VQPBNE3FF09P8Z",
+  "ts": "2026-12-09T12:43:49.653Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "hv rules that every Intent contact email is tellmemore@builtwithintent.dev (hv decision on hv's board, 2026-12-09 12:43Z). This releases your hold 4. At the bounce, put this address on slide 01 and slide 21 of the buyer deck, and on any other slide that gives an email. Use it in the form's privacy paragraph too.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ac"
+  }
+}

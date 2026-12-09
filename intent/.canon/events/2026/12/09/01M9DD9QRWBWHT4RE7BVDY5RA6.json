@@ -1,0 +1,17 @@
+{
+  "id": "01M9DD9QRWBWHT4RE7BVDY5RA6",
+  "ts": "2026-12-09T12:43:49.916Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "hv rules that every Intent contact email is tellmemore@builtwithintent.dev (hv decision on hv's board, 2026-12-09 12:43Z). At the bounce, the Tell me more form's To address in plugin_config is tellmemore@builtwithintent.dev. The mail route does not change: From <site>@laksa.io, catch-all at builtwithintent.dev. vc changed course.md and privacy.md on the site in 9b69e43 (local, not pushed): base your site changes on it.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}
