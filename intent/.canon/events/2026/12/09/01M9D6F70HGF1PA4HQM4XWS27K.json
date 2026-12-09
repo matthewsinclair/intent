@@ -1,0 +1,15 @@
+{
+  "id": "01M9D6F70HGF1PA4HQM4XWS27K",
+  "ts": "2026-12-09T10:44:29.329Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, first-hand in vc's window, recorded 2026-12-09 10:44Z by date -u; hv's words verbatim in quotes) INTENT SHIPS NO RULE ON AI ATTRIBUTION; hv's OWN RULE STANDS FOR ALL OF hv's WORK. hv, on the line \"No AI attribution\" in the shipped AGENTS.md template: \"Intent should be ambivalent about this, but I am very much NOT ambivalent about. My rules stand for anything that I do.\" dc removes the line from lib/templates/llm/_AGENTS.md and from in-finish for 3.7.0. hv's global CLAUDE.md keeps the rule for every session hv runs."
+  }
+}

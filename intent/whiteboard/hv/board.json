@@ -1846,6 +1846,22 @@
       "state": "live",
       "recorded_at": "2026-12-09T10:34:14.622Z",
       "edited_at": "2026-12-09T10:34:33.592Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 189,
+      "text": "(hv, 2026-12-09, first-hand in vc's window, recorded 2026-12-09 10:44Z by date -u; hv's words verbatim in quotes) INTENT SHIPS NO RULE ON AI ATTRIBUTION; hv's OWN RULE STANDS FOR ALL OF hv's WORK. hv, on the line \"No AI attribution\" in the shipped AGENTS.md template: \"Intent should be ambivalent about this, but I am very much NOT ambivalent about. My rules stand for anything that I do.\" dc removes the line from lib/templates/llm/_AGENTS.md and from in-finish for 3.7.0. hv's global CLAUDE.md keeps the rule for every session hv runs.",
+      "state": "live",
+      "recorded_at": "2026-12-09T10:44:29.329Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 190,
+      "text": "(hv, 2026-12-09, first-hand in ac's window, by 10:41Z on ac's date -u; relayed to vc by ac; recorded 2026-12-09 10:44Z by date -u; hv's words verbatim in quotes, the rest ac's) THE SALES DECK: PLUGINS, ONE CALL TO ACTION, A MULTI-AGENT SECTION, AND A BRANDBOOK FIRST. hv: \"Ok, go with your recs\": the deck says Intent ships as plugins, with your own packs on the roadmap, and has one call to action, book an intro call; the PDFs go to colateral/_out/. hv adds a multi-agent section: estate status and estate todo with screenshots, the roles and team profiles, and the whiteboard and inboxes. Before the deck, ac makes a simple Intent brandbook in Dropbox Projects/Intent/design/system, like the Apprvr and Orac brandbooks. Nothing goes in the repo.",
+      "state": "live",
+      "recorded_at": "2026-12-09T10:44:29.553Z"
     }
   ],
   "sent": [],

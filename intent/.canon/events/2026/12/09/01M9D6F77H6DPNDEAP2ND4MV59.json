@@ -1,0 +1,15 @@
+{
+  "id": "01M9D6F77H6DPNDEAP2ND4MV59",
+  "ts": "2026-12-09T10:44:29.553Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-09, first-hand in ac's window, by 10:41Z on ac's date -u; relayed to vc by ac; recorded 2026-12-09 10:44Z by date -u; hv's words verbatim in quotes, the rest ac's) THE SALES DECK: PLUGINS, ONE CALL TO ACTION, A MULTI-AGENT SECTION, AND A BRANDBOOK FIRST. hv: \"Ok, go with your recs\": the deck says Intent ships as plugins, with your own packs on the roadmap, and has one call to action, book an intro call; the PDFs go to colateral/_out/. hv adds a multi-agent section: estate status and estate todo with screenshots, the roles and team profiles, and the whiteboard and inboxes. Before the deck, ac makes a simple Intent brandbook in Dropbox Projects/Intent/design/system, like the Apprvr and Orac brandbooks. Nothing goes in the repo."
+  }
+}
