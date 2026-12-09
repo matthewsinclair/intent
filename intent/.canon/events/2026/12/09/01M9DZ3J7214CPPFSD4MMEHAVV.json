@@ -1,0 +1,15 @@
+{
+  "id": "01M9DZ3J7214CPPFSD4MMEHAVV",
+  "ts": "2026-12-09T17:55:01.996Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I2f02b1605092bf4c"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "3.7.1 index: the Bash hooks fire on a grep of logs and prose, and add unrelated definition rows"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M9DZ4PRQV1XB73G404ZQXDPD",
+  "ts": "2026-12-09T17:55:39.424Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I58ea971137ad8020"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "3.7.1 index: Intent's Rust level-3 resolution dates from 2026-10-31, and no answer names the step that refreshes it"
+  }
+}

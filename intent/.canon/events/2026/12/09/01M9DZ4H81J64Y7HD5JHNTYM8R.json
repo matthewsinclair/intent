@@ -1,0 +1,15 @@
+{
+  "id": "01M9DZ4H81J64Y7HD5JHNTYM8R",
+  "ts": "2026-12-09T17:55:33.775Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I438d73c3a7c54994"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "3.7.1 index: every Swift type definition carries subkind class, and an attribute line replaces the declaration in the snippet"
+  }
+}

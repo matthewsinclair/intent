@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ifeb1ba6e8d28e9b2",
+  "origin": "01M9DZ3J1C74NE7GA7MT7FY7XE",
+  "slug": "3-7-1-index-each-answer-names-every-skipped-bina",
+  "title": "3.7.1 index: each answer names every skipped binary file, so a search without lang and each status call are too large to read",
+  "status": "closed",
+  "severity": "medium",
+  "created": "2026-12-09",
+  "closed": "2026-12-09",
+  "reporter": "Matthew Sinclair",
+  "body": "Reporters: laksa-vc, laksa-cc and laksa-ac, in the Laksa project on rhadamanth, 2026-12-09. Version: intent 3.7.0 (brew, 00d7b75bd5cd) release.\n\nCase 1 (laksa-vc): mcp__intent__intent_search with query \"altcha\", limit 20, and no lang. The answer had 0 hits in each tier, and it was 483,247 characters on 11,609 lines. The harness could not show it and saved it to a file. Most of the lines are index.skipped entries, one for each binary file, eg priv/laksa/sites/45h/assets/apple-touch-icon.png with reason binary.\n\nCase 2 (laksa-cc and laksa-ac): mcp__intent__intent_index_status answers with 327,409 characters on 2,946 lines. 2,821 of the lines name skipped binary files, most of them priv/laksa/sites/**/*.webp. A Claude cannot read the answer in one call.\n\nExpected: a count for each skip reason, with names only for source files that the index could not read, or names only when the caller asks for them.\n\nGot: every skipped binary path is named in every answer that is not complete, so a search without lang, and every status call, is too large to read.\n\nNote: a search with lang set answers at a normal size. laksa-cc: kind def, lang elixir, query put!, in Laksa.Test.InheritedEnv gave test/support/inherited_env.ex:16-20 at once.\n\nResolution: Duplicate of Ia8b69ff. vc added its case to Ia8b69ff."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M9DZ0EERXJ2A5XBTCYKQEWQJ",
+  "ts": "2026-12-09T17:53:19.848Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ie56432d14e8de882"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "3.7.1 index: shell files whose definitions the index returns are listed as unindexed for parse-errors"
+  }
+}

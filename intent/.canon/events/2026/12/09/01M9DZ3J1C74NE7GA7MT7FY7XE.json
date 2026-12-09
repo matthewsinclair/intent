@@ -1,0 +1,15 @@
+{
+  "id": "01M9DZ3J1C74NE7GA7MT7FY7XE",
+  "ts": "2026-12-09T17:55:01.815Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ifeb1ba6e8d28e9b2"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "3.7.1 index: each answer names every skipped binary file, so a search without lang and each status call are too large to read"
+  }
+}

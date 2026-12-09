@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I7f81d52c268a0f38",
+  "origin": "01M9DZ0GDV9V2APBCF2BPBX47S",
+  "realised": true,
+  "slug": "3-7-1-index-index-status-and-search-give-differe",
+  "title": "3.7.1 index: index status and search give different corpus names and counts for one tree",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-09",
+  "reporter": "Matthew Sinclair",
+  "body": "Session: agentic-engineering-dc, project agentic-engineering (AE). intent --version: intent 3.7.0 (brew, 00d7b75bd5cd) release.\n\nCalls: MCP intent_index_status at 2026-12-09 17:51:37Z (its built_at), and MCP intent_search with kind \"def\" and no lang for manifest_value (17:48:29Z), builtin_check_critic_gateflags (17:47:39Z) and bash_floor_refuse (17:49:41Z). The CLI, intent index status, at 17:47:15Z gave the same counts as the MCP status.\n\nExpected: the same corpora, with the same file counts, in both answers, or a note that says what each count measures.\n\nGot: index status says held: code 64, other 64, prose 322. Each search says corpora: canon 77 files, code 238 files, prose 322 files. So code reads 64 in one answer and 238 in the other. Status names other (64) and no canon, and search names canon (77) and no other. AE declares only author, and index status lists 64 shell files as unindexed (not-declared), so code 64 may count those.\n\nWhy it matters: from either answer, a reader cannot tell how many code files the index holds, or what other and canon hold.\n\n\n\nCases from laksa-dc, laksa-cc and laksa-ac (project Laksa; intent 3.7.0, brew 00d7b75bd5cd): index status (built 17:47:17Z) says held code 1616, other 2736, prose 2506; skipped binary 2821, symlink 5, too-large 64. Each search from 17:46Z to 17:54Z says corpora canon 1287, code 7242, prose 2506. 1616 + 2736 + 2821 + 5 + 64 = 7242, so the search's code count is every non-prose file walked, held or skipped (laksa-dc).\n\n\n\nCase from intent-cc (project Intent; intent 3.7.0, brew 00d7b75bd5cd): at the 17:36Z reconcile, status gave held code 921, other 91, prose 271, and search gave corpora canon 1961, code 1038, prose 271.\n\n\n\nCase from a client estate's supervisor (intent 3.7.0): intent_index_status at 17:46Z said built: false, built_at null, grammars {}, held code 4, other 123, prose 223, reconciled on 8 Dec. The next intent_search, at 17:57Z, said built: true, corpora canon 21, code 192, prose 223.\n"
+}

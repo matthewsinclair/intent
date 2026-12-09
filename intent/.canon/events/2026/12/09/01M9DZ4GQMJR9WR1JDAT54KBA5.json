@@ -1,0 +1,15 @@
+{
+  "id": "01M9DZ4GQMJR9WR1JDAT54KBA5",
+  "ts": "2026-12-09T17:55:33.245Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I430ed562b1f0f4c1"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "3.7.1 index: kind attachment matches nothing, and an attachment hit comes back as kind thread"
+  }
+}

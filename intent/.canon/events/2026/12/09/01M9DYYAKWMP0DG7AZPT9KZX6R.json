@@ -1,0 +1,15 @@
+{
+  "id": "01M9DYYAKWMP0DG7AZPT9KZX6R",
+  "ts": "2026-12-09T17:52:10.374Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ie844c4a8ff3f7403"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "3.7.1 index: an outline of a 949-line Rust file is 59 KB, too large to show inline"
+  }
+}

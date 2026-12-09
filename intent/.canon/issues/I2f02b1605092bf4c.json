@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I2f02b1605092bf4c",
+  "origin": "01M9DZ3J7214CPPFSD4MMEHAVV",
+  "realised": true,
+  "slug": "3-7-1-index-the-bash-hooks-fire-on-a-grep-of-log",
+  "title": "3.7.1 index: the Bash hooks fire on a grep of logs and prose, and add unrelated definition rows",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-09",
+  "reporter": "Matthew Sinclair",
+  "body": "Reporter: laksa-vc, in the Laksa project on rhadamanth, 2026-12-09. Version: intent 3.7.0 (brew, 00d7b75bd5cd) release. Hooks: pre-tool-index-first and post-tool-symbol-context, from intent claude upgrade --apply.\n\nCall 1: a Bash grep for the word scan in a git-ignored log: grep -n -i -E 'scan' tmp/vc/STATE-archive-20261207.md.\nCall 2: a Bash grep for the word client in git-ignored scripts under tmp/vc/.\n\nExpected: no index advice. The targets are not indexed source, and the words are not names that the caller looks for in code.\n\nGot: before each call, the pre hook said that the word is defined in the index and to ask intent_search with kind def. After call 1, the post hook added 10 definition rows for scan in lib/ and test/, and \"189 more rows\". After call 2, it added native/cli/src/lib.rs:11. These rows have no relation to the search, and they cost context on each grep of prose, logs or command output.\n"
+}

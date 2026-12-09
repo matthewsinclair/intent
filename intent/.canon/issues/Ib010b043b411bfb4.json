@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ib010b043b411bfb4",
+  "origin": "01M9DZ2S7EDPPBZ34PRDKHPWTB",
+  "realised": true,
+  "slug": "3-7-1-index-an-outline-of-a-shell-file-with-pars",
+  "title": "3.7.1 index: an outline of a shell file with parse errors gives spans that run over later functions",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-12-09",
+  "reporter": "Matthew Sinclair",
+  "body": "Session: cybri-dc saw it, and cybri-vc filed it. Project: Cybri. Version: intent 3.7.0 (brew, 00d7b75bd5cd) release.\n\n## Call\n\nmcp__intent__intent_search with outline native/nix/worker/vm-proof.zsh. The index's reconciled_at in the answer: 2026-12-09T17:53:13Z.\n\n## Expected\n\nThe file's 26 top-level functions (grep '^[a-z_]+\\(\\) \\{'), each with its own span. Where the grammar cannot read a part of the file, no span for that part.\n\n## What came back\n\n- 4 functions, and 2 of their spans are wrong.\n- die 65-68 is right. alive 411-417 is right.\n- speed_poll is given as 346-409. It ends before speed_line at 367, so the span takes in speed_line, early_poll and stop_of.\n- tick_of is a one-line zsh function at 657 (\"tick_of() { ... | head -1 }\", with no ; before the closing brace). Its span runs to 695, the end of the file.\n- The other 22 functions are missing, among them tree_of, end_pids, stop_vm and boot.\n- The answer says complete: false, and lists the file for parse-errors (see Ie56432d).\n\n## Why it matters\n\nA span that runs over later functions is a wrong hit. An agent that reads speed_poll's span reads three other functions as its body. The fault is in the spans that the parser's error recovery gives, not in the parse error itself.\n"
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I8b20ee76b32ae428",
+  "origin": "01M9DZ1K3J8B4G595DY264T6N7",
+  "realised": true,
+  "slug": "3-7-1-index-5-zsh-scripts-that-pass-zsh-n-are-ma",
+  "title": "3.7.1 index: 5 zsh scripts that pass zsh -n are marked parse-errors",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-09",
+  "reporter": "Matthew Sinclair",
+  "body": "Session: a client estate's dc. Project: a client project. intent 3.7.0 (brew, 00d7b75bd5cd) release.\n\nCall, by 17:46Z on 9 Dec by date -u (index reconciled_at 2026-12-09T17:45:46Z): mcp__intent__intent_index_status.\n\nExpected: a zsh script that zsh reads clean parses, or index_status says that it does not read zsh.\n\nGot: index_status lists 5 zsh scripts under shell, with the reason parse-errors. Each has a zsh shebang. zsh -n under zsh 5.9 prints no error for each, and a broken control file prints one:\n- bin/build-deck and bin/build-doc (#!/usr/bin/env zsh)\n- docs/design/prototype/test/shoot.zsh (#!/bin/zsh)\n- docs/<dir>/editor/gen-examples and docs/<dir>/examples/<name>/goldens/write (#!/usr/bin/env zsh)\n\nThe index's indexed_sha256 for bin/build-deck equals the file on disk. Each answer that reaches one of these files reads complete: false.\n\nInferred, not measured: the shell grammar reads bash, and zsh syntax stops it. If so, a reason such as an unsupported dialect would say more than parse-errors.\n\n\n\nCase from a client estate's ac (intent 3.7.0, brew 00d7b75bd5cd; reconciled 2026-12-09T17:52:59Z): the zsh cause is measured for one form. kind def font64, lang shell: expected 1 hit at bin/build-deck line 72, got 0 hits, complete: false, with bin/build-deck listed. The outline of bin/build-deck gives 0 symbols. The file defines font64 (72) and href (74), each a one-line function with no ; before its closing brace. That form is zsh only: bash -n refuses it (rc 2), zsh -n reads it (rc 0), and the control with \"; }\" passes bash -n (rc 0).\n\n\n\nCase from cybri-dc and cybri-cc (project Cybri; intent 3.7.0, brew 00d7b75bd5cd): kind def stop_vm, lang shell, gives 0 hits and complete: false, though native/nix/worker/vm-proof.zsh:450 defines it, and the file is listed for parse-errors. Its outline gives 4 of its 26 top-level functions. tick_of at 657 is a one-line zsh function with no ; before its brace (Ib010b04 holds the wrong spans). bash -n also accepts 5 of Cybri's 12 .zsh files in the parse-error list: design/brand/export.zsh, spike/kovacs/gates.zsh, layout-added.zsh, layout-macos.zsh and layout.zsh.\n\n"
+}

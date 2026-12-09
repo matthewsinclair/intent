@@ -1,0 +1,15 @@
+{
+  "id": "01M9DZ0GDV9V2APBCF2BPBX47S",
+  "ts": "2026-12-09T17:53:21.859Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I7f81d52c268a0f38"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "3.7.1 index: index status and search give different corpus names and counts for one tree"
+  }
+}

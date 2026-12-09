@@ -1,0 +1,14 @@
+{
+  "id": "01M9DZEBWNGG8J00B2QYHCD2MX",
+  "ts": "2026-12-09T18:00:55.958Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.edit",
+  "subject": {
+    "type": "issue",
+    "id": "Ia8b69ffaae6a62d1"
+  },
+  "payload": {
+    "title": "3.7.1 index: status and search answers list every skipped or stale path in full, so an answer can be too large to use"
+  }
+}

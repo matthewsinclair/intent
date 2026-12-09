@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I93250e5764cb890a",
+  "origin": "01M9DZ1JKBN1CR8Y0P502MDHQM",
+  "slug": "3-7-1-index-two-elixir-files-that-compile-are-ma",
+  "title": "3.7.1 index: two Elixir files that compile are marked parse-errors",
+  "status": "closed",
+  "severity": "medium",
+  "created": "2026-12-09",
+  "closed": "2026-12-09",
+  "reporter": "Matthew Sinclair",
+  "body": "Session: a client estate's dc. Project: a client project. intent 3.7.0 (brew, 00d7b75bd5cd) release.\n\nCalls, by 17:46Z on 9 Dec by date -u (index reconciled_at 2026-12-09T17:45:46Z): mcp__intent__intent_index_status, then mcp__intent__intent_search with outline lib/<app>_web/components/layouts.ex and lang elixir.\n\nExpected: no parse error. Both files compile. lib/ has not changed since a whole test run compiled it and passed on 8 Dec (mix, 511 tests).\n\nGot: index_status lists two Elixir files under unindexed, with the reason parse-errors:\n- lib/<app>_web/components/layouts.ex (520 lines)\n- lib/<app>_web/live/catalogue_live.ex (597 lines)\n\nThe index's indexed_sha256 for each file equals the file on disk, so the entry is not stale. The outline of layouts.ex still gives 22 symbols, with the module at lines 1 to 520. But each answer that reaches either file reads complete: false and names it, so a user greps the file anyway.\n\nNot known: the construct that the grammar refuses. No answer gives a line (see the issue on the error position, filed beside this one).\n\nResolution: Duplicate of I75de757. vc added its case to I75de757.\n"
+}

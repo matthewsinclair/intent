@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I9d8d32cf13d31432",
+  "origin": "01M9DZ4GWP95MFS3AGS7RY5XKX",
+  "realised": true,
+  "slug": "3-7-1-index-a-hit-names-a-thread-file-that-organ",
+  "title": "3.7.1 index: a hit names a thread file that organize removed, with no sign that the record is not realised",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-09",
+  "reporter": "Matthew Sinclair",
+  "body": "Session: intent-cc (cc, the control seat). Project: Intent. Version: intent 3.7.0 (brew, 00d7b75bd5cd) release.\n\nCall: mcp__intent__intent_search, query index, path intent/st/ST4ef9a52eb2147594/\\*\\*, limit 5.\n\n- Expected: a hit on a record that is not realised says so, and names how to read it, eg `intent st hydrate ST4ef9a52`, or it gives an address that resolves.\n- Got: one hit with path intent/st/ST4ef9a52eb2147594/design.md. That file is not on disk: `ls intent/st/ST4ef9a52eb2147594` gives \"No such file or directory\".\n\nWhy the file is gone: `intent organize --apply` removed the views of the completed thread, its design.md attachment included, at 2026-12-09 17:29Z (commit b6c74ec45). The store keeps the attachment. The answer gives reconciled_at 2026-12-09T17:36:13.245Z, after the removal, and stale: [].\n\nEffect: a reader who opens the path gets an error, and nothing in the hit says why.\n"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M9DZ2S7EDPPBZ34PRDKHPWTB",
+  "ts": "2026-12-09T17:54:36.406Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ib010b043b411bfb4"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "3.7.1 index: an outline of a shell file with parse errors gives spans that run over later functions"
+  }
+}

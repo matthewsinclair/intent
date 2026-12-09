@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I5d7dac20546ad81f",
+  "origin": "01M9DZ1SA4TY6NA9SJF9NSH2SZ",
+  "slug": "3-7-1-index-a-text-search-returns-every-binary-s",
+  "title": "3.7.1 index: a text search returns every binary skip in each answer",
+  "status": "closed",
+  "severity": "low",
+  "created": "2026-12-09",
+  "closed": "2026-12-09",
+  "reporter": "Matthew Sinclair",
+  "body": "Session agentic-engineering-ac, project agentic-engineering (AE). intent 3.7.0 (brew, 00d7b75bd5cd) release.\n\nWhat is hard to use: each text search (no --kind) puts every binary file of the project in index.skipped, whatever the query. In AE that is 110 PNG and PDF files under content/ and publish/brand/, each with the reason binary.\n\nQuery, run in AE at 2026-12-09 17:53:25Z by date -u:\n  intent search --json --limit 3 Highlander\nGot: 3 hits of 74 matched, and index.skipped holds 110 entries. In jq's layout the answer is 516 lines, and 442 of them are the skips. mcp__intent__intent_search gives the same list.\nExpected: a short answer. A skipped binary file cannot give a hit, and intent index status already lists the skips. Eg give a count and a pointer to intent index status, or list only the skips that the query's --path reaches.\n\nCompare: intent search --json --limit 3 --kind def bash_floor_refuse gives skipped: [], and its answer is 48 lines in jq's layout.\n\nResolution: Duplicate of Ia8b69ff. vc added its case to Ia8b69ff."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M9DZ4PXMCQP6W1ERH6W7S7Y6",
+  "ts": "2026-12-09T17:55:39.581Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I16012ca6cc469d4f"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "3.7.1 index: a text search on code gives each file at line 1, not the lines that match"
+  }
+}

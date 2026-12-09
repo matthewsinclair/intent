@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ie3a851801c3ebb11",
+  "origin": "01M9DZ1JTJ2FZ17CCE2Z0QFYYW",
+  "slug": "3-7-1-index-12-bash-scripts-that-pass-bash-n-are",
+  "title": "3.7.1 index: 12 bash scripts that pass bash -n are marked parse-errors",
+  "status": "closed",
+  "severity": "medium",
+  "created": "2026-12-09",
+  "closed": "2026-12-09",
+  "reporter": "Matthew Sinclair",
+  "body": "Session: a client estate's dc. Project: a client project. intent 3.7.0 (brew, 00d7b75bd5cd) release.\n\nCalls, by 17:46Z on 9 Dec by date -u (index reconciled_at 2026-12-09T17:45:46Z): mcp__intent__intent_index_status, then mcp__intent__intent_search with kind def, query check_extract and lang shell.\n\nExpected: a bash script that bash reads clean parses.\n\nGot: index_status lists 12 bash scripts under unindexed, with the reason parse-errors. Each starts with #!/usr/bin/env bash. Each passes bash -n under GNU bash 5.3.20, and a broken control file fails with rc 2:\n- bin/.devbin/cmd/review-set\n- bin/.devbin/lib/bats-lanes, config, help, helpers, infra, resolve\n- bin/.devbin/lib/cmd/ci, dormancy, new, release, worktrees\n\nThe index's indexed_sha256 for bin/.devbin/lib/help equals the file on disk.\n\nEffect: definitions are still found. kind def check_extract gives bin/.devbin/cmd/review-set, lines 182 to 221. On 7 Dec the same question gave 0 hits. But each answer that reaches one of these files reads complete: false and names it, so a user greps the file anyway.\n\nNot known: the construct that the grammar refuses. No answer gives a line. config (4 times) and helpers (once) use the bash 4 case terminator ;;&. The other 10 files have none, so ;;& is not the whole cause.\n\nResolution: Duplicate of Ie56432d. vc added its case to Ie56432d.\n"
+}

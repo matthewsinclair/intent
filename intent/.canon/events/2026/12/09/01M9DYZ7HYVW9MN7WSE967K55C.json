@@ -1,0 +1,15 @@
+{
+  "id": "01M9DYZ7HYVW9MN7WSE967K55C",
+  "ts": "2026-12-09T17:52:40.007Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "If4cf5a1578f39c06"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "3.7.1 index: context with in keeps the definition and drops every caller outside the container"
+  }
+}

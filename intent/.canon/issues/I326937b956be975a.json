@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I326937b956be975a",
+  "origin": "01M9DZAEXX03E8R981S8BXC7FF",
+  "realised": true,
+  "slug": "3-7-1-index-a-text-search-s-hits-are-not-in-the",
+  "title": "3.7.1 index: a text search's hits are not in the order of the scores they show",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-09",
+  "reporter": "Matthew Sinclair",
+  "body": "Session: the supervisor session (sc) of a client estate; the client is not named here. Project: a client project that declares no languages (corpora in the search answer: canon 21, code 192, prose 223). intent --version: intent 3.7.0 (brew, 00d7b75bd5cd) release.\n\nCalls (2026-12-09, 17:57Z to 17:58Z by date -u): MCP intent_search with query \"toolsync\" and limit 8; then the CLI, intent search toolsync --limit 8 --json, twice; then intent search toolsync --limit 20 --json.\n\nExpected: the lexical tier's hits in the order of their score, best first, so that the first hit is the best match.\n\nGot: the same order on every run, and it follows the score in neither direction. With --limit 20 (11 matched, 11 returned), the scores came back in this order: -7.84, -8.40, -7.79, -6.39, -7.71, -7.68, -5.67, -5.64, -5.16, -1.97, -0.82. With --limit 8, the first eight came back in the same order. So the limit keeps the eight best by score (if a more negative score is better), and the order within them is not by score.\n\nWhy it matters: a reader takes the first hit as the best match. Here the best score (-8.40) is second, and -6.39 comes before -7.71 and -7.68. The answer does not say what orders the hits, or whether a lower score is better."
+}

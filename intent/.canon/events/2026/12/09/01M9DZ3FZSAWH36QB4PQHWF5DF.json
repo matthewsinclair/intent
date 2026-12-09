@@ -1,0 +1,15 @@
+{
+  "id": "01M9DZ3FZSAWH36QB4PQHWF5DF",
+  "ts": "2026-12-09T17:54:59.717Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ied1b1f0d05cf1680"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "3.7.1 index: .heex templates are indexed as Elixir source, so template text gives wrong call rows"
+  }
+}

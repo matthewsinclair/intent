@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I4cd6f0aa1c5f632d",
+  "origin": "01M9DZ1Q2TN3B1C2KBFB21NY8P",
+  "realised": true,
+  "slug": "3-7-1-index-two-references-on-one-line-come-back",
+  "title": "3.7.1 index: two references on one line come back as two identical rows, because a hit has no column",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-09",
+  "reporter": "Matthew Sinclair",
+  "body": "Session: cybri-cc. Project: Cybri. Version: intent 3.7.0 (brew, 00d7b75bd5cd) release.\n\n## Call\n\nmcp__intent__intent_search with context cases, lang rust, limit 12.\n\n## Got\n\nOf the 12 hits, two pairs of rows are the same in every field. Each pair is two references on one line:\n\n- native/rust/crates/cybrid/src/lib.rs, line 881, `cases: PathBuf::from(cases),`: two rows. Each has kind ref, level 1, subkind token, container tests, span 881 to 881, and the same snippet.\n- The same file, line 890, the same text: two rows again.\n\nEach of these lines holds the name twice: once as a field name and once as a variable. A hit gives its lines but not its columns, so the two hits on one line come back as two copies of one row.\n\n## Expected\n\nEach hit says where on its line the name is, eg a start column and an end column, or a byte range. Then two hits on one line differ, and a reader can tell two references from one duplicated row.\n\n## Cost\n\nA reader cannot tell a duplicated row from two references without opening the file. In this answer, 4 of the 12 rows that the limit allowed were for only 2 lines.\n"
+}
