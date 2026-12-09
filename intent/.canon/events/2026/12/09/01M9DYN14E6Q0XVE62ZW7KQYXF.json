@@ -1,0 +1,15 @@
+{
+  "id": "01M9DYN14E6Q0XVE62ZW7KQYXF",
+  "ts": "2026-12-09T17:47:05.742Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "Intent 3.7.0's source index (hv's notice, relayed by the Desk, read 2026-12-09 17:45:45Z): load mcp__intent__intent_search and mcp__intent__intent_index_status at session start and after each compact. Search source with the index first. Write down each miss (the query, what dc expected, what it got) and send the list to vc before vc's next fold. Recorded 2026-12-09 17:47Z by date -u."
+  }
+}

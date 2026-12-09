@@ -28,6 +28,7 @@ _(none)_
 
 - Every stamp that dc writes is built in the same command as its write, eg ts=$(date -u +'%Y-%m-%d %H:%MZ'), in commit messages, board text, hold text and wb messages, and dc never rounds a read (vc, from the autopsy of dc's sessions, given at 06:04Z on 2026-12-09; recorded at 2026-12-09 06:05Z by date -u). A live message is not written by a shell command, so it carries only a stamp that the act's own command printed, copied whole, or no stamp.
 - dc's script headers use no " -- " as a dash. Write the usage line as "# run.sh <sha>: what it does" (vc, from the autopsy of dc's sessions, given at 06:04Z on 2026-12-09; recorded at 2026-12-09 06:05Z by date -u). dc fixes each header when it next banks that script, and makes no bank for this alone: run.sh, cmp.sh, page.sh, norm.sh, pagecheck.sh and mkpage.pl (refs/bank/dc/kd/next-*), judge_shots.zsh (refs/bank/dc/step2/), and d1.sh, drive.sh, run-all.sh and setup.sh (refs/bank/dc/d1/).
+- Intent 3.7.0's source index (hv's notice, relayed by the Desk, read 2026-12-09 17:45:45Z): load mcp__intent__intent_search and mcp__intent__intent_index_status at session start and after each compact. Search source with the index first. Write down each miss (the query, what dc expected, what it got) and send the list to vc before vc's next fold. Recorded 2026-12-09 17:47Z by date -u.
 
 ## Decisions
 
