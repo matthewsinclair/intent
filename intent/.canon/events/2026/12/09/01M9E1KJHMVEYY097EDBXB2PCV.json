@@ -1,0 +1,16 @@
+{
+  "id": "01M9E1KJHMVEYY097EDBXB2PCV",
+  "ts": "2026-12-09T18:38:43.764Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 121,
+    "text": "THE 3.7.1 INDEX LIST (hv decision 201): the Intent issues that 3.7.1 fixes in one go. vc is the one writer of their text, and adds each case that a Claude sends. FILES THAT PARSE ARE MARKED PARSE-ERRORS: Ie56432d (bash; definitions lost in devbin's helpers and artefact.lib), I8b20ee7 (zsh), I75de757 (Elixir), I96b6a0e (Swift), Ib010b04 (wrong spans in such files). WRONG ANSWERS: I169c1b8 (complete: true for a name that the index does not hold), I430ed56 (kind attachment), I9d8d32c (a hit on a removed file), If4cf5a1 (context with in), I4cd6f0a (two references on one line), I326937b (hit order), I16012ca (a text search gives each file at line 1), I85e1516 and I438d73c (Swift spans and subkinds), Ied1b1f0 (.heex read as Elixir). SIZE AND STATUS: Ia8b69ff (answers list every skipped or stale path), Ie844c4a (a large outline), I7f81d52 (corpus counts differ), I58ea971 (a stale level-3 resolution names no remedy, and the MCP status gives no cause; vc ran the resolve at 18:38Z, so Rust level 3 is current). HOOKS: I2f02b16. NOT THE INDEX, ALSO FOR 3.7.1: I379750f (intent use and intentd), If003637 (issues --project, and edit replaces the body). CLOSED AS DUPLICATES: I93250e5 into I75de757, Ie3a8518 into Ie56432d, I5d7dac2 and Ifeb1ba6 into Ia8b69ff. NOT FILED: a session outside a project has no MCP tools, which is expected."
+  }
+}

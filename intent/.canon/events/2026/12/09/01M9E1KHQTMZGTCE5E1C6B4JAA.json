@@ -1,0 +1,14 @@
+{
+  "id": "01M9E1KHQTMZGTCE5E1C6B4JAA",
+  "ts": "2026-12-09T18:38:42.939Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.edit",
+  "subject": {
+    "type": "issue",
+    "id": "I58ea971137ad8020"
+  },
+  "payload": {
+    "title": "3.7.1 index: a stale level-3 resolution names no remedy, and the MCP status gives no cause"
+  }
+}
