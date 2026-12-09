@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- The 8 AT re-citations, once, at the final code HEAD, in one commit with no run. CONDITION: vc names the moment: after ic's explorer /note entry lands (hv decision 174), dc rebuilds the pair, and the Desk's second look passes. (edited)
+- The 8 AT re-citations, once, at the final code HEAD, in one commit with no run: AT-8d3b94c2.1, .2, .5 and .6, AT-bf168759.1, AT-f1c524c5.1 and .2, and AT-dce065c6.1. Each row's new line is the one that intent ac gate ST4ef9a52 prints for it. CONDITION: vc's word, after the Desk's two tries pass on the pair at 1becfabcb612 (the last code commit is b8a15691e). (edited)
 
 ## Watch-outs
 

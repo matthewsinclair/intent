@@ -1,7 +1,7 @@
 {
   "id": "AT-8d3b94c2.6",
   "kind": "test",
-  "file": "native/rust/crates/intentsvcs/tests/store_schema_version.rs:511",
+  "file": "native/rust/crates/intentsvcs/tests/store_schema_version.rs:543",
   "covers": [
     "AC-8d3b94c2.4"
   ],
