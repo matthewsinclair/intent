@@ -213,10 +213,12 @@ The FAQ section below gives the short answer to the common "weren't they the sam
 
 ## D7. Session hooks inject reminders
 
-`intent claude upgrade --apply` writes `.claude/settings.json` with its `SessionStart`, `UserPromptSubmit` and `Stop` hooks when the file is absent or already Intent's (one carrying `intent claude hook`), holds an existing file that is not Intent's unless `--force`, merges into one that is (Intent's hook entries and deny rules are brought to the template's and every other key the project added is kept, and a file that does not parse is held), and seeds `.mcp.json` when it is absent, which declares `intent mcp` to Claude Code (a `.mcp.json` that names no `intent` server gets the template's entry and keeps every other server and key, one that names an `intent` server is left as it is, and one that does not parse is held); `intent init` and `intent upgrade` write neither, and `intent claude upgrade --apply --skip-settings` declines both (the run reports them as `skipped` and applies the rest of canon). When the settings file it leaves wires the prompt gate, the same run installs the `in-session` skill if its releaser is absent; `--skip-settings` skips that too. Each hook runs `intent claude hook <name>`:
+`intent claude upgrade --apply` writes `.claude/settings.json` with its `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse` and `Stop` hooks when the file is absent or already Intent's (one carrying `intent claude hook`), holds an existing file that is not Intent's unless `--force`, merges into one that is (Intent's hook entries and deny rules are brought to the template's and every other key the project added is kept, and a file that does not parse is held), and seeds `.mcp.json` when it is absent, which declares `intent mcp` to Claude Code (a `.mcp.json` that names no `intent` server gets the template's entry and keeps every other server and key, one that names an `intent` server is left as it is, and one that does not parse is held); `intent init` and `intent upgrade` write neither, and `intent claude upgrade --apply --skip-settings` declines both (the run reports them as `skipped` and applies the rest of canon). When the settings file it leaves wires the prompt gate, the same run installs the `in-session` skill if its releaser is absent; `--skip-settings` skips that too. Each hook runs `intent claude hook <name>`:
 
 - `SessionStart` (matcher `startup|resume|clear|compact`) runs `session-context`, which prints the name of the project's directory (the last component of `$CLAUDE_PROJECT_DIR`, or of the working directory when that is unset), not a configured project name, then the git branch and short SHA, the first line of `intent/wip.md` that opens in bold (or else the first item under its `## DOING` heading), cut to 160 characters, and a prompt to run `/in-session`. Where the `in-session` skill is not installed, that last line says the gate is off and names `intent claude skills install in-session`.
 - `UserPromptSubmit` (strict gate) runs `require-in-session`, which blocks a prompt until `/in-session` has run in the session. This enforces loading coding-standards skills before any code discussion starts. A prompt that starts with `/` passes through, which is how `/in-session` itself gets in. The gate reads the prompt with `jq` where `jq` is on PATH, and from the raw payload where it is not, so it works either way; without `jq` its block message says so. On a prompt that passes, it also prints what `intent estate slots pending` prints, which Claude Code adds to the prompt: the slot asks waiting for the session that holds control of the host's slots, and nothing in any other session. That verb reads one small record for a session that is not the controller, takes no lock, asks no daemon and always exits 0, so it can neither block a prompt nor put text into one it does not concern.
+- `PreToolUse` (matcher `Grep|Bash`, timeout 10 s, because it runs before each Bash call) runs `pre-tool-index-first`. Before a search for one name (the Grep tool, or one `grep`, `rg` or `git grep` in a Bash command) that reads a file in the project, it asks the index for a definition of the name. When the index holds one and can answer for each path that the search reads, the hook adds one line that names the index question. It sets no `permissionDecision`, so the search runs and the permission rules apply unchanged, and it always exits 0.
+- `PostToolUse` (matcher `Grep|Bash`) runs `post-tool-symbol-context`. After a search for one name that reads a file in the project, it adds what the index knows about the name: its definitions first, then the places it occurs, at most 10 rows. It adds nothing when the index cannot answer for the paths in its answer, and it always exits 0. Both index hooks read a search with one shared reader, `search-request.bash`.
 - `Stop` runs `session-finish`. Claude Code runs a Stop hook at the end of every turn, not at the end of a session. When the tree is dirty, the hook names the uncommitted paths, the first few and a count of the rest, and gives no instruction: `/in-finish` commits, and it is a session-end step. It says nothing when the tree is clean or when git cannot say. The line is printed as a JSON `systemMessage`, which Claude Code shows in the transcript; a Stop hook's plain stdout may reach nobody. It always exits 0, because Claude Code reads a Stop hook's exit 2 as "refuse to stop".
 
 Why strict on `UserPromptSubmit`: soft reminders had low observed compliance in multi-turn sessions. A hard gate catches the case where the user forgets to load the session. There is no soft variant: a project that does not want the gate removes the `UserPromptSubmit` stanza from its `.claude/settings.json` and passes `--skip-settings` on later applies, because `intent claude upgrade --apply` otherwise brings Intent's entries in the file back to the template's, the `UserPromptSubmit` stanza among them. **`intent doctor` then reports the edited file as `root-file-behind`**, an advisory it prints and does not count, and the remedy that advisory names, `intent claude upgrade --apply`, is the rewrite that puts the gate back; a project that has opted out leaves the advisory standing.
@@ -225,7 +227,7 @@ Why strict on `UserPromptSubmit`: soft reminders had low observed compliance in 
 
 Why soft on `SessionStart` and `Stop`: these fire automatically, not in response to a user action. Blocking at these points would be surprising. A reminder has proven sufficient.
 
-Why no `PostToolUse` hook by default: it would fire on every `Write|Edit` during multi-step work — too noisy, too expensive in tokens. The install ships an advisory for it, `intent claude hook post-tool-advisory`, which runs `intent critic` on the file just edited and reports findings without ever blocking. Opting in takes two steps: set `post_tool_use_advisory: true` in `.intent_critic.yml`, and add a `PostToolUse` stanza (matcher `Write|Edit|MultiEdit`) running that command, in your own `.claude/settings.local.json`. The default `.claude/settings.json` omits the hook entirely. A second opt-in, `intent claude hook post-tool-symbol-context`, appends what the index knows about a symbol after a search whose pattern is that one symbol (the Grep tool, or one `grep`, `rg` or `git grep` in a Bash command); it is wired the same way, with matcher `Grep|Bash`, and is a project's decision because it changes what every session sees after every search.
+Why no critic `PostToolUse` hook by default: it would fire on every `Write|Edit` during multi-step work — too noisy, too expensive in tokens. The install ships an advisory for it, `intent claude hook post-tool-advisory`, which runs `intent critic` on the file just edited and reports findings without ever blocking. Opting in takes two steps: set `post_tool_use_advisory: true` in `.intent_critic.yml`, and add a `PostToolUse` stanza (matcher `Write|Edit|MultiEdit`) running that command, in your own `.claude/settings.local.json`. The default `.claude/settings.json` does not wire the advisory. The two index hooks below are a different case: each acts only on a search for one name, and each says nothing for any other tool call.
 
 ## D8. Critics run via git pre-commit hook
 
@@ -349,6 +351,30 @@ Ship shape (strict-gate default):
         ]
       }
     ],
+    "PreToolUse": [
+      {
+        "matcher": "Grep|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "intent claude hook pre-tool-index-first",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Grep|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "intent claude hook post-tool-symbol-context",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
     "Stop": [
       {
         "matcher": "",
@@ -365,7 +391,7 @@ Ship shape (strict-gate default):
 }
 ```
 
-This file is **byte-identical on every machine**: nothing in it is substituted at install time. The hooks are named through `intent claude hook <name>`, a thin runner in the installed tool that execs the shipped script with `bash`, passing stdin and the exit code through untouched. It accepts a closed list of names — `session-context`, `require-in-session`, `post-tool-advisory`, `post-tool-symbol-context`, `session-finish` — and resolves each script from the running binary's own install root (`lib/templates/.claude/scripts/<name>.sh`), never from `$INTENT_HOME`. The `matcher` field is a single string: a pipe-delimited alternation for `SessionStart`, and empty to match all events for `UserPromptSubmit` / `Stop`.
+This file is **byte-identical on every machine**: nothing in it is substituted at install time. The hooks are named through `intent claude hook <name>`, a thin runner in the installed tool that execs the shipped script with `bash`, passing stdin and the exit code through untouched. It accepts a closed list of names — `session-context`, `require-in-session`, `post-tool-advisory`, `post-tool-symbol-context`, `pre-tool-index-first`, `session-finish` — and resolves each script from the running binary's own install root (`lib/templates/.claude/scripts/<name>.sh`), never from `$INTENT_HOME`. The `matcher` field is a single string: a pipe-delimited alternation for `SessionStart`, and empty to match all events for `UserPromptSubmit` / `Stop`.
 
 How it works:
 

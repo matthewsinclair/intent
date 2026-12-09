@@ -306,6 +306,7 @@ pub const HOOKS: &[&str] = &[
   "require-in-session",
   "post-tool-advisory",
   "post-tool-symbol-context",
+  "pre-tool-index-first",
   "session-finish",
 ];
 

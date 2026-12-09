@@ -146,6 +146,20 @@ const CONSUMERS: &[(&str, &str, Policy)] = &[
     ),
   ),
   (
+    ".claude/scripts/pre-tool-index-first.sh",
+    "search",
+    Policy::Invokes(
+      "`|| true` plus `2>/dev/null` on `intent search --kind def <name> --json`, and the discard is the \
+       contract (ST4ef9a52 WP 9f8c7406). This is a PreToolUse hook with no `permissionDecision`: the grep \
+       runs whatever the hook prints, so the only thing a non-zero `intent` can cost is this hook's one \
+       line. **An empty or unreadable answer adds NOTHING and exits 0**, as an answer with no definition, \
+       or one that the index cannot give for the searched paths, does. The line also names `intent search` \
+       as a command for the Claude to run; the hook runs only the one call. What `intent search` owes it is \
+       that it prints its envelope on stdout and its diagnoses elsewhere, so a discarded stderr never \
+       removes part of the answer.",
+    ),
+  ),
+  (
     ".claude/scripts/post-tool-advisory.sh",
     "critic",
     Policy::Invokes(
