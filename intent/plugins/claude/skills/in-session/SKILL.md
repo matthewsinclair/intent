@@ -84,10 +84,12 @@ The whiteboard is the live cross-session coordination channel; `wip.md` is the p
 
 ### 6. Load Intent's index tool
 
-Claude Code defers each MCP tool until a ToolSearch call loads it, and a compact unloads the tools that were loaded. Load Intent's index tool now, so that a search for code by name goes to the index before grep:
+Intent's server marks `intent_search` to load at session start. Claude Code then loads `mcp__intent__intent_search` when the server connects, with no ToolSearch call. It defers the server's other tools. Make sure that the index tool is loaded, so that a search for code by name goes to the index before grep:
 
-- If `mcp__intent__intent_search` is deferred, load it with ToolSearch: `select:mcp__intent__intent_search`.
-- If the session has no `mcp__intent__` tools, the project declares no `intent` server in `.mcp.json`, or the user has not approved it. Ask the CLI the same questions through Bash: `intent search --kind def --lang <lang> <name> --json`, `intent search --context <name> --lang <lang> --json` or `intent search --outline <path> --json`. The CLI gives the same answer as the tool.
+- If the session lists `mcp__intent__intent_search` as a tool that you can call, it is loaded. Do not call ToolSearch for it.
+- If the session lists `mcp__intent__intent_search` as a deferred tool, eg in a Claude Code older than 2.1.285, load it with ToolSearch: `select:mcp__intent__intent_search`.
+- If the session says that the `intent` server is still connecting, load the tool with ToolSearch: `select:mcp__intent__intent_search`. ToolSearch waits for the server to connect.
+- If the session has no `mcp__intent__` tools and no `intent` server is connecting, the project declares no `intent` server in `.mcp.json`, or the user has not approved it. Ask the CLI the same questions through Bash: `intent search --kind def --lang <lang> <name> --json`, `intent search --context <name> --lang <lang> --json` or `intent search --outline <path> --json`. The CLI gives the same answer as the tool.
 
 ### 7. Confirm and proceed
 
@@ -105,7 +107,7 @@ Hold these regardless of which language skills get loaded above. They do not exp
 | Rationalisation                                | Reality                                                                   |
 | ---------------------------------------------- | ------------------------------------------------------------------------- |
 | "The skills loaded once already this session." | Only a skill the compact carried whole is active. Invoke the rest.        |
-| "I loaded the index tool before the compact."  | A compact unloads it. Step 6 loads it again.                              |
+| "I loaded the index tool before the compact."  | Step 6 runs again, and calls ToolSearch only in the cases it names.       |
 | "I can read each rule file on demand."         | Skills carry procedural orchestration, not just rule prose. Load them.    |
 | "Not a project, so run `intent init`."         | Never. Say `Not an Intent project, reestablishing context` and go on.     |
 | "Elixir-only -- no need for agnostic rules."   | Every language concretises the agnostic Rules of the Road in `AGENTS.md`. |
