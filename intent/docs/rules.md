@@ -2,7 +2,7 @@
 
 Rules are atomic, cite-able coding standards. Each rule is a small Markdown file with structured frontmatter that captures one principle or antipattern, with bad/good examples and a Detection heuristic. Rules are the single source of truth that skills reference and Critic subagents enforce.
 
-This document is the authoring guide: what rules are, how to author one, and how they are consumed. The references it points to live in `intent/plugins/claude/rules/_schema/`: `rule-schema.md` (every field and its consumer), `id-scheme.md`, `attribution-policy.md` and `CI-LIMITATIONS.md`.
+This document is the authoring guide: what rules are, how to author one, and how they are consumed. The field schema is `intent/plugins/claude/rules/_schema/rule-schema.md`, which ships with the tool and which `intent claude rules validate` reads. This guide does not ship.
 
 ## What rules are (and are not)
 
@@ -26,7 +26,7 @@ If two of these duplicate the same prose, the duplicate is the bug. The rule fil
 
 ```
 intent/plugins/claude/rules/
-├── _schema/                # Schema reference, ID scheme, attribution policy, CI limitations
+├── _schema/                # The field schema that the validator reads
 ├── _attribution/           # MIT notices for upstream-derived material
 ├── agnostic/               # Language-agnostic principles (Highlander, PFIC, Thin Coordinator, ...)
 │   └── <slug>/RULE.md
@@ -47,13 +47,19 @@ intent/plugins/claude/rules/
 └── content/{craft,style}/<slug>/RULE.md
 ```
 
-Agnostic rules omit example files. Elixir `code` and `test` rules have runnable `.exs` examples. The Elixir framework categories (`ash`, `phoenix`, `lv`) and the other packs are textual-only: their examples are fenced code blocks inside `RULE.md` (`_schema/CI-LIMITATIONS.md` says why).
+Agnostic rules omit example files. Elixir `code` and `test` rules have runnable `.exs` examples. The Elixir framework categories (`ash`, `phoenix`, `lv`) and the other packs are textual-only: their examples are fenced code blocks inside `RULE.md`. "Examples" below says why.
 
 ## Rule IDs
 
-Format: `IN-<LANG>-<CAT>-<NNN>`, eg `IN-AG-HIGHLANDER-001`, `IN-EX-TEST-001`, `IN-RS-CODE-005`, `IN-SH-CODE-002`. The language and category codes are in `_schema/id-scheme.md`.
+Format: `IN-<LANG>-<CAT>-<NNN>`, eg `IN-AG-HIGHLANDER-001`, `IN-EX-TEST-001`, `IN-SH-CODE-002`.
 
-The numeric suffix is permanent: once a rule ships, that suffix belongs to it for life. A rename changes the slug and records the old slug in `aliases:`; the ID never changes. A removed rule leaves a gap, and its suffix is not reused. This keeps external citations (release notes, blog posts, skill files) valid across releases.
+- `<LANG>` is two letters: `AG` agnostic, `EX` Elixir, `RS` Rust, `SW` Swift, `LU` Lua, `SH` shell (bash and zsh), `PR` prose, `AU` author, `CO` content. Shell has one code: a rule that differs by dialect is two rules, tagged `bash-specific` and `zsh-specific`.
+- `<CAT>` is an upper-case category code: `CODE`, `TEST`, `ASH`, `PHX`, `LV`, `STYLE`, `CRAFT`, or an agnostic rule's own code (`HIGHLANDER`, `PFIC`, `THIN-COORD`, `NO-SILENT`, `FIAT`). A new category in a language starts at `001`.
+- `<NNN>` is three digits, unique within its `<LANG>-<CAT>` bucket. The validator refuses four.
+
+The numeric suffix is permanent: once a rule ships, that suffix belongs to it for life. A rename changes the slug and records the old slug in `aliases:`; the ID never changes. A removed rule leaves a gap, and its suffix is not reused. This keeps external citations (release notes, blog posts, skill files) valid across releases. Cite a rule by its full ID in a rule body and in a skill.
+
+A new language needs a two-letter code, the `language` enum in `rule-schema.md`, a `rules/<lang>/` directory with a seed rule, and an entry in `LANGUAGES` in `native/rust/crates/intentsvcs/src/rules.rs`, or the pack is invisible to `intent claude rules list`. A pack with a headless critic goes in `HEADLESS_LANGUAGES` in `critic.rs`. A declarable pack with none (as `author` and `content`) must be a clean no-op in the `critic` handler in `intent-cli/src/render.rs`. A pack that is composed into others and not declared (as `agnostic` and `prose`) goes in `NON_DECLARABLE` in `rules.rs`.
 
 ## Anatomy of a RULE.md
 
@@ -79,10 +85,6 @@ summary: >
   Shape assertions (`assert is_struct`, `assert is_map`, `refute is_nil`) pass for
   any value of the right type. They do not prove the function did what the test
   claims. Assert on concrete fields and return shapes.
-principles:
-  - honest-data
-applies_when:
-  - "Any ExUnit test asserting on a return value of a fallible function"
 ---
 ```
 
@@ -128,9 +130,9 @@ IN-AG-HIGHLANDER-001  "There can be only one"
 Every agnostic rule must be pinned to something concrete, so that it cannot drift into vague wisdom. What it is pinned to depends on the kind of rule:
 
 - A **pattern** agnostic rule governs a code shape, and pins itself with `concretised_by:`, which lists every language rule that cites it in `references:`, and at least two.
-- A **procedural** agnostic rule governs an ACTION rather than a code shape, so there is no language-specific spelling of it to point at. It discharges the same obligation through `applies_when`, which must name the SITUATIONS the rule fires in, never virtues. _Do not fabricate authority_ is vague wisdom; _any moment a row is blocking you and closing it would unblock you_ is a situation a reader can recognise they are standing in.
+- A **procedural** agnostic rule governs an ACTION rather than a code shape, so there is no language-specific spelling of it to point at. It discharges the same obligation through its `## When This Applies` section, which must name the SITUATIONS the rule fires in, never virtues. _Do not fabricate authority_ is vague wisdom; _any moment a row is blocking you and closing it would unblock you_ is a situation a reader can recognise they are standing in.
 
-A procedural rule with an empty or aspirational `applies_when` fails the requirement exactly as a pattern rule with no `concretised_by:` would. `IN-AG-RED-CONTROL-001` and `IN-AG-FIAT-001` are the procedural members.
+A procedural rule with an empty or aspirational `## When This Applies` fails the requirement exactly as a pattern rule with no `concretised_by:` would. `IN-AG-RED-CONTROL-001` and `IN-AG-FIAT-001` are the procedural members.
 
 When you author a new language-specific rule, check first whether an agnostic rule already covers the principle. If yes, set `references:` to the agnostic rule, name its principle in `principles:`, and add your new rule's ID to the agnostic rule's `concretised_by:`. `intent claude rules validate` refuses the rule, naming the file to edit, while any of the three disagrees; `references:` is the home of record, and the short-name is the principle's directory (`highlander` for `IN-AG-HIGHLANDER-001`). If no agnostic rule exists, consider whether the principle is genuinely cross-language, and if so author the agnostic rule first.
 
@@ -141,10 +143,23 @@ When you author a new language-specific rule, check first whether an agnostic ru
 3. **Copy the exemplar.** `intent/plugins/claude/rules/elixir/test/strong-assertions/` is the canonical full-form example (frontmatter + sections + runnable examples). For agnostic rules, copy any directory under `rules/agnostic/`.
 4. **Fill the frontmatter** per `_schema/rule-schema.md`.
 5. **Write the H2 sections.** Be substantive in `## When This Does Not Apply`: it is what prevents Critic noise.
-6. **Author examples.** Elixir `test` rules get runnable `good_test.exs` / `bad_test.exs`, and Elixir `code` rules `good.exs` / `bad.exs`. Both must exit 0 and start with `# EXPECTED: passes`, and the rule's slug goes in `runnable_code_rules` or `runnable_test_rules` in `tests/unit/rule_pack_elixir_runnable.bats`, or its examples never run. Every other rule embeds its examples inline as fenced code blocks. Two-space indentation is mandatory throughout (`_schema/rule-schema.md`, "Formatting invariants").
+6. **Author examples.** Elixir `test` rules get runnable `good_test.exs` / `bad_test.exs`, and Elixir `code` rules `good.exs` / `bad.exs`. Both must exit 0 and start with `# EXPECTED: passes`, and the rule's slug goes in `runnable_code_rules` or `runnable_test_rules` in `tests/unit/rule_pack_elixir_runnable.bats`, or its examples never run. Every other rule embeds its examples inline as fenced code blocks. Two-space indentation is mandatory throughout ("Examples" below).
 7. **Validate.** Run `intent claude rules validate <id>` (see Validation).
 8. **Wire it up.** If a skill should reference the new rule, add the ID to the skill's `rules:` frontmatter list. A Critic picks the rule up from `intent claude rules list` with no further wiring.
 9. **Attribution.** If the rule borrows from `elixir-test-critic`, set `upstream_id:` and add a row to `_attribution/elixir-test-critic.md` (see Attribution).
+
+## Examples
+
+Elixir is a development dependency of Intent, because the bats suite runs the Elixir rule examples and the autopsy skill's script. So Elixir `code` and `test` rules ship runnable examples:
+
+- `good_test.exs` and `bad_test.exs` for a test rule, `good.exs` and `bad.exs` for a code rule. Each starts with `Mix.install([])`, and a test example calls `ExUnit.start(autorun: true)`.
+- Both files exit 0. A critic finds a break by reading the source, not by running it, and many antipatterns pass ExUnit. A snippet that would not compile goes in `## Bad` as a fenced block, not in a `bad.exs`.
+- Line 1 of each file is `# EXPECTED: passes`. A bad example says on line 2 what the antipattern is.
+- Run each with standalone `elixir <rule-dir>/good_test.exs`: `mix test` cannot run them, because `Mix.install/2` refuses inside a Mix project. `tests/unit/rule_pack_elixir_runnable.bats` runs every listed rule's examples in CI.
+
+Rust, Swift, Lua, shell and the prose packs use textual examples: fenced blocks under `## Bad` and `## Good`. Nothing compiles them, because CI would need each runtime and each edition or dialect. They teach, so make them correct and cite a canonical source (an API guideline, a lint name, a proposal number) in Further Reading. When a critic flags a false positive, fix the Detection section.
+
+Code in a rule, in a fence or an `.exs` file, uses two-space indentation, whatever the language's own convention. A line indented more than two columns deeper than the line above it breaks this, except a continuation aligned under an opening construct.
 
 ## Validation
 
@@ -159,7 +174,7 @@ intent claude rules validate path/to/RULE.md        # Validate one by path
 What it checks:
 
 - YAML frontmatter parses
-- Every key in the `### Required fields` table of `_schema/rule-schema.md` is present and non-empty (`id`, `title`, `language`, `category`, `severity`, `summary`, `principles`, `applies_when`)
+- Every key in the `### Required fields` table of `_schema/rule-schema.md` is present and non-empty (`id`, `title`, `language`, `category`, `severity`, `summary`)
 - `id` starts `IN-`, ends in a three-digit number, and has at least two uppercase-or-digit segments between (no language-code list is checked)
 - If `upstream_id:` is set (and not `null`), some `_attribution/*.md` has a row pairing this rule's id with that slug
 - Every id cited in `references:`, `concretised_by:`, `related_rules:` or `conflicts_with:` is declared by a rule in the library
@@ -171,14 +186,7 @@ It does not check sections or run examples. Findings go to stderr as `error: <pa
 
 ## How skills reference rules
 
-Skills cite rules by ID. The rule file owns the prose; the skill is a thin pointer. Example from `in-elixir-essentials/SKILL.md`:
-
-```markdown
-| Rule ID          | Slug                              | What it enforces                                     |
-| ---------------- | --------------------------------- | ---------------------------------------------------- |
-| `IN-EX-CODE-001` | `pattern-match-over-conditionals` | Multi-clause heads beat nested `if`/`case` on shape. |
-| `IN-EX-CODE-002` | `tagged-tuple-returns`            | `{:ok, v}` / `{:error, r}` instead of bare `nil`.    |
-```
+Skills cite rules by ID. The rule file owns the prose; the skill is a thin pointer, eg the rule-id table in `in-elixir-essentials/SKILL.md`.
 
 The skill says "here are the rules that apply when this skill is loaded; read the RULE.md file when the situation matches". The skill never restates a rule's prose: that would create a Highlander violation between the skill and the rule.
 
@@ -194,14 +202,20 @@ Extension rule packs at `~/.local/share/intent/ext/<name>/rules/<lang>/<category
 
 ## Attribution
 
-Intent's rule schema is compatible with [`iautom8things/elixir-test-critic`](https://github.com/iautom8things/elixir-test-critic) (MIT, copyright 2026 Manuel Zubieta). A rule that lifts a principle or Detection heuristic from it sets `upstream_id:` and has a row in `_attribution/elixir-test-critic.md`; `_schema/attribution-policy.md` gives the tiers and the steps. Upstream rules are not part of Intent's discovery, and no Critic loads them, even when the upstream plugin is installed under `~/.claude/plugins/elixir-test-critic/`. A copied upstream rule keeps an `ETC-*` id that `intent claude rules validate` refuses.
+Intent's rule schema is compatible with [`iautom8things/elixir-test-critic`](https://github.com/iautom8things/elixir-test-critic) (MIT, copyright 2026 Manuel Zubieta), pinned at the commit that `_attribution/elixir-test-critic.md` names. Re-pinning is its own steel thread, and it re-audits every `upstream_id:`.
+
+There are three levels of borrowing:
+
+1. **Topical overlap.** The rule is Intent's own work. No `upstream_id:`, no attribution row.
+2. **A borrowed principle or Detection heuristic**, written in Intent's voice. Set `upstream_id:` to the upstream rule's slug (the last segment of its directory), add a row to the "Rules derived" table of `_attribution/elixir-test-critic.md`, and cite the upstream rule in Further Reading. The validator refuses an `upstream_id:` with no row whose first two cells are the backticked id and slug.
+3. **A substantial portion**: verbatim prose, literal example code, or a whole rule. Intent avoids this level. A rule that reaches it carries the full MIT notice inline.
+
+Set `upstream_id:` when the Problem's central insight, the Detection heuristic, or the example comes from upstream. Never set it on an agnostic rule or a rule outside the Elixir pack: upstream is Elixir-only. Cite other sources in `sources:` and Further Reading. When a rule with `upstream_id:` is deleted, delete its attribution row too. Upstream rules are not part of Intent's discovery, and no Critic loads them, even when the upstream plugin is installed under `~/.claude/plugins/elixir-test-critic/`. A copied upstream rule keeps an `ETC-*` id that `intent claude rules validate` refuses.
 
 ## See also
 
-- `intent/plugins/claude/rules/_schema/rule-schema.md`: authoritative schema reference (every field, every consumer, schema evolution)
-- `intent/plugins/claude/rules/_schema/id-scheme.md`: full ID scheme reference
-- `intent/plugins/claude/rules/_schema/attribution-policy.md`: full attribution policy
-- `intent/plugins/claude/rules/_schema/CI-LIMITATIONS.md`: runnable (Elixir) vs textual (other languages) examples
+- `intent/plugins/claude/rules/_schema/rule-schema.md`: the field schema and the body sections
+- `intent/plugins/claude/rules/_attribution/elixir-test-critic.md`: the MIT notice and the derived-rule table
 - `intent/docs/critics.md`: the Critic contract (`intent claude rules contract` prints it from the install)
 - `intent/docs/writing-extensions.md`: author rule packs as extensions
 - `intent claude rules --help`: the `intent claude rules` command reference

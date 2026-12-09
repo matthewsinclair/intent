@@ -142,7 +142,7 @@ severity_min: warning
 
 Who reads which key: the headless runner (`intent critic`) reads only `disabled`; the pre-commit gate reads `severity_min`, falling back to `style` when `show_all: true` is set and `severity_min` is not, and passes it as `--severity-min`; the critic subagents honour `disabled`, `severity_min` and `show_all`; `post_tool_use_advisory` is read only by the `post-tool-advisory` hook body, which ships in the Intent install (`lib/templates/.claude/scripts/post-tool-advisory.sh`) and runs through `intent claude hook post-tool-advisory` once the project adds that stanza to its own `.claude/settings.local.json`.
 
-The install template is `lib/templates/_intent_critic.yml`; `intent claude upgrade --apply` seeds it only when the project has no `.intent_critic.yml`, and overwrites an existing one only with `--force`. A worked sample with example `disabled:` entries lives at `intent/plugins/claude/rules/_schema/sample-intent-critic.yml`.
+The install template is `lib/templates/_intent_critic.yml`; `intent claude upgrade --apply` seeds it only when the project has no `.intent_critic.yml`, and overwrites an existing one only with `--force`. The template carries a commented `disabled:` example.
 
 Behaviour under edge conditions:
 

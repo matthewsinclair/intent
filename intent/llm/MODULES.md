@@ -57,34 +57,31 @@
 
 Single source of truth for rule content. Skills reference by ID; Critic subagents enforce.
 
-| Concern                   | THE Module                                                       | Notes                                                                                                          |
-| ------------------------- | ---------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Schema reference          | `intent/plugins/claude/rules/_schema/rule-schema.md`             | Frontmatter fields, body sections, runnable-example contract                                                   |
-| ID scheme                 | `intent/plugins/claude/rules/_schema/id-scheme.md`               | `IN-<LANG>-<CAT>-<NNN>`, rename discipline                                                                     |
-| Attribution policy        | `intent/plugins/claude/rules/_schema/attribution-policy.md`      | Borrowing tiers, `upstream_id:`, MIT notice structure                                                          |
-| CI limitations            | `intent/plugins/claude/rules/_schema/CI-LIMITATIONS.md`          | Runnable (Elixir) vs textual (Rust/Swift/Lua)                                                                  |
-| Critic contract           | `intent/docs/critics.md`                                         | Input/output/rule-loading for `critic-*`                                                                       |
-| Exemplar rule             | `intent/plugins/claude/rules/elixir/test/strong-assertions/`     | Copy-from template for new rules: RULE.md + good_test.exs + bad_test.exs                                       |
-| Attribution notice        | `intent/plugins/claude/rules/_attribution/elixir-test-critic.md` | MIT notice + pinned commit + derived-rule table                                                                |
-| Agnostic rule pack (WP04) | `intent/plugins/claude/rules/agnostic/`                          | Pattern: Highlander, PFIC, Thin Coordinator, No Silent Errors. Procedural: Red Control, Fiat Close             |
-| Elixir rule pack (WP05)   | `intent/plugins/claude/rules/elixir/`                            | Rules across code, test, ash, phoenix, lv categories; `intent claude rules list --lang elixir` enumerates them |
-| Rust rule pack (WP06)     | `intent/plugins/claude/rules/rust/`                              | Textual-only per CI-LIMITATIONS; `intent claude rules list --lang rust` enumerates them                        |
-| Swift rule pack (WP06)    | `intent/plugins/claude/rules/swift/`                             | Textual-only; `intent claude rules list --lang swift` enumerates them                                          |
-| Lua rule pack (WP06)      | `intent/plugins/claude/rules/lua/`                               | Textual-only; `intent claude rules list --lang lua` enumerates them                                            |
-| Shell rule pack (WP12)    | `intent/plugins/claude/rules/shell/`                             | bash + zsh; `intent claude rules list --lang shell` enumerates them                                            |
+| Concern                   | THE Module                                                       | Notes                                                                                                                          |
+| ------------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Schema reference          | `intent/plugins/claude/rules/_schema/rule-schema.md`             | Frontmatter fields and body sections; the authoring guide `intent/docs/rules.md` holds the id scheme, attribution and examples |
+| Critic contract           | `intent/docs/critics.md`                                         | Input/output/rule-loading for `critic-*`                                                                                       |
+| Exemplar rule             | `intent/plugins/claude/rules/elixir/test/strong-assertions/`     | Copy-from template for new rules: RULE.md + good_test.exs + bad_test.exs                                                       |
+| Attribution notice        | `intent/plugins/claude/rules/_attribution/elixir-test-critic.md` | MIT notice + pinned commit + derived-rule table                                                                                |
+| Agnostic rule pack (WP04) | `intent/plugins/claude/rules/agnostic/`                          | Pattern: Highlander, PFIC, Thin Coordinator, No Silent Errors. Procedural: Red Control, Fiat Close                             |
+| Elixir rule pack (WP05)   | `intent/plugins/claude/rules/elixir/`                            | Rules across code, test, ash, phoenix, lv categories; `intent claude rules list --lang elixir` enumerates them                 |
+| Rust rule pack (WP06)     | `intent/plugins/claude/rules/rust/`                              | Textual-only examples; `intent claude rules list --lang rust` enumerates them                                                  |
+| Swift rule pack (WP06)    | `intent/plugins/claude/rules/swift/`                             | Textual-only; `intent claude rules list --lang swift` enumerates them                                                          |
+| Lua rule pack (WP06)      | `intent/plugins/claude/rules/lua/`                               | Textual-only; `intent claude rules list --lang lua` enumerates them                                                            |
+| Shell rule pack (WP12)    | `intent/plugins/claude/rules/shell/`                             | bash + zsh; `intent claude rules list --lang shell` enumerates them                                                            |
 
 ## Subagents: Critic Family (v2.9.0 / WP07)
 
 Thin orchestrators: read rules, apply Detection to target files, report findings. Modes: `code`, `test`.
 
-| Concern             | THE Module                                                     | Notes                                                                                                                            |
-| ------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Elixir critic       | `intent/plugins/claude/subagents/critic-elixir/`               | agent.md + metadata.json; code/test modes                                                                                        |
-| Rust critic         | `intent/plugins/claude/subagents/critic-rust/`                 | code/test modes                                                                                                                  |
-| Swift critic        | `intent/plugins/claude/subagents/critic-swift/`                | code/test modes                                                                                                                  |
-| Lua critic          | `intent/plugins/claude/subagents/critic-lua/`                  | code/test modes                                                                                                                  |
-| Shell critic (WP12) | `intent/plugins/claude/subagents/critic-shell/`                | bash + zsh detection via shebang; code mode only                                                                                 |
-| Per-project config  | `intent/plugins/claude/rules/_schema/sample-intent-critic.yml` | Worked sample `.intent_critic.yml` with example `disabled:` entries; the installed default is `lib/templates/_intent_critic.yml` |
+| Concern             | THE Module                                       | Notes                                                                   |
+| ------------------- | ------------------------------------------------ | ----------------------------------------------------------------------- |
+| Elixir critic       | `intent/plugins/claude/subagents/critic-elixir/` | agent.md + metadata.json; code/test modes                               |
+| Rust critic         | `intent/plugins/claude/subagents/critic-rust/`   | code/test modes                                                         |
+| Swift critic        | `intent/plugins/claude/subagents/critic-swift/`  | code/test modes                                                         |
+| Lua critic          | `intent/plugins/claude/subagents/critic-lua/`    | code/test modes                                                         |
+| Shell critic (WP12) | `intent/plugins/claude/subagents/critic-shell/`  | bash + zsh detection via shebang; code mode only                        |
+| Per-project config  | `lib/templates/_intent_critic.yml`               | The template `.intent_critic.yml`, with a commented `disabled:` example |
 
 ## Subagents: Advisory Family
 

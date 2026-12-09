@@ -732,7 +732,7 @@ impl Schema {
 
 /// `(intent rule id, upstream slug)` pairs from the attribution tables.
 ///
-/// **THE PAIR, NOT THE ID.** `attribution-policy.md` requires a rule carrying
+/// **THE PAIR, NOT THE ID.** The attribution rule in `intent/docs/rules.md` requires a rule carrying
 /// `upstream_id:` to have a MATCHING row, and a row matches on both halves: an
 /// id present under the wrong slug is a mis-filed attribution, which is the
 /// thing a licence audit would care about and the thing an id-only check cannot

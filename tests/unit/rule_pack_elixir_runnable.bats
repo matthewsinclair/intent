@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 # Tests that every runnable Elixir rule example exits 0 under standalone `elixir`.
 #
-# The schema contract (rule-schema.md § Exit code contract) says both `good*.exs`
+# The schema contract (rule-schema.md, "Examples") says both `good*.exs`
 # and `bad*.exs` MUST exit 0. Critics detect antipatterns by reading source;
 # runtime failure would force awkward contrivances in the bad examples and
 # would not match the way Critics actually work.

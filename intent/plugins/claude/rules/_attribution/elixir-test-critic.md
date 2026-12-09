@@ -2,7 +2,7 @@
 
 Intent's rule library adopts schema and principle content from the upstream `elixir-test-critic` project. This file is the single canonical source of MIT attribution: copyright notice, pinned commit, and the list of Intent rules that derive from upstream.
 
-Schema and discipline for this file are defined in `../_schema/attribution-policy.md`.
+The authoring guide, https://github.com/matthewsinclair/intent/blob/main/intent/docs/rules.md, says when a rule needs a row here.
 
 ## Source
 
@@ -15,7 +15,7 @@ Schema and discipline for this file are defined in `../_schema/attribution-polic
 | Pin date               | 2026-04-22                                          |
 | Upstream branch at pin | `main`                                              |
 
-The pinned commit is load-bearing. Every Intent rule with `upstream_id:` references an upstream rule at this exact commit. Upstream changes after the pin do not affect Intent rules; re-pinning is a dedicated future-ST concern (see "Re-pinning" below).
+The pinned commit is load-bearing. Every Intent rule with `upstream_id:` references an upstream rule at this exact commit. Upstream changes after the pin do not affect Intent rules; re-pinning is its own steel thread (see "Re-pinning" below).
 
 ## License (MIT)
 
@@ -57,30 +57,21 @@ These Intent rules borrow principle and/or Detection heuristic from upstream rul
 
 Voice, runnable examples, and section structure are Intent's. Upstream is credited by slug in each rule's "Further Reading" section.
 
-The `intent claude rules validate` tool enforces the invariant that every rule with `upstream_id:` set has a matching row here. The tiers are defined in `../_schema/attribution-policy.md`.
+`intent claude rules validate` refuses a rule whose `upstream_id:` has no matching row here.
 
-## Substantially derived rules
-
-If a rule crosses into Tier 3, add a row here and inline the full MIT notice above into that rule's `RULE.md` body.
-
-| Intent rule | Upstream slug | What was copied | MIT notice location |
-| ----------- | ------------- | --------------- | ------------------- |
-
-_No rows._
+No rule is substantially derived from upstream, and no upstream reference dangles.
 
 ## Schema compatibility
 
-Intent's rule schema (see `../_schema/rule-schema.md`) adopts upstream's frontmatter shape. Intent adds these optional fields that upstream tools ignore:
+Intent's rule schema (`../_schema/rule-schema.md`) adopts upstream's frontmatter shape. Intent adds these optional fields that upstream tools ignore:
 
 - `upstream_id:`: pointer to source slug
-- `language:`: REQUIRED, not optional; one of `agnostic`, `elixir`, `rust`, `swift`, `lua`, `shell`, `prose`, `author`, `content`
+- `language:`: required
 - `applies_to:`: machine-readable glob patterns
 - `references:`, `concretised_by:`, `conflicts_with:`: Intent cross-references (`related_rules:` is upstream's own field, which Intent shares)
-- `aliases:`: previous slugs, kept as a record for readers; nothing resolves them (`intent claude rules show` matches the id only)
+- `aliases:`: previous slugs, for readers
 
 Upstream rules do not drop into Intent's discovery unchanged. An upstream rule has no `language:` (required here), its `ETC-` id fails `intent claude rules validate`'s id check, and its `related_rules:` cite `ETC-` ids no Intent rule declares; porting one means rewriting it as an Intent rule, as the three above were. Intent does not publish rules upstream.
-
-Upstream uses `## When This Applies` / `## When This Does Not Apply` for Markdown section headings; Intent adopts the same wording verbatim for compatibility.
 
 ## Re-pinning
 
@@ -90,9 +81,9 @@ Re-pinning to a new upstream commit is a scope-bearing change, not a patch or sl
 2. Diff upstream rules at the new SHA against the pinned versions at `1d9aa40700dab7370b4abd338ce11b922e914b14`.
 3. For each Intent rule with `upstream_id:`:
    - If upstream slug unchanged and principle unchanged: no action.
-   - If upstream slug renamed: update the rule's `upstream_id:` and add a row to "Attribution notes" below.
+   - If upstream slug renamed: update the rule's `upstream_id:` and its row above.
    - If upstream principle changed materially: review the Intent rule for drift; rewrite if needed.
-   - If upstream rule removed: keep Intent rule; add entry to "Dangling upstream references" below.
+   - If upstream rule removed: keep Intent rule, and say here that its upstream reference dangles.
 4. Update the `Pinned commit` and `Pin date` fields in the Source table.
 5. Update the `curl` commit-verification snippet's SHA below.
 6. Run `intent claude rules validate` full pass.
@@ -107,26 +98,3 @@ curl -fsSL https://api.github.com/repos/iautom8things/elixir-test-critic/commits
   | jq -r '.sha'
 # Expected: 1d9aa40700dab7370b4abd338ce11b922e914b14
 ```
-
-Fetch a specific rule's RULE.md at the pin to verify a slug:
-
-```bash
-curl -fsSL "https://raw.githubusercontent.com/iautom8things/elixir-test-critic/1d9aa40700dab7370b4abd338ce11b922e914b14/rules/core/no-process-sleep/RULE.md"
-```
-
-If either returns 404 or an unexpected SHA, upstream has rewritten history. That is a signal for a full re-audit, not a silent re-pin.
-
-## Dangling upstream references
-
-If a future re-pin finds that upstream has removed a rule that Intent currently references, list it here. The Intent rule stands on its own; the attribution remains historical.
-
-| Intent rule | Upstream slug (removed) | Removed at upstream SHA | Date | Note |
-| ----------- | ----------------------- | ----------------------- | ---- | ---- |
-
-_No rows._
-
-## Attribution notes
-
-Free-form log for non-trivial attribution events: re-pin discoveries, upstream slug renames, contested borrows, tier reassessments. One entry per event, newest first.
-
-- _No entries yet._

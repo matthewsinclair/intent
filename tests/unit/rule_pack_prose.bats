@@ -97,7 +97,7 @@ EOF
 }
 
 # ====================================================================
-# Textual-examples invariant (prose has no runtime -- CI-LIMITATIONS)
+# Textual-examples invariant (prose has no runtime)
 # ====================================================================
 
 @test "prose pack: each rule has a fenced markdown block in Bad section" {

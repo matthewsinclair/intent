@@ -6,9 +6,7 @@
 #   - critic-<lang> subagents          (LLM review via Task(...))
 #
 # Full schema and behaviour notes: intent/docs/critics.md in the Intent
-# source repository (https://github.com/matthewsinclair/intent). A worked
-# example with disabled rules and reasons, sample-intent-critic.yml, sits
-# beside the rule schema in the same repository.
+# source repository (https://github.com/matthewsinclair/intent).
 
 # Minimum severity to report and to block commits on.
 # Valid values: critical | warning | recommendation | style. Default: warning.
@@ -23,6 +21,9 @@ severity_min: warning
 # Rule IDs to suppress entirely for this project. Each entry should be
 # commented with a trailing `# reason: ...` so future readers understand
 # why the project opted out. Unknown rule IDs are tolerated silently.
+# For example:
+# disabled:
+#   - IN-EX-CODE-003 # reason: <why this project opts out>
 disabled: []
 
 # Opt-in PostToolUse critic advisory. When set to `true`, the

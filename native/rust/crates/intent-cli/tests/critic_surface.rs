@@ -948,6 +948,87 @@ fn a_staged_rule_example_is_skipped_and_named_while_a_named_one_is_read() {
   );
 }
 
+/// **A rule example in a checkout of the library is skipped, though the run
+/// loaded another library; the same file beside no rule fires.** The gate runs
+/// the `intent` on `PATH`, which loads its own install's library. A worktree that
+/// edits the library staged its rule examples under no root the run loaded, and
+/// the gate refused the commit on the bad examples' intended faults. The library
+/// is known by the `RULE.md` beside a file, as the critic contract says.
+#[test]
+fn a_staged_file_beside_a_rule_is_skipped_when_the_run_loaded_another_library() {
+  let dir = tempfile::tempdir().expect("tempdir");
+  let root = dir.path();
+  std::fs::create_dir_all(root.join("intent/.config")).expect("config dir");
+  std::fs::write(
+    root.join("intent/.config/config.json"),
+    r#"{"intent_version":"3.0.0","project_name":"CriticCheckout","author":"t","created_date":"2026-04-24T00:00:00Z"}"#,
+  )
+  .expect("project marker");
+  // The library the run loads, outside the checkout.
+  let loaded = tempfile::tempdir().expect("loaded library");
+  let loaded_rule = loaded.path().join("elixir/test/strong-assertions");
+  std::fs::create_dir_all(&loaded_rule).expect("loaded rule dir");
+  std::fs::copy(fixture("RULE.md"), loaded_rule.join("RULE.md")).expect("copy the rule");
+  // The checkout's own copy of the library, with a bad example beside its rule,
+  // and the same bad example in the project's own code, beside no rule.
+  let example = "intent/plugins/claude/rules/elixir/test/strong-assertions/bad_test.exs";
+  let project = "test/accounts/bad_test.exs";
+  for (to, with_rule) in [(example, true), (project, false)] {
+    let path = root.join(to);
+    let parent = path.parent().expect("parent");
+    std::fs::create_dir_all(parent).expect("mkdir");
+    std::fs::copy(fixture("bad_test.exs"), &path).expect("copy the example");
+    if with_rule {
+      std::fs::copy(fixture("RULE.md"), parent.join("RULE.md")).expect("copy the rule");
+    }
+  }
+  for args in [vec!["init", "-q", "."], vec!["add", example, project]] {
+    let st = Command::new("git")
+      .args(&args)
+      .current_dir(root)
+      .status()
+      .expect("git");
+    assert!(st.success(), "fixture setup failed: git {args:?}");
+  }
+  let run = crate::common::intent()
+    .args([
+      "critic",
+      "elixir",
+      "--rules",
+      loaded.path().to_str().unwrap(),
+      "--staged",
+      "--severity-min",
+      "critical",
+      "--format",
+      "json",
+    ])
+    .current_dir(root)
+    .output()
+    .expect("run the v3 binary");
+  let v: serde_json::Value = serde_json::from_str(&out(&run)).expect("json");
+  assert_eq!(
+    v["skipped_library"],
+    serde_json::json!([example]),
+    "the example beside its rule is skipped and named: {v}"
+  );
+  let fired: Vec<&str> = v["findings"]
+    .as_array()
+    .expect("findings")
+    .iter()
+    .filter_map(|f| f["file"].as_str())
+    .collect();
+  assert!(
+    !fired.is_empty() && fired.iter().all(|f| *f == project),
+    "the same bytes beside no rule fire, and only there: {v}"
+  );
+  assert_eq!(
+    run.status.code(),
+    Some(1),
+    "a finding in the project's own code still blocks.\nstderr: {}",
+    err(&run)
+  );
+}
+
 /// Issue 0437: **IN-RS-CODE-004's proxy reads the `Result`'s own error type,
 /// never the last parameter of a generic inside it.** The gate refused a
 /// `BTreeMap<String, String>` collected into a `Result` whose error is

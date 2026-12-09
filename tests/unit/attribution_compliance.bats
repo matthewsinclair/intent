@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 # Tests for MIT attribution compliance of elixir-test-critic-derived rules.
 #
-# Guards the invariant declared in rules/_schema/attribution-policy.md:
+# Guards the invariant declared in intent/docs/rules.md, "Attribution":
 #   Every rule with `upstream_id:` set in its frontmatter MUST have a
 #   matching row in the attribution file's "Rules derived from upstream
 #   principles" table. Without this invariant, MIT attribution silently

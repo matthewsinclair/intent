@@ -7,11 +7,11 @@
 #   1. The headless runner (`intent critic`): honours `disabled:` per rule.
 #   2. The pre-commit hook: reads `severity_min:` and passes it through as
 #      --severity-min (falling back to warning on invalid values).
-# These tests exercise both, plus structural checks of the shipped sample.
+# These tests exercise both, plus structural checks of the shipped template.
 
 load "../lib/test_helper.bash"
 
-SAMPLE="${INTENT_PROJECT_ROOT}/intent/plugins/claude/rules/_schema/sample-intent-critic.yml"
+SAMPLE="${INTENT_PROJECT_ROOT}/lib/templates/_intent_critic.yml"
 HOOK="${INTENT_PROJECT_ROOT}/lib/templates/hooks/pre-commit.sh"
 
 setup() {
@@ -29,28 +29,28 @@ teardown() {
 }
 
 # ====================================================================
-# Sample file shipped at rules/_schema/ (structural)
+# The template that seeds a project's .intent_critic.yml (structural)
 # ====================================================================
 
-@test "config: sample file exists at rules/_schema/" {
+@test "config: the template exists at lib/templates/" {
   assert_file_exists "$SAMPLE"
 }
 
-@test "config: sample file documents the three schema keys" {
+@test "config: the template documents the three schema keys" {
   assert_file_contains "$SAMPLE" "disabled:"
   assert_file_contains "$SAMPLE" "severity_min:"
   assert_file_contains "$SAMPLE" "show_all:"
 }
 
-@test "config: sample disabled entries carry a # reason comment" {
+@test "config: the template's disabled example carries a # reason comment" {
   local lines_with_ids lines_with_reasons
-  lines_with_ids=$(grep -cE '^  - IN-[A-Z]{2,3}-' "$SAMPLE")
-  lines_with_reasons=$(grep -cE '^  - IN-[A-Z]{2,3}-.*# reason:' "$SAMPLE")
+  lines_with_ids=$(grep -cE '^#   - IN-[A-Z]{2,3}-' "$SAMPLE")
+  lines_with_reasons=$(grep -cE '^#   - IN-[A-Z]{2,3}-.*# reason:' "$SAMPLE")
   [ "$lines_with_ids" -gt 0 ]
   [ "$lines_with_ids" = "$lines_with_reasons" ]
 }
 
-@test "config: critics.md documents every sample key" {
+@test "config: critics.md documents every template key" {
   local docs="${INTENT_PROJECT_ROOT}/intent/docs/critics.md"
   assert_file_exists "$docs"
   assert_file_contains "$docs" "disabled"

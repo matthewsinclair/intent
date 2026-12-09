@@ -5,9 +5,8 @@
 #   - intent claude hook post-tool-advisory (opt-in PostToolUse advisory; the body ships in the Intent install)
 #   - critic-<lang> subagents          (LLM review via Task(...))
 #
-# Full schema and behaviour notes: intent/docs/critics.md at the Intent
-# install. A worked example with disabled rules and reasons ships there
-# too (intent/plugins/claude/rules/_schema/sample-intent-critic.yml).
+# Full schema and behaviour notes: intent/docs/critics.md, which
+# `intent claude rules contract` prints from the install.
 
 # Minimum severity to report and to block commits on. Read by the pre-commit
 # gate, which passes it to `intent critic` as --severity-min; `intent critic`

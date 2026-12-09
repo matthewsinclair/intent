@@ -6,7 +6,7 @@
 #   2. ID assignment — each rule declares its canonical IN-RS-* id.
 #   3. Validator agreement — each rule passes `intent claude rules validate`.
 #   4. Textual-examples invariant — each rule carries its declared example fence
-#      in ## Bad / ## Good, not sibling `.rs` files (per CI-LIMITATIONS.md). The
+#      in ## Bad / ## Good, not sibling `.rs` files (intent/docs/rules.md, "Examples"). The
 #      fence is the third catalogue column: `rust` for a code rule, `toml` for a
 #      Cargo-config rule, whose examples are written in Cargo.toml (vc, AC-00.6).
 
@@ -90,7 +90,7 @@ EOF
 }
 
 # ====================================================================
-# Textual-examples invariant (CI-LIMITATIONS.md)
+# Textual-examples invariant (intent/docs/rules.md, "Examples")
 # ====================================================================
 
 @test "rust pack: each rule has its declared fence in the Bad section" {
@@ -121,7 +121,7 @@ EOF
   local stray
   stray=$(find "$RUST_ROOT" -name '*.rs' -type f)
   [ -z "$stray" ] || {
-    echo "rust pack: unexpected .rs files present (textual-only per CI-LIMITATIONS.md):" >&2
+    echo "rust pack: unexpected .rs files present (textual-only: intent/docs/rules.md, Examples):" >&2
     echo "$stray" >&2
     return 1
   }

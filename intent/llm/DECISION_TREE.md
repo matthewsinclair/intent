@@ -67,7 +67,7 @@
 **Is it Rust / Swift / Lua / Shell-specific?**
 
 - `intent/plugins/claude/rules/{rust,swift,lua,shell}/<category>/<slug>/RULE.md`
-- Textual examples only (per `_schema/CI-LIMITATIONS.md`)
+- Textual examples only (`intent/docs/rules.md`, "Examples")
 
 **Is it a prose rule (authoring or web content)?**
 

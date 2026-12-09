@@ -292,8 +292,8 @@ pub struct Report {
   /// language produced an empty census and was told its install had no rule
   /// library.
   pub disabled: Vec<String>,
-  /// STAGED files the run did not read because they sit under the rule library it
-  /// loaded, sorted. A file named with `--files` is always read: that is an ask. A library's example files are fixtures for its
+  /// STAGED files the run did not read because they belong to a rule library,
+  /// sorted: under the library it loaded, or a `RULE.md` and the files beside one. A file named with `--files` is always read: that is an ask. A library's example files are fixtures for its
   /// rules, and a gate that linted them refused the library's own commits; they
   /// are named here so the skip is never silent.
   pub skipped_library: Vec<String>,
@@ -1361,6 +1361,23 @@ impl Copies {
 /// would leave the rule counted as ASKED, and the census would then report a
 /// question this run deliberately did not put -- the exact defect the two-axis
 /// census exists to prevent, arriving through the opt-out.
+/// Is this file part of a rule library: a `RULE.md`, or a file in the directory
+/// of one?
+///
+/// **A RULE LIBRARY IS KNOWN BY WHAT IT HOLDS, NOT BY WHERE IT IS.** The
+/// critic contract (`intent/docs/critics.md`, "a file of the Intent rule
+/// library itself") names the library by what it is. The gate runs the `intent`
+/// on `PATH`, and the library that binary loads is its own install. So a
+/// checkout that edits the library, a worktree or a clone, is under no root the
+/// run loaded, and a path test alone linted its rule examples and refused its
+/// commits.
+fn beside_a_rule(path: &Path) -> bool {
+  path.file_name().is_some_and(|n| n == "RULE.md")
+    || path
+      .parent()
+      .is_some_and(|dir| dir.join("RULE.md").is_file())
+}
+
 pub fn run(
   lib: &Library,
   lang: &str,
@@ -1376,9 +1393,10 @@ pub fn run(
   // Read each candidate file ONCE rather than once per rule. Twelve armed rules
   // against a staged set is twelve reads of the same bytes otherwise, and the
   // gate runs on every commit.
-  // A STAGED file under the rule library this run loaded is one of its rules'
-  // own examples -- a fixture, not the project's code -- so the gate skips and
-  // names it. A file named with `--files` was asked for and is read.
+  // A STAGED file of a rule library, under the library this run loaded or beside
+  // a `RULE.md` in any checkout, is one of its rules' own examples: a fixture,
+  // not the project's code. So the gate skips and names it. A file named with
+  // `--files` was asked for and is read.
   let library_roots: Vec<PathBuf> = [Some(lib.canon_root()), lib.ext_root()]
     .into_iter()
     .flatten()
@@ -1390,9 +1408,10 @@ pub fn run(
   for s in subjects {
     let staged = !matches!(s.held, Held::Disk);
     let under_library = staged
-      && std::fs::canonicalize(&s.path)
-        .map(|real| library_roots.iter().any(|root| real.starts_with(root)))
-        .unwrap_or(false);
+      && (beside_a_rule(&s.path)
+        || std::fs::canonicalize(&s.path)
+          .map(|real| library_roots.iter().any(|root| real.starts_with(root)))
+          .unwrap_or(false));
     if under_library {
       skipped_library.push(s.path.display().to_string());
       continue;

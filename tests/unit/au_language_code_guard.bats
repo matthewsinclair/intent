@@ -1,7 +1,7 @@
 #!/usr/bin/env bats
 # WP01 guard (ST0052): the AU (author) language code is admitted by the rule-id
 # validator. A well-formed IN-AU-* id validates; a malformed one still fails.
-# Guards the enum/regex widening across rule-schema.md, id-scheme.md and
+# Guards the enum/regex widening across rule-schema.md, intent/docs/rules.md and
 # intent_claude_rules against silent regression.
 
 load "../lib/test_helper.bash"

@@ -32,7 +32,7 @@ If you want the change to be part of Intent itself, open an issue or PR against 
     SKILL.md
   rules/<lang>/<cat>/<slug>/  # zero or more
     RULE.md
-    good_test.exs             # Elixir only (per CI-LIMITATIONS.md)
+    good_test.exs             # Elixir only (see rules.md, "Examples")
     bad_test.exs              # Elixir only
 ```
 
