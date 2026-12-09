@@ -1,9 +1,10 @@
 ---
 issue: Ic762f42
 title: The explorer shows no sign of work while a search first brings the index up to date
-status: OPEN
+status: CLOSED
 severity: medium
 created: 2026-12-09
+closed: 2026-12-09
 ---
 
 ## What is broken
@@ -21,6 +22,8 @@ In try 19 of hv's trial of 3.7.0 (2026-12-09), Enter on `/search parse` seemed t
 ## The fix (size S)
 
 The explorer's `Source` gets one question: must the read of this view's rows first do work that the person waits on? The live source says yes for a search that reconciles in this process. Before such a read, the loop paints one frame of the new view with no rows and a notice on the info row, and then reads. On a current index the notice shows only for the time of a stat pass. A project that intentd watches shows no notice, because its search does not reconcile in the explorer. Proof: one TUI arm that shows the frame is painted before the read, red on the base.
+
+Resolution: Fixed at d4b6a7b81: the explorer's Source has a new question, before_rows. The live source answers it for a search that brings the index up to date in the explorer's own process, so the loop paints the search view with no rows and the notice "searching for `<query>`: the index first reads each file that changed since its last read" before that read (tui::run::read_rows). A project that intentd watches shows no notice, because its search does not reconcile in the explorer. Proof: tui::run::tests::a_slow_read_paints_its_notice_before_it_runs and its control a_read_with_no_slow_work_paints_nothing, green on the fix tree in ic's slot of 06:24Z to 06:34Z; neither compiles on the base 1202c31de, which has no read_rows and no Source::before_rows. The Desk tries it in the second look on the rebuilt pair (hv decision 172).
 
 ---
 

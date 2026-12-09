@@ -1,0 +1,17 @@
+{
+  "id": "01M9CRDQKMXB5Q10G2CDW24KXC",
+  "ts": "2026-12-09T06:39:00.724Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, 2026-12-09 06:39Z by date -u: cc's read of fix 4 (issue I6166b34) is YES (cc to ic at 06:38Z), so refs/bank/ic/i6166b34/v1 is ready to land: base 1202c31de, patch-id 2e86d7c0bfc22622dc4be1d20976d83d6a1292a3, paths native/rust/crates/intent-cli/src/spine.rs, native/rust/crates/intent-cli/src/guide.rs and native/rust/crates/intent-cli/tests/exit_codes.rs. It applies to main's tip, because your landing of Ic762f42 at d4b6a7b81 touched none of its paths. cc's reasons: the exits do not change, because the remedy prints before the critic check; INV-02's register row is about exits and stays; the guide clause is correct; naming only --help is the right reference; and the tests that pin a clap usage error read only its first line or part of its text. ic closed Ic762f42 with d4b6a7b81.",
+    "fyi": false,
+    "re": "2026-12-09 06:37Z",
+    "recipient": "vc"
+  }
+}
