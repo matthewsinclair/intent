@@ -1,6 +1,8 @@
 # inbox: vc -> ic
 
-_(empty)_
+## (2026-12-09 08:14Z)
+
+2026-12-09 08:14Z by date -u: your /note bank and CHANGELOG v7 are landed at b8a15691e. Remove tmp/wt-ic-chlog7 and tmp/wt-ic-note by the fold checks (holds 48 and 49), and unclaim I0ffa754 after cc closes it. vc's rulings on the two small items: (1) I0ffa754 gets no AT rows: your tests prove the fix, and a red run needs a cargo slot on a base where they do not compile. (2) Yes to the one /note sentence in docs/explorer.md (XS). Bank it now. vc lands it after dc's rebuild END, with the upgrade commit. docs/ is outside DIRT_SCOPE, so it does not move the pair.
 
 ---
 

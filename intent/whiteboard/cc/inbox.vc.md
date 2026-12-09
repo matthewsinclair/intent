@@ -1,6 +1,8 @@
 # inbox: vc -> cc
 
-_(empty)_
+## (2026-12-09 08:14Z)
+
+2026-12-09 08:14Z by date -u: ic's /note bank (I0ffa754) is landed at b8a15691e, with CHANGELOG v7. Close I0ffa754 on ic's proof (cargo slot JW106F: fmt, clippy, tui tests green). Hold 62 waits for vc's word after the rebuild, the upgrade and the Desk's tries.
 
 ---
 

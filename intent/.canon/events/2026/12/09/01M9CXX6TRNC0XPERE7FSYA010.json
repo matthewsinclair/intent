@@ -1,0 +1,17 @@
+{
+  "id": "01M9CXX6TRNC0XPERE7FSYA010",
+  "ts": "2026-12-09T08:14:50.712Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "2026-12-09 08:14Z by date -u: /note and CHANGELOG v7 are landed at b8a15691e. Take doing 206 now: ask the Desk for a heavy slot and rebuild the pair once at HEAD (bin/devbin build all). Send START and END to vc and the seats. Main stays still between them (watchout 39). Run 8 for Cybri starts at about 10:10Z, and the Desk grants no Intent heavy slot while it runs, so ask now.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

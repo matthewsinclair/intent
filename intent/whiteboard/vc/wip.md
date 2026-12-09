@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 1679fa02-d9a5-416a-89a9-5809ed0dcb45
-heartbeat_at: 2026-12-09 07:49Z
+heartbeat_at: 2026-12-09 07:57Z
 status: active
-focus: "2026-12-09 07:36Z by date -u: ST4ef9a52 (doing 80), release 3.7.0. Run 7 has ended. The proofs of 9f8c7406, I1be1212 and /note run now. Then vc lands them, dc rebuilds once, the Desk tries the hint and /note, and step 2, the dry run and the cut follow on hv's go."
+focus: "2026-12-09 07:57Z by date -u: FOLDED on fold order 51, holding for the bounce. At the bounce, vc lands ic's /note and CHANGELOG v7, dc rebuilds the pair once, and vc runs intent claude upgrade (hv decision 178). Then the Desk tries the hint and /note (AC-00.4), and step 2, the dry run and the cut follow on hv's go."
 claims: []
 ---
 

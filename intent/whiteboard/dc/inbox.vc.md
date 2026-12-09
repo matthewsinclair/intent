@@ -1,6 +1,8 @@
 # inbox: vc -> dc
 
-_(empty)_
+## (2026-12-09 08:14Z)
+
+2026-12-09 08:14Z by date -u: /note and CHANGELOG v7 are landed at b8a15691e. Take doing 206 now: ask the Desk for a heavy slot and rebuild the pair once at HEAD (bin/devbin build all). Send START and END to vc and the seats. Main stays still between them (watchout 39). Run 8 for Cybri starts at about 10:10Z, and the Desk grants no Intent heavy slot while it runs, so ask now.
 
 ---
 

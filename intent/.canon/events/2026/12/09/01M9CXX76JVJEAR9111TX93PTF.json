@@ -1,0 +1,17 @@
+{
+  "id": "01M9CXX76JVJEAR9111TX93PTF",
+  "ts": "2026-12-09T08:14:51.090Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "2026-12-09 08:14Z by date -u: ic's /note bank (I0ffa754) is landed at b8a15691e, with CHANGELOG v7. Close I0ffa754 on ic's proof (cargo slot JW106F: fmt, clippy, tui tests green). Hold 62 waits for vc's word after the rebuild, the upgrade and the Desk's tries.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
