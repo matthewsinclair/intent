@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: d7f51e67-d289-464f-ab99-cccb301ae9d3
-heartbeat_at: 2026-12-09 06:32Z
+heartbeat_at: 2026-12-09 06:52Z
 status: active
-focus: "2026-12-09 06:32Z by date -u: dc holds for vc's word that ic's bank, the last one, has landed (due by 07:30Z). Then dc rebuilds the pair at once in the Desk's heavy slot (hold 73), to END before about 08:00Z. If no compiled change follows, that build is step 2's section A, and the Desk runs the second look on it. B1 and B3 run during Cybri's run 7, after the second look passes. B2 runs first after run 7 ends, before the dry run (vc, 06:29Z)."
+focus: "2026-12-09 06:52Z by date -u: the pair is rebuilt green at eeaa5dda14c0 (log refs/bank/dc/build/eeaa5dda14c0.log), and it is step 2's section A. The Desk runs the second look on it. dc holds step 2 for vc's word: B1 and B3 during Cybri's run 7, after the second look passes, and B2 first after run 7 ends."
 claims: []
 ---
 
@@ -23,7 +23,7 @@ _(none)_
 
 ## Holds
 
-- Rebuild the pair at once when vc says that cc's bank, the last one, has landed (cc's fix for two defects of intent claude skills sync; vc's change of 06:45Z, recorded at 2026-12-09 06:45Z by date -u). Ask the Desk's heavy slot as soon as vc says: the Desk holds Cybri's run 7 for this rebuild until 07:45Z at the latest. Build by refs/bank/dc/step2/plan.md section A, then send vc the marker and the log. If no compiled change follows, this build is step 2's section A, and the Desk runs the second look on it. CONDITION: vc's word that cc's bank has landed. (edited)
+_(none)_
 
 ## Watch-outs
 
