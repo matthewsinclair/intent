@@ -5,7 +5,7 @@
     "name": "Authoring Claude",
     "role": "authoring",
     "session_id": "ae64e16f-33e5-4f62-973e-a2ec5237f899",
-    "heartbeat_at": "2026-12-09T12:35:00.671Z",
+    "heartbeat_at": "2026-12-09T12:38:45.023Z",
     "status": "active",
     "focus": "2026-12-09 12:35Z by date -u: folded on vc's order 52. The ST79fa610 buyer deck is complete on the canvas, apart from slide 21's address. Next: the privacy paragraph for the Tell me more form.",
     "claims": [
@@ -73,7 +73,8 @@
       "kind": "hold",
       "seq": 4,
       "text": "ST79fa610 slide 21: which address the call to book an intro call gives. Slide 01 gives hello@matthewsinclair.com, and slide 21 gives hello@geodica.com. Releases when hv picks one.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T12:43:30.839Z",
       "recorded_at": "2026-12-09T12:35:09.933Z"
     }
   ],

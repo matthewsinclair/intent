@@ -3,7 +3,7 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: ae64e16f-33e5-4f62-973e-a2ec5237f899
-heartbeat_at: 2026-12-09 12:35Z
+heartbeat_at: 2026-12-09 12:38Z
 status: active
 focus: "2026-12-09 12:35Z by date -u: folded on vc's order 52. The ST79fa610 buyer deck is complete on the canvas, apart from slide 21's address. Next: the privacy paragraph for the Tell me more form."
 claims: [ST79fa610fc0b4fdde]
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- ST79fa610 slide 21: which address the call to book an intro call gives. Slide 01 gives hello@matthewsinclair.com, and slide 21 gives hello@geodica.com. Releases when hv picks one.
+_(none)_
 
 ## Watch-outs
 
