@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I47b7811788ec0dc3",
   "origin": "01M9D5V0F223EQV97RQE3NYQ22",
-  "realised": true,
   "slug": "intent-llm-guide-says-authored-markdown-has-no-p",
   "title": "intent llm guide says authored markdown has no path into the store, but sync --to-store carries cover prose and attachments",
-  "status": "open",
+  "status": "closed",
   "severity": "medium",
   "created": "2026-12-09",
+  "closed": "2026-12-09",
   "reporter": "Matthew Sinclair",
-  "body": "`intent llm guide` says \"Authored markdown has NO path into the store in this build\" (`native/rust/crates/intent-cli/src/guide.rs:577`). This is false.\n\n`intent sync --to-store <ID>` takes two kinds of authored markdown into the store:\n\n- A hand edit to a cover's `## Objective` and `## Context` (`intentsvcs/src/organize.rs:141`).\n- An attachment that is authored on disk, eg `design.md` (`intentsvcs/src/organize.rs:138`).\n\nThe in-essentials skill tells agents to use this route. An agent that reads the guide first concludes that a hand edit to a cover is lost.\n\nFix: replace the sentence with what `--to-store` takes in (cover Objective and Context, and attachments) and what it does not (every other part of a view, which the next render overwrites).\n"
+  "body": "`intent llm guide` says \"Authored markdown has NO path into the store in this build\" (`native/rust/crates/intent-cli/src/guide.rs:577`). This is false.\n\n`intent sync --to-store <ID>` takes two kinds of authored markdown into the store:\n\n- A hand edit to a cover's `## Objective` and `## Context` (`intentsvcs/src/organize.rs:141`).\n- An attachment that is authored on disk, eg `design.md` (`intentsvcs/src/organize.rs:138`).\n\nThe in-essentials skill tells agents to use this route. An agent that reads the guide first concludes that a hand edit to a cover is lost.\n\nFix: replace the sentence with what `--to-store` takes in (cover Objective and Context, and attachments) and what it does not (every other part of a view, which the next render overwrites).\n\nResolution: Fixed at c90925f1c by ic: the guide now names the two kinds of authored markdown that intent sync --to-store takes in. Proof in ic's slot: fmt and clippy clean, and the_guide_does_not_claim_markdown_reaches_the_store passes."
 }

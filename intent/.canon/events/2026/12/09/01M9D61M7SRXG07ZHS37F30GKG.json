@@ -1,0 +1,15 @@
+{
+  "id": "01M9D61M7SRXG07ZHS37F30GKG",
+  "ts": "2026-12-09T10:37:04.121Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Close issue I47b7811 when ic's fix to the guide sentence (guide.rs:577) is on main with its proof; vc's ruling, 3.7.0. Also hold for vc's one gate all after Cybri run 8."
+  }
+}

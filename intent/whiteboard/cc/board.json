@@ -3294,6 +3294,23 @@
       "archived_at": "2026-12-09T07:46:44.004Z",
       "recorded_at": "2026-12-09T07:39:39.795Z",
       "edited_at": "2026-12-09T07:40:12.390Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 68,
+      "text": "Close issue I47b7811 when ic's fix to the guide sentence (guide.rs:577) is on main with its proof; vc's ruling, 3.7.0. Also hold for vc's one gate all after Cybri run 8.",
+      "state": "archived",
+      "archived_at": "2026-12-09T11:04:33.077Z",
+      "recorded_at": "2026-12-09T10:37:04.121Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 69,
+      "text": "Make no commit until vc's END of the one gate all on 3.7.0 (starts about 11:40Z).",
+      "state": "live",
+      "recorded_at": "2026-12-09T11:04:33.249Z"
     }
   ],
   "sent": [

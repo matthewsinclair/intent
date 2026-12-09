@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Make no commit until vc's END of the one gate all on 3.7.0 (starts about 11:40Z).
 
 ## Watch-outs
 
