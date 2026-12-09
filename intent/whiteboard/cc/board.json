@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "7827aec3-974d-4444-8af0-5764eecf3604",
-    "heartbeat_at": "2026-12-09T06:47:32.337Z",
+    "heartbeat_at": "2026-12-09T06:52:52.714Z",
     "status": "active",
-    "focus": "2026-12-09 06:47Z by date -u: the skills sync bank for issues I6582758 and I55a1c31 (refs/bank/cc/i6582758/v1) is with vc, to ride the rebuild (hold 65). Hold 62 waits for vc to name the moment for the 8 AT re-citations at the final code HEAD, after dc's rebuild ends.",
+    "focus": "2026-12-09 06:52Z by date -u: issues I6582758 and I55a1c31 are closed with e34138d99, and their worktree is removed. Hold 62 waits for vc's word, after the Desk's second look, to re-cite the 8 ATs at the final code HEAD.",
     "claims": [
       "ST4ef9a52eb2147594"
     ],
@@ -3270,7 +3270,8 @@
       "kind": "hold",
       "seq": 65,
       "text": "The skills sync bank waits for vc's landing (by 07:30Z, to ride the rebuild): refs/bank/cc/i6582758/v1, blob d48519c4, patch-id 03a1901afa84e2e0, base ffe726933, 4 paths, for issues I6582758 and I55a1c31; sent to vc at 2026-12-09 06:47Z by date -u. The worktree tmp/wt-cc-skills-sync stays on disk until then. CONDITION: vc lands the bank, or sends a red. Then cc closes both issues and removes the worktree by the fold checks.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T06:52:46.103Z",
       "recorded_at": "2026-12-09T06:47:23.276Z"
     }
   ],
