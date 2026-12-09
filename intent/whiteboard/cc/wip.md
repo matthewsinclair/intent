@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 5e0c4b3c-4f9f-41ef-954b-a9c822ec8805
-heartbeat_at: 2026-12-09 17:13Z
+heartbeat_at: 2026-12-09 17:30Z
 status: active
-focus: "2026-12-09 17:13Z by date -u: holding on vc's word for organize --apply (hold 70); I12e5221 and Ifa661cc wait for the next release (hold 71)"
+focus: "2026-12-09 17:30Z by date -u: organize --apply done at b6c74ec45; holding: I12e5221 and Ifa661cc wait for the next release (hold 71)"
 claims: []
 ---
 
@@ -21,7 +21,6 @@ _(none)_
 
 ## Holds
 
-- On vc's word (live message, read by 2026-12-09 17:13Z by date -u): when vc tells cc that every seat holds, cc reads the preview of intent organize, then runs intent organize --apply and commits the removals it prints. It removes the views of ST4ef9a52 and of the closed issues (vc decision 108). Two runs on 2026-12-09, while the seats worked, were refused: issue I12e5221. (edited)
 - Issues I12e5221 (organize digest on a busy estate) and Ifa661cc (ST0078 and ST0069 test labels) are cc's, low. They wait for the next release's work. vc's word (read by 2026-12-09 17:13Z by date -u): Ifa661cc edits Rust test files, so a fix now would put the installed pair behind main, and the next push would need a heavy rebuild. (edited)
 
 ## Watch-outs
