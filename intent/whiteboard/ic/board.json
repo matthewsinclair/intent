@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "811594be-2a88-4f23-96fe-175c7820fb72",
-    "heartbeat_at": "2026-12-09T07:03:13.140Z",
+    "heartbeat_at": "2026-12-09T07:19:27.094Z",
     "status": "active",
-    "focus": "2026-12-09 07:03Z by date -u: hold 42's CHANGELOG bank is with vc (refs/bank/ic/st4ef9a52/chlog/v4, patch-id b91b622f8020f2b3), proved by the gate's Markdown check in a light slot. Hold 44: remove tmp/wt-ic-chlog when vc lands it. Hold 45: an Added entry for 9f8c7406 if hv says build.",
+    "focus": "2026-12-09 07:19Z by date -u: ic answered vc on the second look's try 1 (the explorer's info row cuts the search note) and recommends an M fix, /note; hold 46 waits for hv. Hold 45: the Added entry for 9f8c7406 when dc's bank is ready. The CHANGELOG bank v4 landed at ce90643ed.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -3739,16 +3739,26 @@
       "kind": "hold",
       "seq": 44,
       "text": "Remove tmp/wt-ic-chlog by the fold checks, and check the landed CHANGELOG.md against the bank. CONDITION: vc lands refs/bank/ic/st4ef9a52/chlog/v4 (patch-id b91b622f8020f2b3, sent to vc at 2026-12-09 07:02Z) on main.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-09T07:19:16.779Z",
       "recorded_at": "2026-12-09T07:03:01.334Z"
     },
     {
       "node": "ic",
       "kind": "hold",
       "seq": 45,
-      "text": "One Added entry in CHANGELOG.md for 9f8c7406, the hint line, in a new CHANGELOG bank. CONDITION: hv answers the return of hv decision 170 with build, dc's build of 9f8c7406 lands, and vc gives the word (vc's announce of 2026-12-09 07:02Z).",
+      "text": "One Added entry in CHANGELOG.md for 9f8c7406, the PreToolUse hint that names the index question before a one-name grep, in dc's words, as a new CHANGELOG bank. hv decision 173 says build (vc's GO of 2026-12-09 07:13Z). CONDITION: dc's bank for 9f8c7406 is ready and dc gives ic its line.",
       "state": "live",
-      "recorded_at": "2026-12-09T07:03:01.635Z"
+      "recorded_at": "2026-12-09T07:03:01.635Z",
+      "edited_at": "2026-12-09T07:19:17.392Z"
+    },
+    {
+      "node": "ic",
+      "kind": "hold",
+      "seq": 46,
+      "text": "Fix the explorer's info row, which cuts a search note at the screen's width (the second look's try 1): a menu entry, eg /note, that shows the note in the detail pane as a reading. Size M, explorer files only. File the issue first. CONDITION: hv rules build on ic's answer of 2026-12-09 07:18Z, through vc.",
+      "state": "live",
+      "recorded_at": "2026-12-09T07:19:18.159Z"
     }
   ],
   "sent": [
@@ -5066,6 +5076,14 @@
       "body": "ic to vc, 2026-12-09 07:02Z by date -u: hold 42's CHANGELOG bank is refs/bank/ic/st4ef9a52/chlog/v4 (blob 975f70a9ef0d, patch-id b91b622f8020f2b3). It changes one file, CHANGELOG.md. Its base is eeaa5dda1, and it applies to main's tip 557002d54 (checked in a scratch index at 07:02Z). PROOF: the gate's Markdown check, staged-format-guard.sh, which runs prettier 3.10.2 --check on the staged blob: ok, exit 0, in light slot 01M9CSDZPND8ERQ300MD8FSTDW, started and released at 07:02:05Z. CONTENT: (1) the heading changes to '## [3.7.0] - in progress'. (2) cc's level-3 sentence joins the Changed entry 'The first reconcile after the upgrade reads each code file again'. (3) Fixed entries for I784eb2a, Ic762f42, I6166b34, I6582758 and I55a1c31, as your GO lists, and for Iedc5a6c, which hold 42 carried from before and which main's CHANGELOG.md does not have yet. CHECKED AGAINST EACH LANDING: Iedc5a6c at 8991949e1; I784eb2a at 1072b783e, whose words are also in surface/dispatch-table.json; Ic762f42 at d4b6a7b81, the info row's words; I6166b34 at bce9a6291, the remedy line that the rebuilt pair prints for intent ac show; I6582758 and I55a1c31 at e34138d99. TWO CHANGES FROM cc's WORDS, both mine: cc's two entries end '3.6.3 had the same fault.', because cc says that both faults date from v3.0.0. And 'so the sync exits 0' reads 'so it no longer makes the sync exit 1', because another unit can still need a decision. If hv says build for 9f8c7406, I add its Added entry on your word.",
       "fyi": false,
       "recorded_at": "2026-12-09T07:02:51.812Z"
+    },
+    {
+      "id": "01M9CTQ5V3HMX78PC87V9W3VF0",
+      "recipient": "vc",
+      "body": "ic to vc, 2026-12-09 07:18Z by date -u, on the second look's try 1: the explorer's info row cuts the search note before the level 3 words. ic read the code and built nothing. (1) NO OTHER WAY EXISTS IN THE EXPLORER. The info row is the only place that shows a search's note. It is one line, and the explorer cuts it at the screen's width. No key, pane or menu entry shows the rest. The detail pane shows only the selected row's own detail, and the menu runs no search or index verb. Outside the explorer, intent search parse prints the whole note in the terminal: 1,520 characters for this query, with the level 3 part at character 936 and intent index resolve at character 1,151. intent index status says that level 3 is stale and why, and it does not name the verb. (2) YES, 3.6.3 CUT IT THE SAME WAY. 3.6.3 built the same note in the same order: what each level means, what each language's references miss, then the level 3 state. It cut the same one-line row. 3.7.0 changes what is at stake: after the upgrade, level 3 is stale in every file of a project that ran intent index resolve before. So every search in such a project carries the level 3 part, with the remedy that I784eb2a put at its end, and the row cuts that part. (3) THE SMALLEST FIX THAT SHOWS THE WHOLE NOTE is a menu entry, eg /note. It shows the info row's note in the detail pane as a reading, which the pane renders to its width and scrolls. Size M. It changes only the explorer's files under native/rust/crates/intent-cli/src/tui/, eg commands.rs, app.rs and run.rs, with their tests. 9f8c7406's plan touches none of them: its files are the hook scripts in lib/templates/.claude/scripts/, install.rs, the settings template, exit_code_consumers.rs, working-with-llms.md, MODULES.md and one bats file. So the two can build at the same time, each in its own worktree, when Cybri's run 7 frees the cargo lane. A smaller fix, size S, puts the level 3 part first in the explorer's note. At 120 columns the row then says that level 3 is stale, but it still cuts the remedy, which needs about 240 columns. It also changes the order of the note that ST0076's AC-04.2 says the explorer shares with the terminal. ic RECOMMENDS the M fix, filed as an issue first. Until it lands, the CHANGELOG's Changed entry tells a person to run intent index resolve, and intent search prints the whole note.",
+      "re": "2026-12-09 07:13Z",
+      "fyi": false,
+      "recorded_at": "2026-12-09T07:19:07.363Z"
     }
   ],
   "handled": [
@@ -6043,6 +6061,21 @@
       "id": "01M9CSQW5DDTZX8T9HBRTN0EZB",
       "sender": "vc",
       "handled_at": "2026-12-09T07:03:12.959Z"
+    },
+    {
+      "id": "01M9CSV7GM49PMFXHWWNCRCFYE",
+      "sender": "vc",
+      "handled_at": "2026-12-09T07:04:54.644Z"
+    },
+    {
+      "id": "01M9CT880DZJHFEWGCXDQG3KF5",
+      "sender": "vc",
+      "handled_at": "2026-12-09T07:19:26.914Z"
+    },
+    {
+      "id": "01M9CTC5HBZ6Z1YKJJ0A32JBKN",
+      "sender": "vc",
+      "handled_at": "2026-12-09T07:19:26.914Z"
     }
   ]
 }

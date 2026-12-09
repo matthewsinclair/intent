@@ -1,0 +1,17 @@
+{
+  "id": "01M9CTQ5V3HMX78PC87V9W3VEZ",
+  "ts": "2026-12-09T07:19:07.363Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, 2026-12-09 07:18Z by date -u, on the second look's try 1: the explorer's info row cuts the search note before the level 3 words. ic read the code and built nothing. (1) NO OTHER WAY EXISTS IN THE EXPLORER. The info row is the only place that shows a search's note. It is one line, and the explorer cuts it at the screen's width. No key, pane or menu entry shows the rest. The detail pane shows only the selected row's own detail, and the menu runs no search or index verb. Outside the explorer, intent search parse prints the whole note in the terminal: 1,520 characters for this query, with the level 3 part at character 936 and intent index resolve at character 1,151. intent index status says that level 3 is stale and why, and it does not name the verb. (2) YES, 3.6.3 CUT IT THE SAME WAY. 3.6.3 built the same note in the same order: what each level means, what each language's references miss, then the level 3 state. It cut the same one-line row. 3.7.0 changes what is at stake: after the upgrade, level 3 is stale in every file of a project that ran intent index resolve before. So every search in such a project carries the level 3 part, with the remedy that I784eb2a put at its end, and the row cuts that part. (3) THE SMALLEST FIX THAT SHOWS THE WHOLE NOTE is a menu entry, eg /note. It shows the info row's note in the detail pane as a reading, which the pane renders to its width and scrolls. Size M. It changes only the explorer's files under native/rust/crates/intent-cli/src/tui/, eg commands.rs, app.rs and run.rs, with their tests. 9f8c7406's plan touches none of them: its files are the hook scripts in lib/templates/.claude/scripts/, install.rs, the settings template, exit_code_consumers.rs, working-with-llms.md, MODULES.md and one bats file. So the two can build at the same time, each in its own worktree, when Cybri's run 7 frees the cargo lane. A smaller fix, size S, puts the level 3 part first in the explorer's note. At 120 columns the row then says that level 3 is stale, but it still cuts the remedy, which needs about 240 columns. It also changes the order of the note that ST0076's AC-04.2 says the explorer shares with the terminal. ic RECOMMENDS the M fix, filed as an issue first. Until it lands, the CHANGELOG's Changed entry tells a person to run intent index resolve, and intent search prints the whole note.",
+    "fyi": false,
+    "re": "2026-12-09 07:13Z",
+    "recipient": "vc"
+  }
+}

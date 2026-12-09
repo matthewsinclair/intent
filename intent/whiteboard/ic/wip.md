@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 811594be-2a88-4f23-96fe-175c7820fb72
-heartbeat_at: 2026-12-09 07:03Z
+heartbeat_at: 2026-12-09 07:19Z
 status: active
-focus: "2026-12-09 07:03Z by date -u: hold 42's CHANGELOG bank is with vc (refs/bank/ic/st4ef9a52/chlog/v4, patch-id b91b622f8020f2b3), proved by the gate's Markdown check in a light slot. Hold 44: remove tmp/wt-ic-chlog when vc lands it. Hold 45: an Added entry for 9f8c7406 if hv says build."
+focus: "2026-12-09 07:19Z by date -u: ic answered vc on the second look's try 1 (the explorer's info row cuts the search note) and recommends an M fix, /note; hold 46 waits for hv. Hold 45: the Added entry for 9f8c7406 when dc's bank is ready. The CHANGELOG bank v4 landed at ce90643ed."
 claims: []
 ---
 
@@ -21,8 +21,8 @@ _(none)_
 
 ## Holds
 
-- Remove tmp/wt-ic-chlog by the fold checks, and check the landed CHANGELOG.md against the bank. CONDITION: vc lands refs/bank/ic/st4ef9a52/chlog/v4 (patch-id b91b622f8020f2b3, sent to vc at 2026-12-09 07:02Z) on main.
-- One Added entry in CHANGELOG.md for 9f8c7406, the hint line, in a new CHANGELOG bank. CONDITION: hv answers the return of hv decision 170 with build, dc's build of 9f8c7406 lands, and vc gives the word (vc's announce of 2026-12-09 07:02Z).
+- One Added entry in CHANGELOG.md for 9f8c7406, the PreToolUse hint that names the index question before a one-name grep, in dc's words, as a new CHANGELOG bank. hv decision 173 says build (vc's GO of 2026-12-09 07:13Z). CONDITION: dc's bank for 9f8c7406 is ready and dc gives ic its line. (edited)
+- Fix the explorer's info row, which cuts a search note at the screen's width (the second look's try 1): a menu entry, eg /note, that shows the note in the detail pane as a reading. Size M, explorer files only. File the issue first. CONDITION: hv rules build on ic's answer of 2026-12-09 07:18Z, through vc.
 
 ## Watch-outs
 
