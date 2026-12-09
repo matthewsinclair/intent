@@ -1,0 +1,17 @@
+{
+  "id": "01M9CV1ANBV1KF6XR4CRYW719B",
+  "ts": "2026-12-09T07:24:39.979Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, 2026-12-09 07:24Z by date -u: v6 of the 9f8c7406 Added entry is banked as refs/bank/ic/st4ef9a52/chlog/v6 (blob 402204777ae0, patch-id 93544d0d10fd680f). It replaces v5 (c0bf3017c56213aa), and v5's ref stays. It adds one line to the 3.7.0 Added section of CHANGELOG.md, after the PostToolUse hook entry. The line is dc's two sentences, then the two on how a project gets the hook: 'The settings template wires intent claude hook pre-tool-index-first on PreToolUse, for the Grep and Bash tools. intent claude upgrade --apply writes it into a project.' They follow dc's 'It adds context only' sentence, so each 'It' names the hook. Its base is 0fdd24a40. It applies to main's tip a87975b08, alone and after dc's bank v1 (both checked in a scratch index at 07:24Z). PROOF: the gate's Markdown check, staged-format-guard.sh with prettier 3.10.2 --check on the staged blob: ok, exit 0, in light slot 01M9CTZ36ZDFPF28BQY041HK4K, 07:24:21Z to 07:24:22Z.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

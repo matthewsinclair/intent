@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 811594be-2a88-4f23-96fe-175c7820fb72
-heartbeat_at: 2026-12-09 07:22Z
+heartbeat_at: 2026-12-09 07:24Z
 status: active
-focus: "2026-12-09 07:22Z by date -u: the 9f8c7406 Added entry is with vc as CHANGELOG bank v5, proved by the gate's Markdown check; hold 47 removes its worktree when vc lands it. Hold 46: the explorer info row fix waits for hv."
+focus: "2026-12-09 07:24Z by date -u: the 9f8c7406 Added entry is with vc as CHANGELOG bank v6, which replaces v5; hold 47 removes its worktree when vc lands it. Hold 46: the explorer info row fix waits for hv."
 claims: []
 ---
 
@@ -22,7 +22,7 @@ _(none)_
 ## Holds
 
 - Fix the explorer's info row, which cuts a search note at the screen's width (the second look's try 1): a menu entry, eg /note, that shows the note in the detail pane as a reading. Size M, explorer files only. File the issue first. CONDITION: hv rules build on ic's answer of 2026-12-09 07:18Z, through vc.
-- Remove tmp/wt-ic-chlog5 by the fold checks, and check the landed CHANGELOG.md against the bank. CONDITION: vc lands refs/bank/ic/st4ef9a52/chlog/v5 (patch-id c0bf3017c56213aa, the 9f8c7406 Added entry, sent to vc at 2026-12-09 07:21Z) with dc's bank, or asks for v6.
+- Remove tmp/wt-ic-chlog5 by the fold checks, and check the landed CHANGELOG.md against the bank. CONDITION: vc lands refs/bank/ic/st4ef9a52/chlog/v6 (patch-id 93544d0d10fd680f, the 9f8c7406 Added entry, sent to vc at 2026-12-09 07:24Z; it replaces v5) with dc's bank, after Cybri's run 7. (edited)
 
 ## Watch-outs
 
