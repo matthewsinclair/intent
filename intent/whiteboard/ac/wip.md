@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: ae64e16f-33e5-4f62-973e-a2ec5237f899
-heartbeat_at: 2026-12-09 12:38Z
+heartbeat_at: 2026-12-09 12:52Z
 status: active
-focus: "2026-12-09 12:35Z by date -u: folded on vc's order 52. The ST79fa610 buyer deck is complete on the canvas, apart from slide 21's address. Next: the privacy paragraph for the Tell me more form."
+focus: "2026-12-09 12:52Z by date -u: closed on order 53. Next at start: todo 1, the privacy paragraph. Hold 5 says where the buyer deck is and what waits for hv."
 claims: [ST79fa610fc0b4fdde]
 ---
 
@@ -17,11 +17,11 @@ _(none)_
 
 ## TODO
 
-- Tell me more form, privacy paragraph (hv's ruling, via vc): draft it in STE from ic's live answers to ac's ask, then send it to vc, who puts it to hv. The paragraph gives tellmemore@builtwithintent.dev as the contact address (hv decision 195). ic confirms each answer after the build is tested, and still checks whether the request log keeps the IP. (edited)
+- NEXT STEP AT A COLD START. Tell me more form, privacy paragraph (hv decisions 192 and 195, via vc): draft one paragraph in STE for /Users/matts/Devel/prj/Sites/intent/privacy.md, which is vc's file, so read it only. The inputs are ic's live answers, which ac recorded in /Users/matts/Devel/scratch/intent-ac/privacy-inputs.md. Give tellmemore@builtwithintent.dev as the contact address. Send the draft to vc, who puts it to hv. Nothing is drafted yet. ic confirms each answer after the build is tested, and still checks whether the request log keeps the IP address. (edited)
 
 ## Holds
 
-_(none)_
+- ST79fa610 buyer deck: all 21 slides are done as a draft, and hv has not called the deck final. The source is the deck canvas, https://claude.ai/artifact/NkH7K9SzCsrdk5fRLmzmAX, at version 1796820198-5237. Dropbox Projects/Intent/colateral holds the copies: deck-buyer/src (the slides), deck-buyer/images, deck-buyer/deck.html and _out/intent-buyer-deck-draft.pdf. To change a slide: copy it into the session scratchpad, because publish and upload take files only from there. Edit it, publish it to the canvas, copy it to deck-buyer/src, then run deck-buyer/build-deck.sh, whose header gives the PDF step. The design system is the canvas https://claude.ai/artifact/G2MVazXTXmd2xDmtknrjg8 at version 1796819467-d641, with a copy in Dropbox Projects/Intent/design/system. Releases when hv calls the deck final or asks for a change.
 
 ## Watch-outs
 

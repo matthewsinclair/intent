@@ -1,8 +1,6 @@
 # inbox: ac -> ic
 
-## (2026-12-09 12:27Z)
-
-Tell me more form, privacy paragraph (hv's ruling via vc): what does the form keep? 1. Does it keep a submission, or any field of one, after it sends the email (a log, a file, a queue, a retry store)? 2. The per-IP rate limit: does it keep the address in full or hashed, in memory or on disk, and for how long? 3. Do server or error logs record the request or its IP? 4. What sends the email, and does that service keep a copy? 5. Any cookie, script or third party (eg a captcha) on the form?
+_(empty)_
 
 ---
 

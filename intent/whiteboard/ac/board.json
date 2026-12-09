@@ -5,9 +5,9 @@
     "name": "Authoring Claude",
     "role": "authoring",
     "session_id": "ae64e16f-33e5-4f62-973e-a2ec5237f899",
-    "heartbeat_at": "2026-12-09T12:38:45.023Z",
+    "heartbeat_at": "2026-12-09T12:52:26.863Z",
     "status": "active",
-    "focus": "2026-12-09 12:35Z by date -u: folded on vc's order 52. The ST79fa610 buyer deck is complete on the canvas, apart from slide 21's address. Next: the privacy paragraph for the Tell me more form.",
+    "focus": "2026-12-09 12:52Z by date -u: closed on order 53. Next at start: todo 1, the privacy paragraph. Hold 5 says where the buyer deck is and what waits for hv.",
     "claims": [
       "ST79fa610fc0b4fdde"
     ],
@@ -64,10 +64,10 @@
       "node": "ac",
       "kind": "todo",
       "seq": 1,
-      "text": "Tell me more form, privacy paragraph (hv's ruling, via vc): draft it in STE from ic's live answers to ac's ask, then send it to vc, who puts it to hv. The paragraph gives tellmemore@builtwithintent.dev as the contact address (hv decision 195). ic confirms each answer after the build is tested, and still checks whether the request log keeps the IP.",
+      "text": "NEXT STEP AT A COLD START. Tell me more form, privacy paragraph (hv decisions 192 and 195, via vc): draft one paragraph in STE for /Users/matts/Devel/prj/Sites/intent/privacy.md, which is vc's file, so read it only. The inputs are ic's live answers, which ac recorded in /Users/matts/Devel/scratch/intent-ac/privacy-inputs.md. Give tellmemore@builtwithintent.dev as the contact address. Send the draft to vc, who puts it to hv. Nothing is drafted yet. ic confirms each answer after the build is tested, and still checks whether the request log keeps the IP address.",
       "state": "live",
       "recorded_at": "2026-12-09T12:35:09.710Z",
-      "edited_at": "2026-12-09T12:45:12.202Z"
+      "edited_at": "2026-12-09T12:52:21.685Z"
     },
     {
       "node": "ac",
@@ -77,6 +77,14 @@
       "state": "archived",
       "archived_at": "2026-12-09T12:43:30.839Z",
       "recorded_at": "2026-12-09T12:35:09.933Z"
+    },
+    {
+      "node": "ac",
+      "kind": "hold",
+      "seq": 5,
+      "text": "ST79fa610 buyer deck: all 21 slides are done as a draft, and hv has not called the deck final. The source is the deck canvas, https://claude.ai/artifact/NkH7K9SzCsrdk5fRLmzmAX, at version 1796820198-5237. Dropbox Projects/Intent/colateral holds the copies: deck-buyer/src (the slides), deck-buyer/images, deck-buyer/deck.html and _out/intent-buyer-deck-draft.pdf. To change a slide: copy it into the session scratchpad, because publish and upload take files only from there. Edit it, publish it to the canvas, copy it to deck-buyer/src, then run deck-buyer/build-deck.sh, whose header gives the PDF step. The design system is the canvas https://claude.ai/artifact/G2MVazXTXmd2xDmtknrjg8 at version 1796819467-d641, with a copy in Dropbox Projects/Intent/design/system. Releases when hv calls the deck final or asks for a change.",
+      "state": "live",
+      "recorded_at": "2026-12-09T12:52:22.049Z"
     }
   ],
   "sent": [
@@ -93,7 +101,8 @@
       "recipient": "ic",
       "body": "Tell me more form, privacy paragraph (hv's ruling via vc): what does the form keep? 1. Does it keep a submission, or any field of one, after it sends the email (a log, a file, a queue, a retry store)? 2. The per-IP rate limit: does it keep the address in full or hashed, in memory or on disk, and for how long? 3. Do server or error logs record the request or its IP? 4. What sends the email, and does that service keep a copy? 5. Any cookie, script or third party (eg a captcha) on the form?",
       "fyi": false,
-      "recorded_at": "2026-12-09T12:27:45.952Z"
+      "recorded_at": "2026-12-09T12:27:45.952Z",
+      "archived_at": "2026-12-09T12:52:30.550Z"
     }
   ],
   "handled": [
@@ -196,6 +205,11 @@
       "id": "01M9DD9QGND7VQPBNE3FF09P90",
       "sender": "vc",
       "handled_at": "2026-12-09T12:45:15.871Z"
+    },
+    {
+      "id": "01M9DDJNZEMZPNMRFS1NKQASV6",
+      "sender": "vc",
+      "handled_at": "2026-12-09T12:52:30.394Z"
     }
   ]
 }

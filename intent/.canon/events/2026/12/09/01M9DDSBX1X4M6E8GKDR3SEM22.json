@@ -1,0 +1,15 @@
+{
+  "id": "01M9DDSBX1X4M6E8GKDR3SEM22",
+  "ts": "2026-12-09T12:52:22.049Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST79fa610 buyer deck: all 21 slides are done as a draft, and hv has not called the deck final. The source is the deck canvas, https://claude.ai/artifact/NkH7K9SzCsrdk5fRLmzmAX, at version 1796820198-5237. Dropbox Projects/Intent/colateral holds the copies: deck-buyer/src (the slides), deck-buyer/images, deck-buyer/deck.html and _out/intent-buyer-deck-draft.pdf. To change a slide: copy it into the session scratchpad, because publish and upload take files only from there. Edit it, publish it to the canvas, copy it to deck-buyer/src, then run deck-buyer/build-deck.sh, whose header gives the PDF step. The design system is the canvas https://claude.ai/artifact/G2MVazXTXmd2xDmtknrjg8 at version 1796819467-d641, with a copy in Dropbox Projects/Intent/design/system. Releases when hv calls the deck final or asks for a change."
+  }
+}

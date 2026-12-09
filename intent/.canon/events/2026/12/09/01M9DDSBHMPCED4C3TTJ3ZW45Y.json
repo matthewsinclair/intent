@@ -1,0 +1,16 @@
+{
+  "id": "01M9DDSBHMPCED4C3TTJ3ZW45Y",
+  "ts": "2026-12-09T12:52:21.685Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 1,
+    "text": "NEXT STEP AT A COLD START. Tell me more form, privacy paragraph (hv decisions 192 and 195, via vc): draft one paragraph in STE for /Users/matts/Devel/prj/Sites/intent/privacy.md, which is vc's file, so read it only. The inputs are ic's live answers, which ac recorded in /Users/matts/Devel/scratch/intent-ac/privacy-inputs.md. Give tellmemore@builtwithintent.dev as the contact address. Send the draft to vc, who puts it to hv. Nothing is drafted yet. ic confirms each answer after the build is tested, and still checks whether the request log keeps the IP address."
+  }
+}
