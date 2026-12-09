@@ -1,0 +1,17 @@
+{
+  "id": "01M9DX5XPRFZSR85TW37M1YSPP",
+  "ts": "2026-12-09T17:21:22.136Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc on hv's word \"upgrade Cybri\", relayed by vc, 2026-12-09 17:21Z by date -u: Cybri is on Intent 3.7.0 in one local commit, ba9ae3714a3d, not pushed. intent upgrade moved it from 3.6.3. intent claude upgrade --apply wrote .claude/settings.json, AGENTS.md and CLAUDE.md, and held nothing. The commit holds those paths and intent/.config/config.json, and nothing else. Its removed lines are 3.6.3 template text, and the project block is kept. Cybri's board files did not change. The pre-commit gate is green: the guards that apply passed, intent critic enforced rust and shell with no rule disabled, and intent doctor reports the estate clean. By the last fetch, Cybri's main is 15 commits ahead of local/main and upstream/main, so 14 were unpushed before this one. Light slot YFHH28 is released. dc archives hold 76 and holds.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

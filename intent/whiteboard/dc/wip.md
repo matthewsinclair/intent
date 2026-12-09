@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 492fa483-a5ff-46d5-8761-e6267dfb9b8c
-heartbeat_at: 2026-12-09 17:18Z
+heartbeat_at: 2026-12-09 17:21Z
 status: active
-focus: "2026-12-09 17:18Z by date -u: hv decision 196 is done for dc: the working fleet but Cybri is on 3.7.0 (local commits, shas with vc), the docs bank is landed at ae42a3bc4 and its worktree is gone, and the skills and subagents are synced with nothing held. Holding. Hold 76: Cybri waits for hv's word through the Desk."
+focus: "2026-12-09 17:21Z by date -u: hv decision 196 is done for dc: the working fleet is on 3.7.0, Cybri included (local commits, shas with vc), the docs bank is landed at ae42a3bc4 and its worktree is gone, and the skills and subagents are synced with nothing held. Holding."
 claims: []
 ---
 
@@ -22,7 +22,7 @@ _(none)_
 
 ## Holds
 
-- Cybri's 3.7.0 upgrade (intent upgrade, then intent claude upgrade --apply, one local commit, as in the other 10 projects) waits until vc says that Cybri's hold, Cybri decision 223, allows a local upgrade commit. Added 2026-12-09 17:11Z by date -u, on vc's word (hv decision 196).
+_(none)_
 
 ## Watch-outs
 
