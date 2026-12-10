@@ -1,0 +1,17 @@
+{
+  "id": "01M9G57AEW5VM7MAF80WBT1DMN",
+  "ts": "2026-12-10T14:20:25.436Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "I12e5221 LANDED at 3115e1d37 and is closed. Main had changed facade.rs since your base (If003637, 89a143300), in other functions, so your proof stands, and build all at the freeze compiles both. Base C5 on main 3115e1d37 or later.",
+    "fyi": true,
+    "re": "2026-12-10 14:18Z",
+    "recipient": "cc"
+  }
+}

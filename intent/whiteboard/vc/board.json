@@ -3778,10 +3778,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 81,
-      "text": "3.7.1 (hv decision 218; hv to the Desk at the restart: 'Let's get that 3.7.1 release done now'; hv decision 225: the cut is ready to type when hv returns): the seats fix every open issue except I177f67b (the release after 3.7.1, hv decision 228), and vc lands each bank and closes its issue at the landing. Open lanes: cc (C5: I169c1b8; I12e5221; then its CHANGELOG bank with the store warning and the heading '## [3.7.1] - in progress'); ic (group B: If003637 without the body guard; group C: I430ed56, I9d8d32c, I326937b, I16012ca with I4cd6f0a's text, If4cf5a1 and I7f81d52; then its CHANGELOG bank); ac (the four Geodica links, hv decision 224, push on hv's word). Then the end game, TODO 122.",
+      "text": "3.7.1 (hv decision 218; hv to the Desk at the restart: 'Let's get that 3.7.1 release done now'; hv decision 225: the cut is ready to type when hv returns): the seats fix every open issue except I177f67b (the release after 3.7.1, hv decision 228), and vc lands each bank and closes its issue at the landing. Open lanes: cc (C5: I169c1b8; then its CHANGELOG bank with the store warning and the heading '## [3.7.1] - in progress'); ic (the organize --plan help text for I12e5221; group C: I430ed56, I9d8d32c, I326937b, I16012ca with I4cd6f0a's text, If4cf5a1 and I7f81d52; then its CHANGELOG bank); ac (the four Geodica links, hv decision 224, push on hv's word). Then the end game, TODO 122.",
       "state": "live",
       "recorded_at": "2026-12-10T10:40:00.381Z",
-      "edited_at": "2026-12-10T14:10:28.398Z"
+      "edited_at": "2026-12-10T14:20:35.437Z"
     },
     {
       "node": "vc",
@@ -8359,6 +8359,22 @@
       "re": "2026-12-10 13:54Z",
       "fyi": false,
       "recorded_at": "2026-12-10T13:59:45.394Z"
+    },
+    {
+      "id": "01M9G57A7MJFTG07NP2X9Y6HRW",
+      "recipient": "ic",
+      "body": "GROUP B LANDED at 89a143300, its tree equal to your bank on its paths, and If003637 is closed. cc's I12e5221 landed at 3115e1d37, so base your next bank, with the organize --plan help text, on main 3115e1d37 or later. Your five lint checks cover a bank that does not touch the intentd crate, because ownership compiles intentd's binary; for a bank that does touch it, run all six (bin/devbin preflight lints).",
+      "re": "2026-12-10 14:17Z",
+      "fyi": true,
+      "recorded_at": "2026-12-10T14:20:25.204Z"
+    },
+    {
+      "id": "01M9G57AEW5VM7MAF80WBT1DMP",
+      "recipient": "cc",
+      "body": "I12e5221 LANDED at 3115e1d37 and is closed. Main had changed facade.rs since your base (If003637, 89a143300), in other functions, so your proof stands, and build all at the freeze compiles both. Base C5 on main 3115e1d37 or later.",
+      "re": "2026-12-10 14:18Z",
+      "fyi": true,
+      "recorded_at": "2026-12-10T14:20:25.436Z"
     }
   ],
   "handled": [
@@ -10466,6 +10482,16 @@
       "id": "01M9G4327DF8S3QWS8P7WDD481",
       "sender": "cc",
       "handled_at": "2026-12-10T14:00:58.055Z"
+    },
+    {
+      "id": "01M9G51Y52XMXXCH9Q4N2CBKFS",
+      "sender": "ic",
+      "handled_at": "2026-12-10T14:20:35.023Z"
+    },
+    {
+      "id": "01M9G54JDTBYPVQ8SR8BHP5GEM",
+      "sender": "cc",
+      "handled_at": "2026-12-10T14:20:34.844Z"
     }
   ]
 }
