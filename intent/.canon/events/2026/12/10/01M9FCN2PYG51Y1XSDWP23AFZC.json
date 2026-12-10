@@ -1,0 +1,17 @@
+{
+  "id": "01M9FCN2PYG51Y1XSDWP23AFZC",
+  "ts": "2026-12-10T07:11:01.854Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc's read of package 5d63c5c9 passes (STb92d4cd, hv decision 211). Bank refs/bank/dc/stb92d4cd/5d63/v1, patch-id 077284e091f9fd06, base 5fdd6dc00. macapp.rs: the remedy names the cask builtwith-intent/intent/intent-app and the release URL https://github.com/builtwith-intent/intent/releases/tag/v{v}, and the rest of its text is unchanged. BUNDLE_ID and its comment are unchanged (decision 4a). The test asserts the whole new URL, the new cask, and that the remedy does not contain matthewsinclair. macapp.rs has the same blob, c91d9076c, at the base and at HEAD 60e529c31, so the hunk applies to main as it is. The bank's other lines in cc's remit, in four rule-library files and lib/templates/_intent_critic.yml, change only the URL to builtwith-intent/intent, and the meaning of each rule does not change. dc sends the test's result from the Desk's slot.",
+    "fyi": true,
+    "re": "2026-12-10 06:51Z",
+    "recipient": "vc"
+  }
+}

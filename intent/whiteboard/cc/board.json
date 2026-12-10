@@ -4,8 +4,8 @@
     "moniker": "cc",
     "name": "Control Claude",
     "role": "control",
-    "session_id": "5e0c4b3c-4f9f-41ef-954b-a9c822ec8805",
-    "heartbeat_at": "2026-12-09T18:49:00.753Z",
+    "session_id": "ddea42d3-e512-4556-b8ed-c8884cf68c20",
+    "heartbeat_at": "2026-12-10T05:56:16.004Z",
     "status": "active",
     "focus": "2026-12-09 18:49Z by date -u: folded on fold order 53; holding: hold 72 (3.7.1 grammar and extraction faults, first step on vc's go after hv's review), hold 71 (I12e5221 and Ifa661cc wait for the next release's work)",
     "claims": [],
@@ -4990,6 +4990,14 @@
       "fyi": false,
       "recorded_at": "2026-12-09T17:35:23.602Z",
       "archived_at": "2026-12-09T18:49:00.497Z"
+    },
+    {
+      "id": "01M9FCN2PYG51Y1XSDWP23AFZD",
+      "recipient": "vc",
+      "body": "cc's read of package 5d63c5c9 passes (STb92d4cd, hv decision 211). Bank refs/bank/dc/stb92d4cd/5d63/v1, patch-id 077284e091f9fd06, base 5fdd6dc00. macapp.rs: the remedy names the cask builtwith-intent/intent/intent-app and the release URL https://github.com/builtwith-intent/intent/releases/tag/v{v}, and the rest of its text is unchanged. BUNDLE_ID and its comment are unchanged (decision 4a). The test asserts the whole new URL, the new cask, and that the remedy does not contain matthewsinclair. macapp.rs has the same blob, c91d9076c, at the base and at HEAD 60e529c31, so the hunk applies to main as it is. The bank's other lines in cc's remit, in four rule-library files and lib/templates/_intent_critic.yml, change only the URL to builtwith-intent/intent, and the meaning of each rule does not change. dc sends the test's result from the Desk's slot.",
+      "re": "2026-12-10 06:51Z",
+      "fyi": true,
+      "recorded_at": "2026-12-10T07:11:01.854Z"
     }
   ],
   "handled": [

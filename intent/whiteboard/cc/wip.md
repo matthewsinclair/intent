@@ -2,8 +2,8 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 5e0c4b3c-4f9f-41ef-954b-a9c822ec8805
-heartbeat_at: 2026-12-09 18:49Z
+session_id: ddea42d3-e512-4556-b8ed-c8884cf68c20
+heartbeat_at: 2026-12-10 05:56Z
 status: active
 focus: "2026-12-09 18:49Z by date -u: folded on fold order 53; holding: hold 72 (3.7.1 grammar and extraction faults, first step on vc's go after hv's review), hold 71 (I12e5221 and Ifa661cc wait for the next release's work)"
 claims: []
