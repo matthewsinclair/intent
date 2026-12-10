@@ -1442,20 +1442,20 @@ fn tool_answer(
       // watching this tree. A repair the reconcile ran travels beside the answer
       // it preceded.
       if let Some(path_arg) = outline {
-        let (answer, repaired) =
-          crate::render::answered_after_reconcile(f, SearchDoor::Outline(path_arg), &ask, true)
-            .map_err(ServeError::Refused)?;
+        let door = SearchDoor::Outline(path_arg);
+        let (answer, repaired) = crate::render::answered_after_reconcile(f, door, &ask, true)
+          .map_err(ServeError::Refused)?;
         return Ok(with_repair(
-          search_json(path, &answer, &ask, false)?,
+          search_json(path, &answer, &ask, door)?,
           repaired,
         ));
       }
       if let Some(name) = context {
-        let (answer, repaired) =
-          crate::render::answered_after_reconcile(f, SearchDoor::Context(name), &ask, true)
-            .map_err(ServeError::Refused)?;
+        let door = SearchDoor::Context(name);
+        let (answer, repaired) = crate::render::answered_after_reconcile(f, door, &ask, true)
+          .map_err(ServeError::Refused)?;
         return Ok(with_repair(
-          search_json(path, &answer, &ask, true)?,
+          search_json(path, &answer, &ask, door)?,
           repaired,
         ));
       }
@@ -1467,7 +1467,7 @@ fn tool_answer(
             crate::render::answered_after_reconcile(f, SearchDoor::Listing, &ask, true)
               .map_err(ServeError::Refused)?;
           return Ok(with_repair(
-            search_json(path, &answer, &ask, false)?,
+            search_json(path, &answer, &ask, SearchDoor::Listing)?,
             repaired,
           ));
         }
@@ -1491,7 +1491,7 @@ fn tool_answer(
       // has not read the whole tree is not whole, and the envelope's `built`
       // already says so (ST4ef9a52, WP 8d3b94c2). The note carries the remedy.
       let note = answer.index.unbuilt_note();
-      let mut envelope = search_json(path, &answer, &ask, false)?;
+      let mut envelope = search_json(path, &answer, &ask, SearchDoor::Text(query))?;
       if let (Some(object), Some(note)) = (envelope.as_object_mut(), note) {
         object.insert("note".to_string(), json!(note));
       }
@@ -2057,16 +2057,23 @@ fn with_repair(mut envelope: Value, repaired: Option<intentsvcs::index::IndexRep
   envelope
 }
 
-/// `ask` is the query the branch asked, and `by_context` says that it asked by
-/// context: the note names where level 3 could not answer only for an answer
-/// that asks references, as every face does (issue I58ea971).
+/// `ask` is the query the branch asked, and `door` is the door that asked it:
+/// the note names where level 3 could not answer only for an answer that asks
+/// references, as every face does (issue I58ea971), and an outline names its
+/// file once, as the terminal's `--json` does (issue Ie844c4a).
 fn search_json(
   path: &str,
   answer: &intentsvcs::search::SearchAnswer,
   ask: &intentsvcs::search::SearchQuery,
-  by_context: bool,
+  door: SearchDoor<'_>,
 ) -> Result<Value, ServeError> {
-  let mut envelope = val(path, answer)?;
+  let mut envelope = match door {
+    SearchDoor::Outline(file) => answer
+      .outline_json(file, ask)
+      .map_err(|e| unserialisable(path, &e))?,
+    _ => val(path, answer)?,
+  };
+  let by_context = matches!(door, SearchDoor::Context(_));
   let mut parts: Vec<String> = answer
     .target
     .as_ref()
@@ -2086,12 +2093,15 @@ fn search_json(
 /// derive-serialised types in practice; if it ever does, the message says
 /// build defect rather than blaming the caller's arguments.
 fn val<T: serde::Serialize + ?Sized>(path: &str, value: &T) -> Result<Value, ServeError> {
-  serde_json::to_value(value).map_err(|e| {
-    args_err(
-      path,
-      format!("build defect -- the result could not be serialised: {e}"),
-    )
-  })
+  serde_json::to_value(value).map_err(|e| unserialisable(path, &e))
+}
+
+/// The failure [`val`] names, for every result that could not be serialised.
+fn unserialisable(path: &str, e: &serde_json::Error) -> ServeError {
+  args_err(
+    path,
+    format!("build defect -- the result could not be serialised: {e}"),
+  )
 }
 
 /// The gate's verdict, projected: the word, the fiat count, the waiting ids,

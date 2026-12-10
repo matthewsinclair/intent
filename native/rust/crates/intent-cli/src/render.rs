@@ -4135,17 +4135,19 @@ fn search(m: &ArgMatches) -> Result<(), Failure> {
   // TAKES** (issue 0669): see [`answered_after_reconcile`].
   if let Some(path) = outline {
     let ask = search_ask(m)?;
-    let answer = answered_on_the_terminal(&mut open()?, m, SearchDoor::Outline(&path), &ask)?;
-    return report_search(m, &answer, &ask, false);
+    let door = SearchDoor::Outline(&path);
+    let answer = answered_on_the_terminal(&mut open()?, m, door, &ask)?;
+    return report_search(m, &answer, &ask, door);
   }
   if let Some(name) = context {
     let ask = search_ask(m)?;
-    let answer = answered_on_the_terminal(&mut open()?, m, SearchDoor::Context(&name), &ask)?;
-    return report_search(m, &answer, &ask, true);
+    let door = SearchDoor::Context(&name);
+    let answer = answered_on_the_terminal(&mut open()?, m, door, &ask)?;
+    return report_search(m, &answer, &ask, door);
   }
   if let Some(ask) = listing {
     let answer = answered_on_the_terminal(&mut open()?, m, SearchDoor::Listing, &ask)?;
-    return report_search(m, &answer, &ask, false);
+    return report_search(m, &answer, &ask, SearchDoor::Listing);
   }
 
   let query = match (text, statement) {
@@ -4197,7 +4199,7 @@ fn search(m: &ArgMatches) -> Result<(), Failure> {
       answered_on_the_terminal(&mut f, m, SearchDoor::Text(&query), &ask)
     },
   )?;
-  report_search(m, &answer, &ask, false)
+  report_search(m, &answer, &ask, SearchDoor::Text(&query))
 }
 
 /// The terminal's face of [`answered_after_reconcile`], for every door of
@@ -4226,18 +4228,25 @@ fn answered_on_the_terminal(
 /// WHAT THEY ANSWER.** They return the same value, so they print through the
 /// same function; a second renderer would be a second contract, and the one
 /// that drifts is the one nobody reads by eye. `ask` is the query the door
-/// asked, and `by_context` says that the door was `--context`.
+/// asked, and `door` is the door that asked it.
 fn report_search(
   m: &ArgMatches,
   answer: &intentsvcs::search::SearchAnswer,
   ask: &intentsvcs::search::SearchQuery,
-  by_context: bool,
+  door: SearchDoor<'_>,
 ) -> Result<(), Failure> {
   // **ONE ENVELOPE, AND `--json` IS A RENDERING OF IT** (AC-19.2). The MCP
   // tool serialises the value this same call returns, so the two surfaces
-  // cannot answer differently: there is no second assembly to drift.
+  // cannot answer differently: there is no second assembly to drift. An
+  // outline names its file once, as the tool's does (issue Ie844c4a).
   if m.get_flag("json") {
-    let rendered = serde_json::to_string_pretty(answer).map_err(|e| {
+    let rendered = match door {
+      SearchDoor::Outline(path) => answer
+        .outline_json(path, ask)
+        .and_then(|outline| serde_json::to_string_pretty(&outline)),
+      _ => serde_json::to_string_pretty(answer),
+    }
+    .map_err(|e| {
       Failure::Error(format!(
         "error: the search envelope could not be rendered: {e}\n  remedy: this is a fault in the CLI rather than in the query or the store."
       ))
@@ -4308,7 +4317,7 @@ fn report_search(
   }
   // **WHERE LEVEL 3 COULD NOT ANSWER, ONE NOTE FOR EACH LANGUAGE IN REACH**
   // (issue I58ea971), and only for an answer that asks references.
-  for note in answer.resolution_notes(ask, by_context) {
+  for note in answer.resolution_notes(ask, matches!(door, SearchDoor::Context(_))) {
     eprintln!("note: {note}");
   }
 

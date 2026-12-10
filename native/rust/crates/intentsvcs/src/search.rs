@@ -79,6 +79,75 @@ pub struct SearchAnswer {
 }
 
 impl SearchAnswer {
+  /// The JSON of this answer as an outline of `path`, which says once what
+  /// every hit of one file shares (issue Ie844c4a).
+  ///
+  /// **AN OUTLINE'S HITS ARE ONE FILE'S, SO THEIR PATH AND LANGUAGE ARE SAID
+  /// ONCE.** Each hit repeated them, with a structural score of 0 that ranks
+  /// nothing, and the outline of a 949-line file came to 59 KB, too large for
+  /// a reader to take in. Here `outline` carries the path and the language, and
+  /// each hit leaves out those two and its score. An outline of definitions
+  /// alone also says their kind and level once: every hit is a definition, read
+  /// at level 1. An outline that lists references
+  /// ([`SearchQuery::outline_lists_references`]) keeps each hit's kind and level,
+  /// which differ from hit to hit.
+  ///
+  /// **A HIT KEEPS EACH VALUE THAT IS NOT THE OUTLINE'S**, so nothing is lost:
+  /// a reader takes a hit's field from the hit, or else from `outline`. A
+  /// language goes into `outline` only when every hit has the same one, so an
+  /// outline with no hits names none.
+  ///
+  /// **ONLY THE JSON FACES TAKE IT**: the terminal's `--json` and the MCP tool.
+  /// The [`Hit`] type, the terminal's rows and the daemon's wire stay whole, and
+  /// the daemon answers no outline.
+  pub fn outline_json(
+    &self,
+    path: &str,
+    ask: &SearchQuery,
+  ) -> serde_json::Result<serde_json::Value> {
+    use serde_json::{Value, json};
+    let langs: BTreeSet<&str> = self
+      .groups
+      .iter()
+      .flat_map(|group| group.hits.iter())
+      .filter_map(|hit| hit.lang.as_deref())
+      .collect();
+    let mut shared = serde_json::Map::new();
+    shared.insert("path".to_string(), json!(path));
+    if langs.len() == 1
+      && let Some(lang) = langs.first()
+    {
+      shared.insert("lang".to_string(), json!(lang));
+    }
+    if !ask.outline_lists_references() {
+      shared.insert("kind".to_string(), json!(HitKind::Def.as_str()));
+      shared.insert("level".to_string(), json!(1));
+    }
+    let mut envelope = serde_json::to_value(self)?;
+    let hits = envelope
+      .get_mut("groups")
+      .and_then(Value::as_array_mut)
+      .into_iter()
+      .flatten()
+      .filter_map(|group| group.get_mut("hits").and_then(Value::as_array_mut))
+      .flatten()
+      .filter_map(Value::as_object_mut);
+    for hit in hits {
+      for (key, value) in &shared {
+        if hit.get(key) == Some(value) {
+          hit.remove(key);
+        }
+      }
+      if hit.get("score") == Some(&json!(0.0)) {
+        hit.remove("score");
+      }
+    }
+    if let Some(object) = envelope.as_object_mut() {
+      object.insert("outline".to_string(), Value::Object(shared));
+    }
+    Ok(envelope)
+  }
+
   /// What a reader of this answer's symbol hits must know before trusting
   /// them, or `None` when there is nothing to say.
   ///
@@ -1577,6 +1646,17 @@ impl SearchQuery {
     !self.subkinds.is_empty() || self.container.is_some() || self.target.is_some()
   }
 
+  /// Whether an outline lists the names a file uses beside what it defines:
+  /// `ref` among the kinds, or a target (issue 0358; ST0076 WP-07). An outline
+  /// that does not lists the file's definitions alone.
+  ///
+  /// **ONE PREDICATE FOR THE FACADE AND THE JSON FACES** (issue Ie844c4a): the
+  /// facade keeps an outline's rows by it, and [`SearchAnswer::outline_json`]
+  /// says by it that every hit is a definition.
+  pub fn outline_lists_references(&self) -> bool {
+    self.kinds.contains(&HitKind::Ref) || self.target.is_some()
+  }
+
   /// Whether only the structural tier can answer what these filters keep: the
   /// lexical tier was not asked, the filters list symbols, or every kind asked
   /// is a symbol's (issue 0548). **A TEXT QUESTION WHOSE LEXICAL TIER RAN HAS
@@ -2543,6 +2623,122 @@ mod tests {
       "a file hit reads back with no symbol facts"
     );
     assert_eq!(back.at, None, "an absent place reads back as none");
+  }
+
+  /// Issue Ie844c4a: **AN OUTLINE SAYS ONCE WHAT ITS HITS SHARE**, and a hit
+  /// keeps each value that is not the outline's.
+  #[test]
+  fn an_outline_says_once_what_its_hits_share_and_a_hit_keeps_what_differs() {
+    use serde_json::json;
+    let definition = |path: &str, lang: &str, name: &str| {
+      let mut hit = reference(path, name);
+      hit.kind = HitKind::Def;
+      hit.lang = Some(lang.to_string());
+      if let Some(facts) = hit.symbol.as_mut() {
+        facts.subkind = "function".to_string();
+      }
+      hit
+    };
+    let outline = |hits: Vec<Hit>, ask: &SearchQuery| {
+      SearchAnswer {
+        query: "src/lib.rs".to_string(),
+        index: IndexFreshness::new(BTreeMap::new(), true),
+        groups: vec![TierGroup {
+          tier: Tier::Structural,
+          hits,
+        }],
+        unanswered: Vec::new(),
+        target: None,
+        matched: 2,
+        returned: 2,
+      }
+      .outline_json("src/lib.rs", ask)
+      .expect("serialise")
+    };
+    let hits = |answer: &serde_json::Value| -> Vec<serde_json::Value> {
+      answer["groups"][0]["hits"]
+        .as_array()
+        .expect("hits")
+        .clone()
+    };
+
+    let defs = outline(
+      vec![
+        definition("src/lib.rs", "rust", "parse"),
+        definition("src/lib.rs", "rust", "render"),
+      ],
+      &SearchQuery::default(),
+    );
+    assert_eq!(
+      defs["outline"],
+      json!({"path": "src/lib.rs", "lang": "rust", "kind": "def", "level": 1})
+    );
+    for hit in hits(&defs) {
+      for key in ["path", "lang", "score", "kind", "level"] {
+        assert!(hit.get(key).is_none(), "the hit repeats `{key}`: {hit}");
+      }
+      assert_eq!(
+        (&hit["subkind"], &hit["span"]["start_line"]),
+        (&json!("function"), &json!(2)),
+        "the hit keeps what is its own: {hit}"
+      );
+    }
+    assert_eq!(defs["matched"], 2, "the rest of the envelope is whole");
+
+    let asked = SearchQuery {
+      kinds: vec![HitKind::Ref],
+      ..SearchQuery::default()
+    };
+    let refs = outline(
+      vec![
+        definition("src/lib.rs", "rust", "parse"),
+        reference("src/lib.rs", "helper"),
+      ],
+      &asked,
+    );
+    assert_eq!(
+      refs["outline"],
+      json!({"path": "src/lib.rs", "lang": "rust"}),
+      "an outline with references says no one kind or level"
+    );
+    let kinds: Vec<(serde_json::Value, serde_json::Value)> = hits(&refs)
+      .iter()
+      .map(|hit| (hit["kind"].clone(), hit["level"].clone()))
+      .collect();
+    assert_eq!(
+      kinds,
+      vec![(json!("def"), json!(1)), (json!("ref"), json!(1))],
+      "each hit of an outline with references keeps its kind and level"
+    );
+
+    let mixed = outline(
+      vec![
+        definition("src/lib.rs", "rust", "parse"),
+        definition("src/other.ex", "elixir", "render"),
+      ],
+      &SearchQuery::default(),
+    );
+    assert_eq!(
+      mixed["outline"],
+      json!({"path": "src/lib.rs", "kind": "def", "level": 1}),
+      "two languages name none"
+    );
+    let mixed = hits(&mixed);
+    assert_eq!(
+      (&mixed[0]["path"], &mixed[0]["lang"]),
+      (&serde_json::Value::Null, &json!("rust"))
+    );
+    assert_eq!(
+      (&mixed[1]["path"], &mixed[1]["lang"]),
+      (&json!("src/other.ex"), &json!("elixir")),
+      "a hit keeps each value that is not the outline's"
+    );
+
+    assert_eq!(
+      outline(Vec::new(), &SearchQuery::default())["outline"],
+      json!({"path": "src/lib.rs", "kind": "def", "level": 1}),
+      "an outline with no hits names no language"
+    );
   }
 
   fn reference(path: &str, name: &str) -> Hit {

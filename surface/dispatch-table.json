@@ -6735,7 +6735,7 @@
           "value": "<path>",
           "help": "List one file's symbols with their spans, instead of searching for text",
           "disposition": "keep",
-          "note": "WP-24 (AC-24.3): the answer grep cannot give. An agent asks what is in a file and reads the whole file to find out; this replaces read-the-file with read-this-span, which is where the saving is. ONE STRUCTURAL GROUP AND NO LEXICAL ONE: the question names a path rather than words, and an empty lexical group would say a text search ran and found nothing."
+          "note": "WP-24 (AC-24.3): the answer grep cannot give. An agent asks what is in a file and reads the whole file to find out; this replaces read-the-file with read-this-span, which is where the saving is. ONE STRUCTURAL GROUP AND NO LEXICAL ONE: the question names a path rather than words, and an empty lexical group would say a text search ran and found nothing. THE JSON NAMES THE FILE ONCE (issue Ie844c4a): `outline` carries the path and the language, and for an outline of definitions alone their kind and level, so each hit carries only what is its own."
         },
         {
           "spellings": ["--context"],

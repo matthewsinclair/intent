@@ -128,6 +128,20 @@ fn outline_lists_a_files_symbols_and_context_finds_a_name_with_its_occurrences()
       .all(|h| h["span"]["start_line"].as_u64().is_some_and(|n| n > 0)),
     "every unit carries the span that makes read-this-span possible: {answer}"
   );
+  // Issue Ie844c4a: the file is named once, and no hit repeats it.
+  assert_eq!(
+    answer["outline"],
+    serde_json::json!({"path": "src/lib.rs", "lang": "rust", "kind": "def", "level": 1}),
+    "{answer}"
+  );
+  assert!(
+    hits
+      .iter()
+      .all(|h| ["path", "lang", "score", "kind", "level"]
+        .iter()
+        .all(|key| h.get(key).is_none())),
+    "a hit of an outline repeats what the outline says once: {answer}"
+  );
 
   let (out, err, code) = run(&["search", "--context", "Severity", "--json"], root);
   assert_eq!(code, 0, "context failed: {err}");

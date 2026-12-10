@@ -167,11 +167,13 @@ pub fn structural(answer: &serde_json::Value) -> Vec<(String, serde_json::Value)
     .filter(|group| group["tier"] == "structural")
     .flat_map(|group| group["hits"].as_array().cloned().unwrap_or_default())
     .map(|hit| {
-      let place = format!(
-        "{}:{}",
-        hit["path"].as_str().unwrap_or_default(),
-        hit["span"]["start_line"]
-      );
+      // An outline names its file once, in `outline` (issue Ie844c4a), so a
+      // hit's path is its own, or else the outline's.
+      let path = hit["path"]
+        .as_str()
+        .or_else(|| answer["outline"]["path"].as_str())
+        .unwrap_or_default();
+      let place = format!("{path}:{}", hit["span"]["start_line"]);
       (place, hit)
     })
     .collect()

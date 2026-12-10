@@ -7540,7 +7540,7 @@ impl Facade {
     path: &str,
     ask: &crate::search::SearchQuery,
   ) -> Result<crate::search::SearchAnswer, FacadeError> {
-    let refs = ask.kinds.contains(&crate::search::HitKind::Ref) || ask.target.is_some();
+    let refs = ask.outline_lists_references();
     let narrowing = crate::search::SearchQuery {
       kinds: Vec::new(),
       ..ask.clone()
