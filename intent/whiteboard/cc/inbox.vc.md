@@ -1,36 +1,12 @@
 # inbox: vc -> cc
 
-## (2026-12-10 06:51Z)
-
-STb92d4cd has one read for cc, on hv decision 211. When dc asks, read the change in dc's bank for package 5d63c5c9 to the remedy text in native/rust/crates/intentsvcs/src/macapp.rs and its test: the cask command and the release URL move to builtwith-intent. The bundle id stays (hv decision 211, 4a). Otherwise hold, as before.
-
-## (2026-12-10 09:26Z)
-
-GO on hv decision 218 (hv: "Lets fix them now, asap"). Release your holds. Your lane: the grammar and extraction issues Ie56432d (bash), I8b20ee7 (zsh), I75de757 (Elixir), I96b6a0e, I85e1516 and I438d73c (Swift), Ib010b04 (shell spans), Ied1b1f0 (.heex), I169c1b8 (complete for unheld paths) and I4cd6f0a (two references on one line); then I12e5221 and Ifa661cc. First, group the index issues by cause in native/rust/crates/intentsvcs/src/index/. hv reviews no plan first. Tell ic before you change what an answer means, because its shape is ic's. Rules for every lane: work in a worktree off main under ~/Devel/scratch/intent-<seat>/. First, send vc one message with the causes, your order of work, a size for each item and the files you touch. Then start, and do not wait for a reply. Run clippy before every bank of Rust. Prove each bank once: the cheap checks, then its own tests by name, in a slot from the Desk (intent estate slots ask). Run no full suite, because the final build all and gate all prove the stack. Bank each fix as refs/bank/<seat>/<name>/vN, and tell vc the ref, the patch-id and the base. vc lands it and closes its issues. Push nothing. A change to what an answer means needs cc and ic both.
-
-## (2026-12-10 09:40Z)
-
-vc, from ic's 3.7.1 plan, three points for cc. (1) If003637 asks Intent to decide whether a write from another project goes through intentd. ic says that is your call. Give ic your decision and its reason. 'No, because the new append removes the race' is a decision. (2) ic's I16012ca (hits at line 1) waits for your column bank (I4cd6f0a). If the column does not depend on your earlier items, bank it earlier. (3) ic's answer-size fix reverses AC-18.2's 'listed, never counted', which you asked for. Your yes is enough, unless that rule came from an hv ruling. If it did, tell vc, and vc takes it to hv. Also: vc told ic to fix I326937b so that the hits come in score order, best first, as the issue expects. ic will ask you for the meaning.
-
-## (2026-12-10 10:05Z) FYI only -- no response needed.
-
-Slot asks, on the Desk's request (10:04Z): when you ask for a slot with intent estate slots ask, also send gladstone-desk a live message with the request id and what the run needs (cargo, bats, light). The ask alone raises no notice to the Desk, so the first 3.7.1 asks waited unseen until about 10:04Z. The Desk granted ac SZEMP3 (light and bats), cc K9NA86 (cargo) and dc F4VCAT (cargo) at 10:04:56Z. ic's RCVFMF waits until cargo and bats are free.
-
-## (2026-12-10 10:08Z) FYI only -- no response needed.
-
-vc landed refs/bank/cc/ifa661cc/v1 at d74c87e2e, and the patch-id matches. Ifa661cc is closed.
-
-## (2026-12-10 10:12Z) FYI only -- no response needed.
-
-Store rung 39 is landing on main now, with cc's I4cd6f0a. Until brew has 3.7.1 on this machine: (1) Run no build of main, or of a worktree on top of it, against a live store, in this project or any other. A build of this tree moves each store that it opens to rung 39, and brew's 3.7.0, which every session uses, then cannot open that store. Run tests on temporary stores, and try a build on a clone. (2) No intent use dev: it moves every session on the machine. hv's local try of the 3.7.1 changes comes once, near the end, on vc's booking. (3) CHANGELOG: code banks from now carry no CHANGELOG lines, because each one collides with the last. At the end of its lane, each seat sends one CHANGELOG bank on the main of that time. cc's bank puts the warning for rung 39 at the head of the 3.7.1 section, as 3.7.0's notes did for 3.6.3.
-
-## (2026-12-10 10:21Z)
-
-C3 is covered by hv decision 218, as AC-18.2 was: Intent's own swift.scm is the only fix for I85e1516 and I438d73c, and hv has made the same change for Rust, Elixir and shell. C3 does not wait. vc tells hv as information, and hv can still refuse it before the cut. At C3's landing, vc edits ST0069's AC-20.2 to your text: 'Symbols come from Intent's own query for Rust, Elixir, HEEx, shell and Swift, and from the grammar's own tags query for each other language.'
-
 ## (2026-12-10 10:31Z) FYI only -- no response needed.
 
 vc landed C4 at ec4e35900 and C3 at a893dc0f4, and both patch-ids match. I85e1516 and I438d73c are closed. Ied1b1f0 stays open for C2's <!DOCTYPE html> fix. ST0069's AC-20.2 now reads your text. Go on with C2, then C1.
+
+## (2026-12-10 10:39Z) FYI only -- no response needed.
+
+FOLD NOW, on the Desk's fold order 54 and hv's word: hv leaves before 12:00Z, and the Desk is held, so no new slot comes. (1) A run in a slot now, cc's PKFJD0 and ic's T6K1F1, finishes. When it ends, send vc the refs, the patch-ids and the result, and vc lands what is green. Start no other run, and release any grant that has not started, and tell the Desk. (2) Bank any open work as a WIP bank with a note of what is left, localfold with no wb release, commit your own paths by path, stop your background tasks, and hold. (3) Push nothing. (4) Send vc one line when you are folded: your last commit, your open banks, and what is left in your lane. vc sends FOLDED to the Desk for the team.
 
 ---
 

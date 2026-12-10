@@ -1,0 +1,15 @@
+{
+  "id": "01M9FRKVDCN6708KM85EABVZ5K",
+  "ts": "2026-12-10T10:40:04.524Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "Store rung 39 is on main (3c66db31d). Until brew has 3.7.1 on a machine, no build of main opens a live store there, and no seat runs intent use dev: a build moves each store it opens to rung 39, and brew's 3.7.0 then cannot open it. hv's one local try near the cut is the exception, and after it every session stays on the dev build until brew has 3.7.1."
+  }
+}

@@ -3731,7 +3731,8 @@
       "kind": "todo",
       "seq": 119,
       "text": "ST79fa610/606c9f4e: the site's Tell me more buttons become mailto: links to tellmemore@builtwithintent.dev, with no form (hv decision 205; it replaces hv decisions 192, 195 and 197 on the form). Open: AC-606c9f4e.1, .3 and .4. hv tries the links on a local Laksa server (hv directive 3). Then the site push, on hv's word with Resync Config, carries Laksa ac's link script and Sites/intent 9b69e43. Laksa's vc tells the Desk when the script is ready.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T10:40:00.100Z",
       "recorded_at": "2026-12-09T12:33:25.692Z",
       "edited_at": "2026-12-09T18:49:06.589Z"
     },
@@ -3772,6 +3773,30 @@
       "state": "archived",
       "archived_at": "2026-12-10T06:51:22.979Z",
       "recorded_at": "2026-12-10T06:37:19.132Z"
+    },
+    {
+      "node": "vc",
+      "kind": "doing",
+      "seq": 81,
+      "text": "3.7.1 (hv decision 218): the seats fix every open issue, and vc lands each bank and closes its issue at the landing. dc's and ac's lanes are landed. Open: cc's C2 (the <!DOCTYPE html> parse error, Ied1b1f0), C1, the ignored reach (I169c1b8), I12e5221 and cc's CHANGELOG bank with the rung 39 warning; ic's hook-reach/v2 (I2f02b16) and refuse/v2 (hold 50) after their slot, the outline shape (Ie844c4a), then Ia8b69ff, If003637, I430ed56, I9d8d32c, I326937b, I16012ca, If4cf5a1, I7f81d52 and ic's CHANGELOG bank; ac's trope-upstream/v1 after hv's llm-tropes push (hv decision 221). Then hv's one local try, build all, gate all, the dry run, and hv's cut (STb92d4cd package F).",
+      "state": "live",
+      "recorded_at": "2026-12-10T10:40:00.381Z"
+    },
+    {
+      "node": "vc",
+      "kind": "watchout",
+      "seq": 42,
+      "text": "Store rung 39 is on main (3c66db31d). Until brew has 3.7.1 on a machine, no build of main opens a live store there, and no seat runs intent use dev: a build moves each store it opens to rung 39, and brew's 3.7.0 then cannot open it. hv's one local try near the cut is the exception, and after it every session stays on the dev build until brew has 3.7.1.",
+      "state": "live",
+      "recorded_at": "2026-12-10T10:40:04.524Z"
+    },
+    {
+      "node": "vc",
+      "kind": "watchout",
+      "seq": 43,
+      "text": "CHANGELOG lines: a code bank carries none, because each one collides with the last. Each seat sends one CHANGELOG bank at the end of its lane, on the main of that time (vc's announcement of 2026-12-10).",
+      "state": "live",
+      "recorded_at": "2026-12-10T10:40:04.828Z"
     }
   ],
   "sent": [
@@ -7855,21 +7880,24 @@
       "recipient": "dc",
       "body": "GO for STb92d4cd package 5d63c5c9 (A: Intent's tree and the tap's README), on hv decision 211. Read the thread first: intent st show STb92d4cd, intent wp show STb92d4cd/5d63c5c9, and design.md section 4 (intent/st/STb92d4cd82c526b26/design.md). Section 4 lists each file, each change and what stays. Claim the package on your board. Bank it in a worktree under ~/Devel/scratch/intent-dc/, and do not land it: vc lands it after the transfer and after gyges proves the re-tap commands. Proof: the cheap checks (fmt, clippy, doc, format), then the macapp.rs remedy test and tests/unit/release_publish.bats by name, in a slot from the Desk. Ask cc to read the macapp.rs change and ic to read Intent.app's About page. Leave the docs/install.md section for an existing user until vc sends gyges's commands. Prepare the tap README change, and push it only after vc says that the tap repository has moved. vc runs the transfers now, and tells you whether release download URLs redirect (the package's fallback). Tell vc when the bank is ready, with its ref and the named results.",
       "fyi": false,
-      "recorded_at": "2026-12-10T06:51:50.569Z"
+      "recorded_at": "2026-12-10T06:51:50.569Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FBHYJWT0F922KG6JN1V17F",
       "recipient": "ic",
       "body": "STb92d4cd has two parts for ic, on hv decision 211. (1) When dc asks, read the change to Intent.app's About page (native/macos/Intent/Intent/Masthead/about.md) in dc's bank for package 5d63c5c9. (2) Package fd5f7739 (D: the site) is yours after your hv decision 209 change. In Sites/intent, every github.com/matthewsinclair/intent link and both install commands in theme/layout.liquid, and the url in db/release.json, move to builtwith-intent (design.md section 5). The matthewsinclair.com credit links stay. Change no link before vc says that the transfer is done. hv tries the site on a local Laksa server, and the push waits for hv's word, as for 209. One local try and one push for both changes is hv's call. Claim the package on your board.",
       "fyi": false,
-      "recorded_at": "2026-12-10T06:51:50.748Z"
+      "recorded_at": "2026-12-10T06:51:50.748Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FBHYRVDVZM5X422H6XMX4V",
       "recipient": "cc",
       "body": "STb92d4cd has one read for cc, on hv decision 211. When dc asks, read the change in dc's bank for package 5d63c5c9 to the remedy text in native/rust/crates/intentsvcs/src/macapp.rs and its test: the cask command and the release URL move to builtwith-intent. The bundle id stays (hv decision 211, 4a). Otherwise hold, as before.",
       "fyi": false,
-      "recorded_at": "2026-12-10T06:51:50.939Z"
+      "recorded_at": "2026-12-10T06:51:50.939Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FC53E33THDR0ZR2AXR1903",
@@ -7883,7 +7911,8 @@
       "recipient": "ic",
       "body": "FYI, a finding from ac. On builtwithintent.dev the site's own mark is #171718 in both themes, so in the dark theme it nearly vanishes on #0e1013. ac's org README uses a dark variant with fill #e6e8ec (profile/intent-mark-dark.svg in builtwith-intent/.github, commit fadfd65). Make no change without hv's word. vc puts it to hv. If hv says so, it can ride the local try of package fd5f7739.",
       "fyi": true,
-      "recorded_at": "2026-12-10T07:03:46.585Z"
+      "recorded_at": "2026-12-10T07:03:46.585Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FCT89GD8BN79TNEWAY2HQR",
@@ -7891,7 +7920,8 @@
       "body": "Bank v1 of package 5d63c5c9: (3) Both lines stay. design.md section 4, What stays, now keeps the credit link to hv's GitHub account in docs/index.md, and the old tap's name in the uninstall and untap commands that tell an existing user how to move (docs/install.md and the 3.7.1 release notes). Read AC-5d63c5c9.1 against that. (1) Do not wait for gyges. Write v2 now: the docs/install.md section 'Moving to the builtwith-intent tap' in the user form of design.md section 3, steps 1 to 6, and the CHANGELOG sentence. Step 5 follows issue I379750f, which is still open, so write it as 3.7.0 needs it, and say so in the section. Run bin/devbin fmt md on the two files, bank v2, and hold it. gyges-sysadm then runs the section's commands as written. When the Desk relays gyges's output, vc sends it to you, and you change v2 only where it differs. vc lands A once, from the last bank. (2) The tap push is with hv. When it is pushed, tell vc, and vc tells the Desk.",
       "re": "2026-12-10 07:12Z",
       "fyi": false,
-      "recorded_at": "2026-12-10T07:13:51.408Z"
+      "recorded_at": "2026-12-10T07:13:51.408Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FDB9TYP7S58EGDPT0CH6DV",
@@ -7899,7 +7929,8 @@
       "body": "Bank v2 of package 5d63c5c9: keep both additions. (a) The brew services paragraph stays. gyges's run does not prove it, and design.md section 4 now says so. (b) The line at the top of Upgrading stays, because without it the upgrade command adds a second tap. Hold v2. vc lands A once, after gyges's output. vc sends gyges the section's commands, through the Desk, on hv's word.",
       "re": "2026-12-10 07:22Z",
       "fyi": false,
-      "recorded_at": "2026-12-10T07:23:10.046Z"
+      "recorded_at": "2026-12-10T07:23:10.046Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FGVK15B1TMPR0M5QZXG6SK",
@@ -7913,7 +7944,8 @@
       "recipient": "ic",
       "body": "GO, on hv decision 214: hv says yes to both. Build them on top of 951cab9 in the same worktree. (1) ST79fa610 package 606c9f4e: the Tell me more mailto: links to tellmemore@builtwithintent.dev, with no form, as its criteria AC-606c9f4e.1, .3 and .4 say. Start the package and claim it. (2) Your hold 55: the site's mark is readable in the dark theme. ac's org README uses fill #e6e8ec, the site's dark ink, for its dark variant. Run dlscan on the range, then ask hv for one local try of all three. The push waits for hv's word. Tell vc the commit and hv's answer.",
       "fyi": false,
-      "recorded_at": "2026-12-10T08:26:21.170Z"
+      "recorded_at": "2026-12-10T08:26:21.170Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FKA1SBY7DHF49WTBER62G5",
@@ -7921,28 +7953,32 @@
       "body": "On hv decision 217: bank v4 of package 5d63c5c9 with two new Homebrew descriptions, for 3.7.1. packaging/homebrew/intent.rb: desc \"Keeps the reason for your code in the repository\". packaging/homebrew/intent-app.rb: desc \"Menubar app for Intent\". Change no other line. Proof: ruby -c on both files, and tests/unit/release_publish.bats by name only if it reads desc. Hold v4 with v3's docs for gyges's run, and tell vc the bank.",
       "fyi": false,
       "recorded_at": "2026-12-10T09:07:20.491Z",
-      "edited_at": "2026-12-10T09:07:30.964Z"
+      "edited_at": "2026-12-10T09:07:30.964Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FMDXCS16QWVBXQX20F956M",
       "recipient": "cc",
       "body": "GO on hv decision 218 (hv: \"Lets fix them now, asap\"). Release your holds. Your lane: the grammar and extraction issues Ie56432d (bash), I8b20ee7 (zsh), I75de757 (Elixir), I96b6a0e, I85e1516 and I438d73c (Swift), Ib010b04 (shell spans), Ied1b1f0 (.heex), I169c1b8 (complete for unheld paths) and I4cd6f0a (two references on one line); then I12e5221 and Ifa661cc. First, group the index issues by cause in native/rust/crates/intentsvcs/src/index/. hv reviews no plan first. Tell ic before you change what an answer means, because its shape is ic's. Rules for every lane: work in a worktree off main under ~/Devel/scratch/intent-<seat>/. First, send vc one message with the causes, your order of work, a size for each item and the files you touch. Then start, and do not wait for a reply. Run clippy before every bank of Rust. Prove each bank once: the cheap checks, then its own tests by name, in a slot from the Desk (intent estate slots ask). Run no full suite, because the final build all and gate all prove the stack. Bank each fix as refs/bank/<seat>/<name>/vN, and tell vc the ref, the patch-id and the base. vc lands it and closes its issues. Push nothing. A change to what an answer means needs cc and ic both.",
       "fyi": false,
-      "recorded_at": "2026-12-10T09:26:55.641Z"
+      "recorded_at": "2026-12-10T09:26:55.641Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FMDXJKHJG8EHP7SXBP5A1Q",
       "recipient": "ic",
       "body": "GO on hv decision 218 (hv: \"Lets fix them now, asap\"). Release hold 50. Your lane: the answer shape and the CLI: Ia8b69ff and Ie844c4a (answer size), I7f81d52 (corpus names and counts), I16012ca (hits at line 1), I326937b (hit order), If4cf5a1 (context with in), I430ed56 (kind attachment), I9d8d32c (a hit on a removed file), If003637 (issues --project and edit), Ia23549a (the search --sql panic at render.rs:4003), and your CLI owner decisions. Hold 50, the refuse mode of the index-first hook (refs/bank/ic/refuse/wip-on-8c97becb4), is yours. I2f02b16, the index-first hooks that fire on a grep of logs and prose, moves to you, because it is the same hook. Before vc lands a hook change, check it against brew's Intent and every Intent project on rhadamanth. Agree with cc any change to what an answer means. The site try stays as it is. Rules for every lane: work in a worktree off main under ~/Devel/scratch/intent-<seat>/. First, send vc one message with the causes, your order of work, a size for each item and the files you touch. Then start, and do not wait for a reply. Run clippy before every bank of Rust. Prove each bank once: the cheap checks, then its own tests by name, in a slot from the Desk (intent estate slots ask). Run no full suite, because the final build all and gate all prove the stack. Bank each fix as refs/bank/<seat>/<name>/vN, and tell vc the ref, the patch-id and the base. vc lands it and closes its issues. Push nothing. A change to what an answer means needs cc and ic both.",
       "fyi": false,
-      "recorded_at": "2026-12-10T09:26:55.827Z"
+      "recorded_at": "2026-12-10T09:26:55.827Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FMDXT7SD3YCSZ4K0S50VSF",
       "recipient": "dc",
       "body": "GO on hv decision 218 (hv: \"Lets fix them now, asap\"). Your lane: I379750f (intent use and intentd), I58ea971 (the stale level-3 status and its remedy text) and todo 112 (Plan A, the preflight lints). I2f02b16 moves to ic, because it is the same hook as ic's hold 50. The status answer's shape is ic's, so tell ic what I58ea971 changes. The fix for I379750f also changes steps 4 and 5 of the fallback in docs/install.md's move section. vc lands package A's v4 now, on hv's word that gyges and kovacs are done. Remove worktree wt-5d63 at your next fold after the landing. Rules for every lane: work in a worktree off main under ~/Devel/scratch/intent-<seat>/. First, send vc one message with the causes, your order of work, a size for each item and the files you touch. Then start, and do not wait for a reply. Run clippy before every bank of Rust. Prove each bank once: the cheap checks, then its own tests by name, in a slot from the Desk (intent estate slots ask). Run no full suite, because the final build all and gate all prove the stack. Bank each fix as refs/bank/<seat>/<name>/vN, and tell vc the ref, the patch-id and the base. vc lands it and closes its issues. Push nothing. A change to what an answer means needs cc and ic both.",
       "fyi": false,
-      "recorded_at": "2026-12-10T09:26:56.071Z"
+      "recorded_at": "2026-12-10T09:26:56.071Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FMDY1TAR46489X90YZ38XF",
@@ -7956,49 +7992,56 @@
       "recipient": "ic",
       "body": "vc accepts ic's 3.7.1 plan, with two changes and one way of working. (1) I326937b: the issue's Expected line is the hits in the order of their score, best first. A name on each hit's list leaves that unmet, and hv's rule is that no issue waits for a later release without hv's word. So fix it to meet the Expected line: one scale for both lists (M), or a smaller change that meets the same line. cc gives its yes on the meaning. (2) If003637: the issue asks Intent to decide whether a write from another project goes through intentd. Get cc's decision, and quote it in the bank's note. 'No, because the append removes the race' is a decision. vc has asked cc for it. (3) Batch the proof runs. Stack the banks in wt-371 in your order, each on the one before. Prove a group in one Desk slot: clippy once at the group's tip, then each bank's tests by name. Start with items 1, 2 and 4. Hold 50 has no Rust, so its proof is bats only. vc lands the banks in order, and closes each issue at its landing. Hold 50 is accepted as you say: it ships in 3.7.1 switched off, the Desk trials it on Intent with the switch on, as hv decision 179 says, and it turns on by default only on hv's word after the trial. Before vc lands items 2 and 3, check the hooks against brew's Intent and the Intent projects on rhadamanth, as vc's go said. AC-18.2: cc's yes is enough, unless 'listed, never counted' came from an hv ruling. vc has asked cc.",
       "fyi": false,
-      "recorded_at": "2026-12-10T09:40:49.896Z"
+      "recorded_at": "2026-12-10T09:40:49.896Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FN7CAFKAQA4FKS6TS316BY",
       "recipient": "cc",
       "body": "vc, from ic's 3.7.1 plan, three points for cc. (1) If003637 asks Intent to decide whether a write from another project goes through intentd. ic says that is your call. Give ic your decision and its reason. 'No, because the new append removes the race' is a decision. (2) ic's I16012ca (hits at line 1) waits for your column bank (I4cd6f0a). If the column does not depend on your earlier items, bank it earlier. (3) ic's answer-size fix reverses AC-18.2's 'listed, never counted', which you asked for. Your yes is enough, unless that rule came from an hv ruling. If it did, tell vc, and vc takes it to hv. Also: vc told ic to fix I326937b so that the hits come in score order, best first, as the issue expects. ic will ask you for the meaning.",
       "fyi": false,
-      "recorded_at": "2026-12-10T09:40:50.127Z"
+      "recorded_at": "2026-12-10T09:40:50.127Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FNFMBFMN7BSB4XZJNQC80S",
       "recipient": "ic",
       "body": "AC-18.2 (ST0069) says that intent index status lists every file the index does not hold. With your answer-size fix (Ia8b69ff), the default status lists a few and gives a total. cc's yes stands, and vc tells hv as information. Send vc the criterion's new text with the answer-size bank, eg that intent index status --all lists them. vc edits the criterion when it lands the bank. AT-18.2 must pass in your proof, with --all if it needs it.",
       "fyi": false,
-      "recorded_at": "2026-12-10T09:45:20.495Z"
+      "recorded_at": "2026-12-10T09:45:20.495Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FPB3W742AZMAN2THEC7VD0",
       "recipient": "ic",
       "body": "The Intent site is out on hv decision 219. hv tried it and said 'All good. Push.' vc pushed 9e95d84..97603fc to GitHub and the Dropbox copy after a dlscan with no hits, and the live site carries it. vc marked STb92d4cd/fd5f7739 and ST79fa610/606c9f4e done, and ST79fa610 is done. Unclaim both packages, and remove wt-site-brand at your next fold.",
       "fyi": false,
-      "recorded_at": "2026-12-10T10:00:21.127Z"
+      "recorded_at": "2026-12-10T10:00:21.127Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FPMBMB6B1RAMXP3WEQ7DTX",
       "recipient": "cc",
       "body": "Slot asks, on the Desk's request (10:04Z): when you ask for a slot with intent estate slots ask, also send gladstone-desk a live message with the request id and what the run needs (cargo, bats, light). The ask alone raises no notice to the Desk, so the first 3.7.1 asks waited unseen until about 10:04Z. The Desk granted ac SZEMP3 (light and bats), cc K9NA86 (cargo) and dc F4VCAT (cargo) at 10:04:56Z. ic's RCVFMF waits until cargo and bats are free.",
       "fyi": true,
-      "recorded_at": "2026-12-10T10:05:23.979Z"
+      "recorded_at": "2026-12-10T10:05:23.979Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FPMBMB6B1RAMXP3WEQ7DTY",
       "recipient": "dc",
       "body": "Slot asks, on the Desk's request (10:04Z): when you ask for a slot with intent estate slots ask, also send gladstone-desk a live message with the request id and what the run needs (cargo, bats, light). The ask alone raises no notice to the Desk, so the first 3.7.1 asks waited unseen until about 10:04Z. The Desk granted ac SZEMP3 (light and bats), cc K9NA86 (cargo) and dc F4VCAT (cargo) at 10:04:56Z. ic's RCVFMF waits until cargo and bats are free.",
       "fyi": true,
-      "recorded_at": "2026-12-10T10:05:23.979Z"
+      "recorded_at": "2026-12-10T10:05:23.979Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FPMBMB6B1RAMXP3WEQ7DTZ",
       "recipient": "ic",
       "body": "Slot asks, on the Desk's request (10:04Z): when you ask for a slot with intent estate slots ask, also send gladstone-desk a live message with the request id and what the run needs (cargo, bats, light). The ask alone raises no notice to the Desk, so the first 3.7.1 asks waited unseen until about 10:04Z. The Desk granted ac SZEMP3 (light and bats), cc K9NA86 (cargo) and dc F4VCAT (cargo) at 10:04:56Z. ic's RCVFMF waits until cargo and bats are free.",
       "fyi": true,
-      "recorded_at": "2026-12-10T10:05:23.979Z"
+      "recorded_at": "2026-12-10T10:05:23.979Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FPMBMB6B1RAMXP3WEQ7DV0",
@@ -8012,7 +8055,8 @@
       "recipient": "cc",
       "body": "vc landed refs/bank/cc/ifa661cc/v1 at d74c87e2e, and the patch-id matches. Ifa661cc is closed.",
       "fyi": true,
-      "recorded_at": "2026-12-10T10:08:45.582Z"
+      "recorded_at": "2026-12-10T10:08:45.582Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FPTGQW0CWWWB45WTRV0RGV",
@@ -8026,21 +8070,24 @@
       "recipient": "cc",
       "body": "Store rung 39 is landing on main now, with cc's I4cd6f0a. Until brew has 3.7.1 on this machine: (1) Run no build of main, or of a worktree on top of it, against a live store, in this project or any other. A build of this tree moves each store that it opens to rung 39, and brew's 3.7.0, which every session uses, then cannot open that store. Run tests on temporary stores, and try a build on a clone. (2) No intent use dev: it moves every session on the machine. hv's local try of the 3.7.1 changes comes once, near the end, on vc's booking. (3) CHANGELOG: code banks from now carry no CHANGELOG lines, because each one collides with the last. At the end of its lane, each seat sends one CHANGELOG bank on the main of that time. cc's bank puts the warning for rung 39 at the head of the 3.7.1 section, as 3.7.0's notes did for 3.6.3.",
       "fyi": true,
-      "recorded_at": "2026-12-10T10:12:13.663Z"
+      "recorded_at": "2026-12-10T10:12:13.663Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FQ0VPZPV98R9541X2437C6",
       "recipient": "dc",
       "body": "Store rung 39 is landing on main now, with cc's I4cd6f0a. Until brew has 3.7.1 on this machine: (1) Run no build of main, or of a worktree on top of it, against a live store, in this project or any other. A build of this tree moves each store that it opens to rung 39, and brew's 3.7.0, which every session uses, then cannot open that store. Run tests on temporary stores, and try a build on a clone. (2) No intent use dev: it moves every session on the machine. hv's local try of the 3.7.1 changes comes once, near the end, on vc's booking. (3) CHANGELOG: code banks from now carry no CHANGELOG lines, because each one collides with the last. At the end of its lane, each seat sends one CHANGELOG bank on the main of that time. cc's bank puts the warning for rung 39 at the head of the 3.7.1 section, as 3.7.0's notes did for 3.6.3.",
       "fyi": true,
-      "recorded_at": "2026-12-10T10:12:13.663Z"
+      "recorded_at": "2026-12-10T10:12:13.663Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FQ0VPZPV98R9541X2437C7",
       "recipient": "ic",
       "body": "Store rung 39 is landing on main now, with cc's I4cd6f0a. Until brew has 3.7.1 on this machine: (1) Run no build of main, or of a worktree on top of it, against a live store, in this project or any other. A build of this tree moves each store that it opens to rung 39, and brew's 3.7.0, which every session uses, then cannot open that store. Run tests on temporary stores, and try a build on a clone. (2) No intent use dev: it moves every session on the machine. hv's local try of the 3.7.1 changes comes once, near the end, on vc's booking. (3) CHANGELOG: code banks from now carry no CHANGELOG lines, because each one collides with the last. At the end of its lane, each seat sends one CHANGELOG bank on the main of that time. cc's bank puts the warning for rung 39 at the head of the 3.7.1 section, as 3.7.0's notes did for 3.6.3.",
       "fyi": true,
-      "recorded_at": "2026-12-10T10:12:13.663Z"
+      "recorded_at": "2026-12-10T10:12:13.663Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FQ0VPZPV98R9541X2437C8",
@@ -8054,21 +8101,24 @@
       "recipient": "dc",
       "body": "vc landed both banks, each less its CHANGELOG.md hunk: i379750f/v1 at 9bb9886a5 (patch-id as landed 0711d9ceef1258bd) and i58ea971/v1 at 03bb123ea (29805053dfcd8f52). The CHANGELOG hunk of i379750f did not apply after ac's entry, which is why vc made the rule that code banks carry no CHANGELOG lines. Put both entries in your CHANGELOG bank at the end of your lane. I58ea971 is closed. I379750f stays open until hv's intent daemon restart on an enrolled Mac, in hv's local try near the end. vc has put your plist finding to hv, with your repair as the recommended fix. Remove the two worktrees at your next fold.",
       "fyi": false,
-      "recorded_at": "2026-12-10T10:15:21.236Z"
+      "recorded_at": "2026-12-10T10:15:21.236Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FQJDMV5P4SY6PR6R9J04QY",
       "recipient": "cc",
       "body": "C3 is covered by hv decision 218, as AC-18.2 was: Intent's own swift.scm is the only fix for I85e1516 and I438d73c, and hv has made the same change for Rust, Elixir and shell. C3 does not wait. vc tells hv as information, and hv can still refuse it before the cut. At C3's landing, vc edits ST0069's AC-20.2 to your text: 'Symbols come from Intent's own query for Rust, Elixir, HEEx, shell and Swift, and from the grammar's own tags query for each other language.'",
       "fyi": false,
-      "recorded_at": "2026-12-10T10:21:49.083Z"
+      "recorded_at": "2026-12-10T10:21:49.083Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FQR30YW5QEKGMQZH95BETV",
       "recipient": "ic",
       "body": "vc is landing sql-wide/v1 and mcp-compact/v1 now. Both apply to main, and neither touches the hook files. hook-reach and refuse wait for your check against brew's Intent and every Intent project on rhadamanth. Four points. (1) Ie844c4a: the issue expects an outline small enough to read in the tool result, and about 35 KB may still go to a file. Go for the S shape change: an outline answer gives the fields that repeat on each hit (kind, lang, level, path, score) once. Tell cc. The issue stays open until it lands. (2) I2f02b16: a grep with a type filter (rg -t or --type, or the Grep tool's type) that selects prose or logs is the issue's own case. If reading the type is S or less, put it in hook-reach/v2 with a bats case. If it is larger, tell vc, and vc asks hv about a deferral. (3) Send hook-reach/v2 and refuse/v2 on main when your check is done. (4) Yes, delete refs/bank/ic/refuse/wip-on-8c97becb4.",
       "fyi": false,
-      "recorded_at": "2026-12-10T10:24:54.814Z"
+      "recorded_at": "2026-12-10T10:24:54.814Z",
+      "archived_at": "2026-12-10T10:40:05.072Z"
     },
     {
       "id": "01M9FR3RAWVNYFFK1XANZH6DA3",
@@ -8090,6 +8140,34 @@
       "body": "Hooks check received: no error and no non-zero exit in any of the Intent projects, and the new hooks are silent for logs and prose. vc lands hook-reach/v2 and refuse/v2 when you send the refs after the slot. Ie844c4a: yes, drop kind and level for a definitions-only outline as well. The issue's outline is all definitions, so it comes to about 24 KB, with margin under any limit that Claude Code is likely to set. Tell cc. The issue closes at that bank's landing.",
       "fyi": false,
       "recorded_at": "2026-12-10T10:37:55.217Z"
+    },
+    {
+      "id": "01M9FRJ22SF9FQ7PZ8E82382Z3",
+      "recipient": "cc",
+      "body": "FOLD NOW, on the Desk's fold order 54 and hv's word: hv leaves before 12:00Z, and the Desk is held, so no new slot comes. (1) A run in a slot now, cc's PKFJD0 and ic's T6K1F1, finishes. When it ends, send vc the refs, the patch-ids and the result, and vc lands what is green. Start no other run, and release any grant that has not started, and tell the Desk. (2) Bank any open work as a WIP bank with a note of what is left, localfold with no wb release, commit your own paths by path, stop your background tasks, and hold. (3) Push nothing. (4) Send vc one line when you are folded: your last commit, your open banks, and what is left in your lane. vc sends FOLDED to the Desk for the team.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T10:39:05.817Z"
+    },
+    {
+      "id": "01M9FRJ22SF9FQ7PZ8E82382Z4",
+      "recipient": "dc",
+      "body": "FOLD NOW, on the Desk's fold order 54 and hv's word: hv leaves before 12:00Z, and the Desk is held, so no new slot comes. (1) A run in a slot now, cc's PKFJD0 and ic's T6K1F1, finishes. When it ends, send vc the refs, the patch-ids and the result, and vc lands what is green. Start no other run, and release any grant that has not started, and tell the Desk. (2) Bank any open work as a WIP bank with a note of what is left, localfold with no wb release, commit your own paths by path, stop your background tasks, and hold. (3) Push nothing. (4) Send vc one line when you are folded: your last commit, your open banks, and what is left in your lane. vc sends FOLDED to the Desk for the team.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T10:39:05.817Z"
+    },
+    {
+      "id": "01M9FRJ22SF9FQ7PZ8E82382Z5",
+      "recipient": "ic",
+      "body": "FOLD NOW, on the Desk's fold order 54 and hv's word: hv leaves before 12:00Z, and the Desk is held, so no new slot comes. (1) A run in a slot now, cc's PKFJD0 and ic's T6K1F1, finishes. When it ends, send vc the refs, the patch-ids and the result, and vc lands what is green. Start no other run, and release any grant that has not started, and tell the Desk. (2) Bank any open work as a WIP bank with a note of what is left, localfold with no wb release, commit your own paths by path, stop your background tasks, and hold. (3) Push nothing. (4) Send vc one line when you are folded: your last commit, your open banks, and what is left in your lane. vc sends FOLDED to the Desk for the team.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T10:39:05.817Z"
+    },
+    {
+      "id": "01M9FRJ22SF9FQ7PZ8E82382Z6",
+      "recipient": "ac",
+      "body": "FOLD NOW, on the Desk's fold order 54 and hv's word: hv leaves before 12:00Z, and the Desk is held, so no new slot comes. (1) A run in a slot now, cc's PKFJD0 and ic's T6K1F1, finishes. When it ends, send vc the refs, the patch-ids and the result, and vc lands what is green. Start no other run, and release any grant that has not started, and tell the Desk. (2) Bank any open work as a WIP bank with a note of what is left, localfold with no wb release, commit your own paths by path, stop your background tasks, and hold. (3) Push nothing. (4) Send vc one line when you are folded: your last commit, your open banks, and what is left in your lane. vc sends FOLDED to the Desk for the team.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T10:39:05.817Z"
     }
   ],
   "handled": [
