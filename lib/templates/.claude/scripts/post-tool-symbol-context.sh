@@ -24,7 +24,7 @@
 # that holds the name as a symbol. `search-request.bash`, beside this file,
 # holds that reading, once, and the PreToolUse hook `pre-tool-index-first.sh`
 # reads searches with it too. A grep of a log, of prose or of a git-ignored
-# script looks for a word, so it gets nothing (I2f02b16). A grep of a file
+# script looks for a word, so it gets nothing. A grep of a file
 # that calls the name gets the whole answer, the definition elsewhere
 # included.
 #

@@ -48,7 +48,7 @@
 #      `git -C` before the search, and one path inside the project is enough. A
 #      search that names no path reads the directory that it runs in. The check
 #      reads only the words of the paths, so it follows no link.
-#   3. A SEARCH OF FILES THAT HOLD NO SYMBOL OF THE NAME (I2f02b16). A grep of a
+#   3. A SEARCH OF FILES THAT HOLD NO SYMBOL OF THE NAME. A grep of a
 #      log, of prose, or of a file that the index does not hold, eg a
 #      git-ignored script, looks for a word. The index's answer about the name
 #      elsewhere in the project is not related to it. `search_reach_names`

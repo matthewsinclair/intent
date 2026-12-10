@@ -680,7 +680,12 @@ pub struct Flag {
   /// well as before it (clap's `global`). Issue If003637: `intent issues add
   /// --project <p>` and `intent issues --project <p> add` are one call, and the
   /// flag has one row, on the family. Defaults false.
-  #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+  ///
+  /// **IT IS ALWAYS SERIALISED.** `canon_keys_are_read` learns the keys that a
+  /// table type reads when it serialises a sample row. With a
+  /// `skip_serializing_if`, a sample whose value is false hides the key, and the
+  /// test then reports a declared key that no field reads.
+  #[serde(default)]
   pub global: bool,
   // `accepts` is deliberately NOT here, and that is a decision rather than an
   // omission. The four rows carrying it are PROSE, in four different shapes --

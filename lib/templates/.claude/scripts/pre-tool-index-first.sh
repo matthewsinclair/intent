@@ -16,11 +16,10 @@
 #
 # WHY BEFORE THE SEARCH TOO. The PostToolUse hook `post-tool-symbol-context.sh`
 # adds the index's answer after a grep for a name. By then the grep has run.
-# hv decision 160 measured how often a Claude greps for one name before it asks
-# the index, and hv decision 173 builds this line so that the Claude reads the
-# index question first.
+# A Claude often greps for one name before it asks the index, so this hook adds
+# its line before the search, and the Claude reads the index question first.
 #
-# THE REFUSE MODE, A TRIAL THAT SHIPS OFF (hv decision 179). With
+# THE REFUSE MODE, A TRIAL THAT SHIPS OFF. With
 # `INTENT_INDEX_FIRST=refuse` in the hook's environment, eg in the `env` of a
 # project's `.claude/settings.local.json`, the hook denies a search for names
 # that the index defines, one name or several, and its reason names the index
@@ -50,7 +49,7 @@
 #   2. `search_reach_names` (the same file) finds the name as a symbol in a file
 #      that the search reads. A grep of a log, of prose or of a git-ignored
 #      script looks for a word, so a hint about the name in code is not
-#      related to it (I2f02b16).
+#      related to it.
 #   3. `intent search --kind def <name>` finds a definition of the name.
 #   4. The index answers for every path in the project that the search reads
 #      (`intent_index_answers_for`, `index-freshness.bash`). A hint to ask an

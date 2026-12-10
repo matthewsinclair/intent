@@ -29,7 +29,7 @@
 #
 # A SKIP BY POLICY HIDES NO PATH. A binary file or a symlink holds no text a
 # query could match, so a `skipped` entry for one counts its files and names
-# none (issue Ia8b69ff), as Intent's SkipReason::leaves_a_gap rules, and any
+# none, as Intent's SkipReason::leaves_a_gap rules, and any
 # other reason, one this file does not know included, is a gap. An Intent
 # older than 3.7.1 sent one `skipped` entry for each file, with its `path` and
 # no `paths`, and such a path refuses beneath it, whatever its reason.
