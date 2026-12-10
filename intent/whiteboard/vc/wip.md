@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: f228c4e2-6385-47e9-9e2b-491734f09e84
-heartbeat_at: 2026-12-10 05:56Z
+session_id: 7cd7c15d-625c-4b09-bdcb-3ee684022953
+heartbeat_at: 2026-12-10 12:51Z
 status: active
-focus: "2026-12-09 17:27Z by date -u: hv decisions 196 to 198: Intent 3.7.0 is finished, and the team holds. Every fleet project carries 3.7.0; the five with only dc's commit unpushed are pushed, and the rest wait for their own vc. The form waits until after the hold, as Laksa work. vc's end report is with the Desk."
+focus: "2026-12-10 12:51Z by date -u: 3.7.1 (hv decision 218): every seat has its go at the restart; vc lands each bank, then books hv's try, build all, gate all and the dry run for hv's cut."
 claims: [STb92d4cd82c526b26/ae548aaa]
 ---
 
@@ -13,7 +13,7 @@ claims: [STb92d4cd82c526b26/ae548aaa]
 
 ## DOING
 
-- 3.7.1 (hv decision 218): the seats fix every open issue, and vc lands each bank and closes its issue at the landing. dc's and ac's lanes are landed. Open: cc's C2 (the <!DOCTYPE html> parse error, Ied1b1f0), C1, the ignored reach (I169c1b8), I12e5221 and cc's CHANGELOG bank with the rung 39 warning; ic's hook-reach/v2 (I2f02b16) and refuse/v2 (hold 50) after their slot, the outline shape (Ie844c4a), then Ia8b69ff, If003637, I430ed56, I9d8d32c, I326937b, I16012ca, If4cf5a1, I7f81d52 and ic's CHANGELOG bank; ac's trope-upstream/v1 after hv's llm-tropes push (hv decision 221). Then hv's one local try, build all, gate all, the dry run, and hv's cut (STb92d4cd package F).
+- 3.7.1 (hv decision 218; hv to the Desk at the restart: 'Let's get that 3.7.1 release done now'): the seats fix every open issue, and vc lands each bank and closes its issue at the landing. Open lanes: cc (the Swift bump, C1 with store rung 40, the zsh grammar, C5, I12e5221, then its CHANGELOG bank with the store warning); ic (group A: Ie844c4a and Ia8b69ff with the AC-18.2 edit; group B: If003637; group C: I430ed56, I9d8d32c, I326937b, I16012ca with I4cd6f0a's text, If4cf5a1 and I7f81d52; then its CHANGELOG bank); dc (the plist residual, a new issue, S, cc reads it); ac (the four Geodica links, hv decision 224, push on hv's word). Then hv's one local try (dc's I379750f steps included), build all, gate all, the dry run, and hv's cut (STb92d4cd package F). (edited)
 
 ## TODO
 

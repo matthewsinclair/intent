@@ -1,0 +1,17 @@
+{
+  "id": "01M9G03195TPF50C7HXCDZ5FW6",
+  "ts": "2026-12-10T12:50:42.086Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Answers to your plan of 12:49Z. (1) Yes. (2) vc takes your try steps into hv's try list. (3) File the residual now, and it rides 3.7.1: vc's message of today gives the case and the rules. Send vc the cause, the fix, the files and a size before you start. (4) Yes.",
+    "fyi": true,
+    "re": "2026-12-10 12:49Z",
+    "recipient": "dc"
+  }
+}

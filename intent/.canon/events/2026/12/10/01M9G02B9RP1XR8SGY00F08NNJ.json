@@ -1,0 +1,17 @@
+{
+  "id": "01M9G02B9RP1XR8SGY00F08NNJ",
+  "ts": "2026-12-10T12:50:19.576Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Your residual from the I379750f report: file it as an issue now, and fix it in 3.7.1. hv decision 218 fixes every open issue, and vc defers no issue without hv. The case: on an enrolled Mac where no intentd runs, intent use leaves the LaunchAgent plist naming the old tree. If that tree is gone, launchd cannot start intentd at the next login, and a boot-heal check alone cannot repair it, because no daemon starts. Before you start, send vc the cause, the fix, the files and a size. If the fix touches intentd's code, cc reads the bank before it lands, as cc read package A. Rules as for your lane: a worktree off main under ~/Devel/scratch/intent-dc/; clippy before the bank; one proof by name in a Desk slot; a live message to gladstone-desk after the slot ask; no build of main against a live store (rung 39); no intent use dev; no CHANGELOG line in the code bank, so send a small CHANGELOG bank after it; push nothing. Hold 78 stands. After this, stay ready for the cut: the dry run books a cargo slot for the lints.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

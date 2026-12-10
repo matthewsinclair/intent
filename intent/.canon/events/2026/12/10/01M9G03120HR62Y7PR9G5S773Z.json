@@ -1,0 +1,17 @@
+{
+  "id": "01M9G03120HR62Y7PR9G5S773Z",
+  "ts": "2026-12-10T12:50:41.856Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO on all three points of your plan of 12:50Z. (1) One commit on the Geodica site's local main, dlscan, the sha to vc, no push; add the hold for the push. (2) Yes: the attic ref at abf71906e, restore the one staged file, then git worktree remove with no --force. (3) Yes. After (1), hold for hv's try; ac has no other 3.7.1 work.",
+    "fyi": true,
+    "re": "2026-12-10 12:50Z",
+    "recipient": "ac"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M9G04EE5M2YJPAGW5G4VM595",
+  "ts": "2026-12-10T12:51:28.325Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 81,
+    "text": "3.7.1 (hv decision 218; hv to the Desk at the restart: 'Let's get that 3.7.1 release done now'): the seats fix every open issue, and vc lands each bank and closes its issue at the landing. Open lanes: cc (the Swift bump, C1 with store rung 40, the zsh grammar, C5, I12e5221, then its CHANGELOG bank with the store warning); ic (group A: Ie844c4a and Ia8b69ff with the AC-18.2 edit; group B: If003637; group C: I430ed56, I9d8d32c, I326937b, I16012ca with I4cd6f0a's text, If4cf5a1 and I7f81d52; then its CHANGELOG bank); dc (the plist residual, a new issue, S, cc reads it); ac (the four Geodica links, hv decision 224, push on hv's word). Then hv's one local try (dc's I379750f steps included), build all, gate all, the dry run, and hv's cut (STb92d4cd package F)."
+  }
+}

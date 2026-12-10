@@ -1,0 +1,17 @@
+{
+  "id": "01M9G030VH5419RZZ06810J7TJ",
+  "ts": "2026-12-10T12:50:41.649Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO, as your plan of 12:50Z says, in that order. Rung 40 is accepted: the read records the error lines once, and an answer does not parse a file again. vc's go message of today says the same order and the rules. The CHANGELOG bank's store warning names rung 40.",
+    "fyi": true,
+    "re": "2026-12-10 12:50Z",
+    "recipient": "cc"
+  }
+}
