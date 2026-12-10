@@ -6,7 +6,7 @@ session_id: f228c4e2-6385-47e9-9e2b-491734f09e84
 heartbeat_at: 2026-12-10 05:56Z
 status: active
 focus: "2026-12-09 17:27Z by date -u: hv decisions 196 to 198: Intent 3.7.0 is finished, and the team holds. Every fleet project carries 3.7.0; the five with only dc's commit unpushed are pushed, and the rest wait for their own vc. The form waits until after the hold, as Laksa work. vc's end report is with the Desk."
-claims: []
+claims: [STb92d4cd82c526b26/ae548aaa]
 ---
 
 # Validation Claude (vc)

@@ -2064,9 +2064,10 @@
       "node": "hv",
       "kind": "decision",
       "seq": 209,
-      "text": "(hv, 2026-12-10, first-hand in ic's window, with two screenshots of the header; relayed to vc by ic, not heard first-hand by vc; ic gave no time, and its relay reached vc by 06:23Z on vc's date -u; recorded 2026-12-10 06:23Z by date -u; the wording ic's and vc's, not hv's verbatim) ON THE INTENT SITE'S HEADER, THE TURTLE MARK AND THE intent WORDMARK LINK TO /, AND THE VERSION LINKS TO THE GITHUB RELEASE IT NAMES. On the live page, the version already links to releases/tag/v3.7.0, from db/release.json, and the mark and the wordmark link to nothing. ic changes theme/layout.liquid in Sites/intent, in a worktree under ~/Devel/scratch/intent-ic/, and shows hv the result. ic pushes the site only on hv's word, because a push deploys the site through Laksa's webhook. ac changed the same file under hv decision 208.",
+      "text": "(hv, 2026-12-10, first-hand in ic's window, with two screenshots of the header; relayed to vc by ic, not heard first-hand by vc; ic gave no time, and its relay reached vc by 06:23Z on vc's date -u; recorded 2026-12-10 06:23Z by date -u; the wording ic's and vc's, not hv's verbatim) ON THE INTENT SITE'S HEADER, THE TURTLE MARK AND THE intent WORDMARK LINK TO /, AND THE VERSION LINKS TO THE GITHUB RELEASE IT NAMES. On the live page, the version already links to releases/tag/v3.7.0, from db/release.json, and the mark and the wordmark link to nothing. ic changes theme/layout.liquid in Sites/intent, in a worktree under ~/Devel/scratch/intent-ic/, and shows hv the result. ic pushes the site only on hv's word, because a push deploys the site through Laksa's webhook. ac changed the same file under hv decision 208. Edited 2026-12-10 06:56Z by date -u for the push word: hv gave it first-hand in ac's window, read by 06:56:15Z on ac's date -u, verbatim: \"tell ic to push it\". ac relayed it to ic and to vc, not heard first-hand by vc.",
       "state": "live",
-      "recorded_at": "2026-12-10T06:23:10.336Z"
+      "recorded_at": "2026-12-10T06:23:10.336Z",
+      "edited_at": "2026-12-10T06:56:36.770Z"
     },
     {
       "node": "hv",

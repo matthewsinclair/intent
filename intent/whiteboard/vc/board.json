@@ -8,7 +8,9 @@
     "heartbeat_at": "2026-12-10T05:56:11.750Z",
     "status": "active",
     "focus": "2026-12-09 17:27Z by date -u: hv decisions 196 to 198: Intent 3.7.0 is finished, and the team holds. Every fleet project carries 3.7.0; the five with only dc's commit unpushed are pushed, and the rest wait for their own vc. The form waits until after the hold, as Laksa work. vc's end report is with the Desk.",
-    "claims": [],
+    "claims": [
+      "STb92d4cd82c526b26/ae548aaa"
+    ],
     "recorded_at": "2026-09-13T10:24:12.873Z",
     "authored_at": "2026-09-13 10:18Z",
     "migrated_at": "2026-09-13T11:03:59.755Z"
