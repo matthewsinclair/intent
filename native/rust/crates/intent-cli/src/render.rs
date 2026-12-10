@@ -3996,11 +3996,17 @@ fn search_sql(m: &ArgMatches, statement: &str) -> Result<(), Failure> {
       widths[i] = widths[i].max(text.chars().count());
     }
   }
+  // **EACH CELL IS PADDED BY HAND, NEVER WITH A WIDTH ARGUMENT** (Ia23549a).
+  // Rust's formatter refuses a width above 65535 with a panic, so one long
+  // cell, eg an attachment's text, stopped the whole answer with no remedy.
   let line = |cells: &[String]| -> String {
     cells
       .iter()
       .enumerate()
-      .map(|(i, text)| format!("{text:<width$}", width = widths[i]))
+      .map(|(i, text)| {
+        let pad = widths[i].saturating_sub(text.chars().count());
+        format!("{text}{}", " ".repeat(pad))
+      })
       .collect::<Vec<_>>()
       .join("  ")
       .trim_end()

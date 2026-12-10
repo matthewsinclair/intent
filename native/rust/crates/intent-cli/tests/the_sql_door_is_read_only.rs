@@ -88,6 +88,31 @@ fn a_read_statement_answers_rows_and_columns() {
   );
 }
 
+/// **A CELL WIDER THAN THE FORMATTER ALLOWS STILL PRINTS** (Ia23549a).
+///
+/// The table padded each cell with a width argument, and Rust's formatter
+/// refuses a width above `u16::MAX` with a panic: a long attachment's text
+/// stopped `intent search --sql` with exit 101 and no remedy. `hex(zeroblob(n))`
+/// is a cell of 2n characters, so the estate needs nothing more.
+#[test]
+fn a_cell_wider_than_the_formatter_allows_still_prints() {
+  let (dir, _) = estate();
+  let root = dir.path();
+  let wide = usize::from(u16::MAX) + 1;
+  let statement = format!(
+    "select hex(zeroblob({})) as wide, 'next' as after",
+    wide / 2
+  );
+  let (out, err, code) = run(&["search", "--sql", &statement], root);
+  assert_eq!(code, 0, "a wide cell stopped the table: {err}");
+  let row = out.lines().nth(1).expect("a row under the column names");
+  assert!(
+    row.starts_with(&"0".repeat(wide)) && row.ends_with("next"),
+    "the wide cell or the column after it is missing from a row of {} characters",
+    row.chars().count()
+  );
+}
+
 /// **THE HEADLINE REFUSAL, with the estate as its control** (AT-17.1, AC-17.1).
 #[test]
 fn a_write_is_refused_and_the_store_does_not_move() {
