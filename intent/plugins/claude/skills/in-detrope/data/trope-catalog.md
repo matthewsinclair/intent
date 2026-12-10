@@ -1,6 +1,6 @@
 # LLM Trope Catalog
 
-Forked from [llm-tropes](https://github.com/matthewsinclair/llm-tropes) 0.1.0.
+Forked from [llm-tropes](https://github.com/matthewsinclair/llm-tropes) 0.1.1.
 Intent's copy has fixes that upstream does not have.
 
 ## Thresholds
