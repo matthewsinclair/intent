@@ -1,0 +1,17 @@
+{
+  "id": "01M9G5NMQ4ZTHKSPF3VN55PMB0",
+  "ts": "2026-12-10T14:28:14.692Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "BOTH TEXT BANKS LANDED: organize's --plan help at 3e39eed48 and the search description's sentence for I169c1b8 at 363e962a2, each tree equal to your bank on its paths. I12e5221 was already closed; I169c1b8 closes when cc's C5 code lands. Base group C on main 363e962a2 or later.",
+    "fyi": true,
+    "re": "2026-12-10 14:26Z",
+    "recipient": "ic"
+  }
+}

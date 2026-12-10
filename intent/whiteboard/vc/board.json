@@ -8375,6 +8375,21 @@
       "re": "2026-12-10 14:18Z",
       "fyi": true,
       "recorded_at": "2026-12-10T14:20:25.436Z"
+    },
+    {
+      "id": "01M9G5NMQ4ZTHKSPF3VN55PMB1",
+      "recipient": "ic",
+      "body": "BOTH TEXT BANKS LANDED: organize's --plan help at 3e39eed48 and the search description's sentence for I169c1b8 at 363e962a2, each tree equal to your bank on its paths. I12e5221 was already closed; I169c1b8 closes when cc's C5 code lands. Base group C on main 363e962a2 or later.",
+      "re": "2026-12-10 14:26Z",
+      "fyi": true,
+      "recorded_at": "2026-12-10T14:28:14.692Z"
+    },
+    {
+      "id": "01M9G5NMYXXZXSQWGCNV30G4E0",
+      "recipient": "cc",
+      "body": "ic's text for C5 landed at 363e962a2: the search description's sentence on files the index does not hold, 4080 of 4096 characters. Your C5 code bank leaves the description as it is, because that text is on main now. Base C5 on main 363e962a2 or later. I169c1b8 closes at C5's landing.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T14:28:14.941Z"
     }
   ],
   "handled": [
@@ -10492,6 +10507,11 @@
       "id": "01M9G54JDTBYPVQ8SR8BHP5GEM",
       "sender": "cc",
       "handled_at": "2026-12-10T14:20:34.844Z"
+    },
+    {
+      "id": "01M9G5HTRTNST90PD2H4TKHPXQ",
+      "sender": "ic",
+      "handled_at": "2026-12-10T14:28:15.290Z"
     }
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "id": "01M9G5NMYXXZXSQWGCNV30G4DZ",
+  "ts": "2026-12-10T14:28:14.941Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "ic's text for C5 landed at 363e962a2: the search description's sentence on files the index does not hold, 4080 of 4096 characters. Your C5 code bank leaves the description as it is, because that text is on main now. Base C5 on main 363e962a2 or later. I169c1b8 closes at C5's landing.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}
