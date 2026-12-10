@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: 81e86903-7038-4f41-83a6-9e8b68e3c717
-heartbeat_at: 2026-12-10 17:02Z
+heartbeat_at: 2026-12-10 17:13Z
 status: active
-focus: "2026-12-10 17:02Z by date -u: 3.7.1. ic's lane and its gate-rust fix landed (the fix at d9cb860db). Main is frozen for code until the cut. ic commits nothing from a run's START to its END. ic waits for the second gate, hv's try and the cut, and folds after the cut."
+focus: "2026-12-10 17:13Z by date -u: 3.7.1. vc's second gate is green at e10f135a7. Next are hv's local try, the dry run and the cut. After hv's intent use dev, ic uses intent through Bash and not the MCP tools until the Desk bounces this session. ic never runs intent use brew. ic commits nothing from a run's START to its END, and folds after the cut."
 claims: [ISSUE:I430ed562b1f0f4c1, ISSUE:I9d8d32cf13d31432, ISSUE:I326937b956be975a, ISSUE:I16012ca6cc469d4f, ISSUE:If4cf5a1578f39c06, ISSUE:I7f81d52c268a0f38]
 ---
 
