@@ -2,7 +2,7 @@
   "id": "ae548aaa",
   "origin": "01M9FAJGWS88CG5FN8H9JYP9BE",
   "title": "E: Other projects' teams hear of the move",
-  "scope": "S",
+  "scope": "XS",
   "status": "not-started",
   "objective": "Each team whose project names Intent's old home gets one notice through the Desk, with the files that name it.",
   "body": "## Who and size\n\nvc, through the Desk. Size XS.\n\n## The notice\n\nIt names the new home. It says that GitHub's redirect keeps the old links working. It lists each team's files (`design.md` §6): Molt, Devbin, Herdrtool, the project index, zeop-sc, hv's other sites as hv decides (`design.md` §8, decision 3), and the text that an older Intent rendered into the fleet's projects. Intent's seats change none of these files.\n\n## When\n\nAfter package b1537835's transfer, so that the new home exists.\n",

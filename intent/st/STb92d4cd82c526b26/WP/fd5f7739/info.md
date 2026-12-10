@@ -1,7 +1,7 @@
 ---
 wp_id: WP-fd5f
 title: D: The site links to the new home
-scope: S
+scope: XS
 status: Not Started
 ---
 

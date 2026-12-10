@@ -1,7 +1,7 @@
 ---
 wp_id: WP-b153
 title: B: GitHub: the repo and the tap transfer to builtwith-intent
-scope: S
+scope: XS
 status: Not Started
 ---
 

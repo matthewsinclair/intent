@@ -1,7 +1,7 @@
 ---
 wp_id: WP-ae54
 title: E: Other projects' teams hear of the move
-scope: S
+scope: XS
 status: Not Started
 ---
 
