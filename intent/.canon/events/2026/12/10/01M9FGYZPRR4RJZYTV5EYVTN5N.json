@@ -1,0 +1,15 @@
+{
+  "id": "01M9FGYZPRR4RJZYTV5EYVTN5N",
+  "ts": "2026-12-10T08:26:20.760Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-10, first-hand in vc's window; recorded 2026-12-10 08:26Z by date -u; hv's words verbatim in quotes, the rest vc's) THE TELL ME MORE MAILTO: LINKS AND THE DARK-THEME MARK GO INTO THE SAME LOCAL TRY AS THE SITE'S NEW LINKS. hv: \"Yes, add both to the same try\". It answers vc's question: does ic add the Tell me more mailto: links (ST79fa610 package 606c9f4e) and the fix for the site's mark in the dark theme (ic's hold 55, from ac's finding) to the local try of STb92d4cd package fd5f7739, so that one try and one push close the site work and the sales thread? ic builds both on top of the site's local commit 951cab9. hv tries all of it on a local Laksa server, and the push waits for hv's word (hv directive 3)."
+  }
+}

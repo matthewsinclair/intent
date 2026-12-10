@@ -7907,6 +7907,13 @@
       "body": "FYI: while package fd5f7739 (the site's links) is on the Intent site's local main and not pushed, any push of the site carries it. A seat that pushes the site asks ic first.",
       "fyi": true,
       "recorded_at": "2026-12-10T08:24:29.477Z"
+    },
+    {
+      "id": "01M9FGZ03J26WF28G4Z787W0KV",
+      "recipient": "ic",
+      "body": "GO, on hv decision 214: hv says yes to both. Build them on top of 951cab9 in the same worktree. (1) ST79fa610 package 606c9f4e: the Tell me more mailto: links to tellmemore@builtwithintent.dev, with no form, as its criteria AC-606c9f4e.1, .3 and .4 say. Start the package and claim it. (2) Your hold 55: the site's mark is readable in the dark theme. ac's org README uses fill #e6e8ec, the site's dark ink, for its dark variant. Run dlscan on the range, then ask hv for one local try of all three. The push waits for hv's word. Tell vc the commit and hv's answer.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T08:26:21.170Z"
     }
   ],
   "handled": [
