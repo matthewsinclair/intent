@@ -13,22 +13,32 @@ rhadamanth, gyges and kovacs install Intent from the builtwith-intent tap, and t
 
 ## Who and size
 
-hv moves gyges and kovacs by hand, and no sysadm round goes to either (hv decision 213). vc moves rhadamanth, in a quiet slot that the Desk gives, on hv's word. hv or the Desk sends vc each machine's output, and vc sends it to dc for the install section of package 5d63c5c9. Size S: XS on each machine.
+hv moves gyges and kovacs by hand, and no sysadm round goes to either (hv decision 213). vc finishes rhadamanth on hv's word. hv or the Desk sends vc each machine's output, and vc sends it to dc for the install section of package 5d63c5c9. Size S: XS on each machine.
+
+## How a machine moves
+
+Homebrew moves the tap by itself (`design.md` §3). At its next update, it follows GitHub's redirect, renames the tap `matthewsinclair/intent` to `builtwith-intent/intent`, and rewrites the receipts of the installed formula and cask. Nothing is reinstalled, so intentd and Intent.app keep running. The move drops the old name's trust, so each machine trusts the new tap once.
 
 ## Before any machine moves
 
-- dc's fix to the tap's 3.7.0 formula and cask is pushed. vc pushed it on 2026-12-10, on hv decision 213. Before the fix, the tap's 3.7.0 cask named `matthewsinclair/intent/intent` in its `depends_on` line, so a cask install from the new tap would have tapped the old one again.
-- Molt 1.5.7 is cut, and its liberator names `builtwith-intent/intent/intent`. hv said yes to that change in the Desk's window on 2026-12-10. A sleeve runs no `molt resleeve` before it has moved its Intent tap, unless the liberator skips an `intent` that is already installed.
+- dc's fix to the tap's 3.7.0 formula and cask is pushed. vc pushed it on 2026-12-10, on hv decision 213. Before the fix, the tap's 3.7.0 cask named `matthewsinclair/intent/intent` in its `depends_on` line.
+- Molt 1.5.7 is cut, and its liberator names `builtwith-intent/intent/intent`. hv said yes to that change in the Desk's window on 2026-12-10.
 
-## Order on each machine
+## Order on gyges and kovacs
 
-1. `brew upgrade molt`, to 1.5.7.
-2. The steps of "Moving to the builtwith-intent tap" in `docs/install.md`, from package 5d63c5c9's bank, as written.
-3. `sudo molt resleeve`.
+1. `brew upgrade molt`, to 1.5.7. It runs `brew update` first, and that moves the tap.
+2. `brew tap` lists `builtwith-intent/intent` and not `matthewsinclair/intent`. If the old tap is still there, run `brew update`.
+3. `brew trust builtwith-intent/intent`.
+4. Check: `brew info intent` names the tap `builtwith-intent/intent`, `brew info --cask intent-app` loads on a Mac, and `intent --version` names the brew tree.
+5. `sudo molt resleeve`, after step 3, because Molt's liberator loads the formula.
 
-kovacs skips `intent use brew` and the intentd steps (hv decision 98). No kovacs work runs beside a heavy run on rhadamanth (hv decision 45).
+If `brew update` refuses the redirect, or `brew info intent` does not name the new tap, stop and tell vc. The manual move in `docs/install.md` is the fallback.
 
-rhadamanth moves in a quiet slot, with every seat idle, because the machine has no Homebrew `intent` between the move's steps 2 and 3. It moves before the 3.7.1 cut, because the cut's brew smoke reads the new tap.
+kovacs runs no intentd (hv decision 98). No kovacs work runs beside a heavy run on rhadamanth (hv decision 45).
+
+## rhadamanth
+
+Homebrew moved rhadamanth's tap at about 08:26Z on 2026-12-10, in an update that another brew command ran. Only steps 3 and 4 remain, on hv's word, and they need no quiet slot. They must be done before the 3.7.1 cut, because the cut's brew smoke reads the new tap.
 
 ## Also on each machine
 

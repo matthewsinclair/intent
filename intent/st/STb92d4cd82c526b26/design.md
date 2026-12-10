@@ -54,18 +54,15 @@ GitHub's state, read by vc with `gh` on 2026-12-10:
 
 ## 3. Homebrew: each machine moves to the new tap
 
-Homebrew's docs (Taps; How to Create and Maintain a Tap, read 2026-12-10) give no way to move users from one tap name to another. A machine that keeps the old tap and adds the new one has two taps that both hold `intent`. So each machine removes the old tap and installs from the new one.
+Homebrew's docs (Taps; How to Create and Maintain a Tap, read 2026-12-10) give no way to move users from one tap name to another. Homebrew's code does. `brew update` follows GitHub's redirect (`Library/Homebrew/tap.rb`, `apply_redirected_remote!`, read in Homebrew 7.0.20 on 2026-12-10). It renames the tap `matthewsinclair/intent` to `builtwith-intent/intent`, sets the new remote, and rewrites the receipts of the installed formula and cask. It also drops the trust entries of the old name. The install stays in place, so intentd and Intent.app keep running. On rhadamanth this happened at about 08:26Z on 2026-12-10, in an update that another brew command ran.
 
-The plan for one machine is below. gyges proves the exact commands first, and WP C and `docs/install.md` take the form that worked.
+The plan for one machine:
 
-1. On a Mac, stop Intent.app, and uninstall the `intent-app` cask from the old tap.
-2. Uninstall the `intent` formula from the old tap, then untap `matthewsinclair/intent`.
-3. Install `builtwith-intent/intent/intent`, and on a Mac the `builtwith-intent/intent/intent-app` cask.
-4. Run `intent use brew`, but not on kovacs, which runs no intentd (hv decision 98).
-5. On a Mac, make launchd's job (`com.matthewsinclair.intentd`) the one intentd that runs. `intent use brew` in 3.7.0 starts intentd outside launchd (issue I379750f), so this step follows what gyges-sysadm did for that issue on 2026-12-09.
-6. Start Intent.app again on a Mac. Read `intent --version` and `brew info builtwith-intent/intent/intent`.
+1. Run `brew update`. A brew command that updates first does the same, eg `brew upgrade molt`.
+2. Run `brew trust builtwith-intent/intent`. Homebrew loads no formula from a tap that the user does not trust, and the move drops the old name's trust. An install by the full name trusts what it installs (`cmd/install.rb`), so a new install needs no trust step.
+3. Check: `brew info intent` names the tap `builtwith-intent/intent`, `brew info --cask intent-app` loads on a Mac, and `intent --version` names the brew tree.
 
-The keg is out between steps 2 and 3, so a hook or an MCP server on that machine fails in that time. rhadamanth therefore moves in a quiet slot, with every seat idle.
+The manual move is the fallback, for two cases: `brew update` refuses the redirect, or the machine has tapped `builtwith-intent/intent` already, so Homebrew changes the old tap's remote and keeps its name. Then the machine uninstalls the cask and the formula, untaps `matthewsinclair/intent`, and installs both from the new tap, as `docs/install.md` says. The keg is out in that time, so a hook or an MCP server on that machine fails.
 
 ## 4. Intent's tree (WP A)
 
@@ -93,7 +90,7 @@ Docs and text:
 - `intent/plugins/claude/rules/_schema/rule-schema.md`, `intent/plugins/claude/rules/_attribution/elixir-test-critic.md`, `intent/plugins/claude/rules/rust/test/trim-test-debuginfo/RULE.md`, `intent/plugins/claude/rules/rust/test/one-declared-test-target/RULE.md`.
 - `native/macos/Intent/Intent/Masthead/about.md`: Intent.app's About page.
 - `CHANGELOG.md`: the 3.7.1 entry says that Intent moved and how a user moves to the new tap. Earlier entries stay.
-- `docs/install.md`: a section, "Moving to the builtwith-intent tap", that tells an existing user how to move to the new tap. It gives §3's steps as commands, and gyges runs them as written. A line at the top of Upgrading points to it, because the new tap's upgrade command on a machine with the old tap would add a second tap. A paragraph gives the stop and start commands for an intentd that runs under `brew services`. gyges's run does not prove that paragraph, because gyges runs intentd under launchd. Its commands are the form that the release notes have used since 3.2.1. Steps 4 and 5 are written for 3.7.0, and they change with the fix for issue I379750f.
+- `docs/install.md`: a section, "Moving to the builtwith-intent tap", that tells an existing user how to move to the new tap. It opens with §3's three steps, which Homebrew's own move needs, and the machines run them as written. The manual move follows as the fallback, in six steps. A line at the top of Upgrading points to the section. In the fallback, a paragraph gives the stop and start commands for an intentd that runs under `brew services`. No machine's run proves that paragraph, because no machine here runs intentd under `brew services`. Its commands are the form that the release notes have used since 3.2.1. The fallback's steps 4 and 5 are written for 3.7.0, and they change with the fix for issue I379750f.
 
 Outside the tree, by dc in the same pass: the tap's `README.md` names the new tap and the new repository. It also drops two claims that no longer hold: Linux packages ship since 3.2.4, and the `intent-app` cask installs Intent.app.
 
@@ -145,9 +142,9 @@ These files name the old home. Each belongs to its own team, so vc sends one not
 0. hv reviews this thread. Nothing below starts before hv's word.
 1. dc banks WP A: Intent's tree. It does not land yet. The tap's README goes in dc's fix to the tap's 3.7.0 formula and cask (step 3).
 2. On hv's word, vc runs WP B: the two transfers, the homepage and the descriptions, then the checks.
-3. WP C on gyges, once WP C's preconditions hold: dc's fix to the tap's 3.7.0 cask is pushed, Molt's liberator names the new formula or the sleeve runs no `molt resleeve`, and hv has given the order of the sleeve work in the Desk's window. gyges-sysadm moves gyges to the new tap and proves the commands. dc writes WP A's install section from §3 before that, and changes it only where gyges's commands differ.
+3. WP C on gyges and kovacs, by hv by hand (hv decision 213), after dc's fix to the tap's 3.7.0 cask is pushed and Molt 1.5.7 is cut: `brew upgrade molt`, then §3's steps, then `sudo molt resleeve`. dc writes WP A's install section from §3, and changes it only where a machine's output differs.
 4. vc points Intent's `upstream` at the new home, lands WP A, and pushes main on hv's word, after the name scan.
-5. WP C on rhadamanth, by vc, in a quiet slot from the Desk. Then WP C on kovacs, by kovacs-sysadm, never beside a rhadamanth run (hv decision 45). Each Intent clone's `upstream` moves too.
+5. WP C on rhadamanth: Homebrew moved its tap on 2026-12-10, so only §3's steps 2 and 3 remain, on hv's word. They need no quiet slot. Each Intent clone's `upstream` moves too.
 6. WP D: ic changes the site after hv decision 209's change. hv tries it locally, then ic pushes on hv's word.
 7. WP E: vc sends one notice through the Desk.
 8. WP F: the 3.7.1 cut, which hv types. It publishes the release on builtwith-intent/intent, and the formula and the cask to builtwith-intent/homebrew-intent. Then `bin/devbin brew smoke --at-tag` installs 3.7.1 cold from builtwith-intent/intent. That run is the end-to-end proof of the build path. The release notes tell users how to move to the new tap.
@@ -183,10 +180,11 @@ The move adds no release run. Its proof is WP A's own tests and the 3.7.1 cut.
 ## 10. Risks
 
 - Release download URLs may not redirect. WP B checked them on 2026-12-10, and they redirect.
-- The tap's 3.7.0 cask names `matthewsinclair/intent/intent` in its `depends_on` line, which no redirect covers. A cask install from the new tap would tap the old one again. dc renders the tap's 3.7.0 formula and cask again with the new names before any machine moves (dc's finding, 2026-12-10).
-- Molt 1.5.6's liberator installs `matthewsinclair/intent/intent`. A moved sleeve that runs `molt resleeve` taps the old tap again. Each sleeve moves after Molt's change, or runs no `molt resleeve` until it is in (the Desk's finding, 2026-12-10).
-- A machine that keeps both taps has two formulae named `intent`. WP C removes the old tap on each machine.
-- The keg is out for a short time on each machine in WP C. rhadamanth moves in a quiet slot, with every seat idle.
+- The tap's 3.7.0 cask names `matthewsinclair/intent/intent` in its `depends_on` line, which no redirect covers. A cask install from the new tap would tap the old one again. dc rendered the tap's 3.7.0 formula and cask again with the new names, and vc pushed them on hv decision 213 (dc's finding, 2026-12-10).
+- Molt 1.5.6's liberator installs `matthewsinclair/intent/intent`. A moved sleeve that runs `molt resleeve` taps the old tap again. Each sleeve upgrades to Molt 1.5.7 first, and runs `molt resleeve` only after it trusts the new tap (the Desk's finding, 2026-12-10).
+- A machine that keeps both taps has two formulae named `intent`. Homebrew's own move leaves one tap. The manual fallback in §3 removes the old tap.
+- Each existing user must trust the new tap once, or brew refuses to load `intent` from it. `docs/install.md` and the 3.7.1 release notes say so.
+- The keg is out for a short time only in the manual fallback of §3.
 - The cut's `brew smoke` on rhadamanth reads `BREW_TAP`. rhadamanth moves (WP C) before the cut.
 - A repository made at an old location ends the redirect. Nobody makes one.
 - The org's defaults apply to the moved repositories. WP B reads the settings after the move, and makes the ruleset again if it did not move.
