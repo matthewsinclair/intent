@@ -77,17 +77,19 @@ path = "src/main.rs"
 # dependency's feature and leaves `cfg(feature = "lang-rust")` in THIS crate
 # false -- so a test gated on a grammar silently does not compile, which is a
 # test that passes by not existing. The rosters are the five of
-# `index::symbols::LANGUAGES` and `lang-heex`, the HEEx dialect of elixir that
-# `lang-elixir` turns on here as in the library. The default carries the same
-# six as the library's default, so this crate's `cfg` agrees with the binary it
-# is built into.
-default = ["lang-rust", "lang-elixir", "lang-heex", "lang-swift", "lang-lua", "lang-bash"]
+# `index::symbols::LANGUAGES` and two dialects that the library reads as they
+# are: `lang-heex`, the HEEx dialect of elixir that `lang-elixir` turns on, and
+# `lang-zsh`, the zsh dialect of shell that `lang-bash` turns on, here as in the
+# library. The default carries the same seven as the library's default, so this
+# crate's `cfg` agrees with the binary it is built into.
+default = ["lang-rust", "lang-elixir", "lang-heex", "lang-swift", "lang-lua", "lang-bash", "lang-zsh"]
 lang-rust = ["intentsvcs/lang-rust"]
 lang-elixir = ["intentsvcs/lang-elixir", "lang-heex"]
 lang-swift = ["intentsvcs/lang-swift"]
 lang-lua = ["intentsvcs/lang-lua"]
-lang-bash = ["intentsvcs/lang-bash"]
+lang-bash = ["intentsvcs/lang-bash", "lang-zsh"]
 lang-heex = ["intentsvcs/lang-heex"]
+lang-zsh = ["intentsvcs/lang-zsh"]
 seeded-ids = ["intentsvcs/seeded-ids"]
 
 [dev-dependencies]

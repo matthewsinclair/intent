@@ -10,9 +10,8 @@
 ;   @name                 the row's name
 ; A bats file reaches this query with each `@test "..."` header masked to
 ; spaces, so the body of each test is a brace group of plain bash.
-; zsh parses with this grammar too (hv's decision (b), choice b1): a definition
-; in a region that the grammar cannot read is in an error node, and the
-; reconcile records the file as parse-errors.
+; A zsh script parses with the zsh grammar and reads with zsh.scm (hv decision
+; 222, issue I8b20ee7), so this query reads bash, sh and bats.
 
 ; ---- definitions
 

@@ -320,9 +320,11 @@ pub fn readiness(lang: &str) -> Readiness {
 /// shape. Raise it in the same change as anything that alters what a query or
 /// this module emits. A new grammar version is such a change: version 11 is
 /// tree-sitter-swift 0.7.4 (issue I96b6a0e). Version 12 records the lines of
-/// each parse error and ends a span before its first fault (issues Ie56432d
-/// and Ib010b04).
-pub const EXTRACTOR_VERSION: i64 = 12;
+/// each parse error, and ends the span of a definition that holds a fault and
+/// a later definition before the earlier of the two (issues Ie56432d and
+/// Ib010b04). Version 13 reads a zsh script with the zsh grammar (issue
+/// I8b20ee7).
+pub const EXTRACTOR_VERSION: i64 = 13;
 
 /// The symbols in `bytes`, as the query for `lang` names them.
 ///
@@ -366,20 +368,24 @@ pub fn extract_symbols(lang: &str, path: &str, bytes: &[u8]) -> Result<Extracted
       },
     });
   };
+  let dialect = match grammar.lang {
+    "shell" => crate::index::corpus::shell_dialect(std::path::Path::new(path), bytes),
+    _ => None,
+  };
   // **A BATS FILE PARSES AS BASH ONCE EACH `@test` HEADER IS MASKED** (hv's
   // ruling of 2026-12-08, ST4ef9a52 decision (b), choice b1).
   let masked;
-  let parsed = if grammar.lang == "shell"
-    && crate::index::corpus::shell_dialect(std::path::Path::new(path), bytes)
-      == Some(crate::index::corpus::ShellDialect::Bats)
-  {
+  let parsed = if dialect == Some(crate::index::corpus::ShellDialect::Bats) {
     masked = bats_as_bash(bytes);
     masked.as_slice()
   } else {
     bytes
   };
   // **A `.heex` FILE IS ELIXIR, AND IT PARSES WITH THE HEEx GRAMMAR** (hv's
-  // choice c2, ST4ef9a52 design 5.6), as a bats file parses as bash.
+  // choice c2, ST4ef9a52 design 5.6), as a bats file parses as bash. **A ZSH
+  // SCRIPT IS SHELL, AND IT PARSES WITH THE ZSH GRAMMAR** (hv decision 222,
+  // issue I8b20ee7): the bash grammar does not read zsh's parameter flags,
+  // its modifiers or a one-line function with no `;` before its brace.
   let grammar = match grammar.lang {
     "elixir"
       if crate::index::corpus::elixir_dialect(std::path::Path::new(path))
@@ -387,6 +393,7 @@ pub fn extract_symbols(lang: &str, path: &str, bytes: &[u8]) -> Result<Extracted
     {
       heex_grammar()?
     }
+    "shell" if dialect == Some(crate::index::corpus::ShellDialect::Zsh) => zsh_grammar()?,
     _ => grammar,
   };
   extract(&grammar, grammar.query, path, parsed, bytes)
@@ -402,6 +409,19 @@ fn heex_grammar() -> Result<Grammar, NoSymbols> {
   grammar("heex").ok_or_else(|| NoSymbols::NoGrammar {
     lang: "elixir".to_string(),
     feature: "lang-heex".to_string(),
+  })
+}
+
+/// The zsh grammar, which reads a zsh script as a dialect of shell (hv decision
+/// 222, issue I8b20ee7).
+///
+/// **`lang-bash` TURNS `lang-zsh` ON** (Cargo.toml), so a build that reads
+/// shell always has it. A build without it says so for the file rather than
+/// read zsh with the bash grammar.
+fn zsh_grammar() -> Result<Grammar, NoSymbols> {
+  grammar("zsh").ok_or_else(|| NoSymbols::NoGrammar {
+    lang: "shell".to_string(),
+    feature: "lang-zsh".to_string(),
   })
 }
 
@@ -1630,6 +1650,18 @@ fn grammar(lang: &str) -> Option<Grammar> {
       module_separator: ".",
       injections: None,
     }),
+    // **ZSH IS A DIALECT OF SHELL, NAMED BY INTENT'S OWN QUERY** (hv decision
+    // 222, issue I8b20ee7): `tree-sitter-zsh` 0.64.3 ships a highlight query
+    // alone. Its rows are shell rows.
+    #[cfg(feature = "lang-zsh")]
+    "zsh" => Some(Grammar {
+      name: "zsh",
+      lang: "shell",
+      language: tree_sitter_zsh::LANGUAGE.into(),
+      query: Some(include_str!("queries/zsh.scm")),
+      module_separator: ".",
+      injections: None,
+    }),
     _ => None,
   }
 }
@@ -1966,22 +1998,83 @@ Repo.all()
   /// functions.
   const ZSH: &str = "#!/usr/bin/env zsh\ngreet() {\n  print -r -- hi\n}\n\ntypeset -A seen\nfor key in ${(k)seen}; do\n  print -r -- $key\ndone\n\nfarewell() {\n  print -r -- bye\n}\n";
 
-  /// ST4ef9a52 AT-3397c337.6: a zsh file parses with the bash grammar, and a
-  /// def question finds each function outside the error region.
-  #[cfg(feature = "lang-bash")]
+  /// Issue I8b20ee7 (hv decision 222): a zsh script parses with the zsh
+  /// grammar, so it reads whole and names each function and its variable.
+  /// ST4ef9a52 AT-3397c337.6 read this script with the bash grammar. The same
+  /// text with a `#!` line that names bash still reads with the bash grammar,
+  /// which does not read the zsh form.
+  #[cfg(feature = "lang-zsh")]
   #[test]
-  fn a_zsh_file_names_the_functions_outside_its_error_region() {
-    let zsh = extract_symbols("shell", "bin/greet", ZSH.as_bytes()).expect("zsh is read as bash");
+  fn a_zsh_script_reads_whole_with_the_zsh_grammar() {
+    let zsh = extract_symbols("shell", "bin/greet", ZSH.as_bytes()).expect("a zsh script is read");
     assert!(
-      zsh.parse_errors,
-      "the zsh parameter flag `${{(k)seen}}` is not bash, so the file is not read whole"
+      !zsh.parse_errors,
+      "the zsh grammar reads the parameter flag `${{(k)seen}}`: {:?}",
+      zsh.error_lines
     );
-    let functions: Vec<&str> = defs(&zsh.symbols)
+    assert_eq!(
+      defs(&zsh.symbols),
+      vec![
+        ("farewell", "function", 11),
+        ("greet", "function", 2),
+        ("seen", "variable", 6)
+      ],
+      "`-A` is an option of typeset, and not a name"
+    );
+    let as_bash = ZSH.replacen("#!/usr/bin/env zsh", "#!/usr/bin/env bash", 1);
+    let bash =
+      extract_symbols("shell", "bin/greet", as_bash.as_bytes()).expect("a bash script is read");
+    assert!(
+      bash.parse_errors,
+      "the control: a bash script keeps the bash grammar, which does not read the zsh form"
+    );
+  }
+
+  /// The zsh forms that the bash grammar does not read (issue I8b20ee7): a
+  /// one-line function with no `;` before its brace, as at a client's
+  /// `bin/build-deck:72`, the `function` keyword, a parameter flag, a
+  /// modifier, a nested expansion and a subscript flag.
+  const ZSH_FORMS: &str = r#"#!/usr/bin/env zsh
+font64() { base64 < $1 }
+href() { print -r -- "<a href=\"$1\">$2</a>" }
+function words {
+  print -r -- ${(j: :)@}
+}
+function dir_of() {
+  print -r -- ${1:h} ${${1:t}[-2]}
+}
+has() {
+  (( ${names[(Ie)$1]} ))
+}
+"#;
+
+  /// Issue I8b20ee7: each zsh form in [`ZSH_FORMS`] parses whole with the zsh
+  /// grammar, and each function is named at its head.
+  #[cfg(feature = "lang-zsh")]
+  #[test]
+  fn each_zsh_form_that_bash_does_not_read_parses_with_the_zsh_grammar() {
+    let zsh = extract_symbols("shell", "bin/build-deck", ZSH_FORMS.as_bytes())
+      .expect("a zsh script is read");
+    assert!(
+      !zsh.parse_errors,
+      "the zsh grammar reads each form: {:?}",
+      zsh.error_lines
+    );
+    let functions: Vec<(&str, u32)> = defs(&zsh.symbols)
       .into_iter()
       .filter(|(_, subkind, _)| *subkind == "function")
-      .map(|(name, _, _)| name)
+      .map(|(name, _, line)| (name, line))
       .collect();
-    assert_eq!(functions, vec!["farewell", "greet"]);
+    assert_eq!(
+      functions,
+      vec![
+        ("dir_of", 7),
+        ("font64", 2),
+        ("has", 10),
+        ("href", 3),
+        ("words", 4)
+      ]
+    );
   }
 
   /// A HEEx template: function components as `<.name>` and as `<Module.name>`,

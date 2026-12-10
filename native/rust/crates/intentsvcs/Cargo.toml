@@ -57,9 +57,10 @@ tree-sitter-swift = { workspace = true, optional = true }
 tree-sitter-lua = { workspace = true, optional = true }
 tree-sitter-bash = { workspace = true, optional = true }
 tree-sitter-heex = { workspace = true, optional = true }
+tree-sitter-zsh = { workspace = true, optional = true }
 
 [features]
-# **THE SIX GRAMMARS ARE ON BY DEFAULT.** The cost of each grammar in the
+# **THE SEVEN GRAMMARS ARE ON BY DEFAULT.** The cost of each grammar in the
 # binary was measured before it shipped, against a baseline from the same HEAD
 # with the grammar referenced behind an opaque condition so fat LTO could not
 # drop it (AC-20.4; the table is in ST0069's design). The default set is this
@@ -74,9 +75,16 @@ tree-sitter-heex = { workspace = true, optional = true }
 # so `lang-elixir` turns it on: a build that reads Elixir also reads each `~H`
 # sigil, and no call in one is missed without a word.
 #
+# **zsh CAME ON BY hv DECISION 222 OF 2026-12-10** (issue I8b20ee7), and its
+# measure before it shipped is 6,322,976 bytes in a release binary. zsh is
+# a dialect of shell, so `lang-bash` turns it on: a build that reads shell reads
+# each zsh script with the zsh grammar, and each bash script with the bash
+# grammar. `tree-sitter-zsh` ships no tags query, so Intent writes its own
+# (`index/queries/zsh.scm`).
+#
 # **A LANGUAGE THE BINARY WAS NOT BUILT WITH PARSES NOTHING, AND SAYS SO**
 # rather than silently returning no symbols -- see `index::symbols::symbols_of`.
-default = ["lang-rust", "lang-elixir", "lang-heex", "lang-swift", "lang-lua", "lang-bash"]
+default = ["lang-rust", "lang-elixir", "lang-heex", "lang-swift", "lang-lua", "lang-bash", "lang-zsh"]
 lang-rust = ["dep:tree-sitter-rust"]
 lang-elixir = ["dep:tree-sitter-elixir", "lang-heex"]
 # HEEx templates: each `.heex` file, and each `~H` sigil in an Elixir file. It
@@ -87,7 +95,10 @@ lang-swift = ["dep:tree-sitter-swift"]
 lang-lua = ["dep:tree-sitter-lua"]
 # `shell` in a project's `languages` maps here: bash is the syntax the shell
 # rules are written against.
-lang-bash = ["dep:tree-sitter-bash"]
+lang-bash = ["dep:tree-sitter-bash", "lang-zsh"]
+# zsh scripts: each shell file whose `#!` line or extension names zsh. It reads
+# nothing without `lang-bash`, because each of its files is shell to the index.
+lang-zsh = ["dep:tree-sitter-zsh"]
 # **SEEDED EVENT IDS, FOR THE EXPLORER SHOTS' OWN DEBUG BUILD AND NOTHING ELSE**
 # (ST0095 AC-03.3, intent-cc's design). Off by default, and a release build with
 # it does not compile (`event.rs`), so a binary a person can install carries no

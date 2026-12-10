@@ -57,13 +57,18 @@ tree-sitter = "0.27.0"
 # `~H` sigils, `lang-elixir` turns it on, and it was measured on 2026-12-08 at
 # +16,960 bytes (ST4ef9a52 WP 9aa3a24d). tree-sitter-swift moved from 0.7.3 to
 # 0.7.4 in 3.7.1 (issue I96b6a0e): 0.7.4 parses the optional casts with a
-# default in Intent.app's Theme.swift, where 0.7.3 gave parse errors.
+# default in Intent.app's Theme.swift, where 0.7.3 gave parse errors. zsh is a
+# dialect of shell, not a language a project declares: `tree-sitter-zsh` reads
+# each zsh script, `lang-bash` turns it on, and it came on in 3.7.1 by hv
+# decision 222 (issue I8b20ee7), measured on 2026-12-10 at +6,322,976
+# bytes.
 tree-sitter-rust = "0.24.2"
 tree-sitter-elixir = "0.3.5"
 tree-sitter-swift = "0.7.4"
 tree-sitter-lua = "0.5.0"
 tree-sitter-bash = "0.25.1"
 tree-sitter-heex = "0.8.1"
+tree-sitter-zsh = "0.64.3"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 schemars = "1"
