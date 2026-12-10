@@ -3,7 +3,7 @@
   "origin": "01M9DVNNC21695DVX9E1BP2KVT",
   "title": "Tell me more: mailto: links on the site's buttons",
   "scope": "XS",
-  "status": "wip",
+  "status": "done",
   "objective": "Make each Tell me more button on builtwithintent.dev a mailto: link to tellmemore@builtwithintent.dev, with no form (hv decision 205, from Laksa hv decision 186: \"Link now; no form\").\n\n1. The site: Sites/intent 9b69e43 makes tellmemore@builtwithintent.dev the site's contact email, and Laksa ac's link script makes each Tell me more button a mailto: link.\n2. hv tries the links on a local Laksa server with the Intent site (hv directive 3). Then the site push, on hv's word with Resync Config, carries the script and 9b69e43.\n\nA mailto: link sends Laksa nothing, so the site needs no plugin, no spam check and no privacy paragraph. vc puts the push to hv.",
   "body": "",
   "preamble": ""

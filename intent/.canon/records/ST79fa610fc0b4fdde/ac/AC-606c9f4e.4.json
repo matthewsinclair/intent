@@ -3,6 +3,7 @@
   "text": "hv tries the Tell me more links on a local Laksa server with the Intent site before the site's push and the Fly deploy, and gives the word (hv directive 3). Evidence: hv's word, relayed by vc.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "(non-test) hv tried the Tell me more links on a local Laksa server with the Intent site before the push, and said \"All good. Push.\" first-hand in vc's window (hv decision 219)."
   }
 }

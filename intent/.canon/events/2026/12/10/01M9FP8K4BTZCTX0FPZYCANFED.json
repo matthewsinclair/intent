@@ -1,0 +1,14 @@
+{
+  "id": "01M9FP8K4BTZCTX0FPZYCANFED",
+  "ts": "2026-12-10T09:58:58.445Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "STb92d4cd82c526b26/AC-fd5f7739.1"
+  },
+  "payload": {
+    "evidence": "(non-test) On / and /course of the live builtwithintent.dev, read by vc with curl after the push of 97603fc, between vc's date -u reads of 2026-12-10 09:45Z and 09:58Z: no github.com/matthewsinclair/intent link and no matthewsinclair/intent install command; the GitHub links and install commands name builtwith-intent; the credit link https://matthewsinclair.com stays."
+  }
+}

@@ -1,9 +1,9 @@
 ---
 st_id: ST79fa610
 title: Intent sales: decks and a Tell me more form on builtwithintent.dev
-status: WIP
+status: Completed
 created: 2026-12-09
-completed:
+completed: 2026-12-10
 ---
 
 # ST79fa610: Intent sales: decks and a Tell me more form on builtwithintent.dev

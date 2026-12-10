@@ -3,6 +3,7 @@
   "text": "Each Tell me more button on the Intent site is a mailto: link to tellmemore@builtwithintent.dev, and the site has no Tell me more form (hv decision 205). Evidence: the site's pages at the pushed commit.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "(non-test) On / and /course of the live builtwithintent.dev, read by vc with curl after the push of 97603fc, between vc's date -u reads of 2026-12-10 09:45Z and 09:58Z: each Tell me more link is mailto:tellmemore@builtwithintent.dev, /course keeps one mail line and no button, and no page has a form."
   }
 }

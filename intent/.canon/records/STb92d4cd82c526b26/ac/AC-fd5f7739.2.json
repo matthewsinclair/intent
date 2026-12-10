@@ -3,6 +3,7 @@
   "text": "hv tried the change on a local Laksa server before the push (hv directive 3), and the push was on hv's word.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "(non-test) hv tried 9e95d84..97603fc on a local Laksa server and said \"All good. Push.\" first-hand in vc's window, and vc pushed on that word (hv decision 219)."
   }
 }

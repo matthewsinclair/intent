@@ -2,7 +2,7 @@
 wp_id: WP-fd5f
 title: D: The site links to the new home
 scope: XS
-status: WIP
+status: Done
 ---
 
 # WP-fd5f: D: The site links to the new home

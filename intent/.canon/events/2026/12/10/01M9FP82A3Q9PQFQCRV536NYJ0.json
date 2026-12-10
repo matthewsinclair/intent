@@ -1,0 +1,14 @@
+{
+  "id": "01M9FP82A3Q9PQFQCRV536NYJ0",
+  "ts": "2026-12-10T09:58:41.221Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST79fa610fc0b4fdde/AC-606c9f4e.3"
+  },
+  "payload": {
+    "evidence": "(non-test) Each Tell me more link is a plain anchor to a mailto: address, so it opens a mail with JavaScript on or off. On / and /course of the live builtwithintent.dev, read by vc with curl at 2026-12-10 09:5xZ after the push of 97603fc, no script, image, stylesheet, font or url() loads from another origin. hv tried the links on a local Laksa server and said \"All good.\" (hv decision 219)."
+  }
+}

@@ -3,6 +3,7 @@
   "text": "With JavaScript on or off, each Tell me more link opens a mail to tellmemore@builtwithintent.dev, and the page makes no request to another origin (design-system.md section 9). Evidence: the site's pages, and hv's try.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "(non-test) Each Tell me more link is a plain anchor to a mailto: address, so it opens a mail with JavaScript on or off. On / and /course of the live builtwithintent.dev, read by vc with curl after the push of 97603fc, between vc's date -u reads of 2026-12-10 09:45Z and 09:58Z, no script, image, stylesheet, font or url() loads from another origin. hv tried the links on a local Laksa server and said \"All good.\" (hv decision 219)."
   }
 }

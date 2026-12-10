@@ -3,6 +3,7 @@
   "text": "builtwithintent.dev names no github.com/matthewsinclair/intent link and no matthewsinclair/intent install command. Its matthewsinclair.com credit links stay.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "(non-test) On / and /course of the live builtwithintent.dev, read by vc with curl after the push of 97603fc, between vc's date -u reads of 2026-12-10 09:45Z and 09:58Z: no github.com/matthewsinclair/intent link and no matthewsinclair/intent install command; the GitHub links and install commands name builtwith-intent; the credit link https://matthewsinclair.com stays."
   }
 }
