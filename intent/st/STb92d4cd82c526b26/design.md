@@ -102,7 +102,8 @@ Outside the tree, by dc in the same pass: the tap's `README.md` names the new ta
 - The bundle ids `com.matthewsinclair.intent.macos` and `com.matthewsinclair.IntentTests`, and the launchd label `com.matthewsinclair.intentd`. They are in `userstate.rs`, `launchagent.rs`, `macapp.rs`, `bin/.devbin/cmd/macos`, the Xcode project, `project.yml`, `IntentCLI.swift`, `intent/llm/MODULES.md` and a test. They name the app and the daemon, not the repository. A change would break each machine's enrolled LaunchAgent and the app's identity and settings (§8, decision 4).
 - The author address `hello@matthewsinclair.com`, in `CLAUDE.md`, `Cargo.toml`, `surface/dispatch-table.*` and a test.
 - The link to github.com/matthewsinclair/llm-tropes in the in-detrope skill. It is a different repository.
-- The credit links to matthewsinclair.com on the site and in Intent.app's About page.
+- The credit links to matthewsinclair.com on the site and in Intent.app's About page, and to hv's GitHub account (`https://github.com/matthewsinclair`) in `docs/index.md`. They credit hv, not the repository.
+- The old tap's name in the uninstall and untap commands that tell an existing user how to move: in `docs/install.md` and in the 3.7.1 release notes. A user needs that name to remove the old tap.
 - History: the earlier CHANGELOG entries and their compare links, `docs/releases/<version>/`, thread records (eg ST0056, ST0081), issues, boards and events. They record what was true, and the redirect keeps their links working.
 
 ### The check
@@ -142,10 +143,10 @@ These files name the old home. Each belongs to its own team, so vc sends one not
 ## 7. The order of work, in one pass
 
 0. hv reviews this thread. Nothing below starts before hv's word.
-1. dc banks WP A: Intent's tree and the tap's README. It does not land yet.
+1. dc banks WP A: Intent's tree. It does not land yet. The tap's README goes in dc's fix to the tap's 3.7.0 formula and cask (step 3).
 2. On hv's word, vc runs WP B: the two transfers, the homepage and the descriptions, then the checks.
-3. WP C on gyges, once WP C's preconditions hold: dc's fix to the tap's 3.7.0 cask is pushed, Molt's liberator names the new formula or the sleeve runs no `molt resleeve`, and hv has given the order of the sleeve work in the Desk's window. gyges-sysadm moves gyges to the new tap and proves the commands. dc adds them to WP A's install section, in the same bank.
-4. vc points Intent's `upstream` at the new home, lands WP A, and pushes main on hv's word, after the name scan. dc pushes the tap's README.
+3. WP C on gyges, once WP C's preconditions hold: dc's fix to the tap's 3.7.0 cask is pushed, Molt's liberator names the new formula or the sleeve runs no `molt resleeve`, and hv has given the order of the sleeve work in the Desk's window. gyges-sysadm moves gyges to the new tap and proves the commands. dc writes WP A's install section from §3 before that, and changes it only where gyges's commands differ.
+4. vc points Intent's `upstream` at the new home, lands WP A, and pushes main on hv's word, after the name scan.
 5. WP C on rhadamanth, by vc, in a quiet slot from the Desk. Then WP C on kovacs, by kovacs-sysadm, never beside a rhadamanth run (hv decision 45). Each Intent clone's `upstream` moves too.
 6. WP D: ic changes the site after hv decision 209's change. hv tries it locally, then ic pushes on hv's word.
 7. WP E: vc sends one notice through the Desk.

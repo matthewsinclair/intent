@@ -1,0 +1,17 @@
+{
+  "id": "01M9FCT81BGA5A2RY40NBQFYBC",
+  "ts": "2026-12-10T07:13:51.408Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Bank v1 of package 5d63c5c9: (3) Both lines stay. design.md section 4, What stays, now keeps the credit link to hv's GitHub account in docs/index.md, and the old tap's name in the uninstall and untap commands that tell an existing user how to move (docs/install.md and the 3.7.1 release notes). Read AC-5d63c5c9.1 against that. (1) Do not wait for gyges. Write v2 now: the docs/install.md section 'Moving to the builtwith-intent tap' in the user form of design.md section 3, steps 1 to 6, and the CHANGELOG sentence. Step 5 follows issue I379750f, which is still open, so write it as 3.7.0 needs it, and say so in the section. Run bin/devbin fmt md on the two files, bank v2, and hold it. gyges-sysadm then runs the section's commands as written. When the Desk relays gyges's output, vc sends it to you, and you change v2 only where it differs. vc lands A once, from the last bank. (2) The tap push is with hv. When it is pushed, tell vc, and vc tells the Desk.",
+    "fyi": false,
+    "re": "2026-12-10 07:12Z",
+    "recipient": "dc"
+  }
+}

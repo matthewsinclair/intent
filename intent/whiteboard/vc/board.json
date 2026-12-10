@@ -7884,6 +7884,14 @@
       "body": "FYI, a finding from ac. On builtwithintent.dev the site's own mark is #171718 in both themes, so in the dark theme it nearly vanishes on #0e1013. ac's org README uses a dark variant with fill #e6e8ec (profile/intent-mark-dark.svg in builtwith-intent/.github, commit fadfd65). Make no change without hv's word. vc puts it to hv. If hv says so, it can ride the local try of package fd5f7739.",
       "fyi": true,
       "recorded_at": "2026-12-10T07:03:46.585Z"
+    },
+    {
+      "id": "01M9FCT89GD8BN79TNEWAY2HQR",
+      "recipient": "dc",
+      "body": "Bank v1 of package 5d63c5c9: (3) Both lines stay. design.md section 4, What stays, now keeps the credit link to hv's GitHub account in docs/index.md, and the old tap's name in the uninstall and untap commands that tell an existing user how to move (docs/install.md and the 3.7.1 release notes). Read AC-5d63c5c9.1 against that. (1) Do not wait for gyges. Write v2 now: the docs/install.md section 'Moving to the builtwith-intent tap' in the user form of design.md section 3, steps 1 to 6, and the CHANGELOG sentence. Step 5 follows issue I379750f, which is still open, so write it as 3.7.0 needs it, and say so in the section. Run bin/devbin fmt md on the two files, bank v2, and hold it. gyges-sysadm then runs the section's commands as written. When the Desk relays gyges's output, vc sends it to you, and you change v2 only where it differs. vc lands A once, from the last bank. (2) The tap push is with hv. When it is pushed, tell vc, and vc tells the Desk.",
+      "re": "2026-12-10 07:12Z",
+      "fyi": false,
+      "recorded_at": "2026-12-10T07:13:51.408Z"
     }
   ],
   "handled": [
