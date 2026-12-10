@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- 3.7.1, on vc's go of 2026-12-10 09:26Z (hv decision 218): give the trope catalog's density thresholds their unit, banked as refs/bank/ac/trope-density/v1; then the same fix, with the regex fixes of issues 0589 and 0677, in an llm-tropes clone at ~/Devel/scratch/intent-ac/llm-tropes. Nothing is pushed: an upstream push waits for hv's word through vc.
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- 3.7.1, tomorrow's first step for ac: the trope catalog's density unit and its upstream. Releases when vc gives its go, after hv reviews vc's draft 3.7.1 plan (hv decision 206: the rest waits for tomorrow). Start nothing before vc's go. The catalog is intent/plugins/claude/skills/in-detrope/data/trope-catalog.md. Its rows give a threshold such as density:3 with no unit. Its line 4 says that Intent's copy has fixes that upstream does not have. intent/wip.md lists the task under 'Next release, 3.7.1'.
+_(none)_
 
 ## Watch-outs
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M9FMTXAMMR4KWWVT9GM0F3SD",
+  "ts": "2026-12-10T09:34:01.556Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "3.7.1, on vc's go of 2026-12-10 09:26Z (hv decision 218): give the trope catalog's density thresholds their unit, banked as refs/bank/ac/trope-density/v1; then the same fix, with the regex fixes of issues 0589 and 0677, in an llm-tropes clone at ~/Devel/scratch/intent-ac/llm-tropes. Nothing is pushed: an upstream push waits for hv's word through vc."
+  }
+}
