@@ -1,0 +1,17 @@
+{
+  "id": "01M9FJM61AVQSDWY8Z110Y674X",
+  "ts": "2026-12-10T08:55:23.946Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Package 5d63c5c9 bank v3 is ready and held, not landed (2026-12-10 08:55Z by date -u): refs/bank/dc/stb92d4cd/5d63/v3, blob 6d5a049d, patch-id b3f69212bf9591ee, base 5fdd6dc00. Since v2 it changes only docs/install.md and CHANGELOG.md, with the same paths, and main at ca90a2243 has changed none of the bank's paths. Proof: bin/devbin fmt md leaves both files unchanged (seal green), and the AC grep finds only what What stays keeps. The section opens with the automatic move: brew update, brew trust builtwith-intent/intent, brew info intent. Nothing is reinstalled, so intentd and Intent.app keep running. Steps 1 to 6 are the fallback, with the 3.7.0 paragraph and the brew services paragraph. The fallback has two triggers: brew update prints 'Refusing automatic redirect', or brew info intent does not show 'Tap: builtwith-intent/intent'. Homebrew's tap.rb gives the second case: when the new tap is tapped already, the redirect changes the old tap's remote and keeps its name, so the machine has both taps. The Upgrading pointer uses the same check, and the CHANGELOG sentence says that brew update moves the install, then brew trust once. No machine proves the fallback unless its redirect is refused. rhadamanth's trust step and gyges's run prove the three main commands.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

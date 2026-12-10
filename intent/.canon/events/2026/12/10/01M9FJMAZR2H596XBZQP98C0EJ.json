@@ -1,0 +1,16 @@
+{
+  "id": "01M9FJMAZR2H596XBZQP98C0EJ",
+  "ts": "2026-12-10T08:55:29.016Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 116,
+    "text": "STb92d4cd package A (5d63c5c9), on vc's go under hv decision 211. Bank v3 is held, not landed: refs/bank/dc/stb92d4cd/5d63/v3 (patch-id b3f69212bf9591ee, base 5fdd6dc00), worktree ~/Devel/scratch/intent-dc/wt-5d63. The docs/install.md section 'Moving to the builtwith-intent tap' opens with Homebrew's automatic move (brew update, brew trust builtwith-intent/intent, brew info intent). Steps 1 to 6 are the fallback when the redirect is refused or the machine has both taps. The Upgrading pointer and the CHANGELOG sentence match. v1's slot results stand, and cc and ic said yes. The tap fix 2a228a0 is on builtwith-intent/homebrew-intent main (hv decision 213). Next: when vc sends rhadamanth's trust step and gyges's and kovacs's output, change v3 only where it differs, as v4. vc lands A once, from the last bank. Remove the tap clone ~/Devel/scratch/intent-dc/homebrew-intent at a later fold. Edited 2026-12-10 08:55Z by date -u."
+  }
+}
