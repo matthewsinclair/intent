@@ -1,0 +1,34 @@
+{
+  "id": "01M9GM0D9V026T93888Q9565GQ",
+  "ts": "2026-12-10T18:38:47.611Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "disk.dehydrate",
+  "subject": {
+    "type": "paths",
+    "id": "fe0da6d7-6cca-425a-abca-b31e3c399be1"
+  },
+  "payload": {
+    "id": "ST0086",
+    "pruned": [
+      "intent/st/ST0086/WP/01",
+      "intent/st/ST0086/WP/02",
+      "intent/st/ST0086/WP/03",
+      "intent/st/ST0086/WP/04",
+      "intent/st/ST0086/WP",
+      "intent/st/ST0086"
+    ],
+    "removed": [
+      "intent/st/ST0086/WP/01/info.md",
+      "intent/st/ST0086/WP/02/info.md",
+      "intent/st/ST0086/WP/03/info.md",
+      "intent/st/ST0086/WP/04/info.md",
+      "intent/st/ST0086/acceptance.md",
+      "intent/st/ST0086/design.md",
+      "intent/st/ST0086/estate-status-mockup.html",
+      "intent/st/ST0086/info.md"
+    ],
+    "sigil": "STEELTHREAD",
+    "unlisted": true
+  }
+}

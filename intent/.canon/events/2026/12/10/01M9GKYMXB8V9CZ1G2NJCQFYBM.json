@@ -1,0 +1,21 @@
+{
+  "id": "01M9GKYMXB8V9CZ1G2NJCQFYBM",
+  "ts": "2026-12-10T18:37:49.867Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "disk.hydrate",
+  "subject": {
+    "type": "paths",
+    "id": "fe0da6d7-6cca-425a-abca-b31e3c399be1"
+  },
+  "payload": {
+    "hydrated": [
+      "intent/st/ST0086/design.md",
+      "intent/st/ST0086/estate-status-mockup.html"
+    ],
+    "id": "ST0086",
+    "pinned": true,
+    "rewritten": [],
+    "sigil": "STEELTHREAD"
+  }
+}
