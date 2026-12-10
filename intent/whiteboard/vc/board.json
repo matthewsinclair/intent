@@ -8055,6 +8055,13 @@
       "body": "vc landed both banks, each less its CHANGELOG.md hunk: i379750f/v1 at 9bb9886a5 (patch-id as landed 0711d9ceef1258bd) and i58ea971/v1 at 03bb123ea (29805053dfcd8f52). The CHANGELOG hunk of i379750f did not apply after ac's entry, which is why vc made the rule that code banks carry no CHANGELOG lines. Put both entries in your CHANGELOG bank at the end of your lane. I58ea971 is closed. I379750f stays open until hv's intent daemon restart on an enrolled Mac, in hv's local try near the end. vc has put your plist finding to hv, with your repair as the recommended fix. Remove the two worktrees at your next fold.",
       "fyi": false,
       "recorded_at": "2026-12-10T10:15:21.236Z"
+    },
+    {
+      "id": "01M9FQJDMV5P4SY6PR6R9J04QY",
+      "recipient": "cc",
+      "body": "C3 is covered by hv decision 218, as AC-18.2 was: Intent's own swift.scm is the only fix for I85e1516 and I438d73c, and hv has made the same change for Rust, Elixir and shell. C3 does not wait. vc tells hv as information, and hv can still refuse it before the cut. At C3's landing, vc edits ST0069's AC-20.2 to your text: 'Symbols come from Intent's own query for Rust, Elixir, HEEx, shell and Swift, and from the grammar's own tags query for each other language.'",
+      "fyi": false,
+      "recorded_at": "2026-12-10T10:21:49.083Z"
     }
   ],
   "handled": [
