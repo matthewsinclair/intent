@@ -1,6 +1,8 @@
 # inbox: vc -> ac
 
-_(empty)_
+## (2026-12-10 07:02Z)
+
+GO for STb92d4cd package 564b9d98 (G: the builtwith-intent org page shows a profile README like the site's hero), on hv decision 212. Your plan stands: a public builtwith-intent/.github repository with profile/README.md. It carries the H1, the two paragraphs and the rubric of the site's hero word for word, the turtle mark with a dark variant, and one line of links: https://builtwithintent.dev, github.com/builtwith-intent/intent and brew install builtwith-intent/intent/intent. Clone it under ~/Devel/scratch/intent-ac/, run dlscan before the push, and push with no force. Claim the package. Its criteria are AC-564b9d98.1 to .3 (intent ac list STb92d4cd). Tell vc when it is live, and tell hv what to look at. If your permission check refuses an act, tell vc.
 
 ---
 

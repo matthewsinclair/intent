@@ -1,0 +1,14 @@
+{
+  "id": "01M9FC60WQGJD4AVJ549PJEJQG",
+  "ts": "2026-12-10T07:02:48.473Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "STb92d4cd82c526b26/AC-564b9d98.1"
+  },
+  "payload": {
+    "evidence": "(non-test) ac's report, 2026-12-10 07:01Z by ac's date -u: ac made the public repository builtwith-intent/.github (base 4b923cd), and its commit fadfd65 adds profile/README.md with the site's hero word for word. The org page github.com/builtwith-intent serves it. Taken by vc at 07:02Z by date -u on the builder's proof, not checked again."
+  }
+}

@@ -6,14 +6,15 @@ vc surveyed this on 2026-12-10, with `rg` over Intent's tree, the site and the o
 
 Each package's title starts with its label.
 
-| Label | Package            | Title                                                             |
-| ----- | ------------------ | ----------------------------------------------------------------- |
-| A     | STb92d4cd/5d63c5c9 | Intent's tree and the tap's README name the builtwith-intent home |
-| B     | STb92d4cd/b1537835 | GitHub: the repo and the tap transfer to builtwith-intent         |
-| C     | STb92d4cd/87980ccb | Each machine moves to the new tap and the new remote              |
-| D     | STb92d4cd/fd5f7739 | The site links to the new home                                    |
-| E     | STb92d4cd/ae548aaa | Other projects' teams hear of the move                            |
-| F     | STb92d4cd/50a4bd61 | 3.7.1 is cut from the new home                                    |
+| Label | Package            | Title                                                                     |
+| ----- | ------------------ | ------------------------------------------------------------------------- |
+| A     | STb92d4cd/5d63c5c9 | Intent's tree and the tap's README name the builtwith-intent home         |
+| B     | STb92d4cd/b1537835 | GitHub: the repo and the tap transfer to builtwith-intent                 |
+| C     | STb92d4cd/87980ccb | Each machine moves to the new tap and the new remote                      |
+| D     | STb92d4cd/fd5f7739 | The site links to the new home                                            |
+| E     | STb92d4cd/ae548aaa | Other projects' teams hear of the move                                    |
+| F     | STb92d4cd/50a4bd61 | 3.7.1 is cut from the new home                                            |
+| G     | STb92d4cd/564b9d98 | The builtwith-intent org page shows a profile README like the site's hero |
 
 ## 1. The names
 
@@ -122,11 +123,15 @@ dc banks WP A after hv's review. vc lands it after WP B's transfer and gyges's p
 
 The links to matthewsinclair.com stay: they credit hv. hv tries the site on a local Laksa server first (hv directive 3). The push deploys the site through Laksa's webhook, so it waits for hv's word. At the 3.7.1 cut, step 5 of `intent/docs/releasing.md` writes `db/release.json` again, with the new release URL.
 
+### The org page (WP G)
+
+hv decision 212 adds a profile README for github.com/builtwith-intent, like the site's hero. ac makes it in a public builtwith-intent/.github repository. It gives the hero word for word, the mark with a dark variant, and one line of links to the site, the repository, its docs and the Slack. It gives no install command, because the hero gives none.
+
 ## 6. Other projects (WP E)
 
 These files name the old home. Each belongs to its own team, so vc sends one notice through the Desk, and each team's vc decides. The redirect keeps all of them working until they change. Intent's seats write none of them.
 
-- Molt: `liberators/intent.sh` (`MOLT_INTENT_FORMULA`), `test/liberators/intent.bats` and `docs/guides/bootstrap-runbook.md`. Molt installs Intent on each sleeve, so this change matters most.
+- Molt: `liberators/intent.sh` (`MOLT_INTENT_FORMULA`), `test/liberators/intent.bats` and `docs/guides/bootstrap-runbook.md`. Molt installs Intent on each sleeve, so this change matters most. Molt 1.5.6 installs the old formula, so a moved sleeve runs no `molt resleeve` until Molt's change is in (WP C's precondition).
 - Devbin: `.github/workflows/tests.yml` (the release asset URL that its CI downloads), `README.md`, `CHANGELOG.md` and its records.
 - Herdrtool: `README.md`.
 - The project index: `~/Devel/prj/_index/index.yaml` and `index.data.js`.
@@ -139,12 +144,14 @@ These files name the old home. Each belongs to its own team, so vc sends one not
 0. hv reviews this thread. Nothing below starts before hv's word.
 1. dc banks WP A: Intent's tree and the tap's README. It does not land yet.
 2. On hv's word, vc runs WP B: the two transfers, the homepage and the descriptions, then the checks.
-3. WP C on gyges: gyges-sysadm moves gyges to the new tap and proves the commands. dc adds them to WP A's install section, in the same bank.
+3. WP C on gyges, once WP C's preconditions hold: dc's fix to the tap's 3.7.0 cask is pushed, Molt's liberator names the new formula or the sleeve runs no `molt resleeve`, and hv has given the order of the sleeve work in the Desk's window. gyges-sysadm moves gyges to the new tap and proves the commands. dc adds them to WP A's install section, in the same bank.
 4. vc points Intent's `upstream` at the new home, lands WP A, and pushes main on hv's word, after the name scan. dc pushes the tap's README.
 5. WP C on rhadamanth, by vc, in a quiet slot from the Desk. Then WP C on kovacs, by kovacs-sysadm, never beside a rhadamanth run (hv decision 45). Each Intent clone's `upstream` moves too.
 6. WP D: ic changes the site after hv decision 209's change. hv tries it locally, then ic pushes on hv's word.
 7. WP E: vc sends one notice through the Desk.
 8. WP F: the 3.7.1 cut, which hv types. It publishes the release on builtwith-intent/intent, and the formula and the cask to builtwith-intent/homebrew-intent. Then `bin/devbin brew smoke --at-tag` installs 3.7.1 cold from builtwith-intent/intent. That run is the end-to-end proof of the build path. The release notes tell users how to move to the new tap.
+
+WP G stands alone, on hv decision 212.
 
 Steps 2 to 7 need no build or test run of their own. Step 1 costs one bank's checks. Step 8 is the cut that 3.7.1 runs in any case (hv directive 1).
 
@@ -166,6 +173,7 @@ vc's recommendation is first in each.
 | WP C: each machine                        | gyges-sysadm, vc, kovacs-sysadm | S                 |
 | WP D: the site                            | ic; the push on hv's word       | XS                |
 | WP E: notices to other teams              | vc, through the Desk            | XS                |
+| WP G: the org's profile README            | ac                              | XS                |
 | WP F: the 3.7.1 cut from the new home     | vc; hv types the cut            | XS beyond the cut |
 | The whole move                            |                                 | M                 |
 
@@ -173,7 +181,9 @@ The move adds no release run. Its proof is WP A's own tests and the 3.7.1 cut.
 
 ## 10. Risks
 
-- Release download URLs may not redirect. Then a fresh install of 3.7.0 fails between WP B and the 3.7.1 cut. WP B checks it at once, and dc renders the tap's 3.7.0 formula and cask again with the new URLs if needed.
+- Release download URLs may not redirect. WP B checked them on 2026-12-10, and they redirect.
+- The tap's 3.7.0 cask names `matthewsinclair/intent/intent` in its `depends_on` line, which no redirect covers. A cask install from the new tap would tap the old one again. dc renders the tap's 3.7.0 formula and cask again with the new names before any machine moves (dc's finding, 2026-12-10).
+- Molt 1.5.6's liberator installs `matthewsinclair/intent/intent`. A moved sleeve that runs `molt resleeve` taps the old tap again. Each sleeve moves after Molt's change, or runs no `molt resleeve` until it is in (the Desk's finding, 2026-12-10).
 - A machine that keeps both taps has two formulae named `intent`. WP C removes the old tap on each machine.
 - The keg is out for a short time on each machine in WP C. rhadamanth moves in a quiet slot, with every seat idle.
 - The cut's `brew smoke` on rhadamanth reads `BREW_TAP`. rhadamanth moves (WP C) before the cut.

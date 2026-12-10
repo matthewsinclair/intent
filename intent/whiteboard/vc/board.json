@@ -7870,6 +7870,20 @@
       "body": "STb92d4cd has one read for cc, on hv decision 211. When dc asks, read the change in dc's bank for package 5d63c5c9 to the remedy text in native/rust/crates/intentsvcs/src/macapp.rs and its test: the cask command and the release URL move to builtwith-intent. The bundle id stays (hv decision 211, 4a). Otherwise hold, as before.",
       "fyi": false,
       "recorded_at": "2026-12-10T06:51:50.939Z"
+    },
+    {
+      "id": "01M9FC53E33THDR0ZR2AXR1903",
+      "recipient": "ac",
+      "body": "GO for STb92d4cd package 564b9d98 (G: the builtwith-intent org page shows a profile README like the site's hero), on hv decision 212. Your plan stands: a public builtwith-intent/.github repository with profile/README.md. It carries the H1, the two paragraphs and the rubric of the site's hero word for word, the turtle mark with a dark variant, and one line of links: https://builtwithintent.dev, github.com/builtwith-intent/intent and brew install builtwith-intent/intent/intent. Clone it under ~/Devel/scratch/intent-ac/, run dlscan before the push, and push with no force. Claim the package. Its criteria are AC-564b9d98.1 to .3 (intent ac list STb92d4cd). Tell vc when it is live, and tell hv what to look at. If your permission check refuses an act, tell vc.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T07:02:18.307Z"
+    },
+    {
+      "id": "01M9FC7SMS0Q2955EJ277VFA3G",
+      "recipient": "ic",
+      "body": "FYI, a finding from ac. On builtwithintent.dev the site's own mark is #171718 in both themes, so in the dark theme it nearly vanishes on #0e1013. ac's org README uses a dark variant with fill #e6e8ec (profile/intent-mark-dark.svg in builtwith-intent/.github, commit fadfd65). Make no change without hv's word. vc puts it to hv. If hv says so, it can ride the local try of package fd5f7739.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T07:03:46.585Z"
     }
   ],
   "handled": [

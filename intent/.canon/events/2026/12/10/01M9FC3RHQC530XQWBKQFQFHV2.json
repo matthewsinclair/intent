@@ -1,0 +1,15 @@
+{
+  "id": "01M9FC3RHQC530XQWBKQFQFHV2",
+  "ts": "2026-12-10T07:01:34.391Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-10, first-hand in ac's window, read by 07:00Z on ac's date -u; relayed to vc by ac, not heard first-hand by vc; recorded 2026-12-10 07:01Z by date -u; hv's words verbatim in quotes as ac relayed them, with ac's description of hv's screenshot in brackets; the rest vc's) THE builtwith-intent ORG GETS A PROFILE README LIKE THE SITE'S HERO, AND THE INTENT SITE'S CONTENT USES THE builtwith-intent/intent URLS. hv: \"Also, we need a README for here: https://github.com/builtwith-intent. I suggest that we make it similar, if not eactly like, this: https://builtwithintent.dev/ [a screenshot of the site's hero: the turtle mark, the H1, two paragraphs and the rubric]. We also need to change all of the Laksa site content to use the new builtwith-intent/intent GitHub URLs, too.\" The README is a new package of STb92d4cd, ac's: a public builtwith-intent/.github repository with profile/README.md. The site's URLs are package fd5f7739, ic's, which waits for hv's local try."
+  }
+}

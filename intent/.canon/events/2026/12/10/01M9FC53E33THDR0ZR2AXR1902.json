@@ -1,0 +1,17 @@
+{
+  "id": "01M9FC53E33THDR0ZR2AXR1902",
+  "ts": "2026-12-10T07:02:18.307Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO for STb92d4cd package 564b9d98 (G: the builtwith-intent org page shows a profile README like the site's hero), on hv decision 212. Your plan stands: a public builtwith-intent/.github repository with profile/README.md. It carries the H1, the two paragraphs and the rubric of the site's hero word for word, the turtle mark with a dark variant, and one line of links: https://builtwithintent.dev, github.com/builtwith-intent/intent and brew install builtwith-intent/intent/intent. Clone it under ~/Devel/scratch/intent-ac/, run dlscan before the push, and push with no force. Claim the package. Its criteria are AC-564b9d98.1 to .3 (intent ac list STb92d4cd). Tell vc when it is live, and tell hv what to look at. If your permission check refuses an act, tell vc.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ac"
+  }
+}

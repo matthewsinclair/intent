@@ -40,7 +40,7 @@ This thread already held the move, parked since 2026-12-07. vc starts it and mak
 
 ## Where the detail is
 
-`design.md` holds the survey and the plan: the names before and after, the method, every surface that changes and every one that stays, the order of work, the decisions for hv, the sizes and the risks. Its first table maps the package labels A to F to the package ids.
+`design.md` holds the survey and the plan: the names before and after, the method, every surface that changes and every one that stays, the order of work, the decisions for hv, the sizes and the risks. Its first table maps the package labels A to G to the package ids.
 
 ## Work Packages
 

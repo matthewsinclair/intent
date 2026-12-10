@@ -1,0 +1,15 @@
+{
+  "id": "01M9FC3RV86X91FSBB8Q3Z2Z8N",
+  "ts": "2026-12-10T07:01:34.705Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "STb92d4cd82c526b26/564b9d98"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "G: The builtwith-intent org page shows a profile README like the site's hero"
+  }
+}

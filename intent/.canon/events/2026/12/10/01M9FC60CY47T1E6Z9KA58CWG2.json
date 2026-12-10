@@ -1,0 +1,14 @@
+{
+  "id": "01M9FC60CY47T1E6Z9KA58CWG2",
+  "ts": "2026-12-10T07:02:47.968Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "STb92d4cd82c526b26/AC-564b9d98.2"
+  },
+  "payload": {
+    "text": "The README shows the turtle mark in a light and a dark variant, and one line of links to https://builtwithintent.dev, github.com/builtwith-intent/intent, its docs and the Slack. It gives no install command, because the site's hero gives none."
+  }
+}

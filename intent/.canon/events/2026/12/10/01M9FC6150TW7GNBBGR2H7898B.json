@@ -1,0 +1,14 @@
+{
+  "id": "01M9FC6150TW7GNBBGR2H7898B",
+  "ts": "2026-12-10T07:02:48.738Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "STb92d4cd82c526b26/AC-564b9d98.2"
+  },
+  "payload": {
+    "evidence": "(non-test) ac's report, 2026-12-10 07:01Z by ac's date -u: fadfd65 adds profile/intent-mark.svg (the site's mark, byte for byte) and profile/intent-mark-dark.svg (fill #e6e8ec, the site's dark ink). The README's one line of links names the site, builtwith-intent/intent, its docs and the Slack, and gives no install command. Taken by vc at 07:02Z by date -u on the builder's proof."
+  }
+}

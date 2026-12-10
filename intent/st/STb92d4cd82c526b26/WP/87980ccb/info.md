@@ -13,11 +13,17 @@ rhadamanth, gyges and kovacs install Intent from the builtwith-intent tap, and t
 
 ## Who and size
 
-gyges-sysadm on gyges, vc on rhadamanth, and kovacs-sysadm on kovacs. vc asks each sysadm through the Desk. Size S: XS on each machine.
+gyges-sysadm on gyges, vc on rhadamanth, and kovacs-sysadm on kovacs. Work on a sleeve needs hv's word in the Desk's window, and the Desk relays each ask. Size S: XS on each machine.
+
+## Before any machine moves
+
+- dc's fix to the tap's 3.7.0 formula and cask is pushed. The tap's 3.7.0 cask names `matthewsinclair/intent/intent` in its `depends_on` line, so a cask install from the new tap would tap the old one again (dc's finding, 2026-12-10).
+- Molt's liberator names `builtwith-intent/intent/intent` (`MOLT_INTENT_FORMULA` in `liberators/intent.sh`), or a moved sleeve runs no `molt resleeve` until it does. Molt 1.5.6 still names the old formula (the Desk's finding, 2026-12-10). Molt's own team makes that change.
+- hv gives the order of the sleeve work in the Desk's window.
 
 ## Order
 
-1. gyges first, right after package b1537835's transfer. gyges-sysadm runs the plan in `design.md` §3, and records the exact commands and their output. dc puts the commands that worked in `docs/install.md` (package 5d63c5c9).
+1. gyges first. gyges-sysadm runs the plan in `design.md` §3, and records the exact commands and their output. dc puts the commands that worked in `docs/install.md` (package 5d63c5c9).
 2. rhadamanth next, by vc, in a quiet slot that the Desk gives, with every seat idle, because the keg is out for a short time. It goes before the 3.7.1 cut, because the cut's brew smoke reads the new tap.
 3. kovacs last, by kovacs-sysadm, never beside a rhadamanth run (hv decision 45). kovacs skips `intent use brew` and intentd (hv decision 98).
 
@@ -25,11 +31,7 @@ gyges-sysadm on gyges, vc on rhadamanth, and kovacs-sysadm on kovacs. vc asks ea
 
 - Remove the old tap, and install from the new one (`design.md` §3).
 - On a Mac, make launchd's job (`com.matthewsinclair.intentd`) the one intentd that runs (issue I379750f).
-- Point the `upstream` remote of each Intent clone at the builtwith-intent/intent repository.
-
-## Waits for
-
-Package b1537835's transfer.
+- Point the `upstream` remote of each Intent clone at the builtwith-intent/intent repository. On rhadamanth, vc did this on 2026-12-10.
 
 ## Acceptance
 

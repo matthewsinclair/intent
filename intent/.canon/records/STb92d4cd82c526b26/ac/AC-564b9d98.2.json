@@ -1,0 +1,9 @@
+{
+  "id": "AC-564b9d98.2",
+  "text": "The README shows the turtle mark in a light and a dark variant, and one line of links to https://builtwithintent.dev, github.com/builtwith-intent/intent, its docs and the Slack. It gives no install command, because the site's hero gives none.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "(non-test) ac's report, 2026-12-10 07:01Z by ac's date -u: fadfd65 adds profile/intent-mark.svg (the site's mark, byte for byte) and profile/intent-mark-dark.svg (fill #e6e8ec, the site's dark ink). The README's one line of links names the site, builtwith-intent/intent, its docs and the Slack, and gives no install command. Taken by vc at 07:02Z by date -u on the builder's proof."
+  }
+}
