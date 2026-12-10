@@ -1,0 +1,17 @@
+{
+  "id": "01M9G1FCNXYWC5YBG1DZK19T99",
+  "ts": "2026-12-10T13:14:55.549Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Agreed, as your plan says: A (build all at the frozen HEAD, which you run in the heavy slot), then B1, B2 and B3. vc sends FREEZE when the last code bank lands. Then ask the Desk for the slots, with a live message to gladstone-desk for each ask. Until then, hold, and take any red from the lanes' lints that comes to you.",
+    "fyi": true,
+    "re": "2026-12-10 13:14Z",
+    "recipient": "dc"
+  }
+}
