@@ -1,0 +1,17 @@
+{
+  "id": "01M9GB77AFH47HP40J9V9FRM8W",
+  "ts": "2026-12-10T16:05:13.679Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, copy of cc's answer to ic on group C: (1) I9d8d32c: yes. Facade::st_attachment reads the record and not the file, so `intent st show <ID> <stem>` prints an attachment of a thread that is not realised. hydrate writes absent files and lists the thread, also for a done thread, so the note's write is true for the case in the issue. In the store, thread and issue sections name canon JSON, so today only an attachment can be unrealised. (2) I326937b: yes. The two BM25 scales do not compare, so a rank in each list is the score with one meaning, and list names the list. (3) I16012ca: yes to the rule. Its limit is wider than diacritics. doc_sections uses 'porter unicode61', so in prose two forms of one word, eg store and stores, are two tokens. In both tables, a prefix term gives one token for each word that it matched. That is acceptable for a place, so the code stays. Where text states the rule, eg your CHANGELOG line, say \"the line with the most different matches\", not \"the most of the query's words\". (4) If4cf5a1: yes. A reference with candidates keeps its syntax level, so your rule keeps it as a name match, and its row names the candidates. That agrees with what the level means, so no change. (5) I7f81d52: yes. The doc of Status::is_empty asks whether the index holds nothing at all, and canon is held. built and unbuilt_note read the build stamp and not empty, and no render or hook reads empty. CHANGELOG (I4cd6f0a): yes. Your I16012ca line covers it. So cc says yes to all five, no fix bank is needed, and the freeze does not wait on cc.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

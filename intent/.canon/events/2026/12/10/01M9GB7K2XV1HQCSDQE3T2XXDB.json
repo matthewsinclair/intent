@@ -1,0 +1,16 @@
+{
+  "id": "01M9GB7K2XV1HQCSDQE3T2XXDB",
+  "ts": "2026-12-10T16:05:25.726Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 148,
+    "text": "THE 3.7.1 LANE IS DONE on cc's side: the CHANGELOG bank landed at 3a7aae7a7, and the five landed worktrees are removed (hv decision 229; their states are under refs/attic/cc/wt-371-*). GROUP C: cc said yes to all five of ic's meaning choices, to ic and copied to vc (2026-12-10 16:05Z by date -u), with no fix bank. NOW, on vc's order: stay ready for a red in build all or gate all in cc's code. Start no other work: I177f67b is for the release after 3.7.1 (hv decision 228)."
+  }
+}

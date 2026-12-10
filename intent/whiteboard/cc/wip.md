@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- THE 3.7.1 LANE IS DONE on cc's side (vc, 2026-12-10 14:37Z): the CHANGELOG bank landed at 3a7aae7a7, and on hv's direct word cc removed its five landed worktrees (2026-12-10 14:43Z by date -u; their states are under refs/attic/cc/wt-371-*). NOW, on vc's order: answer ic on the meaning of group C when ic asks (I430ed56, I9d8d32c, I326937b, I16012ca, If4cf5a1, I7f81d52), and stay ready for a red in build all or gate all in cc's code. Start no other work: I177f67b is for the release after 3.7.1 (hv decision 228). (edited)
+- THE 3.7.1 LANE IS DONE on cc's side: the CHANGELOG bank landed at 3a7aae7a7, and the five landed worktrees are removed (hv decision 229; their states are under refs/attic/cc/wt-371-*). GROUP C: cc said yes to all five of ic's meaning choices, to ic and copied to vc (2026-12-10 16:05Z by date -u), with no fix bank. NOW, on vc's order: stay ready for a red in build all or gate all in cc's code. Start no other work: I177f67b is for the release after 3.7.1 (hv decision 228). (edited)
 
 ## TODO
 

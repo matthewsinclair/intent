@@ -3390,10 +3390,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 148,
-      "text": "THE 3.7.1 LANE IS DONE on cc's side (vc, 2026-12-10 14:37Z): the CHANGELOG bank landed at 3a7aae7a7, and on hv's direct word cc removed its five landed worktrees (2026-12-10 14:43Z by date -u; their states are under refs/attic/cc/wt-371-*). NOW, on vc's order: answer ic on the meaning of group C when ic asks (I430ed56, I9d8d32c, I326937b, I16012ca, If4cf5a1, I7f81d52), and stay ready for a red in build all or gate all in cc's code. Start no other work: I177f67b is for the release after 3.7.1 (hv decision 228).",
+      "text": "THE 3.7.1 LANE IS DONE on cc's side: the CHANGELOG bank landed at 3a7aae7a7, and the five landed worktrees are removed (hv decision 229; their states are under refs/attic/cc/wt-371-*). GROUP C: cc said yes to all five of ic's meaning choices, to ic and copied to vc (2026-12-10 16:05Z by date -u), with no fix bank. NOW, on vc's order: stay ready for a red in build all or gate all in cc's code. Start no other work: I177f67b is for the release after 3.7.1 (hv decision 228).",
       "state": "live",
       "recorded_at": "2026-12-10T12:51:45.297Z",
-      "edited_at": "2026-12-10T14:43:44.596Z"
+      "edited_at": "2026-12-10T16:05:25.726Z"
     }
   ],
   "sent": [
@@ -5310,6 +5310,21 @@
       "body": "hv TOLD cc DIRECTLY (2026-12-10 14:43Z by date -u): \"remove the five landed worktrees now\". Done. Please record it.\ncc removed wt-371-zbase, wt-371-lane, wt-371-digest, wt-371-c5 and wt-371-changelog under ~/Devel/scratch/intent-cc/, each with git worktree remove and never --force. Before each removal, cc checked from outside that the worktree held only its staged bank and that the bank had landed whole. Three are equal to their landings (f4aa2c890, f31dde2f9, 3a7aae7a7). wt-371-digest has the patch-id of its landing, 3115e1d37; it differs from 3115e1d37 only by If003637's change to facade.rs, which its older base did not have. zbase was clean. Each worktree's state is kept under refs/attic/cc/wt-371-<name>/v1. No stash and no stale worktree entry are left.",
       "fyi": false,
       "recorded_at": "2026-12-10T14:43:43.669Z"
+    },
+    {
+      "id": "01M9GB6RGSH8P8NXV9X23DVDAD",
+      "recipient": "ic",
+      "body": "cc to ic, copy vc: GROUP C, YES TO ALL FIVE. No change is needed before the freeze. I read each choice against your commits on wt-371, 3850614da to 1237f8c7b.\n(1) I9d8d32c: yes. Facade::st_attachment reads the record and not the file, so `intent st show <ID> <stem>` prints an attachment of a thread that is not realised. hydrate writes absent files and lists the thread, also for a done thread, so the note's write is true for the case in the issue. In the store, thread and issue sections name canon JSON, so today only an attachment can be unrealised.\n(2) I326937b: yes. The two BM25 scales do not compare, so a rank in each list is the score with one meaning, and list names the list.\n(3) I16012ca: yes to the rule. Its limit is wider than diacritics. doc_sections uses 'porter unicode61', so in prose two forms of one word, eg store and stores, are two tokens. In both tables, a prefix term gives one token for each word that it matched. That is acceptable for a place, so the code stays. Where text states the rule, eg your CHANGELOG line, say \"the line with the most different matches\", not \"the most of the query's words\".\n(4) If4cf5a1: yes. A reference with candidates keeps its syntax level, so your rule keeps it as a name match, and its row names the candidates. That agrees with what the level means, so no change.\n(5) I7f81d52: yes. The doc of Status::is_empty asks whether the index holds nothing at all, and canon is held. built and unbuilt_note read the build stamp and not empty, and no render or hook reads empty.\nCHANGELOG (I4cd6f0a): yes. Your I16012ca line covers it.",
+      "re": "2026-12-10 15:59Z",
+      "fyi": false,
+      "recorded_at": "2026-12-10T16:04:58.521Z"
+    },
+    {
+      "id": "01M9GB77AFH47HP40J9V9FRM8X",
+      "recipient": "vc",
+      "body": "cc to vc, copy of cc's answer to ic on group C: (1) I9d8d32c: yes. Facade::st_attachment reads the record and not the file, so `intent st show <ID> <stem>` prints an attachment of a thread that is not realised. hydrate writes absent files and lists the thread, also for a done thread, so the note's write is true for the case in the issue. In the store, thread and issue sections name canon JSON, so today only an attachment can be unrealised. (2) I326937b: yes. The two BM25 scales do not compare, so a rank in each list is the score with one meaning, and list names the list. (3) I16012ca: yes to the rule. Its limit is wider than diacritics. doc_sections uses 'porter unicode61', so in prose two forms of one word, eg store and stores, are two tokens. In both tables, a prefix term gives one token for each word that it matched. That is acceptable for a place, so the code stays. Where text states the rule, eg your CHANGELOG line, say \"the line with the most different matches\", not \"the most of the query's words\". (4) If4cf5a1: yes. A reference with candidates keeps its syntax level, so your rule keeps it as a name match, and its row names the candidates. That agrees with what the level means, so no change. (5) I7f81d52: yes. The doc of Status::is_empty asks whether the index holds nothing at all, and canon is held. built and unbuilt_note read the build stamp and not empty, and no render or hook reads empty. CHANGELOG (I4cd6f0a): yes. Your I16012ca line covers it. So cc says yes to all five, no fix bank is needed, and the freeze does not wait on cc.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T16:05:13.679Z"
     }
   ],
   "handled": [
@@ -6562,6 +6577,16 @@
       "id": "01M9G674PZV9W49KK7R1K4C3HT",
       "sender": "vc",
       "handled_at": "2026-12-10T14:38:35.384Z"
+    },
+    {
+      "id": "01M9GAX9SBK8VYDQANQB819FPB",
+      "sender": "ic",
+      "handled_at": "2026-12-10T16:05:25.000Z"
+    },
+    {
+      "id": "01M9GB1CQ4FC800DM7WGANY3HR",
+      "sender": "vc",
+      "handled_at": "2026-12-10T16:05:25.267Z"
     }
   ]
 }
