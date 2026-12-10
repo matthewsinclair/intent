@@ -319,8 +319,10 @@ pub fn readiness(lang: &str) -> Readiness {
 /// by the next reconcile rather than left to mix silently with rows of another
 /// shape. Raise it in the same change as anything that alters what a query or
 /// this module emits. A new grammar version is such a change: version 11 is
-/// tree-sitter-swift 0.7.4 (issue I96b6a0e).
-pub const EXTRACTOR_VERSION: i64 = 11;
+/// tree-sitter-swift 0.7.4 (issue I96b6a0e). Version 12 records the lines of
+/// each parse error and ends a span before its first fault (issues Ie56432d
+/// and Ib010b04).
+pub const EXTRACTOR_VERSION: i64 = 12;
 
 /// The symbols in `bytes`, as the query for `lang` names them.
 ///
@@ -339,6 +341,11 @@ pub struct Extracted {
   /// are kept, and the reconcile records [`reason::PARSE_ERRORS`] so that an
   /// answer does not call the file whole.
   pub parse_errors: bool,
+  /// **THE LINES OF THE PARSE ERRORS** (issue Ie56432d), when `parse_errors`
+  /// is true. The index holds each symbol outside them. `None` when the parse
+  /// was whole, and when a fault has no line, eg a query that does not
+  /// compile, so that the file counts whole.
+  pub error_lines: Option<Vec<crate::index::LineRange>>,
 }
 
 /// [`symbols_of`], with whether the tree has an error node.
@@ -480,12 +487,15 @@ fn extract(
   for (inner, region) in &embedded.trees {
     match inner.query.and_then(|source| compiled(inner, source)) {
       Some(query) => read.absorb(read_matches(&query, region, bytes)),
-      None => embedded.faults = true,
+      None => embedded.faults.unplaced = true,
     }
   }
+  let mut faults = embedded.faults;
+  faults.read(grammar, &tree, bytes);
   Ok(Extracted {
     symbols: rows_of(path, lang, grammar.module_separator, bytes, file, read),
-    parse_errors: faulted(grammar, &tree, bytes) || embedded.faults,
+    parse_errors: faults.any(),
+    error_lines: faults.lines(),
   })
 }
 
@@ -498,8 +508,9 @@ struct Embedded {
   /// **A REGION THAT IS NOT READ WHOLE MAKES THE FILE NOT WHOLE**: a tree with
   /// an error node, a region no grammar of the file's language can parse, or a
   /// query that does not compile. The rows outside it are kept, as for a file
-  /// whose own tree has an error node.
-  faults: bool,
+  /// whose own tree has an error node. A region that does not parse puts each
+  /// of its lines in the faults, and a query that does not compile has no line.
+  faults: Faults,
 }
 
 impl Embedded {
@@ -523,26 +534,26 @@ impl Embedded {
     };
     let found = compiled(host, source).map(|query| regions(&query, tree, bytes));
     let Some(found) = found else {
-      self.faults = true;
+      self.faults.unplaced = true;
       return;
     };
     for region in found {
       // **ONLY A DIALECT OF THE HOST'S LANGUAGE IS READ**, because every row of
       // the file carries the file's language.
       let Some(inner) = grammar(&region.language).filter(|inner| inner.lang == host.lang) else {
-        self.faults = true;
+        self.faults.place(&region);
         continue;
       };
       let size = region.size();
       if size >= extent {
-        self.faults = true;
+        self.faults.place(&region);
         continue;
       }
       let Some(sub) = region.parse(parser, &inner, bytes) else {
-        self.faults = true;
+        self.faults.place(&region);
         continue;
       };
-      self.faults |= faulted(&inner, &sub, bytes);
+      self.faults.read(&inner, &sub, bytes);
       self.parse(parser, &inner, &sub, bytes, size);
       self.trees.push((inner, sub));
     }
@@ -681,38 +692,187 @@ fn regions(query: &tree_sitter::Query, tree: &tree_sitter::Tree, bytes: &[u8]) -
   found
 }
 
-/// Whether `tree`, a parse with `grammar`, has an error node that makes the
-/// file not whole.
+/// Where the parses of a file did not read it whole (issue Ie56432d): the rows
+/// of the faults, each counted from 0, and whether a fault has no row.
 ///
-/// **AN ERROR NODE IN THE BODY OF A HEEx `<script>` OR `<style>` TAG DOES NOT
-/// COUNT** (ST4ef9a52, WP 9aa3a24d, hv decision 159). Phoenix reads each body
-/// as raw text, but the HEEx grammar parses it as template, so JavaScript such
-/// as `(n) => n < 3` gives an error node where the file has no fault. An error
-/// node anywhere else counts, the tag's own start and end included. So does an
-/// error in the Elixir of a directive in one of those bodies, because that
-/// Elixir parses in a region of its own.
-fn faulted(grammar: &Grammar, tree: &tree_sitter::Tree, bytes: &[u8]) -> bool {
-  let root = tree.root_node();
-  if grammar.name != "heex" {
-    return root.has_error();
+/// **THE ROWS OF A FAULT ARE THE ROWS OF THE TOKENS THAT THE PARSE COULD NOT
+/// PLACE, NOT THE ROWS THAT AN ERROR NODE SPANS.** Error recovery can make the
+/// whole file one error node (`bin/.devbin/lib/helpers`), and that node holds
+/// each function of the file that did parse. So an error node gives the rows
+/// of its own tokens, extras such as comments left out, and the faults of
+/// each part of it that holds an error. A part with no error parsed, and its
+/// rows are in no fault. An error node with no token of its own gives the row
+/// that it starts on, and a missing node gives the row that it is on.
+#[derive(Debug, Default)]
+struct Faults {
+  rows: std::collections::BTreeSet<usize>,
+  /// A fault with no row, which is a query that does not compile. It makes
+  /// the whole file count.
+  unplaced: bool,
+}
+
+impl Faults {
+  /// Whether a parse of the file was not whole.
+  fn any(&self) -> bool {
+    self.unplaced || !self.rows.is_empty()
   }
+
+  /// The lines of the faults, each counted from 1, or `None` when the parses
+  /// were whole or a fault has no line.
+  fn lines(&self) -> Option<Vec<crate::index::LineRange>> {
+    (!self.unplaced && !self.rows.is_empty())
+      .then(|| crate::index::ranges_of(self.rows.iter().map(|row| *row as u32 + 1)))
+  }
+
+  /// Put each row of `region`, which did not parse, in the faults.
+  fn place(&mut self, region: &Region) {
+    for range in &region.ranges {
+      self
+        .rows
+        .extend(rows_between(range.start_point, range.end_point));
+    }
+  }
+
+  /// Take in the faults of `tree`, a parse with `grammar`.
+  ///
+  /// **AN ERROR NODE IN THE BODY OF A HEEx `<script>` OR `<style>` TAG DOES
+  /// NOT COUNT** (ST4ef9a52, WP 9aa3a24d, hv decision 159). Phoenix reads each
+  /// body as raw text, but the HEEx grammar parses it as template, so
+  /// JavaScript such as `(n) => n < 3` gives an error node where the file has
+  /// no fault. An error node anywhere else counts, the tag's own start and end
+  /// included. So does an error in the Elixir of a directive in one of those
+  /// bodies, because that Elixir parses in a region of its own.
+  fn read(&mut self, grammar: &Grammar, tree: &tree_sitter::Tree, bytes: &[u8]) {
+    let root = tree.root_node();
+    let heex = grammar.name == "heex";
+    let mut rows = std::collections::BTreeSet::new();
+    let mut cursor = root.walk();
+    let mut pending = vec![root];
+    while let Some(node) = pending.pop() {
+      if !node.has_error() {
+        continue;
+      }
+      if node.is_missing() {
+        rows.insert(node.start_position().row);
+        continue;
+      }
+      if node.is_error() {
+        let mut own = node.child_count() == 0;
+        if own {
+          rows.extend(rows_between(node.start_position(), node.end_position()));
+        }
+        for child in node.children(&mut cursor) {
+          if child.child_count() == 0 && !child.is_missing() {
+            if !child.is_extra() {
+              rows.extend(rows_between(child.start_position(), child.end_position()));
+              own = true;
+            }
+          } else if child.has_error() {
+            pending.push(child);
+          }
+        }
+        if !own {
+          rows.insert(node.start_position().row);
+        }
+        continue;
+      }
+      let raw = heex && raw_text(node, bytes);
+      pending.extend(
+        node
+          .children(&mut cursor)
+          .filter(|child| !raw || matches!(child.kind(), "start_tag" | "end_tag")),
+      );
+    }
+    spread(root, &mut rows);
+    self.rows.extend(rows);
+  }
+}
+
+/// Add to `rows`, which holds the rows of the faults of the parse whose root
+/// is `root`, the rows of each node of that parse that holds no error, starts
+/// on a row in `rows` and ends on a later row, in the order of the file.
+///
+/// **A QUOTE THAT THE GRAMMAR MISREAD GIVES A STRING THAT RUNS TO THE NEXT
+/// QUOTE, AND THAT STRING PARSES.** `$' \t\n'` in a case pattern
+/// (`bin/.devbin/lib/helpers:551`) gives a fault, then a string that ends at
+/// the apostrophe in a later comment, and the function between is in the
+/// string. The string starts on the fault's row, so its rows are a fault too.
+/// A fault of another parse of the file, eg an embedded region's, does not
+/// spread over this one.
+fn spread(root: tree_sitter::Node<'_>, rows: &mut std::collections::BTreeSet<usize>) {
   let mut cursor = root.walk();
   let mut pending = vec![root];
   while let Some(node) = pending.pop() {
-    if node.is_error() || node.is_missing() {
-      return true;
-    }
-    if !node.has_error() {
+    if node.has_error() {
+      let mut children: Vec<_> = node.children(&mut cursor).collect();
+      children.reverse();
+      pending.extend(children);
       continue;
     }
-    let raw = raw_text(node, bytes);
-    pending.extend(
-      node
-        .children(&mut cursor)
-        .filter(|child| !raw || matches!(child.kind(), "start_tag" | "end_tag")),
-    );
+    let span = rows_between(node.start_position(), node.end_position());
+    if span.end() > span.start() && rows.contains(span.start()) {
+      rows.extend(span);
+    }
   }
-  false
+}
+
+/// The rows of the text from `start` to `end`, each counted from 0. A text that
+/// ends at the start of a row does not take that row.
+fn rows_between(
+  start: tree_sitter::Point,
+  end: tree_sitter::Point,
+) -> std::ops::RangeInclusive<usize> {
+  let last = match end.row > start.row && end.column == 0 {
+    true => end.row - 1,
+    false => end.row,
+  };
+  start.row..=last
+}
+
+/// The row, counted from 0, of the first fault inside `node` that is outside
+/// each definition in it, in the order of the file (issue Ib010b04). A
+/// definition inside `node` has its own span, so a fault in it is its own.
+fn first_fault(
+  node: tree_sitter::Node<'_>,
+  definitions: &std::collections::HashSet<usize>,
+) -> Option<usize> {
+  if !node.has_error() {
+    return None;
+  }
+  let mut cursor = node.walk();
+  let mut pending = vec![node];
+  while let Some(at) = pending.pop() {
+    if at.is_error() || at.is_missing() {
+      return Some(at.start_position().row);
+    }
+    let mut children: Vec<_> = at
+      .children(&mut cursor)
+      .filter(|child| child.has_error() && !definitions.contains(&child.id()))
+      .collect();
+    children.reverse();
+    pending.extend(children);
+  }
+  None
+}
+
+/// The row, counted from 0, of the first definition inside `node`, in the
+/// order of the file (issue Ib010b04).
+fn first_nested(
+  node: tree_sitter::Node<'_>,
+  definitions: &std::collections::HashSet<usize>,
+) -> Option<usize> {
+  let mut cursor = node.walk();
+  let mut pending: Vec<_> = node.children(&mut cursor).collect();
+  pending.reverse();
+  while let Some(at) = pending.pop() {
+    if definitions.contains(&at.id()) {
+      return Some(at.start_position().row);
+    }
+    let mut children: Vec<_> = at.children(&mut cursor).collect();
+    children.reverse();
+    pending.extend(children);
+  }
+  None
 }
 
 /// Whether `node` is a HEEx `<script>` or `<style>` tag, whose body Phoenix
@@ -1075,6 +1235,11 @@ fn rows_of(
     .filter(|c| c.kind == SymbolKind::Def)
     .filter_map(|c| c.name.map(|n| n.byte_range()))
     .collect();
+  let definitions: std::collections::HashSet<usize> = candidates
+    .iter()
+    .filter(|c| c.kind == SymbolKind::Def)
+    .map(|c| c.span.id())
+    .collect();
   let mut seen = std::collections::HashSet::new();
   let mut out = Vec::new();
   for c in candidates {
@@ -1152,14 +1317,35 @@ fn rows_of(
       ),
       None => (None, None, None),
     };
+    // **A DEFINITION THAT HOLDS A FAULT AND A DEFINITION AFTER IT ENDS BEFORE
+    // THE EARLIER OF THE TWO** (issue Ib010b04). A body that does not close
+    // takes each function after it, and error recovery ends the node at the
+    // end of the file: `cfg_ident` in `bin/.devbin/lib/config` ran over each
+    // function after it. A fault with no definition after it is local, and the
+    // node ends where the function ends, so the span is the node's: a cut at
+    // the fault would end a whole function early. A container holds its
+    // members by design.
+    let start_row = c.span.start_position().row;
+    let mut end_row = c.span.end_position().row;
+    let holds_members = containers.iter().any(|k| k.node.id() == c.span.id());
+    if c.kind == SymbolKind::Def
+      && !holds_members
+      && let Some(fault) = first_fault(c.span, &definitions)
+      && let Some(nested) = first_nested(c.span, &definitions)
+    {
+      end_row = fault
+        .min(nested)
+        .saturating_sub(1)
+        .clamp(start_row, end_row);
+    }
     out.push(Symbol {
       path: path.to_string(),
       lang,
       name,
       kind: c.kind,
       span: Span {
-        start_line: c.span.start_position().row as u32 + 1,
-        end_line: c.span.end_position().row as u32 + 1,
+        start_line: start_row as u32 + 1,
+        end_line: end_row as u32 + 1,
       },
       name_at: Some(Position::of(c.name.unwrap_or(c.span), file)),
       subkind: c.subkind,
@@ -2079,5 +2265,111 @@ end
       defs(&swift.symbols),
       vec![("intentVersionString", "property", 2)]
     );
+  }
+
+  /// `\[` and `\]` in a `#` or `%` pattern, as in `bin/.devbin/cmd/shared/
+  /// artefact.lib` at lines 89 to 117.
+  const BRACKETS: &str = r#"#!/usr/bin/env bash
+before() {
+  echo one
+}
+
+marker_of() {
+  local marker="$1" key="$2"
+  marker="${marker#\[intent-$key:}"
+  printf '%s' "${marker%\]}"
+}
+
+after() {
+  echo two
+}
+"#;
+
+  /// Issue Ie56432d: the error lines are the lines of the tokens that the
+  /// parse could not place. Each function head that a fault loses is on one
+  /// of them, and the lines of a function that parsed are on none.
+  #[cfg(feature = "lang-bash")]
+  #[test]
+  fn each_head_that_a_fault_loses_is_on_an_error_line() {
+    let shell =
+      extract_symbols("shell", "lib/marker", BRACKETS.as_bytes()).expect("a bash file is read");
+    assert!(
+      shell.parse_errors,
+      "the grammar does not read `\\[` in a pattern"
+    );
+    let lines = shell
+      .error_lines
+      .expect("the read places each fault at a line");
+    let found = defs(&shell.symbols);
+    assert!(
+      found.iter().all(|(name, _, _)| *name != "marker_of"),
+      "the fault loses the head of marker_of, as at artefact.lib:89: {found:?}"
+    );
+    each_head_is_named_or_on_an_error_line(BRACKETS, &found, &lines);
+    assert!(
+      (2..=4).all(|at| !crate::index::in_ranges(&lines, at)),
+      "before parsed, so its lines are on no error line: {lines:?}"
+    );
+  }
+
+  /// `$' \t\n'` in a case pattern, as in `bin/.devbin/lib/helpers` at line
+  /// 551, then a quote in a later comment.
+  const QUOTE: &str = r#"#!/usr/bin/env bash
+has_words() {
+  case "$1" in
+    *[!$' \t\n']*) return 0 ;;
+  esac
+  return 1
+}
+
+nonempty_lines() {
+  local line n=0
+  while IFS= read -r line; do
+    if [ -n "$line" ]; then n=$((n + 1)); fi
+  done <<<"$1"
+  printf '%s\n' "$n"
+  return 0
+}
+
+# Each option's words.
+run_words() {
+  :
+}
+"#;
+
+  /// Issue Ie56432d: a quote that the grammar misreads opens a string that
+  /// runs to the next quote, and that string parses. Its lines are error
+  /// lines, so the head of each function in it is on one of them.
+  #[cfg(feature = "lang-bash")]
+  #[test]
+  fn a_string_that_a_misread_quote_opens_is_on_the_error_lines() {
+    let shell =
+      extract_symbols("shell", "lib/words", QUOTE.as_bytes()).expect("a bash file is read");
+    let lines = shell
+      .error_lines
+      .expect("the read places each fault at a line");
+    let found = defs(&shell.symbols);
+    assert!(
+      found.iter().all(|(name, _, _)| *name != "nonempty_lines"),
+      "the string hides the head of nonempty_lines, as at helpers:562: {found:?}"
+    );
+    each_head_is_named_or_on_an_error_line(QUOTE, &found, &lines);
+  }
+
+  /// Each `name() {` head in `text` is in `found`, or it is on one of `lines`.
+  fn each_head_is_named_or_on_an_error_line(
+    text: &str,
+    found: &[(&str, &str, u32)],
+    lines: &[crate::index::LineRange],
+  ) {
+    for (line, at) in text.lines().zip(1u32..) {
+      let Some(name) = line.strip_suffix("() {") else {
+        continue;
+      };
+      assert!(
+        found.iter().any(|(def, _, _)| *def == name) || crate::index::in_ranges(lines, at),
+        "{name} at line {at} is named, or it is on an error line: {lines:?}"
+      );
+    }
   }
 }

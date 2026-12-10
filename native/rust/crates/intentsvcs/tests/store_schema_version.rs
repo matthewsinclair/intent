@@ -445,8 +445,8 @@ fn the_schema_version_is_bumped_whenever_the_ddl_changes() {
   // 39 is where a symbol's name starts (issue I4cd6f0a): `symbols.name_line`
   // and `symbols.name_col`, added where absent by the rung's step, and NULL
   // until the next reconcile reads the file again.
-  const PINNED_SCHEMA_HASH: u64 = 0xef78_e939_4d3f_7659;
-  const PINNED_FOR_VERSION: i32 = 39;
+  const PINNED_SCHEMA_HASH: u64 = 0x04d0_a0f8_ed9e_e496;
+  const PINNED_FOR_VERSION: i32 = 40;
 
   assert_eq!(
     SCHEMA_VERSION, PINNED_FOR_VERSION,
@@ -671,6 +671,61 @@ fn rung_39_adds_where_a_name_starts_and_claims_none() {
     place,
     (None, None),
     "no row before the rung recorded where its name starts"
+  );
+}
+
+/// Issue Ie56432d: **RUNG 40 ADDS THE LINES OF A FILE'S PARSE ERRORS AND
+/// CLAIMS NONE.** A store at 39 holds `index_file` without the column. The
+/// rung adds `error_lines`, NULL on the rows already there, and NULL says that
+/// the whole file counts until extractor version 12 reads the file again.
+#[test]
+fn rung_40_adds_the_lines_of_a_files_parse_errors_and_claims_none() {
+  let dir = tempfile::tempdir().expect("tempdir");
+  let path = dir.path().join("intent.db");
+  {
+    let conn = Connection::open(&path).expect("create");
+    conn.execute_batch(DDL).expect("apply the current DDL");
+    conn
+      .execute_batch(
+        "DROP TABLE index_file;
+         CREATE TABLE index_file (
+           path TEXT PRIMARY KEY,
+           corpus TEXT NOT NULL,
+           lang TEXT,
+           size INTEGER NOT NULL,
+           mtime TEXT NOT NULL,
+           indexed_sha256 TEXT,
+           skipped_reason TEXT,
+           created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+           updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+           symbols_version INTEGER,
+           unindexed_reason TEXT
+         );
+         INSERT INTO index_file (path, corpus, lang, size, mtime, unindexed_reason)
+           VALUES ('bin/tool', 'code', 'shell', 9, '2026-12-10T00:00:00Z', 'parse-errors');",
+      )
+      .expect("lay down the shape at 39");
+    conn.pragma_update(None, "user_version", 39).expect("stamp");
+  }
+
+  drop(Store::open(&path).expect("a store at 39 opens and is walked forward"));
+  assert_eq!(
+    version_of(&path),
+    SCHEMA_VERSION,
+    "walked all the way forward"
+  );
+
+  let conn = Connection::open(&path).expect("reopen");
+  let lines: Option<String> = conn
+    .query_row(
+      "SELECT error_lines FROM index_file WHERE path = 'bin/tool'",
+      [],
+      |r| r.get(0),
+    )
+    .expect("the row is carried, and the new column exists");
+  assert_eq!(
+    lines, None,
+    "no row before the rung recorded the lines of its errors"
   );
 }
 

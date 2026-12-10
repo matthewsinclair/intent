@@ -1,5 +1,5 @@
 -- INTENT_VER: 3.7.0
--- SCHEMA_DDL_VER: 33
+-- SCHEMA_DDL_VER: 34
 -- Intent v3 runtime store (GENERATED FACE -- the master is
 -- native/rust/crates/intentsvcs/src/store.rs; regenerate via INTENT_BLESS, never edit).
 -- The durable source of truth for a project, not an index of its files.
@@ -323,6 +323,11 @@ CREATE TABLE IF NOT EXISTS file_index (
 -- symbols, or not all of them, in a source file the last read parsed: NULL
 -- for a whole parse and for a file with no source language.
 --
+-- `error_lines` holds the lines of the parse errors of a file whose reason is
+-- `parse-errors`, as JSON ranges `[[first, last], ...]`, each line counted
+-- from 1: each line outside them is read whole. NULL for every other file,
+-- and for a file whose read placed no error at a line, which counts whole.
+--
 -- `size` and `mtime` are the FILE's, carried so the stat-then-hash policy can
 -- compare them without a second table; `created_at` / `updated_at` are the
 -- row's own.
@@ -339,7 +344,8 @@ CREATE TABLE IF NOT EXISTS index_file (
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
   updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
   symbols_version INTEGER,
-  unindexed_reason TEXT
+  unindexed_reason TEXT,
+  error_lines TEXT
 );
 -- Prose ingest (data-model.md): bodies stored VERBATIM, never modelled, and
 -- FTS5-indexed to power `intent search`. One table, not an external-content

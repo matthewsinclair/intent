@@ -318,33 +318,57 @@ fn envelope(args: &[&str], root: &Path) -> serde_json::Value {
 /// query over its directory answering `complete` would send the reader's grep
 /// fallback nowhere. The same words as a TEXT question read the script's text,
 /// so that answer is whole.
+///
+/// Issue Ie56432d: the script counts for a name only on the lines of its
+/// errors, and the entry names those lines. `seen` is in the zsh form, on
+/// line 8. The function `vendored_paths` is outside the form, so a def query
+/// for it is whole.
 #[test]
 fn a_def_query_over_an_unparsed_script_is_incomplete_and_names_the_language() {
   let dir = unparsed_estate();
   let root = dir.path();
-  let def = [
-    "search",
-    "vendored_paths",
-    "--kind",
-    "def",
-    "--path",
-    "lib/**",
-  ];
+  let def = ["search", "seen", "--kind", "def", "--path", "lib/**"];
 
   let answer = envelope(&[&def[..], &["--json"]].concat(), root);
   assert_eq!(answer["index"]["complete"], false, "{answer}");
+  let on_line_8 = |ranges: &serde_json::Value| {
+    ranges.as_array().is_some_and(|ranges| {
+      ranges
+        .iter()
+        .any(|range| range[0].as_u64() <= Some(8) && range[1].as_u64() >= Some(8))
+    })
+  };
   assert!(
     answer["index"]["unindexed"]
       .as_array()
-      .is_some_and(|langs| langs.iter().any(|u| u["lang"] == "shell")),
-    "the envelope names the language it could not see: {answer}"
+      .is_some_and(|langs| langs
+        .iter()
+        .any(|u| u["lang"] == "shell" && on_line_8(&u["error_lines"]["lib/tool"]))),
+    "the envelope names the language it could not see, and the lines: {answer}"
   );
 
   let (_, err, code) = run(&def, root);
   assert_eq!(code, 0, "{err}");
   assert!(
-    err.contains("shell"),
-    "the terminal names it too, on stderr: {err:?}"
+    err.contains("shell") && err.contains("lib/tool (line") && err.contains("Read those lines"),
+    "the terminal names it too, on stderr, with its lines: {err:?}"
+  );
+
+  let whole = envelope(
+    &[
+      "search",
+      "vendored_paths",
+      "--kind",
+      "def",
+      "--path",
+      "lib/**",
+      "--json",
+    ],
+    root,
+  );
+  assert_eq!(
+    whole["index"]["complete"], true,
+    "the function is outside the error lines: {whole}"
   );
 
   let answer = envelope(&["search", "vendored_paths", "--json"], root);

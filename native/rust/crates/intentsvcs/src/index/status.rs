@@ -57,7 +57,20 @@ pub struct Status {
   /// (ST4ef9a52, WP 1e95293d). A search names a few of them; this lists them
   /// all. A file with no source language is not here, because no grammar
   /// could name its symbols. Empty until [`unindexed`] fills it.
-  pub unindexed: BTreeMap<String, BTreeMap<String, Vec<String>>>,
+  pub unindexed: BTreeMap<String, BTreeMap<String, UnindexedFiles>>,
+}
+
+/// The files of one language and one reason that the index names no symbols
+/// in, or not all of them, as `intent index status` lists them.
+#[derive(Debug, Clone, Default, PartialEq, Eq, serde::Serialize)]
+pub struct UnindexedFiles {
+  /// Each file, in path order.
+  pub paths: Vec<String>,
+  /// The lines of the parse errors of each file in `paths` whose read placed
+  /// them (issue Ie56432d), as a search answer gives them. Left out when
+  /// empty.
+  #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+  pub error_lines: BTreeMap<String, Vec<super::LineRange>>,
 }
 
 impl Status {
@@ -95,8 +108,8 @@ impl Status {
 pub fn unindexed(
   rows: &[Row],
   declared: &[String],
-) -> BTreeMap<String, BTreeMap<String, Vec<String>>> {
-  let mut unindexed: BTreeMap<String, BTreeMap<String, Vec<String>>> = BTreeMap::new();
+) -> BTreeMap<String, BTreeMap<String, UnindexedFiles>> {
+  let mut unindexed: BTreeMap<String, BTreeMap<String, UnindexedFiles>> = BTreeMap::new();
   for row in rows.iter().filter(|row| row.skipped_reason.is_none()) {
     let Some(lang) = row.lang.as_deref() else {
       continue;
@@ -104,16 +117,19 @@ pub fn unindexed(
     if let Some(reason) =
       super::symbols::reason_for(lang, row.unindexed_reason.as_deref(), declared)
     {
-      unindexed
+      let files = unindexed
         .entry(lang.to_string())
         .or_default()
         .entry(reason.to_string())
-        .or_default()
-        .push(row.path.clone());
+        .or_default();
+      files.paths.push(row.path.clone());
+      if let Some(lines) = row.error_lines_for(reason) {
+        files.error_lines.insert(row.path.clone(), lines.to_vec());
+      }
     }
   }
-  for paths in unindexed.values_mut().flat_map(BTreeMap::values_mut) {
-    paths.sort();
+  for files in unindexed.values_mut().flat_map(BTreeMap::values_mut) {
+    files.paths.sort();
   }
   unindexed
 }
@@ -226,6 +242,7 @@ mod tests {
       skipped_reason: skipped.map(|r| r.as_str().to_string()),
       symbols_version: None,
       unindexed_reason: None,
+      error_lines: None,
     }
   }
 

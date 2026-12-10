@@ -7360,9 +7360,9 @@ impl Facade {
   ) -> Result<(), FacadeError> {
     let rows = self.store.index_files().map_err(FacadeError::Store)?;
     let root = self.project.root();
-    let holds_name = |path: &str| {
+    let holds_name = |path: &str, lines: Option<&[crate::index::LineRange]>| {
       name.is_none_or(|name| {
-        crate::search::may_hold(std::fs::read(root.join(path)).ok().as_deref(), name)
+        crate::search::may_hold(std::fs::read(root.join(path)).ok().as_deref(), name, lines)
       })
     };
     let declared = &self.project.config().languages;
@@ -7653,19 +7653,25 @@ impl Facade {
       Asked::Outline(path) => {
         let declared = &self.project.config().languages;
         // ST4ef9a52: the language that the index recorded, which a script's
-        // first line can give (WP f2b25cd5), and the reason its last read
-        // wrote (WP 8d3b94c2). A path that the index does not hold has only
-        // its extension, and no read.
+        // first line can give (WP f2b25cd5), the reason its last read wrote
+        // (WP 8d3b94c2), and the lines of its parse errors (issue Ie56432d). A
+        // path that the index does not hold has only its extension, and no
+        // read.
         let held = self.store.index_row(path).map_err(FacadeError::Store)?;
-        let (lang, recorded) = match &held {
-          Some(row) => (row.lang.clone(), row.unindexed_reason.as_deref()),
+        let (lang, recorded, lines) = match &held {
+          Some(row) => (
+            row.lang.clone(),
+            row.unindexed_reason.as_deref(),
+            row.error_lines.as_deref(),
+          ),
           None => (
             crate::index::corpus::lang_of(std::path::Path::new(path)).map(str::to_string),
+            None,
             None,
           ),
         };
         if let Some(unindexed) =
-          crate::search::unindexed_outline(path, lang.as_deref(), recorded, declared, ask)
+          crate::search::unindexed_outline(path, lang.as_deref(), recorded, lines, declared, ask)
         {
           index.mark_unindexed(unindexed);
         }

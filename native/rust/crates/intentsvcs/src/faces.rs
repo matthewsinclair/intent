@@ -43,7 +43,7 @@ pub const INTENT_VER: &str = env!("CARGO_PKG_VERSION");
 /// existence within hours of being written.
 pub const SCHEMA_JSON_VER: u32 = 28;
 /// See [`SCHEMA_JSON_VER`].
-pub const SCHEMA_DDL_VER: u32 = 33;
+pub const SCHEMA_DDL_VER: u32 = 34;
 /// See [`SCHEMA_JSON_VER`].
 pub const SCHEMA_SDL_VER: u32 = 25;
 

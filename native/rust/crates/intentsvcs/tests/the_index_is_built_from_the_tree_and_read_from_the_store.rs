@@ -199,6 +199,7 @@ fn a_writer_that_does_not_know_what_was_indexed_does_not_say_it_was_nothing() {
     skipped_reason: None,
     symbols_version: None,
     unindexed_reason: None,
+    error_lines: None,
   };
 
   store
@@ -721,6 +722,7 @@ fn a_script_with_no_extension_is_held_in_the_language_its_first_line_names() {
 /// ST4ef9a52 AT-8d3b94c2.4: the reconcile records why a file names no
 /// symbols, or not all of them, on the file's row. A refresh keeps the reason
 /// of a file it did not read again, and reads it again once the file changes.
+/// Issue Ie56432d: the lines of the parse errors go with the reason.
 /// The fixture declares rust alone. The reason for a language this build does
 /// not parse is the build's, so it is read from the same rule the reconcile
 /// uses.
@@ -749,10 +751,31 @@ fn the_reconcile_records_why_a_file_names_no_symbols() {
       .unwrap_or_else(|| panic!("no row for `{rel}`"))
       .unindexed_reason
   };
+  let lines = |facade: &intentsvcs::facade::Facade, rel: &str| {
+    facade
+      .store()
+      .index_row(rel)
+      .expect("read the row")
+      .unwrap_or_else(|| panic!("no row for `{rel}`"))
+      .error_lines
+  };
   assert_eq!(reason(&facade, "src/lib.rs"), None, "a whole parse");
+  assert_eq!(
+    lines(&facade, "src/lib.rs"),
+    None,
+    "a whole parse has no error lines"
+  );
   assert_eq!(
     reason(&facade, "src/broken.rs").as_deref(),
     Some(PARSE_ERRORS)
+  );
+  let broken = lines(&facade, "src/broken.rs").expect("the read placed the errors at lines");
+  assert!(
+    !broken.is_empty()
+      && broken
+        .iter()
+        .all(|[first, last]| 1 <= *first && first <= last && *last <= 3),
+    "each range is lines of the file, from 1: {broken:?}"
   );
   assert_eq!(
     reason(&facade, "bin/deploy").as_deref(),
@@ -776,6 +799,11 @@ fn the_reconcile_records_why_a_file_names_no_symbols() {
     Some(PARSE_ERRORS),
     "a refresh that did not read the file again keeps its reason"
   );
+  assert_eq!(
+    lines(&facade, "src/broken.rs"),
+    Some(broken),
+    "and keeps its error lines"
+  );
 
   write(
     &fx,
@@ -790,6 +818,7 @@ fn the_reconcile_records_why_a_file_names_no_symbols() {
     None,
     "a file read again after its fix has no reason"
   );
+  assert_eq!(lines(&facade, "src/broken.rs"), None, "and no error lines");
 }
 
 /// ST4ef9a52 AT-9aa3a24d.3: a `.heex` template is held as elixir. In a

@@ -407,6 +407,11 @@ CREATE TABLE IF NOT EXISTS file_index (
 -- symbols, or not all of them, in a source file the last read parsed: NULL
 -- for a whole parse and for a file with no source language.
 --
+-- `error_lines` holds the lines of the parse errors of a file whose reason is
+-- `parse-errors`, as JSON ranges `[[first, last], ...]`, each line counted
+-- from 1: each line outside them is read whole. NULL for every other file,
+-- and for a file whose read placed no error at a line, which counts whole.
+--
 -- `size` and `mtime` are the FILE's, carried so the stat-then-hash policy can
 -- compare them without a second table; `created_at` / `updated_at` are the
 -- row's own.
@@ -423,7 +428,8 @@ CREATE TABLE IF NOT EXISTS index_file (
   created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
   updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
   symbols_version INTEGER,
-  unindexed_reason TEXT
+  unindexed_reason TEXT,
+  error_lines TEXT
 );
 -- Prose ingest (data-model.md): bodies stored VERBATIM, never modelled, and
 -- FTS5-indexed to power `intent search`. One table, not an external-content
@@ -896,7 +902,7 @@ CREATE INDEX IF NOT EXISTS wb_mark_by_recipient ON wb_mark (recipient, mid);
 /// carry `user_version = 0` and no record of which of the day's several shapes
 /// they hold, so there is no state to migrate FROM. They are refused, by name,
 /// rather than migrated on a guess -- see [`StoreError::SchemaUnstamped`].
-pub const SCHEMA_VERSION: i32 = 39;
+pub const SCHEMA_VERSION: i32 = 40;
 
 /// What opening a store does to it, decided once (issue 0717).
 ///
@@ -2365,6 +2371,15 @@ const MIGRATIONS: &[(i32, &str)] = &[(
     // with this rung, makes the next reconcile read each source file again.
     "",
   ),
+  (
+    40,
+    // 39 -> 40: issue Ie56432d. `index_file.error_lines` holds the lines of a
+    // file's parse errors, so that an answer counts only the names on them.
+    // It starts NULL, added by the rung's step where absent, and NULL says
+    // that the whole file counts: extractor version 12, which rises with this
+    // rung, makes the next reconcile read each source file again.
+    "",
+  ),
 ];
 
 /// The Rust step of a migration rung, run in the rung's own transaction ahead
@@ -3011,7 +3026,7 @@ fn stage_gone(tx: &rusqlite::Transaction<'_>, paths: &[String]) -> Result<(), St
 /// `COALESCE` that keeps a hash a writer did not supply.
 /// The `index_file` columns that [`index_row_of`] reads, in its order.
 const INDEX_FILE_COLUMNS: &str = "path, corpus, lang, size, mtime, indexed_sha256, \
-  skipped_reason, symbols_version, unindexed_reason";
+  skipped_reason, symbols_version, unindexed_reason, error_lines";
 
 /// THE ONE PLACE AN `index_file` ROW BECOMES A [`crate::index::Row`], from a
 /// statement that selects [`INDEX_FILE_COLUMNS`].
@@ -3026,13 +3041,32 @@ fn index_row_of(row: &rusqlite::Row<'_>) -> rusqlite::Result<crate::index::Row> 
     skipped_reason: row.get(6)?,
     symbols_version: row.get(7)?,
     unindexed_reason: row.get(8)?,
+    error_lines: error_lines_at(row, 9)?,
+  })
+}
+
+/// The `index_file.error_lines` at column `at`, read into ranges (issue
+/// Ie56432d).
+///
+/// **TEXT THAT IS NOT RANGES FAILS THE READ**, with a typed conversion error.
+/// Read as `None`, it would make the whole file count, and nobody would learn
+/// that the row is damaged (IN-AG-NO-SILENT-001).
+fn error_lines_at(
+  row: &rusqlite::Row<'_>,
+  at: usize,
+) -> rusqlite::Result<Option<Vec<crate::index::LineRange>>> {
+  let Some(text) = row.get::<_, Option<String>>(at)? else {
+    return Ok(None);
+  };
+  serde_json::from_str(&text).map(Some).map_err(|error| {
+    rusqlite::Error::FromSqlConversionFailure(at, rusqlite::types::Type::Text, Box::new(error))
   })
 }
 
 fn upsert_index_row(conn: &rusqlite::Connection, r: &crate::index::Row) -> Result<(), StoreError> {
   conn.execute(
-    "INSERT INTO index_file (path, corpus, lang, size, mtime, indexed_sha256, skipped_reason, symbols_version, unindexed_reason)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9)
+    "INSERT INTO index_file (path, corpus, lang, size, mtime, indexed_sha256, skipped_reason, symbols_version, unindexed_reason, error_lines)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)
      ON CONFLICT (path) DO UPDATE SET
        corpus = excluded.corpus,
        lang = excluded.lang,
@@ -3056,6 +3090,9 @@ fn upsert_index_row(conn: &rusqlite::Connection, r: &crate::index::Row) -> Resul
        -- version says which of the two a NULL means.
        unindexed_reason = CASE WHEN excluded.symbols_version IS NULL
          THEN index_file.unindexed_reason ELSE excluded.unindexed_reason END,
+       -- The same rule, for the same reason: the lines go with the reason.
+       error_lines = CASE WHEN excluded.symbols_version IS NULL
+         THEN index_file.error_lines ELSE excluded.error_lines END,
        updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')",
     params![
       r.path,
@@ -3067,6 +3104,10 @@ fn upsert_index_row(conn: &rusqlite::Connection, r: &crate::index::Row) -> Resul
       r.skipped_reason,
       r.symbols_version,
       r.unindexed_reason,
+      r.error_lines
+        .as_ref()
+        .map(serde_json::to_string)
+        .transpose()?,
     ],
   )?;
   Ok(())
@@ -4772,8 +4813,23 @@ impl Store {
       37 => Some(Self::columns_for_rung_37),
       38 => Some(Self::columns_for_rung_38),
       39 => Some(Self::columns_for_rung_39),
+      40 => Some(Self::columns_for_rung_40),
       _ => None,
     }
+  }
+
+  /// Rung 40's added column (issue Ie56432d), `index_file.error_lines`, added
+  /// only where the table lacks it.
+  fn columns_for_rung_40(tx: &rusqlite::Transaction<'_>) -> Result<(), StoreError> {
+    let present: i64 = tx.query_row(
+      "SELECT count(*) FROM pragma_table_info('index_file') WHERE name = 'error_lines'",
+      [],
+      |row| row.get(0),
+    )?;
+    if present == 0 {
+      tx.execute_batch("ALTER TABLE index_file ADD COLUMN error_lines TEXT")?;
+    }
+    Ok(())
   }
 
   /// Rung 39's two added columns (issue I4cd6f0a), `symbols.name_line` and

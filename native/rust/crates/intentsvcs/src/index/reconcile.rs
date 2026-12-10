@@ -148,6 +148,7 @@ pub fn changed_under(
     row.indexed_sha256 = before.and_then(|b| b.indexed_sha256.clone());
     row.symbols_version = before.and_then(|b| b.symbols_version);
     row.unindexed_reason = before.and_then(|b| b.unindexed_reason.clone());
+    row.error_lines = before.and_then(|b| b.error_lines.clone());
     // **A SOURCE FILE AN OLDER EXTRACTOR WROTE IS CHANGED** (ST0076), so the
     // next reconcile re-reads it instead of leaving its rows in the old shape
     // beside rows in the new one. Only a file some pass has READ is stale: one
@@ -293,6 +294,7 @@ fn rows_under(
       skipped_reason: sample.err().map(|r| r.as_str().to_string()),
       symbols_version: None,
       unindexed_reason: None,
+      error_lines: None,
     });
   }
   Ok(out)
@@ -311,12 +313,11 @@ pub fn mark_read(rows: &mut [Row], content: &Content) {
       if row.corpus == "code" {
         row.symbols_version = Some(super::symbols::EXTRACTOR_VERSION);
         // ST4ef9a52 (WP 8d3b94c2): this pass read the file, so its reason is
-        // this pass's, and `None` here says that the parse was whole.
-        row.unindexed_reason = content
-          .unindexed
-          .iter()
-          .find(|(unindexed, _)| unindexed == path)
-          .map(|(_, reason)| reason.to_string());
+        // this pass's, and `None` here says that the parse was whole. Its
+        // error lines are this pass's too (issue Ie56432d).
+        let unindexed = content.unindexed.iter().find(|u| &u.path == path);
+        row.unindexed_reason = unindexed.map(|u| u.reason.to_string());
+        row.error_lines = unindexed.and_then(|u| u.error_lines.clone());
       }
     }
   }
@@ -345,11 +346,21 @@ pub struct Content {
   /// does not declare, and a tree with an error node are five different
   /// answers, and none of them is a file that holds nothing.
   ///
-  /// `(path, reason)`, with a [`super::symbols::reason`] spelling, for each
-  /// file read that has one. [`mark_read`] writes it to
-  /// `index_file.unindexed_reason` (ST4ef9a52, WP 8d3b94c2), where every
-  /// answer reads it.
-  pub unindexed: Vec<(String, &'static str)>,
+  /// One for each file read that has a reason. [`mark_read`] writes it to
+  /// `index_file.unindexed_reason` (ST4ef9a52, WP 8d3b94c2) and
+  /// `index_file.error_lines` (issue Ie56432d), where every answer reads it.
+  pub unindexed: Vec<ReadGap>,
+}
+
+/// Why a file that was read names no symbols, or not all of them.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ReadGap {
+  pub path: String,
+  /// A [`super::symbols::reason`] spelling.
+  pub reason: &'static str,
+  /// The lines of the parse errors, for [`super::symbols::reason::PARSE_ERRORS`]
+  /// (issue Ie56432d): [`super::symbols::Extracted::error_lines`].
+  pub error_lines: Option<Vec<super::LineRange>>,
 }
 
 /// Read every row the index says it holds, and turn the bytes into rows.
@@ -404,6 +415,7 @@ pub fn read_content(root: &Path, rows: &[Row], declared: &[String]) -> Content {
     // A file that is not parsed, or not parsed whole, records why.
     if let Some(lang) = row.lang.as_deref() {
       let declared = declared.iter().any(|d| d == lang);
+      let mut error_lines = None;
       let reason = match super::symbols::blind_to(lang, declared) {
         Some(reason) => Some(reason),
         None => match super::symbols::extract_symbols(lang, &row.path, &bytes) {
@@ -422,6 +434,7 @@ pub fn read_content(root: &Path, rows: &[Row], declared: &[String]) -> Content {
               );
             }
             out.symbols.extend(extracted.symbols);
+            error_lines = extracted.error_lines;
             extracted
               .parse_errors
               .then_some(super::symbols::reason::PARSE_ERRORS)
@@ -430,7 +443,11 @@ pub fn read_content(root: &Path, rows: &[Row], declared: &[String]) -> Content {
         },
       };
       if let Some(reason) = reason {
-        out.unindexed.push((row.path.clone(), reason));
+        out.unindexed.push(ReadGap {
+          path: row.path.clone(),
+          reason,
+          error_lines,
+        });
       }
     }
     out

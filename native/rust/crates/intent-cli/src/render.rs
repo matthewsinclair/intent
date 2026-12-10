@@ -5938,10 +5938,12 @@ fn report_index(
     println!("unindexed: none");
   }
   for (lang, reasons) in &status.unindexed {
-    for (reason, paths) in reasons {
-      println!("unindexed: {lang} {reason}  {}", paths.len());
-      for path in paths {
-        println!("  {path}");
+    for (reason, files) in reasons {
+      println!("unindexed: {lang} {reason}  {}", files.paths.len());
+      // Issue Ie56432d: a file with parse errors names their lines.
+      for path in &files.paths {
+        let lines = files.error_lines.get(path).map(Vec::as_slice);
+        println!("  {}", intentsvcs::index::with_lines(path, lines));
       }
     }
   }

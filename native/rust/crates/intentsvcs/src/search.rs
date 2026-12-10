@@ -892,6 +892,12 @@ pub struct Unindexed {
   /// count.
   #[serde(default)]
   pub paths_total: usize,
+  /// The lines of the parse errors of each file that `paths` names, for the
+  /// reason [`crate::index::symbols::reason::PARSE_ERRORS`] (issue Ie56432d).
+  /// The index holds each symbol outside them. A file that an older extractor
+  /// read has no key, and the whole file counts. Left out when empty.
+  #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+  pub error_lines: BTreeMap<String, Vec<crate::index::LineRange>>,
 }
 
 /// How many files an unindexed entry names before it counts the rest (cc's
@@ -942,14 +948,25 @@ impl Unindexed {
         "the index {reads} {count}{lang} {files} that this question can reach ({reason}). intent index status lists them."
       );
     }
-    let those = if shown.len() == 1 {
-      "that file"
+    // Issue Ie56432d: a file whose error lines are known is read on those
+    // lines, and only a file without them is grepped whole.
+    let named: Vec<String> = shown
+      .iter()
+      .map(|path| crate::index::with_lines(path, self.error_lines.get(*path).map(Vec::as_slice)))
+      .collect();
+    let remedy = if shown
+      .iter()
+      .all(|path| self.error_lines.contains_key(*path))
+    {
+      "Read those lines: the index holds each symbol outside them."
+    } else if shown.len() == 1 {
+      "Grep that file."
     } else {
-      "those files"
+      "Grep those files."
     };
     let mut words = format!(
-      "the index {reads} {total} {lang} {files} that this question can reach ({reason}): {}. Grep {those}.",
-      shown.join(", ")
+      "the index {reads} {total} {lang} {files} that this question can reach ({reason}): {}. {remedy}",
+      named.join(", ")
     );
     let more = total - shown.len();
     if more > 0 {
@@ -985,6 +1002,11 @@ fn lang_asked(ask: &SearchQuery, lang: Option<&str>) -> bool {
 /// parse, and parse errors. A question with no name gives `|_| true`, and
 /// every file in the reach counts.
 ///
+/// **A FILE WITH PARSE ERRORS COUNTS FOR A NAME ONLY ON ITS ERROR LINES**
+/// (issue Ie56432d). The index holds each symbol outside them, so `holds_name`
+/// is given the lines to read, or `None` for the whole file: a file whose
+/// read placed no error at a line, and a file with any other reason.
+///
 /// **NO DECLARED HALF.** One stood for scripts with no extension, which the
 /// index gave no language, and so it could name no file and did not read the
 /// `path` filter (issue I5296638, cases 2 and 5). Detection now gives such a
@@ -994,9 +1016,9 @@ pub fn unindexed_for<'a>(
   declared: &[String],
   held: impl IntoIterator<Item = &'a crate::index::Row>,
   ask: &SearchQuery,
-  holds_name: impl Fn(&str) -> bool,
+  holds_name: impl Fn(&str, Option<&[crate::index::LineRange]>) -> bool,
 ) -> Vec<Unindexed> {
-  let mut files: BTreeMap<(&str, &str), Vec<&str>> = BTreeMap::new();
+  let mut files: BTreeMap<(&str, &str), Vec<&crate::index::Row>> = BTreeMap::new();
   for row in held {
     let Some(lang) = row.lang.as_deref() else {
       continue;
@@ -1011,23 +1033,24 @@ pub fn unindexed_for<'a>(
     }
     if let Some(reason) =
       crate::index::symbols::reason_for(lang, row.unindexed_reason.as_deref(), declared)
-      && holds_name(&row.path)
+      && holds_name(&row.path, row.error_lines_for(reason))
     {
-      files.entry((lang, reason)).or_default().push(&row.path);
+      files.entry((lang, reason)).or_default().push(row);
     }
   }
   files
     .into_iter()
-    .map(|((lang, reason), mut paths)| {
-      paths.sort_unstable();
+    .map(|((lang, reason), mut rows)| {
+      rows.sort_unstable_by(|a, b| a.path.cmp(&b.path));
+      let named = &rows[..rows.len().min(UNINDEXED_NAMED)];
       Unindexed {
         lang: Some(lang.to_string()),
         reason: reason.to_string(),
-        paths_total: paths.len(),
-        paths: paths
-          .into_iter()
-          .take(UNINDEXED_NAMED)
-          .map(str::to_string)
+        paths_total: rows.len(),
+        paths: named.iter().map(|row| row.path.clone()).collect(),
+        error_lines: named
+          .iter()
+          .filter_map(|row| Some((row.path.clone(), row.error_lines_for(reason)?.to_vec())))
           .collect(),
       }
     })
@@ -1037,6 +1060,8 @@ pub fn unindexed_for<'a>(
 /// Whether a file's text can hold a symbol that a question by `name` matches
 /// (hv decisions 162 and 166): the text holds the name's [`last_segment`], in
 /// the same case. `text` is the file's bytes, or `None` when the read failed.
+/// `lines`, where given, are the only lines of the text that count (issue
+/// Ie56432d).
 ///
 /// **IT RESTS ON ONE FACT: THE INDEX TAKES EACH NAME FROM THE FILE'S TEXT.**
 /// Each symbol that the question can match holds that segment in its own
@@ -1051,10 +1076,19 @@ pub fn unindexed_for<'a>(
 /// empty segment, from a name that ends in a separator, is in every text. A
 /// segment inside a longer word keeps the file too: the test may keep too
 /// much, and it never drops a file that a match could be in.
-pub fn may_hold(text: Option<&[u8]>, name: &str) -> bool {
-  match text.map(std::str::from_utf8) {
-    Some(Ok(text)) => text.contains(last_segment(name)),
-    None | Some(Err(_)) => true,
+pub fn may_hold(
+  text: Option<&[u8]>,
+  name: &str,
+  lines: Option<&[crate::index::LineRange]>,
+) -> bool {
+  let segment = last_segment(name);
+  match (text.map(std::str::from_utf8), lines) {
+    (Some(Ok(text)), None) => text.contains(segment),
+    (Some(Ok(text)), Some(lines)) => text
+      .split('\n')
+      .zip(1u32..)
+      .any(|(line, at)| crate::index::in_ranges(lines, at) && line.contains(segment)),
+    (None | Some(Err(_)), _) => true,
   }
 }
 
@@ -1064,12 +1098,14 @@ pub fn may_hold(text: Option<&[u8]>, name: &str) -> bool {
 /// AN UNPARSED FILE IS NOT AN ANSWER.** A `--lang` filter that leaves the file
 /// out asks nothing of it.
 ///
-/// `lang` and `recorded` are what the index holds for the file: the language
-/// that detection gave it (WP f2b25cd5) and the reason its last read wrote.
+/// `lang`, `recorded` and `lines` are what the index holds for the file: the
+/// language that detection gave it (WP f2b25cd5), the reason its last read
+/// wrote, and the lines of its parse errors (issue Ie56432d).
 pub fn unindexed_outline(
   path: &str,
   lang: Option<&str>,
   recorded: Option<&str>,
+  lines: Option<&[crate::index::LineRange]>,
   declared: &[String],
   ask: &SearchQuery,
 ) -> Option<Unindexed> {
@@ -1080,11 +1116,17 @@ pub fn unindexed_outline(
     None => Unindexed::NO_LANGUAGE,
     Some(lang) => crate::index::symbols::reason_for(lang, recorded, declared)?,
   };
+  let lines = lines.filter(|lines| !lines.is_empty());
+  let error_lines = match (reason == crate::index::symbols::reason::PARSE_ERRORS, lines) {
+    (true, Some(lines)) => BTreeMap::from([(path.to_string(), lines.to_vec())]),
+    _ => BTreeMap::new(),
+  };
   Some(Unindexed {
     lang: lang.map(str::to_string),
     reason: reason.to_string(),
     paths: vec![path.to_string()],
     paths_total: 1,
+    error_lines,
   })
 }
 
@@ -2029,6 +2071,7 @@ mod tests {
       reason: crate::index::symbols::reason::NO_GRAMMAR.to_string(),
       paths: vec!["bin/deploy".to_string()],
       paths_total: 1,
+      error_lines: BTreeMap::new(),
     });
     assert!(!freshness.complete());
     let wire = serde_json::to_string(&freshness).expect("serialise");
@@ -2052,6 +2095,7 @@ mod tests {
       skipped_reason: None,
       symbols_version: None,
       unindexed_reason: recorded.map(str::to_string),
+      error_lines: None,
     }
   }
 
@@ -2071,7 +2115,7 @@ mod tests {
     ];
     let every = SearchQuery::default();
     let found = |declared: &[String], ask: &SearchQuery| -> Vec<(String, Vec<String>)> {
-      unindexed_for(declared, &rows, ask, |_| true)
+      unindexed_for(declared, &rows, ask, |_, _| true)
         .into_iter()
         .map(|u| {
           (
@@ -2097,7 +2141,7 @@ mod tests {
       "a file with no source language never counts: {entries:?}"
     );
     assert!(
-      unindexed_for(&declared, &[], &every, |_| true).is_empty(),
+      unindexed_for(&declared, &[], &every, |_, _| true).is_empty(),
       "no declared half: a declared language with no file held counts for nothing"
     );
 
@@ -2138,7 +2182,7 @@ mod tests {
       .iter()
       .map(|path| held(path, Some("rust"), Some(PARSE_ERRORS)))
       .collect();
-    let entries = unindexed_for(&declared, &rows, &SearchQuery::default(), |_| true);
+    let entries = unindexed_for(&declared, &rows, &SearchQuery::default(), |_, _| true);
     let [entry] = entries.as_slice() else {
       panic!("one language and one reason make one entry: {entries:?}");
     };
@@ -2171,7 +2215,7 @@ mod tests {
       held("old/job_holds.cob", Some("cobol"), None),
       held("old/job_lacks.cob", Some("cobol"), None),
     ];
-    let can_hold = |path: &str| path.contains("_holds");
+    let can_hold = |path: &str, _: Option<&[crate::index::LineRange]>| path.contains("_holds");
     let every = SearchQuery::default();
 
     let entries = unindexed_for(&declared, &rows, &every, can_hold);
@@ -2189,7 +2233,7 @@ mod tests {
     let holding: BTreeSet<&str> = rows
       .iter()
       .map(|row| row.path.as_str())
-      .filter(|&path| can_hold(path))
+      .filter(|&path| can_hold(path, None))
       .collect();
     assert_eq!(
       kept, holding,
@@ -2201,7 +2245,7 @@ mod tests {
       "a dropped file is not counted"
     );
     assert!(
-      unindexed_for(&declared, &rows, &every, |_| false).is_empty(),
+      unindexed_for(&declared, &rows, &every, |_, _| false).is_empty(),
       "when no file can hold the name, no entry is left"
     );
   }
@@ -2222,8 +2266,80 @@ mod tests {
       (None, "Missing", true),
     ];
     for (text, name, held) in cases {
-      assert_eq!(may_hold(text, name), held, "{name} in {text:?}");
+      assert_eq!(may_hold(text, name, None), held, "{name} in {text:?}");
     }
+  }
+
+  /// Issue Ie56432d: a file with parse errors counts for a name only when the
+  /// name is on its error lines, and its entry names those lines for each
+  /// file that it names. A file with another reason, or one that an older
+  /// extractor read, counts whole and has no lines.
+  #[cfg(feature = "lang-rust")]
+  #[test]
+  fn a_file_with_parse_errors_counts_for_a_name_only_on_its_error_lines() {
+    use crate::index::symbols::reason::{PARSE_ERRORS, UNPARSABLE};
+    let text = b"fn quokka() {}\nfn wombat( {}\n".as_slice();
+    assert!(may_hold(Some(text), "wombat", Some(&[[2, 2]])));
+    assert!(
+      !may_hold(Some(text), "quokka", Some(&[[2, 2]])),
+      "line 1 is read whole"
+    );
+    assert!(
+      may_hold(Some(text), "quokka", None),
+      "no lines: the whole text counts"
+    );
+
+    let declared = ["rust".to_string()];
+    let lined = |path: &str, lines: Vec<crate::index::LineRange>| crate::index::Row {
+      error_lines: Some(lines),
+      ..held(path, Some("rust"), Some(PARSE_ERRORS))
+    };
+    let rows = [
+      lined("src/a.rs", vec![[2, 2]]),
+      held("src/older.rs", Some("rust"), Some(PARSE_ERRORS)),
+      crate::index::Row {
+        error_lines: Some(vec![[1, 1]]),
+        ..held("src/unread.rs", Some("rust"), Some(UNPARSABLE))
+      },
+    ];
+    let given = std::cell::RefCell::new(BTreeMap::new());
+    let entries = unindexed_for(&declared, &rows, &SearchQuery::default(), |path, lines| {
+      given
+        .borrow_mut()
+        .insert(path.to_string(), lines.map(<[_]>::to_vec));
+      true
+    });
+    assert_eq!(
+      given.into_inner(),
+      BTreeMap::from([
+        ("src/a.rs".to_string(), Some(vec![[2, 2]])),
+        ("src/older.rs".to_string(), None),
+        ("src/unread.rs".to_string(), None),
+      ]),
+      "only a parse-errors file with lines is read on them"
+    );
+    let errors = entries
+      .iter()
+      .find(|u| u.reason == PARSE_ERRORS)
+      .expect("a parse-errors entry");
+    assert_eq!(
+      errors.error_lines,
+      BTreeMap::from([("src/a.rs".to_string(), vec![[2, 2]])]),
+      "a file that an older extractor read has no key"
+    );
+    let unread = entries
+      .iter()
+      .find(|u| u.reason == UNPARSABLE)
+      .expect("an unparsable entry");
+    assert!(unread.error_lines.is_empty(), "no other reason has lines");
+    let wire = serde_json::to_value(errors).expect("serialise");
+    assert_eq!(wire["error_lines"]["src/a.rs"], serde_json::json!([[2, 2]]));
+    assert!(
+      serde_json::to_value(unread)
+        .expect("serialise")
+        .get("error_lines")
+        .is_none()
+    );
   }
 
   /// ST4ef9a52 AT-dce065c6.1: the words name the files, in the words of
@@ -2237,12 +2353,21 @@ mod tests {
       reason: reason.to_string(),
       paths: paths.iter().map(|path| path.to_string()).collect(),
       paths_total,
+      error_lines: BTreeMap::new(),
+    };
+    let lined = |lines: &[(&str, Vec<crate::index::LineRange>)]| Unindexed {
+      error_lines: lines
+        .iter()
+        .map(|(path, ranges)| (path.to_string(), ranges.clone()))
+        .collect(),
+      ..entry(PARSE_ERRORS, &["a", "b"], 2)
     };
     let no_language = Unindexed {
       lang: None,
       reason: Unindexed::NO_LANGUAGE.to_string(),
       paths: vec!["README".to_string()],
       paths_total: 1,
+      error_lines: BTreeMap::new(),
     };
     let cases = [
       (
@@ -2260,6 +2385,14 @@ mod tests {
       (
         entry(PARSE_ERRORS, &["a", "b"], 2),
         "the index can miss symbols in 2 shell files that this question can reach (parse-errors): a, b. Grep those files.",
+      ),
+      (
+        lined(&[("a", vec![[551, 551], [2978, 2980]]), ("b", vec![[7, 7]])]),
+        "the index can miss symbols in 2 shell files that this question can reach (parse-errors): a (lines 551, 2978-2980), b (line 7). Read those lines: the index holds each symbol outside them.",
+      ),
+      (
+        lined(&[("a", vec![[3, 4]])]),
+        "the index can miss symbols in 2 shell files that this question can reach (parse-errors): a (lines 3-4), b. Grep those files.",
       ),
       (
         no_language,
@@ -2290,14 +2423,14 @@ mod tests {
       langs: vec!["rust".to_string()],
       ..SearchQuery::default()
     };
-    let none = unindexed_outline("README", None, None, &declared, &every)
+    let none = unindexed_outline("README", None, None, None, &declared, &every)
       .expect("a file with no source language is not outlined");
     assert_eq!(
       (none.lang, none.reason.as_str(), none.paths),
       (None, Unindexed::NO_LANGUAGE, vec!["README".to_string()])
     );
     assert_eq!(
-      unindexed_outline("README", None, None, &declared, &rust_only),
+      unindexed_outline("README", None, None, None, &declared, &rust_only),
       None,
       "a file with no language is left out by any `--lang`"
     );
@@ -2306,14 +2439,19 @@ mod tests {
         "src/broken.rs",
         Some("rust"),
         Some(PARSE_ERRORS),
+        Some(&[[4, 6]]),
         &declared,
         &every
       )
-      .map(|u| u.reason),
-      Some(PARSE_ERRORS.to_string())
+      .map(|u| (u.reason, u.error_lines)),
+      Some((
+        PARSE_ERRORS.to_string(),
+        BTreeMap::from([("src/broken.rs".to_string(), vec![[4, 6]])])
+      )),
+      "an outline names the lines of its file's parse errors (issue Ie56432d)"
     );
     assert_eq!(
-      unindexed_outline("src/lib.rs", Some("rust"), None, &declared, &every),
+      unindexed_outline("src/lib.rs", Some("rust"), None, None, &declared, &every),
       None
     );
   }

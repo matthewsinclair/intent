@@ -23,7 +23,9 @@ pub mod symbols;
 /// the row carry the enums would put a PARSE on the read path -- and a parse
 /// has a failure mode, so the store would owe an answer for a value it wrote
 /// itself. The survey produces rows, the store persists them, and the status
-/// report reads them, with no conversion anywhere in between.
+/// report reads them, with no conversion anywhere in between. The one column
+/// that is not a string is [`Row::error_lines`], a list, which the store reads
+/// once at its edge, so that no consumer parses it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Row {
   /// Relative to the project root, as the store holds a path.
@@ -50,6 +52,77 @@ pub struct Row {
   /// a file with no source language. Only a pass that read the file writes
   /// it.
   pub unindexed_reason: Option<String>,
+  /// The lines of the file's parse errors, for a file whose reason is
+  /// [`symbols::reason::PARSE_ERRORS`] (issue Ie56432d): each row outside
+  /// them is real. `None` for every other file, and for a file whose read did
+  /// not place each error at a line, which then counts whole. Only a pass that
+  /// read the file writes it. The column holds the ranges as JSON, and the
+  /// store reads them into this shape or fails the read with a typed error.
+  pub error_lines: Option<Vec<LineRange>>,
+}
+
+impl Row {
+  /// The lines of this file that a question reads, for a file with `reason`
+  /// (issue Ie56432d): its error lines where the reason is
+  /// [`symbols::reason::PARSE_ERRORS`] and its read placed them, or `None`,
+  /// which says that the whole file counts.
+  pub fn error_lines_for(&self, reason: &str) -> Option<&[LineRange]> {
+    match reason == symbols::reason::PARSE_ERRORS {
+      true => self
+        .error_lines
+        .as_deref()
+        .filter(|lines| !lines.is_empty()),
+      false => None,
+    }
+  }
+}
+
+/// Lines of a file, `[first, last]`, each counted from 1, with `first <= last`
+/// (issue Ie56432d). One line is `[n, n]`. The same form in the store, in an
+/// answer and in `intent index status`.
+pub type LineRange = [u32; 2];
+
+/// Whether `line`, counted from 1, is in one of `ranges`.
+pub fn in_ranges(ranges: &[LineRange], line: u32) -> bool {
+  ranges
+    .iter()
+    .any(|[first, last]| (*first..=*last).contains(&line))
+}
+
+/// `path`, followed by the lines of `ranges` where there are any, in the words
+/// of a search note and of `intent index status` (issue Ie56432d):
+/// `a.sh (lines 551, 2978-2980)`, or `a.sh (line 551)` for one range of one
+/// line.
+pub fn with_lines(path: &str, ranges: Option<&[LineRange]>) -> String {
+  let Some(ranges) = ranges.filter(|ranges| !ranges.is_empty()) else {
+    return path.to_string();
+  };
+  let word = match ranges {
+    [[first, last]] if first == last => "line",
+    _ => "lines",
+  };
+  let spans: Vec<String> = ranges
+    .iter()
+    .map(|[first, last]| match first == last {
+      true => first.to_string(),
+      false => format!("{first}-{last}"),
+    })
+    .collect();
+  format!("{path} ({word} {})", spans.join(", "))
+}
+
+/// The ranges that `lines`, each counted from 1, make, with lines that touch
+/// joined into one range. `lines` is in any order and may repeat a line.
+pub fn ranges_of(lines: impl IntoIterator<Item = u32>) -> Vec<LineRange> {
+  let lines: std::collections::BTreeSet<u32> = lines.into_iter().collect();
+  let mut out: Vec<LineRange> = Vec::new();
+  for line in lines {
+    match out.last_mut() {
+      Some([_, last]) if line <= last.saturating_add(1) => *last = line,
+      _ => out.push([line, line]),
+    }
+  }
+  out
 }
 
 /// What one incremental pass did.

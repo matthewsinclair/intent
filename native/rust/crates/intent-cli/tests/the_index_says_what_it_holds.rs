@@ -271,7 +271,9 @@ fn status_lists_each_file_the_index_did_not_parse_and_the_tool_answers_the_same(
   assert_eq!(code, 0, "status --json failed: {err}");
   let json: serde_json::Value = serde_json::from_str(&json).expect("the report is JSON");
   assert_eq!(
-    json["unindexed"]["shell"][reason].as_array().map(Vec::len),
+    json["unindexed"]["shell"][reason]["paths"]
+      .as_array()
+      .map(Vec::len),
     Some(count),
     "the JSON lists the same files: {json}"
   );

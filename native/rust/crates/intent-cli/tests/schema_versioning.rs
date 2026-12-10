@@ -356,7 +356,9 @@ fn a_face_whose_contract_moves_must_bump_that_faces_version() {
     // derived per-machine state has no wire or JSON form.
     // 33: `symbols.name_line` and `symbols.name_col` (issue I4cd6f0a, schema
     // rung 39), the DDL face alone, for the same reason.
-    ("SCHEMA_DDL_VER", 33, 0xd45e_c1ef_1164_c199),
+    // 34: `index_file.error_lines` (issue Ie56432d, schema rung 40), the DDL
+    // face alone, for the same reason.
+    ("SCHEMA_DDL_VER", 34, 0x9139_fcd6_f4cf_39c8),
     // SDL and JSON move together, as they did for the AC kind: `AtStatus`
     // gained a `Fiat` variant and `AcceptanceTest` gained the optional record
     // beside it, so the wire contract now says an acceptance test can be closed
