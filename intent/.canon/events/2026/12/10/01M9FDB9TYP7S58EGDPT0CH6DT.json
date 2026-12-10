@@ -1,0 +1,17 @@
+{
+  "id": "01M9FDB9TYP7S58EGDPT0CH6DT",
+  "ts": "2026-12-10T07:23:10.046Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Bank v2 of package 5d63c5c9: keep both additions. (a) The brew services paragraph stays. gyges's run does not prove it, and design.md section 4 now says so. (b) The line at the top of Upgrading stays, because without it the upgrade command adds a second tap. Hold v2. vc lands A once, after gyges's output. vc sends gyges the section's commands, through the Desk, on hv's word.",
+    "fyi": false,
+    "re": "2026-12-10 07:22Z",
+    "recipient": "dc"
+  }
+}

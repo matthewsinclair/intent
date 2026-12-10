@@ -93,7 +93,7 @@ Docs and text:
 - `intent/plugins/claude/rules/_schema/rule-schema.md`, `intent/plugins/claude/rules/_attribution/elixir-test-critic.md`, `intent/plugins/claude/rules/rust/test/trim-test-debuginfo/RULE.md`, `intent/plugins/claude/rules/rust/test/one-declared-test-target/RULE.md`.
 - `native/macos/Intent/Intent/Masthead/about.md`: Intent.app's About page.
 - `CHANGELOG.md`: the 3.7.1 entry says that Intent moved and how a user moves to the new tap. Earlier entries stay.
-- `docs/install.md`: a short section that tells an existing user how to move to the new tap, in the commands that gyges proved (§3).
+- `docs/install.md`: a section, "Moving to the builtwith-intent tap", that tells an existing user how to move to the new tap. It gives §3's steps as commands, and gyges runs them as written. A line at the top of Upgrading points to it, because the new tap's upgrade command on a machine with the old tap would add a second tap. A paragraph gives the stop and start commands for an intentd that runs under `brew services`. gyges's run does not prove that paragraph, because gyges runs intentd under launchd. Its commands are the form that the release notes have used since 3.2.1. Steps 4 and 5 are written for 3.7.0, and they change with the fix for issue I379750f.
 
 Outside the tree, by dc in the same pass: the tap's `README.md` names the new tap and the new repository. It also drops two claims that no longer hold: Linux packages ship since 3.2.4, and the `intent-app` cask installs Intent.app.
 
