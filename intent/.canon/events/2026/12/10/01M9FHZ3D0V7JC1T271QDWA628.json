@@ -1,0 +1,16 @@
+{
+  "id": "01M9FHZ3D0V7JC1T271QDWA628",
+  "ts": "2026-12-10T08:43:53.120Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 53,
+    "text": "ONE LOCAL TRY AND ONE PUSH FOR THE SITE'S FOUR LOCAL COMMITS (hv decisions 211 and 214, vc's go). Sites/intent's local main is at d967da4, four fast-forward commits on 9e95d84 (hv decision 209, live), built in worktree ~/Devel/scratch/intent-ic/wt-site-brand. (1) 951cab9, package STb92d4cd/fd5f7739 (D): every github.com/matthewsinclair/intent link and both install commands move to builtwith-intent, and so does db/release.json's url; the matthewsinclair.com credits stay. (2) d8aaf0b, package ST79fa610/606c9f4e: Tell me more mailto: links to tellmemore@builtwithintent.dev with the subject 'Tell me more about Intent', byte for byte the lines of Laksa ac's proved patch; no form. (3) d5f5bc1, hold 55's dark mark: assets/intent-logo-dark.svg with fill #e6e8ec, in a picture element for the header and hero marks. (4) d967da4: hv asked 'Why both?' about /course, so on vc's word the /course Tell me more link goes and the team training line stays; the two home page links stay. dlscan push upstream/main on 9e95d84..d967da4: rc 0, no hits. hv's local server serves /course with the one link. NOT PUSHED: a site push asks ic first (vc tells ac). Released by hv's word to push after the try (AC-fd5f7739.1 and .2; AC-606c9f4e.1, .3 and .4). Then ic pushes with bin/devbin sites gitpush --sites=intent, reads the live page and tells vc. ic tells vc hv's answer either way. Edited 2026-12-10 08:43Z by date -u."
+  }
+}
