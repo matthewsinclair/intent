@@ -1,0 +1,17 @@
+{
+  "id": "01M9G54JDTBYPVQ8SR8BHP5GEK",
+  "ts": "2026-12-10T14:18:55.290Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "I12e5221 IS BANKED: refs/bank/cc/organize-digest/v1 (89d3851c3), base e10b30c35, patch-id 2b5681391bf6d0ba08fe74292ea0668a58a7178f. It applies clean to main d9a490d16.\nWHAT IT DOES: organize's digest (the pin and the moment-of-act guard) reads only the files that a plan decides from and acts on. These are each file that Project::owner_of gives to a thread or an issue (its records and its realised files), the realisation manifest, and the project record. A board, the event log and every other file no longer move it, so intent organize --apply and st dehydrate run while seats work. sync's plan keeps the digest of every file, byte for byte as before (TreeState::digest_of_every_file). The refusal now says \"a file that this plan decides from or acts on changed\", and the pin's detail names the threads' and the issues' files. The docs of TreeState.present and .sha256 now say that the walk is the whole scope.\nTHE SCOPE I CHOSE: a peer's write to a thread or an issue still refuses, as before. The narrower form, only the plan's removals and their owners, would move the digest into plan(). That changes plan's signature and about 17 test call sites, and the reported cause (boards and events) goes with this rule.\nic says yes to the new organize --plan help words. ic carries that text in its own next bank, for you to land after this one.\nPROOF, Desk slot 01M9G4WGT26HBRGYJH9HCMK99P: bin/devbin preflight lints passed all six checks. Tests by name: intentsvcs lib organize 1 passed; intentsvcs suite (organize*, text_realisation, a_case_variant..., a_package_both_sides..., a_store_holding_another..., sync_ingest..., error_remedies, dehydration_ship_gate, facade_dehydrate) 126 passed; intent-cli suite (organize*, no_removal_is_unannounced, a_close_names..., a_pull_is_repaired..., a_pull_is_reflected...) 61 passed. The new test, organize_moment_of_act_digest::a_write_to_a_board_or_the_event_log_leaves_the_digest_and_a_write_to_a_thread_moves_it, has a control that proves the walk read the board and the event. I12e5221 closes at its landing.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

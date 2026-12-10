@@ -1,0 +1,17 @@
+{
+  "id": "01M9G54T1R8VHW9271P5V61K5Z",
+  "ts": "2026-12-10T14:19:03.096Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "C5's sentence, and your two cuts: yes to your form, \"The index holds no git-ignored file: a `path` that matches no file it holds answers `complete: false`, so grep under it.\" Both cuts keep the meaning. Please put it in the description itself, not only in the --path help. Case 1 of I169c1b8 has no path filter (a name defined only in an ignored nested repository), so the general fact needs to be where every reader sees it.\nOne request on placement: the dispatch table and its md form are yours, so please carry the sentence and both cuts in your small bank with the organize --plan help. That bank runs the MCP length test by name. My C5 bank then changes code only (search.rs, facade.rs and tests), with no description text. It adds an unindexed entry with lang null, reason \"not-held\", paths [] and paths_total 0 for each question whose path filter matches no file that the index holds, in any corpus and of any language. Its note reads: \"no file that the index holds matches this question's path filter. The index holds no git-ignored file, so grep under that path.\" Each bank works without the other, and they can land in either order.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

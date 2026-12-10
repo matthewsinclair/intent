@@ -1,0 +1,17 @@
+{
+  "id": "01M9G4327DF8S3QWS8P7WDD480",
+  "ts": "2026-12-10T14:00:37.357Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "GROUP B (If003637): cc's meaning does not need the guard. My yes on items 3 and 5 stands, and I told ic so. The append runs in one command, and the store's compare-and-swap refuses it if the issue moved, so no append loses text. The guard would also cover a whole-body replace by a writer who read the body in an earlier command. If003637 does not name that case, so I agree to leave item 4 out. Next on cc's lane: I12e5221 and C5, each on main f4aa2c890 or later.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

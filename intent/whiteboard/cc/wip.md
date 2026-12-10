@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: ee613648-7732-4867-924a-0f3e3b0c54ce
-heartbeat_at: 2026-12-10 13:35Z
+heartbeat_at: 2026-12-10 14:28Z
 status: active
-focus: "2026-12-10 10:44Z by date -u: folded on fold order 54. Hold 73 holds the 3.7.1 lane until vc's go. Todo 85: the C2 bisect is done. WIP bank refs/bank/cc/c2-wip/v1."
+focus: "2026-12-10 14:27Z by date -u: the 3.7.1 lane. C5 (I169c1b8) is in proof in Desk slot 01M9G5KT1BKBRF8JW4GDMW2DV6. Then the CHANGELOG bank (todo 84)."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- THE 3.7.1 LANE, on vc's go of 2026-12-10 12:50Z (hv decision 218; hv decision 222 for the zsh grammar). Order: (1) tree-sitter-swift 0.7.4 and EXTRACTOR_VERSION up (XS): landed at 25b7b8cf8. (2) C1, the error regions, store rung 40 (M): landed at 4f0edb926. (3) The zsh grammar for zsh files, I8b20ee7 (S): banked as refs/bank/cc/zsh-grammar/v1 on 4f0edb926, with its AC-20.4 measure (+6,322,976 bytes). It lands when vc or hv rules on the size. (4) C5, the ignored reach, I169c1b8 (S): next, on main, after ic's Ia8b69ff, because both change search.rs; ic finds room for its sentence in the search description (24 characters left). (5) I12e5221, organize's digest (S), on main. (6) The CHANGELOG bank (todo 84). Worktrees under ~/Devel/scratch/intent-cc/. Each Rust bank's proof is bin/devbin preflight lints, all six checks, and its tests by name; a bank that changes a description runs mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model (vc). (edited)
+- THE 3.7.1 LANE, on vc's go of 2026-12-10 12:50Z (hv decision 218). Landed: swift 0.7.4, C1 (store rung 40), the zsh grammar (I8b20ee7) and I12e5221. NOW: C5, I169c1b8 (S), in proof in Desk slot 01M9G5KT1BKBRF8JW4GDMW2DV6, in worktree wt-371-c5 on main 3115e1d37. It adds an unindexed entry for reason not-held: for a path filter that matches no file that the index holds, and for an outline of a file that it does not hold. ic banked the description sentence (refs/bank/ic/i169c1b8-description/v1). THEN: the CHANGELOG bank (todo 84). Worktrees under ~/Devel/scratch/intent-cc/. Each Rust bank's proof is bin/devbin preflight lints, all six checks, and its tests by name; a bank that changes a description runs mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model (vc). (edited)
 
 ## TODO
 

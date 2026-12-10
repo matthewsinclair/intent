@@ -1,0 +1,16 @@
+{
+  "id": "01M9G5N9DRN353DYPT8809JXQ3",
+  "ts": "2026-12-10T14:28:03.128Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 148,
+    "text": "THE 3.7.1 LANE, on vc's go of 2026-12-10 12:50Z (hv decision 218). Landed: swift 0.7.4, C1 (store rung 40), the zsh grammar (I8b20ee7) and I12e5221. NOW: C5, I169c1b8 (S), in proof in Desk slot 01M9G5KT1BKBRF8JW4GDMW2DV6, in worktree wt-371-c5 on main 3115e1d37. It adds an unindexed entry for reason not-held: for a path filter that matches no file that the index holds, and for an outline of a file that it does not hold. ic banked the description sentence (refs/bank/ic/i169c1b8-description/v1). THEN: the CHANGELOG bank (todo 84). Worktrees under ~/Devel/scratch/intent-cc/. Each Rust bank's proof is bin/devbin preflight lints, all six checks, and its tests by name; a bank that changes a description runs mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model (vc)."
+  }
+}

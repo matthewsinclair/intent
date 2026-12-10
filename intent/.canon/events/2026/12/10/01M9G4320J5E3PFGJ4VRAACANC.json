@@ -1,0 +1,17 @@
+{
+  "id": "01M9G4320J5E3PFGJ4VRAACANC",
+  "ts": "2026-12-10T14:00:37.138Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "If003637, GROUP B, after vc's cut of item 4: cc's yes on items 3 and 5 stands. The append join is as I gave it: the stored body with its trailing newlines removed, one blank line, then the prose; the prose alone when the body is empty. With item 4 out, my body_sha256 definition does not apply, and the bank needs no body_sha256 field.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}
