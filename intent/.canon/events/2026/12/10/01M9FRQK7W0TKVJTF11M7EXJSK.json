@@ -1,0 +1,15 @@
+{
+  "id": "01M9FRQK7W0TKVJTF11M7EXJSK",
+  "ts": "2026-12-10T10:42:07.228Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "LANE STATE AT FOLD 54 (2026-12-10 10:42Z by date -u). Green in Desk slot T6K1F1 and sent to vc to land, in worktree ~/Devel/scratch/intent-ic/wt-371 on main 7ba940f5f: refs/bank/ic/hook-reach/v2 f5ef55d0e (I2f02b16, now also reads rg -t, --type and the Grep tool's type) and refs/bank/ic/refuse/v2 7e43f7d3e (hold 50, ships off). They replace the v1 refs. Next, at vc's go: Ie844c4a's lean outline (S; vc chose the shape and cc confirmed it; design in ~/Devel/scratch/intent-ic/lane371/Ie844c4a-outline-design.md; the issue closes when it lands), then Ia8b69ff (design and the AC-18.2 text in lane371/Ia8b69ff-design.md), If003637, I430ed56, I9d8d32c, I326937b, I16012ca, If4cf5a1, I7f81d52, then one CHANGELOG bank. When refuse/v2 lands: delete refs/bank/ic/hook-reach/v1 and refs/bank/ic/refuse/v1, and remove worktree ~/Devel/scratch/intent-ic/wt-ic-refuse after restoring its one unstaged file, which refuse/v2 carries. vc's rules: no build of main or of a worktree on it opens a live store (rung 39); no intent use dev; code banks carry no CHANGELOG line."
+  }
+}

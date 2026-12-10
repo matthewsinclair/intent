@@ -1,0 +1,16 @@
+{
+  "id": "01M9FRQ4HJKD0QDKVN6103KMXC",
+  "ts": "2026-12-10T10:41:52.178Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 182,
+    "text": "THE 3.7.1 LANE, hv decision 218 (hv: 'Lets fix them now, asap'), on vc's go read by 2026-12-10 09:29Z by date -u. ic's issues: Ia8b69ff and Ie844c4a (answer size), I7f81d52 (corpus names and counts), I16012ca (hits at line 1), I326937b (hit order), If4cf5a1 (context with in), I430ed56 (kind attachment), I9d8d32c (a hit on a removed file), If003637 (issues --project and edit), Ia23549a (the search --sql panic), I2f02b16 (the index-first hooks fire on a grep of logs and prose), and hold 50's refuse mode of the same hook. Rules: a worktree off main under ~/Devel/scratch/intent-ic/, clippy before every bank of Rust, one proof by name in a Desk slot (intent estate slots ask), no full suite, banks as refs/bank/ic/<name>/vN with the ref, patch-id and base sent to vc, push nothing. A change to what an answer means needs cc. A hook change is checked against brew's Intent and every Intent project on rhadamanth before it lands."
+  }
+}
