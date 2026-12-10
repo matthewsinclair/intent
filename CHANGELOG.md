@@ -10,10 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Intent's home on GitHub is now the builtwith-intent org** (thread STb92d4cd). The source repository is https://github.com/builtwith-intent/intent, and the Homebrew tap is `builtwith-intent/intent`. A new install runs `brew install builtwith-intent/intent/intent`, and on a Mac, `brew install --cask builtwith-intent/intent/intent-app` installs Intent.app. GitHub sends each link to the old repository, its release downloads included, to the new one. Homebrew moves an existing install to the new tap at its first `brew update` after the move. Then run `brew trust builtwith-intent/intent` once, as [Moving to the builtwith-intent tap](docs/install.md#moving-to-the-builtwith-intent-tap) says.
+- **The index says why a language's level 3 is not current, and the step a person takes to make it current** (issue I58ea971). `intent index status` ends the block of each such language with a `remedy:` line. Its `--json`, the MCP status tool and each search answer's `index.resolution` give `cause` and `remedy` beside the state. A search by `--context`, by `--kind ref` or by `--target` gives one note for each language that it covers. A search for definitions or for text no longer names level 3, because level 3 does not change those answers.
 
 ### Fixed
 
 - **The trope catalog's density thresholds name their unit** (hv decision 218). A new field, `density_unit`, gives `1000-words`, `section` or `document`, and the catalog's Thresholds section defines each unit. A density trope is a finding when it occurs `density_count` or more times in one unit, and `/in-detrope` counts in that unit. Before, a threshold gave a count with no unit, and the entries' prose named five different spans.
+- **`intent daemon restart` and `intent use` keep intentd under launchd** (issue I379750f). Where `intent daemon start --at-login` enrolled the LaunchAgent, `intent daemon restart` now stops intentd, writes the plist for the build that runs the restart, and has launchd start intentd from it. Before, it started intentd outside launchd, so launchd showed its job as not running. `intent use` now restarts intentd only where one runs, so a machine that ran no intentd is left with none.
 
 ## [3.7.0] - 2026-12-09
 
