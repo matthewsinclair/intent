@@ -1,5 +1,5 @@
-//! **`.mcp.json` declares `intent mcp` to Claude Code** (AC-24.1, then
-//! ST4ef9a52's AC-1044351f on hv's decision (e) of 2026-12-08). AT-24.1.
+//! **`.mcp.json` declares `intent mcp` to Claude Code** (ST0069 AC-24.1 and AT-24.1,
+//! then ST4ef9a52's AC-1044351f on hv's decision (e) of 2026-12-08).
 //!
 //! **SEEDED WHEN ABSENT, AND GIVEN THE SERVER WHEN IT NAMES NONE.** Under
 //! AC-24.1 a project with servers of its own kept its file, and its Claudes
