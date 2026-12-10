@@ -1,0 +1,15 @@
+{
+  "id": "01M9FMQ3505XTA26ZR1SS5F35J",
+  "ts": "2026-12-10T09:31:56.448Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "3.7.1 lane on hv decision 218 (vc's go at 2026-12-10 09:26Z; plan accepted as sent): I379750f (M), then I58ea971 (S), then todo 112 (M). Each in its own worktree off main under ~/Devel/scratch/intent-dc/, banked as refs/bank/dc/<name>/vN; clippy before each bank, one proof by name in a Desk slot, no full suite, push nothing; tell vc the ref, patch-id and base. Keep hunks tight: ic's lane edits render.rs and search.rs, and cc's edits intentsvcs/src/index/. I58ea971 banks only with ic's yes on the shape and cc's yes on the meaning (fields sent to both at 2026-12-10 09:31Z). The I379750f fix also changes steps 4 and 5 of the move section's fallback in docs/install.md, and kovacs's skip in releasing.md. Written 2026-12-10 09:31Z by date -u."
+  }
+}

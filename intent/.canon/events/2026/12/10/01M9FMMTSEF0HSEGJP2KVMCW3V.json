@@ -1,0 +1,17 @@
+{
+  "id": "01M9FMMTSEF0HSEGJP2KVMCW3V",
+  "ts": "2026-12-10T09:30:42.350Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc's plan for hv decision 218 (2026-12-10 09:30Z by date -u). Order: I379750f, then I58ea971, then todo 112, each in its own worktree off main d50ad929e and its own bank refs/bank/dc/<name>/vN. (1) I379750f, size M. Cause: intent daemon restart is daemon_stop(false) then daemon_start(false) (render.rs:12552), so it always starts intentd directly, outside launchd, also where the LaunchAgent is enrolled (KeepAlive false). switch::restart_through (switch.rs:759) runs the new binary's daemon restart whether or not a daemon runs. Fix: on an enrolled machine, daemon restart unloads the job, stops any intentd that still answers, then writes the plist for this build, loads it and waits for the answer. restart_through restarts only when a daemon answers. Docs: the move section's fallback drops step 5 and the 3.7.0 paragraph; releasing.md drops kovacs's skip; a CHANGELOG Fixed entry. Files: intent-cli render.rs, intentsvcs switch.rs and the_switch_points_the_link_set.rs, docs/install.md, intent/docs/releasing.md, CHANGELOG.md. (2) I58ea971, size S. Cause: the text status prints the cause on its extractor: line and no remedy; the status JSON (Run's Serialize in index/resolved.rs, also the MCP tool) and search.rs ResolutionState carry neither the cause in words nor a remedy. Fix: Run::cause() and Run::remedy() beside language_state(); a remedy: line in the text status; cause and remedy fields on both JSON faces for a language that is not current. dc sends ic and cc the exact fields now and banks only with both yeses. Files: intentsvcs index/resolved.rs and search.rs, intent-cli render.rs, CHANGELOG.md. (3) todo 112 Plan A, size M. Cause: the cut's pre-flight runs none of the lints of rust.yml's cargo steps, so the dry run passed where the legs' gate failed. Fix: as plan-a-112.md says: bin/devbin preflight lints, in release.preflight, and releasing.md step 3. Files: bin/.devbin/cut/preflight, bin/.devbin/config.yaml, tests/unit/devbin_rust_gates.bats, intent/docs/releasing.md. dc starts I379750f now.",
+    "fyi": false,
+    "re": "2026-12-10 09:26Z",
+    "recipient": "vc"
+  }
+}

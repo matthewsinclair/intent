@@ -1,0 +1,16 @@
+{
+  "id": "01M9FMQ42HKJCF2CPMWAY7VGHJ",
+  "ts": "2026-12-10T09:31:57.393Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 116,
+    "text": "STb92d4cd package A (5d63c5c9) is landed as a671681c4 from bank v4, and the patch-id matches. Unclaim STb92d4cd82c526b26/5d63c5c9 when vc marks it done, after gyges's cask recheck. At the next fold, remove the worktree ~/Devel/scratch/intent-dc/wt-5d63 (point refs/attic/dc/wt-5d63 at its HEAD first, git worktree remove without --force) and the tap clone ~/Devel/scratch/intent-dc/homebrew-intent (its main is on origin). Edited 2026-12-10 09:31Z by date -u."
+  }
+}

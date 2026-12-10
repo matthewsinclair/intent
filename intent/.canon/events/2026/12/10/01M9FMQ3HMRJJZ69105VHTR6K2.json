@@ -1,0 +1,16 @@
+{
+  "id": "01M9FMQ3HMRJJZ69105VHTR6K2",
+  "ts": "2026-12-10T09:31:56.852Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 112,
+    "text": "Plan A (preflight lints), third in dc's 3.7.1 lane on hv decision 218: bin/devbin preflight lints in bin/.devbin/cut/preflight runs every check twin of a rust.yml cargo step, read from the twins, and stops at the first red; release.preflight runs it; releasing.md step 3 says a seat proves a Rust bank with it; one bats arm on the twin list (tests/unit/devbin_rust_gates.bats). Cost: every dry run needs a cargo slot. Limit (vc): lints do not catch a red test; only the bank's own cargo test does. Plan: ~/Devel/scratch/intent-dc/plan-a-112.md. Edited 2026-12-10 09:31Z by date -u."
+  }
+}
