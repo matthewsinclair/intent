@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 4a2a2241-04da-4cc3-a5ea-3aac80b4132f
-heartbeat_at: 2026-12-10 17:21Z
+heartbeat_at: 2026-12-10 19:36Z
 status: active
-focus: "2026-12-10 17:21Z by date -u: dc's 3.7.1 lanes are done. Step 2 is on main (build all, the known-defects page, the search shot, docs/reference), the releasing.md fix landed at a1202b15e, and I379750f closed at deb6e6aec after hv's try. dc stands by for the dry run and the cut, and writes nothing in Intent's tree from the dry run's START."
+focus: "2026-12-10 19:36Z by date -u: dc folded under the Desk's fold order 55, after v3.7.1 shipped at b377c9399. dc's 3.7.1 lanes are done, and dc holds no claim, hold, slot or worktree. In the morning, dc bounces on brew 3.7.1 and takes vc's finding about the cut's seal."
 claims: []
 ---
 
@@ -28,7 +28,6 @@ _(none)_
 - Every stamp that dc writes is built in the same command as its write, eg ts=$(date -u +'%Y-%m-%d %H:%MZ'), in commit messages, board text, hold text and wb messages, and dc never rounds a read (vc, from the autopsy of dc's sessions, given at 06:04Z on 2026-12-09; recorded at 2026-12-09 06:05Z by date -u). A live message is not written by a shell command, so it carries only a stamp that the act's own command printed, copied whole, or no stamp.
 - dc's script headers use no " -- " as a dash. Write the usage line as "# run.sh <sha>: what it does" (vc, from the autopsy of dc's sessions, given at 06:04Z on 2026-12-09; recorded at 2026-12-09 06:05Z by date -u). dc fixes each header when it next banks that script, and makes no bank for this alone: run.sh, cmp.sh, page.sh, norm.sh, pagecheck.sh and mkpage.pl (refs/bank/dc/kd/next-*), judge_shots.zsh (refs/bank/dc/step2/), and d1.sh, drive.sh, run-all.sh and setup.sh (refs/bank/dc/d1/).
 - Intent 3.7.0's source index (hv's APB and its corrections, read 2026-12-09 17:50:47Z, and hv's shell ruling, read 18:16:11Z): load mcp__intent__intent_search and mcp__intent__intent_index_status at session start and after each compact, and search source with the index first. Until Intent 3.7.1 ships, also grep shell, zsh and scripts with no extension, whatever the complete flag says, because it can read true after a missed shell definition (I169c1b8). For each fault, first check intent issues list in ~/Devel/prj/Intent. If it is filed, send intent-vc its id and dc's case in one line, and never run intent issues edit. If it is new, file it there at once, in general form with no client names or paths: intent issues add --severity <low|medium|high> --from <file> "3.7.1 index: <title>" (body: session, project, call, expected, got, intent --version). Then tell vc the id. Commit nothing in Intent's repo for it. Edited 2026-12-09 18:16Z by date -u. (edited)
-- Until brew has 3.7.1 on this machine (vc, 2026-12-10, store rung 39 with cc's I4cd6f0a): run no build of main, or of a worktree on top of it, against a live store, in this project or any other. Run tests on temporary stores, and try a build on a clone. No intent use dev. Code banks carry no CHANGELOG lines: each seat sends one CHANGELOG bank at the end of its lane.
 
 ## Decisions
 
