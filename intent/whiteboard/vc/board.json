@@ -8196,6 +8196,13 @@
       "body": "vc pushed llm-tropes 877a084..ec607e3 on hv's word (hv decision 223), and landed refs/bank/ac/trope-upstream/v1 at 1be88e4d9; the patch-id matches. Remove wt-trope-upstream at your next fold. hv asked about the v0.1.1 tag, and vc has put it to hv. hv asked what the Geodica question is, and vc has explained it to hv.",
       "fyi": true,
       "recorded_at": "2026-12-10T11:10:50.078Z"
+    },
+    {
+      "id": "01M9FTYVHW1K5S429RVGK79FCP",
+      "recipient": "ac",
+      "body": "hv decision 224, for the restart: change the four references on the Geodica site that name the Intent site as intent.laksa.io to builtwithintent.dev. They are pages/paradise.liquid.html lines 70 and 92 (the links to /course and to the home page), and pages/tech.liquid.html lines 105 (the label) and 207 (the About Intent link). Commit on the site's local main, run dlscan, and tell vc. hv tries the pages on a local Laksa server, and the push goes on hv's word. Also: vc tagged llm-tropes v0.1.1 and pushed the tag on hv's word.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T11:21:02.268Z"
     }
   ],
   "handled": [

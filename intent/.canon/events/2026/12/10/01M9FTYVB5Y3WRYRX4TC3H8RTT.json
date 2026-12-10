@@ -1,0 +1,15 @@
+{
+  "id": "01M9FTYVB5Y3WRYRX4TC3H8RTT",
+  "ts": "2026-12-10T11:21:02.053Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-10, first-hand in vc's window; recorded 2026-12-10 11:20Z by date -u; hv's words verbatim in quotes, the rest vc's) LLM-TROPES IS TAGGED v0.1.1, AND THE GEODICA SITE NAMES BUILTWITHINTENT.DEV. To vc's two questions hv said \"1: Yes\" and \"2: Yes\". (1) vc tagged ec607e3 as v0.1.1, a plain tag like v0.1.0, and pushed the tag to github.com/matthewsinclair/llm-tropes. (2) After the restart, ac changes the four references on the Geodica site (~/Devel/prj/Sites/geodica) that name the Intent site as intent.laksa.io to builtwithintent.dev: on /paradise, the links to the course and to the home page, and on /tech, the label and the About Intent link. hv tries the pages on a local Laksa server, and the push goes on hv's word. Size XS."
+  }
+}

@@ -2181,6 +2181,14 @@
       "text": "(hv, 2026-12-10, first-hand in vc's window; recorded 2026-12-10 11:10Z by date -u; hv's words verbatim in quotes, the rest vc's) THE LLM-TROPES PUSH IS DONE. ac's permission check refused ac's push under hv decision 221, and vc put the push to hv. hv said \"Yes. Tag?\" vc ran dlscan, with no hits, and pushed 877a084..ec607e3 to github.com/matthewsinclair/llm-tropes main, as a fast-forward with no force. hv's \"Tag?\" asks about a v0.1.1 tag, which vc has not made.",
       "state": "live",
       "recorded_at": "2026-12-10T11:10:10.574Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 224,
+      "text": "(hv, 2026-12-10, first-hand in vc's window; recorded 2026-12-10 11:20Z by date -u; hv's words verbatim in quotes, the rest vc's) LLM-TROPES IS TAGGED v0.1.1, AND THE GEODICA SITE NAMES BUILTWITHINTENT.DEV. To vc's two questions hv said \"1: Yes\" and \"2: Yes\". (1) vc tagged ec607e3 as v0.1.1, a plain tag like v0.1.0, and pushed the tag to github.com/matthewsinclair/llm-tropes. (2) After the restart, ac changes the four references on the Geodica site (~/Devel/prj/Sites/geodica) that name the Intent site as intent.laksa.io to builtwithintent.dev: on /paradise, the links to the course and to the home page, and on /tech, the label and the About Intent link. hv tries the pages on a local Laksa server, and the push goes on hv's word. Size XS.",
+      "state": "live",
+      "recorded_at": "2026-12-10T11:21:02.053Z"
     }
   ],
   "sent": [],
