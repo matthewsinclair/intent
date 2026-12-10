@@ -1,0 +1,16 @@
+{
+  "id": "01M9GF1DF1RV4793WZ8AQZ01Y1",
+  "ts": "2026-12-10T17:11:57.665Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 122,
+    "text": "THE END GAME FOR 3.7.1 (hv decision 225: the cut is ready to type when hv returns). DONE: (1) the last bank landed (45a842616), and vc froze main for code. (2) dc built the pair (green). (3) Step 2: B1 at 1bfb41574, B2 at 20d4dc8c1, B3 at b367248cd, and dc's releasing.md fix at a1202b15e. (4) The gate: the run at 061b533b2 was red on four intent-cli tests, and cc's fix (0f158caa3) and ic's fix (d9cb860db) landed. The second run is GREEN at e10f135a7: contract, reference, pair, provenance and rust. NOW: (5) hv's one local try, from the sheet ~/Devel/scratch/intent-vc/try371.md: dc's I379750f steps and ic's items. The try moves every store the dev pair opens to rung 40, so the way back is the cut: no intent use brew until brew has 3.7.1. The Desk tells the running seats first. (6) vc runs gate doctor, then intent daemon stop, then the dry run, with the release build first on PATH. Before its START every seat commits, and from START until the cut no seat writes in Intent's tree, and the Desk holds other projects' Intent issue writes. (7) hv types the cut: PATH=\"$PWD/native/rust/target/release:$PATH\" bin/devbin release v3.7.1. After it: brew upgrade, intent use brew, intent daemon restart (releasing.md step 4)."
+  }
+}
