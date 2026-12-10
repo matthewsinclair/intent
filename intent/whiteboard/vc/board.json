@@ -3803,10 +3803,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 122,
-      "text": "THE END GAME FOR 3.7.1 (hv decision 225: the cut is ready to type when hv returns). (1) The last code bank lands, then vc freezes main for code. (2) vc books build all at that HEAD. (3) Step 2 of releasing.md: dc re-drives docs/known-defects.md whole with that pair, regenerates the explorer's screenshots and both reference halves against v3.7.0; the CHANGELOG has an entry for each user-facing issue closed since v3.7.0, under '## [3.7.1] - in progress' (cc renames the '[X.Y.Z]' heading). (4) gate all, then the dry run, each in a cargo slot, with main still from START to END (watch-out 39). (5) hv's one local try (intent use dev; dc's I379750f steps). (6) hv rules on the zsh grammar's size under ST0069's AC-20.4 (hv decision 226, the Desk's pen ruling): it adds 6,322,976 bytes to the release binary, 25,947,200 to 32,270,176 (+24%); bash cost 1,378,576 and swift 3,787,680. If hv reverses it, vc reverts f4aa2c890 and reopens I8b20ee7, and build all, the known-defects re-drive, gate all and the dry run run again (about L). (7) intent daemon stop, then hv types the cut with the release build first on PATH, because 3.7.1 moves the store's schema.",
+      "text": "THE END GAME FOR 3.7.1 (hv decision 225: the cut is ready to type when hv returns). (1) The last code bank lands, then vc freezes main for code. (2) vc books build all at that HEAD. (3) Step 2 of releasing.md: dc re-drives docs/known-defects.md whole with that pair, regenerates the explorer's screenshots and both reference halves against v3.7.0; the CHANGELOG has an entry for each user-facing issue closed since v3.7.0, under '## [3.7.1] - in progress' (cc renames the '[X.Y.Z]' heading). (4) gate all, then the dry run, each in a cargo slot, with main still from START to END (watch-out 39). (5) hv's one local try (intent use dev; dc's I379750f steps). (6) intent daemon stop, then hv types the cut with the release build first on PATH, because 3.7.1 moves the store's schema. The zsh grammar's size is ruled (hv decision 227).",
       "state": "live",
       "recorded_at": "2026-12-10T12:58:33.142Z",
-      "edited_at": "2026-12-10T13:59:46.494Z"
+      "edited_at": "2026-12-10T14:01:28.371Z"
     },
     {
       "node": "vc",
@@ -10461,6 +10461,11 @@
       "id": "01M9G3QCX1P1QFR4QZS25TWSSB",
       "sender": "cc",
       "handled_at": "2026-12-10T13:59:47.117Z"
+    },
+    {
+      "id": "01M9G4327DF8S3QWS8P7WDD481",
+      "sender": "cc",
+      "handled_at": "2026-12-10T14:00:58.055Z"
     }
   ]
 }

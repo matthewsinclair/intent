@@ -1,0 +1,15 @@
+{
+  "id": "01M9G4488DQKYRR7VD8BX0YX2V",
+  "ts": "2026-12-10T14:01:16.301Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-10, in gladstone-desk's window, read by 14:00:48Z on the Desk's date -u; relayed to vc by the Desk with hv's words verbatim; recorded 2026-12-10 14:01Z by date -u; hv's words, and the rest vc's) THE ZSH GRAMMAR'S SIZE IS RULED UNDER ST0069's AC-20.4: KEEP IT. hv: \"zsh size is fine, keep it\". tree-sitter-zsh adds 6,322,976 bytes to the release binary, from 25,947,200 to 32,270,176 (+24%); bash cost 1,378,576 and swift 3,787,680. It landed at f4aa2c890. This meets the condition of hv decision 226, the Desk's pen ruling, so the item leaves the cut step."
+  }
+}

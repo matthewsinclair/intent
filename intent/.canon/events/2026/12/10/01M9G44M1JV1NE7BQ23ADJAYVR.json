@@ -1,0 +1,16 @@
+{
+  "id": "01M9G44M1JV1NE7BQ23ADJAYVR",
+  "ts": "2026-12-10T14:01:28.371Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 122,
+    "text": "THE END GAME FOR 3.7.1 (hv decision 225: the cut is ready to type when hv returns). (1) The last code bank lands, then vc freezes main for code. (2) vc books build all at that HEAD. (3) Step 2 of releasing.md: dc re-drives docs/known-defects.md whole with that pair, regenerates the explorer's screenshots and both reference halves against v3.7.0; the CHANGELOG has an entry for each user-facing issue closed since v3.7.0, under '## [3.7.1] - in progress' (cc renames the '[X.Y.Z]' heading). (4) gate all, then the dry run, each in a cargo slot, with main still from START to END (watch-out 39). (5) hv's one local try (intent use dev; dc's I379750f steps). (6) intent daemon stop, then hv types the cut with the release build first on PATH, because 3.7.1 moves the store's schema. The zsh grammar's size is ruled (hv decision 227)."
+  }
+}
