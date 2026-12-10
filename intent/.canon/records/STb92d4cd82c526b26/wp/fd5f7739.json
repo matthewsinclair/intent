@@ -3,7 +3,7 @@
   "origin": "01M9FAJGM5PY65NPF0TM6Q9YBV",
   "title": "D: The site links to the new home",
   "scope": "XS",
-  "status": "not-started",
+  "status": "wip",
   "objective": "builtwithintent.dev links to the new home and gives the new install command.",
   "body": "## Who and size\n\nic. Size XS.\n\n## What\n\nIn `~/Devel/prj/Sites/intent`:\n\n- `theme/layout.liquid`: the docs, github, changelog and licence links in the header and the footer, the concept, explorer and reference links, and both install commands.\n- `db/release.json`: the release URL.\n\nThe links to matthewsinclair.com stay, because they credit hv.\n\n## Order\n\nAfter package b1537835's transfer, and after ic's change for hv decision 209, which edits the same file. hv tries the change on a local Laksa server first (hv directive 3). The push deploys the site through Laksa's webhook, so ic pushes only on hv's word.\n",
   "preamble": ""

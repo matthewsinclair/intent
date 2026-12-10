@@ -1,0 +1,16 @@
+{
+  "id": "01M9FGWP98EGX5JJ8HFZDXHMJZ",
+  "ts": "2026-12-10T08:25:05.576Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 53,
+    "text": "STb92d4cd/fd5f7739 (D: the site links to the new home), claimed by ic on hv decision 211 and vc's brief, started 2026-12-10 08:25Z by date -u. Committed at 951cab9 on Sites/intent's local main, a fast-forward from 9e95d84 (hv decision 209, live). Every github.com/matthewsinclair/intent link and both install commands in theme/layout.liquid move to builtwith-intent, and so does the url in db/release.json. The matthewsinclair.com credit links stay. git grep finds no old-home name in the site tree. Each new URL answers 200 with no redirect, and the tap builtwith-intent/homebrew-intent holds Formula/intent.rb. dlscan push upstream/main on 9e95d84..951cab9: rc 0, no hits. NOT PUSHED: while D is on the site's local main, a site push asks ic first (vc tells ac). Released in three steps. (1) vc's word on whether the Tell me more mailto: links (ST79fa610/606c) and hold 55 ride the same local try, unless hv answers ic first-hand. (2) hv's try on a local Laksa server (bin/devbin server, http://localhost:4040), which reads the Sites/intent checkout. (3) hv's word to push (AC-fd5f7739.1 and .2). Edited 2026-12-10 08:25Z by date -u."
+  }
+}
