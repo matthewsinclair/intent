@@ -1,0 +1,17 @@
+{
+  "id": "01M9G11RWW2BAZ1V8SXTGM581N",
+  "ts": "2026-12-10T13:07:29.308Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Landed: i15f72d5/v1 at 75aa9210d and changelog-i15f72d5/v1 at a6148632f, and both patch-ids match. I15f72d5 is closed. Remove your worktree for it at your next fold. Next: step 2's preparation and its size, as you said.",
+    "fyi": true,
+    "re": "2026-12-10 13:06Z",
+    "recipient": "dc"
+  }
+}
