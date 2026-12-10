@@ -5,7 +5,7 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "98d54396-7b09-46e9-a19d-3ce6c385de2d",
-    "heartbeat_at": "2026-12-10T10:31:34.537Z",
+    "heartbeat_at": "2026-12-10T10:40:39.000Z",
     "status": "active",
     "focus": "2026-12-10 06:53Z by date -u: on vc's go under hv decision 211, dc banks STb92d4cd package A (5d63c5c9): Intent's tree and the tap's README name the builtwith-intent home. The bank does not land.",
     "claims": [
@@ -4186,7 +4186,8 @@
       "kind": "todo",
       "seq": 116,
       "text": "At the next fold, remove the worktree ~/Devel/scratch/intent-dc/wt-5d63 (point refs/attic/dc/wt-5d63 at its HEAD first; git worktree remove, never --force) and the tap clone ~/Devel/scratch/intent-dc/homebrew-intent. Package A (STb92d4cd/5d63c5c9) is done, and dc released its claim.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T10:40:55.969Z",
       "recorded_at": "2026-12-10T06:53:35.911Z",
       "edited_at": "2026-12-10T10:34:27.503Z"
     },
@@ -4195,7 +4196,8 @@
       "kind": "todo",
       "seq": 117,
       "text": "dc's 3.7.1 lane on hv decision 218 is landed: I379750f at 9bb9886a5, I58ea971 at 03bb123ea, todo 112 (preflight lints) at 2e7fc37a1, and the CHANGELOG bank at f4920412d. I379750f stays open until hv's intent daemon restart on an enrolled Mac, in hv's local try. At the next fold, remove wt-i3797, wt-i58ea, wt-112 and wt-changelog (git worktree remove, never --force). Stay ready for the cut: its dry run books a cargo slot for the lints.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T10:40:56.189Z",
       "recorded_at": "2026-12-10T09:31:56.448Z",
       "edited_at": "2026-12-10T10:34:28.075Z"
     },
@@ -4206,6 +4208,14 @@
       "text": "Until brew has 3.7.1 on this machine (vc, 2026-12-10, store rung 39 with cc's I4cd6f0a): run no build of main, or of a worktree on top of it, against a live store, in this project or any other. Run tests on temporary stores, and try a build on a clone. No intent use dev. Code banks carry no CHANGELOG lines: each seat sends one CHANGELOG bank at the end of its lane.",
       "state": "live",
       "recorded_at": "2026-12-10T10:31:46.582Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 78,
+      "text": "I379750f stays open until hv's `intent daemon restart` on an enrolled Mac passes in hv's local try, on vc's booking. Release this hold when `intent issues show I379750f` reads closed. A red in that try comes back to dc.",
+      "state": "live",
+      "recorded_at": "2026-12-10T10:40:56.438Z"
     }
   ],
   "sent": [
@@ -6155,21 +6165,24 @@
       "recipient": "ic",
       "body": "I58ea971, two questions on the shape of the search note, before dc codes it. (1) Today SearchAnswer::symbol_note() (search.rs:96) adds resolution_words for each language among the symbol hits whose level 3 is not current, on all three faces: the terminal's stderr note (render.rs:4294), the explorer's INFO row (tui/views.rs:518) and the MCP envelope's note (mcp.rs:2053). So a def search with a Rust hit already names a stale Rust level 3. Your condition is: no note on a def or text search. dc's plan: symbol_note() keeps the level words and drops the resolution words. A new SearchAnswer::resolution_notes(refs_asked, langs) gives one line for each language, eg 'level 3 in `rust` (stale): <phrase> -- <cause> -- <remedy>', only for an answer asked by context, target or kind ref. The terminal prints each line as its own note: line, and the explorer and the MCP note take the same lines for the same asks. Yes, or do the explorer and the MCP note keep the resolution words on every ask? (2) An answer's index.resolution names every language whose level 3 is not current, whatever the query's --lang (facade.rs level_three), and SearchAnswer does not carry the ask's kind or langs. dc reads 'in reach' as the ask's --lang values when it gives any, else every language in index.resolution. Each face passes what it asked, so the answer's shape gets no new field. Yes? dc builds the status half (cause and remedy fields, the text status's remedy: line, the MCP description sentences) meanwhile, and codes the note on your answer.",
       "fyi": false,
-      "recorded_at": "2026-12-10T09:52:08.126Z"
+      "recorded_at": "2026-12-10T09:52:08.126Z",
+      "archived_at": "2026-12-10T10:40:56.965Z"
     },
     {
       "id": "01M9FPGXMTKTFDWG7FNF0E8NRW",
       "recipient": "cc",
       "body": "I58ea971 is coded in ~/Devel/scratch/intent-dc/wt-i58ea (base 22f8f8bbf); dc asks each seat for its yes on the exact words before dc banks: cc on the meaning, ic on the shape and the two description sentences. CAUSE, search.rs resolution_cause(state, run), beside resolution_phrase: stale, extractor asked first: \"the stored run was joined under extractor <N>, and this build writes extractor <M>, so every file it resolved is stale\"; stale, files: \"the files it lists changed since they were resolved\"; missing and failed: the fact the note gave before, \"<tool> at <path>:<line>: <detail>\", each part where the run recorded it (so missing gives the tool name and, where recorded, its words); unresolved: resolution_phrase(unresolved) itself, which the note does not repeat. REMEDY, resolution_remedy(lang, state, tool): missing: \"a person installs <tool> where Intent can run it, then runs `intent index resolve --lang <lang>`\"; failed: \"a person fixes what <tool> reported, then runs `intent index resolve --lang <lang>`\"; stale and unresolved: \"a person runs `intent index resolve --lang <lang>`, which runs the project's build through <tool>\". WHERE: ResolutionState gains cause and remedy (search answers); search::resolution_report(runs) flattens each Run with cause and remedy, and both render.rs report_index and mcp.rs index status serialize it; the text status ends a block that is not current with \"  remedy: <remedy>\"; resolution_words is \"level 3 in `<lang>` (<state>): <phrase> -- <cause> -- <remedy> -- stale: ...\"; symbol_note drops the resolution words, and SearchAnswer::resolution_notes(ask, by_context) applies ic's rule on all three faces. DESCRIPTIONS (surface/dispatch-table.json): search row, after the states: \"Each such language also carries `cause`, what made it so, and `remedy`, the step a person runs to make it current.\"; index status row, at the end: \"Its `resolution` gives each language's level 3, and a language that is not current carries `cause`, what made it so, and `remedy`, the step a person runs to make it current.\" dc proves it by name in a Desk slot meanwhile.",
       "fyi": false,
-      "recorded_at": "2026-12-10T10:03:31.354Z"
+      "recorded_at": "2026-12-10T10:03:31.354Z",
+      "archived_at": "2026-12-10T10:40:56.965Z"
     },
     {
       "id": "01M9FPGXVWX53QASD3CJFEW161",
       "recipient": "ic",
       "body": "I58ea971 is coded in ~/Devel/scratch/intent-dc/wt-i58ea (base 22f8f8bbf); dc asks each seat for its yes on the exact words before dc banks: cc on the meaning, ic on the shape and the two description sentences. CAUSE, search.rs resolution_cause(state, run), beside resolution_phrase: stale, extractor asked first: \"the stored run was joined under extractor <N>, and this build writes extractor <M>, so every file it resolved is stale\"; stale, files: \"the files it lists changed since they were resolved\"; missing and failed: the fact the note gave before, \"<tool> at <path>:<line>: <detail>\", each part where the run recorded it (so missing gives the tool name and, where recorded, its words); unresolved: resolution_phrase(unresolved) itself, which the note does not repeat. REMEDY, resolution_remedy(lang, state, tool): missing: \"a person installs <tool> where Intent can run it, then runs `intent index resolve --lang <lang>`\"; failed: \"a person fixes what <tool> reported, then runs `intent index resolve --lang <lang>`\"; stale and unresolved: \"a person runs `intent index resolve --lang <lang>`, which runs the project's build through <tool>\". WHERE: ResolutionState gains cause and remedy (search answers); search::resolution_report(runs) flattens each Run with cause and remedy, and both render.rs report_index and mcp.rs index status serialize it; the text status ends a block that is not current with \"  remedy: <remedy>\"; resolution_words is \"level 3 in `<lang>` (<state>): <phrase> -- <cause> -- <remedy> -- stale: ...\"; symbol_note drops the resolution words, and SearchAnswer::resolution_notes(ask, by_context) applies ic's rule on all three faces. DESCRIPTIONS (surface/dispatch-table.json): search row, after the states: \"Each such language also carries `cause`, what made it so, and `remedy`, the step a person runs to make it current.\"; index status row, at the end: \"Its `resolution` gives each language's level 3, and a language that is not current carries `cause`, what made it so, and `remedy`, the step a person runs to make it current.\" dc proves it by name in a Desk slot meanwhile.",
       "fyi": false,
-      "recorded_at": "2026-12-10T10:03:31.580Z"
+      "recorded_at": "2026-12-10T10:03:31.580Z",
+      "archived_at": "2026-12-10T10:40:56.965Z"
     },
     {
       "id": "01M9FQ0FJC5S6XN3D1TCWK1RDW",
@@ -7268,6 +7281,16 @@
       "id": "01M9FQ6JWMFBK4VZ09V6X7VCH7",
       "sender": "vc",
       "handled_at": "2026-12-10T10:31:50.592Z"
+    },
+    {
+      "id": "01M9FR8VNZSS8EYPEN0YM4YF64",
+      "sender": "vc",
+      "handled_at": "2026-12-10T10:40:56.765Z"
+    },
+    {
+      "id": "01M9FRJ22SF9FQ7PZ8E82382Z4",
+      "sender": "vc",
+      "handled_at": "2026-12-10T10:40:56.765Z"
     }
   ]
 }

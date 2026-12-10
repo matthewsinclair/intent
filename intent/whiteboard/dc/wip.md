@@ -3,7 +3,7 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 98d54396-7b09-46e9-a19d-3ce6c385de2d
-heartbeat_at: 2026-12-10 10:31Z
+heartbeat_at: 2026-12-10 10:40Z
 status: active
 focus: "2026-12-10 06:53Z by date -u: on vc's go under hv decision 211, dc banks STb92d4cd package A (5d63c5c9): Intent's tree and the tap's README name the builtwith-intent home. The bank does not land."
 claims: [ISSUE:I379750f287ac9316, ISSUE:I58ea971137ad8020]
@@ -17,12 +17,11 @@ _(none)_
 
 ## TODO
 
-- At the next fold, remove the worktree ~/Devel/scratch/intent-dc/wt-5d63 (point refs/attic/dc/wt-5d63 at its HEAD first; git worktree remove, never --force) and the tap clone ~/Devel/scratch/intent-dc/homebrew-intent. Package A (STb92d4cd/5d63c5c9) is done, and dc released its claim. (edited)
-- dc's 3.7.1 lane on hv decision 218 is landed: I379750f at 9bb9886a5, I58ea971 at 03bb123ea, todo 112 (preflight lints) at 2e7fc37a1, and the CHANGELOG bank at f4920412d. I379750f stays open until hv's intent daemon restart on an enrolled Mac, in hv's local try. At the next fold, remove wt-i3797, wt-i58ea, wt-112 and wt-changelog (git worktree remove, never --force). Stay ready for the cut: its dry run books a cargo slot for the lints. (edited)
+_(none)_
 
 ## Holds
 
-_(none)_
+- I379750f stays open until hv's `intent daemon restart` on an enrolled Mac passes in hv's local try, on vc's booking. Release this hold when `intent issues show I379750f` reads closed. A red in that try comes back to dc.
 
 ## Watch-outs
 
