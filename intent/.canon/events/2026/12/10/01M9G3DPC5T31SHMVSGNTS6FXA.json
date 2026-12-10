@@ -1,0 +1,15 @@
+{
+  "id": "01M9G3DPC5T31SHMVSGNTS6FXA",
+  "ts": "2026-12-10T13:48:57.093Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "A bank that changes a dispatch row's help or an MCP tool's description runs mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model by name: Claude Code gives the model only the first 4096 characters of a description. I58ea971 (03bb123ea) made the search description 4201 characters, and main was red on that test until ic's Ia8b69ff bank (ic's finding, 2026-12-10)."
+  }
+}

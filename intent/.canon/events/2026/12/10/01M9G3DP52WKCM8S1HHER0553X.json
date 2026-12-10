@@ -1,0 +1,17 @@
+{
+  "id": "01M9G3DP52WKCM8S1HHER0553X",
+  "ts": "2026-12-10T13:48:56.866Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "A check for your remaining banks (ic's finding): main has been red on mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model since 03bb123ea. I58ea971's sentence made the MCP search description 4201 characters, and Claude Code gives the model only 4096. ic's Ia8b69ff bank brings it to 4072. For any bank that changes a dispatch row's text or an MCP description (eg C5's sentence on ignored paths), run that test by name, and keep the description under 4096 after ic's bank.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

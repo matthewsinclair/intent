@@ -33,6 +33,7 @@ _(none)_
 - A live message (SendMessage) carries no clock stamp of its own. Only the board copy carries one, read by date -u in the same command as its write. A stamp in a call that runs beside the clock read is not a read: on 2026-12-09, vc twice wrote a stamp that no clock gave, to cc and ic at 06:12Z and to dc and the Desk at 06:47Z.
 - Store rung 39 is on main (3c66db31d). Until brew has 3.7.1 on a machine, no build of main opens a live store there, and no seat runs intent use dev: a build moves each store it opens to rung 39, and brew's 3.7.0 then cannot open it. hv's one local try near the cut is the exception, and after it every session stays on the dev build until brew has 3.7.1.
 - CHANGELOG lines: a code bank carries none, because each one collides with the last. Each seat sends one CHANGELOG bank at the end of its lane, on the main of that time (vc's announcement of 2026-12-10).
+- A bank that changes a dispatch row's help or an MCP tool's description runs mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model by name: Claude Code gives the model only the first 4096 characters of a description. I58ea971 (03bb123ea) made the search description 4201 characters, and main was red on that test until ic's Ia8b69ff bank (ic's finding, 2026-12-10).
 
 ## Decisions
 
