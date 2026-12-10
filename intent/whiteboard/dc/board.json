@@ -5,7 +5,7 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "98d54396-7b09-46e9-a19d-3ce6c385de2d",
-    "heartbeat_at": "2026-12-10T06:53:35.690Z",
+    "heartbeat_at": "2026-12-10T09:39:07.278Z",
     "status": "active",
     "focus": "2026-12-10 06:53Z by date -u: on vc's go under hv decision 211, dc banks STb92d4cd package A (5d63c5c9): Intent's tree and the tap's README name the builtwith-intent home. The bank does not land.",
     "claims": [
@@ -4194,9 +4194,10 @@
       "node": "dc",
       "kind": "todo",
       "seq": 117,
-      "text": "3.7.1 lane on hv decision 218 (vc's go at 2026-12-10 09:26Z; plan accepted as sent): I379750f (M), then I58ea971 (S), then todo 112 (M). Each in its own worktree off main under ~/Devel/scratch/intent-dc/, banked as refs/bank/dc/<name>/vN; clippy before each bank, one proof by name in a Desk slot, no full suite, push nothing; tell vc the ref, patch-id and base. Keep hunks tight: ic's lane edits render.rs and search.rs, and cc's edits intentsvcs/src/index/. I58ea971 banks only with ic's yes on the shape and cc's yes on the meaning (fields sent to both at 2026-12-10 09:31Z). The I379750f fix also changes steps 4 and 5 of the move section's fallback in docs/install.md, and kovacs's skip in releasing.md. Written 2026-12-10 09:31Z by date -u.",
+      "text": "3.7.1 lane on hv decision 218 (vc's go at 2026-12-10 09:26Z; plan accepted as sent): I379750f (M), then I58ea971 (S), then todo 112 (M). Each in its own worktree off main under ~/Devel/scratch/intent-dc/, banked as refs/bank/dc/<name>/vN; clippy before each bank, one proof by name in a Desk slot, no full suite, push nothing; tell vc the ref, patch-id and base. Keep hunks tight: ic's lane edits render.rs and search.rs, and cc's edits intentsvcs/src/index/. I379750f also changes steps 4 and 5 of the move section's fallback in docs/install.md, and kovacs's skip in releasing.md. I58ea971: ic's yes and cc's yes are given, with conditions. ic: cause and remedy as two strings only when not current, each naming its own language, in the status JSON (and the MCP tool) and each search answer's index.resolution.<lang>; the text status ends each block that is not current with '  remedy: <text>', and the extractor: line stays; one sentence in the MCP descriptions of intent_search, and of intent_index_status where it names the states; a stderr note only on a context, target or kind ref search, one per language in reach, none on a def or text search. cc: cause() lives beside resolution_phrase() in search.rs, the one home of each state's meaning (the register quotes it, AC-07.1), and adds only what the state does not carry: the stale cause with the two extractor numbers (check the extractor first), the tool's name for missing, the tool's words for failed, and the phrase's own text for unresolved. The remedy names a person's step in resolution_words()'s form (search.rs:428), eg 'a person runs `intent index resolve --lang <lang>`, which runs the project's build through <tool>', with <tool> from Run.tool; resolution_words() takes its sentence from remedy(), and the note uses the same words. ic's Ia8b69ff caps the stale list in the same status object: whoever lands second rebases, and ic sends its field names first. Edited 2026-12-10 09:33Z by date -u.",
       "state": "live",
-      "recorded_at": "2026-12-10T09:31:56.448Z"
+      "recorded_at": "2026-12-10T09:31:56.448Z",
+      "edited_at": "2026-12-10T09:33:19.636Z"
     }
   ],
   "sent": [
@@ -7192,6 +7193,11 @@
       "id": "01M9FMDXT7SD3YCSZ4K0S50VSF",
       "sender": "vc",
       "handled_at": "2026-12-10T09:32:02.395Z"
+    },
+    {
+      "id": "01M9FMRWDFCY0E1HHTK5AANJHQ",
+      "sender": "cc",
+      "handled_at": "2026-12-10T09:33:21.650Z"
     }
   ]
 }
