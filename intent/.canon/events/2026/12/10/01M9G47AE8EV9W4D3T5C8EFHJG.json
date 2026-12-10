@@ -1,0 +1,16 @@
+{
+  "id": "01M9G47AE8EV9W4D3T5C8EFHJG",
+  "ts": "2026-12-10T14:02:56.840Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 105,
+    "text": "LANE STATE (2026-12-10 14:02Z by date -u). Worktree ~/Devel/scratch/intent-ic/wt-371. Group A landed: Ie844c4a at 2bbdcd79e and Ia8b69ff at 726ba0259, each tree equal to its bank on its paths, and both issues are closed (vc, read 2026-12-10 14:02Z by date -u). Group B: If003637, on main bee824c15, as todo 106 says. Group C: I430ed56, I9d8d32c, I326937b, I16012ca (also path:line:column in the text face, so vc closes I4cd6f0a at its landing), If4cf5a1, I7f81d52. Then one CHANGELOG bank. One Desk slot per group, clippy at each tip, tests by name, and mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model by name for each bank that changes a dispatch row's text. Rules: no build opens a live store (rung 40), no intent use dev, no CHANGELOG line in a code bank."
+  }
+}

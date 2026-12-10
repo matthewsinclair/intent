@@ -1,0 +1,15 @@
+{
+  "id": "01M9G3TS5KEEM9BXZFXKA71RVZ",
+  "ts": "2026-12-10T13:56:05.939Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "GROUP B, If003637, on vc's go (read 2026-12-10 14:02Z by date -u): items 1, 2, 3, 5 and 6. Item 4 (--replaces and body_sha256) is out: the append form closes the cost the issue names, and the MCP surface stays as it is (watch-out 44). cc's yes on items 3 and 5 stands. APPEND JOIN: the stored body with its trailing newlines removed, then one blank line, then the prose; an empty body gives the prose alone. No body_sha256 field. Base: main f4aa2c890 or later."
+  }
+}

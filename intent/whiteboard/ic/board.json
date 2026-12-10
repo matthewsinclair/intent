@@ -5,12 +5,11 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "81e86903-7038-4f41-83a6-9e8b68e3c717",
-    "heartbeat_at": "2026-12-10T13:49:19.061Z",
+    "heartbeat_at": "2026-12-10T14:03:09.640Z",
     "status": "active",
-    "focus": "2026-12-10 13:49Z by date -u: 3.7.1 lane. Group A (Ie844c4a, Ia8b69ff) is rebased on C1 at b57e81007, and its proof runs in Desk slot 01M9G3CHFQGD7R9NSVY2FFFPAQ. Group B (If003637) is next.",
+    "focus": "2026-12-10 14:03Z by date -u: 3.7.1 lane. Group A landed and both issues are closed. Group B (If003637, items 1, 2, 3, 5 and 6 on vc's go) is in progress on main bee824c15. Group C is next.",
     "claims": [
-      "ISSUE:Ie844c4a8ff3f7403",
-      "ISSUE:Ia8b69ffaae6a62d1"
+      "ISSUE:If003637c4e48b983"
     ],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -4019,10 +4018,19 @@
       "node": "ic",
       "kind": "todo",
       "seq": 105,
-      "text": "LANE STATE (2026-12-10 13:49Z by date -u). Worktree ~/Devel/scratch/intent-ic/wt-371. Group A is rebased on main 7b98c7699, C1 included: bank 1 Ie844c4a 48e12c098, bank 2 Ia8b69ff b57e81007. Bank 2 also brings the MCP search description under 4096 characters (red on main from 03bb123ea), and carries cc's error_lines rule and sentence. Its proof runs in Desk slot 01M9G3CHFQGD7R9NSVY2FFFPAQ; then the refs, patch-ids and base go to vc, who lands it before the freeze. Group B: If003637; send cc and vc the exact flags before the bank. Group C: I430ed56, I9d8d32c, I326937b, I16012ca (also path:line:column in the text face, so vc closes I4cd6f0a at its landing), If4cf5a1, I7f81d52. Then one CHANGELOG bank. One Desk slot per group, clippy at each tip, tests by name, and mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model by name for each bank that changes a dispatch row's text. Rules: no build opens a live store (rung 40), no intent use dev, no CHANGELOG line in a code bank.",
+      "text": "LANE STATE (2026-12-10 14:02Z by date -u). Worktree ~/Devel/scratch/intent-ic/wt-371. Group A landed: Ie844c4a at 2bbdcd79e and Ia8b69ff at 726ba0259, each tree equal to its bank on its paths, and both issues are closed (vc, read 2026-12-10 14:02Z by date -u). Group B: If003637, on main bee824c15, as todo 106 says. Group C: I430ed56, I9d8d32c, I326937b, I16012ca (also path:line:column in the text face, so vc closes I4cd6f0a at its landing), If4cf5a1, I7f81d52. Then one CHANGELOG bank. One Desk slot per group, clippy at each tip, tests by name, and mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model by name for each bank that changes a dispatch row's text. Rules: no build opens a live store (rung 40), no intent use dev, no CHANGELOG line in a code bank.",
       "state": "live",
       "recorded_at": "2026-12-10T10:42:07.228Z",
-      "edited_at": "2026-12-10T13:49:19.591Z"
+      "edited_at": "2026-12-10T14:02:56.840Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 106,
+      "text": "GROUP B, If003637, on vc's go (read 2026-12-10 14:02Z by date -u): items 1, 2, 3, 5 and 6. Item 4 (--replaces and body_sha256) is out: the append form closes the cost the issue names, and the MCP surface stays as it is (watch-out 44). cc's yes on items 3 and 5 stands. APPEND JOIN: the stored body with its trailing newlines removed, then one blank line, then the prose; an empty body gives the prose alone. No body_sha256 field. Base: main f4aa2c890 or later.",
+      "state": "live",
+      "recorded_at": "2026-12-10T13:56:05.939Z",
+      "edited_at": "2026-12-10T14:02:57.365Z"
     }
   ],
   "sent": [
@@ -6634,6 +6642,21 @@
       "id": "01M9G2W9YVK9VFF9SEQVJB2Z4E",
       "sender": "vc",
       "handled_at": "2026-12-10T13:48:58.678Z"
+    },
+    {
+      "id": "01M9G3RMJ5E026XJB4GMJAQ7TC",
+      "sender": "cc",
+      "handled_at": "2026-12-10T13:56:09.071Z"
+    },
+    {
+      "id": "01M9G41F7N6XTBVKFRHMTY74TB",
+      "sender": "vc",
+      "handled_at": "2026-12-10T14:02:58.358Z"
+    },
+    {
+      "id": "01M9G4320J5E3PFGJ4VRAACAND",
+      "sender": "cc",
+      "handled_at": "2026-12-10T14:02:58.543Z"
     }
   ]
 }
