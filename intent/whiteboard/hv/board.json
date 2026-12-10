@@ -2105,9 +2105,10 @@
       "node": "hv",
       "kind": "decision",
       "seq": 214,
-      "text": "(hv, 2026-12-10, first-hand in vc's window; recorded 2026-12-10 08:26Z by date -u; hv's words verbatim in quotes, the rest vc's) THE TELL ME MORE MAILTO: LINKS AND THE DARK-THEME MARK GO INTO THE SAME LOCAL TRY AS THE SITE'S NEW LINKS. hv: \"Yes, add both to the same try\". It answers vc's question: does ic add the Tell me more mailto: links (ST79fa610 package 606c9f4e) and the fix for the site's mark in the dark theme (ic's hold 55, from ac's finding) to the local try of STb92d4cd package fd5f7739, so that one try and one push close the site work and the sales thread? ic builds both on top of the site's local commit 951cab9. hv tries all of it on a local Laksa server, and the push waits for hv's word (hv directive 3).",
+      "text": "(hv, 2026-12-10, first-hand in vc's window; recorded 2026-12-10 08:26Z by date -u; hv's words verbatim in quotes, the rest vc's) THE TELL ME MORE MAILTO: LINKS AND THE DARK-THEME MARK GO INTO THE SAME LOCAL TRY AS THE SITE'S NEW LINKS. hv: \"Yes, add both to the same try\". It answers vc's question: does ic add the Tell me more mailto: links (ST79fa610 package 606c9f4e) and the fix for the site's mark in the dark theme (ic's hold 55, from ac's finding) to the local try of STb92d4cd package fd5f7739, so that one try and one push close the site work and the sales thread? ic builds both on top of the site's local commit 951cab9. hv tries all of it on a local Laksa server, and the push waits for hv's word (hv directive 3). Edited 2026-12-10 08:44Z by date -u: hv asked \"Why both?\" about the course page, which had the team training line's mailto: link and a new Tell me more button under it. On vc's word, ic removed the button and kept the line (site commit d967da4). Then hv said, first-hand in vc's window: \"yes, add the tab icon fix too\". It answers vc's question on ic's finding: the browser-tab icon is the near-black mark, so a dark browser theme hides it. ic fixes it in the same try.",
       "state": "live",
-      "recorded_at": "2026-12-10T08:26:20.760Z"
+      "recorded_at": "2026-12-10T08:26:20.760Z",
+      "edited_at": "2026-12-10T08:44:29.011Z"
     },
     {
       "node": "hv",
