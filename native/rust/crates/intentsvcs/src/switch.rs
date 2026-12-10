@@ -259,6 +259,10 @@ pub enum SwitchError {
     #[source]
     source: std::io::Error,
   },
+  #[error("no intentd is beside {binary}, so the LaunchAgent at {plist} is left as it was")]
+  NoDaemonBeside { binary: String, plist: String },
+  #[error(transparent)]
+  Enrol(#[from] crate::launchagent::LaunchAgentError),
 }
 
 impl crate::remedy::Remedy for SwitchError {
@@ -322,6 +326,10 @@ impl crate::remedy::Remedy for SwitchError {
       Self::Restart { .. } => {
         "the links are pointed; run `intent daemon restart` yourself so the new tree's daemon serves".to_string()
       }
+      Self::NoDaemonBeside { binary, .. } => format!(
+        "put the tree's `intentd` beside `{binary}` (for brew, `brew reinstall intent`), then run the same `intent use` again; or run `intent daemon stop --at-login`, so that launchd starts no intentd at login"
+      ),
+      Self::Enrol(e) => e.remedy(),
     }
   }
 }
@@ -803,6 +811,70 @@ fn answers_absent(stdout: &[u8]) -> bool {
     .ok()
     .and_then(|answer| answer.get("state")?.as_str().map(|state| state == "absent"))
     .unwrap_or(false)
+}
+
+/// What the switch wrote where no daemon ran on an enrolled Mac (issue
+/// I15f72d5).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Repointed {
+  /// The LaunchAgent plist, rewritten.
+  pub plist: PathBuf,
+  /// The `intentd` beside the new first hit, which the plist now names.
+  pub daemon: PathBuf,
+}
+
+/// [`repoint_enrolment_at`] for this operator: their dirs, this OS and their
+/// `CLAUDE_CONFIG_DIR`.
+pub fn repoint_enrolment(binary: &Path) -> Result<Option<Repointed>, SwitchError> {
+  repoint_enrolment_at(
+    &crate::userstate::dirs()?,
+    std::env::consts::OS,
+    binary,
+    crate::userstate::claude_config_dir().as_deref(),
+  )
+}
+
+/// The switch's step where no daemon ran (issue I15f72d5): on an enrolled Mac,
+/// the LaunchAgent is rewritten to name the `intentd` beside `binary`, the new
+/// first hit, and nothing is loaded.
+///
+/// **WITHOUT IT THE PLIST KEPT THE OLD TREE.** Only `daemon start --at-login`,
+/// which an enrolled restart runs, and intentd's boot heal rewrite the plist,
+/// and the heal needs a daemon that runs. So where the switch started none, the
+/// plist still named the old tree's `intentd`. Once the switch had removed that
+/// one, eg `use brew` and `~/.local/bin/intentd`, launchd could start no daemon
+/// at the next login.
+///
+/// **IT WRITES THE FILE AND LOADS NOTHING, AS THE BOOT HEAL DOES.** `launchd`
+/// reads the file at the next login, and the write starts no daemon, so a
+/// machine that ran none still runs none (issue I379750f). It does not unload
+/// the job either, because `unload -w` disables it at the next login.
+///
+/// **NO `intentd` BESIDE `binary` IS REFUSED, AND THE PLIST STAYS AS IT WAS**,
+/// because a plist that names a missing daemon is the fault this repairs. The
+/// links stay on the new tree, as they do when the restart fails. Off macOS, or
+/// with no plist, nothing is enrolled, so nothing is written.
+pub fn repoint_enrolment_at(
+  dirs: &crate::userstate::Dirs,
+  os: &str,
+  binary: &Path,
+  claude_config_dir: Option<&str>,
+) -> Result<Option<Repointed>, SwitchError> {
+  if crate::launchagent::enrolment_supported(os).is_err() || !crate::launchagent::is_enrolled(dirs)
+  {
+    return Ok(None);
+  }
+  let daemon = binary.with_file_name("intentd");
+  if !daemon.is_file() {
+    return Err(SwitchError::NoDaemonBeside {
+      binary: binary.display().to_string(),
+      plist: crate::userstate::launch_agent_plist_under(dirs)
+        .display()
+        .to_string(),
+    });
+  }
+  let plist = crate::launchagent::write_plist(dirs, &daemon, claude_config_dir)?;
+  Ok(Some(Repointed { plist, daemon }))
 }
 
 /// One link's state: absent, a link into an Intent tree, a link elsewhere, or

@@ -13,8 +13,12 @@ use std::path::{Path, PathBuf};
 
 use intentsvcs::finding::FindingClass;
 use intentsvcs::install::{MANIFEST, Tree};
+use intentsvcs::launchagent;
 use intentsvcs::remedy::Remedy;
-use intentsvcs::switch::{self, Fault, LinkState, RESTING, Serving, SwitchError, Target};
+use intentsvcs::switch::{
+  self, Fault, LinkState, RESTING, Repointed, Serving, SwitchError, Target,
+};
+use intentsvcs::userstate::Dirs;
 
 /// A fake binary that logs `$0 $*` to `log`, prints a line for `--version`,
 /// and answers `daemon status` with a live daemon.
@@ -647,4 +651,95 @@ fn the_restart_starts_no_daemon_where_none_runs() {
     !log.lines().any(|l| l.ends_with(" daemon restart")),
     "the switch restarted a daemon where none ran:\n{log}"
   );
+}
+
+/// I15f72d5: where no daemon runs on an enrolled Mac, the switch rewrites the
+/// LaunchAgent to name the `intentd` beside the new link, and the plist keeps
+/// the `CLAUDE_CONFIG_DIR` it carries.
+#[test]
+fn an_enrolled_launch_agent_follows_the_switch_where_no_daemon_runs() {
+  let p = Plant::new();
+  let root = p.dev("dev", true);
+  let lookup = path_of(vec![p.bin.clone()]);
+  let pointed = switch::point_at(Target::Dev, &p.bin, &root, None, None, &lookup).expect("use dev");
+  let dirs = Dirs::at_home(&p.base.join("home"));
+  let old = p.base.join("old/intentd");
+  let plist =
+    launchagent::write_plist(&dirs, &old, Some("/planted/claude")).expect("the old tree's plist");
+  let repointed =
+    switch::repoint_enrolment_at(&dirs, "macos", &pointed.restart_with, None).expect("repoint");
+  let daemon = p.bin.join("intentd");
+  assert_eq!(
+    repointed,
+    Some(Repointed {
+      plist: plist.clone(),
+      daemon: daemon.clone(),
+    })
+  );
+  let body = std::fs::read_to_string(&plist).expect("the plist");
+  assert!(
+    body.contains(&format!("<string>{}</string>", daemon.display())),
+    "the plist does not name the new link's intentd:\n{body}"
+  );
+  assert!(
+    !body.contains(&old.display().to_string()),
+    "the plist still names the old tree:\n{body}"
+  );
+  assert_eq!(
+    launchagent::carried_claude_config_dir(&dirs).as_deref(),
+    Some("/planted/claude")
+  );
+}
+
+/// I15f72d5: a machine with no LaunchAgent is not enrolled, so the switch
+/// writes none.
+#[test]
+fn the_switch_writes_no_launch_agent_where_none_was() {
+  let p = Plant::new();
+  let root = p.dev("dev", true);
+  let lookup = path_of(vec![p.bin.clone()]);
+  let pointed = switch::point_at(Target::Dev, &p.bin, &root, None, None, &lookup).expect("use dev");
+  let dirs = Dirs::at_home(&p.base.join("home"));
+  let repointed = switch::repoint_enrolment_at(
+    &dirs,
+    "macos",
+    &pointed.restart_with,
+    Some("/planted/claude"),
+  )
+  .expect("repoint");
+  assert_eq!(repointed, None);
+  assert!(
+    !launchagent::is_enrolled(&dirs),
+    "the switch enrolled a machine that was not enrolled"
+  );
+}
+
+/// I15f72d5: where no `intentd` is beside the new first hit, the switch
+/// refuses, and the LaunchAgent stays as it was.
+#[test]
+fn a_tree_with_no_intentd_leaves_the_launch_agent_as_it_was() {
+  let p = Plant::new();
+  let lone = p.base.join("lone/bin/intent");
+  script(&lone, &p.log);
+  let dirs = Dirs::at_home(&p.base.join("home"));
+  let plist = launchagent::write_plist(&dirs, &p.base.join("old/intentd"), None)
+    .expect("the old tree's plist");
+  let before = std::fs::read_to_string(&plist).expect("the plist");
+  let refused = switch::repoint_enrolment_at(&dirs, "macos", &lone, None)
+    .expect_err("no intentd is beside the new intent");
+  assert_eq!(
+    refused.to_string(),
+    format!(
+      "no intentd is beside {}, so the LaunchAgent at {} is left as it was",
+      lone.display(),
+      plist.display()
+    )
+  );
+  let remedy = refused.remedy();
+  assert!(remedy.contains("`brew reinstall intent`"), "{remedy}");
+  assert!(
+    remedy.contains("`intent daemon stop --at-login`"),
+    "{remedy}"
+  );
+  assert_eq!(std::fs::read_to_string(&plist).expect("the plist"), before);
 }

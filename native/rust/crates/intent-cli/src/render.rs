@@ -6487,6 +6487,23 @@ fn use_verb(m: &ArgMatches) -> Result<(), Failure> {
   let restarted = switch::restart_through(&pointed.restart_with).map_err(fail)?;
   if !restarted.ran {
     println!("ok: no intentd was running, so none was started");
+    // Issue I15f72d5: an enrolled Mac's LaunchAgent follows the switch. A
+    // refusal leaves the links on the new tree, as a failed restart does.
+    let repointed = switch::repoint_enrolment(&pointed.restart_with).map_err(|e| {
+      Failure::Error(format!(
+        "error: the link set now serves the {} tree at {}, and {e}\n  remedy: {}",
+        target.as_str(),
+        pointed.root.display(),
+        e.remedy()
+      ))
+    })?;
+    if let Some(repointed) = repointed {
+      println!(
+        "ok: the LaunchAgent at {} now names {}, which launchd starts at the next login",
+        repointed.plist.display(),
+        repointed.daemon.display()
+      );
+    }
   } else if restarted.code != Some(0) {
     return Err(Failure::Error(format!(
       "error: the link set now serves the {} tree at {}, and `{} daemon restart` did not succeed ({})\n  remedy: run `intent daemon restart` so the new tree's daemon serves",
