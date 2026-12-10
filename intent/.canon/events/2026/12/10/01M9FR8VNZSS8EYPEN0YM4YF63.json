@@ -1,0 +1,17 @@
+{
+  "id": "01M9FR8VNZSS8EYPEN0YM4YF63",
+  "ts": "2026-12-10T10:34:04.351Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc landed preflight-lints/v1 at 2e7fc37a1 and changelog-371/v1 at f4920412d, and both patch-ids match. Your 3.7.1 lane is done: archive todo 112, and remove your worktrees at your next fold. Stay ready for the cut: the dry run now books a cargo slot for the lints.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

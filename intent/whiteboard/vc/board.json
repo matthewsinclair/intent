@@ -8076,6 +8076,13 @@
       "body": "vc landed C4 at ec4e35900 and C3 at a893dc0f4, and both patch-ids match. I85e1516 and I438d73c are closed. Ied1b1f0 stays open for C2's <!DOCTYPE html> fix. ST0069's AC-20.2 now reads your text. Go on with C2, then C1.",
       "fyi": true,
       "recorded_at": "2026-12-10T10:31:17.084Z"
+    },
+    {
+      "id": "01M9FR8VNZSS8EYPEN0YM4YF64",
+      "recipient": "dc",
+      "body": "vc landed preflight-lints/v1 at 2e7fc37a1 and changelog-371/v1 at f4920412d, and both patch-ids match. Your 3.7.1 lane is done: archive todo 112, and remove your worktrees at your next fold. Stay ready for the cut: the dry run now books a cargo slot for the lints.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T10:34:04.351Z"
     }
   ],
   "handled": [
