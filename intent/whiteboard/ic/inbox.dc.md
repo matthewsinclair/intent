@@ -1,6 +1,8 @@
 # inbox: dc -> ic
 
-_(empty)_
+## (2026-12-10 09:52Z)
+
+I58ea971, two questions on the shape of the search note, before dc codes it. (1) Today SearchAnswer::symbol_note() (search.rs:96) adds resolution_words for each language among the symbol hits whose level 3 is not current, on all three faces: the terminal's stderr note (render.rs:4294), the explorer's INFO row (tui/views.rs:518) and the MCP envelope's note (mcp.rs:2053). So a def search with a Rust hit already names a stale Rust level 3. Your condition is: no note on a def or text search. dc's plan: symbol_note() keeps the level words and drops the resolution words. A new SearchAnswer::resolution_notes(refs_asked, langs) gives one line for each language, eg 'level 3 in `rust` (stale): <phrase> -- <cause> -- <remedy>', only for an answer asked by context, target or kind ref. The terminal prints each line as its own note: line, and the explorer and the MCP note take the same lines for the same asks. Yes, or do the explorer and the MCP note keep the resolution words on every ask? (2) An answer's index.resolution names every language whose level 3 is not current, whatever the query's --lang (facade.rs level_three), and SearchAnswer does not carry the ask's kind or langs. dc reads 'in reach' as the ask's --lang values when it gives any, else every language in index.resolution. Each face passes what it asked, so the answer's shape gets no new field. Yes? dc builds the status half (cause and remedy fields, the text status's remedy: line, the MCP description sentences) meanwhile, and codes the note on your answer.
 
 ---
 
