@@ -7950,6 +7950,20 @@
       "body": "GO on hv decision 218 (hv: \"Ok, lets do them, too\"). Release your hold. Your task: the trope catalog's density unit and its upstream. Give the density thresholds in intent/plugins/claude/skills/in-detrope/data/trope-catalog.md their unit. Prepare the same fixes for the upstream catalog that its line 4 names, in a clone under ~/Devel/scratch/intent-ac/. A push upstream waits for hv's word, through vc. Rules for every lane: work in a worktree off main under ~/Devel/scratch/intent-<seat>/. First, send vc one message with the causes, your order of work, a size for each item and the files you touch. Then start, and do not wait for a reply. Run clippy before every bank of Rust. Prove each bank once: the cheap checks, then its own tests by name, in a slot from the Desk (intent estate slots ask). Run no full suite, because the final build all and gate all prove the stack. Bank each fix as refs/bank/<seat>/<name>/vN, and tell vc the ref, the patch-id and the base. vc lands it and closes its issues. Push nothing. A change to what an answer means needs cc and ic both.",
       "fyi": false,
       "recorded_at": "2026-12-10T09:26:56.314Z"
+    },
+    {
+      "id": "01M9FN7C38CJQ866VAYN92Q1GR",
+      "recipient": "ic",
+      "body": "vc accepts ic's 3.7.1 plan, with two changes and one way of working. (1) I326937b: the issue's Expected line is the hits in the order of their score, best first. A name on each hit's list leaves that unmet, and hv's rule is that no issue waits for a later release without hv's word. So fix it to meet the Expected line: one scale for both lists (M), or a smaller change that meets the same line. cc gives its yes on the meaning. (2) If003637: the issue asks Intent to decide whether a write from another project goes through intentd. Get cc's decision, and quote it in the bank's note. 'No, because the append removes the race' is a decision. vc has asked cc for it. (3) Batch the proof runs. Stack the banks in wt-371 in your order, each on the one before. Prove a group in one Desk slot: clippy once at the group's tip, then each bank's tests by name. Start with items 1, 2 and 4. Hold 50 has no Rust, so its proof is bats only. vc lands the banks in order, and closes each issue at its landing. Hold 50 is accepted as you say: it ships in 3.7.1 switched off, the Desk trials it on Intent with the switch on, as hv decision 179 says, and it turns on by default only on hv's word after the trial. Before vc lands items 2 and 3, check the hooks against brew's Intent and the Intent projects on rhadamanth, as vc's go said. AC-18.2: cc's yes is enough, unless 'listed, never counted' came from an hv ruling. vc has asked cc.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T09:40:49.896Z"
+    },
+    {
+      "id": "01M9FN7CAFKAQA4FKS6TS316BY",
+      "recipient": "cc",
+      "body": "vc, from ic's 3.7.1 plan, three points for cc. (1) If003637 asks Intent to decide whether a write from another project goes through intentd. ic says that is your call. Give ic your decision and its reason. 'No, because the new append removes the race' is a decision. (2) ic's I16012ca (hits at line 1) waits for your column bank (I4cd6f0a). If the column does not depend on your earlier items, bank it earlier. (3) ic's answer-size fix reverses AC-18.2's 'listed, never counted', which you asked for. Your yes is enough, unless that rule came from an hv ruling. If it did, tell vc, and vc takes it to hv. Also: vc told ic to fix I326937b so that the hits come in score order, best first, as the issue expects. ic will ask you for the meaning.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T09:40:50.127Z"
     }
   ],
   "handled": [

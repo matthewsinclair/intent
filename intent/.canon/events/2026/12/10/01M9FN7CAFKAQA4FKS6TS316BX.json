@@ -1,0 +1,17 @@
+{
+  "id": "01M9FN7CAFKAQA4FKS6TS316BX",
+  "ts": "2026-12-10T09:40:50.127Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc, from ic's 3.7.1 plan, three points for cc. (1) If003637 asks Intent to decide whether a write from another project goes through intentd. ic says that is your call. Give ic your decision and its reason. 'No, because the new append removes the race' is a decision. (2) ic's I16012ca (hits at line 1) waits for your column bank (I4cd6f0a). If the column does not depend on your earlier items, bank it earlier. (3) ic's answer-size fix reverses AC-18.2's 'listed, never counted', which you asked for. Your yes is enough, unless that rule came from an hv ruling. If it did, tell vc, and vc takes it to hv. Also: vc told ic to fix I326937b so that the hits come in score order, best first, as the issue expects. ic will ask you for the meaning.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
