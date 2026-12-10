@@ -2,11 +2,11 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: 492fa483-a5ff-46d5-8761-e6267dfb9b8c
-heartbeat_at: 2026-12-09 18:26Z
+session_id: 98d54396-7b09-46e9-a19d-3ce6c385de2d
+heartbeat_at: 2026-12-10 06:53Z
 status: active
-focus: "2026-12-09 18:26Z by date -u: holding on hv decision 206. The estate folds at 19:00Z on the Desk's order, and nothing new starts. Tomorrow's first step is todo 115: wait for vc's go on the 3.7.1 plan."
-claims: []
+focus: "2026-12-10 06:53Z by date -u: on vc's go under hv decision 211, dc banks STb92d4cd package A (5d63c5c9): Intent's tree and the tap's README name the builtwith-intent home. The bank does not land."
+claims: [STb92d4cd82c526b26/5d63c5c9]
 ---
 
 # DevX Claude (dc)
@@ -19,6 +19,7 @@ _(none)_
 
 - 3.7.1 (vc's order at 2026-12-09 09:00Z by date -u, the Desk's ask): the dry run passed while the legs' gate failed (check ownership, clippy IN-RS-CODE-002 at facade.rs:7198). Plan A, vc's recommendation, waits for hv in vc's step 2 summary: preflight lints in bin/.devbin/cut/preflight runs every check twin of a rust.yml cargo step, read from the twins, in release.preflight, and releasing.md says a seat proves a Rust bank with it. Cost: every dry run needs a cargo slot. Limit (vc): a bank proved without cargo test can ship a red test, as dc's I1be1212 and 9f8c7406 banks did (AT-00.17). Plan: ~/Devel/scratch/intent-dc/plan-a-112.md (copied there from the session scratchpad at 2026-12-09 12:49Z by date -u). Build nothing until hv's word. (edited)
 - Tomorrow's first step, on vc's order of 2026-12-09 18:25Z (hv decision 206: the estate folds at 19:00Z, and nothing new starts): pick up, then wait for vc's go on the 3.7.1 plan, which hv reviews first. In vc's draft, dc has the pipeline side: I2f02b16 (the Bash hooks), I379750f (intent use and intentd), I58ea971 (the stale level-3 status and its remedy text) and todo 112 (Plan A). With the go, read each issue and todo 112, then send vc an order of work with a size for each. Start nothing before the go. Written 2026-12-09 18:26Z by date -u.
+- STb92d4cd package A (5d63c5c9), on vc's go under hv decision 211. Bank it in a worktree under ~/Devel/scratch/intent-dc/, and do not land it: vc lands it after the transfer and gyges's proof. Proof: fmt, clippy, doc and format, then the macapp.rs remedy test and tests/unit/release_publish.bats by name, in a slot from the Desk. Ask cc to read the macapp.rs change and ic to read Intent.app's About page. The docs/install.md section for an existing user waits for gyges's commands from vc. Push the tap README change only after vc says that the tap moved. If release download URLs do not redirect, render the tap's 3.7.0 formula and cask again with the new URLs. Tell vc when the bank is ready, with its ref and the named results. Written 2026-12-10 06:53Z by date -u.
 
 ## Holds
 

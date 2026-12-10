@@ -4,11 +4,13 @@
     "moniker": "dc",
     "name": "DevX Claude",
     "role": "devx",
-    "session_id": "492fa483-a5ff-46d5-8761-e6267dfb9b8c",
-    "heartbeat_at": "2026-12-09T18:26:53.192Z",
+    "session_id": "98d54396-7b09-46e9-a19d-3ce6c385de2d",
+    "heartbeat_at": "2026-12-10T06:53:35.690Z",
     "status": "active",
-    "focus": "2026-12-09 18:26Z by date -u: holding on hv decision 206. The estate folds at 19:00Z on the Desk's order, and nothing new starts. Tomorrow's first step is todo 115: wait for vc's go on the 3.7.1 plan.",
-    "claims": [],
+    "focus": "2026-12-10 06:53Z by date -u: on vc's go under hv decision 211, dc banks STb92d4cd package A (5d63c5c9): Intent's tree and the tap's README name the builtwith-intent home. The bank does not land.",
+    "claims": [
+      "STb92d4cd82c526b26/5d63c5c9"
+    ],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
     "migrated_at": "2026-09-13T11:03:59.755Z"
@@ -4175,6 +4177,14 @@
       "text": "Tomorrow's first step, on vc's order of 2026-12-09 18:25Z (hv decision 206: the estate folds at 19:00Z, and nothing new starts): pick up, then wait for vc's go on the 3.7.1 plan, which hv reviews first. In vc's draft, dc has the pipeline side: I2f02b16 (the Bash hooks), I379750f (intent use and intentd), I58ea971 (the stale level-3 status and its remedy text) and todo 112 (Plan A). With the go, read each issue and todo 112, then send vc an order of work with a size for each. Start nothing before the go. Written 2026-12-09 18:26Z by date -u.",
       "state": "live",
       "recorded_at": "2026-12-09T18:26:49.966Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 116,
+      "text": "STb92d4cd package A (5d63c5c9), on vc's go under hv decision 211. Bank it in a worktree under ~/Devel/scratch/intent-dc/, and do not land it: vc lands it after the transfer and gyges's proof. Proof: fmt, clippy, doc and format, then the macapp.rs remedy test and tests/unit/release_publish.bats by name, in a slot from the Desk. Ask cc to read the macapp.rs change and ic to read Intent.app's About page. The docs/install.md section for an existing user waits for gyges's commands from vc. Push the tap README change only after vc says that the tap moved. If release download URLs do not redirect, render the tap's 3.7.0 formula and cask again with the new URLs. Tell vc when the bank is ready, with its ref and the named results. Written 2026-12-10 06:53Z by date -u.",
+      "state": "live",
+      "recorded_at": "2026-12-10T06:53:35.911Z"
     }
   ],
   "sent": [
@@ -7093,6 +7103,11 @@
       "id": "01M9DVC470Y681NK55GKC2A5DK",
       "sender": "vc",
       "handled_at": "2026-12-09T17:13:45.015Z"
+    },
+    {
+      "id": "01M9FBHYD81TAT3QM7TF2Z5W7B",
+      "sender": "vc",
+      "handled_at": "2026-12-10T06:53:43.030Z"
     }
   ]
 }
