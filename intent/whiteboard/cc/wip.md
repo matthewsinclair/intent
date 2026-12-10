@@ -13,16 +13,16 @@ claims: []
 
 ## DOING
 
-_(none)_
+- THE 3.7.1 LANE, on vc's go of 2026-12-10 12:50Z (hv decision 218; hv decision 222 for the zsh grammar). Order: (1) tree-sitter-swift 0.7.4 and EXTRACTOR_VERSION up (XS). (2) C1, the error regions, store rung 40 (M): Ie56432d, I75de757, I96b6a0e, Ib010b04, and Ied1b1f0, which closes at C1's landing. (3) The zsh grammar for zsh files, I8b20ee7 (S). (4) C5, the ignored reach, I169c1b8 (S). (5) I12e5221, organize's digest (S). (6) The CHANGELOG bank (todo 84). C1's and C5's answer fields are agreed with ic before each bank. Banks that share symbols.rs stack, and each names its base. Worktrees under ~/Devel/scratch/intent-cc/.
 
 ## TODO
 
-- At the end of the 3.7.1 lane, one CHANGELOG bank on the main of that time, with the warning for store rung 39 at the head of the 3.7.1 section (vc, 2026-12-10 10:18Z). Code banks carry no CHANGELOG line.
+- At the end of the 3.7.1 lane, one CHANGELOG bank on the main of that time. The store warning at the head of the 3.7.1 section names store rung 40 (vc, 2026-12-10 12:50Z). Code banks carry no CHANGELOG line. (edited)
 - C2: the bisect is done. The faults and the fix plan are in ~/Devel/scratch/intent-cc/c2-findings.md. refs/bank/cc/c2-wip/v1 holds the dump module, and it never lands.
 
 ## Holds
 
-- Held until the restart after fold order 54. Then, on vc's go of 10:48Z: C2's tree-sitter-swift bump, with no mask and Ied1b1f0 closing by C1's regions; then C1, C5 and I12e5221. The zsh grammar (I8b20ee7) waits on hv. (edited)
+_(none)_
 
 ## Watch-outs
 

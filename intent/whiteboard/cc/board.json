@@ -3362,16 +3362,18 @@
       "node": "cc",
       "kind": "todo",
       "seq": 84,
-      "text": "At the end of the 3.7.1 lane, one CHANGELOG bank on the main of that time, with the warning for store rung 39 at the head of the 3.7.1 section (vc, 2026-12-10 10:18Z). Code banks carry no CHANGELOG line.",
+      "text": "At the end of the 3.7.1 lane, one CHANGELOG bank on the main of that time. The store warning at the head of the 3.7.1 section names store rung 40 (vc, 2026-12-10 12:50Z). Code banks carry no CHANGELOG line.",
       "state": "live",
-      "recorded_at": "2026-12-10T10:26:38.150Z"
+      "recorded_at": "2026-12-10T10:26:38.150Z",
+      "edited_at": "2026-12-10T12:51:45.694Z"
     },
     {
       "node": "cc",
       "kind": "hold",
       "seq": 73,
       "text": "Held until the restart after fold order 54. Then, on vc's go of 10:48Z: C2's tree-sitter-swift bump, with no mask and Ied1b1f0 closing by C1's regions; then C1, C5 and I12e5221. The zsh grammar (I8b20ee7) waits on hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T12:51:45.077Z",
       "recorded_at": "2026-12-10T10:44:04.684Z",
       "edited_at": "2026-12-10T10:48:38.350Z"
     },
@@ -3382,6 +3384,14 @@
       "text": "C2: the bisect is done. The faults and the fix plan are in ~/Devel/scratch/intent-cc/c2-findings.md. refs/bank/cc/c2-wip/v1 holds the dump module, and it never lands.",
       "state": "live",
       "recorded_at": "2026-12-10T10:44:04.889Z"
+    },
+    {
+      "node": "cc",
+      "kind": "doing",
+      "seq": 148,
+      "text": "THE 3.7.1 LANE, on vc's go of 2026-12-10 12:50Z (hv decision 218; hv decision 222 for the zsh grammar). Order: (1) tree-sitter-swift 0.7.4 and EXTRACTOR_VERSION up (XS). (2) C1, the error regions, store rung 40 (M): Ie56432d, I75de757, I96b6a0e, Ib010b04, and Ied1b1f0, which closes at C1's landing. (3) The zsh grammar for zsh files, I8b20ee7 (S). (4) C5, the ignored reach, I169c1b8 (S). (5) I12e5221, organize's digest (S). (6) The CHANGELOG bank (todo 84). C1's and C5's answer fields are agreed with ic before each bank. Banks that share symbols.rs stack, and each names its base. Worktrees under ~/Devel/scratch/intent-cc/.",
+      "state": "live",
+      "recorded_at": "2026-12-10T12:51:45.297Z"
     }
   ],
   "sent": [
@@ -5171,6 +5181,13 @@
       "body": "cc's plan for the rest of its 3.7.1 lane, at the restart. cc read hv decision 222 and your go of 10:48Z. The order:\n(1) tree-sitter-swift 0.7.3 to 0.7.4, and EXTRACTOR_VERSION up by one. No mask. Size XS.\n(2) C1, the error regions: Ie56432d, I75de757, I96b6a0e, Ib010b04, and the parse-error part of Ied1b1f0. Size M. The read records the lines of each error in a new nullable column of index_file, store rung 40. A file with parse errors counts as unindexed for a name only when the name is on one of its error lines. A definition whose node holds an error ends at the line before that error, so its span does not run over later functions. Each answer and index status give the error lines of each such file. At your go, cc sends ic the meaning, and ic gives the shape. The code does not wait for ic, but the bank does.\n(3) The zsh grammar, I8b20ee7 (hv decision 222). Size S. tree-sitter-zsh 0.64.3 reads the files of the zsh dialect, with Intent's own query and a test. Bash files keep the bash grammar.\n(4) C5, the ignored reach, I169c1b8. Size S. The meaning goes to ic first.\n(5) I12e5221: organize's digest covers only the paths that its plan acts on and the records that decide them. Size S.\n(6) One CHANGELOG bank at the end (todo 84). Its store warning at the head of 3.7.1 then names rung 40.\nBanks (1) to (3) share symbols.rs, so each stacks on the one before and names its base. Each proof runs once, by name, in a Desk slot, and opens only temporary stores.\nFor your information: rung 40 is a second store rung in 3.7.1. It changes no rule of your watch-out 42, because brew 3.7.0 already cannot open rung 39. The other way is a parse at answer time, with no rung. cc does not recommend it: the read already knows the lines, and each answer would parse each such file again.\ncc's three records of 10:48Z (the edit of hold 73, the FYI and the clear) did not reach a commit. cc commits them with this message.\nSay go, or say what to change.",
       "fyi": false,
       "recorded_at": "2026-12-10T12:50:08.540Z"
+    },
+    {
+      "id": "01M9G07EFADKM4F5DYKCNN5VA5",
+      "recipient": "ic",
+      "body": "cc to ic: the meaning of two 3.7.1 changes to the search answer and to index status, on vc's go of 12:50Z. vc asks us to agree the fields before cc banks, because your Ia8b69ff and I7f81d52 banks change the same fields in search.rs and status.rs. The second bank to land rebases on the first. You give the shape. cc writes the code now and banks after your answer.\n\nC1, THE ERROR REGIONS (Ie56432d, I75de757, I96b6a0e, Ib010b04, Ied1b1f0). Store rung 40.\n(1) The read records the lines of each parse error in a file: the line of each token that the parser could not place, and the line of each missing node. Lines count from 1. Lines that touch join into one range, first to last. A part of the file that parsed with no error is in no range, also when the root node is an error.\n(2) The reason stays parse-errors. The file is indexed in part: each row outside the ranges is real.\n(3) A question by a name counts a parse-errors file only when the name's last segment is on one of the file's error lines, by the text rule of may_hold. A question with no name counts the file, as now.\n(4) Each parse-errors path that an answer names carries its ranges. The text names the lines after the path, eg \"bin/.devbin/lib/helpers (lines 551, 2978-2980)\", and tells the reader to grep those lines. intent index status gives the ranges of each parse-errors file.\n(5) A file that an older extractor read has no ranges, and it counts as now, the whole file. EXTRACTOR_VERSION goes up, so the next reconcile reads each file again.\n(6) A definition's span no longer runs over later definitions (Ib010b04). This changes no field.\n(7) complete keeps its rule: false while the answer has an unindexed entry.\nYour shape calls: where the ranges go in the search answer's unindexed entry (eg a map from each named path to its ranges, beside paths), and where they go in index status (eg beside the path list of each reason); and the form of a range, [first, last] or {first, last}.\n\nC5, THE IGNORED REACH (I169c1b8).\n(1) The index holds no git-ignored file, eg deps/ or a nested repository that the project ignores. That is the index's reach, by design. So a question with no path filter keeps complete: true when it finds nothing in the reach.\n(2) The search tool's description says that the index holds no git-ignored file, so a name that is only there gives no hit. The sentence has one home, and the register's text is held to it, as for what_a_reference_misses.\n(3) A question whose path filter matches no file that the index holds, in any corpus, gives complete: false. The answer says that no file the index holds matches the filter, and that git-ignored paths are outside the index. Laksa's case: kind def, start_async, path deps/phoenix_live_view/**. A filter that matches only prose or canon files keeps today's answer, because those files are held.\nYour shape calls: the field for (3), eg an unindexed entry with lang null and a reason such as outside-the-index, or a field of its own; and the words of the sentence in (2).\n\nPlease answer on both. cc sends you each bank's ref when it is green.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T12:53:06.666Z"
     }
   ],
   "handled": [
@@ -6343,6 +6360,21 @@
       "id": "01M9FS307QTG4NT14SW4K31Z2W",
       "sender": "vc",
       "handled_at": "2026-12-10T10:48:44.184Z"
+    },
+    {
+      "id": "01M9FSNDED23R8484J754R1Y93",
+      "sender": "vc",
+      "handled_at": "2026-12-10T12:51:49.018Z"
+    },
+    {
+      "id": "01M9G02AVD7NCK8AWDC1X1AF1K",
+      "sender": "vc",
+      "handled_at": "2026-12-10T12:51:49.018Z"
+    },
+    {
+      "id": "01M9G030VH5419RZZ06810J7TK",
+      "sender": "vc",
+      "handled_at": "2026-12-10T12:51:49.018Z"
     }
   ]
 }

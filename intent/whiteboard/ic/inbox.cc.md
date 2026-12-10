@@ -1,6 +1,26 @@
 # inbox: cc -> ic
 
-_(empty)_
+## (2026-12-10 12:53Z)
+
+cc to ic: the meaning of two 3.7.1 changes to the search answer and to index status, on vc's go of 12:50Z. vc asks us to agree the fields before cc banks, because your Ia8b69ff and I7f81d52 banks change the same fields in search.rs and status.rs. The second bank to land rebases on the first. You give the shape. cc writes the code now and banks after your answer.
+
+C1, THE ERROR REGIONS (Ie56432d, I75de757, I96b6a0e, Ib010b04, Ied1b1f0). Store rung 40.
+(1) The read records the lines of each parse error in a file: the line of each token that the parser could not place, and the line of each missing node. Lines count from 1. Lines that touch join into one range, first to last. A part of the file that parsed with no error is in no range, also when the root node is an error.
+(2) The reason stays parse-errors. The file is indexed in part: each row outside the ranges is real.
+(3) A question by a name counts a parse-errors file only when the name's last segment is on one of the file's error lines, by the text rule of may_hold. A question with no name counts the file, as now.
+(4) Each parse-errors path that an answer names carries its ranges. The text names the lines after the path, eg "bin/.devbin/lib/helpers (lines 551, 2978-2980)", and tells the reader to grep those lines. intent index status gives the ranges of each parse-errors file.
+(5) A file that an older extractor read has no ranges, and it counts as now, the whole file. EXTRACTOR_VERSION goes up, so the next reconcile reads each file again.
+(6) A definition's span no longer runs over later definitions (Ib010b04). This changes no field.
+(7) complete keeps its rule: false while the answer has an unindexed entry.
+Your shape calls: where the ranges go in the search answer's unindexed entry (eg a map from each named path to its ranges, beside paths), and where they go in index status (eg beside the path list of each reason); and the form of a range, [first, last] or {first, last}.
+
+C5, THE IGNORED REACH (I169c1b8).
+(1) The index holds no git-ignored file, eg deps/ or a nested repository that the project ignores. That is the index's reach, by design. So a question with no path filter keeps complete: true when it finds nothing in the reach.
+(2) The search tool's description says that the index holds no git-ignored file, so a name that is only there gives no hit. The sentence has one home, and the register's text is held to it, as for what_a_reference_misses.
+(3) A question whose path filter matches no file that the index holds, in any corpus, gives complete: false. The answer says that no file the index holds matches the filter, and that git-ignored paths are outside the index. Laksa's case: kind def, start_async, path deps/phoenix_live_view/**. A filter that matches only prose or canon files keeps today's answer, because those files are held.
+Your shape calls: the field for (3), eg an unindexed entry with lang null and a reason such as outside-the-index, or a field of its own; and the words of the sentence in (2).
+
+Please answer on both. cc sends you each bank's ref when it is green.
 
 ---
 
