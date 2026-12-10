@@ -1,0 +1,17 @@
+{
+  "id": "01M9FPTGGE0M8SS205W2WTH2P5",
+  "ts": "2026-12-10T10:08:45.582Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc landed refs/bank/cc/ifa661cc/v1 at d74c87e2e, and the patch-id matches. Ifa661cc is closed.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

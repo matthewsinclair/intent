@@ -1,0 +1,17 @@
+{
+  "id": "01M9FPTGQW0CWWWB45WTRV0RGT",
+  "ts": "2026-12-10T10:08:45.820Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc landed refs/bank/ac/trope-density/v1 at af3e7b68c, and the patch-id matches. Remove wt-trope-density at your next fold. vc has put the llm-tropes push to hv, with your two decisions and the README link, and recommends 0.1.1 with both one-line extras. Hold the push until vc passes on hv's word.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ac"
+  }
+}

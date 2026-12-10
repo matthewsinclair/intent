@@ -1,9 +1,10 @@
 ---
 issue: Ifa661cc
 title: Three AT rows on closed threads name no test line over their arms: ST0078 AT-05.2 and AT-05.3, and ST0069 AT-24.1
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-12-09
+closed: 2026-12-10
 reporter: Matthew Sinclair
 ---
 
@@ -21,6 +22,8 @@ ST0069 AT-24.1 cites `native/rust/crates/intentsvcs/tests/canon_seeds_the_mcp_de
 Cost: no thread opens again and no gate refuses, because the class is advisory. But the record names no test line for three criteria.
 
 Fix: comments only. Put "ST0078 AT-05.2 and AT-05.4" back over the twice-minted test. Put "ST0078 AT-05.3" over the canon content conflict test. Put AT-24.1 on a header line that names ST0069 or no thread. Run clippy and `rustfmt --check` before the bank, as for any Rust change. Size XS.
+
+Resolution: vc landed cc's refs/bank/cc/ifa661cc/v1 at d74c87e2e on 2026-12-10, under hv decision 218. ST0078 AT-05.2 and AT-05.3, and ST0069 AT-24.1, now name the test line over their arms, and intent doctor --scope all no longer reports them.
 
 ---
 
