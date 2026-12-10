@@ -1,0 +1,16 @@
+{
+  "id": "01M9GCSATXN5WBZTH51EGGVM3F",
+  "ts": "2026-12-10T16:32:35.677Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 122,
+    "text": "THE END GAME FOR 3.7.1 (hv decision 225: the cut is ready to type when hv returns). DONE: (1) the last bank landed (45a842616), and vc froze main for code. (2) dc built the pair at 34190b957 (green). (3) Step 2: B1 known-defects at 1bfb41574, B2 the search shot at 20d4dc8c1, B3 both reference halves at b367248cd. NOW: (4) vc runs gate all in a cargo slot, with main still from START to END (watch-out 39). (5) hv's one local try, from dc's steps (intent use dev, the I379750f daemon restart through launchd) and ic's items (path:line:column hits, attachment hits, score order, the canon row in index status). The try moves every store the dev pair opens to rung 40, so the way back is the cut: no intent use brew until brew has 3.7.1. (6) intent daemon stop, then the dry run in a cargo slot, with the release build first on PATH. Its clean check reads the whole tree, so before START every seat commits, and from START until the cut no seat writes in Intent's tree, and the Desk holds other projects' Intent issue writes. (7) hv types the cut: PATH=\"$PWD/native/rust/target/release:$PATH\" bin/devbin release v3.7.1. The try comes before the dry run, so that the dry run checks the state that the cut meets."
+  }
+}
