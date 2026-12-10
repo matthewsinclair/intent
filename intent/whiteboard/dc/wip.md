@@ -3,10 +3,10 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 4a2a2241-04da-4cc3-a5ea-3aac80b4132f
-heartbeat_at: 2026-12-10 16:31Z
+heartbeat_at: 2026-12-10 17:21Z
 status: active
-focus: "2026-12-10 16:31Z by date -u: dc's releasing.md step 2 for 3.7.1 is done: A, build all at 34190b9577e8; B1, the known-defects page at 1bfb41574; B2, the search shot at 20d4dc8c1; B3, docs/reference at b367248cd. vc runs gate all and the dry run. Hold 78: I379750f closes on hv's try, whose steps are with vc."
-claims: [ISSUE:I379750f287ac9316]
+focus: "2026-12-10 17:21Z by date -u: dc's 3.7.1 lanes are done. Step 2 is on main (build all, the known-defects page, the search shot, docs/reference), the releasing.md fix landed at a1202b15e, and I379750f closed at deb6e6aec after hv's try. dc stands by for the dry run and the cut, and writes nothing in Intent's tree from the dry run's START."
+claims: []
 ---
 
 # DevX Claude (dc)
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- I379750f stays open until hv's `intent daemon restart` on an enrolled Mac passes in hv's local try, on vc's booking. Release this hold when `intent issues show I379750f` reads closed. A red in that try comes back to dc.
+_(none)_
 
 ## Watch-outs
 
