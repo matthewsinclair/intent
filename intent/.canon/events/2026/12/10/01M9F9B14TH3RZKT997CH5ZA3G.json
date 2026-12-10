@@ -1,0 +1,16 @@
+{
+  "id": "01M9F9B14TH3RZKT997CH5ZA3G",
+  "ts": "2026-12-10T06:13:06.842Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 208,
+    "text": "(hv, 2026-12-10, first-hand in ac's window, in two words: the first read by ac by 06:04Z and the second by 06:12Z, on ac's date -u; relayed to vc by ac, not heard first-hand by vc; recorded 2026-12-10 06:05Z by date -u, and edited 2026-12-10 06:13Z by date -u for the second word; the wording ac's and vc's, not hv's verbatim) THE INTENT SITE GETS A slack LINK IN ITS HEADER NAV AND IN ITS FOOTER, AND IT IS PUBLISHED NOW. The link goes to the Agentic Engineering Slack, https://builtwithagents.slack.com. In the header nav, it sits left of course. In the footer, it is the first link, and the Mixed with Laksa credit sits centred above the copyright, in one block at the footer's right end. ac changes only theme/layout.liquid in Sites/intent, runs dlscan, and pushes main to local and upstream, with no force, no tag and no deploy: 7bd1f28 for the header, b8be386 for the footer. hv checks the live site. The change does not touch the Tell me more mailto: links (vc todo 119)."
+  }
+}
