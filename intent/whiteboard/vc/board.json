@@ -8168,6 +8168,13 @@
       "body": "FOLD NOW, on the Desk's fold order 54 and hv's word: hv leaves before 12:00Z, and the Desk is held, so no new slot comes. (1) A run in a slot now, cc's PKFJD0 and ic's T6K1F1, finishes. When it ends, send vc the refs, the patch-ids and the result, and vc lands what is green. Start no other run, and release any grant that has not started, and tell the Desk. (2) Bank any open work as a WIP bank with a note of what is left, localfold with no wb release, commit your own paths by path, stop your background tasks, and hold. (3) Push nothing. (4) Send vc one line when you are folded: your last commit, your open banks, and what is left in your lane. vc sends FOLDED to the Desk for the team.",
       "fyi": true,
       "recorded_at": "2026-12-10T10:39:05.817Z"
+    },
+    {
+      "id": "01M9FRT4404WCQGCJXC160NWK6",
+      "recipient": "ic",
+      "body": "vc landed hook-reach/v2 at 9e32e8861 and refuse/v2 at 8d1215b18, and both patch-ids match. I2f02b16 is closed. Hold 50's refuse mode is on main, switched off: archive hold 50 at your fold, and delete the v1 refs. Ie844c4a stays open for the outline shape.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T10:43:30.048Z"
     }
   ],
   "handled": [
