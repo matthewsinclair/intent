@@ -3856,7 +3856,7 @@ The DOING / TODO / DONE view of the threads and work packages of every registere
     - ST0076 WP-04 (AC-04.1): a flag of its own and not more words for `--kind`, on vc's ruling of 2026-09-17 -- one word carrying two vocabularies meant `--kind def` read as every definition to one caller and as an Elixir public clause to another. The roster is derived from the index's own queries for the languages in scope, and an unknown subkind is refused with that roster.
     - **arity:** 1..n
     - **disposition:** keep
-  - `--in` `<container>` (string) -- Keep only symbols inside this container (a module, impl, trait or type), named whole or by its last segment; with no query it lists them
+  - `--in` `<container>` (string) -- Keep only symbols inside this container (a module, impl, trait or type), named whole or by its last segment; with no query it lists them. With `context`, it picks the definitions: a reference that level 3 resolved is kept when it resolves to one of them, and a reference at level 1 or 2 is kept as a name match, which says nothing of what it calls
     - ST0076 WP-04 (AC-04.1): matched against the symbol's `container` column, whole or after its last `::` or `.`, so `--in AddressError` finds a method whose container is `errors::AddressError`. A hit with no container is left out.
     - **disposition:** keep
   - `--target` `<target>` (string) -- Keep only references resolved to this definition, spelled exactly as a hit's `target` prints it (a callable Rust target ends in `()`, an Elixir one in its `/arity`); with no query it lists them

@@ -1733,6 +1733,39 @@ impl SymbolFacts {
   }
 }
 
+/// A definition that `in` picked for a context answer: its file and its
+/// lines (issue If4cf5a1).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Picked {
+  pub path: String,
+  pub start_line: u32,
+  pub end_line: u32,
+}
+
+/// Whether a context answer with `in` keeps the reference `hit`, given the
+/// definitions that `in` picked (issue If4cf5a1).
+///
+/// A reference that level 3 resolved is kept when it resolves into a picked
+/// definition. A reference read at level 1 or 2 is a name match, and it stays
+/// one: it is kept, and nothing says that it calls a picked definition.
+/// Before this, `in` kept only the references inside the container, so a
+/// context answer with `in` showed no caller outside it.
+pub fn resolves_into(hit: &Hit, picked: &[Picked]) -> bool {
+  let Some(resolved) = hit
+    .symbol
+    .as_ref()
+    .and_then(|facts| facts.resolved.as_ref())
+  else {
+    return true;
+  };
+  picked.iter().any(|definition| {
+    resolved.target_path.as_deref() == Some(definition.path.as_str())
+      && resolved
+        .target_line
+        .is_some_and(|line| (definition.start_line..=definition.end_line).contains(&line))
+  })
+}
+
 /// A definition a resolved reference names, spelled as the `resolved` columns
 /// it is read from (ST0076 WP-07).
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
@@ -3154,6 +3187,34 @@ mod tests {
         candidates: Vec::new(),
       }),
     }
+  }
+
+  /// Issue If4cf5a1: a reference that level 3 resolved is kept when it
+  /// resolves into a picked definition, and one read at level 1 or 2 is kept
+  /// as a name match.
+  #[test]
+  fn a_reference_is_kept_by_where_level_three_resolved_it() {
+    let picked = [Picked {
+      path: "src/policy.rs".to_string(),
+      start_line: 10,
+      end_line: 20,
+    }];
+    let resolved = |path: &str, line: u32| {
+      let mut hit = reference("src/host.rs", "config");
+      if let Some(facts) = hit.symbol.as_mut() {
+        facts.level = 3;
+        facts.resolved = Some(ResolvedTarget {
+          target: "crate::Policy::config()".to_string(),
+          target_path: Some(path.to_string()),
+          target_line: Some(line),
+        });
+      }
+      hit
+    };
+    assert!(resolves_into(&reference("src/host.rs", "config"), &picked));
+    assert!(resolves_into(&resolved("src/policy.rs", 12), &picked));
+    assert!(!resolves_into(&resolved("src/other.rs", 12), &picked));
+    assert!(!resolves_into(&resolved("src/policy.rs", 21), &picked));
   }
 
   fn row(path: &str, line: u32, name: &str, target: &str) -> Row {

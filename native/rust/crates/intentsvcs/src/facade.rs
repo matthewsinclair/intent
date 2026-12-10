@@ -7106,7 +7106,7 @@ impl Facade {
     } else {
       Vec::new()
     };
-    let structural = self.structural_hits(&symbols, ask, &level_three, &mut index)?;
+    let structural = self.structural_hits(&symbols, ask, None, &level_three, &mut index)?;
     // Issue 0548: a question only the structural tier answers names the
     // languages it could not see. That tier reads the symbols named by the
     // query, so the query is the name (hv decision 162).
@@ -7271,14 +7271,23 @@ impl Facade {
   /// resolved rows are read once, for a file that holds a kept row. As before,
   /// a file has resolved rows only when a reference of the file is among the
   /// rows given.
+  /// `picked` holds the definitions that `in` picked for a context answer
+  /// (issue If4cf5a1). With it, `in` judges the definitions alone, and
+  /// [`crate::search::resolves_into`] judges each reference.
   fn structural_hits(
     &self,
     symbols: &[crate::index::symbols::Symbol],
     ask: &crate::search::SearchQuery,
+    picked: Option<&[crate::search::Picked]>,
     level_three: &LevelThree,
     index: &mut crate::search::IndexFreshness,
   ) -> Result<Vec<crate::search::Hit>, FacadeError> {
     use std::collections::{BTreeMap, BTreeSet};
+    // Every filter but `in`, for a reference in a context answer.
+    let wide = crate::search::SearchQuery {
+      container: None,
+      ..ask.clone()
+    };
     let referenced: BTreeSet<&str> = if level_three.stored {
       symbols
         .iter()
@@ -7288,9 +7297,10 @@ impl Facade {
     } else {
       BTreeSet::new()
     };
+    let first = if picked.is_some() { &wide } else { ask };
     let untargeted = crate::search::SearchQuery {
       target: None,
-      ..ask.clone()
+      ..first.clone()
     };
     let (kept, mut hits_of): (Vec<&crate::index::symbols::Symbol>, Vec<crate::search::Hit>) =
       symbols
@@ -7318,7 +7328,13 @@ impl Facade {
       }
       let rows = resolved.get(path).map_or(&[][..], Vec::as_slice);
       crate::search::resolve_hit(&mut hit, symbol.span.start_line, rows, &level_three.stale);
-      if ask.keeps(&hit) {
+      let keep = match picked {
+        Some(picked) if hit.kind == crate::search::HitKind::Ref => {
+          wide.keeps(&hit) && crate::search::resolves_into(&hit, picked)
+        }
+        _ => ask.keeps(&hit),
+      };
+      if keep {
         if hit.stale {
           index.mark_stale(hit.path.clone());
         }
@@ -7574,6 +7590,33 @@ impl Facade {
   /// **THE HIT CARRIES NO CLAIM ABOUT THE DISK YET** (issue Iedc5a6c): no
   /// span, no place, no line, and not stale. [`Self::structural_hits`] judges it first,
   /// and a kept hit takes its file's [`FileClaim`].
+  /// The definitions that `in` picks for a context answer (issue If4cf5a1):
+  /// each definition of the name in that container, in the languages asked.
+  /// The other filters narrow what the answer shows, and not what a
+  /// reference may resolve to.
+  fn picked(
+    symbols: &[crate::index::symbols::Symbol],
+    ask: &crate::search::SearchQuery,
+  ) -> Vec<crate::search::Picked> {
+    let picking = crate::search::SearchQuery {
+      container: ask.container.clone(),
+      langs: ask.langs.clone(),
+      ..crate::search::SearchQuery::default()
+    };
+    symbols
+      .iter()
+      .filter(|symbol| {
+        symbol.kind == crate::index::symbols::SymbolKind::Def
+          && picking.keeps(&Self::structural_hit(symbol))
+      })
+      .map(|symbol| crate::search::Picked {
+        path: symbol.path.clone(),
+        start_line: symbol.span.start_line,
+        end_line: symbol.span.end_line,
+      })
+      .collect()
+  }
+
   fn structural_hit(symbol: &crate::index::symbols::Symbol) -> crate::search::Hit {
     use crate::search::{Hit, HitKind};
     Hit {
@@ -7748,7 +7791,14 @@ impl Facade {
     // mine went and this calls theirs.
     let mut index = self.index_freshness()?;
     index.resolution = level_three.states.clone();
-    let hits = self.structural_hits(symbols, ask, &level_three, &mut index)?;
+    // Issue If4cf5a1: a question by name with `in` asks for the definitions in
+    // that container and the references to them, so `in` picks the
+    // definitions, and each reference is judged against them.
+    let picked = match (&asked, &ask.container) {
+      (Asked::Name(_), Some(_)) => Some(Self::picked(symbols, ask)),
+      _ => None,
+    };
+    let hits = self.structural_hits(symbols, ask, picked.as_deref(), &level_three, &mut index)?;
     match asked {
       Asked::Outline(path) => {
         let declared = &self.project.config().languages;

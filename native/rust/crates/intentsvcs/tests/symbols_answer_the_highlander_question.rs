@@ -453,6 +453,71 @@ fn a_context_question_by_a_last_segment_finds_the_definition_and_its_references(
   );
 }
 
+/// Issue If4cf5a1: with `context`, `in` picks the definitions, so the one in
+/// another container goes. A reference read at level 1 is a name match, and
+/// it stays, though it sits outside the container.
+#[test]
+fn a_context_question_with_in_picks_the_definitions_and_keeps_the_calls() {
+  let fx = Fixture::new();
+  let def = |path: &str, container: &str| {
+    parsed(
+      path,
+      "rust",
+      "config",
+      SymbolKind::Def,
+      "method",
+      2,
+      Some(container),
+    )
+  };
+  plant(
+    &fx,
+    &[
+      ("policy.rs", "impl Policy {\n  fn config() {}\n}\n"),
+      ("other.rs", "impl Other {\n  fn config() {}\n}\n"),
+      (
+        "host.rs",
+        "impl Host {\n  fn run() { policy.config(); }\n}\n",
+      ),
+    ],
+    &[
+      def("policy.rs", "Policy"),
+      def("other.rs", "Other"),
+      parsed(
+        "host.rs",
+        "rust",
+        "config",
+        SymbolKind::Ref,
+        "call",
+        2,
+        Some("Host"),
+      ),
+    ],
+  );
+  let answer = fx
+    .facade_on_disk()
+    .context(
+      "config",
+      &SearchQuery {
+        container: Some("Policy".to_string()),
+        ..SearchQuery::default()
+      },
+    )
+    .expect("the context question answered");
+  let mut hits: Vec<_> = answer
+    .groups
+    .iter()
+    .flat_map(|g| g.hits.iter())
+    .map(|h| (h.kind, h.path.as_str()))
+    .collect();
+  hits.sort_unstable_by_key(|(_, path)| *path);
+  assert_eq!(
+    hits,
+    vec![(HitKind::Ref, "host.rs"), (HitKind::Def, "policy.rs")],
+    "the picked definition and the call outside its container: {answer:?}"
+  );
+}
+
 /// Issue Id8c1962's limit: a part of a segment is not a name, so `Text` finds
 /// no `Laksa.LogText`. The read narrows to every name that holds the asked
 /// text, and the rule must still judge each row.

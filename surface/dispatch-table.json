@@ -6814,7 +6814,7 @@
           "spellings": ["--in"],
           "type": "string",
           "value": "<container>",
-          "help": "Keep only symbols inside this container (a module, impl, trait or type), named whole or by its last segment; with no query it lists them",
+          "help": "Keep only symbols inside this container (a module, impl, trait or type), named whole or by its last segment; with no query it lists them. With `context`, it picks the definitions: a reference that level 3 resolved is kept when it resolves to one of them, and a reference at level 1 or 2 is kept as a name match, which says nothing of what it calls",
           "disposition": "keep",
           "note": "ST0076 WP-04 (AC-04.1): matched against the symbol's `container` column, whole or after its last `::` or `.`, so `--in AddressError` finds a method whose container is `errors::AddressError`. A hit with no container is left out."
         },
