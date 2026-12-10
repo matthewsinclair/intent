@@ -6999,10 +6999,14 @@ impl Facade {
         lang: None,
         path: section.file.clone(),
         span: match located {
-          Located::At(line) => Some(Span::line(line)),
+          Located::At(at) => Some(Span::line(at.line)),
           _ => None,
         },
-        at: None,
+        // Issue I16012ca: the place of the match, where the body holds it.
+        at: match located {
+          Located::At(at) if row.at.is_some() => Some(at),
+          _ => None,
+        },
         // Its rank in its list, which `rank_in_list` gives below.
         score: 0.0,
         snippet: snippet(&section.body, row.at),
@@ -7052,10 +7056,14 @@ impl Facade {
         lang: self.lang_of(&section.path)?,
         path: section.path.clone(),
         span: match located {
-          Located::At(line) => Some(Span::line(line)),
+          Located::At(at) => Some(Span::line(at.line)),
           _ => None,
         },
-        at: None,
+        // Issue I16012ca: the place of the match, where the body holds it.
+        at: match located {
+          Located::At(at) if row.at.is_some() => Some(at),
+          _ => None,
+        },
         // Its rank in its list, which `rank_in_list` gives below.
         score: 0.0,
         snippet: snippet(&section.body, row.at),
@@ -7843,13 +7851,7 @@ impl Facade {
     let Some(found) = find(&bytes, body.as_bytes()) else {
       return Located::Moved;
     };
-    let upto = found + at.unwrap_or(0);
-    let line = bytes[..upto.min(bytes.len())]
-      .iter()
-      .filter(|byte| **byte == b'\n')
-      .count() as u32
-      + 1;
-    Located::At(line)
+    Located::At(crate::search::position_at(&bytes, found + at.unwrap_or(0)))
   }
 
   /// `intent agents generate` -- render `AGENTS.md` from current project

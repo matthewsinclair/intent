@@ -152,6 +152,42 @@ fn prose_and_code() -> (Fixture, intentsvcs::facade::Facade) {
   (fx, f)
 }
 
+/// Issue I16012ca: a lexical hit on code names the line that holds the most
+/// of the query's words, and the column, in characters, where that line's
+/// first match starts. A common word on an earlier line does not win.
+#[test]
+fn a_lexical_hit_names_the_line_and_column_of_its_match() {
+  let fx = Fixture::new();
+  let source = "//! The terminal.\n\nfn main() {}\n\n/// Ça: follow the store as it changes.\nfn follow_the_store() {}\n";
+  fx.write_file("src/run.rs", source);
+  let mut f = fx.facade();
+  f.index_rebuild().expect("the index was built");
+  let answer = f
+    .search_all("follow the store", &SearchQuery::default())
+    .expect("the search answered");
+  let hit = answer.groups[0]
+    .hits
+    .iter()
+    .find(|hit| hit.path == "src/run.rs")
+    .unwrap_or_else(|| panic!("the source file matched: {answer:?}"));
+
+  let (index, text) = source
+    .lines()
+    .enumerate()
+    .find(|(_, text)| text.contains("follow the store"))
+    .expect("the fixture's line");
+  let line = u32::try_from(index).expect("a small line number") + 1;
+  let before = &text[..text.find("follow").expect("the first match")];
+  let column = u32::try_from(before.chars().count()).expect("a short line") + 1;
+  assert_eq!(
+    hit.at.map(|at| (at.line, at.column)),
+    Some((line, column)),
+    "{hit:?}"
+  );
+  assert_eq!(hit.span.as_ref().map(|span| span.start_line), Some(line));
+  assert_eq!(hit.place(), format!("src/run.rs:{line}:{column}"));
+}
+
 /// Issue I326937b: each lexical hit's score is its rank in its own list, from
 /// 1, so the group's hits come in score order, best first, and a tie comes
 /// prose first. Each lexical hit names its list.

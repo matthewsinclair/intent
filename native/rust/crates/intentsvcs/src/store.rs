@@ -2824,8 +2824,9 @@ fn enum_from<T: serde::de::DeserializeOwned>(wire: &str) -> Result<T, StoreError
 /// which is which.
 pub struct SearchRow {
   pub section: DocSection,
-  /// Byte offset of the first match within `section.body`, when the engine
-  /// located one (issue 0195).
+  /// Byte offset within `section.body` of the first match on the line that
+  /// holds the most matched tokens, when the engine located one (issues 0195
+  /// and I16012ca).
   pub at: Option<usize>,
   /// FTS5's own rank for this row. Negative, lower is better, and comparable
   /// only against other rows of the same query.
@@ -2835,16 +2836,13 @@ pub struct SearchRow {
 #[derive(Debug, Clone)]
 pub struct SourceRow {
   pub section: crate::index::source::Section,
-  /// Where in the body the match begins, when the highlighter could say.
+  /// Where in the body the best line's first match begins, when the
+  /// highlighter could say (issue I16012ca).
   pub at: Option<usize>,
   /// FTS5's own rank, carried rather than recomputed, and comparable only
   /// within this tier.
   pub rank: f64,
 }
-
-/// The mark [`Store::search_hits`] asks `highlight()` to put before each
-/// matched token. Private-use, so authored prose does not carry it.
-const MATCH_MARK: char = '\u{E000}';
 
 /// Which half of the prose table a write owns.
 ///
@@ -8906,30 +8904,33 @@ impl Store {
     Ok(out)
   }
 
-  /// [`Self::search`], with each hit's first match in its BODY located by
-  /// the engine: the byte offset in `body` where FTS5 marked a matched
-  /// token, or `None` when the match is in the heading alone (issue 0195).
+  /// [`Self::search`], with each hit's match in its BODY located by the
+  /// engine: the byte offset in `body` of the first match on the line that
+  /// holds the most matched tokens, or `None` when the match is in the
+  /// heading alone (issue 0195).
   ///
   /// **THE ENGINE LOCATES IT, THROUGH `highlight()` ON THE SAME QUERY.** A
   /// Rust re-match of the operator's expression would be a second matcher
   /// that agrees with FTS5's tokenizer, stemming and operators only until it
-  /// does not. `highlight` inserts a mark before each matched token and
-  /// changes nothing else, so the text before the FIRST mark is exactly
-  /// `body`'s prefix and its length is the offset. The mark is a
-  /// private-use character; a body that already carries one gets no offset
+  /// does not. `highlight` puts a mark before and after each matched token
+  /// and changes nothing else, and [`crate::search::best_match`] reads the
+  /// line and the offset from the marks (issue I16012ca). The marks are
+  /// private-use characters; a body that already carries one gets no offset
   /// rather than a guessed one.
   pub fn search_hits(&self, query: &str) -> Result<Vec<SearchRow>, StoreError> {
     let mut stmt = self.conn.prepare(
       "SELECT owner_type, owner_id, file, seq, heading, level, body, \
-       highlight(doc_sections, 6, ?2, ''), rank FROM doc_sections WHERE doc_sections MATCH ?1 \
+       highlight(doc_sections, 6, ?2, ?3), rank FROM doc_sections WHERE doc_sections MATCH ?1 \
        ORDER BY rank, file, seq",
     )?;
-    let rows = stmt.query_map(params![query, MATCH_MARK.to_string()], |row| {
+    let marks = [
+      crate::search::MATCH_OPEN.to_string(),
+      crate::search::MATCH_CLOSE.to_string(),
+    ];
+    let rows = stmt.query_map(params![query, marks[0], marks[1]], |row| {
       let section = section_from(row)?;
       let marked: String = row.get(7)?;
-      let at = marked
-        .find(MATCH_MARK)
-        .filter(|_| !section.body.contains(MATCH_MARK));
+      let at = crate::search::best_match(&section.body, &marked);
       // **FTS5's OWN RANK, CARRIED RATHER THAN RECOMPUTED.** The rows were
       // already ordered by it. It is negative and lower is better, and it is
       // comparable only within this table. Issue I326937b: a search gives
@@ -8955,10 +8956,14 @@ impl Store {
   pub fn search_source(&self, query: &str) -> Result<Vec<SourceRow>, StoreError> {
     let mut stmt = self.conn.prepare(
       "SELECT path, seq, start_line, end_line, kind, name, name_parts, body, \
-       highlight(src_sections, 7, ?2, ''), rank FROM src_sections \
+       highlight(src_sections, 7, ?2, ?3), rank FROM src_sections \
        WHERE src_sections MATCH ?1 ORDER BY rank, path, seq",
     )?;
-    let rows = stmt.query_map(params![query, MATCH_MARK.to_string()], |row| {
+    let marks = [
+      crate::search::MATCH_OPEN.to_string(),
+      crate::search::MATCH_CLOSE.to_string(),
+    ];
+    let rows = stmt.query_map(params![query, marks[0], marks[1]], |row| {
       let section = crate::index::source::Section {
         path: row.get(0)?,
         seq: row.get::<_, i64>(1)? as u32,
@@ -8970,9 +8975,7 @@ impl Store {
         body: row.get(7)?,
       };
       let marked: String = row.get(8)?;
-      let at = marked
-        .find(MATCH_MARK)
-        .filter(|_| !section.body.contains(MATCH_MARK));
+      let at = crate::search::best_match(&section.body, &marked);
       let rank: f64 = row.get(9)?;
       Ok(SourceRow { section, at, rank })
     })?;

@@ -588,9 +588,17 @@ fn a_hit_names_the_line_it_is_on_or_no_line_at_all() {
     1,
     "a phrase occurring once in one file is ONE row: {hits:?}"
   );
+  // Issue I16012ca: the row names the column of the match, in characters.
+  let column = |text: &str| {
+    text
+      .lines()
+      .find_map(|l| l.find("kestrel").map(|at| l[..at].chars().count() + 1))
+      .expect("the phrase is on a line")
+  };
+  let at = column(&on_disk);
   assert!(
-    rows[0].starts_with(&format!("intent/st/{st}/design.md:{line}  ")),
-    "the hit names line {line}, where the file has it: {hits:?}"
+    rows[0].starts_with(&format!("intent/st/{st}/design.md:{line}:{at}  ")),
+    "the hit names line {line} and column {at}, where the file has it: {hits:?}"
   );
 
   let hits = ok(root, &["search", "pelican"]);
@@ -617,7 +625,7 @@ fn a_hit_names_the_line_it_is_on_or_no_line_at_all() {
     .expect("the phrase survived the edit")
     + 1;
   assert!(
-    hits.starts_with(&format!("intent/st/{st}/design.md:{moved_line}  ")),
+    hits.starts_with(&format!("intent/st/{st}/design.md:{moved_line}:{at}  ")),
     "an edit elsewhere in the file gets a verified line at the phrase's NEW position: {hits:?}"
   );
 

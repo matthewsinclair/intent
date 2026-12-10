@@ -452,10 +452,7 @@ pub fn search_rows(answer: &intentsvcs::search::SearchAnswer) -> Vec<Row> {
       rows.push(Row::rule());
     }
     for hit in &group.hits {
-      let place = match &hit.span {
-        Some(span) => format!("{}:{}", hit.path, span.start_line),
-        None => hit.path.clone(),
-      };
+      let place = hit.place();
       // **THE NAME IS THE BARE PATH AND THE TITLE CARRIES THE LINE.** `name` is
       // what the row is ACTED ON under -- the loop opens it -- and `path:12` is
       // not a file anything can open; `title` is what the operator READS, and a

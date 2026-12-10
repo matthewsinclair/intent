@@ -4345,10 +4345,8 @@ fn report_search(
     // Where there is no line to state, the row is the file alone; the name and
     // the owner still say which section and which entity.
     for hit in &group.hits {
-      let place = match &hit.span {
-        Some(span) => format!("{}:{}", hit.path, span.start_line),
-        None => hit.path.clone(),
-      };
+      // Issue I4cd6f0a: a hit with its place on a line prints its column too.
+      let place = hit.place();
       let owner = hit.owner.as_deref().unwrap_or("-");
       // **THE KIND IS A COLUMN, FOUND BY DRIVING THE SURFACE AS A USER**
       // (2026-09-12). Without it `--outline src/parser.rs` listed

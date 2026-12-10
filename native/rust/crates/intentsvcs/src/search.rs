@@ -1595,6 +1595,20 @@ pub struct Hit {
   pub symbol: Option<SymbolFacts>,
 }
 
+impl Hit {
+  /// Where a reader goes for this hit: `path:line:column` where the hit has
+  /// its place on a line, so two hits on one line are two places (issue
+  /// I4cd6f0a), `path:line` where it has only a span, and the path alone
+  /// where it has neither. The terminal and the explorer both print it.
+  pub fn place(&self) -> String {
+    match (&self.span, &self.at) {
+      (Some(_), Some(at)) => format!("{}:{}:{}", self.path, at.line, at.column),
+      (Some(span), None) => format!("{}:{}", self.path, span.start_line),
+      (None, _) => self.path.clone(),
+    }
+  }
+}
+
 /// The two lists that the lexical tier takes in turn, each named for the
 /// corpora that it holds (issue I326937b).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -2280,8 +2294,9 @@ fn matches_from(pattern: &[u8], path: &[u8], double: bool) -> bool {
 /// comparison returns.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Located {
-  /// The 1-indexed line in the file where the match sits.
-  At(u32),
+  /// Where in the file the match sits: its line, and the column of its first
+  /// character on that line, each from 1, the column in characters.
+  At(crate::index::symbols::Position),
   /// The indexed bytes are not in that file any more.
   Moved,
   /// There is nothing on disk to make a claim about.
@@ -2296,6 +2311,83 @@ pub fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {
   haystack
     .windows(needle.len())
     .position(|window| window == needle)
+}
+
+/// The line and the column of byte `offset` in `bytes`, each from 1, the
+/// column in characters, as a symbol's place counts them (issue I16012ca).
+pub fn position_at(bytes: &[u8], offset: usize) -> crate::index::symbols::Position {
+  let before = &bytes[..offset.min(bytes.len())];
+  let line_start = before
+    .iter()
+    .rposition(|byte| *byte == b'\n')
+    .map_or(0, |newline| newline + 1);
+  crate::index::symbols::Position {
+    line: before.iter().filter(|byte| **byte == b'\n').count() as u32 + 1,
+    column: String::from_utf8_lossy(&before[line_start..])
+      .chars()
+      .count() as u32
+      + 1,
+  }
+}
+
+/// The mark that FTS5's `highlight()` puts before each token a query
+/// matched. A private-use character, so a body that holds one gives no place.
+pub const MATCH_OPEN: char = '\u{E000}';
+
+/// The mark that FTS5's `highlight()` puts after each token a query matched.
+pub const MATCH_CLOSE: char = '\u{E001}';
+
+/// Where the best line's first match starts in `body`, as a byte offset,
+/// read from `marked`, the body as FTS5's `highlight()` marked it with
+/// [`MATCH_OPEN`] and [`MATCH_CLOSE`] (issue I16012ca).
+///
+/// **A LINE HOLDS A TERM BY FTS5's OWN TOKENS.** The marks are FTS5's
+/// tokeniser and its folding at work, so a token that a prefix term matched
+/// is marked too, and no raw substring decides anything. The best line holds
+/// the most distinct matched tokens, and a tie takes the first line. Before
+/// this, the place was the first match in the body, so a query whose words
+/// include a common one named the first line that held that one word.
+///
+/// `None` when nothing in the body is marked (the match is in another
+/// column), or when the body itself holds a mark.
+pub fn best_match(body: &str, marked: &str) -> Option<usize> {
+  if body.contains([MATCH_OPEN, MATCH_CLOSE]) {
+    return None;
+  }
+  // The best line so far: its distinct matched tokens, and the byte offset in
+  // `body` of its first match. A mark never holds a newline, so the marked
+  // text splits into the body's own lines.
+  let mut best: Option<(usize, usize)> = None;
+  let mut line_start = 0;
+  for line in marked.split('\n') {
+    let mut tokens = BTreeSet::new();
+    let mut first = None;
+    let mut token: Option<String> = None;
+    let mut offset = line_start;
+    for c in line.chars() {
+      match c {
+        MATCH_OPEN => {
+          first.get_or_insert(offset);
+          token = Some(String::new());
+        }
+        MATCH_CLOSE => tokens.extend(token.take().map(|text| text.to_lowercase())),
+        other => {
+          if let Some(text) = token.as_mut() {
+            text.push(other);
+          }
+          offset += other.len_utf8();
+        }
+      }
+    }
+    if let Some(at) = first
+      && best.is_none_or(|(count, _)| tokens.len() > count)
+    {
+      best = Some((tokens.len(), at));
+    }
+    // The next line starts after this one's newline.
+    line_start = offset + 1;
+  }
+  best.map(|(_, at)| at)
 }
 
 /// The one line of `body` the match sits on, trimmed and capped.
@@ -3456,6 +3548,59 @@ mod tests {
   #[test]
   fn a_snippet_falls_back_to_the_first_line_with_text() {
     assert_eq!(snippet("\n\n  body text\n", None), "body text");
+  }
+
+  /// `body` as `highlight()` marks it, with each word in `matched` marked
+  /// wherever it occurs as a whole word.
+  fn marked(body: &str, matched: &[&str]) -> String {
+    body
+      .split_inclusive(|c: char| !c.is_alphanumeric())
+      .map(|piece| {
+        let word = piece.trim_end_matches(|c: char| !c.is_alphanumeric());
+        if matched.iter().any(|m| m.eq_ignore_ascii_case(word)) {
+          format!("{MATCH_OPEN}{word}{MATCH_CLOSE}{}", &piece[word.len()..])
+        } else {
+          piece.to_string()
+        }
+      })
+      .collect()
+  }
+
+  /// Issue I16012ca: the best line holds the most distinct matched tokens,
+  /// and its first match is the place, so a common word on an earlier line
+  /// does not win.
+  #[test]
+  fn the_line_with_the_most_matched_tokens_is_the_place() {
+    let body = "//! The terminal.\n\n/// Follow the store.\nfn follow_the_store() {}\n";
+    let at = best_match(body, &marked(body, &["follow", "the", "store"]));
+    assert_eq!(
+      at,
+      body.find("Follow"),
+      "the first line holds one word only"
+    );
+    let the = best_match(body, &marked(body, &["the"]));
+    assert_eq!(the, body.find("The"), "a tie takes the first line");
+  }
+
+  #[test]
+  fn a_body_with_no_mark_or_holding_a_mark_gives_no_place() {
+    assert_eq!(best_match("no match here", "no match here"), None);
+    let holds = format!("a {MATCH_OPEN} in the prose");
+    assert_eq!(best_match(&holds, &marked(&holds, &["prose"])), None);
+  }
+
+  /// The column counts characters, so a character of two bytes before the
+  /// match is one column.
+  #[test]
+  fn a_position_counts_its_column_in_characters() {
+    let text = "first\n// Ça: here\n";
+    let at = text.find("here").expect("fixture");
+    let place = position_at(text.as_bytes(), at);
+    let line = text[..at].matches('\n').count() as u32 + 1;
+    assert_eq!(
+      (place.line, place.column),
+      (line, "// Ça: ".chars().count() as u32 + 1)
+    );
   }
 
   #[test]
