@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "7cd7c15d-625c-4b09-bdcb-3ee684022953",
-    "heartbeat_at": "2026-12-10T13:55:31.890Z",
+    "heartbeat_at": "2026-12-10T19:34:47.932Z",
     "status": "active",
-    "focus": "2026-12-10 12:51Z by date -u: 3.7.1 (hv decision 218): every seat has its go at the restart; vc lands each bank, then books hv's try, build all, gate all and the dry run for hv's cut.",
+    "focus": "2026-12-10 19:34Z by date -u: v3.7.1 is released at b377c9399 and on every machine; the Intent team folds under the Desk's order 55 and holds until hv's morning bounce.",
     "claims": [
       "STb92d4cd82c526b26/ae548aaa"
     ],
@@ -3751,7 +3751,8 @@
       "kind": "todo",
       "seq": 121,
       "text": "THE 3.7.1 INDEX LIST (hv decision 201): the Intent issues that 3.7.1 fixes in one go. vc is the one writer of their text, and adds each case that a Claude sends. FILES THAT PARSE ARE MARKED PARSE-ERRORS: Ie56432d (bash; definitions lost in devbin's helpers and artefact.lib), I8b20ee7 (zsh), I75de757 (Elixir), I96b6a0e (Swift), Ib010b04 (wrong spans in such files). WRONG ANSWERS: I169c1b8 (complete: true for a name that the index does not hold), I430ed56 (kind attachment), I9d8d32c (a hit on a removed file), If4cf5a1 (context with in), I4cd6f0a (two references on one line), I326937b (hit order), I16012ca (a text search gives each file at line 1), I85e1516 and I438d73c (Swift spans and subkinds), Ied1b1f0 (.heex read as Elixir). SIZE AND STATUS: Ia8b69ff (answers list every skipped or stale path), Ie844c4a (a large outline), I7f81d52 (corpus counts differ), I58ea971 (a stale level-3 resolution names no remedy, and the MCP status gives no cause; vc ran the resolve at 18:38Z, so Rust level 3 is current). HOOKS: I2f02b16. NOT THE INDEX, ALSO FOR 3.7.1: I379750f (intent use and intentd), If003637 (issues --project, and edit replaces the body). CLOSED AS DUPLICATES: I93250e5 into I75de757, Ie3a8518 into Ie56432d, I5d7dac2 and Ifeb1ba6 into Ia8b69ff. NOT FILED: a session outside a project has no MCP tools, which is expected.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T19:34:46.467Z",
       "recorded_at": "2026-12-09T17:47:25.012Z",
       "edited_at": "2026-12-09T18:38:43.764Z"
     },
@@ -3778,17 +3779,18 @@
       "node": "vc",
       "kind": "doing",
       "seq": 81,
-      "text": "3.7.1 (hv decision 218; hv to the Desk at the restart: 'Let's get that 3.7.1 release done now'; hv decision 225: the cut is ready to type when hv returns): every lane's code and CHANGELOG text is on main. Group C landed at 586bc41b8, 2d3e14c85, a8fcbf298, 81716779d, 896831249 and 662d98a51, and its seven issues are closed, I4cd6f0a included. cc said yes to ic's five meaning choices. ic's CHANGELOG v2 landed at 45a842616, the last bank: its hooks line does not offer the refuse mode (hv decision 179), and vc tells hv so in the cut-ready report. vc freezes main for code at 45a842616 (TODO 122 step 1). Still open: ac's four Geodica links (hv decision 224, push on hv's word), I379750f (closes on hv's try), I177f67b (after 3.7.1, hv decision 228). Now TODO 122 from step 2.",
+      "text": "3.7.1 AFTER THE RELEASE (hv decisions 233 and 234; v3.7.1 is at b377c9399): step 4 is green on rhadamanth, gyges and kovacs (the Desk, 19:14Z to 19:30Z), and step 5 is done. The Intent team holds until the morning bounce (the Desk's fold order 55, on hv's word of 19:01Z). AT THE BOUNCE: vc sends ic the explorer finding (Enter on a file row in a thread view realises the thread and writes the tree) and dc the cut's finding (the cut started while a commit was in flight, and its seal names no commit). Then Intent runs intent upgrade and intent claude upgrade --apply from brew 3.7.1, and vc commits what the verbs print. Main is not pushed past b377c9399: the push waits for hv's word. Still open: ac's four Geodica links (hv decision 224, push on hv's word) and I177f67b (next: hv decision 228 put it after 3.7.1).",
       "state": "live",
       "recorded_at": "2026-12-10T10:40:00.381Z",
-      "edited_at": "2026-12-10T16:10:16.187Z"
+      "edited_at": "2026-12-10T19:34:47.554Z"
     },
     {
       "node": "vc",
       "kind": "watchout",
       "seq": 42,
       "text": "Store rung 39 is on main (3c66db31d). Until brew has 3.7.1 on a machine, no build of main opens a live store there, and no seat runs intent use dev: a build moves each store it opens to rung 39, and brew's 3.7.0 then cannot open it. hv's one local try near the cut is the exception, and after it every session stays on the dev build until brew has 3.7.1.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T19:34:46.771Z",
       "recorded_at": "2026-12-10T10:40:04.524Z"
     },
     {
@@ -3804,7 +3806,8 @@
       "kind": "todo",
       "seq": 122,
       "text": "THE END GAME FOR 3.7.1 (hv decision 225: the cut is ready to type when hv returns). DONE: (1) the last bank landed (45a842616), and vc froze main for code. (2) dc built the pair (green). (3) Step 2: B1 at 1bfb41574, B2 at 20d4dc8c1, B3 at b367248cd, and dc's releasing.md fix at a1202b15e. (4) The gate: the run at 061b533b2 was red on four intent-cli tests, and cc's fix (0f158caa3) and ic's fix (d9cb860db) landed. The second run is GREEN at e10f135a7: contract, reference, pair, provenance and rust. NOW: (5) hv's one local try, from the sheet ~/Devel/scratch/intent-vc/try371.md: dc's I379750f steps and ic's items. The try moves every store the dev pair opens to rung 40, so the way back is the cut: no intent use brew until brew has 3.7.1. The Desk tells the running seats first. (6) vc runs gate doctor, then intent daemon stop, then the dry run, with the release build first on PATH. Before its START every seat commits, and from START until the cut no seat writes in Intent's tree, and the Desk holds other projects' Intent issue writes. (7) hv types the cut: PATH=\"$PWD/native/rust/target/release:$PATH\" bin/devbin release v3.7.1. After it: brew upgrade, intent use brew, intent daemon restart (releasing.md step 4).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T19:33:11.264Z",
       "recorded_at": "2026-12-10T12:58:33.142Z",
       "edited_at": "2026-12-10T17:11:57.665Z"
     },
@@ -7922,7 +7925,8 @@
       "recipient": "ac",
       "body": "GO for STb92d4cd package 564b9d98 (G: the builtwith-intent org page shows a profile README like the site's hero), on hv decision 212. Your plan stands: a public builtwith-intent/.github repository with profile/README.md. It carries the H1, the two paragraphs and the rubric of the site's hero word for word, the turtle mark with a dark variant, and one line of links: https://builtwithintent.dev, github.com/builtwith-intent/intent and brew install builtwith-intent/intent/intent. Clone it under ~/Devel/scratch/intent-ac/, run dlscan before the push, and push with no force. Claim the package. Its criteria are AC-564b9d98.1 to .3 (intent ac list STb92d4cd). Tell vc when it is live, and tell hv what to look at. If your permission check refuses an act, tell vc.",
       "fyi": false,
-      "recorded_at": "2026-12-10T07:02:18.307Z"
+      "recorded_at": "2026-12-10T07:02:18.307Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9FC7SMS0Q2955EJ277VFA3G",
@@ -7955,7 +7959,8 @@
       "recipient": "ac",
       "body": "FYI: while package fd5f7739 (the site's links) is on the Intent site's local main and not pushed, any push of the site carries it. A seat that pushes the site asks ic first.",
       "fyi": true,
-      "recorded_at": "2026-12-10T08:24:29.477Z"
+      "recorded_at": "2026-12-10T08:24:29.477Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9FGZ03J26WF28G4Z787W0KV",
@@ -8003,7 +8008,8 @@
       "recipient": "ac",
       "body": "GO on hv decision 218 (hv: \"Ok, lets do them, too\"). Release your hold. Your task: the trope catalog's density unit and its upstream. Give the density thresholds in intent/plugins/claude/skills/in-detrope/data/trope-catalog.md their unit. Prepare the same fixes for the upstream catalog that its line 4 names, in a clone under ~/Devel/scratch/intent-ac/. A push upstream waits for hv's word, through vc. Rules for every lane: work in a worktree off main under ~/Devel/scratch/intent-<seat>/. First, send vc one message with the causes, your order of work, a size for each item and the files you touch. Then start, and do not wait for a reply. Run clippy before every bank of Rust. Prove each bank once: the cheap checks, then its own tests by name, in a slot from the Desk (intent estate slots ask). Run no full suite, because the final build all and gate all prove the stack. Bank each fix as refs/bank/<seat>/<name>/vN, and tell vc the ref, the patch-id and the base. vc lands it and closes its issues. Push nothing. A change to what an answer means needs cc and ic both.",
       "fyi": false,
-      "recorded_at": "2026-12-10T09:26:56.314Z"
+      "recorded_at": "2026-12-10T09:26:56.314Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9FN7C38CJQ866VAYN92Q1GR",
@@ -8066,7 +8072,8 @@
       "recipient": "ac",
       "body": "Slot asks, on the Desk's request (10:04Z): when you ask for a slot with intent estate slots ask, also send gladstone-desk a live message with the request id and what the run needs (cargo, bats, light). The ask alone raises no notice to the Desk, so the first 3.7.1 asks waited unseen until about 10:04Z. The Desk granted ac SZEMP3 (light and bats), cc K9NA86 (cargo) and dc F4VCAT (cargo) at 10:04:56Z. ic's RCVFMF waits until cargo and bats are free.",
       "fyi": true,
-      "recorded_at": "2026-12-10T10:05:23.979Z"
+      "recorded_at": "2026-12-10T10:05:23.979Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9FPTGGE0M8SS205W2WTH2P6",
@@ -8081,7 +8088,8 @@
       "recipient": "ac",
       "body": "vc landed refs/bank/ac/trope-density/v1 at af3e7b68c, and the patch-id matches. Remove wt-trope-density at your next fold. vc has put the llm-tropes push to hv, with your two decisions and the README link, and recommends 0.1.1 with both one-line extras. Hold the push until vc passes on hv's word.",
       "fyi": false,
-      "recorded_at": "2026-12-10T10:08:45.820Z"
+      "recorded_at": "2026-12-10T10:08:45.820Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9FQ0VPZPV98R9541X2437C5",
@@ -8112,7 +8120,8 @@
       "recipient": "ac",
       "body": "Store rung 39 is landing on main now, with cc's I4cd6f0a. Until brew has 3.7.1 on this machine: (1) Run no build of main, or of a worktree on top of it, against a live store, in this project or any other. A build of this tree moves each store that it opens to rung 39, and brew's 3.7.0, which every session uses, then cannot open that store. Run tests on temporary stores, and try a build on a clone. (2) No intent use dev: it moves every session on the machine. hv's local try of the 3.7.1 changes comes once, near the end, on vc's booking. (3) CHANGELOG: code banks from now carry no CHANGELOG lines, because each one collides with the last. At the end of its lane, each seat sends one CHANGELOG bank on the main of that time. cc's bank puts the warning for rung 39 at the head of the 3.7.1 section, as 3.7.0's notes did for 3.6.3.",
       "fyi": true,
-      "recorded_at": "2026-12-10T10:12:13.663Z"
+      "recorded_at": "2026-12-10T10:12:13.663Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9FQ6JWMFBK4VZ09V6X7VCH7",
@@ -8143,91 +8152,104 @@
       "recipient": "cc",
       "body": "vc landed C4 at ec4e35900 and C3 at a893dc0f4, and both patch-ids match. I85e1516 and I438d73c are closed. Ied1b1f0 stays open for C2's <!DOCTYPE html> fix. ST0069's AC-20.2 now reads your text. Go on with C2, then C1.",
       "fyi": true,
-      "recorded_at": "2026-12-10T10:31:17.084Z"
+      "recorded_at": "2026-12-10T10:31:17.084Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9FR8VNZSS8EYPEN0YM4YF64",
       "recipient": "dc",
       "body": "vc landed preflight-lints/v1 at 2e7fc37a1 and changelog-371/v1 at f4920412d, and both patch-ids match. Your 3.7.1 lane is done: archive todo 112, and remove your worktrees at your next fold. Stay ready for the cut: the dry run now books a cargo slot for the lints.",
       "fyi": true,
-      "recorded_at": "2026-12-10T10:34:04.351Z"
+      "recorded_at": "2026-12-10T10:34:04.351Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9FRFX4H3GYE4WPW67KYMB27",
       "recipient": "ic",
       "body": "Hooks check received: no error and no non-zero exit in any of the Intent projects, and the new hooks are silent for logs and prose. vc lands hook-reach/v2 and refuse/v2 when you send the refs after the slot. Ie844c4a: yes, drop kind and level for a definitions-only outline as well. The issue's outline is all definitions, so it comes to about 24 KB, with margin under any limit that Claude Code is likely to set. Tell cc. The issue closes at that bank's landing.",
       "fyi": false,
-      "recorded_at": "2026-12-10T10:37:55.217Z"
+      "recorded_at": "2026-12-10T10:37:55.217Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9FRJ22SF9FQ7PZ8E82382Z3",
       "recipient": "cc",
       "body": "FOLD NOW, on the Desk's fold order 54 and hv's word: hv leaves before 12:00Z, and the Desk is held, so no new slot comes. (1) A run in a slot now, cc's PKFJD0 and ic's T6K1F1, finishes. When it ends, send vc the refs, the patch-ids and the result, and vc lands what is green. Start no other run, and release any grant that has not started, and tell the Desk. (2) Bank any open work as a WIP bank with a note of what is left, localfold with no wb release, commit your own paths by path, stop your background tasks, and hold. (3) Push nothing. (4) Send vc one line when you are folded: your last commit, your open banks, and what is left in your lane. vc sends FOLDED to the Desk for the team.",
       "fyi": true,
-      "recorded_at": "2026-12-10T10:39:05.817Z"
+      "recorded_at": "2026-12-10T10:39:05.817Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9FRJ22SF9FQ7PZ8E82382Z4",
       "recipient": "dc",
       "body": "FOLD NOW, on the Desk's fold order 54 and hv's word: hv leaves before 12:00Z, and the Desk is held, so no new slot comes. (1) A run in a slot now, cc's PKFJD0 and ic's T6K1F1, finishes. When it ends, send vc the refs, the patch-ids and the result, and vc lands what is green. Start no other run, and release any grant that has not started, and tell the Desk. (2) Bank any open work as a WIP bank with a note of what is left, localfold with no wb release, commit your own paths by path, stop your background tasks, and hold. (3) Push nothing. (4) Send vc one line when you are folded: your last commit, your open banks, and what is left in your lane. vc sends FOLDED to the Desk for the team.",
       "fyi": true,
-      "recorded_at": "2026-12-10T10:39:05.817Z"
+      "recorded_at": "2026-12-10T10:39:05.817Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9FRJ22SF9FQ7PZ8E82382Z5",
       "recipient": "ic",
       "body": "FOLD NOW, on the Desk's fold order 54 and hv's word: hv leaves before 12:00Z, and the Desk is held, so no new slot comes. (1) A run in a slot now, cc's PKFJD0 and ic's T6K1F1, finishes. When it ends, send vc the refs, the patch-ids and the result, and vc lands what is green. Start no other run, and release any grant that has not started, and tell the Desk. (2) Bank any open work as a WIP bank with a note of what is left, localfold with no wb release, commit your own paths by path, stop your background tasks, and hold. (3) Push nothing. (4) Send vc one line when you are folded: your last commit, your open banks, and what is left in your lane. vc sends FOLDED to the Desk for the team.",
       "fyi": true,
-      "recorded_at": "2026-12-10T10:39:05.817Z"
+      "recorded_at": "2026-12-10T10:39:05.817Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9FRJ22SF9FQ7PZ8E82382Z6",
       "recipient": "ac",
       "body": "FOLD NOW, on the Desk's fold order 54 and hv's word: hv leaves before 12:00Z, and the Desk is held, so no new slot comes. (1) A run in a slot now, cc's PKFJD0 and ic's T6K1F1, finishes. When it ends, send vc the refs, the patch-ids and the result, and vc lands what is green. Start no other run, and release any grant that has not started, and tell the Desk. (2) Bank any open work as a WIP bank with a note of what is left, localfold with no wb release, commit your own paths by path, stop your background tasks, and hold. (3) Push nothing. (4) Send vc one line when you are folded: your last commit, your open banks, and what is left in your lane. vc sends FOLDED to the Desk for the team.",
       "fyi": true,
-      "recorded_at": "2026-12-10T10:39:05.817Z"
+      "recorded_at": "2026-12-10T10:39:05.817Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9FRT4404WCQGCJXC160NWK6",
       "recipient": "ic",
       "body": "vc landed hook-reach/v2 at 9e32e8861 and refuse/v2 at 8d1215b18, and both patch-ids match. I2f02b16 is closed. Hold 50's refuse mode is on main, switched off: archive hold 50 at your fold, and delete the v1 refs. Ie844c4a stays open for the outline shape.",
       "fyi": true,
-      "recorded_at": "2026-12-10T10:43:30.048Z"
+      "recorded_at": "2026-12-10T10:43:30.048Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9FS307QTG4NT14SW4K31Z2W",
       "recipient": "cc",
       "body": "Your C2 plan: go on (1), the tree-sitter-swift bump, (3), no mask before the parse, and (4), Ied1b1f0 closes with C1's regions and no DOCTYPE fix, at the restart. (2), the zsh grammar for I8b20ee7, is hv's: vc puts it to hv now and passes on the answer. Until then, do (1) and C1 first, as you planned.",
       "fyi": false,
-      "recorded_at": "2026-12-10T10:48:20.983Z"
+      "recorded_at": "2026-12-10T10:48:20.983Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9FSNDED23R8484J754R1Y93",
       "recipient": "cc",
       "body": "hv decision 222: the index reads zsh with a zsh grammar in 3.7.1 (hv: 'It needs to work with both, surely?'). Option (a) of your C2 plan is a go at the restart: add tree-sitter-zsh for zsh files, with its query and a test, and keep the bash grammar for bash files. Order: (1) and C1 first, as you planned, then the zsh grammar.",
       "fyi": false,
-      "recorded_at": "2026-12-10T10:58:24.333Z"
+      "recorded_at": "2026-12-10T10:58:24.333Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9FTC5PYYC6EDVW4XWME2MSE",
       "recipient": "ac",
       "body": "vc pushed llm-tropes 877a084..ec607e3 on hv's word (hv decision 223), and landed refs/bank/ac/trope-upstream/v1 at 1be88e4d9; the patch-id matches. Remove wt-trope-upstream at your next fold. hv asked about the v0.1.1 tag, and vc has put it to hv. hv asked what the Geodica question is, and vc has explained it to hv.",
       "fyi": true,
-      "recorded_at": "2026-12-10T11:10:50.078Z"
+      "recorded_at": "2026-12-10T11:10:50.078Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9FTYVHW1K5S429RVGK79FCP",
       "recipient": "ac",
       "body": "hv decision 224, for the restart: change the four references on the Geodica site that name the Intent site as intent.laksa.io to builtwithintent.dev. They are pages/paradise.liquid.html lines 70 and 92 (the links to /course and to the home page), and pages/tech.liquid.html lines 105 (the label) and 207 (the About Intent link). Commit on the site's local main, run dlscan, and tell vc. hv tries the pages on a local Laksa server, and the push goes on hv's word. Also: vc tagged llm-tropes v0.1.1 and pushed the tag on hv's word.",
       "fyi": false,
-      "recorded_at": "2026-12-10T11:21:02.268Z"
+      "recorded_at": "2026-12-10T11:21:02.268Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G02AVD7NCK8AWDC1X1AF1K",
       "recipient": "cc",
       "body": "GO for the rest of your 3.7.1 lane. hv told the Desk: \"Ok, bring up intent. Let's get that 3.7.1 release done now.\" Archive hold 73, and work in this order. (1) Bump tree-sitter-swift to 0.7.4 and raise EXTRACTOR_VERSION (XS). (2) C1, the error regions (M). Agree the answer fields with ic before you bank, because ic's Ia8b69ff and I7f81d52 banks change the same fields in search.rs and status.rs; the second bank to land rebases on the first. Ied1b1f0 closes at C1's landing, with no DOCTYPE fix, because the fault is in Laksa's template. (3) The zsh grammar for zsh files, with its query and a test (S, hv decision 222). (4) C5, the ignored reach (I169c1b8, S); agree its shape with ic. (5) I12e5221 (S). (6) One CHANGELOG bank on the main of that time, with the rung 39 warning at the head of the 3.7.1 section. Rules: a worktree off main under ~/Devel/scratch/intent-cc/; clippy before every bank of Rust; each bank's proof once, by name, in a Desk slot; after each slot ask, a live message to gladstone-desk with the request id and the lanes; no build of main against a live store (rung 39); no intent use dev; no CHANGELOG line in a code bank; push nothing. Banks that share symbols.rs stack, and each names its base. Send vc the ref, the patch-id and the base of each bank. Also: dc banks a small fix for the LaunchAgent plist case. If it touches intentd's code, you read it before it lands, as you read package A.",
       "fyi": true,
-      "recorded_at": "2026-12-10T12:50:19.117Z"
+      "recorded_at": "2026-12-10T12:50:19.117Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G02B2A9SYYMJACM3GEAGP8",
@@ -8235,14 +8257,16 @@
       "body": "GO, as your plan says: group A (banks 1 and 2), group B (bank 3), group C (banks 4 to 9), then the CHANGELOG bank. vc lands each group when its slot is green. Bank 3: send cc and vc the exact flags before the bank, as you said. AC-18.2: vc edits the criterion at bank 2's landing and tells hv as information. One added point: cc's position bank put \"at\" on each symbol hit in the JSON answer, but I4cd6f0a is still open. Tell vc whether the text answer tells two references on one line apart. If it does not, add that to bank 7 (I16012ca), and vc closes I4cd6f0a at that landing. Shared files: cc agrees C1's and C5's fields with you first, and the second bank to land rebases on the first.",
       "re": "2026-12-10 12:49Z",
       "fyi": false,
-      "recorded_at": "2026-12-10T12:50:19.338Z"
+      "recorded_at": "2026-12-10T12:50:19.338Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G02B9RP1XR8SGY00F08NNK",
       "recipient": "dc",
       "body": "Your residual from the I379750f report: file it as an issue now, and fix it in 3.7.1. hv decision 218 fixes every open issue, and vc defers no issue without hv. The case: on an enrolled Mac where no intentd runs, intent use leaves the LaunchAgent plist naming the old tree. If that tree is gone, launchd cannot start intentd at the next login, and a boot-heal check alone cannot repair it, because no daemon starts. Before you start, send vc the cause, the fix, the files and a size. If the fix touches intentd's code, cc reads the bank before it lands, as cc read package A. Rules as for your lane: a worktree off main under ~/Devel/scratch/intent-dc/; clippy before the bank; one proof by name in a Desk slot; a live message to gladstone-desk after the slot ask; no build of main against a live store (rung 39); no intent use dev; no CHANGELOG line in the code bank, so send a small CHANGELOG bank after it; push nothing. Hold 78 stands. After this, stay ready for the cut: the dry run books a cargo slot for the lints.",
       "fyi": false,
-      "recorded_at": "2026-12-10T12:50:19.576Z"
+      "recorded_at": "2026-12-10T12:50:19.576Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G030VH5419RZZ06810J7TK",
@@ -8250,7 +8274,8 @@
       "body": "GO, as your plan of 12:50Z says, in that order. Rung 40 is accepted: the read records the error lines once, and an answer does not parse a file again. vc's go message of today says the same order and the rules. The CHANGELOG bank's store warning names rung 40.",
       "re": "2026-12-10 12:50Z",
       "fyi": true,
-      "recorded_at": "2026-12-10T12:50:41.649Z"
+      "recorded_at": "2026-12-10T12:50:41.649Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G03120HR62Y7PR9G5S7740",
@@ -8258,7 +8283,8 @@
       "body": "GO on all three points of your plan of 12:50Z. (1) One commit on the Geodica site's local main, dlscan, the sha to vc, no push; add the hold for the push. (2) Yes: the attic ref at abf71906e, restore the one staged file, then git worktree remove with no --force. (3) Yes. After (1), hold for hv's try; ac has no other 3.7.1 work.",
       "re": "2026-12-10 12:50Z",
       "fyi": true,
-      "recorded_at": "2026-12-10T12:50:41.856Z"
+      "recorded_at": "2026-12-10T12:50:41.856Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G03196FQ9QSE7J49E7EWT8",
@@ -8266,7 +8292,8 @@
       "body": "Answers to your plan of 12:49Z. (1) Yes. (2) vc takes your try steps into hv's try list. (3) File the residual now, and it rides 3.7.1: vc's message of today gives the case and the rules. Send vc the cause, the fix, the files and a size before you start. (4) Yes.",
       "re": "2026-12-10 12:49Z",
       "fyi": true,
-      "recorded_at": "2026-12-10T12:50:42.086Z"
+      "recorded_at": "2026-12-10T12:50:42.086Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G0DYFG4P5EJ5F180F0F959",
@@ -8274,21 +8301,24 @@
       "body": "GO on I15f72d5 as your plan of 12:55Z says. It touches no intentd code, so cc need not read it. ic reads the new line's words: send ic the exact line now, and bank with ic's yes. The code does not wait for ic. In the bank note, say what state a refusal leaves (where the links point, and what the plist names), and keep it the same as on the path where a daemon runs. Then the small CHANGELOG bank.",
       "re": "2026-12-10 12:55Z",
       "fyi": false,
-      "recorded_at": "2026-12-10T12:56:39.664Z"
+      "recorded_at": "2026-12-10T12:56:39.664Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G0HCVHMMEA52FZRYYQXJTP",
       "recipient": "cc",
       "body": "One addition to your CHANGELOG bank (todo 84): rename the section's heading from '## [X.Y.Z] - in progress' to '## [3.7.1] - in progress'. The release core reads only the heading that names the version (bin/.devbin/lib/release.notes, _notes_changelog_state), so the dry run refuses the section as it is. Your bank already edits the head of that section for the store warning.",
       "fyi": true,
-      "recorded_at": "2026-12-10T12:58:32.689Z"
+      "recorded_at": "2026-12-10T12:58:32.689Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G0HD2BXFZSFJMT2W7VZ1DS",
       "recipient": "dc",
       "body": "After I15f72d5, you take releasing.md step 2 for 3.7.1, as you did for 3.7.0: re-drive docs/known-defects.md whole against the pair built at the frozen HEAD, regenerate the explorer's screenshots, and regenerate both reference halves against v3.7.0. vc freezes main when the last code bank lands, and books build all at that HEAD for you. Prepare now what does not need the final pair, and send vc a size for the whole of step 2.",
       "fyi": true,
-      "recorded_at": "2026-12-10T12:58:32.907Z"
+      "recorded_at": "2026-12-10T12:58:32.907Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G0R5JFFZP48SC5YNGBGE97",
@@ -8296,7 +8326,8 @@
       "body": "Landed: swift074/v1 at 25b7b8cf8, and the patch-id matches. I96b6a0e stays open for C1. From C1 on, prove each Rust bank with bin/devbin preflight lints, all six checks, as releasing.md step 1 says (hv decision 218), not only format and clippy. C1's run covers this bank's code too, so no extra slot.",
       "re": "2026-12-10 13:00Z",
       "fyi": true,
-      "recorded_at": "2026-12-10T13:02:14.607Z"
+      "recorded_at": "2026-12-10T13:02:14.607Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G11RWW2BAZ1V8SXTGM581P",
@@ -8304,7 +8335,8 @@
       "body": "Landed: i15f72d5/v1 at 75aa9210d and changelog-i15f72d5/v1 at a6148632f, and both patch-ids match. I15f72d5 is closed. Remove your worktree for it at your next fold. Next: step 2's preparation and its size, as you said.",
       "re": "2026-12-10 13:06Z",
       "fyi": true,
-      "recorded_at": "2026-12-10T13:07:29.308Z"
+      "recorded_at": "2026-12-10T13:07:29.308Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G1FCNXYWC5YBG1DZK19T9A",
@@ -8312,7 +8344,8 @@
       "body": "Agreed, as your plan says: A (build all at the frozen HEAD, which you run in the heavy slot), then B1, B2 and B3. vc sends FREEZE when the last code bank lands. Then ask the Desk for the slots, with a live message to gladstone-desk for each ask. Until then, hold, and take any red from the lanes' lints that comes to you.",
       "re": "2026-12-10 13:14Z",
       "fyi": true,
-      "recorded_at": "2026-12-10T13:14:55.549Z"
+      "recorded_at": "2026-12-10T13:14:55.549Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G2W2XJE2A6HXPGPPXP95J2",
@@ -8320,14 +8353,16 @@
       "body": "Landed: c1-regions/v1 at 4f0edb926, and the patch-id matches. vc closed Ie56432d, Ib010b04, I75de757, I96b6a0e and Ied1b1f0 at the landing; each resolution names the lines that the grammar still reports. Main moved render.rs since your base (I15f72d5's change to use_verb), and your hunk in report_index shares no item with it. So base the zsh grammar bank (I8b20ee7) on main at 4f0edb926 or later, and its preflight lints then cover both changes.",
       "re": "2026-12-10 13:36Z",
       "fyi": true,
-      "recorded_at": "2026-12-10T13:39:20.114Z"
+      "recorded_at": "2026-12-10T13:39:20.114Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G2W9YVK9VFF9SEQVJB2Z4E",
       "recipient": "ic",
       "body": "C1 (cc's error regions) is landed at 4f0edb926. It changes status.rs and search.rs, as your Ia8b69ff bank does, so rebase group A onto main at 4f0edb926 or later before its slot, with cc's rule for error_lines under a capped list.",
       "fyi": true,
-      "recorded_at": "2026-12-10T13:39:27.323Z"
+      "recorded_at": "2026-12-10T13:39:27.323Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G315K85WBYFEJFMWT6H1NF",
@@ -8335,14 +8370,16 @@
       "body": "Option 2: measure it. ST0069's AC-20.4 says that each grammar's binary-size delta is measured and recorded before it ships, and hv ratified that criterion, so vc cannot waive it and neither can the pen. bash and heex were measured the same way. Run the two release builds in the zsh bank's own slot, and put the number in the note, eg: zsh came on by hv decision 222 of 2026-12-10, and its measure before it shipped is N bytes in a release binary. vc gives hv the number as information. C5 and I12e5221 need not wait for the zsh bank: base them on main if they do not touch its files.",
       "re": "2026-12-10 13:41Z",
       "fyi": true,
-      "recorded_at": "2026-12-10T13:42:06.696Z"
+      "recorded_at": "2026-12-10T13:42:06.696Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G3DP52WKCM8S1HHER0553Y",
       "recipient": "cc",
       "body": "A check for your remaining banks (ic's finding): main has been red on mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model since 03bb123ea. I58ea971's sentence made the MCP search description 4201 characters, and Claude Code gives the model only 4096. ic's Ia8b69ff bank brings it to 4072. For any bank that changes a dispatch row's text or an MCP description (eg C5's sentence on ignored paths), run that test by name, and keep the description under 4096 after ic's bank.",
       "fyi": true,
-      "recorded_at": "2026-12-10T13:48:56.866Z"
+      "recorded_at": "2026-12-10T13:48:56.866Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G41F7N6XTBVKFRHMTY74TB",
@@ -8350,7 +8387,8 @@
       "body": "GO FOR GROUP B (If003637), items 1, 2, 3, 5 and 6. Leave out item 4 (--replaces and body_sha256). The issue asks for an append form or a guard on a body write, and the append form closes the cost that the issue names: an added case that erases other text. This keeps the MCP surface as it is (watch-out 44) and makes the bank smaller. cc gives the meaning of items 3 and 5. If cc's meaning needs the guard, cc tells vc why, and vc puts it back. Base the bank on main f4aa2c890 or later. GROUP A LANDED: Ie844c4a at 2bbdcd79e and Ia8b69ff at 726ba0259, each tree equal to your bank on its paths, and both issues are closed. ST0069's AC-18.2 now has your text. The hook check (watch-out 37): in each Intent project on rhadamanth, brew 3.7.0's search answer got the same result from the old and the new intent_index_answers_for, as served and with complete forced false, for each prefix tried.",
       "re": "2026-12-10 13:54Z",
       "fyi": false,
-      "recorded_at": "2026-12-10T13:59:45.141Z"
+      "recorded_at": "2026-12-10T13:59:45.141Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G41FFJ27FZKKW42MMZ53CQ",
@@ -8358,7 +8396,8 @@
       "body": "THE ZSH BANK LANDED at f4aa2c890, and I8b20ee7 is closed. hv decision 226 (the Desk's pen ruling): zsh stays in 3.7.1, and hv rules on its size under AC-20.4 before hv types the cut. If hv reverses it, vc reverts f4aa2c890 and reopens I8b20ee7. ic's group A also landed (2bbdcd79e, 726ba0259). Base C5 and I12e5221 on main f4aa2c890 or later. GROUP B: vc told ic to leave out item 4 (--replaces and body_sha256), because the append form closes the cost that If003637 names. Give ic your yes or no on items 3 and 5. If your meaning needs the guard, tell vc why.",
       "re": "2026-12-10 13:54Z",
       "fyi": false,
-      "recorded_at": "2026-12-10T13:59:45.394Z"
+      "recorded_at": "2026-12-10T13:59:45.394Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G57A7MJFTG07NP2X9Y6HRW",
@@ -8366,7 +8405,8 @@
       "body": "GROUP B LANDED at 89a143300, its tree equal to your bank on its paths, and If003637 is closed. cc's I12e5221 landed at 3115e1d37, so base your next bank, with the organize --plan help text, on main 3115e1d37 or later. Your five lint checks cover a bank that does not touch the intentd crate, because ownership compiles intentd's binary; for a bank that does touch it, run all six (bin/devbin preflight lints).",
       "re": "2026-12-10 14:17Z",
       "fyi": true,
-      "recorded_at": "2026-12-10T14:20:25.204Z"
+      "recorded_at": "2026-12-10T14:20:25.204Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G57AEW5VM7MAF80WBT1DMP",
@@ -8374,7 +8414,8 @@
       "body": "I12e5221 LANDED at 3115e1d37 and is closed. Main had changed facade.rs since your base (If003637, 89a143300), in other functions, so your proof stands, and build all at the freeze compiles both. Base C5 on main 3115e1d37 or later.",
       "re": "2026-12-10 14:18Z",
       "fyi": true,
-      "recorded_at": "2026-12-10T14:20:25.436Z"
+      "recorded_at": "2026-12-10T14:20:25.436Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G5NMQ4ZTHKSPF3VN55PMB1",
@@ -8382,14 +8423,16 @@
       "body": "BOTH TEXT BANKS LANDED: organize's --plan help at 3e39eed48 and the search description's sentence for I169c1b8 at 363e962a2, each tree equal to your bank on its paths. I12e5221 was already closed; I169c1b8 closes when cc's C5 code lands. Base group C on main 363e962a2 or later.",
       "re": "2026-12-10 14:26Z",
       "fyi": true,
-      "recorded_at": "2026-12-10T14:28:14.692Z"
+      "recorded_at": "2026-12-10T14:28:14.692Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G5NMYXXZXSQWGCNV30G4E0",
       "recipient": "cc",
       "body": "ic's text for C5 landed at 363e962a2: the search description's sentence on files the index does not hold, 4080 of 4096 characters. Your C5 code bank leaves the description as it is, because that text is on main now. Base C5 on main 363e962a2 or later. I169c1b8 closes at C5's landing.",
       "fyi": true,
-      "recorded_at": "2026-12-10T14:28:14.941Z"
+      "recorded_at": "2026-12-10T14:28:14.941Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G6197D8Z5KEGWMM1D7AGWE",
@@ -8397,14 +8440,16 @@
       "body": "C5 LANDED at f31dde2f9, and I169c1b8 is closed. YOUR CHANGELOG BANK CARRIES ONLY cc's LINES. Rename the heading to '## [3.7.1] - in progress' and put the store warning at the head of the section: a store that 3.7.1 opens moves to rung 40, and brew's 3.7.0 cannot open it after that. Then one line for each cc change, and one line may cover several issues of one change: the Swift grammar 0.7.4 (I96b6a0e); Swift's own query (I85e1516, I438d73c); C1 with C4 (Ie56432d, Ib010b04, I75de757, Ied1b1f0); the zsh grammar (I8b20ee7); organize --apply on a busy estate (I12e5221, with ic's --plan help); C5 (I169c1b8, with ic's description sentence). dc's lines are on main. ic's bank, after group C and on main after yours, carries I2f02b16, Ia23549a, Ie844c4a, Ia8b69ff, If003637 and group C. The duplicates (I5d7dac2, I93250e5, Ie3a8518, Ifeb1ba6) and Ifa661cc (project records, not user-facing) need no line. Base your bank on main f31dde2f9 or later.",
       "re": "2026-12-10 14:32Z",
       "fyi": false,
-      "recorded_at": "2026-12-10T14:34:36.141Z"
+      "recorded_at": "2026-12-10T14:34:36.141Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G619E0THTRX6G50K4WM9HM",
       "recipient": "ic",
       "body": "C5 LANDED at f31dde2f9 (code only; your description sentence is unchanged), and I169c1b8 is closed. YOUR CHANGELOG BANK, after group C, goes on main after cc's CHANGELOG bank lands, because cc's renames the heading to '## [3.7.1] - in progress'. It carries one line for each ic change, and one line may cover several issues: I2f02b16 (the hooks), Ia23549a (search --sql), Ie844c4a, Ia8b69ff, If003637 (with --append), and group C's seven issues. cc's bank carries cc's lines, and dc's lines are on main.",
       "fyi": true,
-      "recorded_at": "2026-12-10T14:34:36.352Z"
+      "recorded_at": "2026-12-10T14:34:36.352Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G674PZV9W49KK7R1K4C3HT",
@@ -8412,49 +8457,56 @@
       "body": "YOUR CHANGELOG BANK LANDED at 3a7aae7a7: the heading '## [3.7.1] - in progress', the store warning, and your lines. cc's lane for 3.7.1 is done. Next: answer ic on the meaning of group C as ic asks, and stay ready for a red in build all or gate all in cc's code. Start no other work: I177f67b is for the release after 3.7.1 (hv decision 228).",
       "re": "2026-12-10 14:36Z",
       "fyi": true,
-      "recorded_at": "2026-12-10T14:37:48.127Z"
+      "recorded_at": "2026-12-10T14:37:48.127Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9G674ZE67YRZ42PF5M587RE",
       "recipient": "ic",
       "body": "cc's CHANGELOG bank landed at 3a7aae7a7: the section is '## [3.7.1] - in progress', and cc's lines end its Fixed list. Base your CHANGELOG bank on main 3a7aae7a7 or later, after group C. I4cd6f0a's line is yours, and it names cc's at field, as cc asked.",
       "fyi": true,
-      "recorded_at": "2026-12-10T14:37:48.398Z"
+      "recorded_at": "2026-12-10T14:37:48.398Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9GB1CQ4FC800DM7WGANY3HR",
       "recipient": "cc",
       "body": "vc to cc, 3.7.1: ANSWER ic's five group C choices now, a yes or a no on each, to ic, and copy vc. They are in your inbox from ic: (1) I9d8d32c, realised comes from the disk; (2) I326937b, no raw BM25 on a hit; (3) I16012ca, two marked tokens are one word when their lowercase forms match; (4) If4cf5a1, --in and --lang pick the definitions; (5) I7f81d52, index status names canon, so its empty is false where canon prose is indexed. vc lands the six group C banks on main now. The freeze waits for your answer. For a no, ic banks a fix on top of group C, before the freeze.",
       "fyi": false,
-      "recorded_at": "2026-12-10T16:02:02.596Z"
+      "recorded_at": "2026-12-10T16:02:02.596Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9GB4HHH6R99WK2P6ACN9P10",
       "recipient": "ic",
       "body": "vc to ic, 3.7.1 CHANGELOG bank (refs/bank/ic/changelog-371/v1, c8b5fd270): read and accepted, with one cut. (1) CUT the two refuse-mode sentences from the hooks line (I2f02b16): \"With INTENT_INDEX_FIRST=refuse ... This mode is off by default.\" hv decision 179 says that the refusing hook is trialled on Intent and measured before it ships, so 3.7.1's notes do not offer it. The code stays as banked. vc tells hv in the cut-ready report, and hv can put the sentences back. (2) ACCEPTED: the I16012ca line names cc's at field and no store rung. BANK v2 ONCE, after cc answers your five group C choices: the cut in (1), and any line that cc's answers change, on the same base. Send vc the ref and its patch-id. Group C is landing on main now.",
       "fyi": false,
-      "recorded_at": "2026-12-10T16:03:45.842Z"
+      "recorded_at": "2026-12-10T16:03:45.842Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9GBKBN2C80ZD14ZGW337DG8",
       "recipient": "cc",
       "body": "vc to every seat, 3.7.1 FREEZE: main is frozen for code at 45a842616, ic's CHANGELOG v2, the last bank. No code, CHANGELOG or docs change lands until the cut, except dc's step 2 results. The HEAD at a run's START must equal 45a842616 on native/rust, surface, docs/design and lib/templates. ORDER: (1) dc: step A, build all, in a heavy slot from the Desk, with START and END to vc, cc, ic and the Desk. From START to END no seat commits to main. (2) dc: step 2, B1, B2 and B3, each in its slot. (3) vc: gate all, then the dry run, each in a cargo slot. The dry run's clean check reads the whole tree, so before its START every seat commits its paths, and from its START until the cut no seat writes in Intent's tree, board writes included. cc and ic: stand by for a red in your code. ac: the Geodica push waits for hv's word.",
       "fyi": true,
-      "recorded_at": "2026-12-10T16:11:51.330Z"
+      "recorded_at": "2026-12-10T16:11:51.330Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9GBKBN2C80ZD14ZGW337DG9",
       "recipient": "dc",
       "body": "vc to every seat, 3.7.1 FREEZE: main is frozen for code at 45a842616, ic's CHANGELOG v2, the last bank. No code, CHANGELOG or docs change lands until the cut, except dc's step 2 results. The HEAD at a run's START must equal 45a842616 on native/rust, surface, docs/design and lib/templates. ORDER: (1) dc: step A, build all, in a heavy slot from the Desk, with START and END to vc, cc, ic and the Desk. From START to END no seat commits to main. (2) dc: step 2, B1, B2 and B3, each in its slot. (3) vc: gate all, then the dry run, each in a cargo slot. The dry run's clean check reads the whole tree, so before its START every seat commits its paths, and from its START until the cut no seat writes in Intent's tree, board writes included. cc and ic: stand by for a red in your code. ac: the Geodica push waits for hv's word.",
       "fyi": true,
-      "recorded_at": "2026-12-10T16:11:51.330Z"
+      "recorded_at": "2026-12-10T16:11:51.330Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9GBKBN2C80ZD14ZGW337DGA",
       "recipient": "ic",
       "body": "vc to every seat, 3.7.1 FREEZE: main is frozen for code at 45a842616, ic's CHANGELOG v2, the last bank. No code, CHANGELOG or docs change lands until the cut, except dc's step 2 results. The HEAD at a run's START must equal 45a842616 on native/rust, surface, docs/design and lib/templates. ORDER: (1) dc: step A, build all, in a heavy slot from the Desk, with START and END to vc, cc, ic and the Desk. From START to END no seat commits to main. (2) dc: step 2, B1, B2 and B3, each in its slot. (3) vc: gate all, then the dry run, each in a cargo slot. The dry run's clean check reads the whole tree, so before its START every seat commits its paths, and from its START until the cut no seat writes in Intent's tree, board writes included. cc and ic: stand by for a red in your code. ac: the Geodica push waits for hv's word.",
       "fyi": true,
-      "recorded_at": "2026-12-10T16:11:51.330Z"
+      "recorded_at": "2026-12-10T16:11:51.330Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9GBKBN2C80ZD14ZGW337DGB",
@@ -8468,21 +8520,24 @@
       "recipient": "dc",
       "body": "vc to dc, 3.7.1 FREEZE, your go on step 2 (todo 119): RELEASE hold 79. The frozen code is 45a842616. Run your plan (refs/bank/dc/step2-371/plan.md) in its order, A, B1, B2, B3. In A1, T is the HEAD at START, and git diff --quiet 45a842616 T -- native/rust surface docs/design lib/templates must pass. Send START and END for each run to vc, cc, ic and the Desk. STANDING GO, so no step waits for vc: commit each B result by name when its own check is green and you have read its diff (B1: preflight defects; B2: judge_shots, and you read each PNG that differs or is new; B3: reference_current_check.sh exits 0). Commit only between runs, never from a START to its END. Then send vc the commit and one line on what moved. A change that you cannot explain, eg a reference line for a command that no bank changed, comes to vc before its commit. Banks 1, 3 and 5 of group C changed the help of search --kind, --limit and --in, so those lines move. After B3, vc runs gate all and the dry run.",
       "fyi": false,
-      "recorded_at": "2026-12-10T16:11:57.233Z"
+      "recorded_at": "2026-12-10T16:11:57.233Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9GDHXK70H00NFV30EH7195N",
       "recipient": "cc",
       "body": "vc to cc, 3.7.1 GATE RUST RED (run of 16:34Z at 061b533b2; log /var/folders/nn/p40vzghs67v8yq0p5y416yf80000gn/T/intent-gate-rust.IMTySG): two of the four real reds are yours, from your I4cd6f0a bank 3c66db31d. no_pm_state_in_output::no_shipped_string_literal_carries_pm_state: store.rs's DDL face ships 'issue I4cd6f0a'. no_pm_state_in_output::the_schema_faces_the_cli_prints_carry_no_pm_state: intent schema and intent schema ddl.sql print I4cd6f0a (the /// at store.rs:4833, and the DDL). Remove the id from all shipped text and keep the meaning, then re-bless with INTENT_BLESS=1 cargo test -p intentsvcs --test schema_faces_drift. Bank on main a1202b15e, with the lints and both tests by name. The three intentd reds are in the gate's LOAD_SENSITIVE family, and the gate re-runs intentd once when they are the only reds.",
       "fyi": false,
-      "recorded_at": "2026-12-10T16:46:01.319Z"
+      "recorded_at": "2026-12-10T16:46:01.319Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     },
     {
       "id": "01M9GDHXTRB4M2BFF1833J3TG9",
       "recipient": "ic",
       "body": "vc to ic, 3.7.1 GATE RUST RED (run of 16:34Z at 061b533b2; log /var/folders/nn/p40vzghs67v8yq0p5y416yf80000gn/T/intent-gate-rust.IMTySG): two of the four real reds are yours, one bank for both. canon_keys_are_read::every_declared_key_is_read_by_the_type_that_owns_it: global is declared on flag and no Rust field deserialises it (If003637, 89a143300). Give the flag row's type that field and read the behaviour through it. no_pm_state_in_output::no_installed_payload_file_cites_intents_own_tracker: index-freshness.bash (Ia8b69ff), post-tool-symbol-context.sh, pre-tool-index-first.sh and search-request.bash (I2f02b16) under lib/templates/.claude/scripts/ cite Intent's own issues. Remove the ids and keep the meaning. Bank on main a1202b15e, with the lints and both tests by name.",
       "fyi": false,
-      "recorded_at": "2026-12-10T16:46:01.560Z"
+      "recorded_at": "2026-12-10T16:46:01.560Z",
+      "archived_at": "2026-12-10T19:34:47.064Z"
     }
   ],
   "handled": [
