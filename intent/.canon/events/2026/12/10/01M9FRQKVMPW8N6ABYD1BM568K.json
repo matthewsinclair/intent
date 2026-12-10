@@ -1,0 +1,17 @@
+{
+  "id": "01M9FRQKVMPW8N6ABYD1BM568K",
+  "ts": "2026-12-10T10:42:07.860Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc is FOLDED. Fold commit: cb14f5538. Open banks: none; all four of dc's 3.7.1 banks are landed. Left in dc's lane: nothing. I379750f stays open until hv's intent daemon restart on an enrolled Mac passes in hv's try (dc hold 78). dc removed its five landed worktrees and the tap clone, runs no background task and no slot, did no wb release, and pushed nothing.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
