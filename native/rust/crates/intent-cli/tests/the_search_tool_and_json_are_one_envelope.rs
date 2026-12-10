@@ -95,6 +95,13 @@ fn the_mcp_tool_and_json_answer_the_same_envelope() {
   let text = answer["result"]["content"][0]["text"]
     .as_str()
     .expect("the tool answers text-wrapped JSON");
+  // **THE TOOL'S SKIN IS COMPACT JSON** (Ie844c4a). An agent pays for every
+  // indent and line break, and the pretty skin made a large outline too big to
+  // show in one tool result. The value is still `--json`'s, as below.
+  assert!(
+    !text.contains('\n'),
+    "the tool's text is pretty-printed, so an agent pays for its layout: {text}"
+  );
   let mut from_mcp: serde_json::Value =
     serde_json::from_str(text).expect("the tool's envelope is JSON");
 

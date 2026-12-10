@@ -320,7 +320,7 @@ fn tool_call(
   let arguments = params.get("arguments").cloned().unwrap_or(Value::Null);
   Ok(match call(tool, &arguments) {
     Answered::Value(value) => json!({
-      "content": [ { "type": "text", "text": pretty(&value) } ],
+      "content": [ { "type": "text", "text": compact(&value) } ],
       "isError": false,
     }),
     Answered::Refused(text) => json!({
@@ -330,10 +330,14 @@ fn tool_call(
   })
 }
 
-/// Pretty output for the agent-facing text block. `Value`'s own Display
-/// cannot fail, so there is no branch that could emit nothing.
-fn pretty(value: &Value) -> String {
-  format!("{value:#}")
+/// Compact JSON for the agent-facing text block (Ie844c4a). An agent pays for
+/// every indent and line break, and a pretty answer was about 40% larger, so
+/// an outline of a large file was too big to show in one tool result. The
+/// value is the same as `--json`'s, which stays pretty for people (AC-19.2).
+/// `Value`'s own Display cannot fail, so there is no branch that could emit
+/// nothing.
+fn compact(value: &Value) -> String {
+  format!("{value}")
 }
 
 /// `resources/list`: every resource the host enumerates, as the wire carries
