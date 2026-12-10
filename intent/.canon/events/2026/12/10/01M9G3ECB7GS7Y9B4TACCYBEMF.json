@@ -1,0 +1,16 @@
+{
+  "id": "01M9G3ECB7GS7Y9B4TACCYBEMF",
+  "ts": "2026-12-10T13:49:19.591Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 105,
+    "text": "LANE STATE (2026-12-10 13:49Z by date -u). Worktree ~/Devel/scratch/intent-ic/wt-371. Group A is rebased on main 7b98c7699, C1 included: bank 1 Ie844c4a 48e12c098, bank 2 Ia8b69ff b57e81007. Bank 2 also brings the MCP search description under 4096 characters (red on main from 03bb123ea), and carries cc's error_lines rule and sentence. Its proof runs in Desk slot 01M9G3CHFQGD7R9NSVY2FFFPAQ; then the refs, patch-ids and base go to vc, who lands it before the freeze. Group B: If003637; send cc and vc the exact flags before the bank. Group C: I430ed56, I9d8d32c, I326937b, I16012ca (also path:line:column in the text face, so vc closes I4cd6f0a at its landing), If4cf5a1, I7f81d52. Then one CHANGELOG bank. One Desk slot per group, clippy at each tip, tests by name, and mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model by name for each bank that changes a dispatch row's text. Rules: no build opens a live store (rung 40), no intent use dev, no CHANGELOG line in a code bank."
+  }
+}
