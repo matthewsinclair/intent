@@ -3,54 +3,67 @@
 Forked from [llm-tropes](https://github.com/matthewsinclair/llm-tropes) 0.1.0.
 Intent's copy has fixes that upstream does not have.
 
+## Thresholds
+
+The Threshold column gives one of two kinds:
+
+- `single`: one occurrence is a finding.
+- `density:<count>/<unit>`: the trope is a finding when it occurs `<count>` or more times in one unit. Each entry gives the count as `density_count` and the unit as `density_unit`.
+
+The units are:
+
+- `1000-words`: a rate. Divide the number of occurrences by the number of words in the text under review, and multiply by 1000.
+- `section`: the text under one heading. The trope is a finding when one section reaches the count.
+- `document`: all of the text under review, eg one file, one response or one piece.
+
 ## Table of Contents
 
-| ID     | Slug                        | Category            | Severity | Threshold | Detection |
-| ------ | --------------------------- | ------------------- | -------- | --------- | --------- |
-| ASR-01 | ai-identity-leaks           | ai-self-reference   | high     | single    | automated |
-| ASR-02 | fourth-wall-breaks          | ai-self-reference   | high     | single    | automated |
-| ASR-03 | meta-knowledge-leaks        | ai-self-reference   | high     | single    | automated |
-| CMP-05 | content-duplication         | composition         | high     | single    | mixed     |
-| CMP-02 | dead-metaphor               | composition         | medium   | single    | semantic  |
-| CMP-01 | fractal-summaries           | composition         | medium   | single    | semantic  |
-| CMP-03 | historical-analogy-stacking | composition         | medium   | single    | semantic  |
-| CMP-04 | one-point-dilution          | composition         | medium   | single    | semantic  |
-| CMP-06 | signposted-conclusion       | composition         | medium   | single    | automated |
-| FMT-02 | bold-first-bullets          | formatting          | medium   | single    | automated |
-| FMT-01 | em-dash-addiction           | formatting          | low      | density:3 | automated |
-| FMT-03 | unicode-decoration          | formatting          | low      | density:2 | automated |
-| NAR-05 | action-cliches              | narrative           | medium   | single    | automated |
-| NAR-04 | dialog-tag-cliches          | narrative           | medium   | single    | automated |
-| NAR-03 | emotive-cliches             | narrative           | high     | single    | mixed     |
-| NAR-07 | exposition-hand-holding     | narrative           | low      | single    | automated |
-| NAR-02 | filler-phrases              | narrative           | medium   | single    | automated |
-| NAR-01 | greeting-cliches            | narrative           | high     | single    | automated |
-| NAR-06 | melodramatic-phrases        | narrative           | medium   | single    | automated |
-| PS-02  | listicle-in-trench-coat     | paragraph-structure | medium   | single    | semantic  |
-| PS-01  | short-punchy-fragments      | paragraph-structure | low      | single    | semantic  |
-| SS-08  | anaphora-abuse              | sentence-structure  | medium   | single    | semantic  |
-| SS-02  | countdown-pattern           | sentence-structure  | medium   | single    | mixed     |
-| SS-06  | false-ranges                | sentence-structure  | medium   | single    | mixed     |
-| SS-07  | gerund-fragment-litany      | sentence-structure  | medium   | single    | semantic  |
-| SS-04  | its-worth-noting            | sentence-structure  | low      | single    | automated |
-| SS-01  | negative-parallelism        | sentence-structure  | high     | single    | mixed     |
-| SS-03  | rhetorical-self-question    | sentence-structure  | low      | density:2 | mixed     |
-| SS-05  | superficial-analyses        | sentence-structure  | medium   | single    | semantic  |
-| SS-09  | tricolon-abuse              | sentence-structure  | medium   | density:2 | semantic  |
-| TN-10  | despite-its-challenges      | tone                | low      | single    | automated |
-| TN-04  | false-vulnerability         | tone                | low      | single    | semantic  |
-| TN-06  | grandiose-stakes-inflation  | tone                | low      | density:2 | mixed     |
-| TN-01  | heres-the-kicker            | tone                | medium   | single    | automated |
-| TN-03  | imagine-a-world             | tone                | medium   | single    | automated |
-| TN-09  | invented-concept-labels     | tone                | medium   | density:2 | semantic  |
-| TN-07  | lets-break-this-down        | tone                | medium   | single    | automated |
-| TN-05  | the-truth-is-simple         | tone                | medium   | single    | mixed     |
-| TN-02  | think-of-it-as              | tone                | low      | single    | automated |
-| TN-08  | vague-attributions          | tone                | low      | single    | mixed     |
-| WC-02  | delve-and-friends           | word-choice         | medium   | single    | automated |
-| WC-01  | magic-adverbs               | word-choice         | low      | density:3 | automated |
-| WC-04  | serves-as-dodge             | word-choice         | low      | single    | automated |
-| WC-03  | tapestry-and-landscape      | word-choice         | low      | density:2 | automated |
+| ID     | Slug                        | Category            | Severity | Threshold            | Detection |
+| ------ | --------------------------- | ------------------- | -------- | -------------------- | --------- |
+| ASR-01 | ai-identity-leaks           | ai-self-reference   | high     | single               | automated |
+| ASR-02 | fourth-wall-breaks          | ai-self-reference   | high     | single               | automated |
+| ASR-03 | meta-knowledge-leaks        | ai-self-reference   | high     | single               | automated |
+| CMP-05 | content-duplication         | composition         | high     | single               | mixed     |
+| CMP-02 | dead-metaphor               | composition         | medium   | single               | semantic  |
+| CMP-01 | fractal-summaries           | composition         | medium   | single               | semantic  |
+| CMP-03 | historical-analogy-stacking | composition         | medium   | single               | semantic  |
+| CMP-04 | one-point-dilution          | composition         | medium   | single               | semantic  |
+| CMP-06 | signposted-conclusion       | composition         | medium   | single               | automated |
+| FMT-02 | bold-first-bullets          | formatting          | medium   | single               | automated |
+| FMT-01 | em-dash-addiction           | formatting          | low      | density:3/1000-words | automated |
+| FMT-03 | unicode-decoration          | formatting          | low      | density:2/1000-words | automated |
+| NAR-05 | action-cliches              | narrative           | medium   | single               | automated |
+| NAR-04 | dialog-tag-cliches          | narrative           | medium   | single               | automated |
+| NAR-03 | emotive-cliches             | narrative           | high     | single               | mixed     |
+| NAR-07 | exposition-hand-holding     | narrative           | low      | single               | automated |
+| NAR-02 | filler-phrases              | narrative           | medium   | single               | automated |
+| NAR-01 | greeting-cliches            | narrative           | high     | single               | automated |
+| NAR-06 | melodramatic-phrases        | narrative           | medium   | single               | automated |
+| PS-02  | listicle-in-trench-coat     | paragraph-structure | medium   | single               | semantic  |
+| PS-01  | short-punchy-fragments      | paragraph-structure | low      | single               | semantic  |
+| SS-08  | anaphora-abuse              | sentence-structure  | medium   | single               | semantic  |
+| SS-02  | countdown-pattern           | sentence-structure  | medium   | single               | mixed     |
+| SS-06  | false-ranges                | sentence-structure  | medium   | single               | mixed     |
+| SS-07  | gerund-fragment-litany      | sentence-structure  | medium   | single               | semantic  |
+| SS-04  | its-worth-noting            | sentence-structure  | low      | single               | automated |
+| SS-01  | negative-parallelism        | sentence-structure  | high     | single               | mixed     |
+| SS-03  | rhetorical-self-question    | sentence-structure  | low      | density:2/document   | mixed     |
+| SS-05  | superficial-analyses        | sentence-structure  | medium   | single               | semantic  |
+| SS-09  | tricolon-abuse              | sentence-structure  | medium   | density:2/section    | semantic  |
+| TN-10  | despite-its-challenges      | tone                | low      | single               | automated |
+| TN-04  | false-vulnerability         | tone                | low      | single               | semantic  |
+| TN-06  | grandiose-stakes-inflation  | tone                | low      | density:2/document   | mixed     |
+| TN-01  | heres-the-kicker            | tone                | medium   | single               | automated |
+| TN-03  | imagine-a-world             | tone                | medium   | single               | automated |
+| TN-09  | invented-concept-labels     | tone                | medium   | density:2/document   | semantic  |
+| TN-07  | lets-break-this-down        | tone                | medium   | single               | automated |
+| TN-05  | the-truth-is-simple         | tone                | medium   | single               | mixed     |
+| TN-02  | think-of-it-as              | tone                | low      | single               | automated |
+| TN-08  | vague-attributions          | tone                | low      | single               | mixed     |
+| WC-02  | delve-and-friends           | word-choice         | medium   | single               | automated |
+| WC-01  | magic-adverbs               | word-choice         | low      | density:3/document   | automated |
+| WC-04  | serves-as-dodge             | word-choice         | low      | single               | automated |
+| WC-03  | tapestry-and-landscape      | word-choice         | low      | density:2/document   | automated |
 
 ---
 
@@ -644,6 +657,7 @@ category: formatting
 severity: low
 threshold: density
 density_count: 3
+density_unit: 1000-words
 detection: automated
 
 ---
@@ -673,7 +687,7 @@ Compulsive overuse of em dashes for dramatic pauses, parenthetical asides, and p
 
 ## Why It Matters
 
-Em-dash density above 3 per 1000 words is a statistical marker of AI text. Human writers use em dashes sparingly; AI uses them as a default punctuation choice because they look sophisticated.
+An em-dash density of 3 or more per 1000 words is a statistical marker of AI text. Human writers use em dashes sparingly; AI uses them as a default punctuation choice because they look sophisticated.
 
 ## Context Notes
 
@@ -695,6 +709,7 @@ category: formatting
 severity: low
 threshold: density
 density_count: 2
+density_unit: 1000-words
 detection: automated
 
 ---
@@ -1594,6 +1609,7 @@ category: sentence-structure
 severity: low
 threshold: density
 density_count: 2
+density_unit: document
 detection: mixed
 
 ---
@@ -1695,6 +1711,7 @@ category: sentence-structure
 severity: medium
 threshold: density
 density_count: 2
+density_unit: section
 detection: semantic
 
 ---
@@ -1712,7 +1729,7 @@ The model also extends the pattern to four or five items while maintaining the t
 - Multiple three-item lists in close proximity
 - Three parallel clauses with identical structure, repeated across paragraphs
 - Four or five items in tricolon rhythm (three-beat cadence with extras appended)
-- "X, Y, and Z" appearing more than twice per page
+- "X, Y, and Z" appearing twice or more in one section
 
 ## Examples
 
@@ -1863,6 +1880,7 @@ category: tone
 severity: low
 threshold: density
 density_count: 2
+density_unit: document
 detection: mixed
 
 ---
@@ -2048,6 +2066,7 @@ category: tone
 severity: medium
 threshold: density
 density_count: 2
+density_unit: document
 detection: semantic
 
 ---
@@ -2418,6 +2437,7 @@ category: word-choice
 severity: low
 threshold: density
 density_count: 3
+density_unit: document
 detection: automated
 
 ---
@@ -2523,6 +2543,7 @@ category: word-choice
 severity: low
 threshold: density
 density_count: 2
+density_unit: document
 detection: automated
 
 ---

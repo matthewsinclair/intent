@@ -36,7 +36,7 @@ Note the audience and the document type. This context drives Step 5's contextual
 
 ### Step 3: Read the trope catalog
 
-The catalog is at `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/in-detrope/data/trope-catalog.md`. It is too large to read in one call. Read its Table of Contents (the first 54 lines), then read the trope sections in parts.
+The catalog is at `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/in-detrope/data/trope-catalog.md`. It is too large to read in one call. Read its Thresholds section and its Table of Contents (the first 67 lines), then read the trope sections in parts.
 
 ### Step 4: Resolve and read target files
 
@@ -63,7 +63,7 @@ Perform two passes per file:
 - Trope slug (the canonical identifier from the catalog)
 - Severity (high / medium / low)
 - Exact text containing the trope, with line number or paragraph reference
-- Threshold status: for density-based tropes, count occurrences and compare to the threshold in the catalog
+- Threshold status: for a density trope, count its occurrences in the unit that its `density_unit` names, and apply the rule in the catalog's Thresholds section
 
 **Pass 2, contextual assessment**: For each finding from Pass 1, decide whether it is a problem in the project context from Step 2. Give it one of three verdicts:
 
@@ -149,5 +149,5 @@ Output a structured report. For quick mode, omit the per-finding rewrites.
 - This skill reads files but never modifies them directly. All changes are proposals for the user to review and apply.
 - Context assessment depends on CLAUDE.md being current. If the project lacks a CLAUDE.md, ask the user about the target audience and document purpose.
 - The trope catalog covers English-language prose only.
-- Density thresholds are calibrated for documents of 500+ words. Very short files may produce skewed density numbers: note this in the report.
+- A `1000-words` threshold is calibrated for documents of 500 words or more. In a shorter file, one occurrence gives a high rate: note this in the report.
 - For the mechanical pre-scan, run critic-prose `review` (`IN-PR-STYLE-004`) first.
