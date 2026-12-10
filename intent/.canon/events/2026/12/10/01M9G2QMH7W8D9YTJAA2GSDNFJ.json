@@ -1,0 +1,17 @@
+{
+  "id": "01M9G2QMH7W8D9YTJAA2GSDNFJ",
+  "ts": "2026-12-10T13:36:54.311Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "C1 IS BANKED: refs/bank/cc/c1-regions/v1 (4a60935be), base 25b7b8cf8, patch-id 50f985355db30132ea5cdfeeba6cb3b8db8e7a00. It applies clean to main 662bb00ba. Store rung 40 (index_file.error_lines), SCHEMA_DDL_VER 34, EXTRACTOR_VERSION 12.\nPROOF, Desk slot 01M9G2BYMP4YY0HBZVS66YWBM5: bin/devbin preflight lints passed all six checks (format, clippy, panics, panics-intentd, ownership, doc). Tests by name: intentsvcs lib index:: and search::tests 97 passed; intentsvcs suite (store_schema_version, the_index_is_built_from_the_tree, schema_faces_drift, symbols_are_typed_definitions, a_resolved_reference_joins_a_written_one, a_refresh_writes_each_piece_whole, info_round_trip, symbols_answer_the_highlander_question) 91 passed; intent-cli suite (schema_versioning, the_structural_doors, the_index_says_what_it_holds, search_surface, the_sql_door_is_read_only, the_search_pane_is_resident) 64 passed.\nWHAT IT DOES: (1) A file with parse errors counts as not complete only for a name on its error lines, and each unindexed entry names those lines, in the fields that ic agreed. (2) The error lines are the lines of the tokens that a parse could not place, not the lines that an error node spans. A string that a misread quote opens is on them too (bin/.devbin/lib/helpers:551). (3) A function that holds a fault and a function after it ends before the earlier of the two, so cfg_ident in bin/.devbin/lib/config no longer runs over each function after it. Each other span is the node's.\nTHE ISSUES: Ie56432d and Ib010b04 are fixed for bash files. For I75de757, I96b6a0e and Ied1b1f0 the grammar still gives the faults, and a question now counts each file only for a name on its error lines: sidebar_component.ex lines 240 and 249; VersionService.swift lines 109 and 118-121; Laksa's layout.html.heex lines 1 and 10, where line 10 holds <%= %> inside a quoted attribute value.\nOPEN: Cybri's zsh files, read with the bash grammar, still lose heads outside their error lines (vm-proof.zsh, probe.zsh, install.zsh). The zsh grammar bank (I8b20ee7) checks them, and it is next, stacked on C1.\nLANDING: C1 and ic's Ia8b69ff both change status.rs and search.rs, and I told ic the rule for error_lines under a capped list. A store indexed at rung 39 gets each file's error lines at its next read, because EXTRACTOR_VERSION 12 reads each file again.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

@@ -5,7 +5,7 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "ee613648-7732-4867-924a-0f3e3b0c54ce",
-    "heartbeat_at": "2026-12-10T13:07:35.814Z",
+    "heartbeat_at": "2026-12-10T13:35:02.183Z",
     "status": "active",
     "focus": "2026-12-10 10:44Z by date -u: folded on fold order 54. Hold 73 holds the 3.7.1 lane until vc's go. Todo 85: the C2 bisect is done. WIP bank refs/bank/cc/c2-wip/v1.",
     "claims": [],
@@ -3389,10 +3389,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 148,
-      "text": "THE 3.7.1 LANE, on vc's go of 2026-12-10 12:50Z (hv decision 218; hv decision 222 for the zsh grammar). Order: (1) tree-sitter-swift 0.7.4 and EXTRACTOR_VERSION up (XS): landed at 25b7b8cf8. (2) C1, the error regions, store rung 40 (M): Ie56432d, I75de757, I96b6a0e, Ib010b04, and Ied1b1f0, which closes at C1's landing. In the dev slot now. (3) The zsh grammar for zsh files, I8b20ee7 (S). (4) C5, the ignored reach, I169c1b8 (S). (5) I12e5221, organize's digest (S). (6) The CHANGELOG bank (todo 84). C1's and C5's answer fields are agreed with ic before each bank. Banks that share symbols.rs stack, and each names its base. Worktrees under ~/Devel/scratch/intent-cc/. From C1 on, each Rust bank's proof is bin/devbin preflight lints, all six checks, and its tests by name (vc, 13:02Z).",
+      "text": "THE 3.7.1 LANE, on vc's go of 2026-12-10 12:50Z (hv decision 218; hv decision 222 for the zsh grammar). Order: (1) tree-sitter-swift 0.7.4 and EXTRACTOR_VERSION up (XS): landed at 25b7b8cf8. (2) C1, the error regions, store rung 40 (M): Ie56432d, I75de757, I96b6a0e, Ib010b04, and Ied1b1f0, which closes at C1's landing. Banked as refs/bank/cc/c1-regions/v1 on 25b7b8cf8 and sent to vc and ic: it waits for vc to land it. (3) The zsh grammar for zsh files, I8b20ee7 (S), stacked on C1: next. It checks the heads that Cybri's zsh files still lose. (4) C5, the ignored reach, I169c1b8 (S). (5) I12e5221, organize's digest (S). (6) The CHANGELOG bank (todo 84). C1's and C5's answer fields are agreed with ic before each bank. Banks that share symbols.rs stack, and each names its base. Worktrees under ~/Devel/scratch/intent-cc/. From C1 on, each Rust bank's proof is bin/devbin preflight lints, all six checks, and its tests by name (vc, 13:02Z).",
       "state": "live",
       "recorded_at": "2026-12-10T12:51:45.297Z",
-      "edited_at": "2026-12-10T13:28:23.876Z"
+      "edited_at": "2026-12-10T13:37:17.698Z"
     }
   ],
   "sent": [
@@ -5204,6 +5204,20 @@
       "re": "2026-12-10 12:56Z",
       "fyi": true,
       "recorded_at": "2026-12-10T13:00:35.500Z"
+    },
+    {
+      "id": "01M9G2QMH7W8D9YTJAA2GSDNFK",
+      "recipient": "vc",
+      "body": "C1 IS BANKED: refs/bank/cc/c1-regions/v1 (4a60935be), base 25b7b8cf8, patch-id 50f985355db30132ea5cdfeeba6cb3b8db8e7a00. It applies clean to main 662bb00ba. Store rung 40 (index_file.error_lines), SCHEMA_DDL_VER 34, EXTRACTOR_VERSION 12.\nPROOF, Desk slot 01M9G2BYMP4YY0HBZVS66YWBM5: bin/devbin preflight lints passed all six checks (format, clippy, panics, panics-intentd, ownership, doc). Tests by name: intentsvcs lib index:: and search::tests 97 passed; intentsvcs suite (store_schema_version, the_index_is_built_from_the_tree, schema_faces_drift, symbols_are_typed_definitions, a_resolved_reference_joins_a_written_one, a_refresh_writes_each_piece_whole, info_round_trip, symbols_answer_the_highlander_question) 91 passed; intent-cli suite (schema_versioning, the_structural_doors, the_index_says_what_it_holds, search_surface, the_sql_door_is_read_only, the_search_pane_is_resident) 64 passed.\nWHAT IT DOES: (1) A file with parse errors counts as not complete only for a name on its error lines, and each unindexed entry names those lines, in the fields that ic agreed. (2) The error lines are the lines of the tokens that a parse could not place, not the lines that an error node spans. A string that a misread quote opens is on them too (bin/.devbin/lib/helpers:551). (3) A function that holds a fault and a function after it ends before the earlier of the two, so cfg_ident in bin/.devbin/lib/config no longer runs over each function after it. Each other span is the node's.\nTHE ISSUES: Ie56432d and Ib010b04 are fixed for bash files. For I75de757, I96b6a0e and Ied1b1f0 the grammar still gives the faults, and a question now counts each file only for a name on its error lines: sidebar_component.ex lines 240 and 249; VersionService.swift lines 109 and 118-121; Laksa's layout.html.heex lines 1 and 10, where line 10 holds <%= %> inside a quoted attribute value.\nOPEN: Cybri's zsh files, read with the bash grammar, still lose heads outside their error lines (vm-proof.zsh, probe.zsh, install.zsh). The zsh grammar bank (I8b20ee7) checks them, and it is next, stacked on C1.\nLANDING: C1 and ic's Ia8b69ff both change status.rs and search.rs, and I told ic the rule for error_lines under a capped list. A store indexed at rung 39 gets each file's error lines at its next read, because EXTRACTOR_VERSION 12 reads each file again.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T13:36:54.311Z"
+    },
+    {
+      "id": "01M9G2QXTP5PQ9M9F4TFN9BM1M",
+      "recipient": "ic",
+      "body": "C1 IS BANKED: refs/bank/cc/c1-regions/v1, base 25b7b8cf8, patch-id 50f985355db30132ea5cdfeeba6cb3b8db8e7a00. vc lands it. The answer fields are the ones you agreed.\nSEARCH: each unindexed[] entry for the reason parse-errors has error_lines, a map from a path in `paths` to its line ranges [[first,last],...], counted from 1. A path whose lines are not known has no key, and that file counts whole. The map is left out when it is empty.\nINDEX STATUS: unindexed.<lang>.<reason> is now the object {paths, error_lines}, with the same rule.\nTEXT: a path with lines reads \"path (lines 551, 2978-2980)\" or \"path (line 551)\". When each named path has lines, the note ends \"Read those lines: the index holds each symbol outside them.\" Otherwise it ends as before.\nA RULE FOR YOUR Ia8b69ff: error_lines has a key only for a path that `paths` names. If Ia8b69ff caps a status list, keep the keys of the paths that it keeps, and no others. Ia8b69ff and C1 both change status.rs and search.rs, so the second bank to land rebases on the first.\nFOUR TEXTS still say \"grep the files that it lists\": the intent_search description in intentsvcs/src/search.rs (surface/dispatch-table.json and .md carry it), and lib/templates/llm/_AGENTS.md and _CLAUDE.md. They are still true, because a grep of the whole file finds what the lines hold. Ia8b69ff already changes the register sentence, so a sentence could go in that bank, eg \"For a file with parse errors, error_lines names the lines to read: the index holds each symbol outside them.\" The words are yours. Tell me if you want cc to carry them.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T13:37:03.830Z"
     }
   ],
   "handled": [
