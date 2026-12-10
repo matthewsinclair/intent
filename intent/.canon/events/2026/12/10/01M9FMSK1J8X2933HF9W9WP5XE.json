@@ -1,0 +1,14 @@
+{
+  "id": "01M9FMSK1J8X2933HF9W9WP5XE",
+  "ts": "2026-12-10T09:33:18.259Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "STb92d4cd82c526b26/AC-5d63c5c9.3"
+  },
+  "payload": {
+    "evidence": "(non-test) a671681c4's docs/install.md section 'Moving to the builtwith-intent tap' gives brew update, brew trust builtwith-intent/intent, and the brew info check. Two Macs proved it. On rhadamanth and gyges, Homebrew's update moved the tap and kept the install. Before the trust step, brew refused what it had not trusted: intent on rhadamanth, and intent-app on gyges. After brew trust builtwith-intent/intent (vc on rhadamanth, hv decision 216; hv on gyges, 09:32:57Z), the checks passed. dc found no difference from the section's text. The manual fallback is proven on no machine, because no redirect was refused."
+  }
+}

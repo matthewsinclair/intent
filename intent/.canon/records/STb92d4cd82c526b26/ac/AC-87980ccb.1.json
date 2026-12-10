@@ -3,6 +3,7 @@
   "text": "On rhadamanth, gyges and kovacs, brew lists the builtwith-intent/intent tap and not matthewsinclair/intent, and names builtwith-intent/intent as the tap of intent, and of intent-app on the Macs.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "(non-test) On all three machines, brew tap lists builtwith-intent/intent and no matthewsinclair/intent, and brew loads intent from the new tap. rhadamanth (vc, hv decision 216): brew info intent shows Tap: builtwith-intent/intent, and the intent-app cask loads From builtwith-intent/homebrew-intent. gyges (gyges-sysadm's reads at 2026-12-10T09:29:39Z, and at 09:32:57Z after hv trusted the tap): the formula and the cask load From builtwith-intent/homebrew-intent. kovacs (kovacs-sysadm's read on 2026-12-10): the formula loads From builtwith-intent/homebrew-intent; kovacs has no cask."
   }
 }

@@ -2,7 +2,7 @@
 wp_id: WP-8798
 title: C: Each machine moves to the new tap and the new remote
 scope: S
-status: Not Started
+status: Done
 ---
 
 # WP-8798: C: Each machine moves to the new tap and the new remote

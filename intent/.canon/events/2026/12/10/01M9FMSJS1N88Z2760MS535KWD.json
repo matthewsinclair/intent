@@ -1,0 +1,14 @@
+{
+  "id": "01M9FMSJS1N88Z2760MS535KWD",
+  "ts": "2026-12-10T09:33:17.986Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "STb92d4cd82c526b26/AC-87980ccb.1"
+  },
+  "payload": {
+    "evidence": "(non-test) On all three machines, brew tap lists builtwith-intent/intent and no matthewsinclair/intent, and brew loads intent from the new tap. rhadamanth (vc, hv decision 216): brew info intent shows Tap: builtwith-intent/intent, and the intent-app cask loads From builtwith-intent/homebrew-intent. gyges (gyges-sysadm's reads at 2026-12-10T09:29:39Z, and at 09:32:57Z after hv trusted the tap): the formula and the cask load From builtwith-intent/homebrew-intent. kovacs (kovacs-sysadm's read on 2026-12-10): the formula loads From builtwith-intent/homebrew-intent; kovacs has no cask."
+  }
+}

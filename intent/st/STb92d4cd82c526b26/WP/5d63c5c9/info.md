@@ -2,7 +2,7 @@
 wp_id: WP-5d63
 title: A: Intent's tree and the tap's README name the builtwith-intent home
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-5d63: A: Intent's tree and the tap's README name the builtwith-intent home
