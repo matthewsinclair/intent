@@ -553,6 +553,9 @@ fn door_for(hit: &intentsvcs::search::Hit) -> Option<View> {
   // and `HitKind::as_str` gives.
   let kind = match hit.kind {
     HitKind::Thread | HitKind::Issue => hit.kind.as_str(),
+    // An attachment's owner is its thread, and the thread's view is the place
+    // in the model that holds it (issue I430ed56).
+    HitKind::Attachment => HitKind::Thread.as_str(),
     // **A WORK PACKAGE IS ADDRESSED BY TWO COMPONENTS AND A HIT CARRIES ONE
     // STRING**, which is the exact collision `View::Child` was built for. The
     // owner id of a wp section is not split here on a guess: until the envelope
@@ -579,6 +582,32 @@ mod tests {
         .map(std::path::PathBuf::from)
         .collect::<Vec<_>>(),
     )
+  }
+
+  /// Issue I430ed56: Enter on an attachment hit opens its thread's view, the
+  /// place in the model that holds the file.
+  #[test]
+  fn an_attachment_hit_opens_its_thread() {
+    let hit = intentsvcs::search::Hit {
+      kind: intentsvcs::search::HitKind::Attachment,
+      name: "design.md".to_string(),
+      owner: Some("ST0001".to_string()),
+      lang: None,
+      path: "intent/st/ST0001/design.md".to_string(),
+      span: None,
+      at: None,
+      score: 1.0,
+      snippet: "a quokka in the design".to_string(),
+      stale: false,
+      symbol: None,
+    };
+    assert_eq!(
+      door_for(&hit),
+      Some(View::Item {
+        kind: "thread".to_string(),
+        id: "ST0001".to_string()
+      })
+    );
   }
 
   /// Issue 0419: the open project's own row, wherever it sits in the

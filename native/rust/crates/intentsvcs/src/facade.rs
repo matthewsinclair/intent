@@ -6942,12 +6942,43 @@ impl Facade {
       index.skipped = crate::search::skipped_for(&rows, ask);
     }
 
+    // Issue I430ed56: the prose index holds an attachment's section under its
+    // thread. The attachments table says which sections are attachments, so
+    // this maps each attachment's project-relative file to its thread. A file
+    // name decides nothing.
+    let attachments: std::collections::HashMap<String, String> = if rows.is_empty() {
+      std::collections::HashMap::new()
+    } else {
+      self
+        .store
+        .attachment_paths()
+        .map_err(FacadeError::Store)?
+        .into_iter()
+        .map(|(thread, path)| {
+          let file = self
+            .project
+            .relative(&self.project.thread_dir(&thread).join(&path));
+          (file, thread)
+        })
+        .collect()
+    };
+
     let mut hits = Vec::new();
     for row in rows {
       let section = row.section;
       let located = self.locate(&section, row.at);
+      let kind = match HitKind::of_owner(&section.owner_type) {
+        HitKind::Thread
+          if attachments
+            .get(&section.file)
+            .is_some_and(|thread| *thread == section.owner_id) =>
+        {
+          HitKind::Attachment
+        }
+        kind => kind,
+      };
       let hit = Hit {
-        kind: HitKind::of_owner(&section.owner_type),
+        kind,
         name: section
           .heading
           .clone()

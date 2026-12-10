@@ -3848,7 +3848,7 @@ The DOING / TODO / DONE view of the threads and work packages of every registere
     - WP-24: a hit with no language -- prose, canon -- is excluded by ANY language filter, because it is not of that language. The vocabulary is the project's declared `languages`, which is what the index carries.
     - **arity:** 1..n
     - **disposition:** keep
-  - `--kind` `<kind>` (string) -- Keep only hits of this kind (def, ref, file, thread, wp, issue, attachment, project); repeatable
+  - `--kind` `<kind>` (string) -- Keep only hits of this kind (def, ref, file, thread, wp, issue, attachment, project); repeatable. Kind thread is a thread's own prose, and a file attached to a thread is kind attachment, with the thread as its owner
     - WP-19 (AC-19.1): a filter is part of the question, so `matched` counts what survives it. An unknown kind is REFUSED and names the set -- a filter that silently kept nothing would answer a typo with a confident empty result.
     - **arity:** 1..n
     - **disposition:** keep

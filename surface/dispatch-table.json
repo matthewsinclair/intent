@@ -6796,7 +6796,7 @@
           "spellings": ["--kind"],
           "type": "string",
           "value": "<kind>",
-          "help": "Keep only hits of this kind (def, ref, file, thread, wp, issue, attachment, project); repeatable",
+          "help": "Keep only hits of this kind (def, ref, file, thread, wp, issue, attachment, project); repeatable. Kind thread is a thread's own prose, and a file attached to a thread is kind attachment, with the thread as its owner",
           "arity": "1..n",
           "disposition": "keep",
           "note": "WP-19 (AC-19.1): a filter is part of the question, so `matched` counts what survives it. An unknown kind is REFUSED and names the set -- a filter that silently kept nothing would answer a typo with a confident empty result."

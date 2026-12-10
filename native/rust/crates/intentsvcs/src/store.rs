@@ -8890,6 +8890,22 @@ impl Store {
     )
   }
 
+  /// Each thread attachment's thread id and path, the path relative to the
+  /// thread's own directory (issue I430ed56). The prose index holds an
+  /// attachment's section under its thread, so a search reads this table to
+  /// tell an attachment from the thread's own prose, never a file name.
+  pub fn attachment_paths(&self) -> Result<Vec<(String, String)>, StoreError> {
+    let mut stmt = self
+      .conn
+      .prepare("SELECT thread_id, path FROM attachments ORDER BY thread_id, seq")?;
+    let rows = stmt.query_map([], |row| Ok((row.get(0)?, row.get(1)?)))?;
+    let mut out = Vec::new();
+    for row in rows {
+      out.push(row?);
+    }
+    Ok(out)
+  }
+
   /// [`Self::search`], with each hit's first match in its BODY located by
   /// the engine: the byte offset in `body` where FTS5 marked a matched
   /// token, or `None` when the match is in the heading alone (issue 0195).

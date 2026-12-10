@@ -635,7 +635,7 @@ fn a_hit_names_the_line_it_is_on_or_no_line_at_all() {
     // Issue 0361: the row carries the matched snippet after the name.
     hits,
     format!(
-      "intent/st/{st}/design.md  thread  {st}  design.md  The kestrel combinator returns its first argument.\n"
+      "intent/st/{st}/design.md  attachment  {st}  design.md  The kestrel combinator returns its first argument.\n"
     ),
     "the indexed bytes are gone, so the hit keeps its file and loses its line: {hits:?}"
   );
@@ -683,8 +683,9 @@ fn a_document_the_store_carries_is_not_indexed_again_from_the_disk() {
     1,
     "a document the store carries is ONE row, not one per corpus: {hits:?}"
   );
+  // Issue I430ed56: the store's row is an attachment, owned by its thread.
   assert!(
-    rows[0].contains("  thread  "),
+    rows[0].contains("  attachment  "),
     "and the row is the store's, which is the one that knows what owns it: {hits:?}"
   );
 

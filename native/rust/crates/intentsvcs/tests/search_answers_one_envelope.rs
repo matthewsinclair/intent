@@ -227,6 +227,44 @@ fn both_denominators_travel_and_a_cap_moves_only_one_of_them() {
   );
 }
 
+/// Issue I430ed56: a file attached to a thread is a hit of kind attachment,
+/// with the thread as its owner, so `kind attachment` finds it and `kind
+/// thread` does not. The attachments table decides it, not the file's name.
+#[test]
+fn an_attachment_is_kind_attachment_and_its_thread_is_its_owner() {
+  let fx = estate();
+  let f = fx.facade();
+  let asked = |kind: HitKind| {
+    f.search_all(
+      "quokka",
+      &SearchQuery {
+        kinds: vec![kind],
+        ..SearchQuery::default()
+      },
+    )
+    .expect("the search answered")
+    .groups
+    .into_iter()
+    .flat_map(|group| group.hits)
+    .collect::<Vec<_>>()
+  };
+
+  let attached = asked(HitKind::Attachment);
+  let mut names: Vec<&str> = attached.iter().map(|hit| hit.name.as_str()).collect();
+  names.sort_unstable();
+  assert_eq!(names, ["one.md", "two.md"], "{attached:?}");
+  assert!(
+    attached
+      .iter()
+      .all(|hit| hit.kind == HitKind::Attachment && hit.owner.as_deref() == Some("ST0001")),
+    "{attached:?}"
+  );
+  assert!(
+    asked(HitKind::Thread).is_empty(),
+    "a thread's own prose does not hold the word, so kind thread finds nothing"
+  );
+}
+
 #[test]
 fn a_filter_is_part_of_the_question_so_the_denominator_counts_what_survives_it() {
   let fx = estate();
