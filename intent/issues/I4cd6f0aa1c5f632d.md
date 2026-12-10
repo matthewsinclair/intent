@@ -1,9 +1,10 @@
 ---
 issue: I4cd6f0a
 title: 3.7.1 index: two references on one line come back as two identical rows, because a hit has no column
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-12-09
+closed: 2026-12-10
 reporter: Matthew Sinclair
 ---
 
@@ -29,6 +30,8 @@ Each hit says where on its line the name is, eg a start column and an end column
 ## Cost
 
 A reader cannot tell a duplicated row from two references without opening the file. In this answer, 4 of the 12 rows that the limit allowed were for only 2 lines.
+
+Resolution: Fixed for 3.7.1: cc's bank at 3c66db31d gives each symbol hit at, the line and column of its name, and ic's I16012ca bank at 81716779d prints path:line:column, so two references on one line are two places (hv decision 218).
 
 ---
 

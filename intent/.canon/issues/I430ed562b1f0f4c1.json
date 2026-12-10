@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I430ed562b1f0f4c1",
   "origin": "01M9DZ4GQMJR9WR1JDAT54KBA5",
-  "realised": true,
   "slug": "3-7-1-index-kind-attachment-matches-nothing-and",
   "title": "3.7.1 index: kind attachment matches nothing, and an attachment hit comes back as kind thread",
-  "status": "open",
+  "status": "closed",
   "severity": "medium",
   "created": "2026-12-09",
+  "closed": "2026-12-10",
   "reporter": "Matthew Sinclair",
-  "body": "Session: intent-cc (cc, the control seat). Project: Intent. Version: intent 3.7.0 (brew, 00d7b75bd5cd) release.\n\nCall 1: mcp__intent__intent_search, query design, kind attachment, limit 3.\n\n- Expected: hits from the thread attachments that hold the word. The store holds attachments on realised threads, eg ST0056's design.md, data-model.md and critic-gate.md (`intent search --sql \"SELECT a.thread_id, a.path, t.realised FROM attachments a JOIN threads t ON t.id = a.thread_id WHERE t.realised = 1 LIMIT 5\"`).\n- Got: 0 hits, with complete: true. A reader concludes that no attachment holds the word.\n\nCall 2: mcp__intent__intent_search, query index, path intent/st/ST4ef9a52eb2147594/\\*\\*, limit 5.\n\n- Got: one hit with kind thread, name design.md, owner ST4ef9a52eb2147594. It is the thread's design.md attachment.\n\nCall 3: call 2 with kind attachment.\n\n- Got: 0 hits, with complete: true.\n\nEffect: an attachment hit carries kind thread, and kind attachment, which the tool offers as a filter, matches nothing.\n"
+  "body": "Session: intent-cc (cc, the control seat). Project: Intent. Version: intent 3.7.0 (brew, 00d7b75bd5cd) release.\n\nCall 1: mcp__intent__intent_search, query design, kind attachment, limit 3.\n\n- Expected: hits from the thread attachments that hold the word. The store holds attachments on realised threads, eg ST0056's design.md, data-model.md and critic-gate.md (`intent search --sql \"SELECT a.thread_id, a.path, t.realised FROM attachments a JOIN threads t ON t.id = a.thread_id WHERE t.realised = 1 LIMIT 5\"`).\n- Got: 0 hits, with complete: true. A reader concludes that no attachment holds the word.\n\nCall 2: mcp__intent__intent_search, query index, path intent/st/ST4ef9a52eb2147594/\\*\\*, limit 5.\n\n- Got: one hit with kind thread, name design.md, owner ST4ef9a52eb2147594. It is the thread's design.md attachment.\n\nCall 3: call 2 with kind attachment.\n\n- Got: 0 hits, with complete: true.\n\nEffect: an attachment hit carries kind thread, and kind attachment, which the tool offers as a filter, matches nothing.\n\nResolution: Fixed for 3.7.1 at 586bc41b8 (ic's bank, hv decision 218): a file attached to a thread is a search hit of kind attachment, with its thread as owner. The kind comes from the store's attachments table."
 }

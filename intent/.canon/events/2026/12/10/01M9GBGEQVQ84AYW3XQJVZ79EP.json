@@ -1,0 +1,16 @@
+{
+  "id": "01M9GBGEQVQ84AYW3XQJVZ79EP",
+  "ts": "2026-12-10T16:10:16.187Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 81,
+    "text": "3.7.1 (hv decision 218; hv to the Desk at the restart: 'Let's get that 3.7.1 release done now'; hv decision 225: the cut is ready to type when hv returns): every lane's code and CHANGELOG text is on main. Group C landed at 586bc41b8, 2d3e14c85, a8fcbf298, 81716779d, 896831249 and 662d98a51, and its seven issues are closed, I4cd6f0a included. cc said yes to ic's five meaning choices. ic's CHANGELOG v2 landed at 45a842616, the last bank: its hooks line does not offer the refuse mode (hv decision 179), and vc tells hv so in the cut-ready report. vc freezes main for code at 45a842616 (TODO 122 step 1). Still open: ac's four Geodica links (hv decision 224, push on hv's word), I379750f (closes on hv's try), I177f67b (after 3.7.1, hv decision 228). Now TODO 122 from step 2."
+  }
+}

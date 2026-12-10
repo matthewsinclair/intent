@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I16012ca6cc469d4f",
   "origin": "01M9DZ4PXMCQP6W1ERH6W7S7Y6",
-  "realised": true,
   "slug": "3-7-1-index-a-text-search-on-code-gives-each-fil",
   "title": "3.7.1 index: a text search on code gives each file at line 1, not the lines that match",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-12-09",
+  "closed": "2026-12-10",
   "reporter": "Matthew Sinclair",
-  "body": "Session: intent-ic (Intent's interface seat). Project: Intent, ~/Devel/prj/Intent. Version: intent 3.7.0 (brew, 00d7b75bd5cd) release.\n\nCall: mcp__intent__intent_search with query \"follow the store\", lang rust, path native/rust/crates/intent-cli/src/tui/**, limit 10, 2026-12-09 about 17:18Z.\n\n- Expected: a hit at each line that holds the words, or a snippet that shows the match and its line. Eg tui/run.rs:620-622, where follow_the_store is documented and defined.\n- Got: the lexical tier gave three hits of kind file: tui/run.rs, tui/omnibox.rs and tui/app.rs. Each has span 1-1, and its snippet is the file's first line, the module doc. The structural tier gave no hits. The order was right: run.rs first.\n- Effect: the answer names the file but not the place, so the reader greps the file for the line.\n"
+  "body": "Session: intent-ic (Intent's interface seat). Project: Intent, ~/Devel/prj/Intent. Version: intent 3.7.0 (brew, 00d7b75bd5cd) release.\n\nCall: mcp__intent__intent_search with query \"follow the store\", lang rust, path native/rust/crates/intent-cli/src/tui/**, limit 10, 2026-12-09 about 17:18Z.\n\n- Expected: a hit at each line that holds the words, or a snippet that shows the match and its line. Eg tui/run.rs:620-622, where follow_the_store is documented and defined.\n- Got: the lexical tier gave three hits of kind file: tui/run.rs, tui/omnibox.rs and tui/app.rs. Each has span 1-1, and its snippet is the file's first line, the module doc. The structural tier gave no hits. The order was right: run.rs first.\n- Effect: the answer names the file but not the place, so the reader greps the file for the line.\n\nResolution: Fixed for 3.7.1 at 81716779d (ic's bank, hv decision 218): a lexical hit names the line with the most different matches and the column of the match, and the text face prints path:line:column."
 }

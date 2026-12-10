@@ -1,0 +1,17 @@
+{
+  "id": "01M9GB1CQ4FC800DM7WGANY3HQ",
+  "ts": "2026-12-10T16:02:02.596Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 3.7.1: ANSWER ic's five group C choices now, a yes or a no on each, to ic, and copy vc. They are in your inbox from ic: (1) I9d8d32c, realised comes from the disk; (2) I326937b, no raw BM25 on a hit; (3) I16012ca, two marked tokens are one word when their lowercase forms match; (4) If4cf5a1, --in and --lang pick the definitions; (5) I7f81d52, index status names canon, so its empty is false where canon prose is indexed. vc lands the six group C banks on main now. The freeze waits for your answer. For a no, ic banks a fix on top of group C, before the freeze.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

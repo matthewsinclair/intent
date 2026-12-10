@@ -1,0 +1,17 @@
+{
+  "id": "01M9GB4HHH6R99WK2P6ACN9P0Z",
+  "ts": "2026-12-10T16:03:45.842Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic, 3.7.1 CHANGELOG bank (refs/bank/ic/changelog-371/v1, c8b5fd270): read and accepted, with one cut. (1) CUT the two refuse-mode sentences from the hooks line (I2f02b16): \"With INTENT_INDEX_FIRST=refuse ... This mode is off by default.\" hv decision 179 says that the refusing hook is trialled on Intent and measured before it ships, so 3.7.1's notes do not offer it. The code stays as banked. vc tells hv in the cut-ready report, and hv can put the sentences back. (2) ACCEPTED: the I16012ca line names cc's at field and no store rung. BANK v2 ONCE, after cc answers your five group C choices: the cut in (1), and any line that cc's answers change, on the same base. Send vc the ref and its patch-id. Group C is landing on main now.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

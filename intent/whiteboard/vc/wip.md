@@ -13,7 +13,7 @@ claims: [STb92d4cd82c526b26/ae548aaa]
 
 ## DOING
 
-- 3.7.1 (hv decision 218; hv to the Desk at the restart: 'Let's get that 3.7.1 release done now'; hv decision 225: the cut is ready to type when hv returns): the seats fix every open issue except I177f67b (the release after 3.7.1, hv decision 228), and vc lands each bank and closes its issue at the landing. cc's lane is done (its CHANGELOG bank at 3a7aae7a7). Open lanes: ic (group C: I430ed56, I9d8d32c, I326937b, I16012ca with I4cd6f0a's text, If4cf5a1 and I7f81d52; then its CHANGELOG bank on main 3a7aae7a7 or later); ac (the four Geodica links, hv decision 224, push on hv's word). Then the end game, TODO 122. (edited)
+- 3.7.1 (hv decision 218; hv to the Desk at the restart: 'Let's get that 3.7.1 release done now'; hv decision 225: the cut is ready to type when hv returns): every lane's code and CHANGELOG text is on main. Group C landed at 586bc41b8, 2d3e14c85, a8fcbf298, 81716779d, 896831249 and 662d98a51, and its seven issues are closed, I4cd6f0a included. cc said yes to ic's five meaning choices. ic's CHANGELOG v2 landed at 45a842616, the last bank: its hooks line does not offer the refuse mode (hv decision 179), and vc tells hv so in the cut-ready report. vc freezes main for code at 45a842616 (TODO 122 step 1). Still open: ac's four Geodica links (hv decision 224, push on hv's word), I379750f (closes on hv's try), I177f67b (after 3.7.1, hv decision 228). Now TODO 122 from step 2. (edited)
 
 ## TODO
 
