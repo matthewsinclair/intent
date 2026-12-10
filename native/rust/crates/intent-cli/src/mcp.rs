@@ -1445,13 +1445,19 @@ fn tool_answer(
         let (answer, repaired) =
           crate::render::answered_after_reconcile(f, SearchDoor::Outline(path_arg), &ask, true)
             .map_err(ServeError::Refused)?;
-        return Ok(with_repair(search_json(path, &answer)?, repaired));
+        return Ok(with_repair(
+          search_json(path, &answer, &ask, false)?,
+          repaired,
+        ));
       }
       if let Some(name) = context {
         let (answer, repaired) =
           crate::render::answered_after_reconcile(f, SearchDoor::Context(name), &ask, true)
             .map_err(ServeError::Refused)?;
-        return Ok(with_repair(search_json(path, &answer)?, repaired));
+        return Ok(with_repair(
+          search_json(path, &answer, &ask, true)?,
+          repaired,
+        ));
       }
       // **A SEARCH ASKED ONLY ITS FILTERS** (ST0076 WP-04): the terminal's rule,
       // `SearchQuery::lists_symbols`, and the same facade call.
@@ -1460,7 +1466,10 @@ fn tool_answer(
           let (answer, repaired) =
             crate::render::answered_after_reconcile(f, SearchDoor::Listing, &ask, true)
               .map_err(ServeError::Refused)?;
-          return Ok(with_repair(search_json(path, &answer)?, repaired));
+          return Ok(with_repair(
+            search_json(path, &answer, &ask, false)?,
+            repaired,
+          ));
         }
         return Err(args_err(
           path,
@@ -1482,7 +1491,7 @@ fn tool_answer(
       // has not read the whole tree is not whole, and the envelope's `built`
       // already says so (ST4ef9a52, WP 8d3b94c2). The note carries the remedy.
       let note = answer.index.unbuilt_note();
-      let mut envelope = search_json(path, &answer)?;
+      let mut envelope = search_json(path, &answer, &ask, false)?;
       if let (Some(object), Some(note)) = (envelope.as_object_mut(), note) {
         object.insert("note".to_string(), json!(note));
       }
@@ -1709,8 +1718,9 @@ fn tool_answer(
         "grammars": status.grammars,
         "skipped": skipped,
         // Level 3 per language (ST0076 WP-05): an agent weighing a resolved
-        // caller list needs the stale paths as much as the counts.
-        "resolution": status.resolution,
+        // caller list needs the stale paths as much as the counts, and the
+        // cause and remedy of a language that is not current (issue I58ea971).
+        "resolution": intentsvcs::search::resolution_report(&status.resolution),
         // ST0090 WP-01: when the index was last reconciled, as the CLI's
         // report names it.
         "reconciled_at": status.reconciled_at,
@@ -2047,12 +2057,27 @@ fn with_repair(mut envelope: Value, repaired: Option<intentsvcs::index::IndexRep
   envelope
 }
 
-fn search_json(path: &str, answer: &intentsvcs::search::SearchAnswer) -> Result<Value, ServeError> {
+/// `ask` is the query the branch asked, and `by_context` says that it asked by
+/// context: the note names where level 3 could not answer only for an answer
+/// that asks references, as every face does (issue I58ea971).
+fn search_json(
+  path: &str,
+  answer: &intentsvcs::search::SearchAnswer,
+  ask: &intentsvcs::search::SearchQuery,
+  by_context: bool,
+) -> Result<Value, ServeError> {
   let mut envelope = val(path, answer)?;
-  if answer.target.is_some()
-    && let (Some(object), Some(note)) = (envelope.as_object_mut(), answer.symbol_note())
+  let mut parts: Vec<String> = answer
+    .target
+    .as_ref()
+    .and_then(|_| answer.symbol_note())
+    .into_iter()
+    .collect();
+  parts.extend(answer.resolution_notes(ask, by_context));
+  if !parts.is_empty()
+    && let Some(object) = envelope.as_object_mut()
   {
-    object.insert("note".to_string(), json!(note));
+    object.insert("note".to_string(), json!(parts.join("; ")));
   }
   Ok(envelope)
 }

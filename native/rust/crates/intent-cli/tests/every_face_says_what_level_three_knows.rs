@@ -153,29 +153,41 @@ fn a_stale_file_keeps_its_syntax_level_and_each_state_is_named() {
     3,
     "the file that did not change still answers at level 3"
   );
+  // **THE CAUSE AND THE REMEDY TRAVEL BESIDE THE STATE** (issue I58ea971).
+  let cause = "the files it lists changed since they were resolved";
+  let remedy = "a person runs `intent index resolve --lang rust`, which runs the project's build through fixture-analyzer";
   assert_eq!(
     answer["index"]["resolution"],
-    json!({"rust": {"state": STALE, "tool": "fixture-analyzer", "stale": ["src/two.rs"], "stale_total": 1}}),
+    json!({"rust": {
+      "state": STALE,
+      "tool": "fixture-analyzer",
+      "stale": ["src/two.rs"],
+      "stale_total": 1,
+      "cause": cause,
+      "remedy": remedy,
+    }}),
     "{answer}"
   );
   let stale_words = format!(
-    "level 3 in `rust` (stale): {} -- a person resolves it by running `intent index resolve`, which runs the project's build through fixture-analyzer -- stale: src/two.rs",
+    "level 3 in `rust` (stale): {} -- {cause} -- {remedy} -- stale: src/two.rs",
     resolution_phrase(STALE)
   );
   let (_, err, code) = run(&["search", "--context", "helper"], root);
   assert_eq!(code, 0, "{err}");
   assert!(err.contains(&stale_words), "the terminal names it: {err:?}");
+  // **THE EXPLORER ASKS BY TEXT, SO ITS INFO ROW NAMES NO LEVEL 3** (ic,
+  // 2026-12-10, issue I58ea971): a text hit is read from syntax, so level 3
+  // does not change it, and every face applies the one rule.
   let in_process = facade(root)
-    .context("helper", &SearchQuery::default())
+    .search_all("helper", &SearchQuery::default())
     .expect("the door answers in process");
   let rows = views::search_rows(&in_process);
-  let note = views::freshness_note(&in_process).expect("a symbol answer has a note");
   let mut app = explorer();
-  tui::arrive(&mut app, &rows, None, Some(note));
+  tui::arrive(&mut app, &rows, None, views::freshness_note(&in_process));
   let hint = tui::screen_for(&app, &rows, 240).hint;
   assert!(
-    hint.contains(&stale_words),
-    "the explorer's INFO row names it: {hint:?}"
+    !hint.contains("level 3 in `rust`"),
+    "the explorer's text answer names no level 3: {hint:?}"
   );
 
   resolve(
@@ -197,6 +209,8 @@ fn a_stale_file_keeps_its_syntax_level_and_each_state_is_named() {
       "detail": "the build script panicked",
       "stale": ["src/two.rs"],
       "stale_total": 1,
+      "cause": "fixture-analyzer at src/lib.rs:3: the build script panicked",
+      "remedy": "a person fixes what fixture-analyzer reported, then runs `intent index resolve --lang rust`",
     }),
     "{answer}"
   );
@@ -208,7 +222,7 @@ fn a_stale_file_keeps_its_syntax_level_and_each_state_is_named() {
   let (_, err, _) = run(&["search", "--context", "helper"], root);
   assert!(
     err.contains(&format!(
-      "level 3 in `rust` (failed): {} -- fixture-analyzer at src/lib.rs:3: the build script panicked -- stale: src/two.rs",
+      "level 3 in `rust` (failed): {} -- fixture-analyzer at src/lib.rs:3: the build script panicked -- a person fixes what fixture-analyzer reported, then runs `intent index resolve --lang rust` -- stale: src/two.rs",
       resolution_phrase(FAILED)
     )),
     "{err:?}"
@@ -305,13 +319,13 @@ fn a_carried_language_is_named_only_where_the_index_holds_its_manifest() {
     (UNRESOLVED, Some("fixture-analyzer")),
     "with its manifest held and no run on record, the language is unresolved"
   );
-  let note = answer.symbol_note().expect("a symbol answer has a note");
+  let notes = answer.resolution_notes(&SearchQuery::default(), true);
   assert!(
-    note.contains(&format!(
-      "level 3 in `rust` (unresolved): {} -- a person resolves it by running `intent index resolve`, which runs the project's build through fixture-analyzer",
+    notes.contains(&format!(
+      "level 3 in `rust` (unresolved): {} -- a person runs `intent index resolve --lang rust`, which runs the project's build through fixture-analyzer",
       resolution_phrase(UNRESOLVED)
     )),
-    "the verb is named as a person's, with what it runs: {note}"
+    "an answer asked by context names the verb as a person's, for its language, with what it runs: {notes:?}"
   );
 
   let none: Vec<Box<dyn Resolver>> = Vec::new();

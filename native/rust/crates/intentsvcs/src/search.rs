@@ -87,12 +87,10 @@ impl SearchAnswer {
   /// each language in the answer what its references do not cover yet. A
   /// reference list that did not say so would be read as every caller.
   ///
-  /// **AND WHERE LEVEL 3 COULD NOT ANSWER** (ST0076 WP-07, AC-07.1): each
-  /// language among the symbol hits whose level 3 is not current, in
-  /// [`resolution_words`]. An answer asked by target names every such language
-  /// in the index, hits or none, because every hit it could hold is level 3's;
-  /// and one whose target no resolved row names says it cannot tell a target
-  /// nothing references from a misspelt one.
+  /// An answer whose target no resolved row names says it cannot tell a target
+  /// nothing references from a misspelt one. **WHERE LEVEL 3 COULD NOT ANSWER
+  /// IS [`Self::resolution_notes`]'s**, and only for an answer that asks
+  /// references (issue I58ea971).
   pub fn symbol_note(&self) -> Option<String> {
     let symbols: Vec<(&Hit, &SymbolFacts)> = self
       .groups
@@ -119,14 +117,6 @@ impl SearchAnswer {
         .filter_map(|lang| crate::index::symbols::what_a_reference_misses(lang))
         .map(str::to_string),
     );
-    parts.extend(
-      self
-        .index
-        .resolution
-        .iter()
-        .filter(|(lang, _)| self.target.is_some() || langs.contains(&lang.as_str()))
-        .map(|(lang, state)| resolution_words(lang, state)),
-    );
     if let Some(asked) = &self.target
       && !asked.named
     {
@@ -140,6 +130,34 @@ impl SearchAnswer {
     } else {
       Some(parts.join("; "))
     }
+  }
+
+  /// One line for each language in the ask's reach whose level 3 is not
+  /// current, in [`resolution_words`] (ST0076 WP-07, AC-07.1; issue I58ea971).
+  /// `ask` is the query the face asked, and `by_context` says that it asked by
+  /// context.
+  ///
+  /// **ONLY FOR AN ANSWER THAT ASKS REFERENCES** (ic, 2026-12-10): one asked by
+  /// context, by kind `ref` or by target. A definition and a text hit are read
+  /// from syntax, so level 3 does not change them. An answer asked by target
+  /// gets its lines with no hits too, because a target is level 3's question.
+  /// Every face applies this one rule, and `index.resolution` stays on every
+  /// JSON answer.
+  ///
+  /// **THE REACH IS THE ASK'S LANGUAGES WHERE IT NAMES ANY**, else every
+  /// language that the answer's `index.resolution` names.
+  pub fn resolution_notes(&self, ask: &SearchQuery, by_context: bool) -> Vec<String> {
+    let asks_references = by_context || ask.kinds.contains(&HitKind::Ref) || self.target.is_some();
+    if !asks_references {
+      return Vec::new();
+    }
+    self
+      .index
+      .resolution
+      .iter()
+      .filter(|(lang, _)| ask.langs.is_empty() || ask.langs.contains(lang))
+      .map(|(lang, state)| resolution_words(lang, state))
+      .collect()
   }
 }
 
@@ -258,6 +276,14 @@ pub struct ResolutionState {
   /// How many files are stale in all, of which `stale` names the first few.
   #[serde(default, skip_serializing_if = "is_zero")]
   pub stale_total: usize,
+  /// Why the language's level 3 is in this state: [`resolution_cause`]
+  /// (issue I58ea971).
+  #[serde(default, skip_serializing_if = "Option::is_none")]
+  pub cause: Option<String>,
+  /// The step a person takes to make it current: [`resolution_remedy`]
+  /// (issue I58ea971).
+  #[serde(default, skip_serializing_if = "Option::is_none")]
+  pub remedy: Option<String>,
 }
 
 fn is_zero(n: &usize) -> bool {
@@ -265,21 +291,24 @@ fn is_zero(n: &usize) -> bool {
 }
 
 impl ResolutionState {
-  /// A run's record as an answer reports it, or `None` when
+  /// `lang`'s run as an answer reports it, or `None` when
   /// [`Run::language_state`] names the language current.
   ///
   /// **THE STATE IS THE ONE EVERY FACE NAMES** (ST0090 WP-01): the derivation
   /// lives on `Run`, so this answer and `intent index status` cannot name one
   /// run two ways. A run that failed keeps its state and lists the stale files
   /// beside it.
-  pub fn of(run: &Run) -> Option<Self> {
+  pub fn of(lang: &str, run: &Run) -> Option<Self> {
     let state = run.language_state();
     if state == resolved::CURRENT {
       return None;
     }
+    let tool = Some(run.tool.clone()).filter(|tool| !tool.is_empty());
     Some(Self {
       state: state.to_string(),
-      tool: Some(run.tool.clone()).filter(|tool| !tool.is_empty()),
+      cause: resolution_cause(state, Some(run)),
+      remedy: resolution_remedy(lang, state, tool.as_deref()),
+      tool,
       path: run.path.clone(),
       line: run.line,
       detail: run.detail.clone(),
@@ -346,7 +375,7 @@ pub fn resolution_states(
   let mut out: BTreeMap<String, ResolutionState> = runs
     .iter()
     .filter(|(lang, run)| run.state == resolved::CURRENT || !carries(lang) || holds(lang))
-    .filter_map(|(lang, run)| ResolutionState::of(run).map(|state| (lang.clone(), state)))
+    .filter_map(|(lang, run)| ResolutionState::of(lang, run).map(|state| (lang.clone(), state)))
     .collect();
   for reader in applies
     .iter()
@@ -362,10 +391,47 @@ pub fn resolution_states(
         detail: None,
         stale: Vec::new(),
         stale_total: 0,
+        cause: resolution_cause(resolved::UNRESOLVED, None),
+        remedy: resolution_remedy(reader.lang, resolved::UNRESOLVED, Some(reader.tool)),
       },
     );
   }
   out
+}
+
+/// One language's run as `intent index status` reports it in JSON: the run's
+/// own fields, with `cause` and `remedy` beside them where the language is not
+/// current (issue I58ea971).
+#[derive(Debug, Serialize)]
+pub struct RunReport<'a> {
+  #[serde(flatten)]
+  pub run: &'a Run,
+  #[serde(skip_serializing_if = "Option::is_none")]
+  pub cause: Option<String>,
+  #[serde(skip_serializing_if = "Option::is_none")]
+  pub remedy: Option<String>,
+}
+
+/// Every language's run as a [`RunReport`], keyed as `runs` is.
+///
+/// **ONE HOME FOR THE STATUS JSON'S RESOLUTION**: the terminal's `--json` and
+/// the MCP tool both serialize this, so the two faces cannot word one run two
+/// ways, and a search answer's [`ResolutionState`] takes its two strings from
+/// the same functions.
+pub fn resolution_report(runs: &BTreeMap<String, Run>) -> BTreeMap<&str, RunReport<'_>> {
+  runs
+    .iter()
+    .map(|(lang, run)| {
+      let state = run.language_state();
+      let tool = Some(run.tool.as_str()).filter(|tool| !tool.is_empty());
+      let report = RunReport {
+        run,
+        cause: resolution_cause(state, Some(run)),
+        remedy: resolution_remedy(lang, state, tool),
+      };
+      (lang.as_str(), report)
+    })
+    .collect()
 }
 
 /// What each state of a language's level 3 means, in the words every surface
@@ -393,56 +459,105 @@ pub fn resolution_phrase(state: &str) -> &'static str {
   }
 }
 
+/// Why one language's level 3 is in `state`, in the words every face gives
+/// beside the state (issue I58ea971), or `None` where there is nothing to say,
+/// as for a current language.
+///
+/// **IT ADDS ONLY WHAT THE STATE DOES NOT CARRY** (cc, 2026-12-10). For
+/// `stale` it says which of [`resolution_phrase`]'s two causes holds, and it
+/// asks the extractor first, because a moved extractor makes every resolved
+/// file stale: then it gives both extractor numbers. For `missing` and
+/// `failed` it gives the tool, where the run stopped and what the tool said.
+/// For `unresolved`, which no run describes, it is the phrase's own words.
+pub fn resolution_cause(state: &str, run: Option<&Run>) -> Option<String> {
+  match state {
+    resolved::STALE => {
+      let run = run?;
+      let writes = crate::index::symbols::EXTRACTOR_VERSION;
+      Some(match run.symbols_version {
+        Some(joined) if joined == writes => {
+          "the files it lists changed since they were resolved".to_string()
+        }
+        joined => format!(
+          "the stored run was joined under extractor {}, and this build writes extractor {writes}, so every file it resolved is stale",
+          joined.map_or_else(|| "none".to_string(), |v| v.to_string())
+        ),
+      })
+    }
+    resolved::MISSING | resolved::FAILED => {
+      let run = run?;
+      let at = run.path.as_ref().map(|path| match run.line {
+        Some(line) => format!("at {path}:{line}"),
+        None => format!("at {path}"),
+      });
+      let head = [Some(run.tool.clone()).filter(|tool| !tool.is_empty()), at]
+        .into_iter()
+        .flatten()
+        .collect::<Vec<_>>()
+        .join(" ");
+      let said = match (&run.detail, head.is_empty()) {
+        (Some(detail), true) => detail.clone(),
+        (Some(detail), false) => format!("{head}: {detail}"),
+        (None, _) => head,
+      };
+      (!said.is_empty()).then_some(said)
+    }
+    resolved::UNRESOLVED => Some(resolution_phrase(resolved::UNRESOLVED).to_string()),
+    _ => None,
+  }
+}
+
+/// The step a person takes to make `lang`'s level 3 current, in the words every
+/// face gives beside the state (issue I58ea971), or `None` for a current
+/// language. `tool` is the run's, or the carried resolver's.
+///
+/// **THE VERB IS NAMED AS A PERSON'S, NEVER AS A NEXT STEP** (vc,
+/// 2026-09-17): it runs the project's build, which is why it is withheld from
+/// the MCP tool tier, so an agent reading this is told what resolves the
+/// language and not invited to resolve it. **A STALE LEVEL 3 NAMES IT TOO**
+/// (issue I784eb2a): the same run makes a stale file current again.
+pub fn resolution_remedy(lang: &str, state: &str, tool: Option<&str>) -> Option<String> {
+  let tool = tool.unwrap_or("its toolchain");
+  let resolve = format!("`intent index resolve --lang {lang}`");
+  match state {
+    resolved::CURRENT => None,
+    resolved::MISSING => Some(format!(
+      "a person installs {tool} where Intent can run it, then runs {resolve}"
+    )),
+    resolved::FAILED => Some(format!(
+      "a person fixes what {tool} reported, then runs {resolve}"
+    )),
+    _ => Some(format!(
+      "a person runs {resolve}, which runs the project's build through {tool}"
+    )),
+  }
+}
+
 /// How many stale files a note names before it counts the rest. A bound on
 /// the note, not a measurement: `index.resolution` lists every one.
 const STALE_NAMED: usize = 5;
 
 /// One language's level 3, when it is not current, as the sentence every
-/// surface prints: the state, what it means, and the facts that go with it.
+/// surface prints: the state, what it means, its cause, its remedy and the
+/// stale files.
 ///
-/// **THE ONE HOME FOR THESE WORDS** (AC-07.1). The terminal's note and the
-/// explorer's INFO row both reach it through [`SearchAnswer::symbol_note`], and
-/// the register quotes [`resolution_phrase`] for each state.
+/// **THE ONE HOME FOR THESE WORDS** (AC-07.1). Every face's note reaches it
+/// through [`SearchAnswer::resolution_notes`], and the register quotes
+/// [`resolution_phrase`] for each state.
 pub fn resolution_words(lang: &str, state: &ResolutionState) -> String {
   let mut facts: Vec<String> = Vec::new();
-  match state.state.as_str() {
-    resolved::MISSING | resolved::FAILED => {
-      let at = state.path.as_ref().map(|path| match state.line {
-        Some(line) => format!("at {path}:{line}"),
-        None => format!("at {path}"),
-      });
-      let head = [state.tool.clone(), at]
-        .into_iter()
-        .flatten()
-        .collect::<Vec<_>>()
-        .join(" ");
-      let fact = match (&state.detail, head.is_empty()) {
-        (Some(detail), true) => detail.clone(),
-        (Some(detail), false) => format!("{head}: {detail}"),
-        (None, _) => head,
-      };
-      if !fact.is_empty() {
-        facts.push(fact);
-      }
-    }
-    // **THE VERB IS NAMED AS A PERSON'S, NEVER AS A NEXT STEP** (vc,
-    // 2026-09-17): it runs the project's build, which is why it is withheld
-    // from the MCP tool tier, so an agent reading this is told what resolves
-    // the language and not invited to resolve it.
-    //
-    // **A STALE LEVEL 3 NAMES IT TOO** (issue I784eb2a). The same run makes a
-    // stale file current again, and no other face named it for this state:
-    // `intent index status` gives the cause, and the note said only "until
-    // the next run".
-    resolved::UNRESOLVED | resolved::STALE => {
-      if let Some(tool) = &state.tool {
-        facts.push(format!(
-          "a person resolves it by running `intent index resolve`, which runs the project's build through {tool}"
-        ));
-      }
-    }
-    _ => {}
+  // **THE CAUSE AND THE REMEDY ARE THE JSON FIELDS' WORDS** (cc, 2026-12-10):
+  // the cause as the answer carries it, read off the run where the answer was
+  // made, and the remedy from [`resolution_remedy`]. An unresolved language's
+  // cause is the phrase this sentence already gives, so it is not said twice.
+  if let Some(cause) = state
+    .cause
+    .as_ref()
+    .filter(|_| state.state != resolved::UNRESOLVED)
+  {
+    facts.push(cause.clone());
   }
+  facts.extend(resolution_remedy(lang, &state.state, state.tool.as_deref()));
   if !state.stale.is_empty() {
     let named: Vec<&str> = state
       .stale
@@ -2436,12 +2551,15 @@ mod tests {
       run: 1,
       files: 0,
       joined: 0,
-      symbols_version: Some(3),
+      symbols_version: Some(crate::index::symbols::EXTRACTOR_VERSION),
       tally: resolved::Tally::default(),
       stale: stale.iter().map(|s| s.to_string()).collect(),
     };
-    assert_eq!(ResolutionState::of(&run(resolved::CURRENT, &[])), None);
-    let stale = ResolutionState::of(&run(resolved::CURRENT, &["src/a.rs"])).expect("stale");
+    assert_eq!(
+      ResolutionState::of("rust", &run(resolved::CURRENT, &[])),
+      None
+    );
+    let stale = ResolutionState::of("rust", &run(resolved::CURRENT, &["src/a.rs"])).expect("stale");
     assert_eq!(
       (stale.state.as_str(), stale.stale.clone()),
       ("stale", vec!["src/a.rs".to_string()])
@@ -2449,10 +2567,24 @@ mod tests {
     assert_eq!(
       resolution_words("rust", &stale),
       format!(
-        "level 3 in `rust` (stale): {} -- a person resolves it by running `intent index resolve`, which runs the project's build through rust-analyzer -- stale: src/a.rs",
+        "level 3 in `rust` (stale): {} -- the files it lists changed since they were resolved -- a person runs `intent index resolve --lang rust`, which runs the project's build through rust-analyzer -- stale: src/a.rs",
         resolution_phrase(resolved::STALE)
       ),
-      "a stale level 3 names the person's verb, as an unresolved one does (issue I784eb2a)"
+      "a stale level 3 names its cause and the person's verb for its language (issues I784eb2a, I58ea971)"
+    );
+    // **THE EXTRACTOR IS ASKED FIRST, AND ITS CAUSE GIVES BOTH NUMBERS** (issue
+    // I58ea971): a run joined under an older extractor is stale in every file.
+    let writes = crate::index::symbols::EXTRACTOR_VERSION;
+    let older = Run {
+      symbols_version: Some(writes - 1),
+      ..run(resolved::CURRENT, &["src/a.rs"])
+    };
+    assert_eq!(
+      ResolutionState::of("rust", &older).and_then(|state| state.cause),
+      Some(format!(
+        "the stored run was joined under extractor {}, and this build writes extractor {writes}, so every file it resolved is stale",
+        writes - 1
+      ))
     );
 
     // **THE ENVELOPE BOUNDS THE LIST THE WAY THE WORDS DO** (issue 0549). Every
@@ -2461,7 +2593,7 @@ mod tests {
     // carries the first five and the total, and names the verb that lists them.
     let many: Vec<String> = (0..8).map(|i| format!("src/f{i}.rs")).collect();
     let many_refs: Vec<&str> = many.iter().map(String::as_str).collect();
-    let bounded = ResolutionState::of(&run(resolved::CURRENT, &many_refs)).expect("stale");
+    let bounded = ResolutionState::of("rust", &run(resolved::CURRENT, &many_refs)).expect("stale");
     assert_eq!(
       bounded.stale,
       many[..STALE_NAMED].to_vec(),
@@ -2534,9 +2666,15 @@ mod tests {
     assert_eq!(
       resolution_words("elixir", &states["elixir"]),
       format!(
-        "level 3 in `elixir` (unresolved): {} -- a person resolves it by running `intent index resolve`, which runs the project's build through mix",
+        "level 3 in `elixir` (unresolved): {} -- a person runs `intent index resolve --lang elixir`, which runs the project's build through mix",
         resolution_phrase(resolved::UNRESOLVED)
-      )
+      ),
+      "an unresolved language's cause is its phrase, so the sentence does not say it twice"
+    );
+    assert_eq!(
+      states["elixir"].cause.as_deref(),
+      Some(resolution_phrase(resolved::UNRESOLVED)),
+      "and the JSON field carries it"
     );
   }
 

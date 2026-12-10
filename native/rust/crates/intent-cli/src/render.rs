@@ -4130,16 +4130,16 @@ fn search(m: &ArgMatches) -> Result<(), Failure> {
   if let Some(path) = outline {
     let ask = search_ask(m)?;
     let answer = answered_on_the_terminal(&mut open()?, m, SearchDoor::Outline(&path), &ask)?;
-    return report_search(m, &answer);
+    return report_search(m, &answer, &ask, false);
   }
   if let Some(name) = context {
     let ask = search_ask(m)?;
     let answer = answered_on_the_terminal(&mut open()?, m, SearchDoor::Context(&name), &ask)?;
-    return report_search(m, &answer);
+    return report_search(m, &answer, &ask, true);
   }
   if let Some(ask) = listing {
     let answer = answered_on_the_terminal(&mut open()?, m, SearchDoor::Listing, &ask)?;
-    return report_search(m, &answer);
+    return report_search(m, &answer, &ask, false);
   }
 
   let query = match (text, statement) {
@@ -4191,7 +4191,7 @@ fn search(m: &ArgMatches) -> Result<(), Failure> {
       answered_on_the_terminal(&mut f, m, SearchDoor::Text(&query), &ask)
     },
   )?;
-  report_search(m, &answer)
+  report_search(m, &answer, &ask, false)
 }
 
 /// The terminal's face of [`answered_after_reconcile`], for every door of
@@ -4219,8 +4219,14 @@ fn answered_on_the_terminal(
 /// **`--outline`, `--context` AND A TEXT QUERY DIFFER IN WHAT THEY ASK, NOT IN
 /// WHAT THEY ANSWER.** They return the same value, so they print through the
 /// same function; a second renderer would be a second contract, and the one
-/// that drifts is the one nobody reads by eye.
-fn report_search(m: &ArgMatches, answer: &intentsvcs::search::SearchAnswer) -> Result<(), Failure> {
+/// that drifts is the one nobody reads by eye. `ask` is the query the door
+/// asked, and `by_context` says that the door was `--context`.
+fn report_search(
+  m: &ArgMatches,
+  answer: &intentsvcs::search::SearchAnswer,
+  ask: &intentsvcs::search::SearchQuery,
+  by_context: bool,
+) -> Result<(), Failure> {
   // **ONE ENVELOPE, AND `--json` IS A RENDERING OF IT** (AC-19.2). The MCP
   // tool serialises the value this same call returns, so the two surfaces
   // cannot answer differently: there is no second assembly to drift.
@@ -4292,6 +4298,11 @@ fn report_search(m: &ArgMatches, answer: &intentsvcs::search::SearchAnswer) -> R
   // **THE LEVEL THAT ANSWERED IS SAID BESIDE THE SYMBOL HITS** (ST0076 WP-04):
   // a reference list read as every caller is the confident wrong answer.
   if let Some(note) = answer.symbol_note() {
+    eprintln!("note: {note}");
+  }
+  // **WHERE LEVEL 3 COULD NOT ANSWER, ONE NOTE FOR EACH LANGUAGE IN REACH**
+  // (issue I58ea971), and only for an answer that asks references.
+  for note in answer.resolution_notes(ask, by_context) {
     eprintln!("note: {note}");
   }
 
@@ -5805,6 +5816,12 @@ fn resolution_lines(lang: &str, run: &intentsvcs::index::resolved::Run) -> Vec<S
       lines.extend(run.stale.iter().map(|path| format!("    {path}")));
     }
   }
+  // **A LANGUAGE THAT IS NOT CURRENT ENDS ON ITS REMEDY** (issue I58ea971), in
+  // the words the JSON's `remedy` and every search note give.
+  let tool = Some(run.tool.as_str()).filter(|tool| !tool.is_empty());
+  if let Some(remedy) = intentsvcs::search::resolution_remedy(lang, run.language_state(), tool) {
+    lines.push(format!("  remedy: {remedy}"));
+  }
   lines
 }
 
@@ -5847,7 +5864,7 @@ fn report_index(
       "grammars": status.grammars,
       "skipped": skipped,
       "sizes": status.sizes,
-      "resolution": status.resolution,
+      "resolution": intentsvcs::search::resolution_report(&status.resolution),
       "reconciled_at": status.reconciled_at,
       "built": status.built(),
       "built_at": status.built_at,
@@ -19276,6 +19293,15 @@ mod tests {
       first(&run(FAILED, &["src/two.rs"])),
       format!("resolution: rust  {FAILED}  rust-analyzer"),
       "a run that did not store keeps its own word whatever is stale"
+    );
+    assert_eq!(
+      resolution_lines("rust", &run(CURRENT, &["src/two.rs"]))
+        .last()
+        .map(String::as_str),
+      Some(
+        "  remedy: a person runs `intent index resolve --lang rust`, which runs the project's build through rust-analyzer"
+      ),
+      "a language that is not current ends on its remedy (issue I58ea971)"
     );
   }
 
