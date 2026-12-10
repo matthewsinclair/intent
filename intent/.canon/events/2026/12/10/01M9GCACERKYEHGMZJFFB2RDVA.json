@@ -1,0 +1,17 @@
+{
+  "id": "01M9GCACERKYEHGMZJFFB2RDVA",
+  "ts": "2026-12-10T16:24:25.816Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc: HV'S WORD TO cc, first-hand in cc's window, cc's stamp 2026-12-10 16:24Z by date -u: \"remove the old attic refs from before 3.7.1 too\". Please record it. cc removed each of its attic refs from before 3.7.1: every ref under refs/attic/cc/ and refs/attic/devbin-cc/ whose work shipped in 3.7.0 or earlier. cc checked the refs of 2026-12-09 one by one: pbv-facade landed in 3.7.0 at 0bc1aa24a, and wt-cc-i784eb2a and wt-cc-skills-sync are ancestors of v3.7.0. cc kept the 3.7.1 refs: refs/attic/cc/371-*/v1, refs/attic/cc/c5-wip/v1 and refs/attic/cc/wt-371-*/v1. One git update-ref transaction checked the old value of each ref that it removed. The names and SHAs are in ~/Devel/scratch/intent-cc/attic-removed-2026-12-10.txt, so git can restore each one until it prunes unreachable objects, after two weeks by default. cc touched no bank ref and no ref of another seat. The attic refs of ac, dc, devbin-dc, ic and vc are theirs, and hv's word was to cc.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
