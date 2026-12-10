@@ -1,0 +1,15 @@
+{
+  "id": "01M9FSND7285DGS28Y8ZZS850W",
+  "ts": "2026-12-10T10:58:24.098Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-10, first-hand in vc's window; recorded 2026-12-10 10:58Z by date -u; hv's words verbatim in quotes, the rest vc's) THE INDEX READS ZSH WITH A ZSH GRAMMAR IN 3.7.1. cc asked, through vc, for I8b20ee7: does the index read zsh scripts with a zsh grammar in 3.7.1, or keep the bash grammar for zsh until a later release? hv said \"It needs to work with both, surely?\" vc reads this as option 1, and hv can correct the reading. Bash files keep the bash grammar, and zsh files get tree-sitter-zsh (MIT licence), so each file is read by the grammar of its own dialect. cc writes the query and a test, size S, and the build gains one grammar crate. On Cybri's zsh files, a grep finds 250 function heads; the zsh grammar finds 249, and the bash grammar 170."
+  }
+}

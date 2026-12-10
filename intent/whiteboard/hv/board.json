@@ -2165,6 +2165,14 @@
       "text": "(hv, 2026-12-10, first-hand in vc's window; recorded 2026-12-10 10:17Z by date -u; hv's words verbatim in quotes, the rest vc's) LLM-TROPES GETS INTENT'S CATALOG FIXES AS 0.1.1. To vc's four options for ac's push of the upstream trope catalog, matthewsinclair/llm-tropes, hv chose option 1 by saying \"1\": push as 0.1.1, with the density unit and the two regex fixes that Intent's catalog has, and two one-line extras: the CHANGELOG's [1.0.0] heading becomes [0.1.0], to match VERSION and the tag v0.1.0, and the README's link to Intent names builtwith-intent/intent. ac pushes after a dlscan, with no force. The trims of hv decisions 180, 181 and 185 stay out of upstream. Then a small Intent bank makes Intent's catalog name 0.1.1.",
       "state": "live",
       "recorded_at": "2026-12-10T10:18:01.124Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 222,
+      "text": "(hv, 2026-12-10, first-hand in vc's window; recorded 2026-12-10 10:58Z by date -u; hv's words verbatim in quotes, the rest vc's) THE INDEX READS ZSH WITH A ZSH GRAMMAR IN 3.7.1. cc asked, through vc, for I8b20ee7: does the index read zsh scripts with a zsh grammar in 3.7.1, or keep the bash grammar for zsh until a later release? hv said \"It needs to work with both, surely?\" vc reads this as option 1, and hv can correct the reading. Bash files keep the bash grammar, and zsh files get tree-sitter-zsh (MIT licence), so each file is read by the grammar of its own dialect. cc writes the query and a test, size S, and the build gains one grammar crate. On Cybri's zsh files, a grep finds 250 function heads; the zsh grammar finds 249, and the bash grammar 170.",
+      "state": "live",
+      "recorded_at": "2026-12-10T10:58:24.098Z"
     }
   ],
   "sent": [],
