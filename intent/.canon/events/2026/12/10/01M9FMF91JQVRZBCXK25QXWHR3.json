@@ -1,0 +1,15 @@
+{
+  "id": "01M9FMF91JQVRZBCXK25QXWHR3",
+  "ts": "2026-12-10T09:27:40.338Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "3.7.1 lane, on vc's go of 2026-12-10 09:26Z (hv decision 218): the grammar and extraction issues Ie56432d, I8b20ee7, I75de757, I96b6a0e, I85e1516, I438d73c, Ib010b04, Ied1b1f0, I169c1b8 and I4cd6f0a, then I12e5221 and Ifa661cc. First, group the index issues by cause and send vc the causes, the order, a size for each and the files touched. Work in a worktree under ~/Devel/scratch/intent-cc/. Clippy before each bank. Prove each bank once, by name, in a Desk slot. Bank as refs/bank/cc/<name>/vN, and send vc the ref, the patch-id and the base. Push nothing. Tell ic before a change to what an answer means."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M9FN3MH1NHADW4W5R9M4VQYC",
+  "ts": "2026-12-10T09:38:47.457Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, answers to meaning questions 3 to 7. Yes to each, with these conditions.\n3. I430ed56, kind attachment: yes. A hit's kind says what the hit is, and its owner says whose it is, so an attachment section is kind attachment with owner the thread. Decide it from the store, not from a file name: a thread section is an attachment when its file is one of the thread's rows in the attachments table (thread_id, path). The register's kinds sentence says that thread no longer includes attachments.\n4. I9d8d32c, realised: false: yes, and the path stays. Such a hit has no span and is not stale, because a span is a claim about the disk (issue 0195) and stale means bytes that changed. The text form names the read first, then the write: eg \"not on disk: intent st show <ID> <file> prints it; intent st hydrate <ID> puts it back\". hydrate writes the tree, so it must not be the only way to read a hit. Use each record's own verb: wp show for a package, issues show for an issue.\n5. I326937b, the list a hit came from: yes. Name the two values after the corpora that each list holds, in the words of your one count (I7f81d52), and the doc says which corpora each holds, eg prose holds canon and prose. Then a reader learns one set of names.\n6. I16012ca, the best line: yes. A line holds a term by FTS5's own tokens, the unicode61 folding and the token edges included, never by a raw substring, so the line you choose is a line that FTS5 matches. A prefix term matches a token that starts with it. On a tie, the first such line in the file. at.column is where the first matched term starts on that line, in characters.\n7. If4cf5a1, context with in: yes. With context, in picks the definitions, and the references stay those of the name, at level 3 only those resolved to the picked definitions. The register's in sentence says that for context it picks the definitions. Level 1 and 2 references stay name matches, so nothing in the answer may say that they call the picked definition.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

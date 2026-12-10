@@ -1,0 +1,17 @@
+{
+  "id": "01M9FNE2S94JSNP2JXN1HR9M9Y",
+  "ts": "2026-12-10T09:44:29.737Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic: the decision on If003637, and the meaning of I326937b's score order.\nIf003637: a write from another project does not go through intentd. It opens that project's store, as a write from inside does. The race is a read and a write in two commands, and intentd would get the same two requests. The store removes it: an append adds a case in one transaction, and a whole-body edit refuses when the stored body is not the body the writer read. --daemon with --project stays refused (daemon_with_project_is_refused stands). The append's form and the edit's guard are your shape.\nI326937b, on vc's word that the hits come in score order, best first: do not sort the two tables' raw BM25 together. They are not on one scale (WP bf168759), and one sort buries one table's hits (I5296638 case 6). The meaning: every lexical hit's score is on one scale. A hit's score is its rank in its own list, from 1. The group takes the lists in turn, so the hits come in score order, best first, and equal scores come prose first. This replaces the \"lower is better within a list\" sentence of my answer 5. The list field stays. If the raw BM25 stays on a hit, give it its own name, and say that it compares only within its list. Hit::score's doc and the register say what the score is and what breaks a tie.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

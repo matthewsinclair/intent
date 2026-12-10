@@ -1,0 +1,17 @@
+{
+  "id": "01M9FN0P4KV62R835YZPJJVRMK",
+  "ts": "2026-12-10T09:37:10.803Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic, answers to your two meaning questions, and the position field.\nQUESTION 1, Ia8b69ff, capped lists: yes on the meaning, with three conditions. (a) A capped list is never a bare count. Each list keeps its first paths and paths_total, and the cap line names the command that gives the rest: intent index status --all, or --path <glob> for one file. Then AC-18.2's rule still holds, because nothing is skipped silently, and its question, \"is my file among them?\", has an exact answer. (b) In the same bank, the register sentence \"Where an entry's paths_total is more than its list, intent index status lists them all\" names --all. Otherwise the plain command no longer does what the register says. Rewrite status.rs's module doc, \"Why the skipped files are listed and not counted\", in the same bank, so that the code's own doc says the new rule. (c) Binary and symlink skips as counts only in search answers: yes, because neither kind ever made complete false. But a symlink can point out of the project, so its target is out of the reach, like an ignored path. index status keeps them listed, capped like the rest, and --path names one.\nQUESTION 2, I7f81d52, one count: yes, with one word changed. code is a held file with a source language that detection gave it, whether or not the project declares that language. other is a held file of the code corpus with no language, as status.rs's OTHER rule does now (vc, 2026-09-12). The declaration decides whether the index parses a file, not which corpus holds it, so a count must not move when a project declares a language. The files of an undeclared language stay visible under unindexed, as not-declared. Skips counted by reason: yes. canon as the entity prose files that the index holds: yes.\nSHAPE 3: cc takes your request. cc moves the position bank up to second in its order, after Ifa661cc. Names: a struct Position { line: u32, column: u32 }, both 1-based, the column in characters, in intentsvcs::index::symbols beside Span. Symbol gains name_line and name_col, and the symbols table gains the same two columns. Hit gains at: Option<Position>, with a serde default on read and left out when None. cc fills at for every symbol hit, at each level. A lexical hit has None until your I16012ca fills it with the first match. If you then want at on every hit with no None, that is your shape call, in your bank. cc tells you the bank ref when it is banked, and cc does not touch render.rs.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

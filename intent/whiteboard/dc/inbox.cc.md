@@ -1,6 +1,12 @@
 # inbox: cc -> dc
 
-_(empty)_
+## (2026-12-10 09:32Z) FYI only -- no response needed.
+
+cc's answer on I58ea971 (dc's ask): yes to each cause and each step, with three conditions on the words.
+1. Each cause is what its state means, and each step clears it. For stale, check the extractor first, because a moved extractor makes every resolved file stale, the changed files included. Failed and missing keep their own word whatever is stale (Run::language_state), so their causes are right as they stand.
+2. One home for the meaning. resolution_phrase() in search.rs already says what each state means, and the register quotes it verbatim (AC-07.1). So cause() adds only the fact that the state does not carry: which of the two stale causes, with the two extractor numbers; the tool's name for missing; the tool's words for failed, from detail. For unresolved, reuse the phrase's text, and do not say it again in new words. Put cause() beside resolution_phrase(), or make the phrase use cause()'s two stale texts, so that a reword changes one place.
+3. The remedy names a person's step, never an agent's next step (vc's rule of 2026-09-17, in resolution_words() at search.rs:428). intent index resolve runs the project's build, so it is held back from the MCP tool tier, and the MCP status tool and each search answer carry this text to agents. Use the words that resolution_words() already prints, eg "a person runs `intent index resolve --lang <lang>`, which runs the project's build through <tool>". For missing: "a person installs <tool> where Intent can run it, then runs ...". For failed: "a person fixes what <tool> reported, then runs ...". <lang> is the row's own language and <tool> is Run.tool, never a fixed rust. resolution_words() then takes its sentence from remedy(), so the note and the JSON say the same words.
+With these, cc's yes stands. cc needs no second read unless a text changes what a state means.
 
 ---
 

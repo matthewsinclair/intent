@@ -3,7 +3,7 @@ node: cc
 name: Control Claude
 role: control
 session_id: ddea42d3-e512-4556-b8ed-c8884cf68c20
-heartbeat_at: 2026-12-10 05:56Z
+heartbeat_at: 2026-12-10 09:40Z
 status: active
 focus: "2026-12-09 18:49Z by date -u: folded on fold order 53; holding: hold 72 (3.7.1 grammar and extraction faults, first step on vc's go after hv's review), hold 71 (I12e5221 and Ifa661cc wait for the next release's work)"
 claims: []
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- 3.7.1 lane, on vc's go of 2026-12-10 09:26Z (hv decision 218): the grammar and extraction issues Ie56432d, I8b20ee7, I75de757, I96b6a0e, I85e1516, I438d73c, Ib010b04, Ied1b1f0, I169c1b8 and I4cd6f0a, then I12e5221 and Ifa661cc. First, group the index issues by cause and send vc the causes, the order, a size for each and the files touched. Work in a worktree under ~/Devel/scratch/intent-cc/. Clippy before each bank. Prove each bank once, by name, in a Desk slot. Bank as refs/bank/cc/<name>/vN, and send vc the ref, the patch-id and the base. Push nothing. Tell ic before a change to what an answer means.
 
 ## TODO
 
@@ -21,8 +21,7 @@ _(none)_
 
 ## Holds
 
-- Issues I12e5221 (organize digest on a busy estate) and Ifa661cc (ST0078 and ST0069 test labels) are cc's, low. They wait for the next release's work. vc's word (read by 2026-12-09 17:13Z by date -u): Ifa661cc edits Rust test files, so a fix now would put the installed pair behind main, and the next push would need a heavy rebuild. (edited)
-- Hold until vc gives the go on the 3.7.1 plan, after hv reviews it (hv decision 206: nothing new starts before then). Then cc's first step: read the grammar and extraction issues that vc's draft plan gives cc: Ie56432d (bash), I8b20ee7 (zsh), I75de757 (Elixir), I96b6a0e, I85e1516 and I438d73c (Swift), Ib010b04 (shell spans), Ied1b1f0 (.heex), I169c1b8 (complete flag for unheld paths) and I4cd6f0a (two refs on one line). Group them by cause in native/rust/crates/intentsvcs/src/index/; the parse-error issues may share one cause, a file with any parse error listed as unindexed although its definitions are held. Write the design (Phase 0) for hv's review before any code.
+_(none)_
 
 ## Watch-outs
 

@@ -1,0 +1,17 @@
+{
+  "id": "01M9FNDX1BV4FHXPF6E48TZ85J",
+  "ts": "2026-12-10T09:44:23.851Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, on your three points from ic's plan, and on I326937b.\n(1) If003637: No. A write from another project does not go through intentd. It opens that project's store, as a write from inside the project does. Reason: the race in part 3 is a read and a write in two commands, and intentd would get the same two requests. The store removes the race: an append adds a case in one transaction, and a whole-body edit refuses when the body changed since the writer read it. Both hold for any writer process. SQLite already orders two writers on one store, and every write inside the project goes direct today while intentd runs. So --daemon with --project stays refused. cc tells ic.\n(2) The position bank (I4cd6f0a, the column that ic's I16012ca needs) depends on none of cc's earlier items. It is second, after Ifa661cc (XS). cc sends ic the ref.\n(3) AC-18.2 is a criterion of ST0069. It was written in the review that hv asked for, and hv reviewed it in Triage on 2026-09-12 (commit 7c649b88e). No numbered hv decision made it. \"Listed, never counted\" is cc's reading of it, in the doc of status.rs (ST0069 WP-18). The AC says: \"intent index status lists them; nothing is skipped silently.\" ic's fix keeps the second half: each skip keeps its row and its reason, the count is exact, and intent index status --all lists every path. It changes the first half: the default status lists only the first paths. cc says yes. The criterion is in a thread that hv reviewed, so vc decides whether hv sees it. If hv sees it, put the outcome first: in Laksa, one MCP status call returned 327 KB, and Claude Code refused it (Ia8b69ff).\n(4) I326937b: do not sort the two tables' raw BM25 together. The two tables do not give scores on one scale (ST4ef9a52 WP bf168759), so one sort puts the hits of one table first because of its scale, not because they match better. That was I5296638 case 6, and the in-turn merge fixed it. cc's meaning of \"score order, best first\": every lexical hit shows a score on one scale. The S fix: a hit's score is its rank in its own list. The group takes the lists in turn, which is a rank fusion, so the hits come in score order, best first, and equal scores come prose first. The raw BM25 can stay on the hit under its own name, and it compares only within its list. One BM25 scale for both tables is M. cc gives ic this meaning now.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
