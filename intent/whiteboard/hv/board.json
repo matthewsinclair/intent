@@ -2246,6 +2246,14 @@
       "text": "(hv, 2026-12-10, first-hand in the Desk's window, read by the Desk's 17:18:36Z; relayed verbatim to vc by gladstone-desk, hv's word under hv decision 137; hv's words in quotes, the rest vc's) hv's LOCAL TRY FOR 3.7.1 RUNS IN TWO PARTS, THE DESK'S FIRST. Asked whether the Desk runs hv's try through Herdr, hv said: \"both, ultimately, but 2 first i guess\". So the Desk runs the terminal steps of vc's try sheet (~/Devel/scratch/intent-vc/try371.md: the start state, intent use dev, the launchd checks and the I379750f daemon restart) as hv, in Intent's spare shell t9n. hv checks the explorer items of step 5 when hv is back at the Mac. I379750f closes when its check passes in this try.",
       "state": "live",
       "recorded_at": "2026-12-10T17:19:06.158Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 232,
+      "text": "(hv, 2026-12-10, first-hand in the Desk's window, read by the Desk's 17:21:46Z; relayed verbatim to vc by gladstone-desk, hv's word under hv decision 137; hv's words in quotes, the rest vc's) GO ON TO GATE DOCTOR AND THE DRY RUN FOR 3.7.1 NOW. hv: \"go now, ill check xolorer later\". The terminal half of hv's try passed (hv decision 231), and I379750f closed. hv checks the explorer items (search hits at path:line:column, and design.md as kind attachment) at the Mac, before hv types the cut.",
+      "state": "live",
+      "recorded_at": "2026-12-10T17:22:00.060Z"
     }
   ],
   "sent": [],

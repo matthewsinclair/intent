@@ -1,0 +1,15 @@
+{
+  "id": "01M9GFKSQWS5VZF9JWGJY6KK7G",
+  "ts": "2026-12-10T17:22:00.060Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-10, first-hand in the Desk's window, read by the Desk's 17:21:46Z; relayed verbatim to vc by gladstone-desk, hv's word under hv decision 137; hv's words in quotes, the rest vc's) GO ON TO GATE DOCTOR AND THE DRY RUN FOR 3.7.1 NOW. hv: \"go now, ill check xolorer later\". The terminal half of hv's try passed (hv decision 231), and I379750f closed. hv checks the explorer items (search hits at path:line:column, and design.md as kind attachment) at the Mac, before hv types the cut."
+  }
+}
