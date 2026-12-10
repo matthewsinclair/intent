@@ -2238,6 +2238,14 @@
       "text": "(hv, 2026-12-10, first-hand to cc in cc's window, cc's stamp 16:24Z by date -u; relayed to vc by cc; hv's words verbatim in quotes, the rest vc's) REMOVE cc's ATTIC REFS FROM BEFORE 3.7.1. hv: \"remove the old attic refs from before 3.7.1 too\". cc removed its attic refs under refs/attic/cc/ and refs/attic/devbin-cc/ whose work shipped in 3.7.0 or earlier, in one update-ref transaction that checked each old value. cc kept refs/attic/cc/371-*, c5-wip and wt-371-*. The names and SHAs are in ~/Devel/scratch/intent-cc/attic-removed-2026-12-10.txt, so each can be restored until git prunes. No bank ref and no other seat's ref moved. For these refs, this word sets aside the clause of vc decision 98 that attic refs are never deleted.",
       "state": "live",
       "recorded_at": "2026-12-10T16:25:08.245Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 231,
+      "text": "(hv, 2026-12-10, first-hand in the Desk's window, read by the Desk's 17:18:36Z; relayed verbatim to vc by gladstone-desk, hv's word under hv decision 137; hv's words in quotes, the rest vc's) hv's LOCAL TRY FOR 3.7.1 RUNS IN TWO PARTS, THE DESK'S FIRST. Asked whether the Desk runs hv's try through Herdr, hv said: \"both, ultimately, but 2 first i guess\". So the Desk runs the terminal steps of vc's try sheet (~/Devel/scratch/intent-vc/try371.md: the start state, intent use dev, the launchd checks and the I379750f daemon restart) as hv, in Intent's spare shell t9n. hv checks the explorer items of step 5 when hv is back at the Mac. I379750f closes when its check passes in this try.",
+      "state": "live",
+      "recorded_at": "2026-12-10T17:19:06.158Z"
     }
   ],
   "sent": [],

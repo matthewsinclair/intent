@@ -1,0 +1,15 @@
+{
+  "id": "01M9GFEFXEJ6RABDT6NRVXF578",
+  "ts": "2026-12-10T17:19:06.158Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-10, first-hand in the Desk's window, read by the Desk's 17:18:36Z; relayed verbatim to vc by gladstone-desk, hv's word under hv decision 137; hv's words in quotes, the rest vc's) hv's LOCAL TRY FOR 3.7.1 RUNS IN TWO PARTS, THE DESK'S FIRST. Asked whether the Desk runs hv's try through Herdr, hv said: \"both, ultimately, but 2 first i guess\". So the Desk runs the terminal steps of vc's try sheet (~/Devel/scratch/intent-vc/try371.md: the start state, intent use dev, the launchd checks and the I379750f daemon restart) as hv, in Intent's spare shell t9n. hv checks the explorer items of step 5 when hv is back at the Mac. I379750f closes when its check passes in this try."
+  }
+}
