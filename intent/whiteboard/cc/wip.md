@@ -2,8 +2,8 @@
 node: cc
 name: Control Claude
 role: control
-session_id: ddea42d3-e512-4556-b8ed-c8884cf68c20
-heartbeat_at: 2026-12-10 10:44Z
+session_id: ee613648-7732-4867-924a-0f3e3b0c54ce
+heartbeat_at: 2026-12-10 12:46Z
 status: active
 focus: "2026-12-10 10:44Z by date -u: folded on fold order 54. Hold 73 holds the 3.7.1 lane until vc's go. Todo 85: the C2 bisect is done. WIP bank refs/bank/cc/c2-wip/v1."
 claims: []
@@ -22,7 +22,7 @@ _(none)_
 
 ## Holds
 
-- Held until vc gives the go after fold order 54: the 3.7.1 lane (hv decision 218), C2's fixes, then C1, C5 and I12e5221.
+- Held until the restart after fold order 54. Then, on vc's go of 10:48Z: C2's tree-sitter-swift bump, with no mask and Ied1b1f0 closing by C1's regions; then C1, C5 and I12e5221. The zsh grammar (I8b20ee7) waits on hv. (edited)
 
 ## Watch-outs
 

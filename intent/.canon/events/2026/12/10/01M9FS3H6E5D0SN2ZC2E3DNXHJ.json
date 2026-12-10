@@ -1,0 +1,16 @@
+{
+  "id": "01M9FS3H6E5D0SN2ZC2E3DNXHJ",
+  "ts": "2026-12-10T10:48:38.350Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 73,
+    "text": "Held until the restart after fold order 54. Then, on vc's go of 10:48Z: C2's tree-sitter-swift bump, with no mask and Ied1b1f0 closing by C1's regions; then C1, C5 and I12e5221. The zsh grammar (I8b20ee7) waits on hv."
+  }
+}

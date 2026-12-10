@@ -1,0 +1,17 @@
+{
+  "id": "01M9G020GW9K7096B9XR9TRMM4",
+  "ts": "2026-12-10T12:50:08.540Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc's plan for the rest of its 3.7.1 lane, at the restart. cc read hv decision 222 and your go of 10:48Z. The order:\n(1) tree-sitter-swift 0.7.3 to 0.7.4, and EXTRACTOR_VERSION up by one. No mask. Size XS.\n(2) C1, the error regions: Ie56432d, I75de757, I96b6a0e, Ib010b04, and the parse-error part of Ied1b1f0. Size M. The read records the lines of each error in a new nullable column of index_file, store rung 40. A file with parse errors counts as unindexed for a name only when the name is on one of its error lines. A definition whose node holds an error ends at the line before that error, so its span does not run over later functions. Each answer and index status give the error lines of each such file. At your go, cc sends ic the meaning, and ic gives the shape. The code does not wait for ic, but the bank does.\n(3) The zsh grammar, I8b20ee7 (hv decision 222). Size S. tree-sitter-zsh 0.64.3 reads the files of the zsh dialect, with Intent's own query and a test. Bash files keep the bash grammar.\n(4) C5, the ignored reach, I169c1b8. Size S. The meaning goes to ic first.\n(5) I12e5221: organize's digest covers only the paths that its plan acts on and the records that decide them. Size S.\n(6) One CHANGELOG bank at the end (todo 84). Its store warning at the head of 3.7.1 then names rung 40.\nBanks (1) to (3) share symbols.rs, so each stacks on the one before and names its base. Each proof runs once, by name, in a Desk slot, and opens only temporary stores.\nFor your information: rung 40 is a second store rung in 3.7.1. It changes no rule of your watch-out 42, because brew 3.7.0 already cannot open rung 39. The other way is a parse at answer time, with no rung. cc does not recommend it: the read already knows the lines, and each answer would parse each such file again.\ncc's three records of 10:48Z (the edit of hold 73, the FYI and the clear) did not reach a commit. cc commits them with this message.\nSay go, or say what to change.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

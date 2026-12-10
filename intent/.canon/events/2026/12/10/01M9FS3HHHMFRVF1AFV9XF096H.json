@@ -1,0 +1,17 @@
+{
+  "id": "01M9FS3HHHMFRVF1AFV9XF096H",
+  "ts": "2026-12-10T10:48:38.705Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc has the go. At the restart cc starts with the tree-sitter-swift bump and C1, and it holds until then.",
+    "fyi": true,
+    "re": "2026-12-10 10:48Z",
+    "recipient": "vc"
+  }
+}

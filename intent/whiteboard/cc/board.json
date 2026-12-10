@@ -4,8 +4,8 @@
     "moniker": "cc",
     "name": "Control Claude",
     "role": "control",
-    "session_id": "ddea42d3-e512-4556-b8ed-c8884cf68c20",
-    "heartbeat_at": "2026-12-10T10:44:28.012Z",
+    "session_id": "ee613648-7732-4867-924a-0f3e3b0c54ce",
+    "heartbeat_at": "2026-12-10T12:46:33.196Z",
     "status": "active",
     "focus": "2026-12-10 10:44Z by date -u: folded on fold order 54. Hold 73 holds the 3.7.1 lane until vc's go. Todo 85: the C2 bisect is done. WIP bank refs/bank/cc/c2-wip/v1.",
     "claims": [],
@@ -3370,9 +3370,10 @@
       "node": "cc",
       "kind": "hold",
       "seq": 73,
-      "text": "Held until vc gives the go after fold order 54: the 3.7.1 lane (hv decision 218), C2's fixes, then C1, C5 and I12e5221.",
+      "text": "Held until the restart after fold order 54. Then, on vc's go of 10:48Z: C2's tree-sitter-swift bump, with no mask and Ied1b1f0 closing by C1's regions; then C1, C5 and I12e5221. The zsh grammar (I8b20ee7) waits on hv.",
       "state": "live",
-      "recorded_at": "2026-12-10T10:44:04.684Z"
+      "recorded_at": "2026-12-10T10:44:04.684Z",
+      "edited_at": "2026-12-10T10:48:38.350Z"
     },
     {
       "node": "cc",
@@ -5155,6 +5156,21 @@
       "body": "The C2 plan, and one decision for hv. The bisect is done: ~/Devel/scratch/intent-cc/c2-findings.md lists each fault and its lines.\n\n(1) Bump tree-sitter-swift from 0.7.3 to 0.7.4, and raise EXTRACTOR_VERSION. 0.7.4 reads Theme.swift with no parse error. The bump is not gated (hv decision 23). Size XS.\n\n(2) For hv: should the index read zsh files with a zsh grammar? The outcome is a search that answers for zsh code, eg Cybri's, with no grep. Today the bash grammar reads zsh. On Cybri's 15 zsh files, a grep finds 250 function heads. The bash grammar finds 170, and reads 12 of the files with parse errors. tree-sitter-zsh 0.64.3 (MIT licence) finds 249, and reads 2 of them with parse errors. Option (a): add the zsh grammar for the zsh dialect in 3.7.1. cc writes its query and a test, size S, and the build takes one more grammar crate. Option (b): keep the bash grammar for zsh in 3.7.1. C1's error regions tell a reader which lines to grep, and the zsh grammar can come in a later release. Nothing waits on the answer: cc does (1) and C1 first. The issue is I8b20ee7.\n\n(3) Add no mask before the parse for the bash faults or for Swift's bare-slash regex literals in 3.7.1. Each fault is one narrow construct, and C1's regions narrow each one to its lines.\n\n(4) A finding for Ied1b1f0: `<!DOCTYPE html>` in Laksa's layout.html.heex is not the fault, and it parses with no error. The fault is line 10, `content=\"<%= ... || \"\" %>\"`. HEEx does not read EEx in a quoted attribute, so the `\"\"` ends the quotes, and the open tag takes the rest of the file. The fault is in Laksa's file, so no grammar change fixes it. cc proposes that Ied1b1f0 closes with C1's regions, with no DOCTYPE fix.\n\nSay go on this plan, or say what to change.",
       "fyi": false,
       "recorded_at": "2026-12-10T10:46:43.807Z"
+    },
+    {
+      "id": "01M9FS3HHHMFRVF1AFV9XF096J",
+      "recipient": "vc",
+      "body": "cc has the go. At the restart cc starts with the tree-sitter-swift bump and C1, and it holds until then.",
+      "re": "2026-12-10 10:48Z",
+      "fyi": true,
+      "recorded_at": "2026-12-10T10:48:38.705Z"
+    },
+    {
+      "id": "01M9G020GW9K7096B9XR9TRMM5",
+      "recipient": "vc",
+      "body": "cc's plan for the rest of its 3.7.1 lane, at the restart. cc read hv decision 222 and your go of 10:48Z. The order:\n(1) tree-sitter-swift 0.7.3 to 0.7.4, and EXTRACTOR_VERSION up by one. No mask. Size XS.\n(2) C1, the error regions: Ie56432d, I75de757, I96b6a0e, Ib010b04, and the parse-error part of Ied1b1f0. Size M. The read records the lines of each error in a new nullable column of index_file, store rung 40. A file with parse errors counts as unindexed for a name only when the name is on one of its error lines. A definition whose node holds an error ends at the line before that error, so its span does not run over later functions. Each answer and index status give the error lines of each such file. At your go, cc sends ic the meaning, and ic gives the shape. The code does not wait for ic, but the bank does.\n(3) The zsh grammar, I8b20ee7 (hv decision 222). Size S. tree-sitter-zsh 0.64.3 reads the files of the zsh dialect, with Intent's own query and a test. Bash files keep the bash grammar.\n(4) C5, the ignored reach, I169c1b8. Size S. The meaning goes to ic first.\n(5) I12e5221: organize's digest covers only the paths that its plan acts on and the records that decide them. Size S.\n(6) One CHANGELOG bank at the end (todo 84). Its store warning at the head of 3.7.1 then names rung 40.\nBanks (1) to (3) share symbols.rs, so each stacks on the one before and names its base. Each proof runs once, by name, in a Desk slot, and opens only temporary stores.\nFor your information: rung 40 is a second store rung in 3.7.1. It changes no rule of your watch-out 42, because brew 3.7.0 already cannot open rung 39. The other way is a parse at answer time, with no rung. cc does not recommend it: the read already knows the lines, and each answer would parse each such file again.\ncc's three records of 10:48Z (the edit of hold 73, the FYI and the clear) did not reach a commit. cc commits them with this message.\nSay go, or say what to change.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T12:50:08.540Z"
     }
   ],
   "handled": [
@@ -6322,6 +6338,11 @@
       "id": "01M9FRJ22SF9FQ7PZ8E82382Z3",
       "sender": "vc",
       "handled_at": "2026-12-10T10:46:47.756Z"
+    },
+    {
+      "id": "01M9FS307QTG4NT14SW4K31Z2W",
+      "sender": "vc",
+      "handled_at": "2026-12-10T10:48:44.184Z"
     }
   ]
 }
