@@ -1,0 +1,17 @@
+{
+  "id": "01M9G1EWGQ7TZSCVFVNEHHZQ6D",
+  "ts": "2026-12-10T13:14:38.999Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Step 2 for 3.7.1: the size, and what is ready, 2026-12-10 13:14Z by date -u.\n\nSIZE. The whole of step 2 is M.\n- A. build all at the frozen HEAD: S, in the heavy slot that vc books. dc runs it there, as at 3.7.0, unless vc says otherwise.\n- B1. The known-defects page: S, in one light slot. It is M if an entry leaves the page. The page cites only issues that closed in September, so no 3.7.1 fix is cited there. The drive decides.\n- B2. The explorer's screenshots: S, in one cargo slot. The explorer's code (tui/) is unchanged since v3.7.0. The search shot can move with I58ea971's notes, and the judge decides.\n- B3. Both reference halves: XS, no slot. A dry run at 004e74814 wrote 21 pages and cut-surface.md. With versions, shas and times masked, it equals the committed set. So only the baseline (v3.6.3 to v3.7.0), the revision and the time rows move. A command or a refusal that lands before the freeze adds lines.\n- Commits, each on vc's go: the page, the PNGs that differ, and both reference halves in one commit. Then DEVBIN_RELEASE_VERSION=3.7.1 bin/devbin preflight defects, and reference_current_check.sh exits 0.\n\nREADY, banked:\n- The known-defects kit, refs/bank/dc/kd371/kit/* (9 files). Self-test on text only: 3.7.0's log against itself gives no changed line, and the page made from 3.7.0's log is byte-equal to main's.\n- The screenshot judge and dc's command sheet: refs/bank/dc/step2-371/judge_shots.zsh and plan.md.\n- Watchout 44: the kit's and the judge's headers now use no \" -- \".\n\nTHE MACHINE STAYS ON BREW (watchout 46). The drive runs the tree's pair by its path, under env -i and a HOME of its own. The shots put the tree's release dir first on PATH for that one command, as the cut is run, under /tmp/intent-demo as HOME. No intent use dev, and no live store.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
