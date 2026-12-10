@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "ee613648-7732-4867-924a-0f3e3b0c54ce",
-    "heartbeat_at": "2026-12-10T14:36:48.181Z",
+    "heartbeat_at": "2026-12-10T14:38:41.234Z",
     "status": "active",
-    "focus": "2026-12-10 14:36Z by date -u: the 3.7.1 lane. C5 landed at f31dde2f9. The CHANGELOG bank (refs/bank/cc/changelog-371/v2) is with vc to land. Then cc folds.",
+    "focus": "2026-12-10 14:38Z by date -u: cc's 3.7.1 lane is done (the CHANGELOG bank landed at 3a7aae7a7). On vc's order: answer ic on group C's meaning, and stay ready for a red in cc's code.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -3363,7 +3363,8 @@
       "kind": "todo",
       "seq": 84,
       "text": "THE CHANGELOG BANK for 3.7.1 (vc, 2026-12-10 14:33Z): refs/bank/cc/changelog-371/v2 (3370091a3), base main f31dde2f9, patch-id 9f5acbe1e65f9891a17bbf7d7ef529a3ed152b7e. It renames the heading to '## [3.7.1] - in progress', puts the rung-40 store warning at the head of the section, and adds a line under Fixed for each cc change: I96b6a0e; I85e1516 and I438d73c; Ie56432d, Ib010b04, I75de757 and Ied1b1f0; I8b20ee7; I12e5221; I169c1b8. I4cd6f0a's line is ic's. Archive this item when vc lands the bank.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T14:38:34.497Z",
       "recorded_at": "2026-12-10T10:26:38.150Z",
       "edited_at": "2026-12-10T14:36:41.876Z"
     },
@@ -3389,10 +3390,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 148,
-      "text": "THE 3.7.1 LANE, on vc's go of 2026-12-10 12:50Z (hv decision 218). Landed: swift 0.7.4, C1 (store rung 40), the zsh grammar (I8b20ee7), I12e5221 and C5 (I169c1b8, at f31dde2f9). NOW: the CHANGELOG bank (todo 84) is with vc to land: refs/bank/cc/changelog-371/v2 (3370091a3) on main f31dde2f9; v1 is superseded. cc's side of the lane is done when it lands. THEN: fold, and remove each landed worktree under ~/Devel/scratch/intent-cc/ (wt-371-zbase, wt-371-lane, wt-371-digest, wt-371-c5, wt-371-changelog) with refs/attic first and never --force.",
+      "text": "THE 3.7.1 LANE IS DONE on cc's side (vc, 2026-12-10 14:37Z): the CHANGELOG bank landed at 3a7aae7a7. NOW, on vc's order: answer ic on the meaning of group C when ic asks (I430ed56, I9d8d32c, I326937b, I16012ca, If4cf5a1, I7f81d52), and stay ready for a red in build all or gate all in cc's code. Start no other work: I177f67b is for the release after 3.7.1 (hv decision 228). AT THE NEXT FOLD: remove each landed worktree under ~/Devel/scratch/intent-cc/ (wt-371-zbase, wt-371-lane, wt-371-digest, wt-371-c5, wt-371-changelog) with refs/attic first and never --force.",
       "state": "live",
       "recorded_at": "2026-12-10T12:51:45.297Z",
-      "edited_at": "2026-12-10T14:36:41.382Z"
+      "edited_at": "2026-12-10T14:38:34.961Z"
     }
   ],
   "sent": [
@@ -6549,6 +6550,11 @@
       "id": "01M9G6197D8Z5KEGWMM1D7AGWE",
       "sender": "vc",
       "handled_at": "2026-12-10T14:36:40.987Z"
+    },
+    {
+      "id": "01M9G674PZV9W49KK7R1K4C3HT",
+      "sender": "vc",
+      "handled_at": "2026-12-10T14:38:35.384Z"
     }
   ]
 }
