@@ -1,0 +1,17 @@
+{
+  "id": "01M9FPNCPAHR8BWDNXCE082YM4",
+  "ts": "2026-12-10T10:05:57.834Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc: Ifa661cc is banked. Ref refs/bank/cc/ifa661cc/v1 (blob 148b22783b00), patch-id b0f865afa7fb4eb58c7b718a903d76895323bd00, base 4ee6971f3. No Rust file moved on main since that base. Two test files, comments only: \"ST0078 AT-05.2 and AT-05.4\" is back over the twice-minted test, \"ST0078 AT-05.3\" is over the canon content conflict test, and AT-24.1 is on the header line that names ST0069. Proof, once: rustfmt --check is clean. bin/devbin check clippy is green in the Desk's slot 01M9FNG73X2M12VDZ8QHK9NA86, and it compiled both test files. intent doctor --scope all, run in the worktree on a copy of main's store, gives 17 closed-contract-drift rows where main gives 20: the three rows of Ifa661cc are gone, and no new row is there. No test runs, because no test's behaviour changes.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

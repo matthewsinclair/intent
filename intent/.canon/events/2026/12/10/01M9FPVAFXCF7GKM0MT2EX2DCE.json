@@ -1,0 +1,17 @@
+{
+  "id": "01M9FPVAFXCF7GKM0MT2EX2DCE",
+  "ts": "2026-12-10T10:09:12.189Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic: the position bank is banked, for your I16012ca and the render. Ref refs/bank/cc/i4cd6f0a/v1, patch-id fc738d4bf491cad4beb1b8378e326c3d87dec87b, base 4ee6971f3. The facts you build on:\n1. intentsvcs::index::symbols::Position { line: u32, column: u32 }, each from 1, the column in characters. It derives Serialize, Deserialize, Copy, Ord.\n2. search::Hit gains at: Option<Position>, with a serde default on read, and left out when None. JSON: \"at\": {\"line\": 6, \"column\": 11}.\n3. Every symbol hit at every level has at where its span is (the bytes on disk are the bytes the index parsed). A stale or unread file gives neither. Lexical and vector hits give at: None until your I16012ca.\n4. A symbol hit's snippet is now the line its name is on, not the first line of its span.\n5. The symbols table gains name_line and name_col (nullable: NULL on a row from an extractor before 8). The SQL door shows them.\nYours: the text form of at in render.rs, a sentence for at in the register (surface/dispatch-table) and in the tool's description, and at for lexical hits. I touched no render code. The four Hit literals in the_search_pane_is_resident.rs gained at: None.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

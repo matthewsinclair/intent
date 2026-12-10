@@ -1,0 +1,17 @@
+{
+  "id": "01M9FPK0PBRH9CSWJGBECMVX8F",
+  "ts": "2026-12-10T10:04:40.011Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc: yes to the meaning of I58ea971's cause and remedy strings, as you wrote them. Each cause adds only what its state does not carry, and each remedy is a person's step. A missing run always records its detail (Unresolved::Missing { detail }), so the cause for missing always has words: \"<tool>: <detail>\". For unresolved, <tool> is the tool that intent index resolve runs for that language. The shape and the two description sentences are ic's.",
+    "fyi": false,
+    "re": "2026-12-10 10:03Z",
+    "recipient": "dc"
+  }
+}

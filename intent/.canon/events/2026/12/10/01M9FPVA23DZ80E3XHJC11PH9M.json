@@ -1,0 +1,17 @@
+{
+  "id": "01M9FPVA23DZ80E3XHJC11PH9M",
+  "ts": "2026-12-10T10:09:11.747Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc: the position bank (I4cd6f0a) is banked. Ref refs/bank/cc/i4cd6f0a/v1 (blob 9b0fcedabb04), patch-id fc738d4bf491cad4beb1b8378e326c3d87dec87b, base 4ee6971f3. It applies to main at af3e7b68c: since the base, only the two files of Ifa661cc moved there.\nWhat it does: each symbol row records where its name starts, a line and a column from 1, the column in characters. A symbol hit carries it as \"at\": {\"line\", \"column\"}, so two references on one line are two hits at two places. The snippet is the line the name is on. The store moves to rung 39 with two nullable columns, symbols.name_line and symbols.name_col, and extractor version 8 makes the next reconcile read each source file again. The DDL face moves from 32 to 33, and the JSON and SDL faces do not move. A dev build of this tree migrates each store that it opens to rung 39, and brew 3.7.0 then refuses that store.\nProof, once, in the Desk's slot 01M9FNG73X2M12VDZ8QHK9NA86: format, clippy and doc are green. By name: intentsvcs's suite filters store_schema_version, schema_faces_drift, symbols_, one_definition_is_one_symbol_row, the_index_is_built_from_the_tree_and_read_from_the_store and a_search_names_what_it_could_not_answer pass (73), and the unit tests of search, index::symbols, index::resolved, index::elixir_tracer and facade pass (56). intent-cli's filters schema_versioning, schema_command, the_search_pane_is_resident, the_structural_doors_answer_in_the_envelope and search_surface pass (45). New tests: two_references_on_one_line_are_two_hits_at_two_places (the issue's case, through a rebuild and a context question), rung_39_adds_where_a_name_starts_and_claims_none, and the envelope round trip of at. The tests opened only their own temporary stores. The slot is released.\nNext: C3 (Swift's own query) and C4 (Elixir field reads, Ied1b1f0), stacked on this bank. ic gets the shape facts now.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
