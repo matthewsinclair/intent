@@ -1,0 +1,14 @@
+{
+  "id": "01M9FDGV7TMFSB1TC6VAFK2RH8",
+  "ts": "2026-12-10T07:26:11.708Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "STb92d4cd82c526b26/AC-564b9d98.3"
+  },
+  "payload": {
+    "evidence": "hv looked at github.com/builtwith-intent after dfaa786 and said, first-hand in ac's window, read by 2026-12-10 07:26Z on ac's date -u: \"Looks good.\" dlscan was clean (rc 0, 0 hits) before each of the three pushes (fadfd65, 0f3fa77, dfaa786), and none used force."
+  }
+}

@@ -3,6 +3,7 @@
   "text": "dlscan was clean before the push, the push used no force, and hv checked the org page after it.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "hv looked at github.com/builtwith-intent after dfaa786 and said, first-hand in ac's window, read by 2026-12-10 07:26Z on ac's date -u: \"Looks good.\" dlscan was clean (rc 0, 0 hits) before each of the three pushes (fadfd65, 0f3fa77, dfaa786), and none used force."
   }
 }
