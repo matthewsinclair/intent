@@ -710,9 +710,11 @@ pub struct IndexFreshness {
   /// the two it got. Defaulting to `false` means no door can claim a reconcile
   /// it did not run.
   pub reconciled: bool,
-  /// Keyed by the corpus names the index itself uses (`canon`, and cc's
-  /// `prose` and `code` when WP-18 lands). The keys are not enumerated here:
-  /// a corpus the index gains appears in the answer the day it is added.
+  /// The files the index holds, keyed by the names that `index status`
+  /// counts under (`canon`, `prose`, `code` and `other`), with the same
+  /// counts (issue I7f81d52). A skipped file is under `skipped` and not here.
+  /// The keys are not enumerated here: a corpus the index gains appears in
+  /// the answer the day it is added.
   pub corpora: BTreeMap<String, CorpusState>,
   /// What was in scope and deliberately not indexed, one entry for each
   /// reason ([`skipped_for`]). **A named exclusion, never a silent absence**
@@ -1616,7 +1618,7 @@ impl Hit {
 pub enum LexicalList {
   /// The prose table: the canon and prose corpora.
   Prose,
-  /// The source table: the code corpus.
+  /// The source table: the code and other corpora.
   Code,
 }
 

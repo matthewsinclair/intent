@@ -7522,6 +7522,12 @@ impl Facade {
   /// tell apart from a miss. A disk corpus appears when the index has walked
   /// and found files of that kind; a project with no code has no code corpus,
   /// and naming it with a zero would invent one.
+  ///
+  /// **A DISK CORPUS COUNTS THE FILES THE INDEX HOLDS, BY THE RULE THAT
+  /// `index status` COUNTS BY** ([`crate::index::status::bucket`], issue
+  /// I7f81d52). A skipped file is under `skipped` and not here, and a file of
+  /// the code corpus with no language is `other`. Each search answer and
+  /// `index status` give one set of names with one count each.
   fn corpora(
     &self,
   ) -> Result<std::collections::BTreeMap<String, crate::search::CorpusState>, FacadeError> {
@@ -7542,11 +7548,14 @@ impl Facade {
       },
     );
     for row in self.store.index_files().map_err(FacadeError::Store)? {
+      let Some(bucket) = crate::index::status::bucket(&row) else {
+        continue;
+      };
       let Some(corpus) = crate::index::corpus::named(&row.corpus) else {
         continue;
       };
       let entry = out
-        .entry(corpus_key(&corpus).to_string())
+        .entry(bucket.to_string())
         .or_insert_with(|| CorpusState {
           policy: policy_for(&corpus).as_str().to_string(),
           files: 0,
@@ -16931,6 +16940,15 @@ impl Facade {
     rows: &[crate::index::Row],
   ) -> Result<crate::index::status::Status, FacadeError> {
     let mut status = crate::index::status::summarise(rows);
+    // Issue I7f81d52: canon, by the count that each search answer gives it,
+    // and named when it holds nothing, as [`Self::corpora`] names it.
+    status.held.insert(
+      crate::search::corpus_key(&crate::index::corpus::Corpus::Canon).to_string(),
+      self
+        .store
+        .canon_doc_file_count()
+        .map_err(FacadeError::Store)?,
+    );
     let declared = &self.project.config().languages;
     status.grammars = crate::index::status::grammars(declared);
     // ST4ef9a52, WP 1e95293d: every held file the index did not parse, by the

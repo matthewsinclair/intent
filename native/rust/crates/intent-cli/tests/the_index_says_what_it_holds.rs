@@ -53,7 +53,8 @@ fn a_status_before_a_rebuild_says_the_index_holds_nothing() {
   );
   assert!(
     !out.contains("prose") && !out.contains("code"),
-    "nothing is held yet, so no corpus has a row: {out:?}"
+    "no file on disk is held yet, so no disk corpus has a row; canon's row \
+     counts the store's own prose (issue I7f81d52): {out:?}"
   );
 
   let (rebuilt, err, code) = run(&["index", "rebuild"], root);

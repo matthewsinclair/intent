@@ -114,7 +114,8 @@ impl Named {
 /// What the index holds, and what it does not hold and why.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Status {
-  /// Files the index holds, by corpus, in the corpus's own spelling.
+  /// Files the index holds, by the names that [`bucket`] gives, and `canon`,
+  /// counted as each search answer counts it (issue I7f81d52).
   pub held: BTreeMap<String, usize>,
   /// What this build can do for each language the project declares.
   ///
@@ -241,31 +242,45 @@ pub fn unindexed(
 /// says.
 pub const OTHER: &str = "other";
 
+/// The name that `index status` and each search answer count `row` under, or
+/// `None` for a row that the index skipped (issue I7f81d52).
+///
+/// **ONE RULE FOR BOTH ANSWERS.** `code` is a held file with a detected
+/// source language, declared or not, and [`OTHER`] is a held file of the code
+/// corpus with no language. The declared languages are not an input, so no
+/// count moves when a project declares a language. A skipped file is listed
+/// under its reason and is not held. Before this, a search counted every file
+/// of the code corpus that the walk found, skipped files included, and named
+/// no `other`, so one tree gave two counts.
+///
+/// **`code` MEANS A FILE WHOSE LANGUAGE THIS BUILD KNOWS, AND EVERYTHING ELSE
+/// IN THAT CORPUS IS REPORTED AS `other`** (vc, 2026-09-12, on ic's
+/// end-to-end drive). The CORPUS is right and its note says why -- a file the
+/// index cannot classify is still a file it must be able to name -- but the
+/// WORD misleads a reader: a project with two source files was told `code 5`,
+/// the other three being `.prettierignore`, a config file and an
+/// `.intentfiles`. The store's column is untouched; this is the count saying
+/// what it counted.
+pub fn bucket(row: &Row) -> Option<&str> {
+  if row.skipped_reason.is_some() {
+    return None;
+  }
+  let other = row.corpus == (Corpus::Code { lang: None }).as_str() && row.lang.is_none();
+  Some(if other { OTHER } else { row.corpus.as_str() })
+}
+
 pub fn summarise(rows: &[Row]) -> Status {
   let mut held: BTreeMap<String, usize> = BTreeMap::new();
   let mut skipped: BTreeMap<String, Vec<String>> = BTreeMap::new();
   for row in rows {
-    match &row.skipped_reason {
-      Some(reason) => skipped
+    if let Some(reason) = &row.skipped_reason {
+      skipped
         .entry(reason.clone())
         .or_default()
-        .push(row.path.clone()),
-      // **`code` MEANS A FILE WHOSE LANGUAGE THIS BUILD KNOWS, AND EVERYTHING
-      // ELSE IN THAT CORPUS IS REPORTED AS `other`** (vc, 2026-09-12, on ic's
-      // end-to-end drive). The CORPUS is right and its note says why -- a file
-      // the index cannot classify is still a file it must be able to name -- but
-      // the WORD misleads a reader: a project with two source files was told
-      // `code 5`, the other three being `.prettierignore`, a config file and an
-      // `.intentfiles`. The store's column is untouched; this is the summary
-      // saying what it counted.
-      None => {
-        let bucket = if row.corpus == (Corpus::Code { lang: None }).as_str() && row.lang.is_none() {
-          OTHER
-        } else {
-          row.corpus.as_str()
-        };
-        *held.entry(bucket.to_string()).or_default() += 1;
-      }
+        .push(row.path.clone());
+    }
+    if let Some(bucket) = bucket(row) {
+      *held.entry(bucket.to_string()).or_default() += 1;
     }
   }
   for paths in skipped.values_mut() {

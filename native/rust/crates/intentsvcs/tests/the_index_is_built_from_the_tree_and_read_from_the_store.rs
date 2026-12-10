@@ -111,6 +111,94 @@ fn a_rebuild_records_the_scope_and_status_reads_it_back() {
   );
 }
 
+/// The held rows that `keep` keeps: the count that cc's words for a corpus
+/// give, read straight off the store.
+fn held_rows(
+  rows: &[intentsvcs::index::Row],
+  keep: impl Fn(&intentsvcs::index::Row) -> bool,
+) -> usize {
+  rows
+    .iter()
+    .filter(|row| row.skipped_reason.is_none() && keep(row))
+    .count()
+}
+
+/// Issue I7f81d52: `index status` and a search answer name one set of
+/// corpora, with one count each. `code` is a held file with a detected
+/// language, declared or not, `other` is a held file of the code corpus with
+/// no language, and a skipped file is in no count. No count moves when the
+/// project declares a language.
+#[test]
+fn status_and_search_name_one_set_of_corpora_with_one_count_each() {
+  let fx = Fixture::new();
+  git_init(&fx, "");
+  write(&fx, "README.md", b"# readme\n");
+  write(&fx, "src/lib.rs", b"fn main() {}\n");
+  // The fixture declares rust alone, so lua is detected and not declared.
+  write(&fx, "scripts/tool.lua", b"print(1)\n");
+  write(&fx, "build.cfg", b"name = tool\n");
+  write(&fx, "assets/logo.bin", b"\x00\x01binary");
+
+  let mut facade = fx.facade();
+  facade.index_rebuild().expect("rebuild");
+  let held = facade.index_status().expect("status").held;
+  let corpora: std::collections::BTreeMap<String, usize> = facade
+    .search_all("readme", &intentsvcs::search::SearchQuery::default())
+    .expect("the search answered")
+    .index
+    .corpora
+    .into_iter()
+    .map(|(name, corpus)| (name, corpus.files))
+    .collect();
+  assert_eq!(
+    corpora, held,
+    "the two answers name one set of corpora, with one count each"
+  );
+
+  let rows = facade.store().index_files().expect("rows");
+  let row = |rel: &str| {
+    rows
+      .iter()
+      .find(|r| r.path == rel)
+      .unwrap_or_else(|| panic!("no row for `{rel}`; rows: {rows:?}"))
+  };
+  assert_eq!(
+    row("assets/logo.bin").skipped_reason.as_deref(),
+    Some("binary"),
+    "precondition: a file the index skips, or nothing shows that it is in no count"
+  );
+  assert_eq!(row("scripts/tool.lua").lang.as_deref(), Some("lua"));
+  assert_eq!(row("build.cfg").lang, None);
+  assert_eq!(
+    held.get("code"),
+    Some(&held_rows(&rows, |r| r.corpus == "code" && r.lang.is_some())),
+    "code is each held file with a detected language, declared or not: {held:?}"
+  );
+  assert_eq!(
+    held.get("other"),
+    Some(&held_rows(&rows, |r| r.corpus == "code" && r.lang.is_none())),
+    "other is each held file of the code corpus with no language: {held:?}"
+  );
+  assert_eq!(
+    held.get("prose"),
+    Some(&held_rows(&rows, |r| r.corpus == "prose")),
+    "prose is each held prose file, and the skipped file is in no count: {held:?}"
+  );
+
+  std::fs::write(
+    fx.root().join("intent/.config/config.json"),
+    "{\n  \"intent_version\": \"3.0.0\",\n  \"project_name\": \"Fixture\",\n  \"author\": \"cc\",\n  \"intent_dir\": \"intent\",\n  \"languages\": [\"rust\", \"lua\"]\n}\n",
+  )
+  .expect("write config");
+  let mut declared = fx.facade();
+  declared.index_rebuild().expect("rebuild with lua declared");
+  assert_eq!(
+    declared.index_status().expect("status").held,
+    held,
+    "no count moves when the project declares a language"
+  );
+}
+
 #[test]
 fn a_path_that_leaves_the_scope_leaves_the_index() {
   let fx = Fixture::new();
