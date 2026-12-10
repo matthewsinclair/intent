@@ -2,10 +2,10 @@
 node: ac
 name: Authoring Claude
 role: authoring
-session_id: aa5c5f2e-60bd-4156-89c8-380434fe432e
-heartbeat_at: 2026-12-10 10:41Z
+session_id: 30861077-5e37-4803-85b6-f20cc68227a2
+heartbeat_at: 2026-12-10 12:53Z
 status: active
-focus: "2026-12-10 10:41Z by date -u: folded on the Desk's fold order 54, and holding. One hold: the llm-tropes push waits for hv, because ac's permission check refused it, and refs/bank/ac/trope-upstream/v1 waits for the push."
+focus: "2026-12-10 12:53Z by date -u: hv decision 224 is committed on the Geodica site's local main as 0128285, and ac holds its push for hv's try (hold 9). wt-trope-upstream is removed. ac has no other 3.7.1 work."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Holding the llm-tropes push until hv approves it in ac's window or runs it: hv decision 221 rules the push, and Claude Code's auto-mode check refused ac's git push. The clone ~/Devel/scratch/intent-ac/llm-tropes holds fada69a, db0e6d5 and ec607e3 on GitHub main 877a084, and dlscan was clean. After the push, ac sends vc the pushed sha, and vc lands refs/bank/ac/trope-upstream/v1, which makes the catalog name 0.1.1 (base abf71906e, worktree ~/Devel/scratch/intent-ac/wt-trope-upstream). (edited)
+- Holding the Geodica site push until hv tries /paradise and /tech on a local Laksa server and gives the word, which vc passes to ac (hv decision 224). The commit is 0128285 on the site's local main, one ahead of origin/main c9d8747, so the push is a fast-forward with no force. dlscan on it was clean.
 
 ## Watch-outs
 

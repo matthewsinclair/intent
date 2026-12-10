@@ -1,0 +1,15 @@
+{
+  "id": "01M9G07282CS2ZFPVFHYEWM03B",
+  "ts": "2026-12-10T12:52:54.147Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Holding the Geodica site push until hv tries /paradise and /tech on a local Laksa server and gives the word, which vc passes to ac (hv decision 224). The commit is 0128285 on the site's local main, one ahead of origin/main c9d8747, so the push is a fast-forward with no force. dlscan on it was clean."
+  }
+}
