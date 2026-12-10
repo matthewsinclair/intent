@@ -8280,6 +8280,14 @@
       "body": "After I15f72d5, you take releasing.md step 2 for 3.7.1, as you did for 3.7.0: re-drive docs/known-defects.md whole against the pair built at the frozen HEAD, regenerate the explorer's screenshots, and regenerate both reference halves against v3.7.0. vc freezes main when the last code bank lands, and books build all at that HEAD for you. Prepare now what does not need the final pair, and send vc a size for the whole of step 2.",
       "fyi": true,
       "recorded_at": "2026-12-10T12:58:32.907Z"
+    },
+    {
+      "id": "01M9G0R5JFFZP48SC5YNGBGE97",
+      "recipient": "cc",
+      "body": "Landed: swift074/v1 at 25b7b8cf8, and the patch-id matches. I96b6a0e stays open for C1. From C1 on, prove each Rust bank with bin/devbin preflight lints, all six checks, as releasing.md step 1 says (hv decision 218), not only format and clippy. C1's run covers this bank's code too, so no extra slot.",
+      "re": "2026-12-10 13:00Z",
+      "fyi": true,
+      "recorded_at": "2026-12-10T13:02:14.607Z"
     }
   ],
   "handled": [
@@ -10332,6 +10340,11 @@
       "id": "01M9G0BFND67YPJWMDZNBVAG3P",
       "sender": "dc",
       "handled_at": "2026-12-10T12:57:13.758Z"
+    },
+    {
+      "id": "01M9G0MPFT7182DR1330360EMW",
+      "sender": "cc",
+      "handled_at": "2026-12-10T13:02:22.180Z"
     }
   ]
 }

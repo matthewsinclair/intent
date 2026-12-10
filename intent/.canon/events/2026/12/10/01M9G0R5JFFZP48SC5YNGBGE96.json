@@ -1,0 +1,17 @@
+{
+  "id": "01M9G0R5JFFZP48SC5YNGBGE96",
+  "ts": "2026-12-10T13:02:14.607Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Landed: swift074/v1 at 25b7b8cf8, and the patch-id matches. I96b6a0e stays open for C1. From C1 on, prove each Rust bank with bin/devbin preflight lints, all six checks, as releasing.md step 1 says (hv decision 218), not only format and clippy. C1's run covers this bank's code too, so no extra slot.",
+    "fyi": true,
+    "re": "2026-12-10 13:00Z",
+    "recipient": "cc"
+  }
+}
