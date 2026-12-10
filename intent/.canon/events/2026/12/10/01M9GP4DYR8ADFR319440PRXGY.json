@@ -1,0 +1,15 @@
+{
+  "id": "01M9GP4DYR8ADFR319440PRXGY",
+  "ts": "2026-12-10T19:15:56.504Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-10, first-hand in the Desk's window, read by the Desk's 18:50:03Z, 18:51Z, 18:51:04Z, 18:52:04Z and 18:55:47Z; relayed verbatim to vc by gladstone-desk, hv's word under hv decision 137; hv's words in quotes, the rest vc's) THE DESK AND vc FINISH THE 3.7.1 RELEASE TONIGHT. Asked whether the Desk runs releasing.md step 4 for hv through Herdr in Intent's spare shell, then restarts the sessions (brew upgrade builtwith-intent/intent/intent, intent use brew, intent daemon restart, intent doctor; stop on any red), hv: \"yes\". Then: \"and also restart the menu bar app and update the laksa site, too\": the Desk does the app steps of step 4, and vc does step 5, builtwithintent.dev through Laksa. Then: \"if it works on rhad, do gyges and kovacs too\", and \"you can do gyges and kovacs with Herdr via herdrtool\": the Desk does them through herdrtool once rhadamanth is green. Of the untracked design/images/intent-icon.png in ~/Devel/prj/Sites/intent: \"the icon is a png of the svg i made for the avatar on slack  please commit\"."
+  }
+}

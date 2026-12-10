@@ -1,0 +1,15 @@
+{
+  "id": "01M9GP4DNX4G6DSFBW0W44K7EG",
+  "ts": "2026-12-10T19:15:56.221Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-10, first-hand in the Desk's window, read by the Desk's 18:38:39Z; relayed verbatim to vc by gladstone-desk, hv's word under hv decision 137; hv's words in quotes, the rest vc's) hv's EXPLORER CHECK FOR 3.7.1 PASSED, AND hv STARTED THE CUT. hv: \"> intent / the check passed and that the cut is starting\". hv's screenshots showed the explorer's /search pane with each file hit at path:line:column on its matching line, best first, design.md hits of kind attachment, and Enter on one opening its thread. hv typed the cut at 18:39:09Z, and it released v3.7.1 at b377c9399 (tag v3.7.1) at 19:12:44Z, every leg green."
+  }
+}
