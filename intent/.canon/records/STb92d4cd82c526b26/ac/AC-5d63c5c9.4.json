@@ -3,6 +3,7 @@
   "text": "The tap's README names builtwith-intent/intent and the new repository, and it makes no claim that the 3.7.0 release contradicts.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "(non-test) The tap's README at dc's commit 2a228a0, which vc pushed to builtwith-intent/homebrew-intent by 08:23Z by date -u on hv decision 213. vc read it: it names the formula builtwith-intent/intent/intent, the cask builtwith-intent/intent/intent-app and the repository github.com/builtwith-intent/intent, and it names the old tap only in its section on the move. Its claims (the platforms, the cask's macOS floor and the archives) are dc's builder check against 3.7.0, which vc did not repeat."
   }
 }

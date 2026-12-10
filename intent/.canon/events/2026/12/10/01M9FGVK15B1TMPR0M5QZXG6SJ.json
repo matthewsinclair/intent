@@ -1,0 +1,17 @@
+{
+  "id": "01M9FGVK15B1TMPR0M5QZXG6SJ",
+  "ts": "2026-12-10T08:24:29.477Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "FYI: while package fd5f7739 (the site's links) is on the Intent site's local main and not pushed, any push of the site carries it. A seat that pushes the site asks ic first.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ac"
+  }
+}

@@ -13,25 +13,26 @@ rhadamanth, gyges and kovacs install Intent from the builtwith-intent tap, and t
 
 ## Who and size
 
-gyges-sysadm on gyges, vc on rhadamanth, and kovacs-sysadm on kovacs. Work on a sleeve needs hv's word in the Desk's window, and the Desk relays each ask. Size S: XS on each machine.
+hv moves gyges and kovacs by hand, and no sysadm round goes to either (hv decision 213). vc moves rhadamanth, in a quiet slot that the Desk gives, on hv's word. hv or the Desk sends vc each machine's output, and vc sends it to dc for the install section of package 5d63c5c9. Size S: XS on each machine.
 
 ## Before any machine moves
 
-- dc's fix to the tap's 3.7.0 formula and cask is pushed. The tap's 3.7.0 cask names `matthewsinclair/intent/intent` in its `depends_on` line, so a cask install from the new tap would tap the old one again (dc's finding, 2026-12-10).
-- Molt's liberator names `builtwith-intent/intent/intent` (`MOLT_INTENT_FORMULA` in `liberators/intent.sh`), or a moved sleeve runs no `molt resleeve` until it does. Molt 1.5.6 still names the old formula (the Desk's finding, 2026-12-10). Molt's own team makes that change.
-- hv gives the order of the sleeve work in the Desk's window.
+- dc's fix to the tap's 3.7.0 formula and cask is pushed. vc pushed it on 2026-12-10, on hv decision 213. Before the fix, the tap's 3.7.0 cask named `matthewsinclair/intent/intent` in its `depends_on` line, so a cask install from the new tap would have tapped the old one again.
+- Molt 1.5.7 is cut, and its liberator names `builtwith-intent/intent/intent`. hv said yes to that change in the Desk's window on 2026-12-10. A sleeve runs no `molt resleeve` before it has moved its Intent tap, unless the liberator skips an `intent` that is already installed.
 
-## Order
+## Order on each machine
 
-1. gyges first. gyges-sysadm runs the plan in `design.md` §3, and records the exact commands and their output. dc puts the commands that worked in `docs/install.md` (package 5d63c5c9).
-2. rhadamanth next, by vc, in a quiet slot that the Desk gives, with every seat idle, because the keg is out for a short time. It goes before the 3.7.1 cut, because the cut's brew smoke reads the new tap.
-3. kovacs last, by kovacs-sysadm, never beside a rhadamanth run (hv decision 45). kovacs skips `intent use brew` and intentd (hv decision 98).
+1. `brew upgrade molt`, to 1.5.7.
+2. The steps of "Moving to the builtwith-intent tap" in `docs/install.md`, from package 5d63c5c9's bank, as written.
+3. `sudo molt resleeve`.
 
-## On each machine
+kovacs skips `intent use brew` and the intentd steps (hv decision 98). No kovacs work runs beside a heavy run on rhadamanth (hv decision 45).
 
-- Remove the old tap, and install from the new one (`design.md` §3).
-- On a Mac, make launchd's job (`com.matthewsinclair.intentd`) the one intentd that runs (issue I379750f).
-- Point the `upstream` remote of each Intent clone at the builtwith-intent/intent repository. On rhadamanth, vc did this on 2026-12-10.
+rhadamanth moves in a quiet slot, with every seat idle, because the machine has no Homebrew `intent` between the move's steps 2 and 3. It moves before the 3.7.1 cut, because the cut's brew smoke reads the new tap.
+
+## Also on each machine
+
+Point the `upstream` remote of each Intent clone at the builtwith-intent/intent repository. On rhadamanth, vc did this on 2026-12-10.
 
 ## Acceptance
 

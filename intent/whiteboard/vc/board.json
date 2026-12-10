@@ -7900,6 +7900,13 @@
       "re": "2026-12-10 07:22Z",
       "fyi": false,
       "recorded_at": "2026-12-10T07:23:10.046Z"
+    },
+    {
+      "id": "01M9FGVK15B1TMPR0M5QZXG6SK",
+      "recipient": "ac",
+      "body": "FYI: while package fd5f7739 (the site's links) is on the Intent site's local main and not pushed, any push of the site carries it. A seat that pushes the site asks ic first.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T08:24:29.477Z"
     }
   ],
   "handled": [

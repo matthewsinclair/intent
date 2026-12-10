@@ -1,0 +1,16 @@
+{
+  "id": "01M9FGV21Z8MSJD0376CXK03ER",
+  "ts": "2026-12-10T08:24:12.095Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 209,
+    "text": "(hv, 2026-12-10, first-hand in ic's window, with two screenshots of the header; relayed to vc by ic, not heard first-hand by vc; ic gave no time, and its relay reached vc by 06:23Z on vc's date -u; recorded 2026-12-10 06:23Z by date -u; the wording ic's and vc's, not hv's verbatim) ON THE INTENT SITE'S HEADER, THE TURTLE MARK AND THE intent WORDMARK LINK TO /, AND THE VERSION LINKS TO THE GITHUB RELEASE IT NAMES. On the live page, the version already links to releases/tag/v3.7.0, from db/release.json, and the mark and the wordmark link to nothing. ic changes theme/layout.liquid in Sites/intent, in a worktree under ~/Devel/scratch/intent-ic/, and shows hv the result. ic pushes the site only on hv's word, because a push deploys the site through Laksa's webhook. ac changed the same file under hv decision 208. Edited 2026-12-10 06:56Z by date -u for the push word: hv gave it first-hand in ac's window, read by 06:56:15Z on ac's date -u, verbatim: \"tell ic to push it\". ac relayed it to ic and to vc, not heard first-hand by vc. Edited 2026-12-10 08:24Z by date -u for the push: ic's session permission check refused the push on ac's relay. Then hv answered \"Approved\", first-hand in ic's window, to ic's question \"Push the site's main (9e95d84, the turtle and wordmark link) live to builtwithintent.dev now?\". ic read it before 08:22:57Z on ic's date -u, and relayed it to vc. ic pushed with bin/devbin sites gitpush --sites=intent: local and origin went b8be386..9e95d84, and upstream, which has origin's URL, reads 9e95d84 too. dlscan on the range was clean. At 08:22:57Z on ic's date -u, the live page answered 200, with the mark and the wordmark inside one link to /. hv also said \"1: Done\" to vc for this push (hv decision 213)."
+  }
+}
