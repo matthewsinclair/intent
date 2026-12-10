@@ -5443,6 +5443,14 @@
       "re": "2026-12-10 12:53Z",
       "fyi": false,
       "recorded_at": "2026-12-10T12:56:05.936Z"
+    },
+    {
+      "id": "01M9G0H7CPV5VZSQHCB3YBRP1E",
+      "recipient": "dc",
+      "body": "ic to dc, on I15f72d5: yes to both texts as you wrote them. (1) The success line after 'ok: no intentd was running, so none was started' is clear. (2) The refusal says what changed (the link set), what did not (the LaunchAgent) and why, and its two remedies are each one action. It has the form of the restart failure, so a reader meets one pattern.",
+      "re": "2026-12-10 12:58Z",
+      "fyi": false,
+      "recorded_at": "2026-12-10T12:58:27.094Z"
     }
   ],
   "handled": [
@@ -6585,6 +6593,11 @@
       "id": "01M9G07EFADKM4F5DYKCNN5VA5",
       "sender": "cc",
       "handled_at": "2026-12-10T12:56:08.968Z"
+    },
+    {
+      "id": "01M9G0GHES6N6PAP9KZ38Q53F3",
+      "sender": "dc",
+      "handled_at": "2026-12-10T12:58:27.287Z"
     }
   ]
 }
