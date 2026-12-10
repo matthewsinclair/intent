@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- 3.7.1, on vc's go of 2026-12-10 09:26Z (hv decision 218): give the trope catalog's density thresholds their unit, banked as refs/bank/ac/trope-density/v1; then the same fix, with the regex fixes of issues 0589 and 0677, in an llm-tropes clone at ~/Devel/scratch/intent-ac/llm-tropes. Nothing is pushed: an upstream push waits for hv's word through vc.
+_(none)_
 
 ## TODO
 
@@ -21,11 +21,11 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Holding the llm-tropes push until hv's word on it reaches ac through vc: commits fada69a and db0e6d5 in ~/Devel/scratch/intent-ac/llm-tropes, on GitHub main 877a084. hv decides the version (0.1.1 as prepared) and the CHANGELOG's 1.0.0 head. After the push, a small Intent bank makes the catalog's line 3 name the new upstream version. The Intent bank refs/bank/ac/trope-density/v1 is with vc to land.
 
 ## Watch-outs
 
-_(none)_
+- When ac asks for a slot with intent estate slots ask, ac also sends gladstone-desk a live message with the request id and what the run needs: the ask alone raises no notice to the Desk (vc, 2026-12-10). Start a granted slot with the same --named set that the ask named.
 
 ## Decisions
 

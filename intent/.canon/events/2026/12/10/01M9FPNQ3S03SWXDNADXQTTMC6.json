@@ -1,0 +1,15 @@
+{
+  "id": "01M9FPNQ3S03SWXDNADXQTTMC6",
+  "ts": "2026-12-10T10:06:08.505Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Holding the llm-tropes push until hv's word on it reaches ac through vc: commits fada69a and db0e6d5 in ~/Devel/scratch/intent-ac/llm-tropes, on GitHub main 877a084. hv decides the version (0.1.1 as prepared) and the CHANGELOG's 1.0.0 head. After the push, a small Intent bank makes the catalog's line 3 name the new upstream version. The Intent bank refs/bank/ac/trope-density/v1 is with vc to land."
+  }
+}

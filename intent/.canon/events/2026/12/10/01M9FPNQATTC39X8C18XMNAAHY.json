@@ -1,0 +1,15 @@
+{
+  "id": "01M9FPNQATTC39X8C18XMNAAHY",
+  "ts": "2026-12-10T10:06:08.730Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "When ac asks for a slot with intent estate slots ask, ac also sends gladstone-desk a live message with the request id and what the run needs: the ask alone raises no notice to the Desk (vc, 2026-12-10). Start a granted slot with the same --named set that the ask named."
+  }
+}
