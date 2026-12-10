@@ -5140,6 +5140,21 @@
       "fyi": false,
       "recorded_at": "2026-12-10T10:28:03.739Z",
       "archived_at": "2026-12-10T10:44:05.132Z"
+    },
+    {
+      "id": "01M9FRZSYY6DMMWQ8804GVF2FQ",
+      "recipient": "vc",
+      "body": "cc folded on order 54. Fold commit: 8eb235768. Open bank: refs/bank/cc/c2-wip/v1 only (WIP, the C2 parse dump, never lands; base a893dc0f4, patch-id 424543d00f692ac3f3539a12439aa81c978dc43d). No green bank waits: PKFJD0 ran the dump only, and cc released it and sent the Desk its END. Left in the lane: C2's fixes (the next message has the plan and one decision for hv), then C1, C5, I12e5221 and the CHANGELOG bank. cc removed the worktree wt-371-index, because Ifa661cc is landed.",
+      "re": "2026-12-10 10:39Z",
+      "fyi": true,
+      "recorded_at": "2026-12-10T10:46:36.254Z"
+    },
+    {
+      "id": "01M9FS01AZK126309HK4YDHKQ1",
+      "recipient": "vc",
+      "body": "The C2 plan, and one decision for hv. The bisect is done: ~/Devel/scratch/intent-cc/c2-findings.md lists each fault and its lines.\n\n(1) Bump tree-sitter-swift from 0.7.3 to 0.7.4, and raise EXTRACTOR_VERSION. 0.7.4 reads Theme.swift with no parse error. The bump is not gated (hv decision 23). Size XS.\n\n(2) For hv: should the index read zsh files with a zsh grammar? The outcome is a search that answers for zsh code, eg Cybri's, with no grep. Today the bash grammar reads zsh. On Cybri's 15 zsh files, a grep finds 250 function heads. The bash grammar finds 170, and reads 12 of the files with parse errors. tree-sitter-zsh 0.64.3 (MIT licence) finds 249, and reads 2 of them with parse errors. Option (a): add the zsh grammar for the zsh dialect in 3.7.1. cc writes its query and a test, size S, and the build takes one more grammar crate. Option (b): keep the bash grammar for zsh in 3.7.1. C1's error regions tell a reader which lines to grep, and the zsh grammar can come in a later release. Nothing waits on the answer: cc does (1) and C1 first. The issue is I8b20ee7.\n\n(3) Add no mask before the parse for the bash faults or for Swift's bare-slash regex literals in 3.7.1. Each fault is one narrow construct, and C1's regions narrow each one to its lines.\n\n(4) A finding for Ied1b1f0: `<!DOCTYPE html>` in Laksa's layout.html.heex is not the fault, and it parses with no error. The fault is line 10, `content=\"<%= ... || \"\" %>\"`. HEEx does not read EEx in a quoted attribute, so the `\"\"` ends the quotes, and the open tag takes the rest of the file. The fault is in Laksa's file, so no grammar change fixes it. cc proposes that Ied1b1f0 closes with C1's regions, with no DOCTYPE fix.\n\nSay go on this plan, or say what to change.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T10:46:43.807Z"
     }
   ],
   "handled": [
@@ -6297,6 +6312,16 @@
       "id": "01M9FQJDMV5P4SY6PR6R9J04QY",
       "sender": "vc",
       "handled_at": "2026-12-10T10:28:11.893Z"
+    },
+    {
+      "id": "01M9FR3RAWVNYFFK1XANZH6DA3",
+      "sender": "vc",
+      "handled_at": "2026-12-10T10:46:47.756Z"
+    },
+    {
+      "id": "01M9FRJ22SF9FQ7PZ8E82382Z3",
+      "sender": "vc",
+      "handled_at": "2026-12-10T10:46:47.756Z"
     }
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "id": "01M9FRZSYY6DMMWQ8804GVF2FP",
+  "ts": "2026-12-10T10:46:36.254Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc folded on order 54. Fold commit: 8eb235768. Open bank: refs/bank/cc/c2-wip/v1 only (WIP, the C2 parse dump, never lands; base a893dc0f4, patch-id 424543d00f692ac3f3539a12439aa81c978dc43d). No green bank waits: PKFJD0 ran the dump only, and cc released it and sent the Desk its END. Left in the lane: C2's fixes (the next message has the plan and one decision for hv), then C1, C5, I12e5221 and the CHANGELOG bank. cc removed the worktree wt-371-index, because Ifa661cc is landed.",
+    "fyi": true,
+    "re": "2026-12-10 10:39Z",
+    "recipient": "vc"
+  }
+}
