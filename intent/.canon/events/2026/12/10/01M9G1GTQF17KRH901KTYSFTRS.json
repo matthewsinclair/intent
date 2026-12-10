@@ -1,0 +1,15 @@
+{
+  "id": "01M9G1GTQF17KRH901KTYSFTRS",
+  "ts": "2026-12-10T13:15:42.704Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Step 2 for 3.7.1 (todo 119) waits for vc's FREEZE, which vc sends when the last code bank lands, naming the frozen HEAD (vc's live word, recorded 2026-12-10 13:15Z by date -u). Release this hold when vc's FREEZE names that HEAD. Then, in this order: A, bin/devbin build all at that HEAD in a heavy slot that dc asks of the Desk; B1, the known-defects page; B2, the explorer's shots; B3, both reference halves. Each slot ask goes with a live message to gladstone-desk. Until FREEZE, dc takes any red from the lanes' lints that comes to it (vc's board word of the same minute)."
+  }
+}

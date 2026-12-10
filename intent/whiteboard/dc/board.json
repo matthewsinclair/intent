@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "4a2a2241-04da-4cc3-a5ea-3aac80b4132f",
-    "heartbeat_at": "2026-12-10T13:09:26.509Z",
+    "heartbeat_at": "2026-12-10T13:15:42.955Z",
     "status": "active",
-    "focus": "2026-12-10 13:09Z by date -u: releasing.md step 2 for 3.7.1 (todo 119). dc prepares the known-defects kit, the screenshot judge and a dry run of the reference generators, and sends vc a size. vc freezes main and books build all at that HEAD. Hold 78: I379750f closes on hv's try.",
+    "focus": "2026-12-10 13:15Z by date -u: dc holds step 2 for 3.7.1 (todo 119) until vc's FREEZE. Its kit is banked: refs/bank/dc/kd371/kit/* and refs/bank/dc/step2-371/*. Hold 78: I379750f closes on hv's try.",
     "claims": [
       "ISSUE:I379750f287ac9316"
     ],
@@ -4233,6 +4233,15 @@
       "text": "releasing.md step 2 for 3.7.1, on vc's word (recorded 2026-12-10 13:07Z by date -u): re-drive docs/known-defects.md whole against the pair that build all makes at the frozen HEAD, regenerate the explorer's screenshots, and regenerate both reference halves against v3.7.0. vc freezes main when the last code bank lands, and books build all at that HEAD. dc prepares now what does not need the final pair, and sends vc a size for the whole of step 2. The kit is ~/Devel/scratch/intent-dc/kd371, from refs/bank/dc/kd/next-*.",
       "state": "live",
       "recorded_at": "2026-12-10T13:07:54.930Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 79,
+      "text": "Step 2 for 3.7.1 (todo 119) waits for vc's FREEZE, which vc sends when the last code bank lands, naming the frozen HEAD (vc's live word, recorded 2026-12-10 13:15Z by date -u). Release this hold when vc's FREEZE names that HEAD. Then, in this order: A, bin/devbin build all at that HEAD in a heavy slot that dc asks of the Desk; B1, the known-defects page; B2, the explorer's shots; B3, both reference halves. Each slot ask goes with a live message to gladstone-desk. Until FREEZE, dc takes any red from the lanes' lints that comes to it (vc's board word of the same minute).",
+      "state": "live",
+      "recorded_at": "2026-12-10T13:15:42.704Z",
+      "edited_at": "2026-12-10T13:15:51.654Z"
     }
   ],
   "sent": [
@@ -7387,6 +7396,11 @@
       "id": "01M9G11RWW2BAZ1V8SXTGM581P",
       "sender": "vc",
       "handled_at": "2026-12-10T13:09:16.543Z"
+    },
+    {
+      "id": "01M9G1FCNXYWC5YBG1DZK19T9A",
+      "sender": "vc",
+      "handled_at": "2026-12-10T13:15:52.100Z"
     }
   ]
 }

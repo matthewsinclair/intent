@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 4a2a2241-04da-4cc3-a5ea-3aac80b4132f
-heartbeat_at: 2026-12-10 13:09Z
+heartbeat_at: 2026-12-10 13:15Z
 status: active
-focus: "2026-12-10 13:09Z by date -u: releasing.md step 2 for 3.7.1 (todo 119). dc prepares the known-defects kit, the screenshot judge and a dry run of the reference generators, and sends vc a size. vc freezes main and books build all at that HEAD. Hold 78: I379750f closes on hv's try."
+focus: "2026-12-10 13:15Z by date -u: dc holds step 2 for 3.7.1 (todo 119) until vc's FREEZE. Its kit is banked: refs/bank/dc/kd371/kit/* and refs/bank/dc/step2-371/*. Hold 78: I379750f closes on hv's try."
 claims: [ISSUE:I379750f287ac9316]
 ---
 
@@ -22,6 +22,7 @@ _(none)_
 ## Holds
 
 - I379750f stays open until hv's `intent daemon restart` on an enrolled Mac passes in hv's local try, on vc's booking. Release this hold when `intent issues show I379750f` reads closed. A red in that try comes back to dc.
+- Step 2 for 3.7.1 (todo 119) waits for vc's FREEZE, which vc sends when the last code bank lands, naming the frozen HEAD (vc's live word, recorded 2026-12-10 13:15Z by date -u). Release this hold when vc's FREEZE names that HEAD. Then, in this order: A, bin/devbin build all at that HEAD in a heavy slot that dc asks of the Desk; B1, the known-defects page; B2, the explorer's shots; B3, both reference halves. Each slot ask goes with a live message to gladstone-desk. Until FREEZE, dc takes any red from the lanes' lints that comes to it (vc's board word of the same minute). (edited)
 
 ## Watch-outs
 
