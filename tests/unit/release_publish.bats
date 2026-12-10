@@ -133,7 +133,7 @@ $(cat "$CALLS")"
   err_has "held intent-aarch64-apple-darwin.tar.gz"
   err_has "missing Intent.app.zip"
   # The remedy names the one command for each held asset, to run as printed.
-  err_has "gh release delete-asset v3.3.0 intent-aarch64-apple-darwin.tar.gz --repo matthewsinclair/intent --yes"
+  err_has "gh release delete-asset v3.3.0 intent-aarch64-apple-darwin.tar.gz --repo builtwith-intent/intent --yes"
   [ "$(grep -c 'gh release delete-asset' "$ERR")" -eq "$(grep -c . "$HELD")" ] ||
     fail "expected one delete command per held asset: $(cat "$ERR")"
   err_has "then run the same cut again"

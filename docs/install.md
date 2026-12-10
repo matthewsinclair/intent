@@ -5,7 +5,7 @@ Intent is a binary plus a support tree. The support tree is not optional: severa
 ## Homebrew (macOS on Apple silicon)
 
 ```
-  $ brew install matthewsinclair/intent/intent
+  $ brew install builtwith-intent/intent/intent
   $ intent --version
 ```
 
@@ -19,14 +19,14 @@ This is the supported path. The formula installs the CLI (`intent`), the daemon 
 
 **Intent's index hooks need `jq` on `PATH`.** The settings that `intent claude upgrade --apply` writes wire them by default, on PreToolUse and PostToolUse for Grep and Bash. macOS 15 and later ship `jq` at `/usr/bin/jq`; on an earlier macOS, or on Linux, install it (`brew install jq`, or your distribution's package). Without `jq` those hooks do nothing. The session gate and the pre-commit gate work without it: the pre-commit gate reads the declared languages through `intent lang declared`.
 
-**The CLI does not need the daemon.** Every `intent` command does its work in-process unless you pass `--daemon`, with two exceptions: `intent graphql` is answered only by a running `intentd`, and `intent browse` (like `intent edit --browser`) opens a page that a running `intentd` serves. Neither starts one for you. If you want `intentd` running, `intent daemon start` starts it, and `intent daemon status` and `intent daemon stop` do what they say. `intent daemon start --at-login` also enrols it to start at login, as a LaunchAgent at `~/Library/LaunchAgents/com.matthewsinclair.intentd.plist`, and `intent daemon stop --at-login` removes that enrolment. Enrolment at login is macOS only: off macOS both forms refuse before writing anything, and the refusal names `intent daemon start` without the flag. The formula also declares a Homebrew service, so `brew services start matthewsinclair/intent/intent` keeps `intentd` running under launchd instead; its stdout goes to `intentd.log` and its stderr to `intentd.err.log` under `~/.local/state/intent`, the files `intent daemon logs` reads, and `intent bootstrap` makes that directory, so run it once before the first `brew services start`. A shell that sets `XDG_STATE_HOME` moves where `intent daemon logs` reads, while the service still writes under `~/.local/state/intent`, because a service's environment carries no `XDG_STATE_HOME`.
+**The CLI does not need the daemon.** Every `intent` command does its work in-process unless you pass `--daemon`, with two exceptions: `intent graphql` is answered only by a running `intentd`, and `intent browse` (like `intent edit --browser`) opens a page that a running `intentd` serves. Neither starts one for you. If you want `intentd` running, `intent daemon start` starts it, and `intent daemon status` and `intent daemon stop` do what they say. `intent daemon start --at-login` also enrols it to start at login, as a LaunchAgent at `~/Library/LaunchAgents/com.matthewsinclair.intentd.plist`, and `intent daemon stop --at-login` removes that enrolment. Enrolment at login is macOS only: off macOS both forms refuse before writing anything, and the refusal names `intent daemon start` without the flag. The formula also declares a Homebrew service, so `brew services start builtwith-intent/intent/intent` keeps `intentd` running under launchd instead; its stdout goes to `intentd.log` and its stderr to `intentd.err.log` under `~/.local/state/intent`, the files `intent daemon logs` reads, and `intent bootstrap` makes that directory, so run it once before the first `brew services start`. A shell that sets `XDG_STATE_HOME` moves where `intent daemon logs` reads, while the service still writes under `~/.local/state/intent`, because a service's environment carries no `XDG_STATE_HOME`.
 
 ## Linux
 
 Intent installs on Linux through [Homebrew on Linux](https://docs.brew.sh/Homebrew-on-Linux), from the same tap as on macOS. With Homebrew installed by its own instructions:
 
 ```
-  $ brew install matthewsinclair/intent/intent
+  $ brew install builtwith-intent/intent/intent
   $ intent --version
   $ intent bootstrap
 ```
@@ -50,7 +50,7 @@ Then, in a new project:
 
 ## The menubar app
 
-The Intent menubar app ships as `Intent.app.zip` on each [GitHub release](https://github.com/matthewsinclair/intent/releases). **The Homebrew formula does not install it; the `intent-app` cask does**: `brew install --cask matthewsinclair/intent/intent-app` installs the app and, through its dependency, the CLI, and `brew upgrade` keeps both on the release. It needs macOS 26 or later, and it runs the `intent` that `/bin/zsh`, started as a login and interactive shell, finds on its `PATH` (falling back to `~/.local/bin/intent`), so install the CLI first. `defaults write com.matthewsinclair.intent.macos IntentBinary <path>` points it at a specific binary instead. Without Homebrew, download `Intent.app.zip` from the release, unzip it, and move `Intent.app` to `/Applications`.
+The Intent menubar app ships as `Intent.app.zip` on each [GitHub release](https://github.com/builtwith-intent/intent/releases). **The Homebrew formula does not install it; the `intent-app` cask does**: `brew install --cask builtwith-intent/intent/intent-app` installs the app and, through its dependency, the CLI, and `brew upgrade` keeps both on the release. It needs macOS 26 or later, and it runs the `intent` that `/bin/zsh`, started as a login and interactive shell, finds on its `PATH` (falling back to `~/.local/bin/intent`), so install the CLI first. `defaults write com.matthewsinclair.intent.macos IntentBinary <path>` points it at a specific binary instead. Without Homebrew, download `Intent.app.zip` from the release, unzip it, and move `Intent.app` to `/Applications`.
 
 On its first run the app registers itself as a login item, so the menubar comes back after you log in. `intent app status` reports whether it is running and where it found it, and exits 0 when it is running, 1 when it is installed and not running, and 2 when it is not installed. On another OS it says that Intent.app is macOS only (for now) and exits 0, and `intent app start` and `intent app restart` refuse. `intent app start` launches `/Applications/Intent.app`, or a development build of the app when `/Applications` has none; `intent app stop` asks the running app to quit wherever it was launched from; `intent app restart` does both.
 
@@ -59,7 +59,7 @@ On its first run the app registers itself as a login item, so the menubar comes 
 Requires stable Rust 1.90 or later: the workspace is edition 2024, and 1.90 is the highest `rust-version` a locked dependency declares. CI builds with the current stable toolchain.
 
 ```
-  $ git clone https://github.com/matthewsinclair/intent
+  $ git clone https://github.com/builtwith-intent/intent
   $ cd intent/native/rust
   $ cargo build --release
 ```
@@ -118,10 +118,78 @@ On a Homebrew install, on macOS or Linux, these root at `$KEG/libexec`, which is
 
 If a command fails with an error naming a path rather than an argument, this table is where to look first. **Nothing in the tool audits this table for you**; the closest thing is running one command per row and seeing whether it works. For the rules, skills, subagents and plugins rows, "works" means it lists something, because their empty answer comes back at exit 0.
 
-## Upgrading
+## Moving to the builtwith-intent tap
+
+Intent's Homebrew tap is now `builtwith-intent/intent`. GitHub sends the old tap's address to the new repository, and Homebrew follows it. **At its first update after the move, Homebrew renames the tap on the machine**, and the installed formula and cask then come from the new tap. Nothing is reinstalled, so intentd and Intent.app keep running. The rename drops the trust of the old tap name. Homebrew does not load a formula from a tap that is not trusted, so trust the new tap once. Then check the install:
 
 ```
-  $ brew upgrade matthewsinclair/intent/intent
+  $ brew update
+  $ brew trust builtwith-intent/intent
+  $ brew info intent
+```
+
+The update that renames the tap prints a `Redirected tap` line that names `builtwith-intent/intent`. The update that `brew install` and `brew upgrade` run first can also do the rename, so you may not see that line. `brew info intent` then shows `Tap: builtwith-intent/intent`.
+
+**Move the install by hand if `brew update` prints `Refusing automatic redirect`, or if `brew info intent` does not show `Tap: builtwith-intent/intent`.** If the machine had the new tap already, Homebrew keeps the old tap too, and the machine has both. **Do not keep both taps**: each one holds a formula named `intent`. Homebrew has no command that moves an install from one tap to another, so remove the old tap and install from the new one. A `brew install` by the full name trusts what it installs, so these steps need no `brew trust`.
+
+**The machine has no Homebrew `intent` between steps 2 and 3.** In that time, the hooks and the MCP server of a Claude Code session fail. Move the machine when no session is working.
+
+1. **On a Mac with the `intent-app` cask** (`brew list --cask` names it), stop Intent.app and uninstall the cask:
+
+   ```
+     $ intent app stop
+     $ brew uninstall --cask matthewsinclair/intent/intent-app
+   ```
+
+2. Uninstall the formula, then remove the old tap:
+
+   ```
+     $ brew uninstall matthewsinclair/intent/intent
+     $ brew untap matthewsinclair/intent
+   ```
+
+3. Install the formula from the new tap. On a Mac where step 1 uninstalled the cask, install the cask again:
+
+   ```
+     $ brew install builtwith-intent/intent/intent
+     $ brew install --cask builtwith-intent/intent/intent-app
+   ```
+
+4. **If this machine runs intentd** (`intent daemon status` names one), run `intent use brew`. It removes any links that `intent use dev` or `intent use opt` put in `~/.local/bin`, so Homebrew's `intent` answers. Then it restarts intentd through that `intent`. On a machine that runs no intentd, skip this step.
+
+   ```
+     $ intent use brew
+   ```
+
+5. **On a Mac where intentd starts at login** (`~/Library/LaunchAgents/com.matthewsinclair.intentd.plist` exists), make launchd's job the one intentd that runs. Stop the intentd that step 4 started, then start the job:
+
+   ```
+     $ intent daemon stop
+     $ launchctl kickstart gui/$(id -u)/com.matthewsinclair.intentd
+   ```
+
+   `launchctl print gui/$(id -u)/com.matthewsinclair.intentd` then shows `state = running`.
+
+6. On a Mac where step 3 installed the cask, start Intent.app. Then check the install:
+
+   ```
+     $ intent app start
+     $ intent --version
+     $ brew info builtwith-intent/intent/intent
+   ```
+
+   `intent --version` names the release that the new tap serves, and `brew info` shows `Tap: builtwith-intent/intent`.
+
+**Steps 4 and 5 are written for 3.7.0.** In 3.7.0, `intent use brew` restarts intentd outside launchd, so launchd does not start it again when it stops. On a machine that runs no intentd, it starts one. Step 5 puts intentd back under launchd.
+
+**If intentd runs under `brew services`**, run `brew services stop intent` before step 2. In place of steps 4 and 5, run `brew services start builtwith-intent/intent/intent`.
+
+## Upgrading
+
+**If `brew info intent` does not show `Tap: builtwith-intent/intent`, first [move this machine to the new tap](#moving-to-the-builtwith-intent-tap).**
+
+```
+  $ brew upgrade builtwith-intent/intent/intent
 ```
 
 **The first command of a newer build to open a project's store migrates it in place, and nothing migrates it back.** An older build then refuses that store and says it was written by a newer Intent. If you might need to go back, take `intent backup` with the older build first. No restore verb ships: `intent backup --list` names the snapshots, under `intent/.backup/db/`, and each is a copy you recover from by hand.
@@ -155,7 +223,7 @@ Everything above names Homebrew alone, which is the tree every user runs. A main
 
 - dev: `git pull`, then `bin/devbin build all`.
 - opt: upgrade dev first, then `intent install --force` from it, which republishes the prefix over the manifest it wrote.
-- brew: `brew update`, then `brew upgrade matthewsinclair/intent/intent`, then `intent daemon restart`.
+- brew: `brew update`, then `brew upgrade builtwith-intent/intent/intent`, then `intent daemon restart`.
 
 The keg stays linked through all of it. `intent use` puts dev or opt in front of it, and nothing unlinks or pins it.
 

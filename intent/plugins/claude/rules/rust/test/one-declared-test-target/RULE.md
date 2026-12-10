@@ -93,5 +93,5 @@ mod no_orphan_suite_member;
 
 ## Further Reading
 
-- Intent's tech note tn001, "One test target per crate" (<https://github.com/matthewsinclair/intent/blob/main/intent/docs/notes/tn001-one-test-target-per-crate.md>): the ruling, its measured cost, and the verification traps.
+- Intent's tech note tn001, "One test target per crate" (<https://github.com/builtwith-intent/intent/blob/main/intent/docs/notes/tn001-one-test-target-per-crate.md>): the ruling, its measured cost, and the verification traps.
 - The cargo book, `autotests` and target auto-discovery.

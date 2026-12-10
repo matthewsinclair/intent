@@ -1,6 +1,6 @@
 # Rule Schema
 
-The shape of a `RULE.md` file in Intent's rule library. `intent claude rules validate` reads the two field tables below: a key in `### Required fields` must be present, and a key in neither table is refused. The authoring guide, https://github.com/matthewsinclair/intent/blob/main/intent/docs/rules.md, says what the validator checks and how to write a rule. The critic contract, which `intent claude rules contract` prints, says how a critic reads one.
+The shape of a `RULE.md` file in Intent's rule library. `intent claude rules validate` reads the two field tables below: a key in `### Required fields` must be present, and a key in neither table is refused. The authoring guide, https://github.com/builtwith-intent/intent/blob/main/intent/docs/rules.md, says what the validator checks and how to write a rule. The critic contract, which `intent claude rules contract` prints, says how a critic reads one.
 
 ## Frontmatter
 

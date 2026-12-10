@@ -289,7 +289,7 @@ The site is a single scroll. The copy below is a **draft to design against**, re
 >
 > Your code says what it does. It does not say what you were trying to achieve, what you ruled out, or what breaks if someone changes it. Intent gives that a place to live — in the repository, next to the code, in a form both your team and your coding agents can read.
 >
-> `brew install matthewsinclair/intent/intent`
+> `brew install builtwith-intent/intent/intent`
 
 **3. One real terminal capture proving the claim**, above the fold. This is esbuild's move: the proof is immediate, and it is a capture rather than an adjective.
 
@@ -321,11 +321,11 @@ The site is a single scroll. The copy below is a **draft to design against**, re
 
 **5, the model.** Every criterion is `kind: test` or `kind: non-test`, and `intent ac show <stid> <acid>` prints which. A test criterion is satisfied when its covering acceptance test is green (`intent at green`) and carries no evidence line: the gate computes it from the tests and ignores any stored flag. A non-test criterion is satisfied only by `intent ac satisfy`, with named evidence that `ac show` prints as `evidence:`. A criterion can also be fiat-closed on authority with its reason recorded (`intent fc`, which refuses without `--because`). `intent ac status <stid>` computes the thread's PASS/BLOCKED verdict from all of them. **The thread VERDICT is computed; the non-test ROW is asserted, and collapsing the two is how a reader learns the model wrong on the first page.**
 
-**6, the rule library.** This page offers one action, `brew install matthewsinclair/intent/intent`, and 6 promises _it ships a rule library agents can be held to_. The keg carries it: `ls "$(brew --prefix intent)/libexec/intent/plugins/claude/rules"` lists the rule packs, and `intent claude rules list` enumerates the rules. **Re-check it for every release the page points at: a keg without that tree makes the page's central promise false on the install path, where it is worst.**
+**6, the rule library.** This page offers one action, `brew install builtwith-intent/intent/intent`, and 6 promises _it ships a rule library agents can be held to_. The keg carries it: `ls "$(brew --prefix intent)/libexec/intent/plugins/claude/rules"` lists the rule packs, and `intent claude rules list` enumerates the rules. **Re-check it for every release the page points at: a keg without that tree makes the page's central promise false on the install path, where it is worst.**
 
 **8. Footer.** Docs, GitHub, changelog, licence, author. Mono, `--ink-muted`, on a hairline.
 
-**What the home page does not have**: a hero image, a logo wall, testimonials, a metrics counter, a newsletter capture, a comparison table against named competitors, or any call to action that is not "install it" or "read the docs". **One primary action, and it is `brew install matthewsinclair/intent/intent`.**
+**What the home page does not have**: a hero image, a logo wall, testimonials, a metrics counter, a newsletter capture, a comparison table against named competitors, or any call to action that is not "install it" or "read the docs". **One primary action, and it is `brew install builtwith-intent/intent/intent`.**
 
 ## 8. Forbidden affordances
 

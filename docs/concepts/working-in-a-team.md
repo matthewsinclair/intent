@@ -610,7 +610,7 @@ intent-doctor:
   steps:
     - uses: actions/checkout@v7
     - name: Install Intent
-      run: brew install matthewsinclair/intent/intent
+      run: brew install builtwith-intent/intent/intent
     - name: intent doctor
       run: intent doctor
 ```

@@ -40,7 +40,7 @@ Views are realised lazily. Whether a thread is on disk is a field of its own rec
 
 `intent llm guide` prints the command reference for the build you are running. It is generated from the dispatch table compiled into the binary, so it lists what that build ships, no more and nothing missing. `docs/reference/cut-surface.md` in the repository is the same register at a named revision. **Where this document names a command and the generated reference disagrees, the reference wins**, because it is measured from the dispatch table and this document is prose.
 
-This document and its siblings under `intent/docs/` live in Intent's repository, https://github.com/matthewsinclair/intent. A packaged install carries `lib/templates/`, the whole of `intent/plugins/claude/`, `intent/plugins/agents/plugin.json`, and one file from `intent/docs/`: `critics.md`, the critic contract `intent claude rules contract` reads.
+This document and its siblings under `intent/docs/` live in Intent's repository, https://github.com/builtwith-intent/intent. A packaged install carries `lib/templates/`, the whole of `intent/plugins/claude/`, `intent/plugins/agents/plugin.json`, and one file from `intent/docs/`: `critics.md`, the critic contract `intent claude rules contract` reads.
 
 ## Table of contents
 

@@ -9,7 +9,7 @@ Your code says what it does. Version control says when it changed and who change
 Intent gives it a place to live that ages with the code instead of away from it.
 
 ```
-  $ brew install matthewsinclair/intent/intent
+  $ brew install builtwith-intent/intent/intent
 ```
 
 ## Start here
@@ -52,4 +52,4 @@ The authoring guides (writing rules, writing critics, writing extensions, and th
 
 ---
 
-_Intent is by [Matthew Sinclair](https://github.com/matthewsinclair). Site at [builtwithintent.dev](https://builtwithintent.dev/). Source at [github.com/matthewsinclair/intent](https://github.com/matthewsinclair/intent)._
+_Intent is by [Matthew Sinclair](https://github.com/matthewsinclair). Site at [builtwithintent.dev](https://builtwithintent.dev/). Source at [github.com/builtwith-intent/intent](https://github.com/builtwith-intent/intent)._

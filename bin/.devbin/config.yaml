@@ -550,7 +550,7 @@ commands:
 # `wait` stays 15m: the legs step reads that same run to its end before the
 # tag.
 release:
-  repo: matthewsinclair/intent
+  repo: builtwith-intent/intent
   verbs:
     - cut
     - status
@@ -600,7 +600,7 @@ release:
 # read from the release's SHA256SUMS, and `bin/devbin cut publish` runs
 # `formula publish --pull` under the cut's yes once the macOS assets and the
 # sums are on the release. The tap is the default the built-in derives from
-# release.repo, matthewsinclair/homebrew-intent. `release.formula` stays false
+# release.repo, builtwith-intent/homebrew-intent. `release.formula` stays false
 # (the default), because the core's formula step runs before Intent's macOS
 # assets exist. Each platform's asset is one archive rooted at the install root
 # (devbin 0329): on macOS, bin/intent, bin/intentd and the support tree, packed

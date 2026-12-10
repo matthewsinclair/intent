@@ -2,7 +2,7 @@
 
 Intent's rule library adopts schema and principle content from the upstream `elixir-test-critic` project. This file is the single canonical source of MIT attribution: copyright notice, pinned commit, and the list of Intent rules that derive from upstream.
 
-The authoring guide, https://github.com/matthewsinclair/intent/blob/main/intent/docs/rules.md, says when a rule needs a row here.
+The authoring guide, https://github.com/builtwith-intent/intent/blob/main/intent/docs/rules.md, says when a rule needs a row here.
 
 ## Source
 

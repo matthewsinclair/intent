@@ -58,5 +58,5 @@ debug = "line-tables-only"
 
 ## Further Reading
 
-- Intent's tech note tn001, "One test target per crate" (<https://github.com/matthewsinclair/intent/blob/main/intent/docs/notes/tn001-one-test-target-per-crate.md>), part 4.
+- Intent's tech note tn001, "One test target per crate" (<https://github.com/builtwith-intent/intent/blob/main/intent/docs/notes/tn001-one-test-target-per-crate.md>), part 4.
 - The cargo book, profile inheritance and `[profile.dev]`.

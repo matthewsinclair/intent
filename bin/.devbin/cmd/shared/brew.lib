@@ -70,16 +70,16 @@ APP_ASSET="Intent.app.zip"
 #
 # The spellings are all real and none is derivable from the others without
 # a rule someone has to remember: GitHub calls the tap `homebrew-intent`, brew
-# calls the same thing `matthewsinclair/intent`, and the source repo is a third
+# calls the same thing `builtwith-intent/intent`, and the source repo is a third
 # name again. Written out once rather than reconstructed at each use.
 # shellcheck disable=SC2034 # read by the handlers that source this file
-REPO="matthewsinclair/intent"
+REPO="builtwith-intent/intent"
 # shellcheck disable=SC2034 # read by the handlers that source this file
-BREW_TAP="matthewsinclair/intent"
+BREW_TAP="builtwith-intent/intent"
 
 # MEASURED 2026-08-15: neither `intent` nor `intentd` exists in homebrew-core, so
 # the names are free and `brew install intent` would resolve to our tap once it
-# is tapped. **We still print the fully-qualified `matthewsinclair/intent/intent`
+# is tapped. **We still print the fully-qualified `builtwith-intent/intent/intent`
 # everywhere, deliberately.** The short form works only while core stays empty of
 # that name, and the day core gains one, every published instruction becomes
 # ambiguous at best and installs somebody else's software at worst -- in an

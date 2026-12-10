@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [X.Y.Z] - in progress
+
+### Changed
+
+- **Intent's home on GitHub is now the builtwith-intent org** (thread STb92d4cd). The source repository is https://github.com/builtwith-intent/intent, and the Homebrew tap is `builtwith-intent/intent`. A new install runs `brew install builtwith-intent/intent/intent`, and on a Mac, `brew install --cask builtwith-intent/intent/intent-app` installs Intent.app. GitHub sends each link to the old repository, its release downloads included, to the new one. Homebrew moves an existing install to the new tap at its first `brew update` after the move. Then run `brew trust builtwith-intent/intent` once, as [Moving to the builtwith-intent tap](docs/install.md#moving-to-the-builtwith-intent-tap) says.
+
 ## [3.7.0] - 2026-12-09
 
 **Warning: after you upgrade, Intent 3.6.3 cannot open the store.** The first verb of this release that opens a project's store moves the store to schema rung 38. The move goes one way. Intent 3.6.3 refuses a store at rung 38, and its error says to upgrade Intent. So after the upgrade, open the project only with this release or a later one.

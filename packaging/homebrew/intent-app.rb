@@ -8,12 +8,12 @@ cask "intent-app" do
   version "@@VERSION@@"
   sha256 "@@SHA256:Intent.app.zip@@"
 
-  url "https://github.com/matthewsinclair/intent/releases/download/v#{version}/Intent.app.zip"
+  url "https://github.com/builtwith-intent/intent/releases/download/v#{version}/Intent.app.zip"
   name "Intent"
-  desc "Menubar app for Intent, the why for agentic engineering"
+  desc "Menubar app for Intent"
   homepage "https://builtwithintent.dev/"
 
-  depends_on formula: "matthewsinclair/intent/intent"
+  depends_on formula: "builtwith-intent/intent/intent"
   depends_on macos: :tahoe
 
   app "Intent.app"

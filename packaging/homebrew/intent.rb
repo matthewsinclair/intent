@@ -7,7 +7,7 @@ class Intent < Formula
   RELEASE_VERSION = "@@VERSION@@".freeze
   SOURCE_COMMIT = "@@REVISION@@".freeze
 
-  desc "Toolchain that keeps the why of agentic engineering in your repository"
+  desc "Keeps the reason for your code in the repository"
   homepage "https://builtwithintent.dev/"
   # THE URL IS AT TOP LEVEL, NOT INSIDE `on_macos do on_arm do`. Until 3.0.1 it
   # was nested there, and `brew tap` validates a tap's formulae under EVERY
@@ -18,7 +18,7 @@ class Intent < Formula
   # architecture overrides it inside `on_linux`, below.
   # There is no `version` line because brew reads it from the /v<version>/ path,
   # and `brew audit --strict` refuses the redundant one.
-  url "https://github.com/matthewsinclair/intent/releases/download/v@@VERSION@@/intent-aarch64-apple-darwin.tar.gz"
+  url "https://github.com/builtwith-intent/intent/releases/download/v@@VERSION@@/intent-aarch64-apple-darwin.tar.gz"
   sha256 "@@SHA256:intent-aarch64-apple-darwin.tar.gz@@"
   license "MIT"
 
@@ -38,11 +38,11 @@ class Intent < Formula
 
   on_linux do
     on_intel do
-      url "https://github.com/matthewsinclair/intent/releases/download/v@@VERSION@@/intent-x86_64-unknown-linux-musl.tar.gz"
+      url "https://github.com/builtwith-intent/intent/releases/download/v@@VERSION@@/intent-x86_64-unknown-linux-musl.tar.gz"
       sha256 "@@SHA256:intent-x86_64-unknown-linux-musl.tar.gz@@"
     end
     on_arm do
-      url "https://github.com/matthewsinclair/intent/releases/download/v@@VERSION@@/intent-aarch64-unknown-linux-musl.tar.gz"
+      url "https://github.com/builtwith-intent/intent/releases/download/v@@VERSION@@/intent-aarch64-unknown-linux-musl.tar.gz"
       sha256 "@@SHA256:intent-aarch64-unknown-linux-musl.tar.gz@@"
     end
   end
