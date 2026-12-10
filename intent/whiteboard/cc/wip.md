@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- THE 3.7.1 LANE IS DONE on cc's side: the CHANGELOG bank landed at 3a7aae7a7, and the five landed worktrees are removed (hv decision 229; their states are under refs/attic/cc/wt-371-*). GROUP C: cc said yes to all five of ic's meaning choices, to ic and copied to vc (2026-12-10 16:05Z by date -u), with no fix bank. NOW, on vc's order: stay ready for a red in build all or gate all in cc's code. Start no other work: I177f67b is for the release after 3.7.1 (hv decision 228). (edited)
+- THE 3.7.1 LANE IS DONE on cc's side: the CHANGELOG bank landed at 3a7aae7a7, and the five landed worktrees are removed (hv decision 229; their states are under refs/attic/cc/wt-371-*). cc's attic refs from before 3.7.1 are removed (hv decision 230). GROUP C: cc said yes to all five of ic's meaning choices. GATE ALL RED in cc's code, fixed: the DDL face shipped I4cd6f0a's id, and refs/bank/cc/i4cd6f0a-pmstate/v1 landed at 0f158caa3 (2026-12-10 16:52Z by date -u). NOW, on vc's order: stand by for the next gate, which waits for ic's fix, and for any red in cc's code. Start no other work: I177f67b is for the release after 3.7.1 (hv decision 228). (edited)
 
 ## TODO
 
