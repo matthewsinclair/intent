@@ -145,12 +145,19 @@
     operator: "/"
     right: (_) @arity))
 
-; `__MODULE__.f(x)`: the qualifier is the enclosing module.
+; `__MODULE__.f(x)`: the qualifier is the enclosing module. `__MODULE__.f`
+; with no parentheses is a call too, as for an alias below.
 (call
   target: (dot
     left: (identifier) @qualifier.self
     right: (identifier) @name @reference.call)
   (arguments) @params
+  (#eq? @qualifier.self "__MODULE__"))
+
+(call
+  target: (dot
+    left: (identifier) @qualifier.self
+    right: (identifier) @name @reference.call)
   (#eq? @qualifier.self "__MODULE__"))
 
 ; A remote call keeps its module: `Repo.get(id)` is `get` qualified by `Repo`,
@@ -227,10 +234,16 @@
 ; An unqualified reference spans its name node too: a bare pipe target's
 ; enclosing node is the whole pipeline, which starts lines before the name.
 (call
-  target: [
-    (identifier) @name @reference.call
-    (dot right: (identifier) @name @reference.call)
-  ])
+  target: (identifier) @name @reference.call)
+
+; `mod.fun(x)` through a variable is a call, and its parentheses or its `do`
+; block say so. `map.key` with neither reads a field and names no function
+; (issue Ied1b1f0), as `@stats.queue.pending` does in a template. A dot on an
+; alias, an atom or `__MODULE__` is a call with or without them, and the
+; qualified patterns above read it.
+(call
+  target: (dot right: (identifier) @name @reference.call)
+  [(arguments) (do_block)])
 
 (binary_operator
   operator: "|>"

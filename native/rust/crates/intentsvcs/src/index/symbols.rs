@@ -316,7 +316,7 @@ pub fn readiness(lang: &str) -> Readiness {
 /// by the next reconcile rather than left to mix silently with rows of another
 /// shape. Raise it in the same change as anything that alters what a query or
 /// this module emits.
-pub const EXTRACTOR_VERSION: i64 = 8;
+pub const EXTRACTOR_VERSION: i64 = 9;
 
 /// The symbols in `bytes`, as the query for `lang` names them.
 ///
@@ -1927,6 +1927,55 @@ end
     has(
       &refs(&ex.symbols),
       ("title", "call", Some("MyApp.Formats"), Some(1), 7),
+    );
+  }
+
+  /// A module that reads fields and calls through a variable, an alias and
+  /// `__MODULE__`, each with and without parentheses.
+  const FIELDS: &str = "defmodule MyApp.Web do
+  def f(socket, mod) do
+    socket.assigns.user
+    mod.run(1)
+    mod.each do
+      :ok
+    end
+    Repo.all
+    __MODULE__.g
+  end
+end
+";
+
+  /// Issue Ied1b1f0: `map.key` with no parentheses reads a field, so it names
+  /// no function, in an `.ex` file and in a template. A dot with parentheses or
+  /// a `do` block is a call, and so is a dot on an alias or on `__MODULE__`.
+  #[test]
+  fn a_field_read_names_no_function() {
+    let ex = extract_symbols("elixir", "lib/my_app/web.ex", FIELDS.as_bytes())
+      .expect("the module is read");
+    assert!(!ex.parse_errors, "the module parses whole");
+    for field in ["assigns", "user"] {
+      assert_eq!(
+        calls(&ex.symbols, field),
+        Vec::<u32>::new(),
+        "`{field}` is a field read"
+      );
+    }
+    let got = refs(&ex.symbols);
+    has(&got, ("run", "call", None, None, 4));
+    has(&got, ("each", "call", None, None, 5));
+    has(&got, ("all", "call", Some("Repo"), None, 8));
+    has(&got, ("g", "call", Some("MyApp.Web"), None, 9));
+    let heex = extract_symbols(
+      "elixir",
+      "lib/my_app_web/live/admin_live.html.heex",
+      b"<p>{@stats.queue.pending}</p>\n",
+    )
+    .expect("a template is read");
+    assert!(!heex.parse_errors, "the template parses whole");
+    assert_eq!(
+      refs(&heex.symbols),
+      Vec::<Written>::new(),
+      "a field read in a template names no function"
     );
   }
 
