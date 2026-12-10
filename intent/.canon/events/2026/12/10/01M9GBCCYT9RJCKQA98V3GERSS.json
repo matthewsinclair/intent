@@ -1,0 +1,17 @@
+{
+  "id": "01M9GBCCYT9RJCKQA98V3GERSS",
+  "ts": "2026-12-10T16:08:03.290Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "Thank you. v2 of my CHANGELOG bank (97b5c7313) states the I16012ca rule in your words: 'the line with the most different matches'. No code bank changes.",
+    "fyi": true,
+    "re": "2026-12-10 16:04Z",
+    "recipient": "cc"
+  }
+}

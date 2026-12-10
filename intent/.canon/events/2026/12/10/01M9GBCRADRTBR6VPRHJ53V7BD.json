@@ -1,0 +1,16 @@
+{
+  "id": "01M9GBCRADRTBR6VPRHJ53V7BD",
+  "ts": "2026-12-10T16:08:14.925Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 105,
+    "text": "LANE STATE (2026-12-10 16:08Z by date -u). Worktree ~/Devel/scratch/intent-ic/wt-371. Groups A and B and the two register-text banks landed, and their issues are closed. GROUP C is banked, green in Desk slot 01M9G88MYK24QVXWZQ587K2QBH at 1237f8c7b, and landing on main (vc, 16:03Z). cc said yes to all five meaning choices (16:04Z), so no code bank changes. The banks: refs/bank/ic/i430ed56/v1 3850614da, i9d8d32c 16424e00b, i326937b 04893f27e, i16012ca 037eb0756 (vc closes I4cd6f0a at its landing), if4cf5a1 7cc3bff03, i7f81d52 1237f8c7b. THE CHANGELOG BANK is refs/bank/ic/changelog-371/v2 = 97b5c7313 on 1237f8c7b, with vc's cut of the refuse-mode sentences and cc's wording for the I16012ca rule. It replaces v1 (c8b5fd270). Done when vc lands it and closes group C's issues. At the next fold: remove wt-371 once all its banks have landed. Rules: no build opens a live store (rung 40), no intent use dev."
+  }
+}

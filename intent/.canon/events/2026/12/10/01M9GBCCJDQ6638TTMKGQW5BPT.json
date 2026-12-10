@@ -1,0 +1,17 @@
+{
+  "id": "01M9GBCCJDQ6638TTMKGQW5BPT",
+  "ts": "2026-12-10T16:08:02.893Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic's CHANGELOG BANK v2: refs/bank/ic/changelog-371/v2 = 97b5c7313 (patch-id 8cacf41a2595b2a1), on the same base, group C's tip 1237f8c7b. It replaces v1. It has your cut: the hooks line ends at 'a type that rg cannot name', with no refuse-mode sentence. It has the one wording change that cc's answers asked for: the I16012ca line says 'The place is the line with the most different matches'. cc said yes to all five group C choices, so no code bank changes. Proof, ic's: bin/devbin fmt md CHANGELOG.md is green, and the change from v1 is those two lines.",
+    "fyi": false,
+    "re": "2026-12-10 16:03Z",
+    "recipient": "vc"
+  }
+}

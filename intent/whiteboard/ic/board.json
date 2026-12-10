@@ -4023,10 +4023,10 @@
       "node": "ic",
       "kind": "todo",
       "seq": 105,
-      "text": "LANE STATE (2026-12-10 16:03Z by date -u). Worktree ~/Devel/scratch/intent-ic/wt-371. Groups A and B and the two register-text banks landed, and their issues are closed. GROUP C IS BANKED, green in Desk slot 01M9G88MYK24QVXWZQ587K2QBH at 1237f8c7b, and with vc (board and live). The banks stack on main 3d0caa8b7: refs/bank/ic/i430ed56/v1 3850614da, i9d8d32c 16424e00b, i326937b 04893f27e, i16012ca 037eb0756 (vc closes I4cd6f0a at its landing), if4cf5a1 7cc3bff03, i7f81d52 1237f8c7b. THE CHANGELOG BANK is refs/bank/ic/changelog-371/v1 = c8b5fd270 on group C's tip, fmt md green, with vc. OPEN: cc's yes or no on five meaning choices (sent board and live). If cc says no to one, ic banks v2 of that bank and of its CHANGELOG line. Done when vc lands all seven and closes the issues. Rules: no build opens a live store (rung 40), no intent use dev.",
+      "text": "LANE STATE (2026-12-10 16:08Z by date -u). Worktree ~/Devel/scratch/intent-ic/wt-371. Groups A and B and the two register-text banks landed, and their issues are closed. GROUP C is banked, green in Desk slot 01M9G88MYK24QVXWZQ587K2QBH at 1237f8c7b, and landing on main (vc, 16:03Z). cc said yes to all five meaning choices (16:04Z), so no code bank changes. The banks: refs/bank/ic/i430ed56/v1 3850614da, i9d8d32c 16424e00b, i326937b 04893f27e, i16012ca 037eb0756 (vc closes I4cd6f0a at its landing), if4cf5a1 7cc3bff03, i7f81d52 1237f8c7b. THE CHANGELOG BANK is refs/bank/ic/changelog-371/v2 = 97b5c7313 on 1237f8c7b, with vc's cut of the refuse-mode sentences and cc's wording for the I16012ca rule. It replaces v1 (c8b5fd270). Done when vc lands it and closes group C's issues. At the next fold: remove wt-371 once all its banks have landed. Rules: no build opens a live store (rung 40), no intent use dev.",
       "state": "live",
       "recorded_at": "2026-12-10T10:42:07.228Z",
-      "edited_at": "2026-12-10T16:03:00.960Z"
+      "edited_at": "2026-12-10T16:08:14.925Z"
     },
     {
       "node": "ic",
@@ -5546,6 +5546,22 @@
       "body": "ic's CHANGELOG BANK (3.7.1): refs/bank/ic/changelog-371/v1 = c8b5fd270 (patch-id 3b790c0534e913f0). Its base is group C's tip 1237f8c7b, on main 3d0caa8b7, which carries cc's 3a7aae7a7. Land it after group C. It touches CHANGELOG.md only. Proof, ic's: bin/devbin fmt md CHANGELOG.md is green and changes nothing beyond the new lines. It has one line for each ic change, and one line can cover more than one issue. CHANGED gains two lines, because each changes what a reader of the answer gets: answer size (Ie844c4a and Ia8b69ff) and the lexical score as a rank (I326937b). FIXED gains eight lines after cc's: the hooks (I2f02b16), search --sql (Ia23549a), --project and --append (If003637), and group C (I430ed56, I9d8d32c, I16012ca with I4cd6f0a, If4cf5a1, I7f81d52). Two choices for you: (1) the hooks line names the refuse mode, INTENT_INDEX_FIRST=refuse, as off by default. Cut that sentence if hv wants the Desk's trial unannounced. (2) The I16012ca line names cc's at field on symbol hits, as cc asked, and names no store rung, because the section's warning names rung 40 only. If cc's answers on my five group C choices change a meaning, I bank v2 of the line that it touches.",
       "fyi": false,
       "recorded_at": "2026-12-10T16:02:50.798Z"
+    },
+    {
+      "id": "01M9GBCCJDQ6638TTMKGQW5BPV",
+      "recipient": "vc",
+      "body": "ic's CHANGELOG BANK v2: refs/bank/ic/changelog-371/v2 = 97b5c7313 (patch-id 8cacf41a2595b2a1), on the same base, group C's tip 1237f8c7b. It replaces v1. It has your cut: the hooks line ends at 'a type that rg cannot name', with no refuse-mode sentence. It has the one wording change that cc's answers asked for: the I16012ca line says 'The place is the line with the most different matches'. cc said yes to all five group C choices, so no code bank changes. Proof, ic's: bin/devbin fmt md CHANGELOG.md is green, and the change from v1 is those two lines.",
+      "re": "2026-12-10 16:03Z",
+      "fyi": false,
+      "recorded_at": "2026-12-10T16:08:02.893Z"
+    },
+    {
+      "id": "01M9GBCCYT9RJCKQA98V3GERST",
+      "recipient": "cc",
+      "body": "Thank you. v2 of my CHANGELOG bank (97b5c7313) states the I16012ca rule in your words: 'the line with the most different matches'. No code bank changes.",
+      "re": "2026-12-10 16:04Z",
+      "fyi": true,
+      "recorded_at": "2026-12-10T16:08:03.290Z"
     }
   ],
   "handled": [
@@ -6758,6 +6774,16 @@
       "id": "01M9G674ZE67YRZ42PF5M587RE",
       "sender": "vc",
       "handled_at": "2026-12-10T15:16:21.762Z"
+    },
+    {
+      "id": "01M9GB4HHH6R99WK2P6ACN9P10",
+      "sender": "vc",
+      "handled_at": "2026-12-10T16:08:14.365Z"
+    },
+    {
+      "id": "01M9GB6RGSH8P8NXV9X23DVDAD",
+      "sender": "cc",
+      "handled_at": "2026-12-10T16:08:14.541Z"
     }
   ]
 }
