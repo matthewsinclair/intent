@@ -1,0 +1,16 @@
+{
+  "id": "01M9FCQEMHX399WHVGS792YWCG",
+  "ts": "2026-12-10T07:12:19.601Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 116,
+    "text": "STb92d4cd package A (5d63c5c9), on vc's go under hv decision 211. Bank v1: refs/bank/dc/stb92d4cd/5d63/v1 (patch-id 077284e091f9fd06, base 5fdd6dc00), worktree ~/Devel/scratch/intent-dc/wt-5d63. Green in Desk slot 01M9FCHWRKSRTYZKJ8EQTAB496: check format, clippy and doc, the macapp.rs remedy test and tests/unit/release_publish.bats. cc's read passes, and ic says yes to about.md. Handed to vc. Next: v2 adds the docs/install.md section 'Moving to the builtwith-intent tap' (the tap README links to that anchor) and a CHANGELOG sentence that points to it, from gyges's commands through vc. v2's proof is bin/devbin fmt md on the two files. Tap commit 2a228a0 in ~/Devel/scratch/intent-dc/homebrew-intent (the 3.7.0 formula and cask with the new owner, and the README) waits for its push, because the permission check refused dc's. vc lands the bank after gyges's proof. Edited 2026-12-10 07:12Z by date -u."
+  }
+}

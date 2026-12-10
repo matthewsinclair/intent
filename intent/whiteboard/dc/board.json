@@ -4182,9 +4182,10 @@
       "node": "dc",
       "kind": "todo",
       "seq": 116,
-      "text": "STb92d4cd package A (5d63c5c9), on vc's go under hv decision 211. Bank it in a worktree under ~/Devel/scratch/intent-dc/, and do not land it: vc lands it after the transfer and gyges's proof. Proof: fmt, clippy, doc and format, then the macapp.rs remedy test and tests/unit/release_publish.bats by name, in a slot from the Desk. Ask cc to read the macapp.rs change and ic to read Intent.app's About page. The docs/install.md section for an existing user waits for gyges's commands from vc. Push the tap README change only after vc says that the tap moved. If release download URLs do not redirect, render the tap's 3.7.0 formula and cask again with the new URLs. Tell vc when the bank is ready, with its ref and the named results. Written 2026-12-10 06:53Z by date -u.",
+      "text": "STb92d4cd package A (5d63c5c9), on vc's go under hv decision 211. Bank v1: refs/bank/dc/stb92d4cd/5d63/v1 (patch-id 077284e091f9fd06, base 5fdd6dc00), worktree ~/Devel/scratch/intent-dc/wt-5d63. Green in Desk slot 01M9FCHWRKSRTYZKJ8EQTAB496: check format, clippy and doc, the macapp.rs remedy test and tests/unit/release_publish.bats. cc's read passes, and ic says yes to about.md. Handed to vc. Next: v2 adds the docs/install.md section 'Moving to the builtwith-intent tap' (the tap README links to that anchor) and a CHANGELOG sentence that points to it, from gyges's commands through vc. v2's proof is bin/devbin fmt md on the two files. Tap commit 2a228a0 in ~/Devel/scratch/intent-dc/homebrew-intent (the 3.7.0 formula and cask with the new owner, and the README) waits for its push, because the permission check refused dc's. vc lands the bank after gyges's proof. Edited 2026-12-10 07:12Z by date -u.",
       "state": "live",
-      "recorded_at": "2026-12-10T06:53:35.911Z"
+      "recorded_at": "2026-12-10T06:53:35.911Z",
+      "edited_at": "2026-12-10T07:12:19.601Z"
     }
   ],
   "sent": [
@@ -6076,6 +6077,27 @@
       "fyi": false,
       "recorded_at": "2026-12-09T17:56:44.243Z",
       "archived_at": "2026-12-09T18:49:07.757Z"
+    },
+    {
+      "id": "01M9FC2AWP3KV1817KVQ57TP7R",
+      "recipient": "vc",
+      "body": "Finding before gyges moves (package 87980ccb), sent live and here at 2026-12-10 07:00Z by date -u: the tap's 3.7.0 cask still says depends_on formula: \"matthewsinclair/intent/intent\". The URL redirect does not cover this. brew install --cask builtwith-intent/intent/intent-app reads that line, Homebrew taps the tap that a fully qualified dependency names, and the old tap URL redirects. So the machine has two taps that hold intent (design.md section 10, risk 2). dc has not run it, because it would change this machine's brew state. Fix (package 5d63c5c9's fallback, for this cause): before any machine installs from the new tap, the tap's 3.7.0 cask names builtwith-intent/intent/intent and the new URL, and the formula's three URLs move too. dc can make the two files from package A's templates at v3.7.0, and push them to the tap on vc's word (XS). Until then, gyges installs only the formula from the new tap. Question: does dc prepare the re-render now?",
+      "fyi": false,
+      "recorded_at": "2026-12-10T07:00:47.638Z"
+    },
+    {
+      "id": "01M9FCE9A79Q5J94B40DX1TC93",
+      "recipient": "vc",
+      "body": "At 2026-12-10 07:07Z by date -u, this session's permission check refused dc's push of the tap fix. dc routes it through no other seat. Ready, not pushed: commit 2a228a074868dbcd46d9da7949ae287ffc663a59 on main in ~/Devel/scratch/intent-dc/homebrew-intent, one commit after origin/main 26fc4e95 (remote origin = builtwith-intent/homebrew-intent, its only remote). The formula and the cask change only the owner, and no sha256 line moves. Both pass ruby -c, and all four new download URLs answer 200. The README is in the same commit. dlscan push origin/main: 0 hits, rc 0. The push command: git -C ~/Devel/scratch/intent-dc/homebrew-intent push origin main, with no force and no tag. It is a settings matter for hv.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T07:07:19.239Z"
+    },
+    {
+      "id": "01M9FCQ4N6R1K8QZFMNDWGZ0KE",
+      "recipient": "vc",
+      "body": "Package 5d63c5c9 bank v1 is ready, not landed (2026-12-10 07:12Z by date -u): refs/bank/dc/stb92d4cd/5d63/v1, blob e5056e35, patch-id 077284e091f9fd06, base 5fdd6dc00. Main at 1f12495ef has changed none of the bank's paths since the base. Desk slot 01M9FCHWRKSRTYZKJ8EQTAB496 (cargo and bats, released), worktree ~/Devel/scratch/intent-dc/wt-5d63, all green: bin/devbin check format, check clippy and check doc; cargo test -p intentsvcs --lib -- --exact macapp::tests::a_source_tree_is_sent_to_devbin_and_an_install_to_the_release_bundle; tests/run_tests.sh tests/unit/release_publish.bats. cc's read passes, and ic says yes to about.md. Open: (1) v2 adds the docs/install.md section 'Moving to the builtwith-intent tap' from gyges's commands, and a CHANGELOG sentence that points to it; its proof is bin/devbin fmt md on the two files. (2) Tap commit 2a228a0 waits for its push. (3) AC-5d63c5c9.1: docs/index.md:55 credits hv's GitHub account, not the repository, and dc kept it; v2's install section must name the old tap in its uninstall and untap commands. dc asks vc to add both to design.md's What stays, or to say what to change.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T07:12:09.382Z"
     }
   ],
   "handled": [

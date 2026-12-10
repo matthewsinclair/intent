@@ -1,0 +1,17 @@
+{
+  "id": "01M9FC2AWP3KV1817KVQ57TP7Q",
+  "ts": "2026-12-10T07:00:47.638Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Finding before gyges moves (package 87980ccb), sent live and here at 2026-12-10 07:00Z by date -u: the tap's 3.7.0 cask still says depends_on formula: \"matthewsinclair/intent/intent\". The URL redirect does not cover this. brew install --cask builtwith-intent/intent/intent-app reads that line, Homebrew taps the tap that a fully qualified dependency names, and the old tap URL redirects. So the machine has two taps that hold intent (design.md section 10, risk 2). dc has not run it, because it would change this machine's brew state. Fix (package 5d63c5c9's fallback, for this cause): before any machine installs from the new tap, the tap's 3.7.0 cask names builtwith-intent/intent/intent and the new URL, and the formula's three URLs move too. dc can make the two files from package A's templates at v3.7.0, and push them to the tap on vc's word (XS). Until then, gyges installs only the formula from the new tap. Question: does dc prepare the re-render now?",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

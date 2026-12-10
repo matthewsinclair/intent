@@ -1,0 +1,17 @@
+{
+  "id": "01M9FCE9A79Q5J94B40DX1TC92",
+  "ts": "2026-12-10T07:07:19.239Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "At 2026-12-10 07:07Z by date -u, this session's permission check refused dc's push of the tap fix. dc routes it through no other seat. Ready, not pushed: commit 2a228a074868dbcd46d9da7949ae287ffc663a59 on main in ~/Devel/scratch/intent-dc/homebrew-intent, one commit after origin/main 26fc4e95 (remote origin = builtwith-intent/homebrew-intent, its only remote). The formula and the cask change only the owner, and no sha256 line moves. Both pass ruby -c, and all four new download URLs answer 200. The README is in the same commit. dlscan push origin/main: 0 hits, rc 0. The push command: git -C ~/Devel/scratch/intent-dc/homebrew-intent push origin main, with no force and no tag. It is a settings matter for hv.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

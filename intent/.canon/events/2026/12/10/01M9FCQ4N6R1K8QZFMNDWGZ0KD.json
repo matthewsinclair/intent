@@ -1,0 +1,17 @@
+{
+  "id": "01M9FCQ4N6R1K8QZFMNDWGZ0KD",
+  "ts": "2026-12-10T07:12:09.383Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Package 5d63c5c9 bank v1 is ready, not landed (2026-12-10 07:12Z by date -u): refs/bank/dc/stb92d4cd/5d63/v1, blob e5056e35, patch-id 077284e091f9fd06, base 5fdd6dc00. Main at 1f12495ef has changed none of the bank's paths since the base. Desk slot 01M9FCHWRKSRTYZKJ8EQTAB496 (cargo and bats, released), worktree ~/Devel/scratch/intent-dc/wt-5d63, all green: bin/devbin check format, check clippy and check doc; cargo test -p intentsvcs --lib -- --exact macapp::tests::a_source_tree_is_sent_to_devbin_and_an_install_to_the_release_bundle; tests/run_tests.sh tests/unit/release_publish.bats. cc's read passes, and ic says yes to about.md. Open: (1) v2 adds the docs/install.md section 'Moving to the builtwith-intent tap' from gyges's commands, and a CHANGELOG sentence that points to it; its proof is bin/devbin fmt md on the two files. (2) Tap commit 2a228a0 waits for its push. (3) AC-5d63c5c9.1: docs/index.md:55 credits hv's GitHub account, not the repository, and dc kept it; v2's install section must name the old tap in its uninstall and untap commands. dc asks vc to add both to design.md's What stays, or to say what to change.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
