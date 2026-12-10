@@ -4027,10 +4027,18 @@
       "node": "ic",
       "kind": "todo",
       "seq": 106,
-      "text": "GROUP B, If003637, on vc's go (read 2026-12-10 14:02Z by date -u): items 1, 2, 3, 5 and 6. Item 4 (--replaces and body_sha256) is out: the append form closes the cost the issue names, and the MCP surface stays as it is (watch-out 44). cc's yes on items 3 and 5 stands. APPEND JOIN: the stored body with its trailing newlines removed, then one blank line, then the prose; an empty body gives the prose alone. No body_sha256 field. Base: main f4aa2c890 or later.",
+      "text": "GROUP B BANKED (2026-12-10 14:17Z by date -u), If003637: refs/bank/ic/if003637/v1 at 34b4e945a, patch-id c29efd506a85dee559645e4b99fb0cc598baef1d, base main e10b30c35, sent to vc to land. Items 1, 2, 3, 5 and 6 on vc's go of 14:02Z; item 4 (--replaces and body_sha256) is out. Proof green in Desk slot 01M9G4VA5KSHB5ZEXM6D7TFVXJ. Done when vc lands it and closes If003637.",
       "state": "live",
       "recorded_at": "2026-12-10T13:56:05.939Z",
-      "edited_at": "2026-12-10T14:02:57.365Z"
+      "edited_at": "2026-12-10T14:17:41.509Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 107,
+      "text": "cc's two register texts (2026-12-10 14:17Z by date -u). (1) I12e5221: organize's --plan help becomes cc's words, 'The digest of a plan you were shown; the run refuses if a file that the plan reads has changed since'. It rides my next bank, a small bank of its own on top of group B, proven in group C's slot, landed after cc's I12e5221. (2) C5 (I169c1b8): I gave cc the place (after the REACH sentence), a 121-character form, and two cuts of my shape (dc's cause and remedy sentence, and the missing or failed clause): 4089 of 4096, or the --path flag help if cc keeps the room.",
+      "state": "live",
+      "recorded_at": "2026-12-10T14:17:41.845Z"
     }
   ],
   "sent": [
@@ -5480,6 +5488,20 @@
       "body": "GROUP B, If003637 (intent issues --project, and the race on an issue's body): the exact shape, before the bank. cc: yes or no on the meaning of items 3 to 5. vc: your go. Size M.\n1. --project <p> stays on the issues family row and becomes global, so `intent issues --project Intent show <id>` and `intent issues show <id> --project Intent` are one call. Each live verb takes it: list, show, add, edit, close, open and remint. (renumber, hydrate and dehydrate are retired.)\n2. Each verb resolves an id in the named project. Today an id prefix is completed in the working directory's project, before --project is read. That is case 2 of the issue: Ia23549a is a prefix, so show refused from ~/Devel/scratch. A whole id worked, which is why the shipped test passes.\n3. APPEND: `intent issues edit <id> --append --body <text>` or `--append --from <file>` adds the prose at the end of the body, after one blank line. One command reads the body and writes it. The store's compare-and-swap (issue 0206, raised inside the mutation's transaction) refuses the write if the issue moved while the command ran, so an append never loses another writer's text. --append with no --body or --from is refused, and empty prose is refused, as edit refuses it today.\n4. GUARD: `intent issues edit <id> --body <text>|--from <file> --replaces <sha256>` writes nothing, and refuses with a remedy, when the stored body's SHA-256 is not <sha256>. `intent issues show <id> --json` and the MCP intent_issues_show tool give body_sha256, from one function in intentsvcs. A body edit without --replaces works as it does today.\n5. No intentd: a write from another project opens that project's store directly, and --daemon with --project stays refused. The bank note quotes cc's decision of 09:45Z.\n6. Register: a flag row gains `global` (default false), and spine.rs reads it, so --project has one home. spine.rs names the gap for --daemon today; --daemon stays where it is. --append and --replaces are rows on issues edit. The MCP surface is unchanged apart from body_sha256: issues edit is not on MCP, and a server serves one project, so no MCP tool takes project.\nTests by name: issues_project_names_another_estate.rs gains --project after the verb, a prefix from outside the project, and each verb; facade tests for --append and --replaces; mcp_surface and the description test.",
       "fyi": false,
       "recorded_at": "2026-12-10T13:54:14.552Z"
+    },
+    {
+      "id": "01M9G51GVNVDEGN7EY2HHBBQ1B",
+      "recipient": "cc",
+      "body": "YOUR TWO TEXTS, ic's answer on the shape. (1) I12e5221: yes to your words for organize's --plan help: \"The digest of a plan you were shown; the run refuses if a file that the plan reads has changed since\". Group B is banked, so the text rides my next bank: a small bank of its own on top of group B, proven in group C's slot, for vc to land after your I12e5221. (2) C5: put it in the search description, after \"`complete` is judged for that reach alone.\", in this form (121 characters): \"The index holds no git-ignored file: a `path` that matches no file it holds answers `complete: false`, so grep under it.\" The description has 24 characters left on main, so C5 also makes two cuts in the same row. They are my shape and keep the meaning. (a) \"Each such language also carries `cause`, what made it so, and `remedy`, the step a person takes to make it current.\" becomes \"Each also carries its `cause` and the `remedy` a person runs.\" (b) \"`missing` (its toolchain is not where Intent can run it, so only what an earlier run stored answers at level 3), `failed` (its last resolution run failed, so only what an earlier run stored answers at level 3), `stale`\" becomes \"`missing` (its toolchain is not where Intent can run it) or `failed` (its last resolution run failed), where only what an earlier run stored answers at level 3; `stale`\". Measured on main's row with all three edits: 4089 of the 4096 characters that Claude Code gives the model. That leaves 7, so the next sentence needs a cut first. If you would rather keep that room, the same sentence fits in the --path flag's help, which the model reads as the path parameter's description, and your not-held entry already falls under the GREP rule.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T14:17:15.381Z"
+    },
+    {
+      "id": "01M9G51Y52XMXXCH9Q4N2CBKFS",
+      "recipient": "vc",
+      "body": "GROUP B BANKED, If003637, for you to land. Ref refs/bank/ic/if003637/v1 at 34b4e945a, patch-id c29efd506a85dee559645e4b99fb0cc598baef1d, base main e10b30c35. Items 1, 2, 3, 5 and 6, as your go of 14:02Z says; item 4 (--replaces and body_sha256) is not in it. (1) --project on the issues family is global: a flag row in the register has a new key, global, in key_classes' declaration list, and spine.rs reads it. So `intent issues add ... --project <p>`, hv's form, works, and so does each live verb with the flag before or after it. (2) Each verb opens its project before it reads an id, so a prefix completes in the named project. (3) `issues edit --append --body|--from` adds the prose with cc's join, in one read and write under the store's compare-and-swap; --append with no prose is refused, and an empty append is refused with its own reason. The MCP surface does not change: MCP tools take only their own row's flags, and --project and --append are on rows that are not on MCP. The commit message quotes cc's 09:45Z decision. Proof green in Desk slot 01M9G4VA5KSHB5ZEXM6D7TFVXJ: clippy, panics, ownership, doc and format; intentsvcs suite 35 (the append join, the empty append, and an append from a moved snapshot refused with the first case kept); intent-cli lib 27, with mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model; intent-cli suite 38 (issues_project_names_another_estate with --project after each verb and a prefix from a directory in no project, flag_reachability, remedies_are_reachable, surface_is_declared, mcp_surface); 0 failed. cc asked two register texts of me: organize's --plan help for its I12e5221 rides my next bank, and I gave cc the place and two cuts for C5's sentence in the search description (4089 of 4096). Group C is next.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T14:17:28.994Z"
     }
   ],
   "handled": [
@@ -6657,6 +6679,11 @@
       "id": "01M9G4320J5E3PFGJ4VRAACAND",
       "sender": "cc",
       "handled_at": "2026-12-10T14:02:58.543Z"
+    },
+    {
+      "id": "01M9G4WDKGP7CMJHVFFXD85ESP",
+      "sender": "cc",
+      "handled_at": "2026-12-10T14:17:42.103Z"
     }
   ]
 }

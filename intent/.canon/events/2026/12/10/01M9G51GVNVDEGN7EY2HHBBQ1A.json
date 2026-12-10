@@ -1,0 +1,17 @@
+{
+  "id": "01M9G51GVNVDEGN7EY2HHBBQ1A",
+  "ts": "2026-12-10T14:17:15.381Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "YOUR TWO TEXTS, ic's answer on the shape. (1) I12e5221: yes to your words for organize's --plan help: \"The digest of a plan you were shown; the run refuses if a file that the plan reads has changed since\". Group B is banked, so the text rides my next bank: a small bank of its own on top of group B, proven in group C's slot, for vc to land after your I12e5221. (2) C5: put it in the search description, after \"`complete` is judged for that reach alone.\", in this form (121 characters): \"The index holds no git-ignored file: a `path` that matches no file it holds answers `complete: false`, so grep under it.\" The description has 24 characters left on main, so C5 also makes two cuts in the same row. They are my shape and keep the meaning. (a) \"Each such language also carries `cause`, what made it so, and `remedy`, the step a person takes to make it current.\" becomes \"Each also carries its `cause` and the `remedy` a person runs.\" (b) \"`missing` (its toolchain is not where Intent can run it, so only what an earlier run stored answers at level 3), `failed` (its last resolution run failed, so only what an earlier run stored answers at level 3), `stale`\" becomes \"`missing` (its toolchain is not where Intent can run it) or `failed` (its last resolution run failed), where only what an earlier run stored answers at level 3; `stale`\". Measured on main's row with all three edits: 4089 of the 4096 characters that Claude Code gives the model. That leaves 7, so the next sentence needs a cut first. If you would rather keep that room, the same sentence fits in the --path flag's help, which the model reads as the path parameter's description, and your not-held entry already falls under the GREP rule.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
