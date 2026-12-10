@@ -37,6 +37,7 @@ fn a_definition_is_answered_by_name_from_the_store() {
               start_line: 1,
               end_line: 1,
             },
+            name_at: None,
             subkind: "function".to_string(),
             container: None,
             container_kind: None,
@@ -55,6 +56,7 @@ fn a_definition_is_answered_by_name_from_the_store() {
               start_line: 1,
               end_line: 1,
             },
+            name_at: None,
             subkind: "call".to_string(),
             container: None,
             container_kind: None,
@@ -119,20 +121,11 @@ fn a_definition_is_answered_by_name_from_the_store() {
 #[test]
 fn a_declared_languages_file_names_its_symbols_through_the_index() {
   let fx = Fixture::new();
-  let ok = std::process::Command::new("git")
-    .args(["init", "-q"])
-    .current_dir(fx.root())
-    .status()
-    .expect("run git")
-    .success();
-  assert!(ok, "git init failed");
-  std::fs::write(fx.root().join(".gitignore"), "").expect("gitignore");
-  std::fs::create_dir_all(fx.root().join("src")).expect("mkdir");
-  std::fs::write(
-    fx.root().join("src/lib.rs"),
+  a_tree_with(
+    &fx,
+    "src/lib.rs",
     "pub fn assemble_widget() -> usize {\n  1\n}\n",
-  )
-  .expect("write");
+  );
 
   let mut facade = fx.facade_on_disk();
   facade.index_rebuild().expect("rebuild");
@@ -163,6 +156,73 @@ fn a_declared_languages_file_names_its_symbols_through_the_index() {
   );
 }
 
+/// A git tree that holds one file, so that a rebuild reads it.
+#[cfg(feature = "lang-rust")]
+fn a_tree_with(fx: &Fixture, path: &str, text: &str) {
+  let ok = std::process::Command::new("git")
+    .args(["init", "-q"])
+    .current_dir(fx.root())
+    .status()
+    .expect("run git")
+    .success();
+  assert!(ok, "git init failed");
+  std::fs::write(fx.root().join(".gitignore"), "").expect("gitignore");
+  let file = fx.root().join(path);
+  std::fs::create_dir_all(file.parent().expect("a file in a directory")).expect("mkdir");
+  std::fs::write(file, text).expect("write");
+}
+
+/// Issue I4cd6f0a: two references to one name on one line are two hits at two
+/// places. A hit's `at` is where its name starts, and its column counts
+/// characters, so the `é` before the two calls is one column. The snippet is
+/// the line the name is on.
+#[cfg(feature = "lang-rust")]
+#[test]
+fn two_references_on_one_line_are_two_hits_at_two_places() {
+  use intentsvcs::index::symbols::Position;
+  let text = "pub fn cases() -> usize {\n  1\n}\n\npub fn twice() -> usize {\n  /* é */ cases() + cases()\n}\n";
+  let fx = Fixture::new();
+  a_tree_with(&fx, "src/lib.rs", text);
+  let mut facade = fx.facade_on_disk();
+  facade.index_rebuild().expect("rebuild");
+
+  let answer = facade
+    .context("cases", &SearchQuery::default())
+    .expect("the context question answered");
+  // Where each call starts, read off the text: its line from 1, and its column
+  // from 1 in characters.
+  let (row, written) = text
+    .lines()
+    .enumerate()
+    .find(|(_, line)| line.contains("+ cases()"))
+    .expect("the line with the two calls");
+  let line = row as u32 + 1;
+  let expected: Vec<Option<Position>> = written
+    .match_indices("cases")
+    .map(|(byte, _)| {
+      Some(Position {
+        line,
+        column: written[..byte].chars().count() as u32 + 1,
+      })
+    })
+    .collect();
+  let references: Vec<&Hit> = answer
+    .groups
+    .iter()
+    .flat_map(|g| g.hits.iter())
+    .filter(|hit| hit.kind == HitKind::Ref && hit.span.is_some_and(|s| s.start_line == line))
+    .collect();
+  assert_eq!(
+    references.iter().map(|hit| hit.at).collect::<Vec<_>>(),
+    expected,
+    "each call on the line is a hit at its own place: {answer:?}"
+  );
+  assert!(
+    references.iter().all(|hit| hit.snippet == written.trim()),
+    "each snippet is the line the name is on: {answer:?}"
+  );
+}
+
 /// One row as a parse writes it, with the facts the arms below ask about.
 fn parsed(
   path: &str,
@@ -182,6 +242,7 @@ fn parsed(
       start_line: line,
       end_line: line,
     },
+    name_at: None,
     subkind: subkind.to_string(),
     container: container.map(str::to_string),
     container_kind: None,

@@ -1,5 +1,5 @@
 -- INTENT_VER: 3.7.0
--- SCHEMA_DDL_VER: 32
+-- SCHEMA_DDL_VER: 33
 -- Intent v3 runtime store (GENERATED FACE -- the master is
 -- native/rust/crates/intentsvcs/src/store.rs; regenerate via INTENT_BLESS, never edit).
 -- The durable source of truth for a project, not an index of its files.
@@ -403,6 +403,11 @@ CREATE VIRTUAL TABLE IF NOT EXISTS src_sections USING fts5 (
 -- `lang` is the language whose grammar produced the row, which is not the same
 -- fact as the path's language in `index_file`: this one says what actually
 -- parsed it.
+--
+-- `name_line` and `name_col` say where the name starts, each from 1, the
+-- column in characters (issue I4cd6f0a): two references on one line share a
+-- span and differ here. Both are NULL on a row that an extractor before
+-- version 8 wrote, until the next reconcile reads its file again.
 -- openness: DERIVED -- recomputed by re-parsing the files it points at, which
 -- are the user's own and already on disk.
 CREATE TABLE IF NOT EXISTS symbols (
@@ -421,7 +426,9 @@ CREATE TABLE IF NOT EXISTS symbols (
   arity INTEGER,
   arity_min INTEGER,
   qualifier TEXT,
-  level INTEGER NOT NULL DEFAULT 1
+  level INTEGER NOT NULL DEFAULT 1,
+  name_line INTEGER,
+  name_col INTEGER
 );
 CREATE INDEX IF NOT EXISTS symbols_by_name ON symbols (name);
 CREATE INDEX IF NOT EXISTS symbols_by_path ON symbols (path);

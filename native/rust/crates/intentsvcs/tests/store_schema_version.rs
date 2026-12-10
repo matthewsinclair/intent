@@ -441,8 +441,12 @@ fn the_schema_version_is_bumped_whenever_the_ddl_changes() {
   // last whole-tree reconcile, and `index_file.unindexed_reason`, why a source
   // file named no symbols. Both are added where absent by the rung's step, and
   // both start NULL.
-  const PINNED_SCHEMA_HASH: u64 = 0xf206_e75b_7ace_0b5b;
-  const PINNED_FOR_VERSION: i32 = 38;
+  //
+  // 39 is where a symbol's name starts (issue I4cd6f0a): `symbols.name_line`
+  // and `symbols.name_col`, added where absent by the rung's step, and NULL
+  // until the next reconcile reads the file again.
+  const PINNED_SCHEMA_HASH: u64 = 0xef78_e939_4d3f_7659;
+  const PINNED_FOR_VERSION: i32 = 39;
 
   assert_eq!(
     SCHEMA_VERSION, PINNED_FOR_VERSION,
@@ -606,6 +610,67 @@ fn rung_38_adds_the_index_build_state_and_claims_none() {
   assert_eq!(
     built, None,
     "no store before the rung has a whole-tree reconcile on record"
+  );
+}
+
+/// Issue I4cd6f0a: **RUNG 39 ADDS WHERE A SYMBOL'S NAME STARTS AND CLAIMS
+/// NONE.** A store at 38 holds `symbols` without the two columns. The rung adds
+/// `name_line` and `name_col`, each NULL on the rows already there, because no
+/// extractor before version 8 recorded a column.
+#[test]
+fn rung_39_adds_where_a_name_starts_and_claims_none() {
+  let dir = tempfile::tempdir().expect("tempdir");
+  let path = dir.path().join("intent.db");
+  {
+    let conn = Connection::open(&path).expect("create");
+    conn.execute_batch(DDL).expect("apply the current DDL");
+    conn
+      .execute_batch(
+        "DROP TABLE symbols;
+         CREATE TABLE symbols (
+           path TEXT NOT NULL,
+           lang TEXT NOT NULL,
+           name TEXT NOT NULL,
+           kind TEXT NOT NULL,
+           start_line INTEGER NOT NULL,
+           end_line INTEGER NOT NULL,
+           created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+           updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+           subkind TEXT NOT NULL DEFAULT '',
+           container TEXT,
+           container_kind TEXT,
+           trait_name TEXT,
+           arity INTEGER,
+           arity_min INTEGER,
+           qualifier TEXT,
+           level INTEGER NOT NULL DEFAULT 1
+         );
+         INSERT INTO symbols (path, lang, name, kind, start_line, end_line)
+           VALUES ('src/lib.rs', 'rust', 'cases', 'ref', 6, 6);",
+      )
+      .expect("lay down the shape at 38");
+    conn.pragma_update(None, "user_version", 38).expect("stamp");
+  }
+
+  drop(Store::open(&path).expect("a store at 38 opens and is walked forward"));
+  assert_eq!(
+    version_of(&path),
+    SCHEMA_VERSION,
+    "walked all the way forward"
+  );
+
+  let conn = Connection::open(&path).expect("reopen");
+  let place: (Option<i64>, Option<i64>) = conn
+    .query_row(
+      "SELECT name_line, name_col FROM symbols WHERE path = 'src/lib.rs'",
+      [],
+      |r| Ok((r.get(0)?, r.get(1)?)),
+    )
+    .expect("the row is carried, and the new columns exist");
+  assert_eq!(
+    place,
+    (None, None),
+    "no row before the rung recorded where its name starts"
   );
 }
 

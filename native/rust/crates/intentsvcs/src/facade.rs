@@ -5540,7 +5540,7 @@ enum FileClaim {
   /// line, and the hit is stale.
   Moved,
   /// The bytes are the bytes the index parsed: each symbol claims its span and
-  /// shows its first line.
+  /// its place, and shows the line its name is on.
   Lines(Vec<String>),
 }
 
@@ -5555,8 +5555,14 @@ impl FileClaim {
           start_line: symbol.span.start_line,
           end_line: symbol.span.end_line,
         });
+        hit.at = symbol.name_at;
+        // **THE SNIPPET IS THE LINE THE NAME IS ON** (issue I4cd6f0a). A span
+        // can open on another line, eg a Swift attribute over its function. A
+        // row that an earlier extractor wrote has no place, and shows the
+        // first line of its span.
+        let line = symbol.name_at.map_or(symbol.span.start_line, |at| at.line);
         hit.snippet = lines
-          .get(symbol.span.start_line.saturating_sub(1) as usize)
+          .get(line.saturating_sub(1) as usize)
           .map(|line| line.trim().to_string())
           .unwrap_or_default();
       }
@@ -6948,6 +6954,7 @@ impl Facade {
           Located::At(line) => Some(Span::line(line)),
           _ => None,
         },
+        at: None,
         score: row.rank,
         snippet: snippet(&section.body, row.at),
         stale: matches!(located, Located::Moved),
@@ -6996,6 +7003,7 @@ impl Facade {
           Located::At(line) => Some(Span::line(line)),
           _ => None,
         },
+        at: None,
         score: row.rank,
         snippet: snippet(&section.body, row.at),
         stale: matches!(located, Located::Moved),
@@ -7311,6 +7319,7 @@ impl Facade {
         // A vector covers a unit, and nothing chunks yet, so there is no span
         // to claim and no line to show. Both arrive with the chunker.
         span: None,
+        at: None,
         score,
         snippet: String::new(),
         stale: false,
@@ -7466,7 +7475,7 @@ impl Facade {
   /// is not a rank and says so) is three places for those decisions to drift.
   ///
   /// **THE HIT CARRIES NO CLAIM ABOUT THE DISK YET** (issue Iedc5a6c): no
-  /// span, no line, and not stale. [`Self::structural_hits`] judges it first,
+  /// span, no place, no line, and not stale. [`Self::structural_hits`] judges it first,
   /// and a kept hit takes its file's [`FileClaim`].
   fn structural_hit(symbol: &crate::index::symbols::Symbol) -> crate::search::Hit {
     use crate::search::{Hit, HitKind};
@@ -7481,6 +7490,7 @@ impl Facade {
       lang: Some(symbol.lang.to_string()).filter(|l| !l.is_empty()),
       path: symbol.path.clone(),
       span: None,
+      at: None,
       // **NOT A RANK, AND SAYING SO.** FTS5 ranks the lexical tier and lower is
       // better; an exact name match has no gradation to report, so every
       // structural hit carries the same best score rather than an invented

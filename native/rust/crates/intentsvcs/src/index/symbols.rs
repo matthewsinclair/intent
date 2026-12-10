@@ -35,6 +35,11 @@ pub struct Symbol {
   pub name: String,
   pub kind: SymbolKind,
   pub span: Span,
+  /// Where the name starts (issue I4cd6f0a): two references on one line share
+  /// a span and differ here. A row whose name comes from its container starts
+  /// where the row's own node does. `None` only on a row written before the
+  /// store carried it.
+  pub name_at: Option<Position>,
   /// What the row IS, in the language's own vocabulary (ST0076's design):
   /// `method`, `struct`, `defp`, `call`. Empty only on a row written before
   /// the schema carried it.
@@ -85,6 +90,39 @@ impl SymbolKind {
 pub struct Span {
   pub start_line: u32,
   pub end_line: u32,
+}
+
+/// **A PLACE IN A FILE: A LINE AND A COLUMN, EACH FROM 1, AND THE COLUMN COUNTS
+/// CHARACTERS** (issue I4cd6f0a). A character is a Unicode scalar value, so
+/// `é` is one column and a tab is one column.
+///
+/// It is the `at` of a hit in the search envelope, so it is read back as well
+/// as written.
+#[derive(
+  Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize, serde::Deserialize,
+)]
+pub struct Position {
+  pub line: u32,
+  pub column: u32,
+}
+
+impl Position {
+  /// Where `node` starts in `file`, the bytes it was parsed from.
+  ///
+  /// **tree-sitter COUNTS A COLUMN IN BYTES**, and each multi-byte character
+  /// before the node would add to it. So the column counts the characters
+  /// from the start of the line to the node.
+  fn of(node: tree_sitter::Node<'_>, file: &[u8]) -> Self {
+    let point = node.start_position();
+    let start = node.start_byte();
+    let before = file
+      .get(start.saturating_sub(point.column)..start)
+      .unwrap_or_default();
+    Self {
+      line: point.row as u32 + 1,
+      column: String::from_utf8_lossy(before).chars().count() as u32 + 1,
+    }
+  }
 }
 
 /// Why a parse produced nothing.
@@ -278,7 +316,7 @@ pub fn readiness(lang: &str) -> Readiness {
 /// by the next reconcile rather than left to mix silently with rows of another
 /// shape. Raise it in the same change as anything that alters what a query or
 /// this module emits.
-pub const EXTRACTOR_VERSION: i64 = 7;
+pub const EXTRACTOR_VERSION: i64 = 8;
 
 /// The symbols in `bytes`, as the query for `lang` names them.
 ///
@@ -320,7 +358,7 @@ pub fn extract_symbols(lang: &str, path: &str, bytes: &[u8]) -> Result<Extracted
   // **A BATS FILE PARSES AS BASH ONCE EACH `@test` HEADER IS MASKED** (hv's
   // ruling of 2026-12-08, ST4ef9a52 decision (b), choice b1).
   let masked;
-  let bytes = if grammar.lang == "shell"
+  let parsed = if grammar.lang == "shell"
     && crate::index::corpus::shell_dialect(std::path::Path::new(path), bytes)
       == Some(crate::index::corpus::ShellDialect::Bats)
   {
@@ -340,7 +378,7 @@ pub fn extract_symbols(lang: &str, path: &str, bytes: &[u8]) -> Result<Extracted
     }
     _ => grammar,
   };
-  extract(&grammar, grammar.query, path, bytes)
+  extract(&grammar, grammar.query, path, parsed, bytes)
 }
 
 /// The HEEx grammar, which reads a `.heex` file and each `~H` sigil as a
@@ -393,11 +431,16 @@ fn bats_as_bash(bytes: &[u8]) -> Vec<u8> {
 /// reads the file's own bytes at the file's own offsets, so the rows of all of
 /// them are one file's rows: each span is a span of this file, and a name in a
 /// template expands by the aliases in scope where the template is.
+///
+/// `file` is the file's own bytes, and `bytes` is what parses. They differ
+/// only where a bats header is masked, at the same offsets, so a column is
+/// counted in `file`: a masked character of two bytes is two spaces.
 fn extract(
   grammar: &Grammar,
   source: Option<&'static str>,
   path: &str,
   bytes: &[u8],
+  file: &[u8],
 ) -> Result<Extracted, NoSymbols> {
   let lang = grammar.lang;
 
@@ -437,7 +480,7 @@ fn extract(
     }
   }
   Ok(Extracted {
-    symbols: rows_of(path, lang, grammar.module_separator, bytes, read),
+    symbols: rows_of(path, lang, grammar.module_separator, bytes, file, read),
     parse_errors: faulted(grammar, &tree, bytes) || embedded.faults,
   })
 }
@@ -984,12 +1027,14 @@ fn read_matches<'t>(
   read
 }
 
-/// The rows a file's matches make, one per syntax node.
+/// The rows a file's matches make, one per syntax node. A name is read from
+/// `bytes`, what parsed, and a position from `file` ([`extract`]).
 fn rows_of(
   path: &str,
   lang: &'static str,
   separator: &str,
   bytes: &[u8],
+  file: &[u8],
   read: Read<'_>,
 ) -> Vec<Symbol> {
   let Read {
@@ -1112,6 +1157,7 @@ fn rows_of(
         start_line: c.span.start_position().row as u32 + 1,
         end_line: c.span.end_position().row as u32 + 1,
       },
+      name_at: Some(Position::of(c.name.unwrap_or(c.span), file)),
       subkind: c.subkind,
       container,
       container_kind,
@@ -1126,14 +1172,23 @@ fn rows_of(
       level: if qualifier.is_some() { 2 } else { 1 },
     });
   }
-  // Path order within a file: the order a reader would meet them.
+  // Path order within a file: the order a reader would meet them. Two rows
+  // that tie on all of it are two places on one line, in column order.
   out.sort_by(|a, b| {
-    (a.span.start_line, a.span.end_line, &a.name, a.kind.as_str()).cmp(&(
-      b.span.start_line,
-      b.span.end_line,
-      &b.name,
-      b.kind.as_str(),
-    ))
+    (
+      a.span.start_line,
+      a.span.end_line,
+      &a.name,
+      a.kind.as_str(),
+      a.name_at,
+    )
+      .cmp(&(
+        b.span.start_line,
+        b.span.end_line,
+        &b.name,
+        b.kind.as_str(),
+        b.name_at,
+      ))
   });
   out
 }
@@ -1482,9 +1537,15 @@ mod tests {
 
   fn elixir(src: &str) -> Vec<Symbol> {
     let grammar = grammar("elixir").expect("the elixir grammar is in the default build");
-    extract(&grammar, Some(QUERY), "lib/web.ex", src.as_bytes())
-      .expect("the arms' query compiles")
-      .symbols
+    extract(
+      &grammar,
+      Some(QUERY),
+      "lib/web.ex",
+      src.as_bytes(),
+      src.as_bytes(),
+    )
+    .expect("the arms' query compiles")
+    .symbols
   }
 
   /// (name, subkind, qualifier, arity, line) for one reference.

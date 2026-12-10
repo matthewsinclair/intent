@@ -487,6 +487,11 @@ CREATE VIRTUAL TABLE IF NOT EXISTS src_sections USING fts5 (
 -- `lang` is the language whose grammar produced the row, which is not the same
 -- fact as the path's language in `index_file`: this one says what actually
 -- parsed it.
+--
+-- `name_line` and `name_col` say where the name starts, each from 1, the
+-- column in characters (issue I4cd6f0a): two references on one line share a
+-- span and differ here. Both are NULL on a row that an extractor before
+-- version 8 wrote, until the next reconcile reads its file again.
 -- openness: DERIVED -- recomputed by re-parsing the files it points at, which
 -- are the user's own and already on disk.
 CREATE TABLE IF NOT EXISTS symbols (
@@ -505,7 +510,9 @@ CREATE TABLE IF NOT EXISTS symbols (
   arity INTEGER,
   arity_min INTEGER,
   qualifier TEXT,
-  level INTEGER NOT NULL DEFAULT 1
+  level INTEGER NOT NULL DEFAULT 1,
+  name_line INTEGER,
+  name_col INTEGER
 );
 CREATE INDEX IF NOT EXISTS symbols_by_name ON symbols (name);
 CREATE INDEX IF NOT EXISTS symbols_by_path ON symbols (path);
@@ -889,7 +896,7 @@ CREATE INDEX IF NOT EXISTS wb_mark_by_recipient ON wb_mark (recipient, mid);
 /// carry `user_version = 0` and no record of which of the day's several shapes
 /// they hold, so there is no state to migrate FROM. They are refused, by name,
 /// rather than migrated on a guess -- see [`StoreError::SchemaUnstamped`].
-pub const SCHEMA_VERSION: i32 = 38;
+pub const SCHEMA_VERSION: i32 = 39;
 
 /// What opening a store does to it, decided once (issue 0717).
 ///
@@ -2349,6 +2356,15 @@ const MIGRATIONS: &[(i32, &str)] = &[(
     // file again.
     "",
   ),
+  (
+    39,
+    // 38 -> 39: issue I4cd6f0a. `symbols.name_line` and `symbols.name_col` say
+    // where a symbol's name starts, so two references on one line are two
+    // places. Both start NULL, added by the rung's step where absent: no row
+    // before this rung recorded a column, and extractor version 8, which rises
+    // with this rung, makes the next reconcile read each source file again.
+    "",
+  ),
 ];
 
 /// The Rust step of a migration rung, run in the rung's own transaction ahead
@@ -2358,7 +2374,7 @@ type RungStep = fn(&rusqlite::Transaction<'_>) -> Result<(), StoreError>;
 /// The `symbols` columns a [`crate::index::symbols::Symbol`] is read from, in
 /// the order `Store::symbol_rows` reads them.
 const SYMBOL_COLUMNS: &str = "path, lang, name, kind, start_line, end_line, subkind, container, \
-  container_kind, trait_name, arity, arity_min, qualifier, level";
+  container_kind, trait_name, arity, arity_min, qualifier, level, name_line, name_col";
 
 /// The one-row table a reconcile stamps (issue 0369). Shared by the DDL and
 /// rung 27 so the fresh arm and the migration arm create the same table.
@@ -3104,8 +3120,8 @@ fn insert_symbols(
 ) -> Result<(), StoreError> {
   let mut insert = conn.prepare_cached(
     "INSERT INTO symbols (path, lang, name, kind, start_line, end_line, subkind, container,
-       container_kind, trait_name, arity, arity_min, qualifier, level)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14)",
+       container_kind, trait_name, arity, arity_min, qualifier, level, name_line, name_col)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16)",
   )?;
   for s in symbols {
     insert.execute(params![
@@ -3123,6 +3139,8 @@ fn insert_symbols(
       s.arity_min,
       s.qualifier,
       s.level,
+      s.name_at.map(|at| at.line),
+      s.name_at.map(|at| at.column),
     ])?;
   }
   Ok(())
@@ -4753,8 +4771,25 @@ impl Store {
       36 => Some(Self::columns_for_rung_36),
       37 => Some(Self::columns_for_rung_37),
       38 => Some(Self::columns_for_rung_38),
+      39 => Some(Self::columns_for_rung_39),
       _ => None,
     }
+  }
+
+  /// Rung 39's two added columns (issue I4cd6f0a), `symbols.name_line` and
+  /// `symbols.name_col`, each added only where the table lacks it.
+  fn columns_for_rung_39(tx: &rusqlite::Transaction<'_>) -> Result<(), StoreError> {
+    for column in ["name_line", "name_col"] {
+      let present: i64 = tx.query_row(
+        "SELECT count(*) FROM pragma_table_info('symbols') WHERE name = ?1",
+        params![column],
+        |row| row.get(0),
+      )?;
+      if present == 0 {
+        tx.execute_batch(&format!("ALTER TABLE symbols ADD COLUMN {column} INTEGER"))?;
+      }
+    }
+    Ok(())
   }
 
   /// Rung 38's two added columns (ST4ef9a52), `index_state.built_at` and
@@ -8220,7 +8255,10 @@ impl Store {
     // No DISTINCT: issue 0358's duplicate is resolved at extraction (ST0076
     // WP-01), so a duplicate row here is a defect to see, not to hide.
     self.symbol_rows(
-      &format!("SELECT {SYMBOL_COLUMNS} FROM symbols WHERE path = ?1 ORDER BY start_line, name"),
+      &format!(
+        "SELECT {SYMBOL_COLUMNS} FROM symbols WHERE path = ?1 \
+         ORDER BY start_line, name, name_line, name_col"
+      ),
       &[&path],
     )
   }
@@ -8302,7 +8340,8 @@ impl Store {
     };
     self.symbol_rows(
       &format!(
-        "SELECT {SYMBOL_COLUMNS} FROM symbols WHERE {filter} ORDER BY path, start_line, name"
+        "SELECT {SYMBOL_COLUMNS} FROM symbols WHERE {filter} \
+         ORDER BY path, start_line, name, name_line, name_col"
       ),
       &binds,
     )
@@ -8342,6 +8381,12 @@ impl Store {
         span: crate::index::symbols::Span {
           start_line: row.get::<_, i64>(4)? as u32,
           end_line: row.get::<_, i64>(5)? as u32,
+        },
+        // Both or neither: one statement writes the two, and a row an earlier
+        // extractor wrote has neither.
+        name_at: match (row.get(14)?, row.get(15)?) {
+          (Some(line), Some(column)) => Some(crate::index::symbols::Position { line, column }),
+          _ => None,
         },
         subkind: row.get(6)?,
         container: row.get(7)?,
@@ -8652,7 +8697,7 @@ impl Store {
         "SELECT {SYMBOL_COLUMNS} FROM symbols WHERE kind = 'ref' AND EXISTS (
            SELECT 1 FROM resolved WHERE resolved.target = ?1 AND resolved.path = symbols.path
              AND resolved.line = symbols.start_line AND resolved.name = symbols.name)
-         ORDER BY path, start_line, name"
+         ORDER BY path, start_line, name, name_line, name_col"
       ),
       &[&target],
     )

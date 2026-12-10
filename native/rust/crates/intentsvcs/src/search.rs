@@ -1151,6 +1151,12 @@ pub struct Hit {
   /// line that was once right would be believed.
   #[serde(skip_serializing_if = "Option::is_none")]
   pub span: Option<Span>,
+  /// **WHERE ON ITS LINE THE HIT IS** (issue I4cd6f0a): a line and a column,
+  /// each from 1, the column in characters. A symbol hit's is where its name
+  /// starts, so two references on one line are two places. It is a claim about
+  /// the disk, as the span is, and it is present only where the span is.
+  #[serde(default, skip_serializing_if = "Option::is_none")]
+  pub at: Option<crate::index::symbols::Position>,
   /// The tier's own ranking quantity, comparable only WITHIN its group.
   pub score: f64,
   pub snippet: String,
@@ -2241,6 +2247,7 @@ mod tests {
       lang: Some("rust".to_string()),
       path: "src/lib.rs".to_string(),
       span: Some(Span::line(3)),
+      at: Some(crate::index::symbols::Position { line: 3, column: 8 }),
       score: 0.0,
       snippet: "pub fn new() -> Self".to_string(),
       stale: false,
@@ -2262,21 +2269,27 @@ mod tests {
     assert_eq!(json["container"], "AddressError");
     assert_eq!(json["level"], 1);
     assert!(json.get("symbol").is_none() && json.get("trait_name").is_none());
+    // Issue I4cd6f0a: the place is one object, a line and a column.
+    assert_eq!(json["at"], serde_json::json!({"line": 3, "column": 8}));
     let back: Hit = serde_json::from_value(json).expect("deserialise");
     assert_eq!(back.symbol, symbol.symbol);
+    assert_eq!(back.at, symbol.at, "the place survives the wire");
 
     let file = Hit {
       kind: HitKind::File,
+      at: None,
       symbol: None,
       ..symbol
     };
     let json = serde_json::to_value(&file).expect("serialise");
     assert!(json.get("subkind").is_none() && json.get("level").is_none());
+    assert!(json.get("at").is_none(), "a hit with no place says none");
     let back: Hit = serde_json::from_value(json).expect("deserialise");
     assert_eq!(
       back.symbol, None,
       "a file hit reads back with no symbol facts"
     );
+    assert_eq!(back.at, None, "an absent place reads back as none");
   }
 
   fn reference(path: &str, name: &str) -> Hit {
@@ -2287,6 +2300,7 @@ mod tests {
       lang: Some("rust".to_string()),
       path: path.to_string(),
       span: Some(Span::line(2)),
+      at: None,
       score: 0.0,
       snippet: String::new(),
       stale: false,
@@ -2568,6 +2582,7 @@ mod tests {
         start_line: 1,
         end_line: 1,
       },
+      name_at: None,
       subkind: String::new(),
       container: Some(container.to_string()),
       container_kind: None,

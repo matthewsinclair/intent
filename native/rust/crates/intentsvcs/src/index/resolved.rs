@@ -690,6 +690,7 @@ mod tests {
         start_line: line,
         end_line: line,
       },
+      name_at: None,
       subkind: "function".to_string(),
       container: None,
       container_kind: None,

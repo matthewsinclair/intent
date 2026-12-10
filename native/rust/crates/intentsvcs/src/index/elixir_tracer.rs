@@ -843,6 +843,7 @@ mod tests {
         start_line: line,
         end_line: line,
       },
+      name_at: None,
       subkind: subkind.to_string(),
       container: container.map(|(c, _)| c.to_string()),
       container_kind: container.map(|(_, k)| k.to_string()),
