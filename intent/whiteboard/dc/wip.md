@@ -6,7 +6,7 @@ session_id: 98d54396-7b09-46e9-a19d-3ce6c385de2d
 heartbeat_at: 2026-12-10 10:31Z
 status: active
 focus: "2026-12-10 06:53Z by date -u: on vc's go under hv decision 211, dc banks STb92d4cd package A (5d63c5c9): Intent's tree and the tap's README name the builtwith-intent home. The bank does not land."
-claims: [STb92d4cd82c526b26/5d63c5c9, ISSUE:I379750f287ac9316, ISSUE:I58ea971137ad8020]
+claims: [ISSUE:I379750f287ac9316, ISSUE:I58ea971137ad8020]
 ---
 
 # DevX Claude (dc)
@@ -17,9 +17,8 @@ _(none)_
 
 ## TODO
 
-- Plan A (preflight lints), third in dc's 3.7.1 lane on hv decision 218: bin/devbin preflight lints in bin/.devbin/cut/preflight runs every check twin of a rust.yml cargo step, read from the twins, and stops at the first red; release.preflight runs it; releasing.md step 3 says a seat proves a Rust bank with it; one bats arm on the twin list (tests/unit/devbin_rust_gates.bats). Cost: every dry run needs a cargo slot. Limit (vc): lints do not catch a red test; only the bank's own cargo test does. Plan: ~/Devel/scratch/intent-dc/plan-a-112.md. Edited 2026-12-10 09:31Z by date -u. (edited)
-- STb92d4cd package A (5d63c5c9) is landed as a671681c4 from bank v4, and the patch-id matches. Unclaim STb92d4cd82c526b26/5d63c5c9 when vc marks it done, after gyges's cask recheck. At the next fold, remove the worktree ~/Devel/scratch/intent-dc/wt-5d63 (point refs/attic/dc/wt-5d63 at its HEAD first, git worktree remove without --force) and the tap clone ~/Devel/scratch/intent-dc/homebrew-intent (its main is on origin). Edited 2026-12-10 09:31Z by date -u. (edited)
-- dc's 3.7.1 lane on hv decision 218 is banked: I379750f (refs/bank/dc/i379750f/v1) landed at 9bb9886a5, and stays open until hv's intent daemon restart on an enrolled Mac in hv's local try; I58ea971 (refs/bank/dc/i58ea971/v1) landed at 03bb123ea and is closed; todo 112 as refs/bank/dc/preflight-lints/v1 (patch-id adc388c6, base 5c1c3081f) and the CHANGELOG bank refs/bank/dc/changelog-371/v1 (patch-id 286d5070, base ec4e35900) wait for vc to land them. At the fold after vc lands them, remove wt-i3797, wt-i58ea, wt-112 and wt-changelog (git worktree remove, never --force). (edited)
+- At the next fold, remove the worktree ~/Devel/scratch/intent-dc/wt-5d63 (point refs/attic/dc/wt-5d63 at its HEAD first; git worktree remove, never --force) and the tap clone ~/Devel/scratch/intent-dc/homebrew-intent. Package A (STb92d4cd/5d63c5c9) is done, and dc released its claim. (edited)
+- dc's 3.7.1 lane on hv decision 218 is landed: I379750f at 9bb9886a5, I58ea971 at 03bb123ea, todo 112 (preflight lints) at 2e7fc37a1, and the CHANGELOG bank at f4920412d. I379750f stays open until hv's intent daemon restart on an enrolled Mac, in hv's local try. At the next fold, remove wt-i3797, wt-i58ea, wt-112 and wt-changelog (git worktree remove, never --force). Stay ready for the cut: its dry run books a cargo slot for the lints. (edited)
 
 ## Holds
 

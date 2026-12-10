@@ -1,0 +1,16 @@
+{
+  "id": "01M9FR9J9FH8M85DKZD839G31S",
+  "ts": "2026-12-10T10:34:27.503Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 116,
+    "text": "At the next fold, remove the worktree ~/Devel/scratch/intent-dc/wt-5d63 (point refs/attic/dc/wt-5d63 at its HEAD first; git worktree remove, never --force) and the tap clone ~/Devel/scratch/intent-dc/homebrew-intent. Package A (STb92d4cd/5d63c5c9) is done, and dc released its claim."
+  }
+}
