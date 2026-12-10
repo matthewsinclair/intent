@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "4a2a2241-04da-4cc3-a5ea-3aac80b4132f",
-    "heartbeat_at": "2026-12-10T16:14:11.263Z",
+    "heartbeat_at": "2026-12-10T16:31:34.566Z",
     "status": "active",
-    "focus": "2026-12-10 16:14Z by date -u: dc runs step 2 for 3.7.1 (doing 208) on vc's FREEZE at 45a842616: A, build all in a heavy slot, then B1, B2 and B3. Hold 78: I379750f closes on hv's try.",
+    "focus": "2026-12-10 16:31Z by date -u: dc's releasing.md step 2 for 3.7.1 is done: A, build all at 34190b9577e8; B1, the known-defects page at 1bfb41574; B2, the search shot at 20d4dc8c1; B3, docs/reference at b367248cd. vc runs gate all and the dry run. Hold 78: I379750f closes on hv's try, whose steps are with vc.",
     "claims": [
       "ISSUE:I379750f287ac9316"
     ],
@@ -4231,7 +4231,8 @@
       "kind": "todo",
       "seq": 119,
       "text": "releasing.md step 2 for 3.7.1, on vc's word (recorded 2026-12-10 13:07Z by date -u): re-drive docs/known-defects.md whole against the pair that build all makes at the frozen HEAD, regenerate the explorer's screenshots, and regenerate both reference halves against v3.7.0. vc freezes main when the last code bank lands, and books build all at that HEAD. dc prepares now what does not need the final pair, and sends vc a size for the whole of step 2. The kit is ~/Devel/scratch/intent-dc/kd371, from refs/bank/dc/kd/next-*.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T16:31:34.282Z",
       "recorded_at": "2026-12-10T13:07:54.930Z"
     },
     {
@@ -4249,7 +4250,8 @@
       "kind": "doing",
       "seq": 208,
       "text": "Step 2 for 3.7.1 (todo 119), on vc's FREEZE and standing go (read 2026-12-10 16:14Z by date -u): main is frozen for code at 45a842616. A: build all at the HEAD at START, in a heavy slot from the Desk, with START and END to vc, cc, ic and the Desk. Then B1 known-defects, B2 the explorer's shots, B3 the reference halves, each committed by name between runs when its own check is green, with the commit and one line to vc.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T16:31:34.004Z",
       "recorded_at": "2026-12-10T16:14:06.148Z"
     }
   ],
