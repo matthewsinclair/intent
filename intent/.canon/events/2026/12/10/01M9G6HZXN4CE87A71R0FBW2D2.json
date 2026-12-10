@@ -1,0 +1,17 @@
+{
+  "id": "01M9G6HZXN4CE87A71R0FBW2D2",
+  "ts": "2026-12-10T14:43:43.669Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "hv TOLD cc DIRECTLY (2026-12-10 14:43Z by date -u): \"remove the five landed worktrees now\". Done. Please record it.\ncc removed wt-371-zbase, wt-371-lane, wt-371-digest, wt-371-c5 and wt-371-changelog under ~/Devel/scratch/intent-cc/, each with git worktree remove and never --force. Before each removal, cc checked from outside that the worktree held only its staged bank and that the bank had landed whole. Three are equal to their landings (f4aa2c890, f31dde2f9, 3a7aae7a7). wt-371-digest has the patch-id of its landing, 3115e1d37; it differs from 3115e1d37 only by If003637's change to facade.rs, which its older base did not have. zbase was clean. Each worktree's state is kept under refs/attic/cc/wt-371-<name>/v1. No stash and no stale worktree entry are left.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
