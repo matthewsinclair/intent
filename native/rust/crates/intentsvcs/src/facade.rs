@@ -6944,9 +6944,9 @@ impl Facade {
 
     // Issue I430ed56: the prose index holds an attachment's section under its
     // thread. The attachments table says which sections are attachments, so
-    // this maps each attachment's project-relative file to its thread. A file
-    // name decides nothing.
-    let attachments: std::collections::HashMap<String, String> = if rows.is_empty() {
+    // this maps each attachment's project-relative file to its thread and its
+    // path in the thread's directory. A file name decides nothing.
+    let attachments: std::collections::HashMap<String, (String, String)> = if rows.is_empty() {
       std::collections::HashMap::new()
     } else {
       self
@@ -6958,7 +6958,7 @@ impl Facade {
           let file = self
             .project
             .relative(&self.project.thread_dir(&thread).join(&path));
-          (file, thread)
+          (file, (thread, path))
         })
         .collect()
     };
@@ -6966,16 +6966,28 @@ impl Facade {
     let mut hits = Vec::new();
     for row in rows {
       let section = row.section;
-      let located = self.locate(&section, row.at);
-      let kind = match HitKind::of_owner(&section.owner_type) {
-        HitKind::Thread
-          if attachments
-            .get(&section.file)
-            .is_some_and(|thread| *thread == section.owner_id) =>
-        {
-          HitKind::Attachment
+      let attachment = attachments.get(&section.file).filter(|(thread, _)| {
+        HitKind::of_owner(&section.owner_type) == HitKind::Thread && *thread == section.owner_id
+      });
+      // Issue I9d8d32c: the store holds an attachment whose file is not on
+      // disk, so its hit is found and keeps its path, with no span and no
+      // staleness, and its note says what reads it. Only a NotFound answer
+      // says that the file is not on disk; any other answer claims nothing.
+      let unrealised = attachment.and_then(|(thread, path)| {
+        match std::fs::metadata(self.project.root().join(&section.file)) {
+          Err(e) if e.kind() == std::io::ErrorKind::NotFound => {
+            Some(crate::search::unrealised_note(thread, path))
+          }
+          _ => None,
         }
-        kind => kind,
+      });
+      let located = match unrealised {
+        Some(_) => Located::NoClaim,
+        None => self.locate(&section, row.at),
+      };
+      let kind = match attachment {
+        Some(_) => HitKind::Attachment,
+        None => HitKind::of_owner(&section.owner_type),
       };
       let hit = Hit {
         kind,
@@ -6994,6 +7006,8 @@ impl Facade {
         score: row.rank,
         snippet: snippet(&section.body, row.at),
         stale: matches!(located, Located::Moved),
+        realised: unrealised.is_none(),
+        note: unrealised,
         symbol: None,
       };
       // **FRESHNESS DESCRIBES THE ANSWER, NOT THE WHOLE INDEX.** A stale row
@@ -7043,6 +7057,8 @@ impl Facade {
         score: row.rank,
         snippet: snippet(&section.body, row.at),
         stale: matches!(located, Located::Moved),
+        realised: true,
+        note: None,
         symbol: None,
       };
       if ask.keeps(&hit) {
@@ -7360,6 +7376,8 @@ impl Facade {
         score,
         snippet: String::new(),
         stale: false,
+        realised: true,
+        note: None,
         symbol: None,
       };
       if ask.keeps(&hit) {
@@ -7559,6 +7577,8 @@ impl Facade {
       score: 0.0,
       snippet: String::new(),
       stale: false,
+      realised: true,
+      note: None,
       symbol: Some(crate::search::SymbolFacts {
         subkind: symbol.subkind.clone(),
         container: symbol.container.clone(),

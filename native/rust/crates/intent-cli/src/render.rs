@@ -4301,6 +4301,13 @@ fn report_search(
   if let Some(note) = answer.index.unreconciled_note() {
     eprintln!("note: {note}");
   }
+  // Issue I9d8d32c: a hit whose file is not on disk says what reads it. The
+  // note goes to stderr, so stdout stays the rows.
+  for hit in answer.groups.iter().flat_map(|group| &group.hits) {
+    if let Some(note) = hit.note.as_deref().filter(|_| !hit.realised) {
+      eprintln!("note: {} is {note}", hit.path);
+    }
+  }
   // **BOTH DENOMINATORS, AND ONLY WHERE THEY DIFFER.** A capped answer is
   // never a silent subset; an uncapped one does not need telling.
   if answer.returned < answer.matched {

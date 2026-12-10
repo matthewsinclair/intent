@@ -1567,9 +1567,48 @@ pub struct Hit {
   /// noticed for as long as the envelope only ever went outwards.
   #[serde(default, skip_serializing_if = "std::ops::Not::not")]
   pub stale: bool,
+  /// **FALSE ON A HIT WHOSE FILE IS A RECORD'S FILE THAT IS NOT ON DISK**
+  /// (issue I9d8d32c): an attachment of a thread that is not realised. The
+  /// store holds the record, so the hit is found, and its path is where the
+  /// file goes when the thread is realised. Such a hit has no span and is not
+  /// stale, and its `note` says what reads it. Left out when true.
+  #[serde(default = "realised_by_default", skip_serializing_if = "is_realised")]
+  pub realised: bool,
+  /// What a reader must know about this hit that its other fields do not
+  /// say: for a hit that is not realised, what reads it and what writes its
+  /// file back. Left out when there is nothing to say.
+  #[serde(default, skip_serializing_if = "Option::is_none")]
+  pub note: Option<String>,
   /// What a symbol hit knows beyond its name; absent on every other hit.
   #[serde(flatten, default, skip_serializing_if = "Option::is_none")]
   pub symbol: Option<SymbolFacts>,
+}
+
+/// A hit read with no `realised` field is realised: the field is written only
+/// when it is false.
+fn realised_by_default() -> bool {
+  true
+}
+
+/// Whether a hit's `realised` is left out of the wire: it is, when true.
+fn is_realised(realised: &bool) -> bool {
+  *realised
+}
+
+/// The note on a hit for an attachment that is not on disk (issue I9d8d32c):
+/// the read first, where `intent st show` prints the file by name, and then
+/// the write that puts the file back. `attachment` is the path in the
+/// thread's directory.
+pub fn unrealised_note(thread: &str, attachment: &str) -> String {
+  let shown = attachment
+    .strip_suffix(".md")
+    .filter(|stem| crate::project::SHOWN_ATTACHMENTS.contains(stem));
+  match shown {
+    Some(stem) => format!(
+      "not on disk: `intent st show {thread} {stem}` prints it, and `intent st hydrate {thread}` writes it back"
+    ),
+    None => format!("not on disk: `intent st hydrate {thread}` writes it back"),
+  }
 }
 
 /// A symbol hit's facts, **SPELLED AS THE `symbols` COLUMNS THEY ARE READ FROM**
@@ -2804,6 +2843,8 @@ mod tests {
       score: 0.0,
       snippet: "pub fn new() -> Self".to_string(),
       stale: false,
+      realised: true,
+      note: None,
       symbol: Some(SymbolFacts {
         subkind: "assoc_fn".to_string(),
         container: Some("AddressError".to_string()),
@@ -2973,6 +3014,8 @@ mod tests {
       score: 0.0,
       snippet: String::new(),
       stale: false,
+      realised: true,
+      note: None,
       symbol: Some(SymbolFacts {
         subkind: "call".to_string(),
         container: None,

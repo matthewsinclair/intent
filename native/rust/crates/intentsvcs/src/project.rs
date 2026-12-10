@@ -2194,6 +2194,13 @@ pub const ACCEPTANCE_STEM: &str = acceptance_stem!();
 /// A thread's generated acceptance contract's file name (ST1c2db93 P7).
 pub const ACCEPTANCE_VIEW: &str = acceptance_view!();
 
+/// The attachments that `intent st show <ID> <name>` prints by name, each
+/// without its `.md`. The `st show` row declares these names for its `file`
+/// argument, with the cover, the contract and `all`, and a dispatch test
+/// holds the row to this list. Issue I9d8d32c: a search hit names this read
+/// for an attachment that is not on disk.
+pub const SHOWN_ATTACHMENTS: [&str; 3] = ["design", "impl", "tasks"];
+
 /// `WP`, a work package's directory under its thread's (ST1c2db93 P7): the
 /// one spelling [`Project::wp_rel`] and every package path pattern take.
 pub const WP_DIR: &str = "WP";

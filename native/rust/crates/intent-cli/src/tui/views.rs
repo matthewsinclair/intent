@@ -599,6 +599,8 @@ mod tests {
       score: 1.0,
       snippet: "a quokka in the design".to_string(),
       stale: false,
+      realised: true,
+      note: None,
       symbol: None,
     };
     assert_eq!(

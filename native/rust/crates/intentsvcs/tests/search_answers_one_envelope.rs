@@ -24,7 +24,7 @@
 use crate::common::{Fixture, sample_thread};
 use intentsvcs::model::Attachment;
 use intentsvcs::model::WbItemKind;
-use intentsvcs::search::{HitKind, SearchQuery, Tier};
+use intentsvcs::search::{Hit, HitKind, SearchQuery, Tier};
 
 /// A thread whose attachments carry one word twice, so a cap has something to
 /// cap: on a one-hit estate `matched` and `returned` are the same number and
@@ -262,6 +262,82 @@ fn an_attachment_is_kind_attachment_and_its_thread_is_its_owner() {
   assert!(
     asked(HitKind::Thread).is_empty(),
     "a thread's own prose does not hold the word, so kind thread finds nothing"
+  );
+}
+
+/// Issue I9d8d32c: the store holds an attachment whose file is not on disk,
+/// so a search finds it at the path where its file goes. The hit says that it
+/// is not realised and names what reads it, and it has no line and is not
+/// stale. Once the file is on disk, the hit says none of that.
+#[test]
+fn an_attachment_that_is_not_on_disk_says_what_reads_it() {
+  let fx = Fixture::new();
+  let mut thread = sample_thread("ST0001");
+  let design = "# Design\n\nA wombat lives here.\n";
+  thread.attachments = vec![
+    Attachment::new("design.md", design),
+    Attachment::new("data-model.md", "# Data\n\nA wombat lives here too.\n"),
+  ];
+  fx.write_thread(&thread);
+  let hits = || -> Vec<Hit> {
+    fx.facade()
+      .search_all(
+        "wombat",
+        &SearchQuery {
+          kinds: vec![HitKind::Attachment],
+          ..SearchQuery::default()
+        },
+      )
+      .expect("the search answered")
+      .groups
+      .into_iter()
+      .flat_map(|group| group.hits)
+      .collect()
+  };
+  let named = |hits: &[Hit], name: &str| -> Hit {
+    hits
+      .iter()
+      .find(|hit| hit.name == name)
+      .cloned()
+      .unwrap_or_else(|| panic!("no hit on {name}: {hits:?}"))
+  };
+
+  let before = hits();
+  let shown = named(&before, "design.md");
+  assert!(
+    !shown.realised && shown.span.is_none() && !shown.stale,
+    "{shown:?}"
+  );
+  assert_eq!(
+    shown.note.as_deref(),
+    Some(
+      "not on disk: `intent st show ST0001 design` prints it, and `intent st hydrate ST0001` writes it back"
+    )
+  );
+  assert_eq!(
+    serde_json::to_value(&shown).expect("serialise")["realised"],
+    serde_json::json!(false)
+  );
+  assert_eq!(
+    named(&before, "data-model.md").note.as_deref(),
+    Some("not on disk: `intent st hydrate ST0001` writes it back"),
+    "`intent st show` prints no other attachment by name"
+  );
+
+  let file = fx.project().thread_dir("ST0001").join("design.md");
+  std::fs::create_dir_all(file.parent().expect("the thread's directory")).expect("mkdir");
+  std::fs::write(&file, design).expect("write the attachment's file");
+  let after = named(&hits(), "design.md");
+  assert!(
+    after.realised && after.note.is_none() && after.span.is_some(),
+    "{after:?}"
+  );
+  assert!(
+    serde_json::to_value(&after)
+      .expect("serialise")
+      .get("realised")
+      .is_none(),
+    "a realised hit leaves the field out"
   );
 }
 

@@ -74,6 +74,8 @@ fn answer() -> SearchAnswer {
           score: -1.0,
           snippet: "a quokka in the objective".to_string(),
           stale: false,
+          realised: true,
+          note: None,
           symbol: None,
         },
         Hit {
@@ -87,6 +89,8 @@ fn answer() -> SearchAnswer {
           score: -0.5,
           snippet: "a quokka on line twelve".to_string(),
           stale: false,
+          realised: true,
+          note: None,
           symbol: None,
         },
       ],
@@ -238,6 +242,8 @@ fn the_rows_are_a_pure_function_of_the_envelope() {
       score: 0.0,
       snippet: "fn quokka()".to_string(),
       stale: false,
+      realised: true,
+      note: None,
       symbol: None,
     }],
   });
@@ -272,6 +278,8 @@ fn a_symbol_hit_names_its_subkind_container_and_level() {
       score: 0.0,
       snippet: "Other::new()".to_string(),
       stale: false,
+      realised: true,
+      note: None,
       symbol: Some(SymbolFacts {
         subkind: "call".to_string(),
         container: Some("Other".to_string()),

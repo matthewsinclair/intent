@@ -1629,6 +1629,18 @@ pub fn entry<'a>(table: &'a Table, path: &str) -> Option<&'a Entry> {
 mod tests {
   use super::*;
 
+  /// Issue I9d8d32c: a search hit names `intent st show <ID> <name>` for the
+  /// attachments in `SHOWN_ATTACHMENTS`, so the row declares each of them,
+  /// between the cover and the contract, and nothing else but `all`.
+  #[test]
+  fn st_show_declares_each_attachment_that_a_search_names() {
+    use intentsvcs::project::{ACCEPTANCE_STEM, INFO_STEM, SHOWN_ATTACHMENTS};
+    let mut expected = vec![INFO_STEM];
+    expected.extend(SHOWN_ATTACHMENTS);
+    expected.extend([ACCEPTANCE_STEM, "all"]);
+    assert_eq!(arg_values(&table(), "st show", "file"), expected);
+  }
+
   /// **A family with shipped verbs must DECLARE how its verb slot is filled**,
   /// rather than leaving the spine to default it.
   ///
