@@ -5,7 +5,7 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "6f220121-93f2-49da-b885-53db49bda1f6",
-    "heartbeat_at": "2026-12-10T08:22:14.185Z",
+    "heartbeat_at": "2026-12-10T10:05:55.738Z",
     "status": "active",
     "focus": "2026-12-09 18:49Z by date -u: FOLDED on vc's fold order 53 (quick). Holding. Tomorrow's first step is todo 97, the 3.7.1 lane, only at vc's go. Hold 50 (the refuse hook) waits for vc's go.",
     "claims": [],
@@ -3982,6 +3982,14 @@
       "text": "AT THE NEXT FOLD (2026-12-10 10:00Z by date -u, vc's word): remove worktree ~/Devel/scratch/intent-ic/wt-site-brand with git worktree remove, no --force, after the checks from outside it. The site is live at 97603fc on hv decision 219, and vc marked STb92d4cd/fd5f7739, ST79fa610/606c9f4e and ST79fa610 done.",
       "state": "live",
       "recorded_at": "2026-12-10T10:00:51.682Z"
+    },
+    {
+      "node": "ic",
+      "kind": "watchout",
+      "seq": 92,
+      "text": "SLOT ASKS (vc, on the Desk's request, read 2026-12-10 10:04Z): after each intent estate slots ask, send gladstone-desk a live message with the request id and what the run needs (cargo, bats or light). The ask alone gives the Desk no notice.",
+      "state": "live",
+      "recorded_at": "2026-12-10T10:06:06.130Z"
     }
   ],
   "sent": [
@@ -6466,6 +6474,16 @@
       "id": "01M9FPB3W742AZMAN2THEC7VD0",
       "sender": "vc",
       "handled_at": "2026-12-10T10:00:52.131Z"
+    },
+    {
+      "id": "01M9FPGXVWX53QASD3CJFEW161",
+      "sender": "dc",
+      "handled_at": "2026-12-10T10:05:15.086Z"
+    },
+    {
+      "id": "01M9FPMBMB6B1RAMXP3WEQ7DTZ",
+      "sender": "vc",
+      "handled_at": "2026-12-10T10:06:06.427Z"
     }
   ]
 }
