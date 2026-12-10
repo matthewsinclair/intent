@@ -1,0 +1,15 @@
+{
+  "id": "01M9FQBF14DYC3FQJ9K2KS687F",
+  "ts": "2026-12-10T10:18:01.124Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-10, first-hand in vc's window; recorded 2026-12-10 10:17Z by date -u; hv's words verbatim in quotes, the rest vc's) LLM-TROPES GETS INTENT'S CATALOG FIXES AS 0.1.1. To vc's four options for ac's push of the upstream trope catalog, matthewsinclair/llm-tropes, hv chose option 1 by saying \"1\": push as 0.1.1, with the density unit and the two regex fixes that Intent's catalog has, and two one-line extras: the CHANGELOG's [1.0.0] heading becomes [0.1.0], to match VERSION and the tag v0.1.0, and the README's link to Intent names builtwith-intent/intent. ac pushes after a dlscan, with no force. The trims of hv decisions 180, 181 and 185 stay out of upstream. Then a small Intent bank makes Intent's catalog name 0.1.1."
+  }
+}

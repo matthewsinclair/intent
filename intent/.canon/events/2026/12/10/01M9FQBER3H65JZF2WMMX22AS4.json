@@ -1,0 +1,15 @@
+{
+  "id": "01M9FQBER3H65JZF2WMMX22AS4",
+  "ts": "2026-12-10T10:18:00.835Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-10, first-hand in vc's window; recorded 2026-12-10 10:17Z by date -u; hv's words verbatim in quotes, the rest vc's) INTENTD'S LAUNCH AGENT IS REPAIRED NOW. dc found, and vc confirmed on rhadamanth, that the launch agent names ~/.local/bin/intentd, which intent use brew removed, so launchd cannot start intentd at the next login. To vc's question whether vc runs intent daemon stop --at-login and then intent daemon start --at-login on rhadamanth now, and gyges-sysadm does the same on gyges if it needs them, hv said \"Yes\"."
+  }
+}
