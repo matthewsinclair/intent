@@ -3909,9 +3909,19 @@
       "node": "ic",
       "kind": "hold",
       "seq": 54,
-      "text": "STb92d4cd/5d63c5c9 (A), on hv decision 211 and vc's brief: read the change to Intent.app's About page (native/macos/Intent/Intent/Masthead/about.md) in dc's bank, and give dc ic's view. Released when dc asks. Written 2026-12-10 06:53Z by date -u.",
+      "text": "STb92d4cd/5d63c5c9 (A), on hv decision 211 and vc's brief: read the change to Intent.app's About page (native/macos/Intent/Intent/Masthead/about.md) in dc's bank refs/bank/dc/stb92d4cd/5d63/v1, and give dc ic's view. DONE at 2026-12-10 07:10Z by date -u: ic told dc yes, with nothing to change. Line 11 names github.com/builtwith-intent/intent in its text and its target, and the matthewsinclair.com credit stays. On main, the only old-home lines in ic's interfaces are about.md:11 and lib/templates/_intent_critic.yml:9, and dc's bank changes both.",
+      "state": "archived",
+      "archived_at": "2026-12-10T07:10:29.514Z",
+      "recorded_at": "2026-12-10T06:53:50.911Z",
+      "edited_at": "2026-12-10T07:10:29.195Z"
+    },
+    {
+      "node": "ic",
+      "kind": "hold",
+      "seq": 55,
+      "text": "The site's Intent mark in the dark theme (ac's finding, vc's FYI): assets/intent-logo.svg is #171718 in both themes, so on the dark background #0e1013 it nearly vanishes, in the header and in the hero. ic read the fill and the background in the site's files. Released by hv's word, which vc asks for. If hv says yes, the change rides package fd5f7739's local try (hold 53): a dark file with fill #e6e8ec, as builtwith-intent/.github profile/intent-mark-dark.svg (fadfd65), and a prefers-color-scheme: dark source in a picture element for the header mark and the hero mark, as the matthewsinclair mark already has. Size XS. Written 2026-12-10 07:04Z by date -u.",
       "state": "live",
-      "recorded_at": "2026-12-10T06:53:50.911Z"
+      "recorded_at": "2026-12-10T07:04:15.912Z"
     }
   ],
   "sent": [
@@ -6341,6 +6351,11 @@
       "id": "01M9FBHYJWT0F922KG6JN1V17F",
       "sender": "vc",
       "handled_at": "2026-12-10T06:53:55.949Z"
+    },
+    {
+      "id": "01M9FC7SMS0Q2955EJ277VFA3G",
+      "sender": "vc",
+      "handled_at": "2026-12-10T07:04:18.263Z"
     }
   ]
 }

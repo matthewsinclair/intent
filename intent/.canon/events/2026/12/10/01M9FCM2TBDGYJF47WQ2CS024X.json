@@ -1,0 +1,16 @@
+{
+  "id": "01M9FCM2TBDGYJF47WQ2CS024X",
+  "ts": "2026-12-10T07:10:29.195Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 54,
+    "text": "STb92d4cd/5d63c5c9 (A), on hv decision 211 and vc's brief: read the change to Intent.app's About page (native/macos/Intent/Intent/Masthead/about.md) in dc's bank refs/bank/dc/stb92d4cd/5d63/v1, and give dc ic's view. DONE at 2026-12-10 07:10Z by date -u: ic told dc yes, with nothing to change. Line 11 names github.com/builtwith-intent/intent in its text and its target, and the matthewsinclair.com credit stays. On main, the only old-home lines in ic's interfaces are about.md:11 and lib/templates/_intent_critic.yml:9, and dc's bank changes both."
+  }
+}

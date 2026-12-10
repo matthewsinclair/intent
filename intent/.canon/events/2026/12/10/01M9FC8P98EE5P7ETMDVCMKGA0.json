@@ -1,0 +1,15 @@
+{
+  "id": "01M9FC8P98EE5P7ETMDVCMKGA0",
+  "ts": "2026-12-10T07:04:15.912Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The site's Intent mark in the dark theme (ac's finding, vc's FYI): assets/intent-logo.svg is #171718 in both themes, so on the dark background #0e1013 it nearly vanishes, in the header and in the hero. ic read the fill and the background in the site's files. Released by hv's word, which vc asks for. If hv says yes, the change rides package fd5f7739's local try (hold 53): a dark file with fill #e6e8ec, as builtwith-intent/.github profile/intent-mark-dark.svg (fadfd65), and a prefers-color-scheme: dark source in a picture element for the header mark and the hero mark, as the matthewsinclair mark already has. Size XS. Written 2026-12-10 07:04Z by date -u."
+  }
+}
