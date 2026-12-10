@@ -1,0 +1,14 @@
+{
+  "id": "01M9FMMJY6FPPXVNVCTNGPYQN1",
+  "ts": "2026-12-10T09:30:34.311Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "STb92d4cd82c526b26/AC-87980ccb.2"
+  },
+  "payload": {
+    "evidence": "(non-test) intentd runs under launchd: on rhadamanth, launchctl print gui/<uid>/com.matthewsinclair.intentd read state = running (vc, hv decision 216), and on gyges it read state = running (gyges-sysadm's read at 2026-12-10T09:29:39Z, relayed to vc). intent --version read 'intent 3.7.0 (brew, 00d7b75bd5cd) release' on all three machines: on rhadamanth (vc), on gyges (gyges-sysadm) and on kovacs (kovacs-sysadm's read, sent to vc on 2026-12-10)."
+  }
+}

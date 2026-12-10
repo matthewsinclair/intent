@@ -1,0 +1,14 @@
+{
+  "id": "01M9FMMK7VCNS73TERT2BT67VJ",
+  "ts": "2026-12-10T09:30:34.621Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "STb92d4cd82c526b26/AC-87980ccb.3"
+  },
+  "payload": {
+    "evidence": "(non-test) rhadamanth has one Intent clone, ~/Devel/prj/Intent. Its upstream is git@github.com-matthewsinclair:builtwith-intent/intent.git, from vc's scan of ~/Devel to depth 4 on 2026-12-10. gyges and kovacs have no Intent source clone. Their only Intent git repository is the brew tap, whose origin is https://github.com/builtwith-intent/homebrew-intent.git. This is from the reads of gyges-sysadm and kovacs-sysadm on 2026-12-10. No remote on the three machines names matthewsinclair/intent."
+  }
+}

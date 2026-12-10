@@ -3,6 +3,7 @@
   "text": "After the move, intentd runs under launchd on rhadamanth and gyges, and intent --version names the brew tree on all three machines.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "(non-test) intentd runs under launchd: on rhadamanth, launchctl print gui/<uid>/com.matthewsinclair.intentd read state = running (vc, hv decision 216), and on gyges it read state = running (gyges-sysadm's read at 2026-12-10T09:29:39Z, relayed to vc). intent --version read 'intent 3.7.0 (brew, 00d7b75bd5cd) release' on all three machines: on rhadamanth (vc), on gyges (gyges-sysadm) and on kovacs (kovacs-sysadm's read, sent to vc on 2026-12-10)."
   }
 }

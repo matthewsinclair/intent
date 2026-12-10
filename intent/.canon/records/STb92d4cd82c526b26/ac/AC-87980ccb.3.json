@@ -3,6 +3,7 @@
   "text": "Each Intent clone on the three machines has its upstream remote at builtwith-intent/intent.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "(non-test) rhadamanth has one Intent clone, ~/Devel/prj/Intent. Its upstream is git@github.com-matthewsinclair:builtwith-intent/intent.git, from vc's scan of ~/Devel to depth 4 on 2026-12-10. gyges and kovacs have no Intent source clone. Their only Intent git repository is the brew tap, whose origin is https://github.com/builtwith-intent/homebrew-intent.git. This is from the reads of gyges-sysadm and kovacs-sysadm on 2026-12-10. No remote on the three machines names matthewsinclair/intent."
   }
 }
