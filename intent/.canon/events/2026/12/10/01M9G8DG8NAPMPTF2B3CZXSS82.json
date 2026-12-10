@@ -1,0 +1,16 @@
+{
+  "id": "01M9G8DG8NAPMPTF2B3CZXSS82",
+  "ts": "2026-12-10T15:16:13.718Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 105,
+    "text": "LANE STATE (2026-12-10 15:15Z by date -u). Worktree ~/Devel/scratch/intent-ic/wt-371. Groups A and B and the two register-text banks landed, and their issues are closed. Group C is six commits on main 3d0caa8b7, tip 1237f8c7b: I430ed56 at 3850614da, I9d8d32c at 16424e00b, I326937b at 04893f27e, I16012ca at 037eb0756 (vc closes I4cd6f0a at its landing), If4cf5a1 at 7cc3bff03 and I7f81d52 at 1237f8c7b. Proof: Desk slot request 01M9G88MYK24QVXWZQ587K2QBH runs the five lints at the tip and the tests by name. Then each bank goes to vc as refs/bank/ic/<issue>/v1. Then one CHANGELOG bank on main 3a7aae7a7 or later, after group C, with one line for each ic change: I2f02b16, Ia23549a, Ie844c4a with Ia8b69ff, If003637 with --append, and group C's seven issues. The I16012ca line also names cc's at field on symbol hits, as cc asked. Group C and the CHANGELOG bank are the last banks before the freeze (vc). Rules: no build opens a live store (rung 40), no intent use dev, no CHANGELOG line in a code bank."
+  }
+}

@@ -5,11 +5,16 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "81e86903-7038-4f41-83a6-9e8b68e3c717",
-    "heartbeat_at": "2026-12-10T14:26:34.103Z",
+    "heartbeat_at": "2026-12-10T15:16:31.600Z",
     "status": "active",
-    "focus": "2026-12-10 14:26Z by date -u: 3.7.1 lane. Groups A and B landed. Two register-text banks (I12e5221, I169c1b8) are green and with vc. Group C (banks 4 to 9) is in progress, from I430ed56.",
+    "focus": "2026-12-10 15:16Z by date -u (the focus written before this one gave 15:17Z, which no clock read gave): 3.7.1 lane. Group C (six banks, I430ed56 to I7f81d52) is committed in wt-371 at 1237f8c7b and waits for its Desk slot. Then the banks go to vc, then the CHANGELOG bank.",
     "claims": [
-      "ISSUE:I430ed562b1f0f4c1"
+      "ISSUE:I430ed562b1f0f4c1",
+      "ISSUE:I9d8d32cf13d31432",
+      "ISSUE:I326937b956be975a",
+      "ISSUE:I16012ca6cc469d4f",
+      "ISSUE:If4cf5a1578f39c06",
+      "ISSUE:I7f81d52c268a0f38"
     ],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -4018,10 +4023,10 @@
       "node": "ic",
       "kind": "todo",
       "seq": 105,
-      "text": "LANE STATE (2026-12-10 14:02Z by date -u). Worktree ~/Devel/scratch/intent-ic/wt-371. Group A landed: Ie844c4a at 2bbdcd79e and Ia8b69ff at 726ba0259, each tree equal to its bank on its paths, and both issues are closed (vc, read 2026-12-10 14:02Z by date -u). Group B: If003637, on main bee824c15, as todo 106 says. Group C: I430ed56, I9d8d32c, I326937b, I16012ca (also path:line:column in the text face, so vc closes I4cd6f0a at its landing), If4cf5a1, I7f81d52. Then one CHANGELOG bank. One Desk slot per group, clippy at each tip, tests by name, and mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model by name for each bank that changes a dispatch row's text. Rules: no build opens a live store (rung 40), no intent use dev, no CHANGELOG line in a code bank.",
+      "text": "LANE STATE (2026-12-10 15:15Z by date -u). Worktree ~/Devel/scratch/intent-ic/wt-371. Groups A and B and the two register-text banks landed, and their issues are closed. Group C is six commits on main 3d0caa8b7, tip 1237f8c7b: I430ed56 at 3850614da, I9d8d32c at 16424e00b, I326937b at 04893f27e, I16012ca at 037eb0756 (vc closes I4cd6f0a at its landing), If4cf5a1 at 7cc3bff03 and I7f81d52 at 1237f8c7b. Proof: Desk slot request 01M9G88MYK24QVXWZQ587K2QBH runs the five lints at the tip and the tests by name. Then each bank goes to vc as refs/bank/ic/<issue>/v1. Then one CHANGELOG bank on main 3a7aae7a7 or later, after group C, with one line for each ic change: I2f02b16, Ia23549a, Ie844c4a with Ia8b69ff, If003637 with --append, and group C's seven issues. The I16012ca line also names cc's at field on symbol hits, as cc asked. Group C and the CHANGELOG bank are the last banks before the freeze (vc). Rules: no build opens a live store (rung 40), no intent use dev, no CHANGELOG line in a code bank.",
       "state": "live",
       "recorded_at": "2026-12-10T10:42:07.228Z",
-      "edited_at": "2026-12-10T14:02:56.840Z"
+      "edited_at": "2026-12-10T15:16:13.718Z"
     },
     {
       "node": "ic",
@@ -4038,7 +4043,8 @@
       "kind": "todo",
       "seq": 107,
       "text": "cc's two register texts, BANKED (2026-12-10 14:26Z by date -u) and sent to vc, base main 9a7d9fdd6, green in Desk slot 01M9G5EQSJV8ERTG1MD4PGS55W. (1) I12e5221: refs/bank/ic/i12e5221-plan-help/v1 = 6d8a9c6fd, organize's --plan help in cc's words. (2) I169c1b8 (cc's C5): refs/bank/ic/i169c1b8-description/v1 = 91d257895, the not-held sentence in the search description, with room from three unpinned sentences; 4080 of 4096. Done when vc lands both.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T15:16:13.225Z",
       "recorded_at": "2026-12-10T14:17:41.845Z",
       "edited_at": "2026-12-10T14:26:27.862Z"
     },
@@ -6711,6 +6717,26 @@
       "id": "01M9G57A7MJFTG07NP2X9Y6HRW",
       "sender": "vc",
       "handled_at": "2026-12-10T14:26:28.612Z"
+    },
+    {
+      "id": "01M9G5NMQ4ZTHKSPF3VN55PMB1",
+      "sender": "vc",
+      "handled_at": "2026-12-10T15:16:21.762Z"
+    },
+    {
+      "id": "01M9G619E0THTRX6G50K4WM9HM",
+      "sender": "vc",
+      "handled_at": "2026-12-10T15:16:21.762Z"
+    },
+    {
+      "id": "01M9G64SD3VPNJVZXTR9DGBZJD",
+      "sender": "cc",
+      "handled_at": "2026-12-10T15:16:21.960Z"
+    },
+    {
+      "id": "01M9G674ZE67YRZ42PF5M587RE",
+      "sender": "vc",
+      "handled_at": "2026-12-10T15:16:21.762Z"
     }
   ]
 }
