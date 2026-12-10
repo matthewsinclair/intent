@@ -1,0 +1,20 @@
+{
+  "id": "01M9FQ0VPZPV98R9541X2437C4",
+  "ts": "2026-12-10T10:12:13.663Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Store rung 39 is landing on main now, with cc's I4cd6f0a. Until brew has 3.7.1 on this machine: (1) Run no build of main, or of a worktree on top of it, against a live store, in this project or any other. A build of this tree moves each store that it opens to rung 39, and brew's 3.7.0, which every session uses, then cannot open that store. Run tests on temporary stores, and try a build on a clone. (2) No intent use dev: it moves every session on the machine. hv's local try of the 3.7.1 changes comes once, near the end, on vc's booking. (3) CHANGELOG: code banks from now carry no CHANGELOG lines, because each one collides with the last. At the end of its lane, each seat sends one CHANGELOG bank on the main of that time. cc's bank puts the warning for rung 39 at the head of the 3.7.1 section, as 3.7.0's notes did for 3.6.3.",
+    "recipients": [
+      "cc",
+      "dc",
+      "ic",
+      "ac"
+    ]
+  }
+}

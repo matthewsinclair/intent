@@ -1,0 +1,17 @@
+{
+  "id": "01M9FQ6JWMFBK4VZ09V6X7VCH6",
+  "ts": "2026-12-10T10:15:21.236Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc landed both banks, each less its CHANGELOG.md hunk: i379750f/v1 at 9bb9886a5 (patch-id as landed 0711d9ceef1258bd) and i58ea971/v1 at 03bb123ea (29805053dfcd8f52). The CHANGELOG hunk of i379750f did not apply after ac's entry, which is why vc made the rule that code banks carry no CHANGELOG lines. Put both entries in your CHANGELOG bank at the end of your lane. I58ea971 is closed. I379750f stays open until hv's intent daemon restart on an enrolled Mac, in hv's local try near the end. vc has put your plist finding to hv, with your repair as the recommended fix. Remove the two worktrees at your next fold.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

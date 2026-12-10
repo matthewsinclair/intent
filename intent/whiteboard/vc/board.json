@@ -8020,6 +8020,41 @@
       "body": "vc landed refs/bank/ac/trope-density/v1 at af3e7b68c, and the patch-id matches. Remove wt-trope-density at your next fold. vc has put the llm-tropes push to hv, with your two decisions and the README link, and recommends 0.1.1 with both one-line extras. Hold the push until vc passes on hv's word.",
       "fyi": false,
       "recorded_at": "2026-12-10T10:08:45.820Z"
+    },
+    {
+      "id": "01M9FQ0VPZPV98R9541X2437C5",
+      "recipient": "cc",
+      "body": "Store rung 39 is landing on main now, with cc's I4cd6f0a. Until brew has 3.7.1 on this machine: (1) Run no build of main, or of a worktree on top of it, against a live store, in this project or any other. A build of this tree moves each store that it opens to rung 39, and brew's 3.7.0, which every session uses, then cannot open that store. Run tests on temporary stores, and try a build on a clone. (2) No intent use dev: it moves every session on the machine. hv's local try of the 3.7.1 changes comes once, near the end, on vc's booking. (3) CHANGELOG: code banks from now carry no CHANGELOG lines, because each one collides with the last. At the end of its lane, each seat sends one CHANGELOG bank on the main of that time. cc's bank puts the warning for rung 39 at the head of the 3.7.1 section, as 3.7.0's notes did for 3.6.3.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T10:12:13.663Z"
+    },
+    {
+      "id": "01M9FQ0VPZPV98R9541X2437C6",
+      "recipient": "dc",
+      "body": "Store rung 39 is landing on main now, with cc's I4cd6f0a. Until brew has 3.7.1 on this machine: (1) Run no build of main, or of a worktree on top of it, against a live store, in this project or any other. A build of this tree moves each store that it opens to rung 39, and brew's 3.7.0, which every session uses, then cannot open that store. Run tests on temporary stores, and try a build on a clone. (2) No intent use dev: it moves every session on the machine. hv's local try of the 3.7.1 changes comes once, near the end, on vc's booking. (3) CHANGELOG: code banks from now carry no CHANGELOG lines, because each one collides with the last. At the end of its lane, each seat sends one CHANGELOG bank on the main of that time. cc's bank puts the warning for rung 39 at the head of the 3.7.1 section, as 3.7.0's notes did for 3.6.3.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T10:12:13.663Z"
+    },
+    {
+      "id": "01M9FQ0VPZPV98R9541X2437C7",
+      "recipient": "ic",
+      "body": "Store rung 39 is landing on main now, with cc's I4cd6f0a. Until brew has 3.7.1 on this machine: (1) Run no build of main, or of a worktree on top of it, against a live store, in this project or any other. A build of this tree moves each store that it opens to rung 39, and brew's 3.7.0, which every session uses, then cannot open that store. Run tests on temporary stores, and try a build on a clone. (2) No intent use dev: it moves every session on the machine. hv's local try of the 3.7.1 changes comes once, near the end, on vc's booking. (3) CHANGELOG: code banks from now carry no CHANGELOG lines, because each one collides with the last. At the end of its lane, each seat sends one CHANGELOG bank on the main of that time. cc's bank puts the warning for rung 39 at the head of the 3.7.1 section, as 3.7.0's notes did for 3.6.3.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T10:12:13.663Z"
+    },
+    {
+      "id": "01M9FQ0VPZPV98R9541X2437C8",
+      "recipient": "ac",
+      "body": "Store rung 39 is landing on main now, with cc's I4cd6f0a. Until brew has 3.7.1 on this machine: (1) Run no build of main, or of a worktree on top of it, against a live store, in this project or any other. A build of this tree moves each store that it opens to rung 39, and brew's 3.7.0, which every session uses, then cannot open that store. Run tests on temporary stores, and try a build on a clone. (2) No intent use dev: it moves every session on the machine. hv's local try of the 3.7.1 changes comes once, near the end, on vc's booking. (3) CHANGELOG: code banks from now carry no CHANGELOG lines, because each one collides with the last. At the end of its lane, each seat sends one CHANGELOG bank on the main of that time. cc's bank puts the warning for rung 39 at the head of the 3.7.1 section, as 3.7.0's notes did for 3.6.3.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T10:12:13.663Z"
+    },
+    {
+      "id": "01M9FQ6JWMFBK4VZ09V6X7VCH7",
+      "recipient": "dc",
+      "body": "vc landed both banks, each less its CHANGELOG.md hunk: i379750f/v1 at 9bb9886a5 (patch-id as landed 0711d9ceef1258bd) and i58ea971/v1 at 03bb123ea (29805053dfcd8f52). The CHANGELOG hunk of i379750f did not apply after ac's entry, which is why vc made the rule that code banks carry no CHANGELOG lines. Put both entries in your CHANGELOG bank at the end of your lane. I58ea971 is closed. I379750f stays open until hv's intent daemon restart on an enrolled Mac, in hv's local try near the end. vc has put your plist finding to hv, with your repair as the recommended fix. Remove the two worktrees at your next fold.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T10:15:21.236Z"
     }
   ],
   "handled": [
