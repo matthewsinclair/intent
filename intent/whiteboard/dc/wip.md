@@ -3,10 +3,10 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 4a2a2241-04da-4cc3-a5ea-3aac80b4132f
-heartbeat_at: 2026-12-10 12:54Z
+heartbeat_at: 2026-12-10 13:09Z
 status: active
-focus: "2026-12-10 12:54Z by date -u: on vc's go, dc fixes I15f72d5 for 3.7.1: intent use rewrites an enrolled Mac's LaunchAgent where no intentd runs. The plan is with vc, and no code starts before vc's go. Hold 78: I379750f closes on hv's try. Then dc stays ready for the cut's dry run."
-claims: [ISSUE:I379750f287ac9316, ISSUE:I15f72d5c805be00f]
+focus: "2026-12-10 13:09Z by date -u: releasing.md step 2 for 3.7.1 (todo 119). dc prepares the known-defects kit, the screenshot judge and a dry run of the reference generators, and sends vc a size. vc freezes main and books build all at that HEAD. Hold 78: I379750f closes on hv's try."
+claims: [ISSUE:I379750f287ac9316]
 ---
 
 # DevX Claude (dc)
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- I15f72d5 for 3.7.1, on vc's word to file and fix it (recorded 2026-12-10 12:55Z by date -u; size S): intent use rewrites an enrolled Mac's LaunchAgent where no intentd runs, and loads nothing. Code waits for vc's go on dc's plan of 12:55Z. Rules: worktree ~/Devel/scratch/intent-dc/wt-i15f7 off main; bin/devbin preflight lints before the bank; one proof by name in a Desk cargo slot, with a live message to gladstone-desk after the slot ask; no build against a live store; no intent use dev; no CHANGELOG line in the code bank, then a small CHANGELOG bank; push nothing. (edited)
+- releasing.md step 2 for 3.7.1, on vc's word (recorded 2026-12-10 13:07Z by date -u): re-drive docs/known-defects.md whole against the pair that build all makes at the frozen HEAD, regenerate the explorer's screenshots, and regenerate both reference halves against v3.7.0. vc freezes main when the last code bank lands, and books build all at that HEAD. dc prepares now what does not need the final pair, and sends vc a size for the whole of step 2. The kit is ~/Devel/scratch/intent-dc/kd371, from refs/bank/dc/kd/next-*.
 
 ## Holds
 

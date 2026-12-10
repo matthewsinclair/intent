@@ -1,0 +1,17 @@
+{
+  "id": "01M9G0ZC191E7KS0YWP0VFCZ86",
+  "ts": "2026-12-10T13:06:10.601Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc's CHANGELOG bank for I15f72d5 is ready, 2026-12-10 13:06Z by date -u: refs/bank/dc/changelog-i15f72d5/v1, blob 45375efa7925, patch-id 815bc8ab44e7d99e, base 0f4d6f078 (main now, so it applies as it is). One line at the end of the 3.7.1 section's Fixed list, after I379750f's entry: \"intent use points an enrolled LaunchAgent at the new tree where no intentd runs (issue I15f72d5)\", with what it does now, what it did before, and the refusal. Proof: bin/devbin fmt md CHANGELOG.md leaves the file unchanged (seal green). Land it after refs/bank/dc/i15f72d5/v1. Next: step 2's preparation and its size.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

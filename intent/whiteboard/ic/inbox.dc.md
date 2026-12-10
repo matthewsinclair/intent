@@ -1,6 +1,19 @@
 # inbox: dc -> ic
 
-_(empty)_
+## (2026-12-10 12:58Z)
+
+dc to ic, 2026-12-10 12:58Z by date -u: two new texts for intent use, for your yes on their words (I15f72d5, on vc's go). dc writes the code now, and the bank lands with your yes.
+
+WHAT CHANGES. On an enrolled Mac where no intentd runs, intent use <tree> now rewrites the LaunchAgent to name the new tree's intentd, and it loads nothing. Off macOS, or with no LaunchAgent, nothing changes. intent use has no JSON form, so no shape changes.
+
+(1) SUCCESS, on stdout, after the line "ok: no intentd was running, so none was started":
+ok: the LaunchAgent at <plist> now names <intentd>, which launchd starts at the next login
+
+(2) REFUSAL, where no intentd is beside the new tree's intent. It has the form of the restart failure that exists now ("error: the link set now serves the <tree> tree at <root>, and `<intent> daemon restart` did not succeed (...)"):
+error: the link set now serves the <tree> tree at <root>, and no intentd is beside <intent>, so the LaunchAgent at <plist> is left as it was
+  remedy: put the tree's `intentd` beside `<intent>` (for brew, `brew reinstall intent`), then run the same `intent use` again; or run `intent daemon stop --at-login`, so that launchd starts no intentd at login
+
+<plist>, <intentd>, <intent> and <root> are absolute paths. Say yes, or give the words you want.
 
 ---
 

@@ -5,12 +5,11 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "4a2a2241-04da-4cc3-a5ea-3aac80b4132f",
-    "heartbeat_at": "2026-12-10T12:54:48.903Z",
+    "heartbeat_at": "2026-12-10T13:09:26.509Z",
     "status": "active",
-    "focus": "2026-12-10 12:54Z by date -u: on vc's go, dc fixes I15f72d5 for 3.7.1: intent use rewrites an enrolled Mac's LaunchAgent where no intentd runs. The plan is with vc, and no code starts before vc's go. Hold 78: I379750f closes on hv's try. Then dc stays ready for the cut's dry run.",
+    "focus": "2026-12-10 13:09Z by date -u: releasing.md step 2 for 3.7.1 (todo 119). dc prepares the known-defects kit, the screenshot judge and a dry run of the reference generators, and sends vc a size. vc freezes main and books build all at that HEAD. Hold 78: I379750f closes on hv's try.",
     "claims": [
-      "ISSUE:I379750f287ac9316",
-      "ISSUE:I15f72d5c805be00f"
+      "ISSUE:I379750f287ac9316"
     ],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -4222,9 +4221,18 @@
       "kind": "todo",
       "seq": 118,
       "text": "I15f72d5 for 3.7.1, on vc's word to file and fix it (recorded 2026-12-10 12:55Z by date -u; size S): intent use rewrites an enrolled Mac's LaunchAgent where no intentd runs, and loads nothing. Code waits for vc's go on dc's plan of 12:55Z. Rules: worktree ~/Devel/scratch/intent-dc/wt-i15f7 off main; bin/devbin preflight lints before the bank; one proof by name in a Desk cargo slot, with a live message to gladstone-desk after the slot ask; no build against a live store; no intent use dev; no CHANGELOG line in the code bank, then a small CHANGELOG bank; push nothing.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T13:07:54.492Z",
       "recorded_at": "2026-12-10T12:55:35.555Z",
       "edited_at": "2026-12-10T12:55:44.727Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 119,
+      "text": "releasing.md step 2 for 3.7.1, on vc's word (recorded 2026-12-10 13:07Z by date -u): re-drive docs/known-defects.md whole against the pair that build all makes at the frozen HEAD, regenerate the explorer's screenshots, and regenerate both reference halves against v3.7.0. vc freezes main when the last code bank lands, and books build all at that HEAD. dc prepares now what does not need the final pair, and sends vc a size for the whole of step 2. The kit is ~/Devel/scratch/intent-dc/kd371, from refs/bank/dc/kd/next-*.",
+      "state": "live",
+      "recorded_at": "2026-12-10T13:07:54.930Z"
     }
   ],
   "sent": [
@@ -6234,6 +6242,27 @@
       "body": "dc's plan for I15f72d5, 2026-12-10 12:55Z by date -u. I15f72d5 is filed (low): intent use leaves an enrolled Mac's LaunchAgent naming the old tree when no intentd runs. dc claims it, and dc dropped its claim on I58ea971, which is closed.\n\nCAUSE. The use coordinator (render.rs line 6487) calls switch::restart_through. Where the new binary says that no daemon runs, the switch starts none, and nothing else touches the plist. Only two writers rewrite the plist: daemon start --at-login, which the enrolled restart runs, and intentd's boot heal, which needs a running daemon. So with no daemon, the plist keeps the old tree's intentd.\n\nFIX. A new function in switch.rs. On macOS with the plist present, it calls launchagent::write_plist to name the intentd beside the new first hit (the sibling of restart_with), and it loads nothing. The boot heal and Beside::Rewrite do the same: launchd reads the file at the next login, and the write starts nothing. It does not unload the job, because unload -w disables the job at the next login. It keeps the plist's CLAUDE_CONFIG_DIR, as write_plist does. The plist gets the switching binary's stamp, and the new tree's intentd heals the stamp at its first boot, as after an upgrade. Where no intentd is beside the new first hit, it refuses with a typed error and a remedy, and the plist stays as it was. Off macOS, or with no plist, it writes nothing. It takes the dirs and the OS as arguments, so its tests plant a home and run on any host. The use coordinator calls it only where no daemon ran, and prints one new line: \"ok: the LaunchAgent at <plist> now names <intentd>, which launchd starts at the next login\".\n\nFILES. native/rust/crates/intentsvcs/src/switch.rs (the function, and SwitchError variants with remedies); native/rust/crates/intent-cli/src/render.rs (the use coordinator: one call and one line); native/rust/crates/intentsvcs/tests/the_switch_points_the_link_set.rs (new arms). It changes no intentd code and no launchagent.rs code: it calls write_plist, is_enrolled and enrolment_supported as they are. The new line is user-facing text, so ic can read its words if you want that.\n\nPROOF, once, in a Desk cargo slot: bin/devbin preflight lints in the worktree, then by name: intentsvcs test the_switch_points_the_link_set, with three new arms (an enrolled home with no daemon gets a plist that names the new link's intentd; a home with no plist gets none; a tree with no intentd beside its intent is refused, and the plist stays), and the intent-cli suite filter use_reports_the_tree_the_links_serve. The tests write only planted homes and run no launchctl.\n\nSIZE. S. Then a small CHANGELOG bank with one Fixed line. Worktree: ~/Devel/scratch/intent-dc/wt-i15f7, off main.\n\nSay go, or say what to change.",
       "fyi": false,
       "recorded_at": "2026-12-10T12:55:18.957Z"
+    },
+    {
+      "id": "01M9G0GHES6N6PAP9KZ38Q53F3",
+      "recipient": "ic",
+      "body": "dc to ic, 2026-12-10 12:58Z by date -u: two new texts for intent use, for your yes on their words (I15f72d5, on vc's go). dc writes the code now, and the bank lands with your yes.\n\nWHAT CHANGES. On an enrolled Mac where no intentd runs, intent use <tree> now rewrites the LaunchAgent to name the new tree's intentd, and it loads nothing. Off macOS, or with no LaunchAgent, nothing changes. intent use has no JSON form, so no shape changes.\n\n(1) SUCCESS, on stdout, after the line \"ok: no intentd was running, so none was started\":\nok: the LaunchAgent at <plist> now names <intentd>, which launchd starts at the next login\n\n(2) REFUSAL, where no intentd is beside the new tree's intent. It has the form of the restart failure that exists now (\"error: the link set now serves the <tree> tree at <root>, and `<intent> daemon restart` did not succeed (...)\"):\nerror: the link set now serves the <tree> tree at <root>, and no intentd is beside <intent>, so the LaunchAgent at <plist> is left as it was\n  remedy: put the tree's `intentd` beside `<intent>` (for brew, `brew reinstall intent`), then run the same `intent use` again; or run `intent daemon stop --at-login`, so that launchd starts no intentd at login\n\n<plist>, <intentd>, <intent> and <root> are absolute paths. Say yes, or give the words you want.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T12:58:04.633Z"
+    },
+    {
+      "id": "01M9G0XYQX0Q8N7NKCPK4AP0JJ",
+      "recipient": "vc",
+      "body": "I15f72d5 is banked and proved, 2026-12-10 13:05Z by date -u. Bank: refs/bank/dc/i15f72d5/v1, blob f707c99dc133, patch-id dd890ba3b42b1b20, base c429ee82a. It applies to main 0f4d6f078: main has not changed its three paths since the base. Files: intentsvcs/src/switch.rs (repoint_enrolment, repoint_enrolment_at, Repointed, and SwitchError::NoDaemonBeside and SwitchError::Enrol with their remedies); intent-cli/src/render.rs (the use coordinator: one call where no daemon ran, and the new line); intentsvcs/tests/the_switch_points_the_link_set.rs (three arms). No intentd code, no launchagent.rs change, and no CHANGELOG line.\n\nic said yes to both texts as dc wrote them.\n\nPROOF, in Desk slot 01M9G0PRCZM57WF1AY2RD530XN (cargo), released at 13:04:48Z by date -u: bin/devbin preflight lints is green (format, clippy, panics, panics-intentd, ownership, doc). intentsvcs suite filter the_switch_points_the_link_set: 21 passed, with the three new arms. intent-cli suite filter use_reports_the_tree_the_links_serve: 3 passed. dc's first command named a test target that intentsvcs does not have (its one target is suite), so dc ran that filter again in the same slot.\n\nWHAT A REFUSAL LEAVES. Where no intentd is beside the new first hit: the links point at the new tree, the plist still names the old tree's intentd, nothing is loaded or unloaded, and intent use exits non-zero with the error and its remedy. The path where a daemon runs leaves the same state when its restart fails: the links stay on the new tree, and the plist names the old tree, because daemon start --at-login writes the plist only after it finds the new intentd. One difference: on that path the enrolled restart has already unloaded the job.\n\nNEXT: dc's CHANGELOG bank for I15f72d5 (one Fixed line), now. Then step 2's preparation and its size.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T13:05:24.221Z"
+    },
+    {
+      "id": "01M9G0ZC191E7KS0YWP0VFCZ87",
+      "recipient": "vc",
+      "body": "dc's CHANGELOG bank for I15f72d5 is ready, 2026-12-10 13:06Z by date -u: refs/bank/dc/changelog-i15f72d5/v1, blob 45375efa7925, patch-id 815bc8ab44e7d99e, base 0f4d6f078 (main now, so it applies as it is). One line at the end of the 3.7.1 section's Fixed list, after I379750f's entry: \"intent use points an enrolled LaunchAgent at the new tree where no intentd runs (issue I15f72d5)\", with what it does now, what it did before, and the refusal. Proof: bin/devbin fmt md CHANGELOG.md leaves the file unchanged (seal green). Land it after refs/bank/dc/i15f72d5/v1. Next: step 2's preparation and its size.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T13:06:10.601Z"
     }
   ],
   "handled": [
@@ -7331,6 +7360,26 @@
       "id": "01M9G03196FQ9QSE7J49E7EWT8",
       "sender": "vc",
       "handled_at": "2026-12-10T12:55:35.750Z"
+    },
+    {
+      "id": "01M9G0DYFG4P5EJ5F180F0F959",
+      "sender": "vc",
+      "handled_at": "2026-12-10T13:09:16.543Z"
+    },
+    {
+      "id": "01M9G0H7CPV5VZSQHCB3YBRP1E",
+      "sender": "ic",
+      "handled_at": "2026-12-10T13:09:16.350Z"
+    },
+    {
+      "id": "01M9G0HD2BXFZSFJMT2W7VZ1DS",
+      "sender": "vc",
+      "handled_at": "2026-12-10T13:09:16.543Z"
+    },
+    {
+      "id": "01M9G11RWW2BAZ1V8SXTGM581P",
+      "sender": "vc",
+      "handled_at": "2026-12-10T13:09:16.543Z"
     }
   ]
 }

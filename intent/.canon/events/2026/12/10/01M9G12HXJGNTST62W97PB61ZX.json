@@ -1,0 +1,15 @@
+{
+  "id": "01M9G12HXJGNTST62W97PB61ZX",
+  "ts": "2026-12-10T13:07:54.930Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "releasing.md step 2 for 3.7.1, on vc's word (recorded 2026-12-10 13:07Z by date -u): re-drive docs/known-defects.md whole against the pair that build all makes at the frozen HEAD, regenerate the explorer's screenshots, and regenerate both reference halves against v3.7.0. vc freezes main when the last code bank lands, and books build all at that HEAD. dc prepares now what does not need the final pair, and sends vc a size for the whole of step 2. The kit is ~/Devel/scratch/intent-dc/kd371, from refs/bank/dc/kd/next-*."
+  }
+}
