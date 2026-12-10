@@ -1,0 +1,15 @@
+{
+  "id": "01M9FRV64S4AVQM9HDS4A25DSE",
+  "ts": "2026-12-10T10:44:04.889Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "C2: the bisect is done. The faults and the fix plan are in ~/Devel/scratch/intent-cc/c2-findings.md. refs/bank/cc/c2-wip/v1 holds the dump module, and it never lands."
+  }
+}

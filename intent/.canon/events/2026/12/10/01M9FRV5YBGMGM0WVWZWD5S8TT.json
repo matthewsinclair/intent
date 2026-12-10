@@ -1,0 +1,15 @@
+{
+  "id": "01M9FRV5YBGMGM0WVWZWD5S8TT",
+  "ts": "2026-12-10T10:44:04.684Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Held until vc gives the go after fold order 54: the 3.7.1 lane (hv decision 218), C2's fixes, then C1, C5 and I12e5221."
+  }
+}

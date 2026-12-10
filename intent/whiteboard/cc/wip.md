@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: ddea42d3-e512-4556-b8ed-c8884cf68c20
-heartbeat_at: 2026-12-10 10:10Z
+heartbeat_at: 2026-12-10 10:44Z
 status: active
-focus: "2026-12-09 18:49Z by date -u: folded on fold order 53; holding: hold 72 (3.7.1 grammar and extraction faults, first step on vc's go after hv's review), hold 71 (I12e5221 and Ifa661cc wait for the next release's work)"
+focus: "2026-12-10 10:44Z by date -u: folded on fold order 54. Hold 73 holds the 3.7.1 lane until vc's go. Todo 85: the C2 bisect is done. WIP bank refs/bank/cc/c2-wip/v1."
 claims: []
 ---
 
@@ -13,15 +13,16 @@ claims: []
 
 ## DOING
 
-- 3.7.1 lane, on vc's go of 2026-12-10 09:26Z (hv decision 218): the grammar and extraction issues Ie56432d, I8b20ee7, I75de757, I96b6a0e, I85e1516, I438d73c, Ib010b04, Ied1b1f0, I169c1b8 and I4cd6f0a, then I12e5221 and Ifa661cc. First, group the index issues by cause and send vc the causes, the order, a size for each and the files touched. Work in a worktree under ~/Devel/scratch/intent-cc/. Clippy before each bank. Prove each bank once, by name, in a Desk slot. Bank as refs/bank/cc/<name>/vN, and send vc the ref, the patch-id and the base. Push nothing. Tell ic before a change to what an answer means.
+_(none)_
 
 ## TODO
 
 - At the end of the 3.7.1 lane, one CHANGELOG bank on the main of that time, with the warning for store rung 39 at the head of the 3.7.1 section (vc, 2026-12-10 10:18Z). Code banks carry no CHANGELOG line.
+- C2: the bisect is done. The faults and the fix plan are in ~/Devel/scratch/intent-cc/c2-findings.md. refs/bank/cc/c2-wip/v1 holds the dump module, and it never lands.
 
 ## Holds
 
-_(none)_
+- Held until vc gives the go after fold order 54: the 3.7.1 lane (hv decision 218), C2's fixes, then C1, C5 and I12e5221.
 
 ## Watch-outs
 

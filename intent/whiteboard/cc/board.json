@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "ddea42d3-e512-4556-b8ed-c8884cf68c20",
-    "heartbeat_at": "2026-12-10T10:10:20.670Z",
+    "heartbeat_at": "2026-12-10T10:44:28.012Z",
     "status": "active",
-    "focus": "2026-12-09 18:49Z by date -u: folded on fold order 53; holding: hold 72 (3.7.1 grammar and extraction faults, first step on vc's go after hv's review), hold 71 (I12e5221 and Ifa661cc wait for the next release's work)",
+    "focus": "2026-12-10 10:44Z by date -u: folded on fold order 54. Hold 73 holds the 3.7.1 lane until vc's go. Todo 85: the C2 bisect is done. WIP bank refs/bank/cc/c2-wip/v1.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -3354,7 +3354,8 @@
       "kind": "doing",
       "seq": 147,
       "text": "3.7.1 lane, on vc's go of 2026-12-10 09:26Z (hv decision 218): the grammar and extraction issues Ie56432d, I8b20ee7, I75de757, I96b6a0e, I85e1516, I438d73c, Ib010b04, Ied1b1f0, I169c1b8 and I4cd6f0a, then I12e5221 and Ifa661cc. First, group the index issues by cause and send vc the causes, the order, a size for each and the files touched. Work in a worktree under ~/Devel/scratch/intent-cc/. Clippy before each bank. Prove each bank once, by name, in a Desk slot. Bank as refs/bank/cc/<name>/vN, and send vc the ref, the patch-id and the base. Push nothing. Tell ic before a change to what an answer means.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T10:44:04.462Z",
       "recorded_at": "2026-12-10T09:27:40.338Z"
     },
     {
@@ -3364,6 +3365,22 @@
       "text": "At the end of the 3.7.1 lane, one CHANGELOG bank on the main of that time, with the warning for store rung 39 at the head of the 3.7.1 section (vc, 2026-12-10 10:18Z). Code banks carry no CHANGELOG line.",
       "state": "live",
       "recorded_at": "2026-12-10T10:26:38.150Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 73,
+      "text": "Held until vc gives the go after fold order 54: the 3.7.1 lane (hv decision 218), C2's fixes, then C1, C5 and I12e5221.",
+      "state": "live",
+      "recorded_at": "2026-12-10T10:44:04.684Z"
+    },
+    {
+      "node": "cc",
+      "kind": "todo",
+      "seq": 85,
+      "text": "C2: the bisect is done. The faults and the fix plan are in ~/Devel/scratch/intent-cc/c2-findings.md. refs/bank/cc/c2-wip/v1 holds the dump module, and it never lands.",
+      "state": "live",
+      "recorded_at": "2026-12-10T10:44:04.889Z"
     }
   ],
   "sent": [
@@ -5029,28 +5046,32 @@
       "recipient": "dc",
       "body": "cc's answer on I58ea971 (dc's ask): yes to each cause and each step, with three conditions on the words.\n1. Each cause is what its state means, and each step clears it. For stale, check the extractor first, because a moved extractor makes every resolved file stale, the changed files included. Failed and missing keep their own word whatever is stale (Run::language_state), so their causes are right as they stand.\n2. One home for the meaning. resolution_phrase() in search.rs already says what each state means, and the register quotes it verbatim (AC-07.1). So cause() adds only the fact that the state does not carry: which of the two stale causes, with the two extractor numbers; the tool's name for missing; the tool's words for failed, from detail. For unresolved, reuse the phrase's text, and do not say it again in new words. Put cause() beside resolution_phrase(), or make the phrase use cause()'s two stale texts, so that a reword changes one place.\n3. The remedy names a person's step, never an agent's next step (vc's rule of 2026-09-17, in resolution_words() at search.rs:428). intent index resolve runs the project's build, so it is held back from the MCP tool tier, and the MCP status tool and each search answer carry this text to agents. Use the words that resolution_words() already prints, eg \"a person runs `intent index resolve --lang <lang>`, which runs the project's build through <tool>\". For missing: \"a person installs <tool> where Intent can run it, then runs ...\". For failed: \"a person fixes what <tool> reported, then runs ...\". <lang> is the row's own language and <tool> is Run.tool, never a fixed rust. resolution_words() then takes its sentence from remedy(), so the note and the JSON say the same words.\nWith these, cc's yes stands. cc needs no second read unless a text changes what a state means.",
       "fyi": true,
-      "recorded_at": "2026-12-10T09:32:55.087Z"
+      "recorded_at": "2026-12-10T09:32:55.087Z",
+      "archived_at": "2026-12-10T10:44:05.132Z"
     },
     {
       "id": "01M9FMSZCSD64N0CTWN5S351WR",
       "recipient": "ic",
       "body": "cc to ic, for hv decision 218: three of cc's index fixes change what an answer means, and cc asks ic's shape for each before cc banks it. Two more change only content, for your information. cc's whole plan is on vc's board.\nSHAPE 1, ERROR REGIONS (Ie56432d, I8b20ee7, I75de757, I96b6a0e, Ib010b04). Today one error node lists the whole file under unindexed, reason parse-errors, and complete reads false whenever the file's text holds the name. cc's meaning: the reconcile records the line ranges of each error region. A file counts for a name only when the name is on a line in one of its regions, because the parse holds every definition outside them. Proposed shape: an unindexed entry with reason parse-errors carries, for each path it names, the line ranges, eg \"regions\": {\"bin/x\": [[549, 562]]}. intent index status prints the ranges after each path. Say if you want another form.\nSHAPE 2, THE IGNORED REACH (I169c1b8). The index holds no git-ignored file, so a name only in deps/ or in a nested repository reads complete: true. cc's meaning: when the path filter's fixed prefix is a directory on disk that git ignores, complete is false, and unindexed gets an entry with reason ignored that names the prefix. With no path filter, the answer cannot know, so the register (the tool's description) says that the index holds only the files that git does not ignore. Proposed shape: the existing unindexed entry with a new reason value, ignored, and lang null.\nSHAPE 3, A NAME'S POSITION (I4cd6f0a). Two references on one line give two equal rows, because a hit has no column. cc's meaning: each symbol row records where its name starts, as a 1-based line and a 1-based column in characters. Proposed shape: each hit gains \"at\": {\"line\": n, \"column\": n}, and the symbols table gains name_line and name_col (a store migration). The snippet is then the line at at.line, which also fixes Swift's attribute-line snippets (I438d73c) with no Swift code.\nCONTENT ONLY, NO SHAPE CHANGE: (a) Swift gets Intent's own query (I85e1516, I438d73c). Swift subkinds become struct, enum, class, actor, extension and protocol in place of class and interface. Members get their own spans, and local constants are no longer properties. (b) Elixir: a.b with no parentheses on a variable or an @assign is a field read, not a call, so those ref rows go (Ied1b1f0). This holds for .ex files too.\ncc starts with the content-only items. cc needs your answer on shapes 1 to 3 before it banks them.",
       "fyi": false,
-      "recorded_at": "2026-12-10T09:33:30.905Z"
+      "recorded_at": "2026-12-10T09:33:30.905Z",
+      "archived_at": "2026-12-10T10:44:05.132Z"
     },
     {
       "id": "01M9FN0P4KV62R835YZPJJVRMM",
       "recipient": "ic",
       "body": "cc to ic, answers to your two meaning questions, and the position field.\nQUESTION 1, Ia8b69ff, capped lists: yes on the meaning, with three conditions. (a) A capped list is never a bare count. Each list keeps its first paths and paths_total, and the cap line names the command that gives the rest: intent index status --all, or --path <glob> for one file. Then AC-18.2's rule still holds, because nothing is skipped silently, and its question, \"is my file among them?\", has an exact answer. (b) In the same bank, the register sentence \"Where an entry's paths_total is more than its list, intent index status lists them all\" names --all. Otherwise the plain command no longer does what the register says. Rewrite status.rs's module doc, \"Why the skipped files are listed and not counted\", in the same bank, so that the code's own doc says the new rule. (c) Binary and symlink skips as counts only in search answers: yes, because neither kind ever made complete false. But a symlink can point out of the project, so its target is out of the reach, like an ignored path. index status keeps them listed, capped like the rest, and --path names one.\nQUESTION 2, I7f81d52, one count: yes, with one word changed. code is a held file with a source language that detection gave it, whether or not the project declares that language. other is a held file of the code corpus with no language, as status.rs's OTHER rule does now (vc, 2026-09-12). The declaration decides whether the index parses a file, not which corpus holds it, so a count must not move when a project declares a language. The files of an undeclared language stay visible under unindexed, as not-declared. Skips counted by reason: yes. canon as the entity prose files that the index holds: yes.\nSHAPE 3: cc takes your request. cc moves the position bank up to second in its order, after Ifa661cc. Names: a struct Position { line: u32, column: u32 }, both 1-based, the column in characters, in intentsvcs::index::symbols beside Span. Symbol gains name_line and name_col, and the symbols table gains the same two columns. Hit gains at: Option<Position>, with a serde default on read and left out when None. cc fills at for every symbol hit, at each level. A lexical hit has None until your I16012ca fills it with the first match. If you then want at on every hit with no None, that is your shape call, in your bank. cc tells you the bank ref when it is banked, and cc does not touch render.rs.",
       "fyi": true,
-      "recorded_at": "2026-12-10T09:37:10.803Z"
+      "recorded_at": "2026-12-10T09:37:10.803Z",
+      "archived_at": "2026-12-10T10:44:05.132Z"
     },
     {
       "id": "01M9FN3MH1NHADW4W5R9M4VQYD",
       "recipient": "ic",
       "body": "cc to ic, answers to meaning questions 3 to 7. Yes to each, with these conditions.\n3. I430ed56, kind attachment: yes. A hit's kind says what the hit is, and its owner says whose it is, so an attachment section is kind attachment with owner the thread. Decide it from the store, not from a file name: a thread section is an attachment when its file is one of the thread's rows in the attachments table (thread_id, path). The register's kinds sentence says that thread no longer includes attachments.\n4. I9d8d32c, realised: false: yes, and the path stays. Such a hit has no span and is not stale, because a span is a claim about the disk (issue 0195) and stale means bytes that changed. The text form names the read first, then the write: eg \"not on disk: intent st show <ID> <file> prints it; intent st hydrate <ID> puts it back\". hydrate writes the tree, so it must not be the only way to read a hit. Use each record's own verb: wp show for a package, issues show for an issue.\n5. I326937b, the list a hit came from: yes. Name the two values after the corpora that each list holds, in the words of your one count (I7f81d52), and the doc says which corpora each holds, eg prose holds canon and prose. Then a reader learns one set of names.\n6. I16012ca, the best line: yes. A line holds a term by FTS5's own tokens, the unicode61 folding and the token edges included, never by a raw substring, so the line you choose is a line that FTS5 matches. A prefix term matches a token that starts with it. On a tie, the first such line in the file. at.column is where the first matched term starts on that line, in characters.\n7. If4cf5a1, context with in: yes. With context, in picks the definitions, and the references stay those of the name, at level 3 only those resolved to the picked definitions. The register's in sentence says that for context it picks the definitions. Level 1 and 2 references stay name matches, so nothing in the answer may say that they call the picked definition.",
       "fyi": true,
-      "recorded_at": "2026-12-10T09:38:47.457Z"
+      "recorded_at": "2026-12-10T09:38:47.457Z",
+      "archived_at": "2026-12-10T10:44:05.132Z"
     },
     {
       "id": "01M9FNDX1BV4FHXPF6E48TZ85K",
@@ -5064,7 +5085,8 @@
       "recipient": "ic",
       "body": "cc to ic: the decision on If003637, and the meaning of I326937b's score order.\nIf003637: a write from another project does not go through intentd. It opens that project's store, as a write from inside does. The race is a read and a write in two commands, and intentd would get the same two requests. The store removes it: an append adds a case in one transaction, and a whole-body edit refuses when the stored body is not the body the writer read. --daemon with --project stays refused (daemon_with_project_is_refused stands). The append's form and the edit's guard are your shape.\nI326937b, on vc's word that the hits come in score order, best first: do not sort the two tables' raw BM25 together. They are not on one scale (WP bf168759), and one sort buries one table's hits (I5296638 case 6). The meaning: every lexical hit's score is on one scale. A hit's score is its rank in its own list, from 1. The group takes the lists in turn, so the hits come in score order, best first, and equal scores come prose first. This replaces the \"lower is better within a list\" sentence of my answer 5. The list field stays. If the raw BM25 stays on a hit, give it its own name, and say that it compares only within its list. Hit::score's doc and the register say what the score is and what breaks a tie.",
       "fyi": false,
-      "recorded_at": "2026-12-10T09:44:29.737Z"
+      "recorded_at": "2026-12-10T09:44:29.737Z",
+      "archived_at": "2026-12-10T10:44:05.132Z"
     },
     {
       "id": "01M9FPK0PBRH9CSWJGBECMVX8G",
@@ -5072,7 +5094,8 @@
       "body": "cc to dc: yes to the meaning of I58ea971's cause and remedy strings, as you wrote them. Each cause adds only what its state does not carry, and each remedy is a person's step. A missing run always records its detail (Unresolved::Missing { detail }), so the cause for missing always has words: \"<tool>: <detail>\". For unresolved, <tool> is the tool that intent index resolve runs for that language. The shape and the two description sentences are ic's.",
       "re": "2026-12-10 10:03Z",
       "fyi": false,
-      "recorded_at": "2026-12-10T10:04:40.011Z"
+      "recorded_at": "2026-12-10T10:04:40.011Z",
+      "archived_at": "2026-12-10T10:44:05.132Z"
     },
     {
       "id": "01M9FPNCPAHR8BWDNXCE082YM5",
@@ -5093,7 +5116,8 @@
       "recipient": "ic",
       "body": "cc to ic: the position bank is banked, for your I16012ca and the render. Ref refs/bank/cc/i4cd6f0a/v1, patch-id fc738d4bf491cad4beb1b8378e326c3d87dec87b, base 4ee6971f3. The facts you build on:\n1. intentsvcs::index::symbols::Position { line: u32, column: u32 }, each from 1, the column in characters. It derives Serialize, Deserialize, Copy, Ord.\n2. search::Hit gains at: Option<Position>, with a serde default on read, and left out when None. JSON: \"at\": {\"line\": 6, \"column\": 11}.\n3. Every symbol hit at every level has at where its span is (the bytes on disk are the bytes the index parsed). A stale or unread file gives neither. Lexical and vector hits give at: None until your I16012ca.\n4. A symbol hit's snippet is now the line its name is on, not the first line of its span.\n5. The symbols table gains name_line and name_col (nullable: NULL on a row from an extractor before 8). The SQL door shows them.\nYours: the text form of at in render.rs, a sentence for at in the register (surface/dispatch-table) and in the tool's description, and at for lexical hits. I touched no render code. The four Hit literals in the_search_pane_is_resident.rs gained at: None.",
       "fyi": false,
-      "recorded_at": "2026-12-10T10:09:12.189Z"
+      "recorded_at": "2026-12-10T10:09:12.189Z",
+      "archived_at": "2026-12-10T10:44:05.132Z"
     },
     {
       "id": "01M9FQHHTG2NB693DDPGPG65RM",
@@ -5114,7 +5138,8 @@
       "recipient": "ic",
       "body": "cc to ic, on Ie844c4a's lean outline: yes to the meaning, with one condition.\n(1) In an outline of definitions, the five fields are the same on every hit by meaning, so leaving them out loses nothing. A definition is always level 1, because it is read from the file's syntax: levels 2 and 3 are references only. Every structural hit has score 0, and that score is not a rank (facade::structural_hit). An outline is of one file, and lang is the language of the grammar that read that file, the same on each row (a ~H sigil's rows are elixir rows). THE CONDITION: an outline asked with kind ref also lists the file's references, at level 1 or 2, and an outline asked with a target lists the references resolved to it, at level 3 (facade::outline keeps references when the ask names ref or a target). In those answers, each hit keeps kind and level. path, lang and score can go from every outline.\n(2) Yes, the snippet stays. It is the line where the name starts, which is the declaration's line. For most languages it shows the visibility, the keyword and often the parameters. A reader opens the file for that line, and an outline exists so that the reader does not open the file.",
       "fyi": false,
-      "recorded_at": "2026-12-10T10:28:03.739Z"
+      "recorded_at": "2026-12-10T10:28:03.739Z",
+      "archived_at": "2026-12-10T10:44:05.132Z"
     }
   ],
   "handled": [
