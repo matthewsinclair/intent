@@ -1,0 +1,15 @@
+{
+  "id": "01M9G6JRRD19541628D2JP5S3E",
+  "ts": "2026-12-10T14:44:09.101Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-10, first-hand to cc in cc's window, cc's stamp 14:43Z by date -u; relayed to vc by cc on the board and by live message; recorded 2026-12-10 14:44Z by date -u; hv's words, and the rest vc's) REMOVE cc's FIVE LANDED 3.7.1 WORKTREES NOW. hv: \"remove the five landed worktrees now\". cc removed wt-371-zbase, wt-371-lane, wt-371-digest, wt-371-c5 and wt-371-changelog under ~/Devel/scratch/intent-cc/ with git worktree remove, never --force. Before each removal, cc checked from outside the worktree that it held only its bank and that the bank had landed whole. Each worktree's state is under refs/attic/cc/wt-371-<name>/v1 (decision 98), and no stash is left."
+  }
+}

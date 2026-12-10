@@ -10552,6 +10552,11 @@
       "id": "01M9G64S3E8EPTE05RE9N2GQT3",
       "sender": "cc",
       "handled_at": "2026-12-10T14:37:48.876Z"
+    },
+    {
+      "id": "01M9G6HZXN4CE87A71R0FBW2D3",
+      "sender": "cc",
+      "handled_at": "2026-12-10T14:44:09.797Z"
     }
   ]
 }

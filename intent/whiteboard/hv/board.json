@@ -2222,6 +2222,14 @@
       "text": "(hv, 2026-12-10, in gladstone-desk's window, read by 14:08:42Z on the Desk's date -u; relayed to vc by the Desk; recorded 2026-12-10 14:10Z by date -u; hv chose the option \"Issue after 3.7.1\", and the option's meaning is the Desk's wording) A --project FLAG FOR EVERY INTENT COMMAND IS ISSUE I177f67b, FOR THE RELEASE AFTER 3.7.1. It asks for --project on every intent command, as git -C does for git. 3.7.1 ships the fix for the issues family only (If003637, ic's group B), and the cut does not wait for I177f67b. I177f67b stays open through the 3.7.1 cut by hv's word, so it is not one of the open issues that 3.7.1 must close (hv decision 218). hv's use case, read in the Desk's window: \"this would allow any project to add an issue in a referenced project simply by adding --project {prj} to a command\".",
       "state": "live",
       "recorded_at": "2026-12-10T14:10:27.926Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 229,
+      "text": "(hv, 2026-12-10, first-hand to cc in cc's window, cc's stamp 14:43Z by date -u; relayed to vc by cc on the board and by live message; recorded 2026-12-10 14:44Z by date -u; hv's words, and the rest vc's) REMOVE cc's FIVE LANDED 3.7.1 WORKTREES NOW. hv: \"remove the five landed worktrees now\". cc removed wt-371-zbase, wt-371-lane, wt-371-digest, wt-371-c5 and wt-371-changelog under ~/Devel/scratch/intent-cc/ with git worktree remove, never --force. Before each removal, cc checked from outside the worktree that it held only its bank and that the bank had landed whole. Each worktree's state is under refs/attic/cc/wt-371-<name>/v1 (decision 98), and no stash is left.",
+      "state": "live",
+      "recorded_at": "2026-12-10T14:44:09.101Z"
     }
   ],
   "sent": [],
