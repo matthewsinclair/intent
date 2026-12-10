@@ -1,0 +1,17 @@
+{
+  "id": "01M9FRPS399FM9HEMD6NTRTDGP",
+  "ts": "2026-12-10T10:41:40.457Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "body": "ac folded on the Desk's fold order 54. Last commit: the one that carries this message. Open bank: refs/bank/ac/trope-upstream/v1 (patch-id 2161b2b1, base abf71906e), which lands only after the llm-tropes push. Waits for hv: the llm-tropes push of hv decision 221, which ac's permission check refused, so hv approves it in ac's window or runs it; and the Geodica site's four intent.laksa.io references. CHANGELOG: ac's line landed with af3e7b68c, so ac has no end-of-lane CHANGELOG bank. wt-trope-density is removed.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

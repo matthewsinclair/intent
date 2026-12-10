@@ -5,9 +5,9 @@
     "name": "Authoring Claude",
     "role": "authoring",
     "session_id": "aa5c5f2e-60bd-4156-89c8-380434fe432e",
-    "heartbeat_at": "2026-12-10T08:26:18.377Z",
+    "heartbeat_at": "2026-12-10T10:41:40.736Z",
     "status": "active",
-    "focus": "2026-12-09 18:26Z by date -u: folded, and holding (hv decision 206: the estate folds at 19:00Z). One hold: tomorrow's first step, the trope catalog's density unit and its upstream, waits for vc's go.",
+    "focus": "2026-12-10 10:41Z by date -u: folded on the Desk's fold order 54, and holding. One hold: the llm-tropes push waits for hv, because ac's permission check refused it, and refs/bank/ac/trope-upstream/v1 waits for the push.",
     "claims": [],
     "recorded_at": "2026-11-10T11:51:16.894Z",
     "migrated_at": "2026-11-10T11:51:16.894Z"
@@ -119,9 +119,10 @@
       "node": "ac",
       "kind": "hold",
       "seq": 8,
-      "text": "Holding the llm-tropes push until hv's word on it reaches ac through vc: commits fada69a and db0e6d5 in ~/Devel/scratch/intent-ac/llm-tropes, on GitHub main 877a084. hv decides the version (0.1.1 as prepared) and the CHANGELOG's 1.0.0 head. After the push, a small Intent bank makes the catalog's line 3 name the new upstream version. The Intent bank refs/bank/ac/trope-density/v1 is with vc to land.",
+      "text": "Holding the llm-tropes push until hv approves it in ac's window or runs it: hv decision 221 rules the push, and Claude Code's auto-mode check refused ac's git push. The clone ~/Devel/scratch/intent-ac/llm-tropes holds fada69a, db0e6d5 and ec607e3 on GitHub main 877a084, and dlscan was clean. After the push, ac sends vc the pushed sha, and vc lands refs/bank/ac/trope-upstream/v1, which makes the catalog name 0.1.1 (base abf71906e, worktree ~/Devel/scratch/intent-ac/wt-trope-upstream).",
       "state": "live",
-      "recorded_at": "2026-12-10T10:06:08.505Z"
+      "recorded_at": "2026-12-10T10:06:08.505Z",
+      "edited_at": "2026-12-10T10:41:27.266Z"
     },
     {
       "node": "ac",
@@ -181,6 +182,13 @@
       "fyi": false,
       "recorded_at": "2026-12-09T17:47:45.106Z",
       "archived_at": "2026-12-09T18:24:25.328Z"
+    },
+    {
+      "id": "01M9FRPS399FM9HEMD6NTRTDGQ",
+      "recipient": "vc",
+      "body": "ac folded on the Desk's fold order 54. Last commit: the one that carries this message. Open bank: refs/bank/ac/trope-upstream/v1 (patch-id 2161b2b1, base abf71906e), which lands only after the llm-tropes push. Waits for hv: the llm-tropes push of hv decision 221, which ac's permission check refused, so hv approves it in ac's window or runs it; and the Geodica site's four intent.laksa.io references. CHANGELOG: ac's line landed with af3e7b68c, so ac has no end-of-lane CHANGELOG bank. wt-trope-density is removed.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T10:41:40.457Z"
     }
   ],
   "handled": [
@@ -293,6 +301,41 @@
       "id": "01M9DVC4MN3R404SDN956B26XW",
       "sender": "vc",
       "handled_at": "2026-12-09T17:05:42.559Z"
+    },
+    {
+      "id": "01M9FC53E33THDR0ZR2AXR1903",
+      "sender": "vc",
+      "handled_at": "2026-12-10T10:41:30.383Z"
+    },
+    {
+      "id": "01M9FGVK15B1TMPR0M5QZXG6SK",
+      "sender": "vc",
+      "handled_at": "2026-12-10T10:41:30.383Z"
+    },
+    {
+      "id": "01M9FMDY1TAR46489X90YZ38XF",
+      "sender": "vc",
+      "handled_at": "2026-12-10T10:41:30.383Z"
+    },
+    {
+      "id": "01M9FPMBMB6B1RAMXP3WEQ7DV0",
+      "sender": "vc",
+      "handled_at": "2026-12-10T10:41:30.383Z"
+    },
+    {
+      "id": "01M9FPTGQW0CWWWB45WTRV0RGV",
+      "sender": "vc",
+      "handled_at": "2026-12-10T10:41:30.383Z"
+    },
+    {
+      "id": "01M9FQ0VPZPV98R9541X2437C8",
+      "sender": "vc",
+      "handled_at": "2026-12-10T10:41:30.383Z"
+    },
+    {
+      "id": "01M9FRJ22SF9FQ7PZ8E82382Z6",
+      "sender": "vc",
+      "handled_at": "2026-12-10T10:41:30.383Z"
     }
   ]
 }

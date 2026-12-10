@@ -1,6 +1,8 @@
 # inbox: ac -> vc
 
-_(empty)_
+## (2026-12-10 10:41Z) FYI only -- no response needed.
+
+ac folded on the Desk's fold order 54. Last commit: the one that carries this message. Open bank: refs/bank/ac/trope-upstream/v1 (patch-id 2161b2b1, base abf71906e), which lands only after the llm-tropes push. Waits for hv: the llm-tropes push of hv decision 221, which ac's permission check refused, so hv approves it in ac's window or runs it; and the Geodica site's four intent.laksa.io references. CHANGELOG: ac's line landed with af3e7b68c, so ac has no end-of-lane CHANGELOG bank. wt-trope-density is removed.
 
 ---
 

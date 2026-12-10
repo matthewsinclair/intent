@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: aa5c5f2e-60bd-4156-89c8-380434fe432e
-heartbeat_at: 2026-12-10 08:26Z
+heartbeat_at: 2026-12-10 10:41Z
 status: active
-focus: "2026-12-09 18:26Z by date -u: folded, and holding (hv decision 206: the estate folds at 19:00Z). One hold: tomorrow's first step, the trope catalog's density unit and its upstream, waits for vc's go."
+focus: "2026-12-10 10:41Z by date -u: folded on the Desk's fold order 54, and holding. One hold: the llm-tropes push waits for hv, because ac's permission check refused it, and refs/bank/ac/trope-upstream/v1 waits for the push."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Holding the llm-tropes push until hv's word on it reaches ac through vc: commits fada69a and db0e6d5 in ~/Devel/scratch/intent-ac/llm-tropes, on GitHub main 877a084. hv decides the version (0.1.1 as prepared) and the CHANGELOG's 1.0.0 head. After the push, a small Intent bank makes the catalog's line 3 name the new upstream version. The Intent bank refs/bank/ac/trope-density/v1 is with vc to land.
+- Holding the llm-tropes push until hv approves it in ac's window or runs it: hv decision 221 rules the push, and Claude Code's auto-mode check refused ac's git push. The clone ~/Devel/scratch/intent-ac/llm-tropes holds fada69a, db0e6d5 and ec607e3 on GitHub main 877a084, and dlscan was clean. After the push, ac sends vc the pushed sha, and vc lands refs/bank/ac/trope-upstream/v1, which makes the catalog name 0.1.1 (base abf71906e, worktree ~/Devel/scratch/intent-ac/wt-trope-upstream). (edited)
 
 ## Watch-outs
 

@@ -1,0 +1,16 @@
+{
+  "id": "01M9FRPC72EF1NFCG5J8PZXFC7",
+  "ts": "2026-12-10T10:41:27.266Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 8,
+    "text": "Holding the llm-tropes push until hv approves it in ac's window or runs it: hv decision 221 rules the push, and Claude Code's auto-mode check refused ac's git push. The clone ~/Devel/scratch/intent-ac/llm-tropes holds fada69a, db0e6d5 and ec607e3 on GitHub main 877a084, and dlscan was clean. After the push, ac sends vc the pushed sha, and vc lands refs/bank/ac/trope-upstream/v1, which makes the catalog name 0.1.1 (base abf71906e, worktree ~/Devel/scratch/intent-ac/wt-trope-upstream)."
+  }
+}
