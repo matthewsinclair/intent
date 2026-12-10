@@ -10,7 +10,7 @@ Run `/in-session` immediately after session start and after every `/compact` or 
 
 ## Finding code
 
-The "Finding code" section of AGENTS.md is the rule. In Claude Code, use the MCP tool `mcp__intent__intent_search` in place of the CLI. Where the project has no `intent` server, use the CLI. Set `lang` to the language of the code: `lang` and `path` narrow what the answer must cover, and `complete` is judged for that reach alone. When the answer says `complete: false`, grep the files that it lists, and trust the index for every other file. It lists them under `index.unindexed[].paths`, under `index.stale`, and under `index.skipped` where the reason is `too-large` or `unreadable`.
+The "Finding code" section of AGENTS.md is the rule. In Claude Code, use the MCP tool `mcp__intent__intent_search` in place of the CLI. Where the project has no `intent` server, use the CLI. Set `lang` to the language of the code: `lang` and `path` narrow what the answer must cover, and `complete` is judged for that reach alone. When the answer says `complete: false`, grep the files that it lists, and trust the index for every other file. It lists them under `index.unindexed[].paths`, under `index.stale`, and under `index.skipped[].paths`. For a file with parse errors, `index.unindexed[].error_lines` names the lines to read: the index holds each symbol outside them.
 
 ## Session hooks
 
