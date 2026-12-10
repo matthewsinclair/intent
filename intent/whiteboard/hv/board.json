@@ -2125,6 +2125,14 @@
       "text": "(hv, 2026-12-10, first-hand in vc's window; recorded 2026-12-10 09:00Z by date -u; hv's word verbatim in quotes, the rest vc's) vc TRUSTS THE NEW TAP ON RHADAMANTH. hv: \"yes\". It answers vc's question: does vc run brew trust builtwith-intent/intent on rhadamanth, and check that brew info intent then names the new tap? Homebrew had moved rhadamanth's tap at about 08:26Z, in an update, and had dropped the old name's trust. vc ran brew trust builtwith-intent/intent: \"Trusted tap: builtwith-intent/intent\", rc 0. The checks after it: brew tap lists builtwith-intent/intent and no matthewsinclair/intent; brew info intent shows builtwith-intent/intent/intent 3.7.0, Tap: builtwith-intent/intent; brew info --cask intent-app loads from builtwith-intent/homebrew-intent; intent --version reads 3.7.0 (brew, 00d7b75bd5cd) release; launchd's com.matthewsinclair.intentd is running. hv also asked whether the devvm work needs the change, and said that ae-vc is running. vc sent agentic-engineering-vc the facts and the two changes.",
       "state": "live",
       "recorded_at": "2026-12-10T09:00:58.809Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 217,
+      "text": "(hv, 2026-12-10, first-hand in vc's window; recorded 2026-12-10 09:07Z by date -u; hv's word verbatim in quotes, the rest vc's) THE HOMEBREW FORMULA AND CASK GET NEW DESCRIPTIONS IN 3.7.1. hv: \"Yes\". It answers vc's question: does dc change the two Homebrew descriptions, in STb92d4cd package 5d63c5c9, to vc's wording? The formula's desc becomes \"Keeps the reason for your code in the repository\", from the site's meta description, in place of \"Steel thread process for helping LLMs help you work with your code\". The cask's desc becomes \"Menubar app for Intent\", in place of \"Menubar app for Intent's steel thread process\". Homebrew's audit flags a description that starts with an article, so the site's headline is not used as it is. The tap gets them at the 3.7.1 cut, when the formula and the cask are rendered again.",
+      "state": "live",
+      "recorded_at": "2026-12-10T09:07:20.258Z"
     }
   ],
   "sent": [],

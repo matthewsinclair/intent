@@ -1,0 +1,15 @@
+{
+  "id": "01M9FKA1J2E4BYBSQ83RT04AAX",
+  "ts": "2026-12-10T09:07:20.258Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-10, first-hand in vc's window; recorded 2026-12-10 09:07Z by date -u; hv's word verbatim in quotes, the rest vc's) THE HOMEBREW FORMULA AND CASK GET NEW DESCRIPTIONS IN 3.7.1. hv: \"Yes\". It answers vc's question: does dc change the two Homebrew descriptions, in STb92d4cd package 5d63c5c9, to vc's wording? The formula's desc becomes \"Keeps the reason for your code in the repository\", from the site's meta description, in place of \"Steel thread process for helping LLMs help you work with your code\". The cask's desc becomes \"Menubar app for Intent\", in place of \"Menubar app for Intent's steel thread process\". Homebrew's audit flags a description that starts with an article, so the site's headline is not used as it is. The tap gets them at the 3.7.1 cut, when the formula and the cask are rendered again."
+  }
+}

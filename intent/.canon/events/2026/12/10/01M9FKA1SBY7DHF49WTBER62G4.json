@@ -1,0 +1,17 @@
+{
+  "id": "01M9FKA1SBY7DHF49WTBER62G4",
+  "ts": "2026-12-10T09:07:20.491Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "On hv decision 217: bank v4 of package 5d63c5c9 with two new Homebrew descriptions, for 3.7.1. packaging/homebrew/intent.rb: desc \"Keeps the reason for your code in the repository\". packaging/homebrew/intent-app.rb: desc \"Menubar app for Intent\". Change no other line. Proof: ruby -c on both files, and tests/unit/release_publish.bats by name only if it reads desc. Hold v4 with v3's docs for gyges's run, and tell vc the bank.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
