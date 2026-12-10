@@ -4,12 +4,13 @@
     "moniker": "ac",
     "name": "Authoring Claude",
     "role": "authoring",
-    "session_id": "062cff51-5de4-4e02-a5e2-cae3a6934b78",
-    "heartbeat_at": "2026-12-09T18:26:56.673Z",
+    "session_id": "aa5c5f2e-60bd-4156-89c8-380434fe432e",
+    "heartbeat_at": "2026-12-10T05:56:27.184Z",
     "status": "active",
     "focus": "2026-12-09 18:26Z by date -u: folded, and holding (hv decision 206: the estate folds at 19:00Z). One hold: tomorrow's first step, the trope catalog's density unit and its upstream, waits for vc's go.",
     "claims": [
-      "ST79fa610fc0b4fdde"
+      "ST79fa610fc0b4fdde",
+      "STb92d4cd82c526b26/564b9d98"
     ],
     "recorded_at": "2026-11-10T11:51:16.894Z",
     "migrated_at": "2026-11-10T11:51:16.894Z"
