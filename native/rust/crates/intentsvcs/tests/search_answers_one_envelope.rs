@@ -24,7 +24,7 @@
 use crate::common::{Fixture, sample_thread};
 use intentsvcs::model::Attachment;
 use intentsvcs::model::WbItemKind;
-use intentsvcs::search::{Hit, HitKind, SearchQuery, Tier};
+use intentsvcs::search::{Hit, HitKind, LexicalList, SearchQuery, Tier};
 
 /// A thread whose attachments carry one word twice, so a cap has something to
 /// cap: on a one-hit estate `matched` and `returned` are the same number and
@@ -117,15 +117,15 @@ fn one_tier_is_still_a_group_and_carries_its_own_order() {
   );
   assert_eq!(answer.query, "quokka", "the answer carries the words asked");
 
-  // **RANKED WITHIN THE TIER.** FTS5 ranks best-first and lower is better, so
-  // the scores the envelope publishes must be non-decreasing down the group --
-  // otherwise the surface is showing an order it did not compute.
+  // **RANKED WITHIN THE TIER.** A lexical hit's score is its rank in its own
+  // list, from 1, and lower is better, so the scores the envelope publishes
+  // must be non-decreasing down the group -- otherwise the surface is showing
+  // an order it did not compute.
   //
-  // This fixture holds prose and canon only, so the group comes from one table.
-  // Where code also matches, each table keeps its own rank order and the group
-  // takes the two in turn, because their scores are not on one scale
-  // (ST4ef9a52 WP bf168759, the arm below). The scores are then in order within
-  // each table, and not down the whole group.
+  // This fixture holds prose and canon only, so the group comes from one list.
+  // Where code also matches, the group takes the two lists in turn (ST4ef9a52
+  // WP bf168759), and the ranks keep the whole group in score order (issue
+  // I326937b, the arm below).
   let scores: Vec<f64> = answer.groups[0].hits.iter().map(|hit| hit.score).collect();
   assert!(
     scores.windows(2).all(|pair| pair[0] <= pair[1]),
@@ -133,10 +133,12 @@ fn one_tier_is_still_a_group_and_carries_its_own_order() {
   );
 }
 
-// ST4ef9a52 AT-bf168759.2: where more prose sections than the limit hold a word, and one source
-// file holds it too, a limit of 2 returns the best prose hit and then the code hit.
-#[test]
-fn a_limit_of_two_carries_a_code_hit_beside_the_prose() {
+/// The source file of [`prose_and_code`].
+const CODE_FILE: &str = "src/sign.rs";
+
+/// Three prose files and one source file that each hold `notarytool`, in an
+/// index built from the tree.
+fn prose_and_code() -> (Fixture, intentsvcs::facade::Facade) {
   let fx = Fixture::new();
   for name in ["signing", "release", "notes"] {
     fx.write_file(
@@ -144,13 +146,63 @@ fn a_limit_of_two_carries_a_code_hit_beside_the_prose() {
       "# Signing\n\nThe build runs notarytool before each release.\n",
     );
   }
-  fx.write_file(
-    "src/sign.rs",
-    "// Signing runs notarytool.\nfn submit() {}\n",
-  );
+  fx.write_file(CODE_FILE, "// Signing runs notarytool.\nfn submit() {}\n");
   let mut f = fx.facade();
   f.index_rebuild().expect("the index was built");
-  let code = "src/sign.rs";
+  (fx, f)
+}
+
+/// Issue I326937b: each lexical hit's score is its rank in its own list, from
+/// 1, so the group's hits come in score order, best first, and a tie comes
+/// prose first. Each lexical hit names its list.
+#[test]
+fn the_lexical_hits_come_in_score_order_and_a_tie_comes_prose_first() {
+  let (_fx, f) = prose_and_code();
+  let answer = f
+    .search_all("notarytool", &SearchQuery::default())
+    .expect("the search answered");
+  assert_eq!(answer.groups[0].tier, Tier::Lexical);
+  let hits = &answer.groups[0].hits;
+
+  let scores: Vec<f64> = hits.iter().map(|hit| hit.score).collect();
+  assert!(
+    scores.windows(2).all(|pair| pair[0] <= pair[1]),
+    "the hits are not best first: {scores:?}"
+  );
+  for list in [LexicalList::Prose, LexicalList::Code] {
+    let ranks: Vec<f64> = hits
+      .iter()
+      .filter(|hit| hit.list == Some(list))
+      .map(|hit| hit.score)
+      .collect();
+    let expected: Vec<f64> = (1u32..).take(ranks.len()).map(f64::from).collect();
+    assert!(
+      !ranks.is_empty(),
+      "the word is in the {list:?} list: {hits:?}"
+    );
+    assert_eq!(ranks, expected, "the {list:?} list ranks its hits from 1");
+  }
+  assert!(
+    hits.iter().all(|hit| hit.list.is_some()),
+    "every lexical hit names its list: {hits:?}"
+  );
+  assert_eq!(
+    (hits[0].list, hits[1].list),
+    (Some(LexicalList::Prose), Some(LexicalList::Code)),
+    "the two best hits tie, and the prose hit comes first: {hits:?}"
+  );
+  assert!(
+    hits[1].score <= hits[0].score,
+    "the code hit ties the prose hit: {hits:?}"
+  );
+}
+
+// ST4ef9a52 AT-bf168759.2: where more prose sections than the limit hold a word, and one source
+// file holds it too, a limit of 2 returns the best prose hit and then the code hit.
+#[test]
+fn a_limit_of_two_carries_a_code_hit_beside_the_prose() {
+  let (_fx, f) = prose_and_code();
+  let code = CODE_FILE;
   let limit = 2;
 
   // The control: more prose hits than the limit, so prose first would leave

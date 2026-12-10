@@ -601,6 +601,7 @@ mod tests {
       stale: false,
       realised: true,
       note: None,
+      list: None,
       symbol: None,
     };
     assert_eq!(

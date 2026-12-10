@@ -7003,11 +7003,13 @@ impl Facade {
           _ => None,
         },
         at: None,
-        score: row.rank,
+        // Its rank in its list, which `rank_in_list` gives below.
+        score: 0.0,
         snippet: snippet(&section.body, row.at),
         stale: matches!(located, Located::Moved),
         realised: unrealised.is_none(),
         note: unrealised,
+        list: None,
         symbol: None,
       };
       // **FRESHNESS DESCRIBES THE ANSWER, NOT THE WHOLE INDEX.** A stale row
@@ -7054,11 +7056,13 @@ impl Facade {
           _ => None,
         },
         at: None,
-        score: row.rank,
+        // Its rank in its list, which `rank_in_list` gives below.
+        score: 0.0,
         snippet: snippet(&section.body, row.at),
         stale: matches!(located, Located::Moved),
         realised: true,
         note: None,
+        list: None,
         symbol: None,
       };
       if ask.keeps(&hit) {
@@ -7073,6 +7077,11 @@ impl Facade {
     // are not on one scale. Each list keeps its own rank order, and the group
     // takes one hit from each in turn, prose first, so a cap of 2 or more
     // carries a code hit when one matches. [`crate::search::in_turn`] says why.
+    //
+    // Issue I326937b: each hit's score is its rank in its own list, after the
+    // filters, so the group's scores are on one scale and come best first.
+    crate::search::rank_in_list(&mut hits, crate::search::LexicalList::Prose);
+    crate::search::rank_in_list(&mut code_hits, crate::search::LexicalList::Code);
     let hits = crate::search::in_turn(hits, code_hits);
 
     // **THE STRUCTURAL TIER IS A GROUP AND NOT MORE ENTRIES IN THE LEXICAL
@@ -7378,6 +7387,7 @@ impl Facade {
         stale: false,
         realised: true,
         note: None,
+        list: None,
         symbol: None,
       };
       if ask.keeps(&hit) {
@@ -7579,6 +7589,7 @@ impl Facade {
       stale: false,
       realised: true,
       note: None,
+      list: None,
       symbol: Some(crate::search::SymbolFacts {
         subkind: symbol.subkind.clone(),
         container: symbol.container.clone(),

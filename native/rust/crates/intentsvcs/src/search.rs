@@ -1552,7 +1552,18 @@ pub struct Hit {
   #[serde(default, skip_serializing_if = "Option::is_none")]
   pub at: Option<crate::index::symbols::Position>,
   /// The tier's own ranking quantity, comparable only WITHIN its group.
+  ///
+  /// **A LEXICAL HIT'S SCORE IS ITS RANK IN ITS OWN LIST, FROM 1** (issue
+  /// I326937b). The prose list and the code list each rank by BM25, and the
+  /// two BM25 scales differ, so the group takes the lists in turn. A rank is
+  /// on one scale, so the group's hits come in score order, best first, and a
+  /// tie comes prose first. Every structural hit's score is 0, and a semantic
+  /// hit's is its cosine, highest first.
   pub score: f64,
+  /// The lexical list that a hit came from (issue I326937b). Left out of a
+  /// structural or a semantic hit.
+  #[serde(default, skip_serializing_if = "Option::is_none")]
+  pub list: Option<LexicalList>,
   pub snippet: String,
   /// True exactly when the indexed bytes are no longer on the disk where they
   /// were indexed -- the reason a span is absent, stated rather than left for
@@ -1582,6 +1593,26 @@ pub struct Hit {
   /// What a symbol hit knows beyond its name; absent on every other hit.
   #[serde(flatten, default, skip_serializing_if = "Option::is_none")]
   pub symbol: Option<SymbolFacts>,
+}
+
+/// The two lists that the lexical tier takes in turn, each named for the
+/// corpora that it holds (issue I326937b).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum LexicalList {
+  /// The prose table: the canon and prose corpora.
+  Prose,
+  /// The source table: the code corpus.
+  Code,
+}
+
+/// Give each hit of one lexical list its rank in that list, from 1, in the
+/// order that the list holds them, best first (issue I326937b).
+pub fn rank_in_list(hits: &mut [Hit], list: LexicalList) {
+  for (rank, hit) in (1u32..).zip(hits.iter_mut()) {
+    hit.score = f64::from(rank);
+    hit.list = Some(list);
+  }
 }
 
 /// A hit read with no `realised` field is realised: the field is written only
@@ -2845,6 +2876,7 @@ mod tests {
       stale: false,
       realised: true,
       note: None,
+      list: None,
       symbol: Some(SymbolFacts {
         subkind: "assoc_fn".to_string(),
         container: Some("AddressError".to_string()),
@@ -3016,6 +3048,7 @@ mod tests {
       stale: false,
       realised: true,
       note: None,
+      list: None,
       symbol: Some(SymbolFacts {
         subkind: "call".to_string(),
         container: None,

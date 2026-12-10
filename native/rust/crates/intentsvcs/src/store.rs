@@ -8931,10 +8931,10 @@ impl Store {
         .find(MATCH_MARK)
         .filter(|_| !section.body.contains(MATCH_MARK));
       // **FTS5's OWN RANK, CARRIED RATHER THAN RECOMPUTED.** The rows were
-      // already ordered by it; publishing the quantity that did the ordering
-      // is what lets a surface show a score without inventing one. It is
-      // negative and lower is better, and it is comparable only within this
-      // tier -- which is why the envelope never blends tiers (S4).
+      // already ordered by it. It is negative and lower is better, and it is
+      // comparable only within this table. Issue I326937b: a search gives
+      // each hit its place in this order as its score, not this number,
+      // because the code table's rank is on another scale.
       let rank: f64 = row.get(8)?;
       Ok(SearchRow { section, at, rank })
     })?;

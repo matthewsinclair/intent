@@ -6755,7 +6755,7 @@
           "spellings": ["--limit"],
           "type": "string",
           "value": "<n>",
-          "help": "Return at most n rows; the answer reports both what matched and what came back",
+          "help": "Return at most n rows; the answer reports both what matched and what came back. Lexical hits come best first: each hit's `score` is its rank in its `list` (prose or code), from 1, and the two lists are taken in turn, so a tie comes prose first",
           "disposition": "keep"
         },
         {

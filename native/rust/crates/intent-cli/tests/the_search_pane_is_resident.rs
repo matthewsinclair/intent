@@ -76,6 +76,7 @@ fn answer() -> SearchAnswer {
           stale: false,
           realised: true,
           note: None,
+          list: None,
           symbol: None,
         },
         Hit {
@@ -91,6 +92,7 @@ fn answer() -> SearchAnswer {
           stale: false,
           realised: true,
           note: None,
+          list: None,
           symbol: None,
         },
       ],
@@ -244,6 +246,7 @@ fn the_rows_are_a_pure_function_of_the_envelope() {
       stale: false,
       realised: true,
       note: None,
+      list: None,
       symbol: None,
     }],
   });
@@ -280,6 +283,7 @@ fn a_symbol_hit_names_its_subkind_container_and_level() {
       stale: false,
       realised: true,
       note: None,
+      list: None,
       symbol: Some(SymbolFacts {
         subkind: "call".to_string(),
         container: Some("Other".to_string()),

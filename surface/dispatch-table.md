@@ -3832,7 +3832,7 @@ The DOING / TODO / DONE view of the threads and work packages of every registere
   - `--sql` `<statement>` (string) -- Run ONE read-only SQL statement over this store instead of a text search
     - WP-17 (AC-17.1): the structured door is a FLAG and nothing is auto-detected from the query's first word, because `select` is also a thing a person searches for. A query and `--sql` together is a usage error, and so is neither.
     - **disposition:** keep
-  - `--limit` `<n>` (string) -- Return at most n rows; the answer reports both what matched and what came back
+  - `--limit` `<n>` (string) -- Return at most n rows; the answer reports both what matched and what came back. Lexical hits come best first: each hit's `score` is its rank in its `list` (prose or code), from 1, and the two lists are taken in turn, so a tie comes prose first
     - **disposition:** keep
   - `--outline` `<path>` (string) -- List one file's symbols with their spans, instead of searching for text
     - WP-24 (AC-24.3): the answer grep cannot give. An agent asks what is in a file and reads the whole file to find out; this replaces read-the-file with read-this-span, which is where the saving is. ONE STRUCTURAL GROUP AND NO LEXICAL ONE: the question names a path rather than words, and an empty lexical group would say a text search ran and found nothing. THE JSON NAMES THE FILE ONCE (issue Ie844c4a): `outline` carries the path and the language, and for an outline of definitions alone their kind and level, so each hit carries only what is its own.
