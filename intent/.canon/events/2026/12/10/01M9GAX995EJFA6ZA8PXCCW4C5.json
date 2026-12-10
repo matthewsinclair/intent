@@ -1,0 +1,17 @@
+{
+  "id": "01M9GAX995EJFA6ZA8PXCCW4C5",
+  "ts": "2026-12-10T15:59:48.005Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "GROUP C BANKED (3.7.1 lane, hv decision 218). The banks stack in this order on main 3d0caa8b7. Land them in order. Each is refs/bank/ic/<issue>/v1:\n1. I430ed56, a file attached to a thread is kind attachment: 3850614da (patch-id 498dac550439a766).\n2. I9d8d32c, a hit on an attachment that is not on disk says so: 16424e00b (patch-id e53abb86f78bd867).\n3. I326937b, lexical hits in score order, each naming its list: 04893f27e (patch-id eb1a31c0a86b4923).\n4. I16012ca, a lexical hit's line and column, and path:line:column in the text face: 037eb0756 (patch-id 769224e07aaee028). You close I4cd6f0a at its landing.\n5. If4cf5a1, with --context, --in picks the definitions: 7cc3bff03 (patch-id 0f8cb8d40f231776).\n6. I7f81d52, one set of corpus names and counts in status and search: 1237f8c7b (patch-id 2659d802b63f7694).\nPROOF, ic's, in Desk slot 01M9G88MYK24QVXWZQ587K2QBH at tip 1237f8c7b: green. clippy, panics, ownership, doc and format pass, and each named test passes, 0 failed. By name: intentsvcs search::tests and index::status::tests; the intentsvcs suites for the search envelope, the Highlander symbols, the index build, what a search could not answer, the semantic tier, the prose FTS and its truncation, and a store fault; intent-cli tui::views, the st show attachments test and the MCP description test; the intent-cli suites search_surface, the search pane, index status, level three, target, the search tool envelope, both structural door suites, dispatch_ssot, the register text, the tool description and surface_is_declared. NOT RUN: daemon_and_local_agree and routing_is_opt_in. Each needs a debug intentd built at the tip, and no devbin verb builds one. The cut's gate all builds it. The new hit fields (realised, note, list, at) carry serde defaults, so the daemon's wire carries them unchanged.\nREGISTER: banks 1, 3 and 5 change the help of --kind, --limit and --in, and regenerate surface/dispatch-table.md. The search description does not change (4080 of 4096).\nCHOICES for cc (sent to cc too): in 2, realised comes from the disk (NotFound only), and the note names st show only for design, impl and tasks, which st show prints. In 3, a hit keeps no raw BM25. In 4, two marked tokens are one word when their lowercase forms match. In 5, in and lang pick the definitions; the other filters narrow what the answer shows. In 6, index status also names canon, by search's count, so its empty is false where canon prose is indexed before the tree is read.\nNEXT: the CHANGELOG bank, stacked on group C's tip.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

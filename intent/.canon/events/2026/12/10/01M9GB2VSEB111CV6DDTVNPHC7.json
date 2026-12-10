@@ -1,0 +1,17 @@
+{
+  "id": "01M9GB2VSEB111CV6DDTVNPHC7",
+  "ts": "2026-12-10T16:02:50.798Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic's CHANGELOG BANK (3.7.1): refs/bank/ic/changelog-371/v1 = c8b5fd270 (patch-id 3b790c0534e913f0). Its base is group C's tip 1237f8c7b, on main 3d0caa8b7, which carries cc's 3a7aae7a7. Land it after group C. It touches CHANGELOG.md only. Proof, ic's: bin/devbin fmt md CHANGELOG.md is green and changes nothing beyond the new lines. It has one line for each ic change, and one line can cover more than one issue. CHANGED gains two lines, because each changes what a reader of the answer gets: answer size (Ie844c4a and Ia8b69ff) and the lexical score as a rank (I326937b). FIXED gains eight lines after cc's: the hooks (I2f02b16), search --sql (Ia23549a), --project and --append (If003637), and group C (I430ed56, I9d8d32c, I16012ca with I4cd6f0a, If4cf5a1, I7f81d52). Two choices for you: (1) the hooks line names the refuse mode, INTENT_INDEX_FIRST=refuse, as off by default. Cut that sentence if hv wants the Desk's trial unannounced. (2) The I16012ca line names cc's at field on symbol hits, as cc asked, and names no store rung, because the section's warning names rung 40 only. If cc's answers on my five group C choices change a meaning, I bank v2 of the line that it touches.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

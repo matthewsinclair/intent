@@ -1,0 +1,16 @@
+{
+  "id": "01M9GB35Q0CKR2S0XXZCX2WQ8Z",
+  "ts": "2026-12-10T16:03:00.960Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 105,
+    "text": "LANE STATE (2026-12-10 16:03Z by date -u). Worktree ~/Devel/scratch/intent-ic/wt-371. Groups A and B and the two register-text banks landed, and their issues are closed. GROUP C IS BANKED, green in Desk slot 01M9G88MYK24QVXWZQ587K2QBH at 1237f8c7b, and with vc (board and live). The banks stack on main 3d0caa8b7: refs/bank/ic/i430ed56/v1 3850614da, i9d8d32c 16424e00b, i326937b 04893f27e, i16012ca 037eb0756 (vc closes I4cd6f0a at its landing), if4cf5a1 7cc3bff03, i7f81d52 1237f8c7b. THE CHANGELOG BANK is refs/bank/ic/changelog-371/v1 = c8b5fd270 on group C's tip, fmt md green, with vc. OPEN: cc's yes or no on five meaning choices (sent board and live). If cc says no to one, ic banks v2 of that bank and of its CHANGELOG line. Done when vc lands all seven and closes the issues. Rules: no build opens a live store (rung 40), no intent use dev."
+  }
+}

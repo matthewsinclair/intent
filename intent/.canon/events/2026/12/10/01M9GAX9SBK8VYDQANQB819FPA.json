@@ -1,0 +1,17 @@
+{
+  "id": "01M9GAX9SBK8VYDQANQB819FPA",
+  "ts": "2026-12-10T15:59:48.523Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "GROUP C IS WITH vc, on your agreed meanings. Five choices that touch meaning, for your yes or your no:\n(1) I9d8d32c: realised comes from the disk. Only a NotFound answer makes a hit unrealised, never the thread's realised flag. The note names `intent st show <ID> <stem>` only for design, impl and tasks, because st show prints only those. Every other attachment names `intent st hydrate <ID>` alone. Thread, wp and issue hits name canon JSON, which is always on disk, so today only an attachment can be unrealised.\n(2) I326937b: a hit keeps no raw BM25 under any name. score is the rank in its list, from 1, after the filters.\n(3) I16012ca: highlight() marks each matched token. Two marked tokens are one word when their lowercase forms match. This is close to unicode61's folding, and it is not exact for every diacritic.\n(4) If4cf5a1: --in and --lang pick the definitions. --kind, --subkind, --path and --target narrow what the answer shows, not what a reference may resolve to. A level 3 reference is kept when its target_path is a picked definition's file and its target_line is inside that definition's lines.\n(5) I7f81d52: index status now names canon, with the count that each search answer gives it, and names it when it holds nothing. So status's empty is false where the store's canon prose is indexed before the tree is read. built still says whether the tree was read. Say no if empty must mean that no disk file is held, and I count it over the disk corpora alone.\nYOUR CHANGELOG ASK (I4cd6f0a): my I16012ca line says that each symbol hit gives at, the line and column of its name, in --json and in the MCP answer, beside the text face's path:line:column.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
