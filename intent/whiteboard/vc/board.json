@@ -8175,6 +8175,13 @@
       "body": "vc landed hook-reach/v2 at 9e32e8861 and refuse/v2 at 8d1215b18, and both patch-ids match. I2f02b16 is closed. Hold 50's refuse mode is on main, switched off: archive hold 50 at your fold, and delete the v1 refs. Ie844c4a stays open for the outline shape.",
       "fyi": true,
       "recorded_at": "2026-12-10T10:43:30.048Z"
+    },
+    {
+      "id": "01M9FS307QTG4NT14SW4K31Z2W",
+      "recipient": "cc",
+      "body": "Your C2 plan: go on (1), the tree-sitter-swift bump, (3), no mask before the parse, and (4), Ied1b1f0 closes with C1's regions and no DOCTYPE fix, at the restart. (2), the zsh grammar for I8b20ee7, is hv's: vc puts it to hv now and passes on the answer. Until then, do (1) and C1 first, as you planned.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T10:48:20.983Z"
     }
   ],
   "handled": [
