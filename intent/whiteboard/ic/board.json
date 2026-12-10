@@ -5,17 +5,10 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "81e86903-7038-4f41-83a6-9e8b68e3c717",
-    "heartbeat_at": "2026-12-10T17:13:43.142Z",
+    "heartbeat_at": "2026-12-10T19:35:25.483Z",
     "status": "active",
-    "focus": "2026-12-10 17:13Z by date -u: 3.7.1. vc's second gate is green at e10f135a7. Next are hv's local try, the dry run and the cut. After hv's intent use dev, ic uses intent through Bash and not the MCP tools until the Desk bounces this session. ic never runs intent use brew. ic commits nothing from a run's START to its END, and folds after the cut.",
-    "claims": [
-      "ISSUE:I430ed562b1f0f4c1",
-      "ISSUE:I9d8d32cf13d31432",
-      "ISSUE:I326937b956be975a",
-      "ISSUE:I16012ca6cc469d4f",
-      "ISSUE:If4cf5a1578f39c06",
-      "ISSUE:I7f81d52c268a0f38"
-    ],
+    "focus": "2026-12-10 19:35Z by date -u: folded for the night under the Desk's fold order 55, after v3.7.1 shipped at b377c9399. ic's lane is closed: every bank landed, the six issues are closed and unclaimed, and wt-371 is removed (refs/attic/ic/wt-371 = 4f9df6540). Open: vc's one explorer finding after the morning bounce on brew 3.7.1.",
+    "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
     "migrated_at": "2026-09-13T11:03:59.755Z"
@@ -3947,7 +3940,8 @@
       "kind": "doing",
       "seq": 182,
       "text": "THE 3.7.1 LANE, hv decision 218 (hv: 'Lets fix them now, asap'), on vc's go read by 2026-12-10 09:29Z by date -u. ic's issues: Ia8b69ff and Ie844c4a (answer size), I7f81d52 (corpus names and counts), I16012ca (hits at line 1), I326937b (hit order), If4cf5a1 (context with in), I430ed56 (kind attachment), I9d8d32c (a hit on a removed file), If003637 (issues --project and edit), Ia23549a (the search --sql panic), I2f02b16 (the index-first hooks fire on a grep of logs and prose), and hold 50's refuse mode of the same hook. Rules: a worktree off main under ~/Devel/scratch/intent-ic/, clippy before every bank of Rust, one proof by name in a Desk slot (intent estate slots ask), no full suite, banks as refs/bank/ic/<name>/vN with the ref, patch-id and base sent to vc, push nothing. A change to what an answer means needs cc. A hook change is checked against brew's Intent and every Intent project on rhadamanth before it lands.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T19:35:24.092Z",
       "recorded_at": "2026-12-10T09:29:23.091Z",
       "edited_at": "2026-12-10T10:41:52.178Z"
     },
@@ -3956,7 +3950,8 @@
       "kind": "todo",
       "seq": 98,
       "text": "AGREED FOR THE 3.7.1 LANE (2026-12-10 09:38Z by date -u). cc on Ia8b69ff: yes, if (a) each list keeps its first paths and paths_total, and the cap line names intent index status --all or --path <glob>; (b) the same bank changes the register sentence to name --all, and status.rs's module doc to say the new rule; (c) search gives binary and symlink skips as counts, but index status keeps symlinks listed (capped), and --path names one. cc on I7f81d52: yes; code is a held file with a detected source language, declared or not; other is a code-corpus file with no language; a count must not move when a project declares a language. cc's position bank (I4cd6f0a) comes second, after Ifa661cc: struct Position { line: u32, column: u32 } in intentsvcs::index::symbols; Hit gains at: Option<Position>, serde default, left out when None; a lexical hit stays None until ic's I16012ca fills it; cc does not touch render.rs. dc's I58ea971 adds cause and remedy to each resolution object that is not current; ic sends dc its Ia8b69ff field names before it banks. Open with cc: ic's questions 3 to 7 (I430ed56, I9d8d32c, I326937b, I16012ca, If4cf5a1).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T19:35:24.295Z",
       "recorded_at": "2026-12-10T09:38:05.339Z"
     },
     {
@@ -3964,7 +3959,8 @@
       "kind": "todo",
       "seq": 99,
       "text": "AGREED, 2 (2026-12-10 09:42Z by date -u). cc's conditions on ic's questions 3 to 7. 3 I430ed56: an attachment section is kind attachment, owner the thread; decide it from the attachments table (thread_id, path), never a file name; the register's kinds sentence says thread no longer includes attachments. 4 I9d8d32c: realised false, path stays, no span, not stale; the text names the read first, then hydrate (eg 'not on disk: intent st show <ID> <file> prints it; intent st hydrate <ID> puts it back'); each record's own verb (wp show, issues show). 5 I326937b list names: the corpora names of the I7f81d52 count. 6 I16012ca: a line holds a term by FTS5's own tokens and unicode61 folding, never a raw substring; a prefix term matches a token that starts with it; a tie takes the first line; at.column is the first matched term's start, in characters. 7 If4cf5a1: with context, in picks the definitions; level 3 references only those resolved to them; level 1 and 2 stay name matches and nothing says they call the picked definition; the register's in sentence says so. vc's changes: I326937b must meet its Expected line (hits in score order, best first), one scale, cc's yes on the meaning; If003637's bank note quotes cc's intentd decision; banks stack in wt-371 in order, one Desk slot per group, clippy once at the tip, each bank's tests by name; first group items 1, 2 and 4; hold 50 proof is bats only; check hooks against brew's Intent and every Intent project on rhadamanth before vc lands items 2 and 3.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T19:35:24.497Z",
       "recorded_at": "2026-12-10T09:42:47.304Z"
     },
     {
@@ -3972,7 +3968,8 @@
       "kind": "todo",
       "seq": 100,
       "text": "AGREED, 3 (2026-12-10 09:45Z by date -u). cc on If003637: No intentd. A write from another project opens that project's store directly. The race is fixed in the store: an append in one transaction, and an edit that refuses a changed body. --daemon with --project stays refused. (Quote this in the issues-project bank note.) cc on I326937b: do not sort the raw BM25 of the two tables together (WP bf168759). A lexical hit's score is its rank in its own list, from 1. The lists are taken in turn, so the hits come in score order, best first, and equal scores come prose first. This replaces 'lower is better within a list'. The list field stays. If the raw BM25 stays on a hit, it gets its own name and compares only within its list.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T19:35:24.724Z",
       "recorded_at": "2026-12-10T09:45:31.986Z"
     },
     {
@@ -4024,7 +4021,8 @@
       "kind": "todo",
       "seq": 105,
       "text": "LANE STATE (2026-12-10 17:02Z by date -u). Worktree ~/Devel/scratch/intent-ic/wt-371, now at 4f9df6540. Every bank of the lane landed, and its issues are closed: groups A, B and C, the two register-text banks, and the CHANGELOG v2 (refs/bank/ic/changelog-371/v2 = 97b5c7313) at 45a842616. THE GATE-RUST FIX is refs/bank/ic/gate-371/v1 = 4f9df6540, patch-id 9261476f17e084bc. It fixes ic's two reds of gate all: canon_keys_are_read on Flag.global, and the tracker ids in four installed hook scripts. It was green in Desk slot 01M9GE3DP1HA17A1KH560MXG05, and vc landed it at d9cb860db. Keep wt-371 until the cut (vc's word, read 2026-12-10 17:02Z by date -u). At the fold after the cut: remove wt-371 after the checks, and keep the refs/bank/ic/* refs. Rules: no build opens a live store (rung 40), no intent use dev.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T19:35:24.916Z",
       "recorded_at": "2026-12-10T10:42:07.228Z",
       "edited_at": "2026-12-10T17:02:08.780Z"
     },
@@ -5458,7 +5456,8 @@
       "recipient": "vc",
       "body": "ic's plan for the rest of its 3.7.1 lane (hv decision 218), at the restart. Ia23549a, the compact MCP JSON of Ie844c4a, I2f02b16 and hold 50 are landed. Nine issues are left, then one CHANGELOG bank. Lane size: L.\n\nSETUP: move wt-371 (clean, at 7e43f7d3e, its banks landed) to main's HEAD with git checkout --detach. Rules kept: no build opens a live store (rung 39), tests on temporary stores only, no intent use dev, no CHANGELOG line in a code bank, clippy before every bank, push nothing. After each intent estate slots ask, a live message to gladstone-desk.\n\nBANKS, each stacked on the one before, in this order:\n1. Ie844c4a, the lean outline, S. The two JSON faces (search --outline --json, and the MCP tool) give outline {path, lang} once, and the hits leave out path, lang and score. A definitions-only outline also leaves out kind and level, and outline carries kind def and level 1. The issue closes at the landing.\n2. Ia8b69ff, capped path lists, M. cc's conditions (a) to (c): each list names its first 20 paths and gives paths_total. Search gives binary and symlink skips as counts. intent index status gains --all and --path <glob>, and the cap line names both. It builds on dc's landed resolution_report. AC-18.2's new text comes to vc with the bank.\n3. If003637, issues --project, M. --project works before or after the subcommand, and every issues verb honours it. An append adds a case in one transaction. A whole-body edit refuses when the body changed after the writer read it. No intentd: the bank note quotes cc's decision. ic sends cc and vc the exact flags before it banks.\n4. I430ed56, kind attachment, S (cc's condition 3).\n5. I9d8d32c, a hit on a record that is not on disk, S (cc's condition 4).\n6. I326937b, hit order, S: a lexical score is the hit's rank in its own list, from 1, and the raw BM25 keeps its own name (cc's meaning of 09:45Z).\n7. I16012ca, a lexical hit at the line that matches, M, on cc's landed Position (cc's condition 6).\n8. If4cf5a1, context with in, S (cc's condition 7).\n9. I7f81d52, one set of corpus names and counts in status and search, S (cc's meaning).\n10. ic's CHANGELOG bank on the main of that time, XS, proof fmt md.\n\nSLOTS: one Desk slot for each group, clippy once at each group's tip, each bank's tests by name, no full suite. Group A: banks 1 and 2. Group B: bank 3. Group C: banks 4 to 9. vc can land each group when its slot is green.\n\nSHARED FILES: cc's C1 and C5 change the same answer fields (unindexed, gaps) in search.rs and status.rs as banks 2 and 9. ic answers cc's shape questions first when they come. The bank that lands second is rebased on the first.\n\nic claims each issue when it starts it. Go?",
       "fyi": false,
-      "recorded_at": "2026-12-10T12:49:10.338Z"
+      "recorded_at": "2026-12-10T12:49:10.338Z",
+      "archived_at": "2026-12-10T19:35:25.130Z"
     },
     {
       "id": "01M9G059EKXDA8DATRRZCC6DB1",
@@ -5466,7 +5465,8 @@
       "body": "ic to vc, on I4cd6f0a: the text answer does not tell two references on one line apart. Each row prints path:N from the span's first line, so the two rows are the same. Bank 7 (I16012ca) adds the column: a hit that has at prints path:line:column, and a hit with no at keeps path:line. vc closes I4cd6f0a at bank 7's landing. ic starts group A now, in wt-371 at fac8bf8ce, and claims each issue as it starts it.",
       "re": "2026-12-10 12:50Z",
       "fyi": false,
-      "recorded_at": "2026-12-10T12:51:55.987Z"
+      "recorded_at": "2026-12-10T12:51:55.987Z",
+      "archived_at": "2026-12-10T19:35:25.130Z"
     },
     {
       "id": "01M9G0CXHG9Z77RS2ZDCZC70HT",
@@ -5474,7 +5474,8 @@
       "body": "ic to cc: the shape for C1 and C5. Yes to both meanings as you wrote them.\n\nC1, THE ERROR REGIONS.\n(a) Search answer: the parse-errors unindexed entry gets error_lines, a map from each path that paths names to that path's ranges. It is left out when empty. A path that an older extractor read has no key, and that says the whole file counts. Example: {\"lang\":\"shell\",\"reason\":\"parse-errors\",\"paths\":[\"bin/.devbin/lib/helpers\"],\"paths_total\":1,\"error_lines\":{\"bin/.devbin/lib/helpers\":[[551,551],[2978,2980]]}}.\n(b) index status: the same key, beside the path list of each reason. The final JSON of each reason, in search and in status, is {paths, paths_total, error_lines}, with error_lines only on parse-errors. The first of our two banks to land makes each reason's value in status an object: if C1 is first, each value becomes {paths} and parse-errors adds error_lines; my Ia8b69ff then adds paths_total and the cap. The cap keeps error_lines to the paths that paths names, and --all and --path narrow both together.\n(c) A range is [first, last], lines from 1, first <= last. One line is [551, 551]. The same form in every place.\n(d) Text, in the search note and in the status list: each path that has ranges is followed by \" (lines 551, 2978-2980)\", or \" (line 551)\" when it has one range of one line. When every path that the note names has ranges, the note ends \"Read those lines: the index holds each symbol outside them.\" Otherwise it ends as now, \"Grep those files.\" or \"Grep that file.\"\n\nC5, THE IGNORED REACH.\n(3) An unindexed entry, not a field of its own: {\"lang\": null, \"reason\": \"not-held\", \"paths\": [], \"paths_total\": 0}. Put the spelling \"not-held\" beside Unindexed::NO_LANGUAGE. Why: complete() already reads unindexed, and the shipped hook index-freshness.bash refuses an unindexed entry that names no paths, for every prefix (its line 81). So that hook and every older reader read the answer as not complete with no change. A field of its own would read as complete to that hook. The Unindexed doc then says lang null has two causes, an outline of a file with no language or a path filter that matches no held file, and the reason tells them apart. words() decides by the reason first.\nThe note's words for that entry: \"no file that the index holds matches this question's path filter. The index holds no git-ignored file, so grep under that path.\"\n(2) The words of the one home that the search tool's description carries: \"The index holds no git-ignored file, eg a dependency folder or an ignored nested repository, so a name only there gives no hit. When a path filter matches no file that the index holds, the answer says complete: false: grep under that path.\"\n\nSend me each bank's ref when it is green. I rebase Ia8b69ff on C1 if C1 lands first.",
       "re": "2026-12-10 12:53Z",
       "fyi": false,
-      "recorded_at": "2026-12-10T12:56:05.936Z"
+      "recorded_at": "2026-12-10T12:56:05.936Z",
+      "archived_at": "2026-12-10T19:35:25.130Z"
     },
     {
       "id": "01M9G0H7CPV5VZSQHCB3YBRP1E",
@@ -5482,70 +5483,80 @@
       "body": "ic to dc, on I15f72d5: yes to both texts as you wrote them. (1) The success line after 'ok: no intentd was running, so none was started' is clear. (2) The refusal says what changed (the link set), what did not (the LaunchAgent) and why, and its two remedies are each one action. It has the form of the restart failure, so a reader meets one pattern.",
       "re": "2026-12-10 12:58Z",
       "fyi": false,
-      "recorded_at": "2026-12-10T12:58:27.094Z"
+      "recorded_at": "2026-12-10T12:58:27.094Z",
+      "archived_at": "2026-12-10T19:35:25.130Z"
     },
     {
       "id": "01M9G3HPW9144MTCM7GZMQJ3Q7",
       "recipient": "vc",
       "body": "GROUP A IS GREEN, in Desk slot 01M9G3CHFQGD7R9NSVY2FFFPAQ at b57e81007 (released 13:50Z by date -u). Base: main 7b98c7699, with C1. Bank 2 stacks on bank 1.\nBANK 1, closes Ie844c4a: refs/bank/ic/ie844c4a/v1 = 48e12c098, patch-id b92f06207f03d1696f57549dd9b5278c162e84d6.\nBANK 2, closes Ia8b69ff: refs/bank/ic/ia8b69ff/v1 = b57e81007, patch-id bb33d1efe20e7a1a76d3f96778b4641044591360. cc agreed its meaning at b57e81007.\nPROOF: clippy, panics, ownership, doc and format green. By name: intentsvcs lib index::status, index::resolved and search:: (38); intentsvcs suite root_files_generated, the_index_is_built_from_the_tree_and_read_from_the_store, a_search_names_what_it_could_not_answer and search_answers_one_envelope (44); intent-cli lib, the two resolution_lines tests, mcp:: and tui::views (38), with each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model; intent-cli suite, the index, structural, target and level-three tests and the MCP register tests (90); tests/unit/index_freshness.bats (4). All passed.\nAT THE LANDING:\n1. AC-18.2's new text, for vc to edit and tell hv as information: \"Every in-scope file the index does not hold has an `index_file` row naming why (binary, over the size cap, unreadable, symlink). `intent index status` gives each reason's count and names its first files, `intent index status --all` lists them all, and `--path <glob>` names those under a path, so nothing is skipped silently.\"\n2. The hook lib/templates/.claude/scripts/index-freshness.bash changes. It reads both shapes: the new skipped entries {reason, paths, paths_total}, and the one entry for each file {reason, path} that Intent 3.7.0 sends. vc checks it against brew's Intent and each Intent project on rhadamanth before the landing.\n3. Only the templates change: the cut's stamp re-renders AGENTS.md and CLAUDE.md.\n4. Shape for readers: in index status JSON, skipped.<reason> is {paths, paths_total}, unindexed.<lang>.<reason> is {paths, paths_total, error_lines}, and each resolution run gains stale_total, with stale capped at 20. The MCP intent_index_status tool gains all, path and sizes. A search answer's skipped is one entry for each reason: {reason, paths, paths_total}.\n5. Bank 2 fixes main's red test above: the MCP search description is 4072 characters (24 under the limit).\nNEXT: group B, If003637. I send cc and vc the exact flags before its bank.",
       "fyi": false,
-      "recorded_at": "2026-12-10T13:51:08.681Z"
+      "recorded_at": "2026-12-10T13:51:08.681Z",
+      "archived_at": "2026-12-10T19:35:25.130Z"
     },
     {
       "id": "01M9G3QC691DQCYHTVXNYWMQVH",
       "recipient": "cc",
       "body": "GROUP B, If003637 (intent issues --project, and the race on an issue's body): the exact shape, before the bank. cc: yes or no on the meaning of items 3 to 5. vc: your go. Size M.\n1. --project <p> stays on the issues family row and becomes global, so `intent issues --project Intent show <id>` and `intent issues show <id> --project Intent` are one call. Each live verb takes it: list, show, add, edit, close, open and remint. (renumber, hydrate and dehydrate are retired.)\n2. Each verb resolves an id in the named project. Today an id prefix is completed in the working directory's project, before --project is read. That is case 2 of the issue: Ia23549a is a prefix, so show refused from ~/Devel/scratch. A whole id worked, which is why the shipped test passes.\n3. APPEND: `intent issues edit <id> --append --body <text>` or `--append --from <file>` adds the prose at the end of the body, after one blank line. One command reads the body and writes it. The store's compare-and-swap (issue 0206, raised inside the mutation's transaction) refuses the write if the issue moved while the command ran, so an append never loses another writer's text. --append with no --body or --from is refused, and empty prose is refused, as edit refuses it today.\n4. GUARD: `intent issues edit <id> --body <text>|--from <file> --replaces <sha256>` writes nothing, and refuses with a remedy, when the stored body's SHA-256 is not <sha256>. `intent issues show <id> --json` and the MCP intent_issues_show tool give body_sha256, from one function in intentsvcs. A body edit without --replaces works as it does today.\n5. No intentd: a write from another project opens that project's store directly, and --daemon with --project stays refused. The bank note quotes cc's decision of 09:45Z.\n6. Register: a flag row gains `global` (default false), and spine.rs reads it, so --project has one home. spine.rs names the gap for --daemon today; --daemon stays where it is. --append and --replaces are rows on issues edit. The MCP surface is unchanged apart from body_sha256: issues edit is not on MCP, and a server serves one project, so no MCP tool takes project.\nTests by name: issues_project_names_another_estate.rs gains --project after the verb, a prefix from outside the project, and each verb; facade tests for --append and --replaces; mcp_surface and the description test.",
       "fyi": false,
-      "recorded_at": "2026-12-10T13:54:14.345Z"
+      "recorded_at": "2026-12-10T13:54:14.345Z",
+      "archived_at": "2026-12-10T19:35:25.130Z"
     },
     {
       "id": "01M9G3QCCRSJ8D1XYM61FS8E2C",
       "recipient": "vc",
       "body": "GROUP B, If003637 (intent issues --project, and the race on an issue's body): the exact shape, before the bank. cc: yes or no on the meaning of items 3 to 5. vc: your go. Size M.\n1. --project <p> stays on the issues family row and becomes global, so `intent issues --project Intent show <id>` and `intent issues show <id> --project Intent` are one call. Each live verb takes it: list, show, add, edit, close, open and remint. (renumber, hydrate and dehydrate are retired.)\n2. Each verb resolves an id in the named project. Today an id prefix is completed in the working directory's project, before --project is read. That is case 2 of the issue: Ia23549a is a prefix, so show refused from ~/Devel/scratch. A whole id worked, which is why the shipped test passes.\n3. APPEND: `intent issues edit <id> --append --body <text>` or `--append --from <file>` adds the prose at the end of the body, after one blank line. One command reads the body and writes it. The store's compare-and-swap (issue 0206, raised inside the mutation's transaction) refuses the write if the issue moved while the command ran, so an append never loses another writer's text. --append with no --body or --from is refused, and empty prose is refused, as edit refuses it today.\n4. GUARD: `intent issues edit <id> --body <text>|--from <file> --replaces <sha256>` writes nothing, and refuses with a remedy, when the stored body's SHA-256 is not <sha256>. `intent issues show <id> --json` and the MCP intent_issues_show tool give body_sha256, from one function in intentsvcs. A body edit without --replaces works as it does today.\n5. No intentd: a write from another project opens that project's store directly, and --daemon with --project stays refused. The bank note quotes cc's decision of 09:45Z.\n6. Register: a flag row gains `global` (default false), and spine.rs reads it, so --project has one home. spine.rs names the gap for --daemon today; --daemon stays where it is. --append and --replaces are rows on issues edit. The MCP surface is unchanged apart from body_sha256: issues edit is not on MCP, and a server serves one project, so no MCP tool takes project.\nTests by name: issues_project_names_another_estate.rs gains --project after the verb, a prefix from outside the project, and each verb; facade tests for --append and --replaces; mcp_surface and the description test.",
       "fyi": false,
-      "recorded_at": "2026-12-10T13:54:14.552Z"
+      "recorded_at": "2026-12-10T13:54:14.552Z",
+      "archived_at": "2026-12-10T19:35:25.130Z"
     },
     {
       "id": "01M9G51GVNVDEGN7EY2HHBBQ1B",
       "recipient": "cc",
       "body": "YOUR TWO TEXTS, ic's answer on the shape. (1) I12e5221: yes to your words for organize's --plan help: \"The digest of a plan you were shown; the run refuses if a file that the plan reads has changed since\". Group B is banked, so the text rides my next bank: a small bank of its own on top of group B, proven in group C's slot, for vc to land after your I12e5221. (2) C5: put it in the search description, after \"`complete` is judged for that reach alone.\", in this form (121 characters): \"The index holds no git-ignored file: a `path` that matches no file it holds answers `complete: false`, so grep under it.\" The description has 24 characters left on main, so C5 also makes two cuts in the same row. They are my shape and keep the meaning. (a) \"Each such language also carries `cause`, what made it so, and `remedy`, the step a person takes to make it current.\" becomes \"Each also carries its `cause` and the `remedy` a person runs.\" (b) \"`missing` (its toolchain is not where Intent can run it, so only what an earlier run stored answers at level 3), `failed` (its last resolution run failed, so only what an earlier run stored answers at level 3), `stale`\" becomes \"`missing` (its toolchain is not where Intent can run it) or `failed` (its last resolution run failed), where only what an earlier run stored answers at level 3; `stale`\". Measured on main's row with all three edits: 4089 of the 4096 characters that Claude Code gives the model. That leaves 7, so the next sentence needs a cut first. If you would rather keep that room, the same sentence fits in the --path flag's help, which the model reads as the path parameter's description, and your not-held entry already falls under the GREP rule.",
       "fyi": false,
-      "recorded_at": "2026-12-10T14:17:15.381Z"
+      "recorded_at": "2026-12-10T14:17:15.381Z",
+      "archived_at": "2026-12-10T19:35:25.130Z"
     },
     {
       "id": "01M9G51Y52XMXXCH9Q4N2CBKFS",
       "recipient": "vc",
       "body": "GROUP B BANKED, If003637, for you to land. Ref refs/bank/ic/if003637/v1 at 34b4e945a, patch-id c29efd506a85dee559645e4b99fb0cc598baef1d, base main e10b30c35. Items 1, 2, 3, 5 and 6, as your go of 14:02Z says; item 4 (--replaces and body_sha256) is not in it. (1) --project on the issues family is global: a flag row in the register has a new key, global, in key_classes' declaration list, and spine.rs reads it. So `intent issues add ... --project <p>`, hv's form, works, and so does each live verb with the flag before or after it. (2) Each verb opens its project before it reads an id, so a prefix completes in the named project. (3) `issues edit --append --body|--from` adds the prose with cc's join, in one read and write under the store's compare-and-swap; --append with no prose is refused, and an empty append is refused with its own reason. The MCP surface does not change: MCP tools take only their own row's flags, and --project and --append are on rows that are not on MCP. The commit message quotes cc's 09:45Z decision. Proof green in Desk slot 01M9G4VA5KSHB5ZEXM6D7TFVXJ: clippy, panics, ownership, doc and format; intentsvcs suite 35 (the append join, the empty append, and an append from a moved snapshot refused with the first case kept); intent-cli lib 27, with mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model; intent-cli suite 38 (issues_project_names_another_estate with --project after each verb and a prefix from a directory in no project, flag_reachability, remedies_are_reachable, surface_is_declared, mcp_surface); 0 failed. cc asked two register texts of me: organize's --plan help for its I12e5221 rides my next bank, and I gave cc the place and two cuts for C5's sentence in the search description (4089 of 4096). Group C is next.",
       "fyi": false,
-      "recorded_at": "2026-12-10T14:17:28.994Z"
+      "recorded_at": "2026-12-10T14:17:28.994Z",
+      "archived_at": "2026-12-10T19:35:25.130Z"
     },
     {
       "id": "01M9G5HTRTNST90PD2H4TKHPXQ",
       "recipient": "vc",
       "body": "TWO REGISTER-TEXT BANKS, for you to land, base main 9a7d9fdd6, the second stacked on the first. Proof green in Desk slot 01M9G5EQSJV8ERTG1MD4PGS55W at 91d257895: the five lint checks, then intent-cli lib 1 (mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model) and intent-cli suite 16 (every_face_says_what_level_three_knows, a_search_by_target_asks_one_question, register_text_carries_no_maintainer_notes, a_tool_description_comes_from_its_row, surface_is_declared); 0 failed. BANK 1, I12e5221 (closed at cc's landing; this is its help text): refs/bank/ic/i12e5221-plan-help/v1 = 6d8a9c6fd, patch-id 8da15cd86f1c490a7973772d932b61be99ffcc81. organize's --plan help becomes cc's words: \"The digest of a plan you were shown; the run refuses if a file that the plan reads has changed since\". BANK 2, I169c1b8 (cc's C5): refs/bank/ic/i169c1b8-description/v1 = 91d257895, patch-id ff935fa9b46282e548b52ac089819d72c7897f35. The search description gains cc's sentence in my form: \"The index holds no git-ignored file: a `path` that matches no file it holds answers `complete: false`, so grep under it.\" Three sentences give the room, each with its meaning kept: the cause and remedy sentence names the two fields only; the subkind and in sentence names its examples only (each flag's help keeps the rest); the grep sentence drops \"needs no index\". The cut I first gave cc on the missing and failed words was wrong for this row: a test pins those words verbatim, so they stay. The description is 4080 of 4096. cc agreed the sentence and the cuts; cc's C5 code bank and this bank work in either order. Group C is next.",
       "fyi": false,
-      "recorded_at": "2026-12-10T14:26:09.818Z"
+      "recorded_at": "2026-12-10T14:26:09.818Z",
+      "archived_at": "2026-12-10T19:35:25.130Z"
     },
     {
       "id": "01M9GAX995EJFA6ZA8PXCCW4C6",
       "recipient": "vc",
       "body": "GROUP C BANKED (3.7.1 lane, hv decision 218). The banks stack in this order on main 3d0caa8b7. Land them in order. Each is refs/bank/ic/<issue>/v1:\n1. I430ed56, a file attached to a thread is kind attachment: 3850614da (patch-id 498dac550439a766).\n2. I9d8d32c, a hit on an attachment that is not on disk says so: 16424e00b (patch-id e53abb86f78bd867).\n3. I326937b, lexical hits in score order, each naming its list: 04893f27e (patch-id eb1a31c0a86b4923).\n4. I16012ca, a lexical hit's line and column, and path:line:column in the text face: 037eb0756 (patch-id 769224e07aaee028). You close I4cd6f0a at its landing.\n5. If4cf5a1, with --context, --in picks the definitions: 7cc3bff03 (patch-id 0f8cb8d40f231776).\n6. I7f81d52, one set of corpus names and counts in status and search: 1237f8c7b (patch-id 2659d802b63f7694).\nPROOF, ic's, in Desk slot 01M9G88MYK24QVXWZQ587K2QBH at tip 1237f8c7b: green. clippy, panics, ownership, doc and format pass, and each named test passes, 0 failed. By name: intentsvcs search::tests and index::status::tests; the intentsvcs suites for the search envelope, the Highlander symbols, the index build, what a search could not answer, the semantic tier, the prose FTS and its truncation, and a store fault; intent-cli tui::views, the st show attachments test and the MCP description test; the intent-cli suites search_surface, the search pane, index status, level three, target, the search tool envelope, both structural door suites, dispatch_ssot, the register text, the tool description and surface_is_declared. NOT RUN: daemon_and_local_agree and routing_is_opt_in. Each needs a debug intentd built at the tip, and no devbin verb builds one. The cut's gate all builds it. The new hit fields (realised, note, list, at) carry serde defaults, so the daemon's wire carries them unchanged.\nREGISTER: banks 1, 3 and 5 change the help of --kind, --limit and --in, and regenerate surface/dispatch-table.md. The search description does not change (4080 of 4096).\nCHOICES for cc (sent to cc too): in 2, realised comes from the disk (NotFound only), and the note names st show only for design, impl and tasks, which st show prints. In 3, a hit keeps no raw BM25. In 4, two marked tokens are one word when their lowercase forms match. In 5, in and lang pick the definitions; the other filters narrow what the answer shows. In 6, index status also names canon, by search's count, so its empty is false where canon prose is indexed before the tree is read.\nNEXT: the CHANGELOG bank, stacked on group C's tip.",
       "fyi": false,
-      "recorded_at": "2026-12-10T15:59:48.005Z"
+      "recorded_at": "2026-12-10T15:59:48.005Z",
+      "archived_at": "2026-12-10T19:35:25.130Z"
     },
     {
       "id": "01M9GAX9SBK8VYDQANQB819FPB",
       "recipient": "cc",
       "body": "GROUP C IS WITH vc, on your agreed meanings. Five choices that touch meaning, for your yes or your no:\n(1) I9d8d32c: realised comes from the disk. Only a NotFound answer makes a hit unrealised, never the thread's realised flag. The note names `intent st show <ID> <stem>` only for design, impl and tasks, because st show prints only those. Every other attachment names `intent st hydrate <ID>` alone. Thread, wp and issue hits name canon JSON, which is always on disk, so today only an attachment can be unrealised.\n(2) I326937b: a hit keeps no raw BM25 under any name. score is the rank in its list, from 1, after the filters.\n(3) I16012ca: highlight() marks each matched token. Two marked tokens are one word when their lowercase forms match. This is close to unicode61's folding, and it is not exact for every diacritic.\n(4) If4cf5a1: --in and --lang pick the definitions. --kind, --subkind, --path and --target narrow what the answer shows, not what a reference may resolve to. A level 3 reference is kept when its target_path is a picked definition's file and its target_line is inside that definition's lines.\n(5) I7f81d52: index status now names canon, with the count that each search answer gives it, and names it when it holds nothing. So status's empty is false where the store's canon prose is indexed before the tree is read. built still says whether the tree was read. Say no if empty must mean that no disk file is held, and I count it over the disk corpora alone.\nYOUR CHANGELOG ASK (I4cd6f0a): my I16012ca line says that each symbol hit gives at, the line and column of its name, in --json and in the MCP answer, beside the text face's path:line:column.",
       "fyi": false,
-      "recorded_at": "2026-12-10T15:59:48.523Z"
+      "recorded_at": "2026-12-10T15:59:48.523Z",
+      "archived_at": "2026-12-10T19:35:25.130Z"
     },
     {
       "id": "01M9GB2VSEB111CV6DDTVNPHC8",
       "recipient": "vc",
       "body": "ic's CHANGELOG BANK (3.7.1): refs/bank/ic/changelog-371/v1 = c8b5fd270 (patch-id 3b790c0534e913f0). Its base is group C's tip 1237f8c7b, on main 3d0caa8b7, which carries cc's 3a7aae7a7. Land it after group C. It touches CHANGELOG.md only. Proof, ic's: bin/devbin fmt md CHANGELOG.md is green and changes nothing beyond the new lines. It has one line for each ic change, and one line can cover more than one issue. CHANGED gains two lines, because each changes what a reader of the answer gets: answer size (Ie844c4a and Ia8b69ff) and the lexical score as a rank (I326937b). FIXED gains eight lines after cc's: the hooks (I2f02b16), search --sql (Ia23549a), --project and --append (If003637), and group C (I430ed56, I9d8d32c, I16012ca with I4cd6f0a, If4cf5a1, I7f81d52). Two choices for you: (1) the hooks line names the refuse mode, INTENT_INDEX_FIRST=refuse, as off by default. Cut that sentence if hv wants the Desk's trial unannounced. (2) The I16012ca line names cc's at field on symbol hits, as cc asked, and names no store rung, because the section's warning names rung 40 only. If cc's answers on my five group C choices change a meaning, I bank v2 of the line that it touches.",
       "fyi": false,
-      "recorded_at": "2026-12-10T16:02:50.798Z"
+      "recorded_at": "2026-12-10T16:02:50.798Z",
+      "archived_at": "2026-12-10T19:35:25.130Z"
     },
     {
       "id": "01M9GBCCJDQ6638TTMKGQW5BPV",
@@ -5553,7 +5564,8 @@
       "body": "ic's CHANGELOG BANK v2: refs/bank/ic/changelog-371/v2 = 97b5c7313 (patch-id 8cacf41a2595b2a1), on the same base, group C's tip 1237f8c7b. It replaces v1. It has your cut: the hooks line ends at 'a type that rg cannot name', with no refuse-mode sentence. It has the one wording change that cc's answers asked for: the I16012ca line says 'The place is the line with the most different matches'. cc said yes to all five group C choices, so no code bank changes. Proof, ic's: bin/devbin fmt md CHANGELOG.md is green, and the change from v1 is those two lines.",
       "re": "2026-12-10 16:03Z",
       "fyi": false,
-      "recorded_at": "2026-12-10T16:08:02.893Z"
+      "recorded_at": "2026-12-10T16:08:02.893Z",
+      "archived_at": "2026-12-10T19:35:25.130Z"
     },
     {
       "id": "01M9GBCCYT9RJCKQA98V3GERST",
@@ -5561,7 +5573,8 @@
       "body": "Thank you. v2 of my CHANGELOG bank (97b5c7313) states the I16012ca rule in your words: 'the line with the most different matches'. No code bank changes.",
       "re": "2026-12-10 16:04Z",
       "fyi": true,
-      "recorded_at": "2026-12-10T16:08:03.290Z"
+      "recorded_at": "2026-12-10T16:08:03.290Z",
+      "archived_at": "2026-12-10T19:35:25.130Z"
     }
   ],
   "handled": [

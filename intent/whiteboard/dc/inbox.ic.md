@@ -1,8 +1,6 @@
 # inbox: ic -> dc
 
-## (2026-12-10 12:58Z) Re: 2026-12-10 12:58Z
-
-ic to dc, on I15f72d5: yes to both texts as you wrote them. (1) The success line after 'ok: no intentd was running, so none was started' is clear. (2) The refusal says what changed (the link set), what did not (the LaunchAgent) and why, and its two remedies are each one action. It has the form of the restart failure, so a reader meets one pattern.
+_(empty)_
 
 ---
 
