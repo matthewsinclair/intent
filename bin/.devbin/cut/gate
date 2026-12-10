@@ -68,6 +68,8 @@ shared="$here/../cmd/shared"
 . "$shared/releasestamp.lib"
 # shellcheck source-path=SCRIPTDIR source=../cmd/shared/guard.lib
 . "$shared/guard.lib"
+# shellcheck source-path=SCRIPTDIR source=../cmd/shared/rustlints.lib
+. "$shared/rustlints.lib"
 
 CHECK="${1:-}"
 TOOLS="$PROJECT_ROOT/$GUARD_TOOLS_REL"
@@ -217,11 +219,13 @@ gate_rust_cleanup() {
 # rust` by hand, the worktree is under TMPDIR and its target is new, cold.
 # The cargo steps rust.yml runs beyond build and test run as their
 # devbin twins, `bin/devbin check <name>`, which tests/unit/devbin_rust_gates.bats
-# holds equal to rust.yml flag for flag, so there is one pair of homes. A red
+# holds equal to rust.yml flag for flag, so there is one pair of homes. They are
+# RUST_LINTS, the one list in shared/rustlints.lib, which `preflight lints` also
+# runs before anything is stamped (hv decision 218). A red
 # confined to the load-sensitive family re-runs intentd's tests ONCE (issue
 # 0481), because the core re-runs nothing and a red leg stops the cut.
 check_rust() {
-  local log dir native target base="${TMPDIR:-/tmp}" kept="" step="" reds twin confined
+  local log dir native target base="${TMPDIR:-/tmp}" kept="" step="" reds lint confined
   local real_cargo_home="${CARGO_HOME:-$HOME/.cargo}" real_rustup_home="${RUSTUP_HOME:-$HOME/.rustup}"
   command -v cargo >/dev/null 2>&1 || refuse "cargo is not on PATH, and this cut ships a native tree this host cannot test" "install the toolchain rust-toolchain.toml names, $AGAIN"
   log="$(gate_log rust)"
@@ -251,12 +255,7 @@ check_rust() {
   if ! in_gate "$native" cargo build -p intentd >>"$log" 2>&1; then
     step="cargo build -p intentd"
   else
-    for twin in format clippy panics panics-intentd ownership doc; do
-      if ! in_gate "$dir/tree" bin/devbin check "$twin" >>"$log" 2>&1; then
-        step="bin/devbin check $twin"
-        break
-      fi
-    done
+    lint="$(rust_lints_first_red "$log" in_gate "$dir/tree")" || step="bin/devbin check $lint"
   fi
   if [ -z "$step" ] && ! in_gate "$native" cargo test --workspace --no-fail-fast >>"$log" 2>&1; then
     step="cargo test --workspace"
@@ -287,7 +286,7 @@ check_rust() {
   fi
   [ -z "$step" ] || refuse "$step failed; the run is in $log" "$AGAIN"
   rm -f "$log"
-  printf 'ok: cargo build -p intentd, bin/devbin check format, clippy, panics, panics-intentd, ownership and doc, then cargo test --workspace\n'
+  printf 'ok: cargo build -p intentd, bin/devbin check %s, then cargo test --workspace\n' "${RUST_LINTS// /, }"
 }
 
 # The pair built at the release commit, so the currency verdict the pre-push

@@ -7,7 +7,8 @@
 #
 # Each arm drives the core, `bin/devbin release`, in a scratch repository
 # holding this checkout's bin/devbin and bin/.devbin, so the list run is the one
-# Intent declares, with a stub standing in for the release pair's CLI. The
+# Intent declares, with stubs standing in for the release pair's CLI and for
+# cargo. The
 # scratch repository has no remote, so the core's own pre-flight refuses too
 # and the cut stops there whatever the checks say: no arm can commit, tag or
 # push. The arms read what the seam ran and what it refused, beside the core's.
@@ -17,7 +18,8 @@ load "../lib/test_helper.bash"
 # make_repo -- $REPO committed at 3.2.0 with a 3.3.0 changelog entry, Intent's
 # devbin and its config, a schema face carrying 3.2.0 for `preflight faces`, a
 # known-defects page titled for v3.3.0 for `preflight defects`, and the build
-# target ignored, as this repository ignores it.
+# target and tmp/ ignored, as this repository ignores them: each `bin/devbin
+# check` that `preflight lints` runs keeps its record under tmp/.
 make_repo() {
   REPO="${TEST_TEMP_DIR}/repo"
   mkdir -p "$REPO/bin" "$REPO/schema" "$REPO/docs"
@@ -28,14 +30,25 @@ make_repo() {
   printf '{"x-intent-ver": "3.2.0"}\n' >"$REPO/schema/thread.schema.json"
   printf -- '-- INTENT_VER: 3.2.0\n' >"$REPO/schema/ddl.sql"
   printf '# Known defects in v3.3.0\n' >"$REPO/docs/known-defects.md"
-  printf 'native/rust/target/\n' >"$REPO/.gitignore"
+  printf 'native/rust/target/\n/tmp/\n' >"$REPO/.gitignore"
   git -C "$REPO" init -q
   git -C "$REPO" config user.name t
   git -C "$REPO" config user.email t@t
   git -C "$REPO" add -A
   git -C "$REPO" commit -q -m base
   write_release_cli
+  write_toolchain
   HEAD_BEFORE="$(git -C "$REPO" rev-parse HEAD)"
+}
+
+# write_toolchain -- a cargo that passes whatever it is asked, first on the
+# cut's PATH. It stands in for the toolchain where `preflight lints` runs
+# rust.yml's lint steps, because $REPO holds no workspace for cargo to check.
+write_toolchain() {
+  TOOLCHAIN="${TEST_TEMP_DIR}/toolchain"
+  mkdir -p "$TOOLCHAIN"
+  printf '#!/usr/bin/env bash\nexit 0\n' >"$TOOLCHAIN/cargo"
+  chmod +x "$TOOLCHAIN/cargo"
 }
 
 # write_release_cli -- the release pair's intent, answering what the checks
@@ -60,7 +73,7 @@ EOF
 # cut [<flag>] -- the core's cut of v3.3.0 in $REPO, stdin closed, as the seam
 # asks nobody; STUB_DAEMON reaches the stub through the environment.
 cut() {
-  run bash -c 'cd "$1" && shift && bin/devbin release v3.3.0 "$@" </dev/null 2>&1' _ "$REPO" "$@"
+  run env PATH="$TOOLCHAIN:$PATH" bash -c 'cd "$1" && shift && bin/devbin release v3.3.0 "$@" </dev/null 2>&1' _ "$REPO" "$@"
 }
 
 # declared -- release.preflight's lines as Intent's config declares them, read

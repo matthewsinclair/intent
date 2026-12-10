@@ -101,6 +101,21 @@ normalise() {
     -e 's|^cargo fmt --all|cargo fmt|'
 }
 
+# The `check` options and the command lines they run, as `<line><TAB><name>`,
+# one per line, the wrapper prefix stripped as devbin_cargo_lines strips it. The
+# line comes first so that `normalise` reads it as it reads any other line.
+check_option_lines() {
+  awk -v wrap="$DEVBIN_RUN_WRAPPER" '
+    /^  [a-z][a-z0-9_-]*:[[:space:]]*$/ { incheck = ($1 == "check:"); next }
+    incheck && /^      [a-z][a-z0-9_-]*:[[:space:]]*$/ { name = $1; sub(/:$/, "", name); next }
+    incheck && /^        run: / {
+      l = $0; sub(/^        run: /, "", l)
+      if (index(l, wrap) == 1) l = substr(l, length(wrap) + 1)
+      print l "\t" name
+    }
+  ' "$CONFIG"
+}
+
 @test "there is no cargo workspace manifest at the project root" {
   # The premise of every --manifest-path below, and the invariant cmd/prepush
   # enforces at push time. If this fails, the tree moved back and the gates
@@ -159,6 +174,30 @@ normalise() {
       return 1
     fi
   done < <(ci_cargo_lines)
+}
+
+@test "RUST_LINTS is every check option that twins a cargo step of rust.yml, in rust.yml's order" {
+  # THE ONE LIST THE CUT RUNS TWICE (hv decision 218): `preflight lints` runs
+  # it before anything is stamped, and `gate rust` at the gates. A lint step
+  # that rust.yml gains, with its devbin twin, must join it, or the cut runs
+  # that step in neither place. A step whose twin is no `check` option, eg
+  # `cargo test`, is not a lint.
+  # shellcheck source=../../bin/.devbin/cmd/shared/rustlints.lib
+  . "${ROOT}/bin/.devbin/cmd/shared/rustlints.lib"
+  local options ci_line normalised name twins=""
+  options="$(check_option_lines | normalise)"
+  while IFS= read -r ci_line; do
+    [ -n "$ci_line" ] || continue
+    normalised="$(printf '%s\n' "$ci_line" | normalise)"
+    name="$(printf '%s\n' "$options" | awk -F '\t' -v line="$normalised" '$1 == line { print $2; exit }')"
+    [ -z "$name" ] || twins="${twins:+$twins }$name"
+  done < <(ci_cargo_lines)
+  [ "$RUST_LINTS" = "$twins" ] || {
+    echo "RUST_LINTS is not the check options that twin rust.yml's cargo steps, in its order:" >&2
+    echo "  RUST_LINTS: $RUST_LINTS" >&2
+    echo "  the twins:  ${twins:-(none: the readers are blind)}" >&2
+    return 1
+  }
 }
 
 @test "check format reaches the workspace" {

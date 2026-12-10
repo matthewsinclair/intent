@@ -38,12 +38,19 @@
 #
 #   defects  the H1 of docs/known-defects.md at HEAD names the version being
 #            cut
+#
+# ADDED FOR 3.7.1 (hv decision 218):
+#
+#   lints    every lint step of rust.yml passes, as its devbin twin, so a red
+#            lint stops the cut before the stamp and not at the gates
 set -euo pipefail
 
 : "${PROJECT_ROOT:?run this as bin/devbin preflight <check>, which exports the project root}"
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source-path=SCRIPTDIR source=../cmd/shared/releasestamp.lib
 . "$here/../cmd/shared/releasestamp.lib"
+# shellcheck source-path=SCRIPTDIR source=../cmd/shared/rustlints.lib
+. "$here/../cmd/shared/rustlints.lib"
 
 CHECK="${1:-}"
 AGAIN="then cut again; nothing has been stamped"
@@ -272,10 +279,33 @@ check_defects() {
     "re-drive the page whole and retitle it for v$want, as intent/docs/releasing.md step 2 says, $AGAIN"
 }
 
+# EVERY LINT STEP OF rust.yml PASSES, BEFORE ANYTHING IS STAMPED (hv decision
+# 218).
+# Cut 1 of v3.7.0 found a red `check ownership` at the gates, after the stamp
+# and the release commit. These are the checks `gate rust` runs, RUST_LINTS from
+# shared/rustlints.lib, in this checkout as it stands: under the cut, `clean`
+# has refused any dirt, so that is HEAD, and by hand it is the tree a seat
+# proves a bank in. They stop at the first red and name it. Cargo writes only
+# under native/rust/target and each check's record only under tmp/, which git
+# ignores, so the tree is as it was.
+check_lints() {
+  local log red
+  command -v cargo >/dev/null 2>&1 ||
+    refuse "cargo is not on PATH, so the lint steps cannot run" \
+      "install the toolchain rust-toolchain.toml names, $AGAIN"
+  log="$(mktemp "${TMPDIR:-/tmp}/intent-preflight-lints.XXXXXX")" ||
+    refuse "no temporary file for the lints' log under ${TMPDIR:-/tmp}"
+  red="$(cd "$PROJECT_ROOT" && rust_lints_first_red "$log")" ||
+    refuse "bin/devbin check $red failed; its run is in $log" \
+      "fix what it names and run \`bin/devbin check $red\` until it passes, $AGAIN"
+  rm -f "$log"
+  printf 'ok: bin/devbin check %s, each passed\n' "${RUST_LINTS// /, }"
+}
+
 case "$CHECK" in
-  clean | daemon | faces | spill | schema | defects) "check_$CHECK" ;;
+  clean | daemon | faces | spill | schema | defects | lints) "check_$CHECK" ;;
   *)
-    printf 'error: preflight: no check %s -- one of clean, daemon, faces, spill, schema, defects\n' "${CHECK:-(none)}" >&2
+    printf 'error: preflight: no check %s -- one of clean, daemon, faces, spill, schema, defects, lints\n' "${CHECK:-(none)}" >&2
     exit 2
     ;;
 esac

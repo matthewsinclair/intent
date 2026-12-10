@@ -86,6 +86,9 @@ Run the generators from the tree they describe, because they resolve the revisio
    - `spill`: `claude upgrade --apply` writes nothing outside the release's own files (issue 0482).
    - `schema`: a cut that moves the store's schema runs with the release's build first on PATH.
    - `defects`: the H1 of `docs/known-defects.md` names the release. It needs the version, so step 2 runs it.
+   - `lints`: every lint step of `rust.yml` passes, as its devbin twin, `bin/devbin check <name>`. It stops at the first red and names it, so a red lint stops the cut before the stamp. It runs cargo, so a dry run needs a cargo slot.
+
+   **A Rust bank is proved with `bin/devbin preflight lints`** in the seat's tree before it lands, so no red lint reaches the cut (hv decision 218).
 
    **A cut that moves the store's schema.** `bin/devbin preflight schema` says whether the cut moves it, and from which schema to which. The stamp migrates this checkout's store, one way, and the release commit's hook then runs `intent doctor` with the `intent` on PATH. So run the cut as `PATH="$PWD/native/rust/target/release:$PATH" bin/devbin release vX.Y.Z`. After the cut, only an Intent at the release's schema can read this checkout. No seat writes in it until every machine that opens it runs the release: from brew, or from the opt tree while the tap is held (below).
 
@@ -156,7 +159,7 @@ When the tap moves, on each machine: run `brew update` and `brew upgrade builtwi
 
 A command in a document is a claim. Check each one in the way its kind allows, and keep this list true when you change the page.
 
-- **Cheap and read-only: run it, and read what it printed.** Every `git describe`, `git show`, `git for-each-ref` and `grep`, both generators into scratch, `reference_current_check.sh`, the CHANGELOG listing, `bin/devbin preflight` and the dry run.
+- **Cheap and read-only: run it, and read what it printed.** Every `git describe`, `git show`, `git for-each-ref` and `grep`, both generators into scratch, `reference_current_check.sh`, the CHANGELOG listing, `bin/devbin preflight` and the dry run. `preflight lints` and the dry run run cargo, so each takes a cargo slot.
 - **Destructive, outward or one-shot: read it as control flow, not as lines.** `bin/devbin release vX.Y.Z`, `bin/devbin cut publish` and `cut tap`, the brew and app steps, and the site push.
 
 A pattern that reads generated output must match the rendered page, not the sentence as it reads in prose: the pages render a value as a table cell, with padding. Before you call a sweep of this page clean, list every line inside a code fence, so that the sweep sees each command.

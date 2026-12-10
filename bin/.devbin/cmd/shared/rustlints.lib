@@ -1,0 +1,35 @@
+# shellcheck shell=bash
+#
+# shared/rustlints.lib -- rust.yml's lint steps, as the `bin/devbin check`
+# options that twin them. SOURCED, never run: 0644 so the dispatcher's
+# `is_handler` (-f AND -x) cannot mistake it for a command.
+#
+# WHY THIS IS SHARED RATHER THAN COPIED (hv decision 218). `gate rust` ran
+# these checks from a list in its own loop, and `preflight lints` runs them
+# again, before anything is stamped. Two copies of one list drift: a lint step
+# added to rust.yml, with its devbin twin, would run in one and not the other.
+# tests/unit/devbin_rust_gates.bats holds RUST_LINTS equal to the `check`
+# options that twin a cargo step of rust.yml, in rust.yml's order, and it holds
+# each twin equal to its step, flag for flag.
+
+# RUST_LINTS -- the `bin/devbin check` options that twin rust.yml's lint steps,
+# in rust.yml's order. rust.yml's build and test steps are not lints, and
+# `gate rust` runs them itself.
+RUST_LINTS="format clippy panics panics-intentd ownership doc"
+
+# rust_lints_first_red <log> [<run>...] -- IMPURE. Runs `<run>... bin/devbin
+# check <name>` for each name in RUST_LINTS, in order, with its output added to
+# <log>, and stops at the first that fails. Prints that name on stdout and
+# returns 1. Prints nothing and returns 0 when every check passes. <run> is what
+# the caller runs each check through, eg a function that enters its tree; with
+# none, each runs in the current directory.
+rust_lints_first_red() {
+  local log="$1" name
+  shift
+  for name in $RUST_LINTS; do
+    if ! "$@" bin/devbin check "$name" >>"$log" 2>&1; then
+      printf '%s\n' "$name"
+      return 1
+    fi
+  done
+}

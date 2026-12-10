@@ -167,7 +167,9 @@ write_pair() {
   make_repo
   check rust
   assert_success
-  for twin in format clippy panics panics-intentd ownership doc; do
+  # shellcheck source=../../bin/.devbin/cmd/shared/rustlints.lib
+  . "${INTENT_PROJECT_ROOT}/bin/.devbin/cmd/shared/rustlints.lib"
+  for twin in $RUST_LINTS; do
     grep -qx "twin $twin" "$STUB_LOG" || fail "the twin '$twin' did not run: $(cat "$STUB_LOG")"
   done
   [ "$(git -C "$REPO" worktree list | wc -l)" -eq 1 ] || fail "the gate left a worktree: $(git -C "$REPO" worktree list)"
