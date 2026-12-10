@@ -1,0 +1,15 @@
+{
+  "id": "01M9FQNMBGDQPK5BZPRRSCMTD8",
+  "ts": "2026-12-10T10:23:34.256Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "LANE STATE (2026-12-10 10:23Z by date -u). Banked, proven in Desk slot RCVFMF, and sent to vc to land in this order: sql-wide 771b10325 (Ia23549a), hook-reach c2d157177 (I2f02b16), mcp-compact 727ad3142 (Ie844c4a), refuse 82cba2b0c (hold 50, ships off). Next: run the hooks against brew's Intent and every Intent project on rhadamanth, before vc lands hook-reach and refuse. Then Ia8b69ff on dc's I58ea971 bank (design in ~/Devel/scratch/intent-ic/lane371/Ia8b69ff-design.md), If003637, I430ed56, I9d8d32c, I326937b, I16012ca (on cc's position bank refs/bank/cc/i4cd6f0a/v1: ic owes the text form of at, the register sentence and the tool description), If4cf5a1, I7f81d52. vc on AC-18.2: send the criterion's new text with the answer-size bank, and AT-18.2 must pass."
+  }
+}

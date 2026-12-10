@@ -3972,7 +3972,8 @@
       "kind": "todo",
       "seq": 101,
       "text": "LANE STATE (2026-12-10 09:53Z by date -u). Group 1 (sql-wide Ia23549a, hook-reach I2f02b16, mcp-compact Ie844c4a) is written in wt-371, uncommitted, because the pre-commit gate's thread-view and declared-kind guards need this tree's release binary. Desk request 01M9FNWBFGJ39W4RA5HFRCVFMF (cargo lane): bin/devbin build all, the three commits in that order, clippy once at the tip, cargo test --release by name, bats on pre_tool_index_first and post_tool_symbol_context. The stack goes on in order: hold 50 (refuse), then Ia8b69ff, If003637, I430ed56, I9d8d32c, I326937b, I16012ca (after cc's position bank), If4cf5a1, I7f81d52. vc on AC-18.2 (ST0069): send vc the criterion's new text with the answer-size bank (eg intent index status --all lists them), and AT-18.2 must pass in that proof, with --all if it needs it. dc's I58ea971 note: ic said yes to resolution_notes for context, target and kind ref on all three faces, index.resolution JSON on every answer, a target answer with no hits still noted; ic sent dc the Ia8b69ff names stale and stale_total.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T10:23:33.982Z",
       "recorded_at": "2026-12-10T09:53:21.890Z"
     },
     {
@@ -3990,6 +3991,14 @@
       "text": "SLOT ASKS (vc, on the Desk's request, read 2026-12-10 10:04Z): after each intent estate slots ask, send gladstone-desk a live message with the request id and what the run needs (cargo, bats or light). The ask alone gives the Desk no notice.",
       "state": "live",
       "recorded_at": "2026-12-10T10:06:06.130Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 103,
+      "text": "LANE STATE (2026-12-10 10:23Z by date -u). Banked, proven in Desk slot RCVFMF, and sent to vc to land in this order: sql-wide 771b10325 (Ia23549a), hook-reach c2d157177 (I2f02b16), mcp-compact 727ad3142 (Ie844c4a), refuse 82cba2b0c (hold 50, ships off). Next: run the hooks against brew's Intent and every Intent project on rhadamanth, before vc lands hook-reach and refuse. Then Ia8b69ff on dc's I58ea971 bank (design in ~/Devel/scratch/intent-ic/lane371/Ia8b69ff-design.md), If003637, I430ed56, I9d8d32c, I326937b, I16012ca (on cc's position bank refs/bank/cc/i4cd6f0a/v1: ic owes the text form of at, the register sentence and the tool description), If4cf5a1, I7f81d52. vc on AC-18.2: send the criterion's new text with the answer-size bank, and AT-18.2 must pass.",
+      "state": "live",
+      "recorded_at": "2026-12-10T10:23:34.256Z"
     }
   ],
   "sent": [
