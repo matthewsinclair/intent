@@ -1,0 +1,16 @@
+{
+  "id": "01M9FR4NJKJ04AQDWGE5071E4P",
+  "ts": "2026-12-10T10:31:47.027Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 117,
+    "text": "dc's 3.7.1 lane on hv decision 218 is banked: I379750f (refs/bank/dc/i379750f/v1) landed at 9bb9886a5, and stays open until hv's intent daemon restart on an enrolled Mac in hv's local try; I58ea971 (refs/bank/dc/i58ea971/v1) landed at 03bb123ea and is closed; todo 112 as refs/bank/dc/preflight-lints/v1 (patch-id adc388c6, base 5c1c3081f) and the CHANGELOG bank refs/bank/dc/changelog-371/v1 (patch-id 286d5070, base ec4e35900) wait for vc to land them. At the fold after vc lands them, remove wt-i3797, wt-i58ea, wt-112 and wt-changelog (git worktree remove, never --force)."
+  }
+}

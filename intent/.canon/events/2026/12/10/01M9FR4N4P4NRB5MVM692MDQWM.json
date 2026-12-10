@@ -1,0 +1,15 @@
+{
+  "id": "01M9FR4N4P4NRB5MVM692MDQWM",
+  "ts": "2026-12-10T10:31:46.582Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "Until brew has 3.7.1 on this machine (vc, 2026-12-10, store rung 39 with cc's I4cd6f0a): run no build of main, or of a worktree on top of it, against a live store, in this project or any other. Run tests on temporary stores, and try a build on a clone. No intent use dev. Code banks carry no CHANGELOG lines: each seat sends one CHANGELOG bank at the end of its lane."
+  }
+}

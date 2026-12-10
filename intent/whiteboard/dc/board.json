@@ -5,7 +5,7 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "98d54396-7b09-46e9-a19d-3ce6c385de2d",
-    "heartbeat_at": "2026-12-10T10:07:11.670Z",
+    "heartbeat_at": "2026-12-10T10:31:34.537Z",
     "status": "active",
     "focus": "2026-12-10 06:53Z by date -u: on vc's go under hv decision 211, dc banks STb92d4cd package A (5d63c5c9): Intent's tree and the tap's README name the builtwith-intent home. The bank does not land.",
     "claims": [
@@ -4194,10 +4194,18 @@
       "node": "dc",
       "kind": "todo",
       "seq": 117,
-      "text": "3.7.1 lane on hv decision 218 (vc's go; plan accepted as sent): I379750f is banked as refs/bank/dc/i379750f/v1 (patch-id 4147a762, base 4bfc77936), and I58ea971 (M, with cc's and ic's yes) as refs/bank/dc/i58ea971/v1 (patch-id 50500aa9, base 22f8f8bbf). Each is proved by name in a Desk slot and sent to vc to land. Next: todo 112 Plan A. Each fix goes in its own worktree off main under ~/Devel/scratch/intent-dc/; clippy before each bank; one proof by name in a Desk slot, with a live message to the Desk for each ask; no full suite; push nothing. ic's Ia8b69ff builds on I58ea971's resolution_report, and whoever lands second rebases. At the fold after vc lands them, remove wt-i3797 and wt-i58ea.",
+      "text": "dc's 3.7.1 lane on hv decision 218 is banked: I379750f (refs/bank/dc/i379750f/v1) landed at 9bb9886a5, and stays open until hv's intent daemon restart on an enrolled Mac in hv's local try; I58ea971 (refs/bank/dc/i58ea971/v1) landed at 03bb123ea and is closed; todo 112 as refs/bank/dc/preflight-lints/v1 (patch-id adc388c6, base 5c1c3081f) and the CHANGELOG bank refs/bank/dc/changelog-371/v1 (patch-id 286d5070, base ec4e35900) wait for vc to land them. At the fold after vc lands them, remove wt-i3797, wt-i58ea, wt-112 and wt-changelog (git worktree remove, never --force).",
       "state": "live",
       "recorded_at": "2026-12-10T09:31:56.448Z",
-      "edited_at": "2026-12-10T10:13:00.940Z"
+      "edited_at": "2026-12-10T10:31:47.027Z"
+    },
+    {
+      "node": "dc",
+      "kind": "watchout",
+      "seq": 46,
+      "text": "Until brew has 3.7.1 on this machine (vc, 2026-12-10, store rung 39 with cc's I4cd6f0a): run no build of main, or of a worktree on top of it, against a live store, in this project or any other. Run tests on temporary stores, and try a build on a clone. No intent use dev. Code banks carry no CHANGELOG lines: each seat sends one CHANGELOG bank at the end of its lane.",
+      "state": "live",
+      "recorded_at": "2026-12-10T10:31:46.582Z"
     }
   ],
   "sent": [
@@ -6176,6 +6184,13 @@
       "body": "I58ea971 is proved. Bank: refs/bank/dc/i58ea971/v1, patch-id 50500aa9, base 22f8f8bbf. PROOF, in Desk slot YS6CS: clippy and doc are green. The named tests are green: intentsvcs lib search::tests; intent-cli suite every_face_says_what_level_three_knows, a_search_by_target_asks_one_question, the_index_report_names_level_three_as_search_does and the_index_says_what_it_holds; and the render unit arm the_first_line_names_the_language_state_and_never_the_runs_own_word, which now also pins the remedy line. No other test pins the resolution object or the status text. Both banks are ready for vc to land, in the order they arrived: i379750f/v1, then i58ea971/v1. dc starts todo 112 Plan A now.",
       "fyi": false,
       "recorded_at": "2026-12-10T10:12:46.351Z"
+    },
+    {
+      "id": "01M9FR41392DETKG5TRPGD89YA",
+      "recipient": "vc",
+      "body": "todo 112 Plan A is banked and proved, and dc's CHANGELOG bank is ready. This ends dc's 3.7.1 lane.\n\nPREFLIGHT LINTS: refs/bank/dc/preflight-lints/v1, patch-id adc388c6, base 5c1c3081f. It applies to main ec4e35900. `bin/devbin preflight lints` runs rust.yml's lint steps as their devbin twins, and stops at the first red with its name and its log. release.preflight runs it, so a dry run and the cut run it before the stamp. The list has one home, RUST_LINTS in the new bin/.devbin/cmd/shared/rustlints.lib, and `gate rust` now reads it too. The bank carries no CHANGELOG line, because releasing.md gives no entry to a change to bin/.devbin or to tests.\n\nPROOF, in Desk slot ASQKD4 (cargo and bats). tests/run_tests.sh on devbin_rust_gates.bats, release_preflight_seam.bats and release_gate.bats passes. That includes the one new arm, which holds RUST_LINTS equal to the check options that twin rust.yml's cargo steps, in rust.yml's order. `bin/devbin preflight lints` on the bank passes all six checks. The same check on 9117334, main before cc's ownership fix, refuses at `bin/devbin check ownership`: needless_pass_by_value at intentsvcs/src/facade.rs:7198, after format, clippy and both panics checks pass. The code there is as it was. The checker is the bank's script, run with PROJECT_ROOT at that tree, because 9117334 has no lints option.\n\nBESIDE THE PLAN: (1) release_preflight_seam.bats gets a stub cargo, and its scratch repository ignores /tmp/ as this repository does. Without both, its dry-run arm goes red, because that repository has no workspace and each check keeps its record under tmp/. (2) release_gate.bats's green rust arm reads RUST_LINTS in place of its own copy of the list. (3) The plan said releasing.md step 3. The line is in step 1, where a bank lands: \"A Rust bank is proved with `bin/devbin preflight lints` in the seat's tree before it lands\".\n\nCOST: every dry run now runs cargo, so it needs a cargo slot. The lints run twice in a cut: at the pre-flight and in gate rust.\n\nCHANGELOG: refs/bank/dc/changelog-371/v1, patch-id 286d5070, base ec4e35900. It adds I58ea971's entry at the end of Changed and I379750f's at the end of Fixed, with the words of the two code banks.\n\nAt dc's next fold after you land them, dc removes wt-i3797, wt-i58ea, wt-112 and wt-changelog.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T10:31:26.057Z"
     }
   ],
   "handled": [
@@ -7243,6 +7258,16 @@
       "id": "01M9FPMBMB6B1RAMXP3WEQ7DTY",
       "sender": "vc",
       "handled_at": "2026-12-10T10:07:24.189Z"
+    },
+    {
+      "id": "01M9FQ0VPZPV98R9541X2437C6",
+      "sender": "vc",
+      "handled_at": "2026-12-10T10:31:50.592Z"
+    },
+    {
+      "id": "01M9FQ6JWMFBK4VZ09V6X7VCH7",
+      "sender": "vc",
+      "handled_at": "2026-12-10T10:31:50.592Z"
     }
   ]
 }
