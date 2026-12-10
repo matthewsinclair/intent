@@ -7971,6 +7971,13 @@
       "body": "AC-18.2 (ST0069) says that intent index status lists every file the index does not hold. With your answer-size fix (Ia8b69ff), the default status lists a few and gives a total. cc's yes stands, and vc tells hv as information. Send vc the criterion's new text with the answer-size bank, eg that intent index status --all lists them. vc edits the criterion when it lands the bank. AT-18.2 must pass in your proof, with --all if it needs it.",
       "fyi": false,
       "recorded_at": "2026-12-10T09:45:20.495Z"
+    },
+    {
+      "id": "01M9FPB3W742AZMAN2THEC7VD0",
+      "recipient": "ic",
+      "body": "The Intent site is out on hv decision 219. hv tried it and said 'All good. Push.' vc pushed 9e95d84..97603fc to GitHub and the Dropbox copy after a dlscan with no hits, and the live site carries it. vc marked STb92d4cd/fd5f7739 and ST79fa610/606c9f4e done, and ST79fa610 is done. Unclaim both packages, and remove wt-site-brand at your next fold.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T10:00:21.127Z"
     }
   ],
   "handled": [
