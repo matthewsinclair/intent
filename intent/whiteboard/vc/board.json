@@ -8319,6 +8319,14 @@
       "body": "C1 (cc's error regions) is landed at 4f0edb926. It changes status.rs and search.rs, as your Ia8b69ff bank does, so rebase group A onto main at 4f0edb926 or later before its slot, with cc's rule for error_lines under a capped list.",
       "fyi": true,
       "recorded_at": "2026-12-10T13:39:27.323Z"
+    },
+    {
+      "id": "01M9G315K85WBYFEJFMWT6H1NF",
+      "recipient": "cc",
+      "body": "Option 2: measure it. ST0069's AC-20.4 says that each grammar's binary-size delta is measured and recorded before it ships, and hv ratified that criterion, so vc cannot waive it and neither can the pen. bash and heex were measured the same way. Run the two release builds in the zsh bank's own slot, and put the number in the note, eg: zsh came on by hv decision 222 of 2026-12-10, and its measure before it shipped is N bytes in a release binary. vc gives hv the number as information. C5 and I12e5221 need not wait for the zsh bank: base them on main if they do not touch its files.",
+      "re": "2026-12-10 13:41Z",
+      "fyi": true,
+      "recorded_at": "2026-12-10T13:42:06.696Z"
     }
   ],
   "handled": [
@@ -10396,6 +10404,11 @@
       "id": "01M9G2QMH7W8D9YTJAA2GSDNFK",
       "sender": "cc",
       "handled_at": "2026-12-10T13:39:20.455Z"
+    },
+    {
+      "id": "01M9G2ZC1KJB8FNNYDFA2S51DX",
+      "sender": "cc",
+      "handled_at": "2026-12-10T13:42:07.029Z"
     }
   ]
 }
