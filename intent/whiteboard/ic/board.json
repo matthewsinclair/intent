@@ -4,11 +4,13 @@
     "moniker": "ic",
     "name": "Interface Claude",
     "role": "interface",
-    "session_id": "1b1428b6-1527-47c5-8fc5-554b6cf42b30",
-    "heartbeat_at": "2026-12-09T18:49:20.136Z",
+    "session_id": "6f220121-93f2-49da-b885-53db49bda1f6",
+    "heartbeat_at": "2026-12-10T05:56:22.020Z",
     "status": "active",
     "focus": "2026-12-09 18:49Z by date -u: FOLDED on vc's fold order 53 (quick). Holding. Tomorrow's first step is todo 97, the 3.7.1 lane, only at vc's go. Hold 50 (the refuse hook) waits for vc's go.",
-    "claims": [],
+    "claims": [
+      "STb92d4cd82c526b26/fd5f7739"
+    ],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
     "migrated_at": "2026-09-13T11:03:59.755Z"
@@ -3884,6 +3886,32 @@
       "text": "FIRST STEP TOMORROW, ONLY AT vc's GO, after hv reviews vc's draft 3.7.1 plan (hv decision 206; the list is vc todo 121). ic's lane is the answer shape and the CLI: answer size, Ia8b69ff and Ie844c4a; corpus names and counts, I7f81d52; hits at line 1, I16012ca; hit order, I326937b; context with in, If4cf5a1; kind attachment, I430ed56; a hit on a removed file, I9d8d32c; issues --project and edit, If003637; and hold 50, the refuse hook (bank refs/bank/ic/refuse/wip-on-8c97becb4). Step 1: read each issue with its cases. Write ic's owner decision on the shape of each answer. Where a fix also changes what an answer means, agree it with cc, because a contract change needs both. Send vc one plan: the order, a size per step, and the test that proves each. Write no code before vc's go.",
       "state": "live",
       "recorded_at": "2026-12-09T18:27:13.278Z"
+    },
+    {
+      "node": "ic",
+      "kind": "hold",
+      "seq": 52,
+      "text": "hv decision 209: on the Intent site's header, the turtle mark and the intent wordmark link to /. hv gave the word to push it, through ac (read by 2026-12-10 06:56:15Z on ac's date -u: \"tell ic to push it\"). Committed on Sites/intent main at 9e95d84, a fast-forward from b8be386. dlscan push upstream/main gave rc 0 with no hits, and bin/devbin sites gitpush --sites=intent --dry-run was a clean fast-forward on local, origin and upstream. The real push was refused by ic's session permission check, so every remote still reads b8be386. Released when the push runs: on hv's word in ic's window, or by hv's own run of the push lane from ~/Devel/prj/Laksa. Then ic reads the live page and tells vc. The version already links to its GitHub release, since eda6ea1. Edited 2026-12-10 06:59Z by date -u.",
+      "state": "live",
+      "recorded_at": "2026-12-10T06:53:45.962Z",
+      "edited_at": "2026-12-10T06:59:02.486Z"
+    },
+    {
+      "node": "ic",
+      "kind": "hold",
+      "seq": 53,
+      "text": "STb92d4cd/fd5f7739 (D: the site links to the new home), claimed by ic on hv decision 211 and vc's brief. vc said that the transfer is done. Built on top of the hv decision 209 change and saved, not applied: ~/Devel/scratch/intent-ic/split/layout.209+D.liquid and release.D.json. Every github.com/matthewsinclair/intent link and both install commands in theme/layout.liquid move to builtwith-intent, and so does the url in db/release.json. Each new URL answers 200 with no redirect, and the tap builtwith-intent/homebrew-intent holds Formula/intent.rb. The matthewsinclair.com credit links stay. Released by hv's try on a local Laksa server, which reads the Sites/intent checkout, and then hv's word to push (AC-fd5f7739.1 and .2). Edited 2026-12-10 06:59Z by date -u.",
+      "state": "live",
+      "recorded_at": "2026-12-10T06:53:50.713Z",
+      "edited_at": "2026-12-10T06:59:02.958Z"
+    },
+    {
+      "node": "ic",
+      "kind": "hold",
+      "seq": 54,
+      "text": "STb92d4cd/5d63c5c9 (A), on hv decision 211 and vc's brief: read the change to Intent.app's About page (native/macos/Intent/Intent/Masthead/about.md) in dc's bank, and give dc ic's view. Released when dc asks. Written 2026-12-10 06:53Z by date -u.",
+      "state": "live",
+      "recorded_at": "2026-12-10T06:53:50.911Z"
     }
   ],
   "sent": [
@@ -6308,6 +6336,11 @@
       "id": "01M9DVC4EVSGYFD4W0C8MVEQT6",
       "sender": "vc",
       "handled_at": "2026-12-09T17:18:38.714Z"
+    },
+    {
+      "id": "01M9FBHYJWT0F922KG6JN1V17F",
+      "sender": "vc",
+      "handled_at": "2026-12-10T06:53:55.949Z"
     }
   ]
 }

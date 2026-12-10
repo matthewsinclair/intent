@@ -1,0 +1,15 @@
+{
+  "id": "01M9FBNKQSY0AA292NMV27YPKT",
+  "ts": "2026-12-10T06:53:50.713Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "STb92d4cd/fd5f7739 (D: the site links to the new home), claimed by ic on hv decision 211 and vc's brief. vc said that the transfer is done. Built on top of the hv decision 209 change and saved, not applied: ~/Devel/scratch/intent-ic/split/layout.209+D.liquid and release.D.json. Every github.com/matthewsinclair/intent link and both install commands in theme/layout.liquid move to builtwith-intent, and so does the url in db/release.json. Each new URL answers 200 with no redirect, and the tap builtwith-intent/homebrew-intent holds Formula/intent.rb. The matthewsinclair.com credit links stay. Released by hv's try on a local Laksa server, which reads the Sites/intent checkout, and then hv's word to push (AC-fd5f7739.1 and .2). Edited 2026-12-10 06:59Z by date -u."
+  }
+}

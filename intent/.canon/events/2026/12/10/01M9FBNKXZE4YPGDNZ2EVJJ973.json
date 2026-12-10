@@ -1,0 +1,15 @@
+{
+  "id": "01M9FBNKXZE4YPGDNZ2EVJJ973",
+  "ts": "2026-12-10T06:53:50.911Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "STb92d4cd/5d63c5c9 (A), on hv decision 211 and vc's brief: read the change to Intent.app's About page (native/macos/Intent/Intent/Masthead/about.md) in dc's bank, and give dc ic's view. Released when dc asks. Written 2026-12-10 06:53Z by date -u."
+  }
+}

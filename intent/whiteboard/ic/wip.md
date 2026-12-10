@@ -2,11 +2,11 @@
 node: ic
 name: Interface Claude
 role: interface
-session_id: 1b1428b6-1527-47c5-8fc5-554b6cf42b30
-heartbeat_at: 2026-12-09 18:49Z
+session_id: 6f220121-93f2-49da-b885-53db49bda1f6
+heartbeat_at: 2026-12-10 05:56Z
 status: active
 focus: "2026-12-09 18:49Z by date -u: FOLDED on vc's fold order 53 (quick). Holding. Tomorrow's first step is todo 97, the 3.7.1 lane, only at vc's go. Hold 50 (the refuse hook) waits for vc's go."
-claims: []
+claims: [STb92d4cd82c526b26/fd5f7739]
 ---
 
 # Interface Claude (ic)
@@ -22,6 +22,9 @@ _(none)_
 ## Holds
 
 - Todo 93's refuse mode for the index-first hook (hv decision 179). Half done: the reader's names mode is written, uncommitted, in lib/templates/.claude/scripts/search-request.bash in worktree ~/Devel/scratch/intent-ic/wt-ic-refuse (base 8c97becb4). ic moved the worktree there from tmp/wt-ic-refuse at 2026-12-09 16:54Z by date -u, on vc's order (hv directive 5). It is banked at refs/bank/ic/refuse/wip-on-8c97becb4, and the patch-id matches. Not done: the hook's refuse mode and its bats tests. Released when vc says go. vc keeps it held while hv's hold after 3.7.0 stands. (edited)
+- hv decision 209: on the Intent site's header, the turtle mark and the intent wordmark link to /. hv gave the word to push it, through ac (read by 2026-12-10 06:56:15Z on ac's date -u: "tell ic to push it"). Committed on Sites/intent main at 9e95d84, a fast-forward from b8be386. dlscan push upstream/main gave rc 0 with no hits, and bin/devbin sites gitpush --sites=intent --dry-run was a clean fast-forward on local, origin and upstream. The real push was refused by ic's session permission check, so every remote still reads b8be386. Released when the push runs: on hv's word in ic's window, or by hv's own run of the push lane from ~/Devel/prj/Laksa. Then ic reads the live page and tells vc. The version already links to its GitHub release, since eda6ea1. Edited 2026-12-10 06:59Z by date -u. (edited)
+- STb92d4cd/fd5f7739 (D: the site links to the new home), claimed by ic on hv decision 211 and vc's brief. vc said that the transfer is done. Built on top of the hv decision 209 change and saved, not applied: ~/Devel/scratch/intent-ic/split/layout.209+D.liquid and release.D.json. Every github.com/matthewsinclair/intent link and both install commands in theme/layout.liquid move to builtwith-intent, and so does the url in db/release.json. Each new URL answers 200 with no redirect, and the tap builtwith-intent/homebrew-intent holds Formula/intent.rb. The matthewsinclair.com credit links stay. Released by hv's try on a local Laksa server, which reads the Sites/intent checkout, and then hv's word to push (AC-fd5f7739.1 and .2). Edited 2026-12-10 06:59Z by date -u. (edited)
+- STb92d4cd/5d63c5c9 (A), on hv decision 211 and vc's brief: read the change to Intent.app's About page (native/macos/Intent/Intent/Masthead/about.md) in dc's bank, and give dc ic's view. Released when dc asks. Written 2026-12-10 06:53Z by date -u.
 
 ## Watch-outs
 

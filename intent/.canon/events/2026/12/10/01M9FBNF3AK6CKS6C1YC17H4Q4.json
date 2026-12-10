@@ -1,0 +1,15 @@
+{
+  "id": "01M9FBNF3AK6CKS6C1YC17H4Q4",
+  "ts": "2026-12-10T06:53:45.962Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "hv decision 209: on the Intent site's header, the turtle mark and the intent wordmark link to /. hv gave the word to push it, through ac (read by 2026-12-10 06:56:15Z on ac's date -u: \"tell ic to push it\"). Committed on Sites/intent main at 9e95d84, a fast-forward from b8be386. dlscan push upstream/main gave rc 0 with no hits, and bin/devbin sites gitpush --sites=intent --dry-run was a clean fast-forward on local, origin and upstream. The real push was refused by ic's session permission check, so every remote still reads b8be386. Released when the push runs: on hv's word in ic's window, or by hv's own run of the push lane from ~/Devel/prj/Laksa. Then ic reads the live page and tells vc. The version already links to its GitHub release, since eda6ea1. Edited 2026-12-10 06:59Z by date -u."
+  }
+}
