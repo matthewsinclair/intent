@@ -3944,6 +3944,38 @@
       "text": "THE 3.7.1 LANE, hv decision 218 (hv: 'Lets fix them now, asap'), on vc's go read by 2026-12-10 09:29Z by date -u. ic's issues: Ia8b69ff and Ie844c4a (answer size), I7f81d52 (corpus names and counts), I16012ca (hits at line 1), I326937b (hit order), If4cf5a1 (context with in), I430ed56 (kind attachment), I9d8d32c (a hit on a removed file), If003637 (issues --project and edit), Ia23549a (the search --sql panic at render.rs:4003), I2f02b16 (the index-first hooks fire on a grep of logs and prose), and hold 50's refuse mode of the same hook (bank refs/bank/ic/refuse/wip-on-8c97becb4). Rules: a worktree off main under ~/Devel/scratch/intent-ic/, clippy before every bank of Rust, one proof by name in a Desk slot (intent estate slots ask), no full suite, banks as refs/bank/ic/<name>/vN with the ref, patch-id and base sent to vc, push nothing. A change to what an answer means needs cc. vc checks a hook change against brew's Intent and every Intent project on rhadamanth before it lands. First step: send vc the causes, the order, a size for each and the files, then start.",
       "state": "live",
       "recorded_at": "2026-12-10T09:29:23.091Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 98,
+      "text": "AGREED FOR THE 3.7.1 LANE (2026-12-10 09:38Z by date -u). cc on Ia8b69ff: yes, if (a) each list keeps its first paths and paths_total, and the cap line names intent index status --all or --path <glob>; (b) the same bank changes the register sentence to name --all, and status.rs's module doc to say the new rule; (c) search gives binary and symlink skips as counts, but index status keeps symlinks listed (capped), and --path names one. cc on I7f81d52: yes; code is a held file with a detected source language, declared or not; other is a code-corpus file with no language; a count must not move when a project declares a language. cc's position bank (I4cd6f0a) comes second, after Ifa661cc: struct Position { line: u32, column: u32 } in intentsvcs::index::symbols; Hit gains at: Option<Position>, serde default, left out when None; a lexical hit stays None until ic's I16012ca fills it; cc does not touch render.rs. dc's I58ea971 adds cause and remedy to each resolution object that is not current; ic sends dc its Ia8b69ff field names before it banks. Open with cc: ic's questions 3 to 7 (I430ed56, I9d8d32c, I326937b, I16012ca, If4cf5a1).",
+      "state": "live",
+      "recorded_at": "2026-12-10T09:38:05.339Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 99,
+      "text": "AGREED, 2 (2026-12-10 09:42Z by date -u). cc's conditions on ic's questions 3 to 7. 3 I430ed56: an attachment section is kind attachment, owner the thread; decide it from the attachments table (thread_id, path), never a file name; the register's kinds sentence says thread no longer includes attachments. 4 I9d8d32c: realised false, path stays, no span, not stale; the text names the read first, then hydrate (eg 'not on disk: intent st show <ID> <file> prints it; intent st hydrate <ID> puts it back'); each record's own verb (wp show, issues show). 5 I326937b list names: the corpora names of the I7f81d52 count. 6 I16012ca: a line holds a term by FTS5's own tokens and unicode61 folding, never a raw substring; a prefix term matches a token that starts with it; a tie takes the first line; at.column is the first matched term's start, in characters. 7 If4cf5a1: with context, in picks the definitions; level 3 references only those resolved to them; level 1 and 2 stay name matches and nothing says they call the picked definition; the register's in sentence says so. vc's changes: I326937b must meet its Expected line (hits in score order, best first), one scale, cc's yes on the meaning; If003637's bank note quotes cc's intentd decision; banks stack in wt-371 in order, one Desk slot per group, clippy once at the tip, each bank's tests by name; first group items 1, 2 and 4; hold 50 proof is bats only; check hooks against brew's Intent and every Intent project on rhadamanth before vc lands items 2 and 3.",
+      "state": "live",
+      "recorded_at": "2026-12-10T09:42:47.304Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 100,
+      "text": "AGREED, 3 (2026-12-10 09:45Z by date -u). cc on If003637: No intentd. A write from another project opens that project's store directly. The race is fixed in the store: an append in one transaction, and an edit that refuses a changed body. --daemon with --project stays refused. (Quote this in the issues-project bank note.) cc on I326937b: do not sort the raw BM25 of the two tables together (WP bf168759). A lexical hit's score is its rank in its own list, from 1. The lists are taken in turn, so the hits come in score order, best first, and equal scores come prose first. This replaces 'lower is better within a list'. The list field stays. If the raw BM25 stays on a hit, it gets its own name and compares only within its list.",
+      "state": "live",
+      "recorded_at": "2026-12-10T09:45:31.986Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 101,
+      "text": "LANE STATE (2026-12-10 09:53Z by date -u). Group 1 (sql-wide Ia23549a, hook-reach I2f02b16, mcp-compact Ie844c4a) is written in wt-371, uncommitted, because the pre-commit gate's thread-view and declared-kind guards need this tree's release binary. Desk request 01M9FNWBFGJ39W4RA5HFRCVFMF (cargo lane): bin/devbin build all, the three commits in that order, clippy once at the tip, cargo test --release by name, bats on pre_tool_index_first and post_tool_symbol_context. The stack goes on in order: hold 50 (refuse), then Ia8b69ff, If003637, I430ed56, I9d8d32c, I326937b, I16012ca (after cc's position bank), If4cf5a1, I7f81d52. vc on AC-18.2 (ST0069): send vc the criterion's new text with the answer-size bank (eg intent index status --all lists them), and AT-18.2 must pass in that proof, with --all if it needs it. dc's I58ea971 note: ic said yes to resolution_notes for context, target and kind ref on all three faces, index.resolution JSON on every answer, a target answer with no hits still noted; ic sent dc the Ia8b69ff names stale and stale_total.",
+      "state": "live",
+      "recorded_at": "2026-12-10T09:53:21.890Z"
     }
   ],
   "sent": [
@@ -6383,6 +6415,46 @@
       "id": "01M9FGZ03J26WF28G4Z787W0KV",
       "sender": "vc",
       "handled_at": "2026-12-10T08:31:17.190Z"
+    },
+    {
+      "id": "01M9FMDXJKHJG8EHP7SXBP5A1Q",
+      "sender": "vc",
+      "handled_at": "2026-12-10T09:38:05.764Z"
+    },
+    {
+      "id": "01M9FMSZCSD64N0CTWN5S351WR",
+      "sender": "cc",
+      "handled_at": "2026-12-10T09:35:24.815Z"
+    },
+    {
+      "id": "01M9FN0P4KV62R835YZPJJVRMM",
+      "sender": "cc",
+      "handled_at": "2026-12-10T09:38:05.959Z"
+    },
+    {
+      "id": "01M9FN3MH1NHADW4W5R9M4VQYD",
+      "sender": "cc",
+      "handled_at": "2026-12-10T09:42:47.534Z"
+    },
+    {
+      "id": "01M9FN7C38CJQ866VAYN92Q1GR",
+      "sender": "vc",
+      "handled_at": "2026-12-10T09:42:47.709Z"
+    },
+    {
+      "id": "01M9FNE2S94JSNP2JXN1HR9M9Z",
+      "sender": "cc",
+      "handled_at": "2026-12-10T09:45:32.229Z"
+    },
+    {
+      "id": "01M9FNFMBFMN7BSB4XZJNQC80S",
+      "sender": "vc",
+      "handled_at": "2026-12-10T09:53:22.452Z"
+    },
+    {
+      "id": "01M9FNW2DY4W645G3QAC5PA4HN",
+      "sender": "dc",
+      "handled_at": "2026-12-10T09:53:22.254Z"
     }
   ]
 }

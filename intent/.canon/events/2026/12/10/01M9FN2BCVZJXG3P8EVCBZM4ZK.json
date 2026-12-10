@@ -1,0 +1,15 @@
+{
+  "id": "01M9FN2BCVZJXG3P8EVCBZM4ZK",
+  "ts": "2026-12-10T09:38:05.339Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "AGREED FOR THE 3.7.1 LANE (2026-12-10 09:38Z by date -u). cc on Ia8b69ff: yes, if (a) each list keeps its first paths and paths_total, and the cap line names intent index status --all or --path <glob>; (b) the same bank changes the register sentence to name --all, and status.rs's module doc to say the new rule; (c) search gives binary and symlink skips as counts, but index status keeps symlinks listed (capped), and --path names one. cc on I7f81d52: yes; code is a held file with a detected source language, declared or not; other is a code-corpus file with no language; a count must not move when a project declares a language. cc's position bank (I4cd6f0a) comes second, after Ifa661cc: struct Position { line: u32, column: u32 } in intentsvcs::index::symbols; Hit gains at: Option<Position>, serde default, left out when None; a lexical hit stays None until ic's I16012ca fills it; cc does not touch render.rs. dc's I58ea971 adds cause and remedy to each resolution object that is not current; ic sends dc its Ia8b69ff field names before it banks. Open with cc: ic's questions 3 to 7 (I430ed56, I9d8d32c, I326937b, I16012ca, If4cf5a1)."
+  }
+}

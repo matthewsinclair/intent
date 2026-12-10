@@ -1,0 +1,15 @@
+{
+  "id": "01M9FNAYR8MPMN88SH9GB66BMQ",
+  "ts": "2026-12-10T09:42:47.304Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "AGREED, 2 (2026-12-10 09:42Z by date -u). cc's conditions on ic's questions 3 to 7. 3 I430ed56: an attachment section is kind attachment, owner the thread; decide it from the attachments table (thread_id, path), never a file name; the register's kinds sentence says thread no longer includes attachments. 4 I9d8d32c: realised false, path stays, no span, not stale; the text names the read first, then hydrate (eg 'not on disk: intent st show <ID> <file> prints it; intent st hydrate <ID> puts it back'); each record's own verb (wp show, issues show). 5 I326937b list names: the corpora names of the I7f81d52 count. 6 I16012ca: a line holds a term by FTS5's own tokens and unicode61 folding, never a raw substring; a prefix term matches a token that starts with it; a tie takes the first line; at.column is the first matched term's start, in characters. 7 If4cf5a1: with context, in picks the definitions; level 3 references only those resolved to them; level 1 and 2 stay name matches and nothing says they call the picked definition; the register's in sentence says so. vc's changes: I326937b must meet its Expected line (hits in score order, best first), one scale, cc's yes on the meaning; If003637's bank note quotes cc's intentd decision; banks stack in wt-371 in order, one Desk slot per group, clippy once at the tip, each bank's tests by name; first group items 1, 2 and 4; hold 50 proof is bats only; check hooks against brew's Intent and every Intent project on rhadamanth before vc lands items 2 and 3."
+  }
+}

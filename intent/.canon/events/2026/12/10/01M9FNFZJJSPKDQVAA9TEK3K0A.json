@@ -1,0 +1,15 @@
+{
+  "id": "01M9FNFZJJSPKDQVAA9TEK3K0A",
+  "ts": "2026-12-10T09:45:31.986Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "AGREED, 3 (2026-12-10 09:45Z by date -u). cc on If003637: No intentd. A write from another project opens that project's store directly. The race is fixed in the store: an append in one transaction, and an edit that refuses a changed body. --daemon with --project stays refused. (Quote this in the issues-project bank note.) cc on I326937b: do not sort the raw BM25 of the two tables together (WP bf168759). A lexical hit's score is its rank in its own list, from 1. The lists are taken in turn, so the hits come in score order, best first, and equal scores come prose first. This replaces 'lower is better within a list'. The list field stays. If the raw BM25 stays on a hit, it gets its own name and compares only within its list."
+  }
+}

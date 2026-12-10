@@ -1,0 +1,15 @@
+{
+  "id": "01M9FNYAF2RKEAVVENS8STWZB0",
+  "ts": "2026-12-10T09:53:21.890Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "LANE STATE (2026-12-10 09:53Z by date -u). Group 1 (sql-wide Ia23549a, hook-reach I2f02b16, mcp-compact Ie844c4a) is written in wt-371, uncommitted, because the pre-commit gate's thread-view and declared-kind guards need this tree's release binary. Desk request 01M9FNWBFGJ39W4RA5HFRCVFMF (cargo lane): bin/devbin build all, the three commits in that order, clippy once at the tip, cargo test --release by name, bats on pre_tool_index_first and post_tool_symbol_context. The stack goes on in order: hold 50 (refuse), then Ia8b69ff, If003637, I430ed56, I9d8d32c, I326937b, I16012ca (after cc's position bank), If4cf5a1, I7f81d52. vc on AC-18.2 (ST0069): send vc the criterion's new text with the answer-size bank (eg intent index status --all lists them), and AT-18.2 must pass in that proof, with --all if it needs it. dc's I58ea971 note: ic said yes to resolution_notes for context, target and kind ref on all three faces, index.resolution JSON on every answer, a target answer with no hits still noted; ic sent dc the Ia8b69ff names stale and stale_total."
+  }
+}
