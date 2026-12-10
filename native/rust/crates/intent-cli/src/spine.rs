@@ -366,10 +366,11 @@ pub fn build(table: &Table) -> Command {
     // whose only symptom is being silently ignored.
     //
     // **NOT IN THE DISPATCH TABLE, AND THAT IS A GAP RATHER THAN A DESIGN.**
-    // The table describes families, entries and their flags; it has no row
-    // shape for a root-level global, so this is the second home for one piece
-    // of surface. It is recorded here rather than left to be discovered, and
-    // the fix is a table shape, not a comment.
+    // The table describes families, entries and their flags; a flag row's
+    // `global` key (issue If003637) carries a family's flag to its verbs, and
+    // there is still no row shape for a ROOT-level global, so this is the
+    // second home for one piece of surface. It is recorded here rather than
+    // left to be discovered, and the fix is a table shape, not a comment.
     .arg(
       Arg::new("daemon")
         .long("daemon")
@@ -841,6 +842,12 @@ fn flags(mut cmd: Command, entry: &Entry, only: Option<&[String]>) -> Command {
       && flag.kind != "bool"
     {
       a = a.default_value(default.clone());
+    }
+    // A flag the register marks `global` is taken after a verb as well as
+    // before it (issue If003637), so `intent issues add --project <p>` is not
+    // refused as an unknown flag.
+    if flag.global {
+      a = a.global(true);
     }
     cmd = cmd.arg(a);
   }

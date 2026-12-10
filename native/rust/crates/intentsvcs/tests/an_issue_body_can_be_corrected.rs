@@ -29,6 +29,7 @@
 //! `Facade::issue_edit` beside the code that holds it.
 
 use crate::common::{Fixture, issue};
+use intentsvcs::facade::BodyWrite;
 use intentsvcs::id::IssueId;
 
 const ORIGINAL: &str = "the original premise, which measurement later disproved";
@@ -241,5 +242,95 @@ fn one_call_moves_two_fields_together() {
   assert!(
     matches!(again, intentsvcs::facade::Outcome::AlreadyThere { .. }),
     "an unchanged pair reported as a move, so the log claims a correction nobody made: {again:?}"
+  );
+}
+
+/// Issue If003637: an append adds the prose after the stored body, which loses
+/// its trailing newlines and gains one blank line (cc's join). So a writer who
+/// adds a case never writes the whole body, and never over another's case.
+#[test]
+fn an_append_adds_the_prose_after_one_blank_line() {
+  let fx = Fixture::new();
+  let number = fx
+    .facade()
+    .issue_add(
+      "an issue a second case reaches",
+      None,
+      None,
+      "the first case\n\n\n",
+    )
+    .expect("the create door works");
+
+  fx.facade()
+    .issue_edit_with(
+      number,
+      Some(BodyWrite {
+        text: "a second case",
+        append: true,
+      }),
+      None,
+      None,
+    )
+    .expect("a case can be appended");
+
+  assert_eq!(
+    fx.facade().issue_show(number).expect("still there").body,
+    "the first case\n\na second case"
+  );
+}
+
+/// An empty body takes the prose alone, with no blank line before it.
+#[test]
+fn an_append_to_an_empty_body_is_the_prose_alone() {
+  let fx = Fixture::new();
+  let number = fx
+    .facade()
+    .issue_add("an issue filed with no body", None, None, "")
+    .expect("the create door works");
+
+  fx.facade()
+    .issue_edit_with(
+      number,
+      Some(BodyWrite {
+        text: "the first case",
+        append: true,
+      }),
+      None,
+      None,
+    )
+    .expect("a case can be appended to an empty body");
+
+  assert_eq!(
+    fx.facade().issue_show(number).expect("still there").body,
+    "the first case"
+  );
+}
+
+/// An empty append is refused with its own reason, and the prose survives.
+#[test]
+fn an_empty_append_is_refused_and_the_prose_survives() {
+  let fx = Fixture::new();
+  let number = with_an_issue(&fx);
+
+  let refused = fx
+    .facade()
+    .issue_edit_with(
+      number,
+      Some(BodyWrite {
+        text: " \n",
+        append: true,
+      }),
+      None,
+      None,
+    )
+    .expect_err("an empty append records nothing and must be refused");
+
+  assert!(
+    refused.to_string().contains("an empty append adds nothing"),
+    "the refusal gives the erasure's reason for an append that erases nothing: {refused}"
+  );
+  assert_eq!(
+    fx.facade().issue_show(number).expect("still there").body,
+    ORIGINAL
   );
 }

@@ -5271,6 +5271,26 @@ fn sql_value(value: rusqlite::types::ValueRef<'_>) -> serde_json::Value {
   }
 }
 
+/// How [`Facade::issue_edit_with`] writes an issue's body (issue If003637).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct BodyWrite<'a> {
+  /// The prose.
+  pub text: &'a str,
+  /// Add `text` at the end of the body, as [`crate::model::appended_body`]
+  /// joins it, in place of replacing the body.
+  pub append: bool,
+}
+
+impl<'a> BodyWrite<'a> {
+  /// A write that replaces the body with `text`.
+  pub fn replace(text: &'a str) -> Self {
+    Self {
+      text,
+      append: false,
+    }
+  }
+}
+
 /// Whether a lifecycle transition makes its declared edit to `.intentfiles`,
 /// or the operator has suppressed it (AC-05.2).
 ///
@@ -22149,16 +22169,39 @@ impl Facade {
     title: Option<&str>,
     severity: Option<&str>,
   ) -> Result<Outcome, FacadeError> {
-    if let Some(b) = body
-      && b.trim().is_empty()
+    self.issue_edit_with(number, body.map(BodyWrite::replace), title, severity)
+  }
+
+  /// [`Facade::issue_edit`], with a body write that can add to the body (issue
+  /// If003637).
+  ///
+  /// **AN APPEND READS AND WRITES IN ONE CALL.** The new body is
+  /// [`crate::model::appended_body`] of the snapshot this facade holds, and the
+  /// store's compare-and-swap ([`FacadeError::RecordMovedUnderTheWrite`])
+  /// refuses the write if the issue moved after the snapshot. So a writer who
+  /// adds a case never writes back a body that lost another writer's case,
+  /// where a writer who reads the body, adds to it and edits it whole can.
+  pub fn issue_edit_with(
+    &mut self,
+    number: crate::id::IssueId,
+    body: Option<BodyWrite<'_>>,
+    title: Option<&str>,
+    severity: Option<&str>,
+  ) -> Result<Outcome, FacadeError> {
+    if let Some(write) = body
+      && write.text.trim().is_empty()
     {
+      let why = if write.append {
+        "an empty append adds nothing to the issue's prose, so there is no case to record"
+      } else {
+        "an empty body would ERASE the issue's prose, and the only copy of what it said \
+         is the event log. `issues add` may leave a body empty because nothing is lost; \
+         correcting one to empty is a different act"
+      };
       return Err(FacadeError::ValueNotRecordable {
         field: "body".to_string(),
-        given: b.to_string(),
-        why: "an empty body would ERASE the issue's prose, and the only copy of what it said \
-              is the event log. `issues add` may leave a body empty because nothing is lost; \
-              correcting one to empty is a different act"
-          .to_string(),
+        given: write.text.to_string(),
+        why: why.to_string(),
       });
     }
     if let Some(t) = title
@@ -22183,10 +22226,20 @@ impl Facade {
       (c.body.clone(), c.title.clone(), c.severity.clone())
     };
 
+    // Issue If003637: an append joins the prose to the snapshot this write
+    // derives from.
+    let body_text: Option<String> = body.map(|write| {
+      if write.append {
+        crate::model::appended_body(&was_body, write.text)
+      } else {
+        write.text.to_string()
+      }
+    });
+
     // **WHAT WAS ADDRESSED IS NOT WHAT WOULD CHANGE**, and only the second is
     // recordable. A caller passing the value a field already holds has asked
     // for nothing, and the event log must not say otherwise.
-    let body_change = body.filter(|b| *b != was_body.as_str());
+    let body_change = body_text.as_deref().filter(|b| *b != was_body.as_str());
     let title_change = title.filter(|t| *t != was_title.as_str());
     let severity_change = severity.filter(|s| was_severity.as_deref() != Some(*s));
 

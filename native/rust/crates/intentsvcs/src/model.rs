@@ -1949,6 +1949,19 @@ pub struct Issue {
   pub body: String,
 }
 
+/// The body that an append of `prose` makes of `body` (issue If003637, cc's
+/// join): `body` with its trailing newlines removed, then one blank line, then
+/// `prose`. An empty body gives `prose` alone. So the result is the same on
+/// every run, whatever newlines the last writer left.
+pub fn appended_body(body: &str, prose: &str) -> String {
+  let kept = body.trim_end_matches(['\r', '\n']);
+  if kept.is_empty() {
+    prose.to_string()
+  } else {
+    format!("{kept}\n\n{prose}")
+  }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema, Enum)]
 #[serde(rename_all = "kebab-case")]
 pub enum IssueStatus {

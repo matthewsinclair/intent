@@ -676,6 +676,12 @@ pub struct Flag {
   /// defect gets filed, not hidden (vc's hide-classify discipline).
   #[serde(default = "flag_exposed_default")]
   pub exposed_on_mcp: bool,
+  /// Whether each verb under the row takes the flag too, after the verb as
+  /// well as before it (clap's `global`). Issue If003637: `intent issues add
+  /// --project <p>` and `intent issues --project <p> add` are one call, and the
+  /// flag has one row, on the family. Defaults false.
+  #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+  pub global: bool,
   // `accepts` is deliberately NOT here, and that is a decision rather than an
   // omission. The four rows carrying it are PROSE, in four different shapes --
   // "eg `--lang elixir` or `--lang elixir,rust,shell`", "footgun (default),

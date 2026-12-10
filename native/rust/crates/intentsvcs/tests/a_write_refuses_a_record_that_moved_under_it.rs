@@ -349,6 +349,45 @@ fn two_facades_holding_one_issue_snapshot_do_not_both_get_to_write() {
   );
 }
 
+/// Issue If003637: an append is a write from the snapshot its facade holds.
+/// So a second writer's append from a snapshot that moved is refused, the
+/// first writer's case is kept, and the same append from a fresh read lands
+/// after it.
+#[test]
+fn an_append_from_a_snapshot_that_moved_is_refused_and_the_first_case_is_kept() {
+  let fx = Fixture::new();
+  let mut seed = fx.facade_on_disk();
+  let n = seed
+    .issue_add(
+      "an issue two writers add a case to",
+      None,
+      None,
+      "the first case",
+    )
+    .unwrap();
+  let case = |text: &'static str| Some(intentsvcs::facade::BodyWrite { text, append: true });
+
+  let mut a = fx.facade_on_disk();
+  let mut b = fx.facade_on_disk();
+  a.issue_edit_with(n, case("a case from a"), None, None)
+    .unwrap();
+  let err = b
+    .issue_edit_with(n, case("a case from b"), None, None)
+    .expect_err("b's snapshot does not hold a's case, so its append must be refused");
+  assert!(
+    matches!(&err, FacadeError::RecordMovedUnderTheWrite { subject } if subject.contains(&n.stored())),
+    "the refusal must name the issue it hit: {err:?}"
+  );
+
+  fx.facade_on_disk()
+    .issue_edit_with(n, case("a case from b"), None, None)
+    .unwrap();
+  assert_eq!(
+    fx.facade_on_disk().issue_show(n).unwrap().body,
+    "the first case\n\na case from a\n\na case from b"
+  );
+}
+
 /// **A WRITE THE STORE REFUSES LEAVES NOTHING BEHIND, ITS MANIFEST EDIT
 /// INCLUDED.** `issues close` unpins the issue before the store write, because
 /// the projection inside that write reads the manifest, so a refusal has to put

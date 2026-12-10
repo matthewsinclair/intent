@@ -14061,7 +14061,9 @@ enum Answer {
 }
 
 /// The facade an `issues` verb works through: the working directory's project,
-/// or the registered one `--project` names on the family (issue 0590).
+/// or the registered one `--project` names on the family (issue 0590), before
+/// the verb or after it (issue If003637). The verb opens it before it reads an
+/// id, so [`issue_arg`] completes a prefix in this project.
 ///
 /// **NEVER ONE IN PLACE OF THE OTHER.** A `--project` value that names no
 /// registered project, or more than one, is refused by
@@ -14153,8 +14155,8 @@ fn issues(m: &ArgMatches) -> Result<(), Failure> {
       Ok(())
     }
     Some(("show", a)) => {
-      let number = issue_arg(a, "id")?;
       let (f, named) = issues_open(m, Answer::Read)?;
+      let number = issue_arg(&f, a, "id")?;
       let issue = f.issue_show(number).map_err(fail)?;
       if output_of(a)?.format() == Format::Json {
         let unrenderable =
@@ -14233,10 +14235,21 @@ fn issues(m: &ArgMatches) -> Result<(), Failure> {
     // it, so a filing with a wrong premise stayed wrong. Both of this session's
     // instances were in the record of a finding ABOUT the missing verb.
     Some(("edit", a)) => {
-      let number = issue_arg(a, "id")?;
+      // The spelling as typed: the id is completed after the project opens, so
+      // a refusal before it names what the operator typed.
+      let raw = arg(a, "id")?;
       let title = opt(a, "title")?;
       let severity = opt(a, "severity")?;
       let prose_given = opt(a, "body")?.is_some() || opt(a, "from")?.is_some();
+      let append = a.get_flag("append");
+
+      // Issue If003637: `--append` adds prose, so with no prose it is its own
+      // mistake, not the "nothing to change" below.
+      if append && !prose_given {
+        return Err(Failure::Error(format!(
+          "error: `issues edit --append` was given no prose to add\n  remedy: name the prose with --body <text> or --from <file>, as in `intent issues edit {raw} --append --body <text>`"
+        )));
+      }
 
       // **"NOTHING TO CHANGE" AND "A VALUE THAT IS EMPTY" ARE DIFFERENT
       // MISTAKES AND MUST NOT SHARE A MESSAGE** -- the same-text-for-different-
@@ -14257,9 +14270,8 @@ fn issues(m: &ArgMatches) -> Result<(), Failure> {
       // which is why it is worth stating rather than quietly fixing.
       if !prose_given && title.is_none() && severity.is_none() {
         return Err(Failure::Error(format!(
-          "error: `issues edit` was given nothing to change\n  remedy: name at least one of --body <text>, --from <file>, --title <text> or --severity <{}>, as in `intent issues edit {} --title <text>`",
+          "error: `issues edit` was given nothing to change\n  remedy: name at least one of --body <text>, --from <file>, --title <text> or --severity <{}>, as in `intent issues edit {raw} --title <text>`",
           intentsvcs::model::IssueSeverity::SPELLINGS.join("|"),
-          number.shown()
         )));
       }
 
@@ -14293,9 +14305,9 @@ fn issues(m: &ArgMatches) -> Result<(), Failure> {
 
       // Names the fields the operator ADDRESSED. `Outcome` says whether
       // anything moved; this says what the call was about, and both are true of
-      // the record afterwards.
+      // the record afterwards. An appended body says so (issue If003637).
       let mut asked: Vec<&str> = Vec::new();
-      if body.is_some() {
+      if body.is_some() && !append {
         asked.push("body");
       }
       if title.is_some() {
@@ -14304,13 +14316,23 @@ fn issues(m: &ArgMatches) -> Result<(), Failure> {
       if severity.is_some() {
         asked.push("severity");
       }
-      let written = format!("{} written", asked.join(" and "));
+      let mut said: Vec<String> = Vec::new();
+      if body.is_some() && append {
+        said.push("body appended".to_string());
+      }
+      if !asked.is_empty() {
+        said.push(format!("{} written", asked.join(" and ")));
+      }
+      let written = said.join(", ");
 
       let mut f = issues_open(m, Answer::Write)?.0;
+      let number = issue_arg(&f, a, "id")?;
       let outcome = f
-        .issue_edit(
+        .issue_edit_with(
           number,
-          body.as_deref(),
+          body
+            .as_deref()
+            .map(|text| intentsvcs::facade::BodyWrite { text, append }),
           title.as_deref(),
           severity.as_deref(),
         )
@@ -14324,8 +14346,8 @@ fn issues(m: &ArgMatches) -> Result<(), Failure> {
       Ok(())
     }
     Some(("close", a)) => {
-      let number = issue_arg(a, "id")?;
       let mut f = issues_open(m, Answer::Write)?.0;
+      let number = issue_arg(&f, a, "id")?;
       let reason = opt(a, "reason")?;
       let outcome = f
         .issue_close_with(number, reason.as_deref())
@@ -14340,8 +14362,8 @@ fn issues(m: &ArgMatches) -> Result<(), Failure> {
     }
     // ST0095 WP-10 (AC-10.5): the issue half of `st remint`.
     Some(("remint", a)) => {
-      let id = issue_arg(a, "id")?;
       let mut f = issues_open(m, Answer::Write)?.0;
+      let id = issue_arg(&f, a, "id")?;
       let done = f.issue_remint(id).map_err(fail)?;
       print_renumbering(
         &mut f,
@@ -14352,8 +14374,8 @@ fn issues(m: &ArgMatches) -> Result<(), Failure> {
       Ok(())
     }
     Some(("open", a)) => {
-      let number = issue_arg(a, "id")?;
       let mut f = issues_open(m, Answer::Write)?.0;
+      let number = issue_arg(&f, a, "id")?;
       let outcome = f.issue_open(number).map_err(fail)?;
       reported(
         &mut f,
@@ -16812,9 +16834,16 @@ fn thread_id_with<E>(
   }
 }
 
-/// An operator's spelling of an ISSUE id.
-fn issue_arg(m: &ArgMatches, name: &str) -> Result<intentsvcs::id::IssueId, Failure> {
-  issue_id(&arg(m, name)?)
+/// An operator's spelling of an ISSUE id, a prefix completed in the project
+/// that `f` opened, as the MCP door completes one. Under `--project` that is
+/// the project it names (issue If003637): completed in the working
+/// directory's project, a prefix matched an issue there, or found no project
+/// outside one.
+fn issue_arg(f: &Facade, m: &ArgMatches, name: &str) -> Result<intentsvcs::id::IssueId, Failure> {
+  let raw = arg(m, name)?;
+  issue_id_with(&raw, || f.resolve_issue(&raw).map_err(fail), &|refused| {
+    refused
+  })
 }
 
 /// An issue's id from an operator's spelling, as [`thread_id`] is a thread's:

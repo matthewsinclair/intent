@@ -2513,9 +2513,10 @@
               ],
               "type": "string",
               "value": "<project>",
+              "global": true,
               "help": "Act on this registered project instead of the working directory's: its root (a value with a / in it is read as a path), project_id, directory name or project_name",
               "disposition": "keep",
-              "disposition_basis": "Issue 0590 (hv, 2026-09-28, raised from a Lamplight session; vc decision 64, 2026-10-16: on the issues family ALONE in 3.2.4). Filing an issue in another estate meant cd-ing into it first, because every issues verb takes its project from the working directory. On the FAMILY row, before the verb (`intent issues --project <p> add ...`), so every issues verb and the bare `list` take it from one declaration. `intentsvcs::projects::resolve` answers it from the registry and NEVER falls back to the working directory: two matches and none are both refused with the candidates. With `--daemon` it is refused, because a daemon serves one project."
+              "disposition_basis": "Issue 0590 (hv, 2026-09-28, raised from a Lamplight session; vc decision 64, 2026-10-16: on the issues family ALONE in 3.2.4). Filing an issue in another estate meant cd-ing into it first, because every issues verb takes its project from the working directory. On the FAMILY row, so every issues verb and the bare `list` take it from one declaration. It is `global` (issue If003637, 3.7.1), so it is taken before the verb (`intent issues --project <p> add ...`) and after it (`intent issues add ... --project <p>`), and each verb resolves an id prefix in the project it names. `intentsvcs::projects::resolve` answers it from the registry and NEVER falls back to the working directory: two matches and none are both refused with the candidates. With `--daemon` it is refused, because a daemon serves one project."
             },
             {
               "spellings": [
@@ -2718,13 +2719,24 @@
               "disposition_basis": "`0154` predicted this half-fix in advance: it asked for an edit door covering title AND body, and warned that a one-field fix _leaves the case that prompted the filing exactly where it is_. `0151` owns the title row. The body door shipped alone at `dbd0e5ab` and left title and severity writable exactly once, at creation, forever -- the same write-once shape the verb was built to end.",
               "exposed_on_mcp": false,
               "note": "**CARRIES NO `default`, AND THE ABSENCE IS LOAD-BEARING.** `issues add` defaults to `medium` because a new issue has to land somewhere; a default here would rewrite the severity of every issue whose TITLE was corrected, silently. The renderer reads absence through `opt` returning None, so adding a default to this row would break that arm from a file it does not mention."
+            },
+            {
+              "spellings": [
+                "--append"
+              ],
+              "type": "bool",
+              "help": "Add the prose of --body or --from at the end of the body, after one blank line, in place of replacing the body",
+              "disposition": "keep",
+              "disposition_basis": "Issue If003637 (hv decision 218, 3.7.1; cc on the meaning, 2026-12-10 09:45Z and 13:56Z by date -u; vc's go 14:02Z). Two writers that each added a case to one issue read its body, added a case and wrote the body whole, so the second write lost the first case. With --append one command reads the body and writes it, and the store's compare-and-swap (issue 0206) refuses the write if the issue moved after the read. The join is cc's: the stored body with its trailing newlines removed, one blank line, then the prose; the prose alone when the body is empty.",
+              "exposed_on_mcp": false,
+              "note": "withheld with the verb, which is not on MCP."
             }
           ],
           "basis": "hv, 2026-08-28/29 -- ISSUE WRITE PATH, BUILD THE PACKAGE. Menu: package CHOSEN; edit verb only (declined); leave as-is (declined). **v2 has no counterpart because v2 did not need one: an issue was a markdown file and correcting it was editing it.** Under the disk-optional model that route stops existing, so the create door landed (`issues add --body/--from`, hv 2026-08-27) with no correction door beside it and an issue body became WRITE-ONCE.",
           "target": {
             "state": "new-surface",
             "ratification": "hv, 2026-08-28/29, verbatim at `intent/whiteboard/hv/.history/20260830/wip-fold-0905Z.md:116`; re-sequenced to cc after `0183` and recorded at `b1bf4cea`. **THE EVIDENCE FOR THE RE-SEQUENCING WAS TWO MEASURED INSTANCES IN ONE SESSION OF THIS VERB'S ABSENCE PREVENTING A CORRECTION, BOTH IN THE RECORD OF A FINDING ABOUT THE MISSING VERB** -- vc's `0179` re-discovering hv's own ruling as a fresh defect four days after it was made, and cc's `0183` unable to correct a body whose remedy measurement had just proved wrong. hv's design, not the builder's: `0122`'s scope correction is this verb's FIRST DRIVE and `0118`'s re-premise its second, so the live cases are the acceptance cases.",
-            "behaviour": "Replaces `Issue.body` whole. **An empty body is REFUSED rather than written**, which is deliberately NOT symmetric with `issues add`: `add` leaves a body empty because an unwritten body is a state and nothing is lost, while editing one to empty ERASES authored prose whose only other copy is the event log. And **`--body`/`--from` absent is refused separately from empty prose**, because they are different mistakes and `AC-04.4` forbids one message for two causes. Re-writing identical bytes reports `already` and writes nothing, so the event log cannot show a correction that did not happen.",
+            "behaviour": "Replaces `Issue.body` whole. **An empty body is REFUSED rather than written**, which is deliberately NOT symmetric with `issues add`: `add` leaves a body empty because an unwritten body is a state and nothing is lost, while editing one to empty ERASES authored prose whose only other copy is the event log. And **`--body`/`--from` absent is refused separately from empty prose**, because they are different mistakes and `AC-04.4` forbids one message for two causes. Re-writing identical bytes reports `already` and writes nothing, so the event log cannot show a correction that did not happen. With `--append` (issue If003637) the prose is added at the end of the stored body, after one blank line, and the store's compare-and-swap refuses the write if the issue moved while the command ran; an empty append is refused, and `--append` with no `--body` or `--from` is refused.",
             "rulings": [
               {
                 "state": "ratified",
@@ -8056,6 +8068,7 @@
         "default",
         "disposition",
         "exposed_on_mcp",
+        "global",
         "help",
         "required",
         "spellings",

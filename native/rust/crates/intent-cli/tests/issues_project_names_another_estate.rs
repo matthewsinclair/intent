@@ -6,6 +6,10 @@
 //! value resolves by root, `project_id`, directory name or `project_name`; two
 //! matches and none are refused with the candidates; and nothing ever falls
 //! back to `here`, which every arm checks is left byte for byte.
+//!
+//! Issue If003637: the flag is taken after the verb too, an id prefix is
+//! completed in the project it names, and `issues edit --append` adds a case
+//! to a body in place of replacing it.
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -253,6 +257,156 @@ fn a_read_names_the_project_on_stderr_and_in_its_json() {
   assert_eq!(json["title"], "filed from elsewhere");
   assert_eq!(json["project"], "gamma");
   assert_eq!(json["root"], e.gamma.display().to_string());
+}
+
+/// `issues show <id> --project gamma --format json`, run from a directory that
+/// is in no project.
+fn shown_in_gamma(e: &Estate, id: &str) -> serde_json::Value {
+  let (stdout, stderr, code) = run(
+    &e.home,
+    &e.home,
+    &[
+      "issues",
+      "show",
+      id,
+      "--project",
+      "gamma",
+      "--format",
+      "json",
+    ],
+  );
+  assert_eq!(code, 0, "stdout={stdout}\nstderr={stderr}");
+  serde_json::from_str(&stdout).expect("stdout is one JSON document")
+}
+
+/// Issue If003637: `--project` after the verb is the call it is before the
+/// verb, for each verb, and an id prefix is completed in the project it names.
+/// Each call after the `add` runs from a directory that is in no project, where
+/// a prefix completed in the working directory's project found no project.
+#[test]
+fn each_verb_takes_the_project_after_it_and_completes_a_prefix_there() {
+  let e = estate();
+  let before = tree(&e.here);
+  let (out, err, code) = run(
+    &e.home,
+    &e.here,
+    &[
+      "issues",
+      "add",
+      "filed after the verb",
+      "--body",
+      "the first case\n",
+      "--project",
+      "gamma",
+    ],
+  );
+  assert_eq!(code, 0, "stdout={out}\nstderr={err}");
+  assert_eq!(
+    out.lines().next(),
+    Some(format!("project: gamma at {}", e.gamma.display()).as_str()),
+    "the add did not name where it wrote: {out}"
+  );
+  let whole = crate::common::created(&out);
+  // The id as `issues list` shows it: a prefix of the whole id.
+  let prefix = &whole[..8];
+  assert_eq!(shown_in_gamma(&e, prefix)["title"], "filed after the verb");
+  let (stdout, stderr, code) = run(
+    &e.home,
+    &e.home,
+    &["issues", "--project", "gamma", "show", prefix],
+  );
+  assert_eq!(
+    code, 0,
+    "--project before the verb: stdout={stdout}\nstderr={stderr}"
+  );
+
+  // cc's join: the stored body without its trailing newlines, one blank line,
+  // then the prose.
+  let (stdout, stderr, code) = run(
+    &e.home,
+    &e.home,
+    &[
+      "issues",
+      "edit",
+      prefix,
+      "--append",
+      "--body",
+      "a second case",
+      "--project",
+      "gamma",
+    ],
+  );
+  assert_eq!(code, 0, "stdout={stdout}\nstderr={stderr}");
+  assert!(stdout.contains("body appended"), "{stdout}");
+  assert_eq!(
+    shown_in_gamma(&e, prefix)["body"],
+    "the first case\n\na second case"
+  );
+
+  for (verb, status) in [("close", "closed"), ("open", "open")] {
+    let (stdout, stderr, code) = run(
+      &e.home,
+      &e.home,
+      &["issues", verb, prefix, "--project", "gamma"],
+    );
+    assert_eq!(code, 0, "`{verb}`: stdout={stdout}\nstderr={stderr}");
+    assert_eq!(shown_in_gamma(&e, prefix)["status"], status, "`{verb}`");
+  }
+  let (stdout, stderr, code) = run(&e.home, &e.home, &["issues", "list", "--project", "gamma"]);
+  assert_eq!(code, 0, "stdout={stdout}\nstderr={stderr}");
+  assert!(stdout.contains(prefix), "{stdout}");
+  // A git-style id has nothing to re-mint, and the refusal names the issue the
+  // prefix found in gamma.
+  let (_, stderr, code) = run(
+    &e.home,
+    &e.home,
+    &["issues", "remint", prefix, "--project", "gamma"],
+  );
+  assert_ne!(code, 0, "a git-style id was reminted: {stderr}");
+  assert!(
+    stderr.contains("is already a git-style id"),
+    "the prefix was not completed in gamma: {stderr}"
+  );
+
+  assert_eq!(
+    tree(&e.here),
+    before,
+    "the working directory's project changed"
+  );
+}
+
+/// Issue If003637: `--append` adds the prose of `--body` or `--from`, so with
+/// neither it is refused as its own mistake, and the body stays as it was.
+#[test]
+fn an_append_with_no_prose_is_refused_and_the_body_stays() {
+  let e = estate();
+  let (out, err, code) = run(
+    &e.home,
+    &e.here,
+    &[
+      "issues",
+      "add",
+      "one case",
+      "--body",
+      "the only case",
+      "--project",
+      "gamma",
+    ],
+  );
+  assert_eq!(code, 0, "stdout={out}\nstderr={err}");
+  let whole = crate::common::created(&out);
+  let body = shown_in_gamma(&e, &whole)["body"].clone();
+  let (_, stderr, code) = run(
+    &e.home,
+    &e.home,
+    &["issues", "edit", &whole, "--append", "--project", "gamma"],
+  );
+  assert_ne!(code, 0, "an append with no prose was accepted: {stderr}");
+  assert!(
+    stderr.contains("`issues edit --append` was given no prose to add"),
+    "{stderr}"
+  );
+  assert_eq!(shown_in_gamma(&e, &whole)["body"], body);
 }
 
 /// `--daemon` with `--project` is refused: no issues verb is served by a
