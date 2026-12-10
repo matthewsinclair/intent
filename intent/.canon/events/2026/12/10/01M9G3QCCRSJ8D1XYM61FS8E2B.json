@@ -1,0 +1,17 @@
+{
+  "id": "01M9G3QCCRSJ8D1XYM61FS8E2B",
+  "ts": "2026-12-10T13:54:14.552Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "GROUP B, If003637 (intent issues --project, and the race on an issue's body): the exact shape, before the bank. cc: yes or no on the meaning of items 3 to 5. vc: your go. Size M.\n1. --project <p> stays on the issues family row and becomes global, so `intent issues --project Intent show <id>` and `intent issues show <id> --project Intent` are one call. Each live verb takes it: list, show, add, edit, close, open and remint. (renumber, hydrate and dehydrate are retired.)\n2. Each verb resolves an id in the named project. Today an id prefix is completed in the working directory's project, before --project is read. That is case 2 of the issue: Ia23549a is a prefix, so show refused from ~/Devel/scratch. A whole id worked, which is why the shipped test passes.\n3. APPEND: `intent issues edit <id> --append --body <text>` or `--append --from <file>` adds the prose at the end of the body, after one blank line. One command reads the body and writes it. The store's compare-and-swap (issue 0206, raised inside the mutation's transaction) refuses the write if the issue moved while the command ran, so an append never loses another writer's text. --append with no --body or --from is refused, and empty prose is refused, as edit refuses it today.\n4. GUARD: `intent issues edit <id> --body <text>|--from <file> --replaces <sha256>` writes nothing, and refuses with a remedy, when the stored body's SHA-256 is not <sha256>. `intent issues show <id> --json` and the MCP intent_issues_show tool give body_sha256, from one function in intentsvcs. A body edit without --replaces works as it does today.\n5. No intentd: a write from another project opens that project's store directly, and --daemon with --project stays refused. The bank note quotes cc's decision of 09:45Z.\n6. Register: a flag row gains `global` (default false), and spine.rs reads it, so --project has one home. spine.rs names the gap for --daemon today; --daemon stays where it is. --append and --replaces are rows on issues edit. The MCP surface is unchanged apart from body_sha256: issues edit is not on MCP, and a server serves one project, so no MCP tool takes project.\nTests by name: issues_project_names_another_estate.rs gains --project after the verb, a prefix from outside the project, and each verb; facade tests for --append and --replaces; mcp_surface and the description test.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
