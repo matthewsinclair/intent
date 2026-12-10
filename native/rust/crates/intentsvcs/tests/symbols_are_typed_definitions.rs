@@ -335,6 +335,142 @@ end
   }
 }
 
+/// The 1-based line of the first line of `src` that holds `needle`.
+fn line_of(src: &str, needle: &str) -> u32 {
+  let index = src
+    .lines()
+    .position(|line| line.contains(needle))
+    .expect("the fixture holds the text");
+  u32::try_from(index).expect("a fixture line fits a u32") + 1
+}
+
+/// A Swift file with each kind of type, the members of each, a protocol's
+/// requirements, an extension, and a constant in a function body.
+const SWIFT: &str = "import Foundation
+
+@MainActor @Observable
+final class ProjectService {
+  static let shared = ProjectService()
+  private var poller: Task<Void, Never>?
+
+  init() {}
+
+  func refresh() async {
+    let json = \"{}\"
+    print(json)
+  }
+
+  subscript(index: Int) -> Int { index }
+
+  deinit {}
+}
+
+struct Envelope: Decodable {
+  let data: [String]
+  enum Kind { case full }
+}
+
+enum Mode {
+  case on, off
+  var label: String { \"x\" }
+}
+
+actor Counter {
+  var count = 0
+}
+
+protocol Polling {
+  associatedtype Item
+  var isPolling: Bool { get }
+  func startPolling()
+  init(name: String)
+}
+
+extension ProjectService: Polling {
+  func startPolling() {}
+}
+
+typealias Handler = () -> Void
+
+let defaultName = \"intent\"
+
+func main() {
+  let local = 1
+  print(local)
+}
+";
+
+/// Issues I85e1516 and I438d73c: a Swift type's subkind is the keyword that
+/// declares it, each member is in its type at its own lines, and a constant in
+/// a function body is not a definition.
+#[test]
+fn swift_definitions_carry_their_kind_container_and_own_lines() {
+  let rows = symbols_of("swift", "Sources/ProjectService.swift", SWIFT.as_bytes())
+    .expect("the swift grammar is in the default build");
+  let mut got = typed(&rows);
+  got.sort_unstable();
+  let member = |name, subkind, container, kind| -> Typed<'static> {
+    (name, subkind, Some(container), Some(kind), None, None, None)
+  };
+  let top = |name, subkind| -> Typed<'static> { (name, subkind, None, None, None, None, None) };
+  let mut expected = vec![
+    top("ProjectService", "class"),
+    member("shared", "property", "ProjectService", "class"),
+    member("poller", "property", "ProjectService", "class"),
+    member("init", "init", "ProjectService", "class"),
+    member("refresh", "method", "ProjectService", "class"),
+    member("subscript", "subscript", "ProjectService", "class"),
+    member("deinit", "deinit", "ProjectService", "class"),
+    top("Envelope", "struct"),
+    member("data", "property", "Envelope", "struct"),
+    member("Kind", "enum", "Envelope", "struct"),
+    // A type container is its own name, as a Rust trait in a module is.
+    member("full", "case", "Kind", "enum"),
+    top("Mode", "enum"),
+    member("on", "case", "Mode", "enum"),
+    member("off", "case", "Mode", "enum"),
+    member("label", "property", "Mode", "enum"),
+    top("Counter", "actor"),
+    member("count", "property", "Counter", "actor"),
+    top("Polling", "protocol"),
+    member("Item", "associatedtype", "Polling", "protocol"),
+    member("isPolling", "property", "Polling", "protocol"),
+    member("startPolling", "method", "Polling", "protocol"),
+    member("init", "init", "Polling", "protocol"),
+    member("startPolling", "method", "ProjectService", "extension"),
+    top("Handler", "typealias"),
+    top("defaultName", "variable"),
+    top("main", "function"),
+  ];
+  expected.sort_unstable();
+  assert_eq!(got, expected, "{rows:#?}");
+  let def = |name: &str| {
+    rows
+      .iter()
+      .find(|s| s.kind == SymbolKind::Def && s.name == name)
+      .unwrap_or_else(|| panic!("`{name}` is a definition"))
+  };
+  let refresh = def("refresh");
+  assert_eq!(
+    (refresh.span.start_line, refresh.span.end_line),
+    (
+      line_of(SWIFT, "func refresh"),
+      line_of(SWIFT, "print(json)") + 1
+    ),
+    "a method spans its own lines, not its type's"
+  );
+  let service = def("ProjectService");
+  assert_eq!(
+    service.name_at.map(|at| at.line),
+    Some(line_of(SWIFT, "final class ProjectService")),
+    "the name is on the declaration's line, after its attributes"
+  );
+  assert!(
+    rows.iter().all(|s| s.kind == SymbolKind::Def),
+    "Swift gives definitions only"
+  );
+}
+
 /// **A FILE AN OLDER EXTRACTOR WROTE IS RE-EXTRACTED BY THE NEXT RECONCILE.**
 /// Its symbols are wiped to the pre-rung shape and its version cleared, which
 /// is what a store migrated to rung 28 holds.

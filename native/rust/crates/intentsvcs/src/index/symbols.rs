@@ -3,14 +3,17 @@
 //!
 //! Every maintained tree-sitter grammar ships a tagging query naming its
 //! definitions and references -- the convention `ctags`-style tools already
-//! consume -- and Swift and Lua are read through theirs. **Rust and Elixir are
+//! consume -- and Lua is read through its own. **Rust and Elixir are
 //! read through Intent's own** (`queries/rust.scm`, `queries/elixir.scm`), on
 //! hv's ruling of 2026-09-16 that the index is typed (ST0076, reversing AC-20.2
 //! for those two): a definition's kind, its container and its arity are in no
 //! grammar's tags query. **Shell is read through Intent's own too**
 //! (`queries/shell.scm`), on hv's ruling of 2026-12-08 (ST4ef9a52, decision
-//! (a)): `tree-sitter-bash` ships no tags query at all. What stays true is the
-//! split: **everything a language
+//! (a)): `tree-sitter-bash` ships no tags query at all. **So is Swift**
+//! (`queries/swift.scm`), on hv decision 218 of 2026-12-10 (issues I85e1516
+//! and I438d73c): its grammar's query gave each member its type's span, named
+//! a constant in a body a property, and called every type a class. What stays
+//! true is the split: **everything a language
 //! knows is in its query file, in one capture vocabulary this module reads the
 //! same way for every grammar**, so there is still no per-language branch here
 //! for the next person to forget.
@@ -316,7 +319,7 @@ pub fn readiness(lang: &str) -> Readiness {
 /// by the next reconcile rather than left to mix silently with rows of another
 /// shape. Raise it in the same change as anything that alters what a query or
 /// this module emits.
-pub const EXTRACTOR_VERSION: i64 = 9;
+pub const EXTRACTOR_VERSION: i64 = 10;
 
 /// The symbols in `bytes`, as the query for `lang` names them.
 ///
@@ -1375,7 +1378,8 @@ struct Grammar {
 /// 2026-09-16, reversing AC-20.2 for those two in ST0076): typed definitions,
 /// their containers and arity are not in any grammar's tags query. Each query
 /// replaces the grammar's tags query entirely, because running both would give
-/// one call two rows. Swift and Lua stay on their grammars' own.
+/// one call two rows. Swift is named by Intent's own query too, on hv decision
+/// 218 (issues I85e1516 and I438d73c). Lua stays on its grammar's own.
 fn grammar(lang: &str) -> Option<Grammar> {
   match lang {
     #[cfg(feature = "lang-rust")]
@@ -1414,7 +1418,7 @@ fn grammar(lang: &str) -> Option<Grammar> {
       name: "swift",
       lang: "swift",
       language: tree_sitter_swift::LANGUAGE.into(),
-      query: Some(tree_sitter_swift::TAGS_QUERY),
+      query: Some(include_str!("queries/swift.scm")),
       module_separator: ".",
       injections: None,
     }),
