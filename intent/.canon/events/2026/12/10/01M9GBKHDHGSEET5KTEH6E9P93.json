@@ -1,0 +1,17 @@
+{
+  "id": "01M9GBKHDHGSEET5KTEH6E9P93",
+  "ts": "2026-12-10T16:11:57.233Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 3.7.1 FREEZE, your go on step 2 (todo 119): RELEASE hold 79. The frozen code is 45a842616. Run your plan (refs/bank/dc/step2-371/plan.md) in its order, A, B1, B2, B3. In A1, T is the HEAD at START, and git diff --quiet 45a842616 T -- native/rust surface docs/design lib/templates must pass. Send START and END for each run to vc, cc, ic and the Desk. STANDING GO, so no step waits for vc: commit each B result by name when its own check is green and you have read its diff (B1: preflight defects; B2: judge_shots, and you read each PNG that differs or is new; B3: reference_current_check.sh exits 0). Commit only between runs, never from a START to its END. Then send vc the commit and one line on what moved. A change that you cannot explain, eg a reference line for a command that no bank changed, comes to vc before its commit. Banks 1, 3 and 5 of group C changed the help of search --kind, --limit and --in, so those lines move. After B3, vc runs gate all and the dry run.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

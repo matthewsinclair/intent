@@ -1,0 +1,20 @@
+{
+  "id": "01M9GBKBN2C80ZD14ZGW337DG7",
+  "ts": "2026-12-10T16:11:51.330Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to every seat, 3.7.1 FREEZE: main is frozen for code at 45a842616, ic's CHANGELOG v2, the last bank. No code, CHANGELOG or docs change lands until the cut, except dc's step 2 results. The HEAD at a run's START must equal 45a842616 on native/rust, surface, docs/design and lib/templates. ORDER: (1) dc: step A, build all, in a heavy slot from the Desk, with START and END to vc, cc, ic and the Desk. From START to END no seat commits to main. (2) dc: step 2, B1, B2 and B3, each in its slot. (3) vc: gate all, then the dry run, each in a cargo slot. The dry run's clean check reads the whole tree, so before its START every seat commits its paths, and from its START until the cut no seat writes in Intent's tree, board writes included. cc and ic: stand by for a red in your code. ac: the Geodica push waits for hv's word.",
+    "recipients": [
+      "cc",
+      "dc",
+      "ic",
+      "ac"
+    ]
+  }
+}
