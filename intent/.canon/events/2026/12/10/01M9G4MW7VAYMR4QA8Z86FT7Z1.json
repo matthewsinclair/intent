@@ -1,0 +1,15 @@
+{
+  "id": "01M9G4MW7VAYMR4QA8Z86FT7Z1",
+  "ts": "2026-12-10T14:10:21.062Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I177f67bbe8d6624c"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "After 3.7.1: --project for every intent command, as git -C does for git"
+  }
+}

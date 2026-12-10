@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I177f67bbe8d6624c",
+  "origin": "01M9G4MW7VAYMR4QA8Z86FT7Z1",
+  "realised": true,
+  "slug": "after-3-7-1-project-for-every-intent-command-as",
+  "title": "After 3.7.1: --project for every intent command, as git -C does for git",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-10",
+  "reporter": "Matthew Sinclair",
+  "body": "hv's ruling, 2026-12-10, in gladstone-desk's window, read by 14:08:42Z on the Desk's date -u, relayed to intent-vc: \"Issue after 3.7.1\". This issue is for the release after 3.7.1. 3.7.1 ships the fix for the issues family only (If003637), and the 3.7.1 cut does not wait for this issue.\n\nWhat hv asks: hv's use case, read in the Desk's window on 2026-12-10: \"this would allow any project to add an issue in a referenced project simply by adding --project {prj} to a command\". If003637 gives this to `intent issues` in 3.7.1. This issue asks for the same flag on every intent command (st, wp, ac, at, wb, search and the rest), as `git -C <path>` does for git.\n\nHistory: issue 0590 built `intent issues --project <project>` in 3.2.4 (4c6903d0b). hv's ruling of 2026-10-16 (decision 64 on vc's board, b67dba3ee; the wording vc's) kept the flag to the issues family alone, with the resolver once in intentsvcs, \"so a global flag later is wiring\". Nobody filed that follow-up until this issue.\n\nToday: each verb outside the issues family opens the project of the working directory, at the `open()?` call sites in native/rust/crates/intent-cli/src/render.rs. If003637 adds a `global` field to a register flag row, which spine.rs reads, so that `--project` is accepted before or after an issues verb. Start from that field.\n\nDecisions for the design (cc on the meaning, ic on the shape):\n1. Which verbs refuse --project. Candidates: init, upgrade, estate, and a write to another project's whiteboard, which the single-writer rule can forbid.\n2. Whether a call on another project goes through that project's intentd. Today --daemon with --project is refused (test daemon_with_project_is_refused in issues_project_names_another_estate.rs).\n"
+}

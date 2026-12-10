@@ -1,0 +1,15 @@
+{
+  "id": "01M9G4N2YPZ6GVHQ3305GENC19",
+  "ts": "2026-12-10T14:10:27.926Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-10, in gladstone-desk's window, read by 14:08:42Z on the Desk's date -u; relayed to vc by the Desk; recorded 2026-12-10 14:10Z by date -u; hv chose the option \"Issue after 3.7.1\", and the option's meaning is the Desk's wording) A --project FLAG FOR EVERY INTENT COMMAND IS ISSUE I177f67b, FOR THE RELEASE AFTER 3.7.1. It asks for --project on every intent command, as git -C does for git. 3.7.1 ships the fix for the issues family only (If003637, ic's group B), and the cut does not wait for I177f67b. I177f67b stays open through the 3.7.1 cut by hv's word, so it is not one of the open issues that 3.7.1 must close (hv decision 218). hv's use case, read in the Desk's window: \"this would allow any project to add an issue in a referenced project simply by adding --project {prj} to a command\"."
+  }
+}

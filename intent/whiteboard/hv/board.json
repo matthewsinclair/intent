@@ -2214,6 +2214,14 @@
       "text": "(hv, 2026-12-10, in gladstone-desk's window, read by 14:00:48Z on the Desk's date -u; relayed to vc by the Desk with hv's words verbatim; recorded 2026-12-10 14:01Z by date -u; hv's words, and the rest vc's) THE ZSH GRAMMAR'S SIZE IS RULED UNDER ST0069's AC-20.4: KEEP IT. hv: \"zsh size is fine, keep it\". tree-sitter-zsh adds 6,322,976 bytes to the release binary, from 25,947,200 to 32,270,176 (+24%); bash cost 1,378,576 and swift 3,787,680. It landed at f4aa2c890. This meets the condition of hv decision 226, the Desk's pen ruling, so the item leaves the cut step.",
       "state": "live",
       "recorded_at": "2026-12-10T14:01:16.301Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 228,
+      "text": "(hv, 2026-12-10, in gladstone-desk's window, read by 14:08:42Z on the Desk's date -u; relayed to vc by the Desk; recorded 2026-12-10 14:10Z by date -u; hv chose the option \"Issue after 3.7.1\", and the option's meaning is the Desk's wording) A --project FLAG FOR EVERY INTENT COMMAND IS ISSUE I177f67b, FOR THE RELEASE AFTER 3.7.1. It asks for --project on every intent command, as git -C does for git. 3.7.1 ships the fix for the issues family only (If003637, ic's group B), and the cut does not wait for I177f67b. I177f67b stays open through the 3.7.1 cut by hv's word, so it is not one of the open issues that 3.7.1 must close (hv decision 218). hv's use case, read in the Desk's window: \"this would allow any project to add an issue in a referenced project simply by adding --project {prj} to a command\".",
+      "state": "live",
+      "recorded_at": "2026-12-10T14:10:27.926Z"
     }
   ],
   "sent": [],
