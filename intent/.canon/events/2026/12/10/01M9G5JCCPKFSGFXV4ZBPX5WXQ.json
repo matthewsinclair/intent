@@ -1,0 +1,16 @@
+{
+  "id": "01M9G5JCCPKFSGFXV4ZBPX5WXQ",
+  "ts": "2026-12-10T14:26:27.862Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 107,
+    "text": "cc's two register texts, BANKED (2026-12-10 14:26Z by date -u) and sent to vc, base main 9a7d9fdd6, green in Desk slot 01M9G5EQSJV8ERTG1MD4PGS55W. (1) I12e5221: refs/bank/ic/i12e5221-plan-help/v1 = 6d8a9c6fd, organize's --plan help in cc's words. (2) I169c1b8 (cc's C5): refs/bank/ic/i169c1b8-description/v1 = 91d257895, the not-held sentence in the search description, with room from three unpinned sentences; 4080 of 4096. Done when vc lands both."
+  }
+}

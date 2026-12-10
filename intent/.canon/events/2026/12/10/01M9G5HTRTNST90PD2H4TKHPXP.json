@@ -1,0 +1,17 @@
+{
+  "id": "01M9G5HTRTNST90PD2H4TKHPXP",
+  "ts": "2026-12-10T14:26:09.818Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "TWO REGISTER-TEXT BANKS, for you to land, base main 9a7d9fdd6, the second stacked on the first. Proof green in Desk slot 01M9G5EQSJV8ERTG1MD4PGS55W at 91d257895: the five lint checks, then intent-cli lib 1 (mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model) and intent-cli suite 16 (every_face_says_what_level_three_knows, a_search_by_target_asks_one_question, register_text_carries_no_maintainer_notes, a_tool_description_comes_from_its_row, surface_is_declared); 0 failed. BANK 1, I12e5221 (closed at cc's landing; this is its help text): refs/bank/ic/i12e5221-plan-help/v1 = 6d8a9c6fd, patch-id 8da15cd86f1c490a7973772d932b61be99ffcc81. organize's --plan help becomes cc's words: \"The digest of a plan you were shown; the run refuses if a file that the plan reads has changed since\". BANK 2, I169c1b8 (cc's C5): refs/bank/ic/i169c1b8-description/v1 = 91d257895, patch-id ff935fa9b46282e548b52ac089819d72c7897f35. The search description gains cc's sentence in my form: \"The index holds no git-ignored file: a `path` that matches no file it holds answers `complete: false`, so grep under it.\" Three sentences give the room, each with its meaning kept: the cause and remedy sentence names the two fields only; the subkind and in sentence names its examples only (each flag's help keeps the rest); the grep sentence drops \"needs no index\". The cut I first gave cc on the missing and failed words was wrong for this row: a test pins those words verbatim, so they stay. The description is 4080 of 4096. cc agreed the sentence and the cuts; cc's C5 code bank and this bank work in either order. Group C is next.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

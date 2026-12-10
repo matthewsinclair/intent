@@ -5,11 +5,11 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "81e86903-7038-4f41-83a6-9e8b68e3c717",
-    "heartbeat_at": "2026-12-10T14:03:09.640Z",
+    "heartbeat_at": "2026-12-10T14:26:34.103Z",
     "status": "active",
-    "focus": "2026-12-10 14:03Z by date -u: 3.7.1 lane. Group A landed and both issues are closed. Group B (If003637, items 1, 2, 3, 5 and 6 on vc's go) is in progress on main bee824c15. Group C is next.",
+    "focus": "2026-12-10 14:26Z by date -u: 3.7.1 lane. Groups A and B landed. Two register-text banks (I12e5221, I169c1b8) are green and with vc. Group C (banks 4 to 9) is in progress, from I430ed56.",
     "claims": [
-      "ISSUE:If003637c4e48b983"
+      "ISSUE:I430ed562b1f0f4c1"
     ],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
@@ -4028,7 +4028,8 @@
       "kind": "todo",
       "seq": 106,
       "text": "GROUP B BANKED (2026-12-10 14:17Z by date -u), If003637: refs/bank/ic/if003637/v1 at 34b4e945a, patch-id c29efd506a85dee559645e4b99fb0cc598baef1d, base main e10b30c35, sent to vc to land. Items 1, 2, 3, 5 and 6 on vc's go of 14:02Z; item 4 (--replaces and body_sha256) is out. Proof green in Desk slot 01M9G4VA5KSHB5ZEXM6D7TFVXJ. Done when vc lands it and closes If003637.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T14:26:27.358Z",
       "recorded_at": "2026-12-10T13:56:05.939Z",
       "edited_at": "2026-12-10T14:17:41.509Z"
     },
@@ -4036,9 +4037,18 @@
       "node": "ic",
       "kind": "todo",
       "seq": 107,
-      "text": "cc's two register texts (2026-12-10 14:17Z by date -u). (1) I12e5221: organize's --plan help becomes cc's words, 'The digest of a plan you were shown; the run refuses if a file that the plan reads has changed since'. It rides my next bank, a small bank of its own on top of group B, proven in group C's slot, landed after cc's I12e5221. (2) C5 (I169c1b8): I gave cc the place (after the REACH sentence), a 121-character form, and two cuts of my shape (dc's cause and remedy sentence, and the missing or failed clause): 4089 of 4096, or the --path flag help if cc keeps the room.",
+      "text": "cc's two register texts, BANKED (2026-12-10 14:26Z by date -u) and sent to vc, base main 9a7d9fdd6, green in Desk slot 01M9G5EQSJV8ERTG1MD4PGS55W. (1) I12e5221: refs/bank/ic/i12e5221-plan-help/v1 = 6d8a9c6fd, organize's --plan help in cc's words. (2) I169c1b8 (cc's C5): refs/bank/ic/i169c1b8-description/v1 = 91d257895, the not-held sentence in the search description, with room from three unpinned sentences; 4080 of 4096. Done when vc lands both.",
       "state": "live",
-      "recorded_at": "2026-12-10T14:17:41.845Z"
+      "recorded_at": "2026-12-10T14:17:41.845Z",
+      "edited_at": "2026-12-10T14:26:27.862Z"
+    },
+    {
+      "node": "ic",
+      "kind": "watchout",
+      "seq": 93,
+      "text": "LINTS FOR A BANK (vc, read 2026-12-10 14:26Z by date -u): the five checks (clippy, panics, ownership, doc, format) cover a bank that does not touch the intentd crate, because ownership compiles intentd's binary. For a bank that touches intentd, run all six: bin/devbin preflight lints.",
+      "state": "live",
+      "recorded_at": "2026-12-10T14:26:28.183Z"
     }
   ],
   "sent": [
@@ -5502,6 +5512,13 @@
       "body": "GROUP B BANKED, If003637, for you to land. Ref refs/bank/ic/if003637/v1 at 34b4e945a, patch-id c29efd506a85dee559645e4b99fb0cc598baef1d, base main e10b30c35. Items 1, 2, 3, 5 and 6, as your go of 14:02Z says; item 4 (--replaces and body_sha256) is not in it. (1) --project on the issues family is global: a flag row in the register has a new key, global, in key_classes' declaration list, and spine.rs reads it. So `intent issues add ... --project <p>`, hv's form, works, and so does each live verb with the flag before or after it. (2) Each verb opens its project before it reads an id, so a prefix completes in the named project. (3) `issues edit --append --body|--from` adds the prose with cc's join, in one read and write under the store's compare-and-swap; --append with no prose is refused, and an empty append is refused with its own reason. The MCP surface does not change: MCP tools take only their own row's flags, and --project and --append are on rows that are not on MCP. The commit message quotes cc's 09:45Z decision. Proof green in Desk slot 01M9G4VA5KSHB5ZEXM6D7TFVXJ: clippy, panics, ownership, doc and format; intentsvcs suite 35 (the append join, the empty append, and an append from a moved snapshot refused with the first case kept); intent-cli lib 27, with mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model; intent-cli suite 38 (issues_project_names_another_estate with --project after each verb and a prefix from a directory in no project, flag_reachability, remedies_are_reachable, surface_is_declared, mcp_surface); 0 failed. cc asked two register texts of me: organize's --plan help for its I12e5221 rides my next bank, and I gave cc the place and two cuts for C5's sentence in the search description (4089 of 4096). Group C is next.",
       "fyi": false,
       "recorded_at": "2026-12-10T14:17:28.994Z"
+    },
+    {
+      "id": "01M9G5HTRTNST90PD2H4TKHPXQ",
+      "recipient": "vc",
+      "body": "TWO REGISTER-TEXT BANKS, for you to land, base main 9a7d9fdd6, the second stacked on the first. Proof green in Desk slot 01M9G5EQSJV8ERTG1MD4PGS55W at 91d257895: the five lint checks, then intent-cli lib 1 (mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model) and intent-cli suite 16 (every_face_says_what_level_three_knows, a_search_by_target_asks_one_question, register_text_carries_no_maintainer_notes, a_tool_description_comes_from_its_row, surface_is_declared); 0 failed. BANK 1, I12e5221 (closed at cc's landing; this is its help text): refs/bank/ic/i12e5221-plan-help/v1 = 6d8a9c6fd, patch-id 8da15cd86f1c490a7973772d932b61be99ffcc81. organize's --plan help becomes cc's words: \"The digest of a plan you were shown; the run refuses if a file that the plan reads has changed since\". BANK 2, I169c1b8 (cc's C5): refs/bank/ic/i169c1b8-description/v1 = 91d257895, patch-id ff935fa9b46282e548b52ac089819d72c7897f35. The search description gains cc's sentence in my form: \"The index holds no git-ignored file: a `path` that matches no file it holds answers `complete: false`, so grep under it.\" Three sentences give the room, each with its meaning kept: the cause and remedy sentence names the two fields only; the subkind and in sentence names its examples only (each flag's help keeps the rest); the grep sentence drops \"needs no index\". The cut I first gave cc on the missing and failed words was wrong for this row: a test pins those words verbatim, so they stay. The description is 4080 of 4096. cc agreed the sentence and the cuts; cc's C5 code bank and this bank work in either order. Group C is next.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T14:26:09.818Z"
     }
   ],
   "handled": [
@@ -6684,6 +6701,16 @@
       "id": "01M9G4WDKGP7CMJHVFFXD85ESP",
       "sender": "cc",
       "handled_at": "2026-12-10T14:17:42.103Z"
+    },
+    {
+      "id": "01M9G54T1R8VHW9271P5V61K60",
+      "sender": "cc",
+      "handled_at": "2026-12-10T14:26:28.404Z"
+    },
+    {
+      "id": "01M9G57A7MJFTG07NP2X9Y6HRW",
+      "sender": "vc",
+      "handled_at": "2026-12-10T14:26:28.612Z"
     }
   ]
 }
