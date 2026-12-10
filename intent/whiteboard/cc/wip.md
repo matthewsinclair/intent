@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: ee613648-7732-4867-924a-0f3e3b0c54ce
-heartbeat_at: 2026-12-10 14:38Z
+heartbeat_at: 2026-12-10 19:14Z
 status: active
-focus: "2026-12-10 14:38Z by date -u: cc's 3.7.1 lane is done (the CHANGELOG bank landed at 3a7aae7a7). On vc's order: answer ic on group C's meaning, and stay ready for a red in cc's code."
+focus: "2026-12-10 19:14Z by date -u: 3.7.1 is released at b377c9399 (tag v3.7.1), and cc's lane in it is done. cc waits for vc's next order after the switch to brew 3.7.1 and the bounce. Start no other work: I177f67b is for the release after 3.7.1 (hv decision 228)."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- THE 3.7.1 LANE IS DONE on cc's side: the CHANGELOG bank landed at 3a7aae7a7, and the five landed worktrees are removed (hv decision 229; their states are under refs/attic/cc/wt-371-*). cc's attic refs from before 3.7.1 are removed (hv decision 230). GROUP C: cc said yes to all five of ic's meaning choices. GATE ALL RED in cc's code, fixed: the DDL face shipped I4cd6f0a's id, and refs/bank/cc/i4cd6f0a-pmstate/v1 landed at 0f158caa3 (2026-12-10 16:52Z by date -u). NOW, on vc's order: stand by for the next gate, which waits for ic's fix, and for any red in cc's code. Start no other work: I177f67b is for the release after 3.7.1 (hv decision 228). (edited)
+_(none)_
 
 ## TODO
 
