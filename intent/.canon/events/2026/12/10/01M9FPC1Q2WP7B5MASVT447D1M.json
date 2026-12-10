@@ -1,0 +1,15 @@
+{
+  "id": "01M9FPC1Q2WP7B5MASVT447D1M",
+  "ts": "2026-12-10T10:00:51.682Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "AT THE NEXT FOLD (2026-12-10 10:00Z by date -u, vc's word): remove worktree ~/Devel/scratch/intent-ic/wt-site-brand with git worktree remove, no --force, after the checks from outside it. The site is live at 97603fc on hv decision 219, and vc marked STb92d4cd/fd5f7739, ST79fa610/606c9f4e and ST79fa610 done."
+  }
+}
