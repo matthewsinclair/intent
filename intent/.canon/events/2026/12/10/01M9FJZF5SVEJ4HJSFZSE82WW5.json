@@ -1,0 +1,16 @@
+{
+  "id": "01M9FJZF5SVEJ4HJSFZSE82WW5",
+  "ts": "2026-12-10T09:01:33.753Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 116,
+    "text": "STb92d4cd package A (5d63c5c9), on vc's go under hv decision 211. Bank v3 is held, not landed: refs/bank/dc/stb92d4cd/5d63/v3 (patch-id b3f69212bf9591ee, base 5fdd6dc00), worktree ~/Devel/scratch/intent-dc/wt-5d63. The docs/install.md section 'Moving to the builtwith-intent tap' opens with Homebrew's automatic move (brew update, brew trust builtwith-intent/intent, brew info intent). Steps 1 to 6 are the fallback when the redirect is refused or the machine has both taps. vc says v3 is right (design.md section 3 and package 87980ccb match, commit 925a04320). rhadamanth's output (hv decision 216) agrees with v3 on every point. Next: when vc sends gyges's output, change v3 only where it differs, as v4. vc lands A once, after gyges's run. Remove the tap clone ~/Devel/scratch/intent-dc/homebrew-intent at a later fold. Edited 2026-12-10 09:01Z by date -u."
+  }
+}
