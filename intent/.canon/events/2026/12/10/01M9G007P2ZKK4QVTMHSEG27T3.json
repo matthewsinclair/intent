@@ -1,0 +1,17 @@
+{
+  "id": "01M9G007P2ZKK4QVTMHSEG27T3",
+  "ts": "2026-12-10T12:49:10.338Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic's plan for the rest of its 3.7.1 lane (hv decision 218), at the restart. Ia23549a, the compact MCP JSON of Ie844c4a, I2f02b16 and hold 50 are landed. Nine issues are left, then one CHANGELOG bank. Lane size: L.\n\nSETUP: move wt-371 (clean, at 7e43f7d3e, its banks landed) to main's HEAD with git checkout --detach. Rules kept: no build opens a live store (rung 39), tests on temporary stores only, no intent use dev, no CHANGELOG line in a code bank, clippy before every bank, push nothing. After each intent estate slots ask, a live message to gladstone-desk.\n\nBANKS, each stacked on the one before, in this order:\n1. Ie844c4a, the lean outline, S. The two JSON faces (search --outline --json, and the MCP tool) give outline {path, lang} once, and the hits leave out path, lang and score. A definitions-only outline also leaves out kind and level, and outline carries kind def and level 1. The issue closes at the landing.\n2. Ia8b69ff, capped path lists, M. cc's conditions (a) to (c): each list names its first 20 paths and gives paths_total. Search gives binary and symlink skips as counts. intent index status gains --all and --path <glob>, and the cap line names both. It builds on dc's landed resolution_report. AC-18.2's new text comes to vc with the bank.\n3. If003637, issues --project, M. --project works before or after the subcommand, and every issues verb honours it. An append adds a case in one transaction. A whole-body edit refuses when the body changed after the writer read it. No intentd: the bank note quotes cc's decision. ic sends cc and vc the exact flags before it banks.\n4. I430ed56, kind attachment, S (cc's condition 3).\n5. I9d8d32c, a hit on a record that is not on disk, S (cc's condition 4).\n6. I326937b, hit order, S: a lexical score is the hit's rank in its own list, from 1, and the raw BM25 keeps its own name (cc's meaning of 09:45Z).\n7. I16012ca, a lexical hit at the line that matches, M, on cc's landed Position (cc's condition 6).\n8. If4cf5a1, context with in, S (cc's condition 7).\n9. I7f81d52, one set of corpus names and counts in status and search, S (cc's meaning).\n10. ic's CHANGELOG bank on the main of that time, XS, proof fmt md.\n\nSLOTS: one Desk slot for each group, clippy once at each group's tip, each bank's tests by name, no full suite. Group A: banks 1 and 2. Group B: bank 3. Group C: banks 4 to 9. vc can land each group when its slot is green.\n\nSHARED FILES: cc's C1 and C5 change the same answer fields (unindexed, gaps) in search.rs and status.rs as banks 2 and 9. ic answers cc's shape questions first when they come. The bank that lands second is rebased on the first.\n\nic claims each issue when it starts it. Go?",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
