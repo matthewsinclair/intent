@@ -1,0 +1,16 @@
+{
+  "id": "01M9FD9WPR60ZJZ5QV0BJS1JME",
+  "ts": "2026-12-10T07:22:23.832Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 116,
+    "text": "STb92d4cd package A (5d63c5c9), on vc's go under hv decision 211. Bank v2 is held, not landed: refs/bank/dc/stb92d4cd/5d63/v2 (patch-id f32f2ad202944700, base 5fdd6dc00), worktree ~/Devel/scratch/intent-dc/wt-5d63. v2 adds the docs/install.md section 'Moving to the builtwith-intent tap' (design.md section 3, steps 1 to 6; steps 4 and 5 written for 3.7.0 under I379750f) and the CHANGELOG sentence that links to it. v1's slot results stand, and cc and ic said yes. vc keeps or strikes two additions: the brew services paragraph and the pointer at the top of Upgrading. Next: when vc sends gyges-sysadm's output, change v2 only where it differs, as v3. Tap commit 2a228a0 in ~/Devel/scratch/intent-dc/homebrew-intent waits for hv's push; when origin/main is 2a228a0, tell vc. vc lands A once, from the last bank. Edited 2026-12-10 07:22Z by date -u."
+  }
+}

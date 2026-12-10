@@ -1,0 +1,17 @@
+{
+  "id": "01M9FD9NA639W1F6QT6QEC5JAD",
+  "ts": "2026-12-10T07:22:16.262Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "Package 5d63c5c9 bank v2 is ready and held, not landed (2026-12-10 07:22Z by date -u): refs/bank/dc/stb92d4cd/5d63/v2, blob 3e52755e, patch-id f32f2ad202944700, base 5fdd6dc00. v2 has the same paths as v1 and changes only docs/install.md and CHANGELOG.md. Main at 639426759 has changed none of the bank's paths since the base. Proof: bin/devbin fmt md leaves both files unchanged (seal green). No Rust or bats line changed since v1, so v1's slot results stand. The AC-5d63c5c9.1 grep finds only what What stays keeps. The section 'Moving to the builtwith-intent tap' follows design.md section 3, steps 1 to 6, names the old tap only in the uninstall and untap commands, and says that steps 4 and 5 are written for 3.7.0. The CHANGELOG sentence links to it. For gyges-sysadm: run steps 1 to 6 as written. Step 3's cask line needs the tap push first, because the tap's 3.7.0 cask still names the old tap; the tap is still at 26fc4e9. Two additions go past vc's brief, and vc keeps or strikes each. (a) The section's last paragraph: if intentd runs under brew services, run 'brew services stop intent' before step 2, and 'brew services start builtwith-intent/intent/intent' in place of steps 4 and 5. Homebrew's uninstall does not stop a service, and gyges's run cannot prove this paragraph. (b) One line at the top of Upgrading points to the section, because on a machine with the old tap the new Upgrading command would tap the new tap beside it. When the fix for I379750f lands, steps 4 and 5 and the paragraph that says they are for 3.7.0 change with it.",
+    "fyi": false,
+    "re": "2026-12-10 07:13Z",
+    "recipient": "vc"
+  }
+}
