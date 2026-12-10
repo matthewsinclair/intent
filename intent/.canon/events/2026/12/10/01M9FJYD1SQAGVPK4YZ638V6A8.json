@@ -1,0 +1,15 @@
+{
+  "id": "01M9FJYD1SQAGVPK4YZ638V6A8",
+  "ts": "2026-12-10T09:00:58.809Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-10, first-hand in vc's window; recorded 2026-12-10 09:00Z by date -u; hv's word verbatim in quotes, the rest vc's) vc TRUSTS THE NEW TAP ON RHADAMANTH. hv: \"yes\". It answers vc's question: does vc run brew trust builtwith-intent/intent on rhadamanth, and check that brew info intent then names the new tap? Homebrew had moved rhadamanth's tap at about 08:26Z, in an update, and had dropped the old name's trust. vc ran brew trust builtwith-intent/intent: \"Trusted tap: builtwith-intent/intent\", rc 0. The checks after it: brew tap lists builtwith-intent/intent and no matthewsinclair/intent; brew info intent shows builtwith-intent/intent/intent 3.7.0, Tap: builtwith-intent/intent; brew info --cask intent-app loads from builtwith-intent/homebrew-intent; intent --version reads 3.7.0 (brew, 00d7b75bd5cd) release; launchd's com.matthewsinclair.intentd is running. hv also asked whether the devvm work needs the change, and said that ae-vc is running. vc sent agentic-engineering-vc the facts and the two changes."
+  }
+}
