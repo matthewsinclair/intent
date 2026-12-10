@@ -1,0 +1,16 @@
+{
+  "id": "01M9GEFECCXPT85C3X46PFX9XQ",
+  "ts": "2026-12-10T17:02:08.780Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 105,
+    "text": "LANE STATE (2026-12-10 17:02Z by date -u). Worktree ~/Devel/scratch/intent-ic/wt-371, now at 4f9df6540. Every bank of the lane landed, and its issues are closed: groups A, B and C, the two register-text banks, and the CHANGELOG v2 (refs/bank/ic/changelog-371/v2 = 97b5c7313) at 45a842616. THE GATE-RUST FIX is refs/bank/ic/gate-371/v1 = 4f9df6540, patch-id 9261476f17e084bc. It fixes ic's two reds of gate all: canon_keys_are_read on Flag.global, and the tracker ids in four installed hook scripts. It was green in Desk slot 01M9GE3DP1HA17A1KH560MXG05, and vc landed it at d9cb860db. Keep wt-371 until the cut (vc's word, read 2026-12-10 17:02Z by date -u). At the fold after the cut: remove wt-371 after the checks, and keep the refs/bank/ic/* refs. Rules: no build opens a live store (rung 40), no intent use dev."
+  }
+}

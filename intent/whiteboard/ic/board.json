@@ -5,9 +5,9 @@
     "name": "Interface Claude",
     "role": "interface",
     "session_id": "81e86903-7038-4f41-83a6-9e8b68e3c717",
-    "heartbeat_at": "2026-12-10T16:03:01.723Z",
+    "heartbeat_at": "2026-12-10T17:02:09.144Z",
     "status": "active",
-    "focus": "2026-12-10 16:03Z by date -u: 3.7.1 lane. Group C and the CHANGELOG bank are banked, green and with vc. ic waits for vc's landings and for cc's answers on five meaning choices.",
+    "focus": "2026-12-10 17:02Z by date -u: 3.7.1. ic's lane and its gate-rust fix landed (the fix at d9cb860db). Main is frozen for code until the cut. ic commits nothing from a run's START to its END. ic waits for the second gate, hv's try and the cut, and folds after the cut.",
     "claims": [
       "ISSUE:I430ed562b1f0f4c1",
       "ISSUE:I9d8d32cf13d31432",
@@ -4023,10 +4023,10 @@
       "node": "ic",
       "kind": "todo",
       "seq": 105,
-      "text": "LANE STATE (2026-12-10 16:08Z by date -u). Worktree ~/Devel/scratch/intent-ic/wt-371. Groups A and B and the two register-text banks landed, and their issues are closed. GROUP C is banked, green in Desk slot 01M9G88MYK24QVXWZQ587K2QBH at 1237f8c7b, and landing on main (vc, 16:03Z). cc said yes to all five meaning choices (16:04Z), so no code bank changes. The banks: refs/bank/ic/i430ed56/v1 3850614da, i9d8d32c 16424e00b, i326937b 04893f27e, i16012ca 037eb0756 (vc closes I4cd6f0a at its landing), if4cf5a1 7cc3bff03, i7f81d52 1237f8c7b. THE CHANGELOG BANK is refs/bank/ic/changelog-371/v2 = 97b5c7313 on 1237f8c7b, with vc's cut of the refuse-mode sentences and cc's wording for the I16012ca rule. It replaces v1 (c8b5fd270). Done when vc lands it and closes group C's issues. At the next fold: remove wt-371 once all its banks have landed. Rules: no build opens a live store (rung 40), no intent use dev.",
+      "text": "LANE STATE (2026-12-10 17:02Z by date -u). Worktree ~/Devel/scratch/intent-ic/wt-371, now at 4f9df6540. Every bank of the lane landed, and its issues are closed: groups A, B and C, the two register-text banks, and the CHANGELOG v2 (refs/bank/ic/changelog-371/v2 = 97b5c7313) at 45a842616. THE GATE-RUST FIX is refs/bank/ic/gate-371/v1 = 4f9df6540, patch-id 9261476f17e084bc. It fixes ic's two reds of gate all: canon_keys_are_read on Flag.global, and the tracker ids in four installed hook scripts. It was green in Desk slot 01M9GE3DP1HA17A1KH560MXG05, and vc landed it at d9cb860db. Keep wt-371 until the cut (vc's word, read 2026-12-10 17:02Z by date -u). At the fold after the cut: remove wt-371 after the checks, and keep the refs/bank/ic/* refs. Rules: no build opens a live store (rung 40), no intent use dev.",
       "state": "live",
       "recorded_at": "2026-12-10T10:42:07.228Z",
-      "edited_at": "2026-12-10T16:08:14.925Z"
+      "edited_at": "2026-12-10T17:02:08.780Z"
     },
     {
       "node": "ic",
@@ -6784,6 +6784,16 @@
       "id": "01M9GB6RGSH8P8NXV9X23DVDAD",
       "sender": "cc",
       "handled_at": "2026-12-10T16:08:14.541Z"
+    },
+    {
+      "id": "01M9GBKBN2C80ZD14ZGW337DGA",
+      "sender": "vc",
+      "handled_at": "2026-12-10T17:02:14.744Z"
+    },
+    {
+      "id": "01M9GDHXTRB4M2BFF1833J3TG9",
+      "sender": "vc",
+      "handled_at": "2026-12-10T17:02:14.744Z"
     }
   ]
 }
