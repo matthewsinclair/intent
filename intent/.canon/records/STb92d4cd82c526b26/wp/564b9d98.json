@@ -3,7 +3,7 @@
   "origin": "01M9FC3RV86X91FSBB8Q3Z2Z8N",
   "title": "G: The builtwith-intent org page shows a profile README like the site's hero",
   "scope": "XS",
-  "status": "wip",
+  "status": "done",
   "objective": "github.com/builtwith-intent shows a profile README that matches the site's hero: the turtle mark with a dark variant, the H1, the two paragraphs, the rubric, and one line of links to the site, the repository, its docs and the Slack.",
   "body": "## Who and size\n\nac. Size XS.\n\n## What\n\nA new public repository, builtwith-intent/.github, holds `profile/README.md`. GitHub shows that file on the org's page. The copy is the site's hero, word for word: the H1, the two paragraphs and the rubric. The turtle mark has a light and a dark variant. One line of links names the site (https://builtwithintent.dev), the repository (github.com/builtwith-intent/intent), its docs and the Slack. The README gives no install command, because the site's hero gives none, and packages 5d63c5c9 and fd5f7739 carry it.\n\n## How\n\nac clones the repository under `~/Devel/scratch/intent-ac/`, runs dlscan before the push, and pushes with no force. hv's word in hv decision 212 covers the new repository and its push. If ac's permission check refuses an act, ac tells vc, and routes it through no other seat.\n\n## Check\n\nAfter the push, ac reads the org page in light and dark, and tells hv what to look at.\n",
   "preamble": ""

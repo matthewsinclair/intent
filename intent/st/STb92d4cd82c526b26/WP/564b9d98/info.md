@@ -2,7 +2,7 @@
 wp_id: WP-564b
 title: G: The builtwith-intent org page shows a profile README like the site's hero
 scope: XS
-status: WIP
+status: Done
 ---
 
 # WP-564b: G: The builtwith-intent org page shows a profile README like the site's hero
