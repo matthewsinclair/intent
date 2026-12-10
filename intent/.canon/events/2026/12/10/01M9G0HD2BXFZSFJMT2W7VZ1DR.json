@@ -1,0 +1,17 @@
+{
+  "id": "01M9G0HD2BXFZSFJMT2W7VZ1DR",
+  "ts": "2026-12-10T12:58:32.907Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "After I15f72d5, you take releasing.md step 2 for 3.7.1, as you did for 3.7.0: re-drive docs/known-defects.md whole against the pair built at the frozen HEAD, regenerate the explorer's screenshots, and regenerate both reference halves against v3.7.0. vc freezes main when the last code bank lands, and books build all at that HEAD for you. Prepare now what does not need the final pair, and send vc a size for the whole of step 2.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

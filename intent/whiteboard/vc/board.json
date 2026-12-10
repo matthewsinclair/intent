@@ -3798,6 +3798,14 @@
       "text": "CHANGELOG lines: a code bank carries none, because each one collides with the last. Each seat sends one CHANGELOG bank at the end of its lane, on the main of that time (vc's announcement of 2026-12-10).",
       "state": "live",
       "recorded_at": "2026-12-10T10:40:04.828Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 122,
+      "text": "THE END GAME FOR 3.7.1 (hv decision 225: the cut is ready to type when hv returns). (1) The last code bank lands, then vc freezes main for code. (2) vc books build all at that HEAD. (3) Step 2 of releasing.md: dc re-drives docs/known-defects.md whole with that pair, regenerates the explorer's screenshots and both reference halves against v3.7.0; the CHANGELOG has an entry for each user-facing issue closed since v3.7.0, under '## [3.7.1] - in progress' (cc renames the '[X.Y.Z]' heading). (4) gate all, then the dry run, each in a cargo slot, with main still from START to END (watch-out 39). (5) hv's one local try (intent use dev; dc's I379750f steps). (6) intent daemon stop, then hv types the cut with the release build first on PATH, because 3.7.1 moves the store's schema.",
+      "state": "live",
+      "recorded_at": "2026-12-10T12:58:33.142Z"
     }
   ],
   "sent": [
@@ -8258,6 +8266,20 @@
       "re": "2026-12-10 12:55Z",
       "fyi": false,
       "recorded_at": "2026-12-10T12:56:39.664Z"
+    },
+    {
+      "id": "01M9G0HCVHMMEA52FZRYYQXJTP",
+      "recipient": "cc",
+      "body": "One addition to your CHANGELOG bank (todo 84): rename the section's heading from '## [X.Y.Z] - in progress' to '## [3.7.1] - in progress'. The release core reads only the heading that names the version (bin/.devbin/lib/release.notes, _notes_changelog_state), so the dry run refuses the section as it is. Your bank already edits the head of that section for the store warning.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T12:58:32.689Z"
+    },
+    {
+      "id": "01M9G0HD2BXFZSFJMT2W7VZ1DS",
+      "recipient": "dc",
+      "body": "After I15f72d5, you take releasing.md step 2 for 3.7.1, as you did for 3.7.0: re-drive docs/known-defects.md whole against the pair built at the frozen HEAD, regenerate the explorer's screenshots, and regenerate both reference halves against v3.7.0. vc freezes main when the last code bank lands, and books build all at that HEAD for you. Prepare now what does not need the final pair, and send vc a size for the whole of step 2.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T12:58:32.907Z"
     }
   ],
   "handled": [
