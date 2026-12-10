@@ -137,7 +137,7 @@ These files name the old home. Each belongs to its own team, so vc sends one not
 - Herdrtool: `README.md`.
 - The project index: `~/Devel/prj/_index/index.yaml` and `index.data.js`.
 - zeop-sc: the source of its mirror (hv decision 132).
-- hv's other sites: `Sites/geodica/pages/tech.liquid.html`, a What Next episode and two matthewsinclair.com posts (§8, decision 3).
+- hv's other sites: `Sites/geodica/pages/tech.liquid.html`, a What Next episode and two matthewsinclair.com posts (§8, decision 3). On hv decision 215, ac moved the tech page's two GitHub links to the new home, in Sites/geodica commit c9d8747, and pushed it. hv's word overrides, for that one file, the rule that Intent's seats write none of these files.
 - The fleet projects' `AGENTS.md`, `usage-rules.md` and `.intent_critic.yml`, and Molt-flynn's `AGENTS.md`. An older Intent rendered or seeded this text. Intent 3.7.0's templates name no repository in `AGENTS.md`. Each project's own team refreshes it, or keeps it.
 
 ## 7. The order of work, in one pass

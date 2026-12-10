@@ -1,0 +1,15 @@
+{
+  "id": "01M9FH6W9CAANQDGG8438D1XSC",
+  "ts": "2026-12-10T08:30:39.404Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-10, first-hand in ac's window, read by ac by 08:26Z, the heartbeat stamp of ac's next pickup; relayed to vc by ac, not heard first-hand by vc; recorded 2026-12-10 08:30Z by date -u; hv's words verbatim in quotes as ac relayed them, the rest vc's) THE GEODICA SITE'S TECH PAGE LINKS TO INTENT'S NEW GITHUB HOME, AND ac MAKES THE CHANGE AND PUSHES IT. hv: \"We should fix this too: > The Geodica site's pages/tech.liquid.html still names the old home. Just lean into ../Sites/geodica and make the change and then push it, please.\" For this one file, it overrides design.md section 6 of STb92d4cd, which says that Intent's seats write none of the other teams' files. ac's commit c9d8747 in Sites/geodica moves two links in the In the open list on /tech: the intent link to github.com/builtwith-intent/intent, and its brew tap link to github.com/builtwith-intent/homebrew-intent. dlscan was clean, ac pushed with no force, and the live page serves both links. ac asked hv whether the site's four references to intent.laksa.io move to builtwithintent.dev."
+  }
+}
