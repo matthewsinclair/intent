@@ -1,0 +1,15 @@
+{
+  "id": "01M9GKSBT6RE3HXBNS42F559YZ",
+  "ts": "2026-12-10T18:34:56.711Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "thread.set",
+  "subject": {
+    "type": "thread",
+    "id": "ST0004"
+  },
+  "payload": {
+    "field": "realised",
+    "via": "dehydrate"
+  }
+}

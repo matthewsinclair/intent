@@ -1,0 +1,26 @@
+{
+  "id": "01M9GKSBTYWFGHNQJDFF9N9DX8",
+  "ts": "2026-12-10T18:34:56.734Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "disk.dehydrate",
+  "subject": {
+    "type": "paths",
+    "id": "fe0da6d7-6cca-425a-abca-b31e3c399be1"
+  },
+  "payload": {
+    "id": "ST0004",
+    "pruned": [
+      "intent/st/ST0004"
+    ],
+    "removed": [
+      "intent/st/ST0004/acceptance.md",
+      "intent/st/ST0004/design.md",
+      "intent/st/ST0004/impl.md",
+      "intent/st/ST0004/info.md",
+      "intent/st/ST0004/tasks.md"
+    ],
+    "sigil": "STEELTHREAD",
+    "unlisted": true
+  }
+}

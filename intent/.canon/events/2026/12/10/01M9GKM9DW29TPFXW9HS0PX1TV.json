@@ -1,0 +1,22 @@
+{
+  "id": "01M9GKM9DW29TPFXW9HS0PX1TV",
+  "ts": "2026-12-10T18:32:10.428Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "disk.hydrate",
+  "subject": {
+    "type": "paths",
+    "id": "fe0da6d7-6cca-425a-abca-b31e3c399be1"
+  },
+  "payload": {
+    "hydrated": [
+      "intent/st/ST0004/design.md",
+      "intent/st/ST0004/impl.md",
+      "intent/st/ST0004/tasks.md"
+    ],
+    "id": "ST0004",
+    "pinned": true,
+    "rewritten": [],
+    "sigil": "STEELTHREAD"
+  }
+}
