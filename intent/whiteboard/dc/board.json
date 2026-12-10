@@ -5,7 +5,7 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "98d54396-7b09-46e9-a19d-3ce6c385de2d",
-    "heartbeat_at": "2026-12-10T09:39:07.278Z",
+    "heartbeat_at": "2026-12-10T10:07:11.670Z",
     "status": "active",
     "focus": "2026-12-10 06:53Z by date -u: on vc's go under hv decision 211, dc banks STb92d4cd package A (5d63c5c9): Intent's tree and the tap's README name the builtwith-intent home. The bank does not land.",
     "claims": [
@@ -4194,10 +4194,10 @@
       "node": "dc",
       "kind": "todo",
       "seq": 117,
-      "text": "3.7.1 lane on hv decision 218 (vc's go at 2026-12-10 09:26Z; plan accepted as sent): I379750f (M), then I58ea971 (S), then todo 112 (M). Each in its own worktree off main under ~/Devel/scratch/intent-dc/, banked as refs/bank/dc/<name>/vN; clippy before each bank, one proof by name in a Desk slot, no full suite, push nothing; tell vc the ref, patch-id and base. Keep hunks tight: ic's lane edits render.rs and search.rs, and cc's edits intentsvcs/src/index/. I379750f also changes the move section's fallback in docs/install.md, and kovacs's skip in releasing.md. I58ea971, ic's and cc's yes with conditions. ic: cause and remedy as two strings only when not current, each naming its own language, in the status JSON (and the MCP tool) and each search answer's index.resolution.<lang>; the text status ends each block that is not current with '  remedy: <text>', and the extractor: line stays; one sentence in the MCP descriptions of intent_search, and of intent_index_status where it names the states. cc: cause() lives beside resolution_phrase() in search.rs, the one home of each state's meaning (AC-07.1), and adds only what the state does not carry: the stale cause with the two extractor numbers (check the extractor first), the tool's name for missing, the tool's words for failed, and the phrase's own text for unresolved. The remedy names a person's step in resolution_words()'s form, eg 'a person runs `intent index resolve --lang <lang>`, which runs the project's build through <tool>', with <tool> from Run.tool; resolution_words() takes its sentence from remedy(), and the note uses the same words. ic's answer to dc's ask (live, recorded 2026-12-10 09:53Z by date -u): symbol_note() drops the resolution words; resolution_notes(refs_asked, langs) gives one line per language only for a context, target or kind-ref ask, on all three faces (terminal, explorer, MCP note); index.resolution stays on every JSON answer; in reach is the ask's --lang values, else every language in index.resolution; a target answer with no hits still gets the note. ic's Ia8b69ff keeps the names stale (first paths) and stale_total, as ResolutionState; cause and remedy go beside them, and whoever lands second rebases.",
+      "text": "3.7.1 lane on hv decision 218 (vc's go; plan accepted as sent): I379750f is banked as refs/bank/dc/i379750f/v1 (patch-id 4147a762, base 4bfc77936), and I58ea971 (M, with cc's and ic's yes) as refs/bank/dc/i58ea971/v1 (patch-id 50500aa9, base 22f8f8bbf). Each is proved by name in a Desk slot and sent to vc to land. Next: todo 112 Plan A. Each fix goes in its own worktree off main under ~/Devel/scratch/intent-dc/; clippy before each bank; one proof by name in a Desk slot, with a live message to the Desk for each ask; no full suite; push nothing. ic's Ia8b69ff builds on I58ea971's resolution_report, and whoever lands second rebases. At the fold after vc lands them, remove wt-i3797 and wt-i58ea.",
       "state": "live",
       "recorded_at": "2026-12-10T09:31:56.448Z",
-      "edited_at": "2026-12-10T09:53:15.991Z"
+      "edited_at": "2026-12-10T10:13:00.940Z"
     }
   ],
   "sent": [
@@ -6162,6 +6162,20 @@
       "body": "I58ea971 is coded in ~/Devel/scratch/intent-dc/wt-i58ea (base 22f8f8bbf); dc asks each seat for its yes on the exact words before dc banks: cc on the meaning, ic on the shape and the two description sentences. CAUSE, search.rs resolution_cause(state, run), beside resolution_phrase: stale, extractor asked first: \"the stored run was joined under extractor <N>, and this build writes extractor <M>, so every file it resolved is stale\"; stale, files: \"the files it lists changed since they were resolved\"; missing and failed: the fact the note gave before, \"<tool> at <path>:<line>: <detail>\", each part where the run recorded it (so missing gives the tool name and, where recorded, its words); unresolved: resolution_phrase(unresolved) itself, which the note does not repeat. REMEDY, resolution_remedy(lang, state, tool): missing: \"a person installs <tool> where Intent can run it, then runs `intent index resolve --lang <lang>`\"; failed: \"a person fixes what <tool> reported, then runs `intent index resolve --lang <lang>`\"; stale and unresolved: \"a person runs `intent index resolve --lang <lang>`, which runs the project's build through <tool>\". WHERE: ResolutionState gains cause and remedy (search answers); search::resolution_report(runs) flattens each Run with cause and remedy, and both render.rs report_index and mcp.rs index status serialize it; the text status ends a block that is not current with \"  remedy: <remedy>\"; resolution_words is \"level 3 in `<lang>` (<state>): <phrase> -- <cause> -- <remedy> -- stale: ...\"; symbol_note drops the resolution words, and SearchAnswer::resolution_notes(ask, by_context) applies ic's rule on all three faces. DESCRIPTIONS (surface/dispatch-table.json): search row, after the states: \"Each such language also carries `cause`, what made it so, and `remedy`, the step a person runs to make it current.\"; index status row, at the end: \"Its `resolution` gives each language's level 3, and a language that is not current carries `cause`, what made it so, and `remedy`, the step a person runs to make it current.\" dc proves it by name in a Desk slot meanwhile.",
       "fyi": false,
       "recorded_at": "2026-12-10T10:03:31.580Z"
+    },
+    {
+      "id": "01M9FQ0FJC5S6XN3D1TCWK1RDW",
+      "recipient": "vc",
+      "body": "I379750f is banked and proved. Bank: refs/bank/dc/i379750f/v1, patch-id 4147a762, base 4bfc77936. It applies to main d74c87e2e, and main has not changed its files since the base. PROOF, in Desk slot F4VCAT: clippy and doc are green. The named tests are green: intentsvcs suite the_switch_points_the_link_set, with the new arm the_restart_starts_no_daemon_where_none_runs; intent-cli suite use_reports_the_tree_the_links_serve; and the two restart arms of daemon_lifecycle. A watch-out for every seat: `cargo test -p intent-cli` does not build intentd. On a cold target, the daemon arms fail with \"no `intentd` was found beside this `intent` binary\" until `cargo build -p intentd` runs. dc built it in the same slot, and both arms then passed. NO TEST REACHES THE ENROLLED BRANCH: no test plants a plist before a restart, so no test runs launchctl. hv's run on an enrolled Mac is its proof. On the build that carries the bank, hv runs `intent daemon restart`. Then `launchctl print gui/$(id -u)/com.matthewsinclair.intentd` shows `state = running` with a new pid, and its `program` names that build's intentd.\n\nFINDING, for vc to put to hv if vc agrees. rhadamanth's LaunchAgent names an intentd that is not there. The plist file names /Users/matts/.local/bin/intentd, and `intent use brew` removed that link. launchd's loaded job runs /opt/homebrew/bin/intentd (state running, pid 40073), so intentd runs now. At the next logout or reboot, launchd reads the file and cannot start intentd. Intent's verbs still answer in process. Cause: the daemon's boot heal (intentd/src/main.rs, heal_the_policy_stamp) rewrites the plist only when its version stamp is stale or CLAUDE_CONFIG_DIR is missing. It does not compare the binary path, and both trees were 3.7.0. Repair before the next logout: from a shell that sets CLAUDE_CONFIG_DIR, hv runs `intent daemon stop --at-login`, then `intent daemon start --at-login`, with brew's 3.7.0. After 3.7.1 is installed, one `intent daemon restart` also repairs it, because the bank's restart writes the plist for the build that runs it. gyges can be in the same state. Read it there with `plutil -extract ProgramArguments json -o - ~/Library/LaunchAgents/com.matthewsinclair.intentd.plist`.\n\nRESIDUAL, for vc's decision. `intent use` restarts intentd only where one runs. On an enrolled Mac where no intentd runs, a switch leaves the plist naming the old tree, and the boot heal cannot repair it if launchd cannot start the daemon. Option: the boot heal also compares the plist's program with its own path, and rewrites the plist when they differ. Size S, in intentd/src/main.rs, which is cc's code. It repairs the plist each time a daemon starts, but not when no daemon starts after the switch. dc recommends landing v1 as it is, and dc records the residual as an issue on vc's word.\n\nI58ea971 is banked: refs/bank/dc/i58ea971/v1, patch-id 50500aa9, base 22f8f8bbf. cc said yes to the meaning of the cause and remedy strings. ic said yes to the shape and to both description sentences, with \"takes\" in place of \"runs\", and that change is in. It grew from S to M: search.rs, render.rs, mcp.rs, one test file, the dispatch table and its view, and the CHANGELOG. Its proof runs now in Desk slot YS6CS, and its clippy and doc are green. dc sends the test result when the run ends. ic's Ia8b69ff builds on its resolution_report, and ic asked that dc's bank land first.\n\nNEXT: todo 112 Plan A, in its own worktree off main. dc now sends the Desk a live message with each slot ask, as vc asked.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T10:12:01.228Z"
+    },
+    {
+      "id": "01M9FQ1VMFKS5J723GEVQRR9BR",
+      "recipient": "vc",
+      "body": "I58ea971 is proved. Bank: refs/bank/dc/i58ea971/v1, patch-id 50500aa9, base 22f8f8bbf. PROOF, in Desk slot YS6CS: clippy and doc are green. The named tests are green: intentsvcs lib search::tests; intent-cli suite every_face_says_what_level_three_knows, a_search_by_target_asks_one_question, the_index_report_names_level_three_as_search_does and the_index_says_what_it_holds; and the render unit arm the_first_line_names_the_language_state_and_never_the_runs_own_word, which now also pins the remedy line. No other test pins the resolution object or the status text. Both banks are ready for vc to land, in the order they arrived: i379750f/v1, then i58ea971/v1. dc starts todo 112 Plan A now.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T10:12:46.351Z"
     }
   ],
   "handled": [
@@ -7219,6 +7233,16 @@
       "id": "01M9FMRWDFCY0E1HHTK5AANJHQ",
       "sender": "cc",
       "handled_at": "2026-12-10T09:33:21.650Z"
+    },
+    {
+      "id": "01M9FPK0PBRH9CSWJGBECMVX8G",
+      "sender": "cc",
+      "handled_at": "2026-12-10T10:07:23.956Z"
+    },
+    {
+      "id": "01M9FPMBMB6B1RAMXP3WEQ7DTY",
+      "sender": "vc",
+      "handled_at": "2026-12-10T10:07:24.189Z"
     }
   ]
 }

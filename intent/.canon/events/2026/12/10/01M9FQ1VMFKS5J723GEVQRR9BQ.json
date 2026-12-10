@@ -1,0 +1,17 @@
+{
+  "id": "01M9FQ1VMFKS5J723GEVQRR9BQ",
+  "ts": "2026-12-10T10:12:46.351Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "I58ea971 is proved. Bank: refs/bank/dc/i58ea971/v1, patch-id 50500aa9, base 22f8f8bbf. PROOF, in Desk slot YS6CS: clippy and doc are green. The named tests are green: intentsvcs lib search::tests; intent-cli suite every_face_says_what_level_three_knows, a_search_by_target_asks_one_question, the_index_report_names_level_three_as_search_does and the_index_says_what_it_holds; and the render unit arm the_first_line_names_the_language_state_and_never_the_runs_own_word, which now also pins the remedy line. No other test pins the resolution object or the status text. Both banks are ready for vc to land, in the order they arrived: i379750f/v1, then i58ea971/v1. dc starts todo 112 Plan A now.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

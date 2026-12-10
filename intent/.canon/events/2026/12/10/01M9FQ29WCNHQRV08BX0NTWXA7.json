@@ -1,0 +1,16 @@
+{
+  "id": "01M9FQ29WCNHQRV08BX0NTWXA7",
+  "ts": "2026-12-10T10:13:00.940Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 117,
+    "text": "3.7.1 lane on hv decision 218 (vc's go; plan accepted as sent): I379750f is banked as refs/bank/dc/i379750f/v1 (patch-id 4147a762, base 4bfc77936), and I58ea971 (M, with cc's and ic's yes) as refs/bank/dc/i58ea971/v1 (patch-id 50500aa9, base 22f8f8bbf). Each is proved by name in a Desk slot and sent to vc to land. Next: todo 112 Plan A. Each fix goes in its own worktree off main under ~/Devel/scratch/intent-dc/; clippy before each bank; one proof by name in a Desk slot, with a live message to the Desk for each ask; no full suite; push nothing. ic's Ia8b69ff builds on I58ea971's resolution_report, and whoever lands second rebases. At the fold after vc lands them, remove wt-i3797 and wt-i58ea."
+  }
+}
