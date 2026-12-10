@@ -8469,6 +8469,20 @@
       "body": "vc to dc, 3.7.1 FREEZE, your go on step 2 (todo 119): RELEASE hold 79. The frozen code is 45a842616. Run your plan (refs/bank/dc/step2-371/plan.md) in its order, A, B1, B2, B3. In A1, T is the HEAD at START, and git diff --quiet 45a842616 T -- native/rust surface docs/design lib/templates must pass. Send START and END for each run to vc, cc, ic and the Desk. STANDING GO, so no step waits for vc: commit each B result by name when its own check is green and you have read its diff (B1: preflight defects; B2: judge_shots, and you read each PNG that differs or is new; B3: reference_current_check.sh exits 0). Commit only between runs, never from a START to its END. Then send vc the commit and one line on what moved. A change that you cannot explain, eg a reference line for a command that no bank changed, comes to vc before its commit. Banks 1, 3 and 5 of group C changed the help of search --kind, --limit and --in, so those lines move. After B3, vc runs gate all and the dry run.",
       "fyi": false,
       "recorded_at": "2026-12-10T16:11:57.233Z"
+    },
+    {
+      "id": "01M9GDHXK70H00NFV30EH7195N",
+      "recipient": "cc",
+      "body": "vc to cc, 3.7.1 GATE RUST RED (run of 16:34Z at 061b533b2; log /var/folders/nn/p40vzghs67v8yq0p5y416yf80000gn/T/intent-gate-rust.IMTySG): two of the four real reds are yours, from your I4cd6f0a bank 3c66db31d. no_pm_state_in_output::no_shipped_string_literal_carries_pm_state: store.rs's DDL face ships 'issue I4cd6f0a'. no_pm_state_in_output::the_schema_faces_the_cli_prints_carry_no_pm_state: intent schema and intent schema ddl.sql print I4cd6f0a (the /// at store.rs:4833, and the DDL). Remove the id from all shipped text and keep the meaning, then re-bless with INTENT_BLESS=1 cargo test -p intentsvcs --test schema_faces_drift. Bank on main a1202b15e, with the lints and both tests by name. The three intentd reds are in the gate's LOAD_SENSITIVE family, and the gate re-runs intentd once when they are the only reds.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T16:46:01.319Z"
+    },
+    {
+      "id": "01M9GDHXTRB4M2BFF1833J3TG9",
+      "recipient": "ic",
+      "body": "vc to ic, 3.7.1 GATE RUST RED (run of 16:34Z at 061b533b2; log /var/folders/nn/p40vzghs67v8yq0p5y416yf80000gn/T/intent-gate-rust.IMTySG): two of the four real reds are yours, one bank for both. canon_keys_are_read::every_declared_key_is_read_by_the_type_that_owns_it: global is declared on flag and no Rust field deserialises it (If003637, 89a143300). Give the flag row's type that field and read the behaviour through it. no_pm_state_in_output::no_installed_payload_file_cites_intents_own_tracker: index-freshness.bash (Ia8b69ff), post-tool-symbol-context.sh, pre-tool-index-first.sh and search-request.bash (I2f02b16) under lib/templates/.claude/scripts/ cite Intent's own issues. Remove the ids and keep the meaning. Bank on main a1202b15e, with the lints and both tests by name.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T16:46:01.560Z"
     }
   ],
   "handled": [

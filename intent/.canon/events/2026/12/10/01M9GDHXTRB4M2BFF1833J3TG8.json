@@ -1,0 +1,17 @@
+{
+  "id": "01M9GDHXTRB4M2BFF1833J3TG8",
+  "ts": "2026-12-10T16:46:01.560Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to ic, 3.7.1 GATE RUST RED (run of 16:34Z at 061b533b2; log /var/folders/nn/p40vzghs67v8yq0p5y416yf80000gn/T/intent-gate-rust.IMTySG): two of the four real reds are yours, one bank for both. canon_keys_are_read::every_declared_key_is_read_by_the_type_that_owns_it: global is declared on flag and no Rust field deserialises it (If003637, 89a143300). Give the flag row's type that field and read the behaviour through it. no_pm_state_in_output::no_installed_payload_file_cites_intents_own_tracker: index-freshness.bash (Ia8b69ff), post-tool-symbol-context.sh, pre-tool-index-first.sh and search-request.bash (I2f02b16) under lib/templates/.claude/scripts/ cite Intent's own issues. Remove the ids and keep the meaning. Bank on main a1202b15e, with the lints and both tests by name.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}
