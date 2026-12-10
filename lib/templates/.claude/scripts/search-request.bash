@@ -15,11 +15,16 @@
 # Sourced, never executed:
 #   . "${BASH_SOURCE[0]%/*}/search-request.bash"
 #
-# search_request <payload> reads a Grep or Bash tool payload. It returns 0 and
-# sets four globals when the payload is one search for one name that reads a
-# file in the project, and returns 1 for every other payload:
+# search_request <payload> [names] reads a Grep or Bash tool payload. It
+# returns 0 and sets five globals when the payload is one search for one name
+# that reads a file in the project, and returns 1 for every other payload.
+# With `names`, it also reads one search for several names: each pattern, and
+# each alternative in a pattern, must be one identifier. The alternation is
+# `\|` in a basic regex and `|` in an extended one, so the tool and its flags
+# decide it (`pattern_names`).
 #
-#   symbol        the one identifier that the search looks for
+#   symbol        the first identifier that the search looks for
+#   search_names  each identifier that the search looks for, once, in order
 #   project_dir   the project, from CLAUDE_PROJECT_DIR or the working directory
 #   project_root  project_dir as an absolute path with no `.` or `..`
 #   search_reach  each path in the project that the search reads, relative to
@@ -33,7 +38,9 @@
 #      word anchors, and nothing else. A Bash command counts only when it runs
 #      ONE search with ONE pattern: several searches, several patterns, a
 #      pattern file, or a command built by substitution are declined, because
-#      the question is no longer one name.
+#      the question is no longer one name. In the `names` mode, several
+#      patterns, or one with alternatives, are read as names when each part is
+#      one identifier, and one part that is not declines the whole search.
 #   2. A SEARCH THAT READS NO FILE IN THE PROJECT. A search that a pipe feeds
 #      reads the output of a command. A search of paths outside the project
 #      reads files that the project's index does not hold. Each path that the
@@ -60,7 +67,8 @@
 # return 1. It sets these globals, so call it in this shell, never in a
 # command substitution:
 #
-#   search_pattern  the search's one pattern
+#   search_patterns each pattern that the search gives, in order
+#   search_flavour  how the tool reads a pattern: basic, extended or fixed
 #   search_piped    1 when a `|` feeds the search, else 0
 #   search_dir      the directory that the search runs in, from each `cd`
 #                   before it and git's `-C`, as the command writes it, or ""
@@ -100,7 +108,8 @@ move_dir() {
 # shellcheck disable=SC1003,SC2016
 bash_search() {
   local cmd="$1" sep psep nl tab n i c q w have redir
-  search_pattern=""; search_piped=0; search_dir=""; search_paths=(); search_globs=(); search_types=()
+  search_patterns=(); search_flavour=basic
+  search_piped=0; search_dir=""; search_paths=(); search_globs=(); search_types=()
   # **TWO DECLINES BEFORE THE WALK, BECAUSE THE WALK IS QUADRATIC AND THIS RUNS
   # ON EVERY BASH CALL** (vc, measured 2026-09-17). `${cmd:$i:1}` re-scans from
   # the start, so a 6 KB command with no search in it took 0.75 s under
@@ -176,7 +185,7 @@ bash_search() {
   if [ "$have" = 1 ] && [ "$redir" != 1 ]; then words+=("$w"); fi
   words+=("$sep")
 
-  local searches=0 pattern="" start=1 tool="" k word
+  local searches=0 start=1 tool="" k word
   local args=()
   for word in "${words[@]}"; do
     if [ "$word" = "$sep" ] || [ "$word" = "$psep" ]; then
@@ -253,8 +262,17 @@ bash_search() {
   # `--replace` to rg, so the table is per tool.
   local takes="ABCmefdD"
   [ "$tool" = rg ] && takes="ABCmefgtTjMr"
-  local patterns=0 ended=0 a rest letter
+  local ended=0 a rest letter
   local positionals=()
+  # What the tool reads a pattern as: rg and egrep read an extended regex,
+  # fgrep fixed strings, and plain grep and git grep a basic regex until a flag
+  # says otherwise. `pattern_names` splits on the alternation that the flavour
+  # reads.
+  search_flavour=basic
+  case "$tool" in
+    rg | egrep) search_flavour=extended ;;
+    fgrep) search_flavour=fixed ;;
+  esac
   k=0
   while [ "$k" -lt "${#args[@]}" ]; do
     a="${args[$k]}"
@@ -262,8 +280,10 @@ bash_search() {
     if [ "$ended" = 0 ]; then
       case "$a" in
         --) ended=1; continue ;;
-        --regexp=*) patterns=$((patterns + 1)); pattern="${a#--regexp=}"; continue ;;
-        --regexp) patterns=$((patterns + 1)); pattern="${args[$k]:-}"; k=$((k + 1)); continue ;;
+        --regexp=*) search_patterns+=("${a#--regexp=}"); continue ;;
+        --regexp) search_patterns+=("${args[$k]:-}"); k=$((k + 1)); continue ;;
+        --extended-regexp | --perl-regexp | --pcre2) search_flavour=extended; continue ;;
+        --fixed-strings) search_flavour=fixed; continue ;;
         --file | --file=*) return 1 ;;
         # An include glob narrows the files that the search reads. An rg glob
         # that starts with `!` excludes, so it narrows nothing that the gate
@@ -287,12 +307,16 @@ bash_search() {
           while [ -n "$rest" ]; do
             letter="${rest:0:1}"
             rest="${rest:1}"
+            case "$letter" in
+              E | P) search_flavour=extended ;;
+              F) search_flavour=fixed ;;
+            esac
             case "$takes" in
               *"$letter"*)
                 local value="$rest"
                 if [ -z "$value" ]; then value="${args[$k]:-}"; k=$((k + 1)); fi
                 case "$letter" in
-                  e) patterns=$((patterns + 1)); pattern="$value" ;;
+                  e) search_patterns+=("$value") ;;
                   f) return 1 ;;
                   # `g` and `t` are in rg's table only, so these are rg's
                   # `-g` and `-t`.
@@ -309,14 +333,12 @@ bash_search() {
     fi
     positionals+=("$a")
   done
-  [ "$patterns" -le 1 ] || return 1
   # With no `-e`, the first operand is the pattern, and the rest are paths.
-  if [ "$patterns" = 0 ]; then
+  if [ "${#search_patterns[@]}" -eq 0 ]; then
     [ "${#positionals[@]}" -gt 0 ] || return 1
-    pattern="${positionals[0]}"
+    search_patterns=("${positionals[0]}")
     positionals=("${positionals[@]:1}")
   fi
-  search_pattern="$pattern"
   search_dir="$dir"
   # `${a[@]+...}` because bash 3.2 reads an empty array as unset under `set -u`.
   search_paths=(${positionals[@]+"${positionals[@]}"})
@@ -365,18 +387,74 @@ project_relative() {
   printf '%s' "${rel#/}"
 }
 
-# search_request <payload>: see the head of this file.
+# strip_anchors <text>: print <text> without one pair of word anchors, `\b`
+# or `\<` and `\>`, at its ends. The anchors are how a careful caller greps for
+# a symbol rather than a substring (vc, 2026-09-12).
+strip_anchors() {
+  local s="$1"
+  s="${s#\\b}"; s="${s%\\b}"
+  s="${s#\\<}"; s="${s%\\>}"
+  printf '%s' "$s"
+}
+
+# is_name <text>: true when <text> is one identifier.
+is_name() {
+  case "$1" in
+    [A-Za-z_]*) ;;
+    *) return 1 ;;
+  esac
+  case "$1" in
+    *[!A-Za-z0-9_]*) return 1 ;;
+  esac
+  return 0
+}
+
+# pattern_names <pattern> <flavour>: add each name that <pattern> searches for
+# to the global `search_names`, or return 1 when a part of it is not a name.
+# Under the `basic` flavour the alternation is `\|` and a group is `\(...\)`;
+# under `extended` they are `|` and `(...)`; under `fixed` the pattern is one
+# literal text, so it is a name only when it is one identifier. A `|` in a
+# basic pattern, or a `\|` in an extended one, is a literal character, so the
+# pattern is not names, and every doubt resolves to a decline.
+pattern_names() {
+  local p bar open close part
+  p="$(strip_anchors "$1")"
+  case "$2" in
+    fixed) is_name "$p" || return 1; search_names+=("$p"); return 0 ;;
+    extended) bar='|'; open='('; close=')' ;;
+    *) bar='\|'; open='\('; close='\)' ;;
+  esac
+  case "$p" in
+    "$open"*"$close") p="${p#"$open"}"; p="${p%"$close"}" ;;
+  esac
+  p="$p$bar"
+  while [ -n "$p" ]; do
+    part="${p%%"$bar"*}"
+    p="${p#*"$bar"}"
+    part="$(strip_anchors "$part")"
+    is_name "$part" || return 1
+    search_names+=("$part")
+  done
+  return 0
+}
+
+# search_request <payload> [names]: see the head of this file.
 search_request() {
-  local payload="$1" tool_name pattern="" grep_path grep_glob grep_type command start_dir run_dir search_path abs type globs glob
-  symbol=""; project_dir=""; project_root=""; search_reach=()
+  local payload="$1" mode="${2:-one}" tool_name grep_path grep_glob grep_type command start_dir run_dir search_path abs type globs glob
+  local patterns=() p n seen
+  symbol=""; search_names=(); project_dir=""; project_root=""; search_reach=()
   search_dir=""
   search_paths=()
   search_globs=()
   search_types=()
+  search_flavour=basic
   tool_name="$(printf '%s' "$payload" | jq -r '.tool_name // empty' 2>/dev/null || true)"
   case "$tool_name" in
     Grep)
-      pattern="$(printf '%s' "$payload" | jq -r '.tool_input.pattern // empty' 2>/dev/null || true)"
+      p="$(printf '%s' "$payload" | jq -r '.tool_input.pattern // empty' 2>/dev/null || true)"
+      [ -n "$p" ] && patterns=("$p")
+      # The Grep tool searches with ripgrep, which reads an extended regex.
+      search_flavour=extended
       grep_path="$(printf '%s' "$payload" | jq -r '.tool_input.path // empty' 2>/dev/null || true)"
       [ -n "$grep_path" ] && search_paths=("$grep_path")
       grep_glob="$(printf '%s' "$payload" | jq -r '.tool_input.glob // empty' 2>/dev/null || true)"
@@ -389,32 +467,42 @@ search_request() {
       bash_search "$command" || return 1
       # Decline 2: a search that a pipe feeds reads the output of a command.
       [ "$search_piped" = 1 ] && return 1
-      pattern="$search_pattern"
+      patterns=(${search_patterns[@]+"${search_patterns[@]}"})
       ;;
     *) return 1 ;;
   esac
-  [ -z "$pattern" ] && return 1
+  [ "${#patterns[@]}" -gt 0 ] || return 1
 
-  # Decline 1: ONE IDENTIFIER, BARE OR IN WORD ANCHORS (vc, 2026-09-12). The
-  # anchors are how a careful caller greps for a symbol rather than a
-  # substring, so refusing them would decline the patterns most likely to BE a
-  # symbol lookup.
-  symbol="$pattern"
-  symbol="${symbol#\\b}"; symbol="${symbol%\\b}"
-  symbol="${symbol#\\<}"; symbol="${symbol%\\>}"
-  case "$symbol" in
-    [A-Za-z_]*) ;;
-    *) symbol=""; return 1 ;;
-  esac
-  case "$symbol" in
-    *[!A-Za-z0-9_]*) symbol=""; return 1 ;;
-  esac
+  # Decline 1: ONE IDENTIFIER, BARE OR IN WORD ANCHORS. In the `names` mode,
+  # each pattern and each alternative in it must be one identifier, so a search
+  # for several names is read as those names, and one part that is not a name
+  # declines the whole search.
+  if [ "$mode" = names ]; then
+    for p in "${patterns[@]}"; do
+      pattern_names "$p" "$search_flavour" || { search_names=(); return 1; }
+    done
+  else
+    [ "${#patterns[@]}" -eq 1 ] || return 1
+    p="$(strip_anchors "${patterns[0]}")"
+    is_name "$p" || return 1
+    search_names=("$p")
+  fi
+  # One copy of each name, in the order the search gives them.
+  seen=" "
+  patterns=()
+  for n in "${search_names[@]}"; do
+    case "$seen" in *" $n "*) continue ;; esac
+    seen="$seen$n "
+    patterns+=("$n")
+  done
+  search_names=("${patterns[@]}")
+  symbol="${search_names[0]}"
 
   # Decline 3's reach: each file type adds its globs. A type that `type_globs`
   # cannot read leaves a reach that this reader cannot follow. `${a[@]+...}`
   # because bash 3.2 reads an empty array as unset under `set -u`.
   for type in ${search_types[@]+"${search_types[@]}"}; do
-    globs="$(type_globs "$type")" || { symbol=""; return 1; }
+    globs="$(type_globs "$type")" || { symbol=""; search_names=(); return 1; }
     while IFS= read -r glob; do
       [ -n "$glob" ] && search_globs+=("$glob")
     done <<<"$globs"
@@ -446,10 +534,11 @@ search_request() {
   return 0
 }
 
-# search_reach_names: return 0 when the index holds the name `symbol`, as a
-# definition or a reference, in a file that the search reads, else 1. This is
-# decline 3 at the head of this file. Call it after search_request has
-# returned 0. It runs `intent`, so search_request stays a reading of words.
+# search_reach_names [name]: return 0 when the index holds the name, `symbol`
+# when none is given, as a definition or a reference, in a file that the
+# search reads, else 1. This is decline 3 at the head of this file. Call it
+# after search_request has returned 0. It runs `intent`, so search_request
+# stays a reading of words.
 #
 # ONE QUESTION FOR EACH PATH THAT THE SEARCH READS, AND THE GLOBS ARE MATCHED
 # HERE. A directory is asked as `<dir>/**` and a file as itself. One type can
@@ -461,7 +550,7 @@ search_request() {
 # whole project with no include glob asks nothing here, because the hook's own
 # question is about the whole project.
 search_reach_names() {
-  local reach ask named file glob
+  local name="${1:-$symbol}" reach ask named file glob
   for reach in "${search_reach[@]}"; do
     named=0
     if [ -n "$reach" ] && [ ! -d "$project_root/$reach" ]; then
@@ -482,7 +571,7 @@ search_reach_names() {
           *) [[ "${file##*/}" == $glob ]] && return 0 ;;
         esac
       done
-    done < <(cd "$project_dir" && intent search --context "$symbol" --path "$ask" --limit 100000 --json 2>/dev/null | jq -r '.groups[].hits[].path' 2>/dev/null)
+    done < <(cd "$project_dir" && intent search --context "$name" --path "$ask" --limit 100000 --json 2>/dev/null | jq -r '.groups[].hits[].path' 2>/dev/null)
   done
   return 1
 }

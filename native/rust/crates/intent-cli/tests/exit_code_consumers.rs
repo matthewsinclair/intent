@@ -150,9 +150,11 @@ const CONSUMERS: &[(&str, &str, Policy)] = &[
     "search",
     Policy::Invokes(
       "`|| true` plus `2>/dev/null` on `intent search --kind def <name> --json`, and the discard is the \
-       contract (ST4ef9a52 WP 9f8c7406). This is a PreToolUse hook with no `permissionDecision`: the grep \
-       runs whatever the hook prints, so the only thing a non-zero `intent` can cost is this hook's one \
-       line. **An empty or unreadable answer adds NOTHING and exits 0**, as an answer with no definition, \
+       contract (ST4ef9a52 WP 9f8c7406). This is a PreToolUse hook. Without `INTENT_INDEX_FIRST=refuse` it \
+       prints no `permissionDecision`, so the grep runs whatever the hook prints, and the only thing a \
+       non-zero `intent` can cost is this hook's one line. With it, a trial that ships off (hv decision \
+       179), the hook denies only on a full answer for each name, so a non-zero `intent` never blocks a \
+       search. **An empty or unreadable answer adds NOTHING and exits 0**, as an answer with no definition, \
        or one that the index cannot give for the searched paths, does. The line also names `intent search` \
        as a command for the Claude to run; the hook runs this call and the reader's gate in \
        `search-request.bash`, and no other. What `intent search` owes it is that it prints its envelope on \

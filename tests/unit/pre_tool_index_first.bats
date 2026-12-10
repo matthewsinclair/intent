@@ -209,3 +209,83 @@ move_the_file() {
   jq -e '.hooks.PreToolUse[] | select(.matcher == "Grep|Bash") | .hooks[] | select(.command == "intent claude hook pre-tool-index-first")' \
     "${INTENT_PROJECT_ROOT}/lib/templates/.claude/settings.json"
 }
+
+# HOLD 50, THE REFUSE MODE (hv decision 179): a trial that ships off. The
+# payloads below are built with jq, because their patterns hold quotes and
+# backslashes.
+bash_payload() {
+  jq -cn --arg c "$1" --arg d "$PROJ" '{tool_name: "Bash", tool_input: {command: $c}, cwd: $d}'
+}
+
+fire_refuse() {
+  printf '%s' "$1" | CLAUDE_PROJECT_DIR="$PROJ" INTENT_INDEX_FIRST=refuse bash "$SCRIPT"
+}
+
+# The names that the reader's names mode reads from one Bash command.
+names_of() {
+  CLAUDE_PROJECT_DIR="$PROJ" bash -c '
+    . "$1"
+    search_request "$2" names || { echo "declined"; exit 0; }
+    printf "%s\n" "${search_names[*]}"
+  ' reader "$READER" "$(bash_payload "$1")"
+}
+
+@test "the names mode reads one name or several, and declines a part that is not a name" {
+  local cmd want got
+  while IFS=$'\t' read -r cmd want; do
+    got="$(names_of "$cmd")"
+    [ "$got" = "$want" ] || fail "$cmd -> $got, not $want"
+  done <<'EOF'
+grep -n kestrel src	kestrel
+grep -n 'kestrel\|caller' src	kestrel caller
+grep -n '\(kestrel\|caller\)' src	kestrel caller
+grep -nE 'kestrel|caller' src	kestrel caller
+rg 'kestrel|caller' src	kestrel caller
+grep -e kestrel -e caller src	kestrel caller
+grep -n 'kestrel\|kestrel' src	kestrel
+grep -n 'kestrel|caller' src	declined
+grep -nE 'kestrel\|caller' src	declined
+grep -e kestrel -e 'kes.el' src	declined
+EOF
+}
+
+@test "the refuse mode ships off: without the switch a search gets the line and no decision" {
+  run fire "$(bash_payload 'grep -rn kestrel src')"
+  [ "$status" -eq 0 ]
+  printf '%s' "$output" | jq -e '(.hookSpecificOutput | has("permissionDecision") | not) and (.hookSpecificOutput.additionalContext | contains("kestrel"))'
+  # The hint reads one name, so a search for two gets nothing.
+  run fire "$(bash_payload "grep -rn 'kestrel\|caller' src")"
+  [ "$status" -eq 0 ]
+  [ -z "$output" ] || fail "the hint answered a search for two names: $output"
+}
+
+@test "the refuse mode denies a search for names that the index defines, and names the question for each" {
+  run fire_refuse "$(bash_payload "grep -rn 'kestrel\|caller' src")"
+  [ "$status" -eq 0 ]
+  printf '%s' "$output" | jq -e '.hookSpecificOutput.hookEventName == "PreToolUse" and .hookSpecificOutput.permissionDecision == "deny"'
+  printf '%s' "$output" | jq -e '.hookSpecificOutput.permissionDecisionReason | contains("kind def and query kestrel") and contains("kind def and query caller")'
+  run fire_refuse "{\"tool_name\":\"Grep\",\"tool_input\":{\"pattern\":\"kestrel\"},\"cwd\":\"$PROJ\"}"
+  [ "$status" -eq 0 ]
+  printf '%s' "$output" | jq -e '.hookSpecificOutput.permissionDecision == "deny"'
+}
+
+@test "the refuse mode denies nothing that the index cannot answer for" {
+  # The control first: the same search is denied, so each silence below is the
+  # rule and not a mode that never denies.
+  run fire_refuse "$(bash_payload 'grep -rn kestrel src')"
+  printf '%s' "$output" | jq -e '.hookSpecificOutput.permissionDecision == "deny"'
+  printf 'kestrel seen at 09:00\n' > notes.log
+  fake_rg_type_list "${TEST_TEMP_DIR}/fake-rg"
+  local cmd
+  for cmd in "grep -rn 'kestrel\|pelican' src" 'grep -n kestrel notes.log' "grep -rn 'kes.*el' src" "grep -rn 'kestrel|caller' src" "rg -t log 'kestrel|caller'" 'rg -t nosuch kestrel src'; do
+    run fire_refuse "$(bash_payload "$cmd")"
+    [ "$status" -eq 0 ]
+    [ -z "$output" ] || fail "denied or answered, should be silent: $cmd -> $output"
+  done
+  # An index that cannot answer for the path that the search reads.
+  watched
+  move_the_file
+  run fire_refuse "$(bash_payload 'grep -rn kestrel src')"
+  [ "$status" -eq 0 ]
+  [ -z "$output" ] || fail "denied a search of a moved file: $output"
+}
