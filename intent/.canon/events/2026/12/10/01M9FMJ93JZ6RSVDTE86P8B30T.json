@@ -1,0 +1,14 @@
+{
+  "id": "01M9FMJ93JZ6RSVDTE86P8B30T",
+  "ts": "2026-12-10T09:29:18.708Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "STb92d4cd82c526b26/AC-5d63c5c9.2"
+  },
+  "payload": {
+    "evidence": "(non-test) a671681c4 carries release.repo, REPO and BREW_TAP, and the formula and cask templates, all naming builtwith-intent. dc ran tests/unit/release_publish.bats and the macapp.rs remedy test by name in Desk slot 01M9FCHWRKSRTYZKJ8EQTAB496, and both passed, with the format, clippy and doc checks. No Rust or bats line changed after that run. Taken by vc on the builder's proof."
+  }
+}

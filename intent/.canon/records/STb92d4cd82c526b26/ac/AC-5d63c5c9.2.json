@@ -3,6 +3,7 @@
   "text": "release.repo in bin/.devbin/config.yaml, REPO and BREW_TAP in brew.lib, and the formula and cask templates name builtwith-intent. tests/unit/release_publish.bats and the macapp.rs remedy test pass, run by name in the builder's check slot.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "(non-test) a671681c4 carries release.repo, REPO and BREW_TAP, and the formula and cask templates, all naming builtwith-intent. dc ran tests/unit/release_publish.bats and the macapp.rs remedy test by name in Desk slot 01M9FCHWRKSRTYZKJ8EQTAB496, and both passed, with the format, clippy and doc checks. No Rust or bats line changed after that run. Taken by vc on the builder's proof."
   }
 }

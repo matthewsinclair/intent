@@ -3,6 +3,7 @@
   "text": "A grep of Intent's tree for matthewsinclair/intent, matthewsinclair/homebrew-intent and github.com/matthewsinclair finds only what design.md section 4, What stays, keeps.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "(non-test) vc landed dc's bank v4 as a671681c4, with the bank's patch-id 7dba2364ff183cc4. dc's grep of the tree with the bank for matthewsinclair/intent, matthewsinclair/homebrew-intent and github.com/matthewsinclair found only what design.md section 4, What stays, keeps: docs/index.md's credit, the move section's uninstall and untap commands, the llm-tropes links, and history. Since the bank's base, main has changed only records, which are history. vc did not repeat the grep."
   }
 }
