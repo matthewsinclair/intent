@@ -1,0 +1,15 @@
+{
+  "id": "01M9G0ACGVXJ5HK0RBZK97N8BP",
+  "ts": "2026-12-10T12:54:42.980Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I15f72d5c805be00f"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "intent use leaves an enrolled Mac's LaunchAgent naming the old tree when no intentd runs"
+  }
+}

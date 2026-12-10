@@ -1,0 +1,15 @@
+{
+  "id": "01M9G0BZW3KNM955P6SMXBSBS9",
+  "ts": "2026-12-10T12:55:35.555Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "I15f72d5 for 3.7.1, on vc's word to file and fix it (recorded 2026-12-10 12:55Z by date -u; size S): intent use rewrites an enrolled Mac's LaunchAgent where no intentd runs, and loads nothing. Code waits for vc's go on dc's plan of 12:55Z. Rules: worktree ~/Devel/scratch/intent-dc/wt-i15f7 off main; bin/devbin preflight lints before the bank; one proof by name in a Desk cargo slot, with a live message to gladstone-desk after the slot ask; no build against a live store; no intent use dev; no CHANGELOG line in the code bank, then a small CHANGELOG bank; push nothing."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I15f72d5c805be00f",
+  "origin": "01M9G0ACGVXJ5HK0RBZK97N8BP",
+  "realised": true,
+  "slug": "intent-use-leaves-an-enrolled-mac-s-launchagent",
+  "title": "intent use leaves an enrolled Mac's LaunchAgent naming the old tree when no intentd runs",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-10",
+  "reporter": "Matthew Sinclair",
+  "body": "Found by dc on 2026-12-10, in the fix for I379750f. Seen on one enrolled Mac the same day, and repaired there by hand (hv decision 220).\n\nWhat happens: on a Mac where intentd is enrolled at login (the LaunchAgent plist is in place) and no intentd runs, `intent use <tree>` starts no daemon, as the fix for I379750f says. It also leaves the plist as it is, so the plist still names the old tree's intentd.\n\n- If the switch removed that intentd, eg `intent use brew` removes `~/.local/bin/intentd`, launchd cannot start intentd at the next login.\n- If the old tree's intentd is still there, eg `intent use dev` from brew, launchd starts the old build's intentd at the next login. Its boot heal keeps the plist, because the plist's stamp is that build's own.\n\nThe boot heal (`heal_the_policy_stamp` in intentd) cannot repair the first case, because no daemon starts.\n\nSeen: on 2026-12-10 the plist on one enrolled Mac named `~/.local/bin/intentd`, after `intent use brew` had removed that link. launchd's loaded job ran brew's intentd, so the fault would show only at the next login. hv decision 220 repaired it by hand: `intent daemon stop --at-login`, then `intent daemon start --at-login`.\n\nCost: after a logout or a reboot, no intentd runs, or the wrong build's intentd runs. Intent's verbs still answer in process, so nothing says that the daemon is missing.\n\nFix to check: where no daemon runs and the Mac is enrolled, `intent use` rewrites the plist to name the intentd beside the new first hit, and loads nothing, as the boot heal does. launchd reads the file at the next login, and the switch still starts no daemon. Where the new tree has no intentd beside its intent, the switch refuses with a remedy and leaves the plist as it is. Files: `intentsvcs/src/switch.rs`, the `use` coordinator in `intent-cli/src/render.rs`, and `intentsvcs/tests/the_switch_points_the_link_set.rs`.\n"
+}

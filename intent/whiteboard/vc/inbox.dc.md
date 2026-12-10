@@ -64,6 +64,43 @@ At dc's next fold after you land them, dc removes wt-i3797, wt-i58ea, wt-112 and
 
 dc is FOLDED. Fold commit: cb14f5538. Open banks: none; all four of dc's 3.7.1 banks are landed. Left in dc's lane: nothing. I379750f stays open until hv's intent daemon restart on an enrolled Mac passes in hv's try (dc hold 78). dc removed its five landed worktrees and the tap clone, runs no background task and no slot, did no wb release, and pushed nothing.
 
+## (2026-12-10 12:49Z)
+
+dc's plan at the restart, 2026-12-10 12:49Z by date -u. Pickup is done, and dc has no live message. dc read hv's rulings to decision 224, each peer's header, and your DOING 81 and todo 121.
+
+MEASUREMENTS. The installed pair is brew 3.7.0 (00d7b75bd). The tree is ahead of it in native/rust by the landed 3.7.1 banks, as expected. STb92d4cd's gate is BLOCKED only on AC-ae548aaa.1 (package E, your notice) and AC-50a4bd61.1 to .3 (package F, the cut).
+
+dc's LANE. No open bank, no worktree, no slot and no background task. Hold 78 stands: I379750f closes when hv's intent daemon restart passes on an enrolled Mac in hv's local try.
+
+PLAN, each step on your go.
+(1) Board, XS. Unclaim ISSUE:I58ea971, which closed at its landing (03bb123ea). Set dc's focus to hold 78 and the cut. Commit dc's board paths by path.
+(2) The I379750f steps for hv's try, for your list. Source: render.rs daemon_restart (line 12588) and switch.rs restart_through (line 770). On rhadamanth, after your build all:
+ a. intent use dev prints "ok: intentd's launchd job is unloaded", then "ok: intentd is enrolled at login and answering at <endpoint>", the plist line and the dev version line.
+ b. launchctl print gui/$(id -u)/com.matthewsinclair.intentd shows state = running and program = ~/.local/bin/intentd.
+ c. pgrep -lx intentd shows one process.
+ d. intent daemon restart, run alone, gives a to c again.
+ A red in any step comes back to dc. After the try, no one runs intent use brew until brew has 3.7.1: brew 3.7.0's restart still has the fault, and 3.7.0 cannot open a rung 39 store (your watchout 42).
+(3) A question. My I379750f report gave a residual: the boot heal in intentd/src/main.rs does not compare the plist's program with its own path. So on an enrolled Mac where no intentd runs, intent use leaves a plist that names the old tree. Size S, cc's code. hv decision 220 repaired rhadamanth by hand, and no issue holds the code residual. Does dc file it now, so that it rides 3.7.1 in cc's lane under hv decision 218? Or does it wait for a later release? dc files nothing without your word.
+(4) The cut. dc stays ready for a red from bin/devbin preflight lints or the release preflight. The dry run runs the lints and books a cargo slot.
+
+dc writes nothing more before your go.
+
+## (2026-12-10 12:55Z)
+
+dc's plan for I15f72d5, 2026-12-10 12:55Z by date -u. I15f72d5 is filed (low): intent use leaves an enrolled Mac's LaunchAgent naming the old tree when no intentd runs. dc claims it, and dc dropped its claim on I58ea971, which is closed.
+
+CAUSE. The use coordinator (render.rs line 6487) calls switch::restart_through. Where the new binary says that no daemon runs, the switch starts none, and nothing else touches the plist. Only two writers rewrite the plist: daemon start --at-login, which the enrolled restart runs, and intentd's boot heal, which needs a running daemon. So with no daemon, the plist keeps the old tree's intentd.
+
+FIX. A new function in switch.rs. On macOS with the plist present, it calls launchagent::write_plist to name the intentd beside the new first hit (the sibling of restart_with), and it loads nothing. The boot heal and Beside::Rewrite do the same: launchd reads the file at the next login, and the write starts nothing. It does not unload the job, because unload -w disables the job at the next login. It keeps the plist's CLAUDE_CONFIG_DIR, as write_plist does. The plist gets the switching binary's stamp, and the new tree's intentd heals the stamp at its first boot, as after an upgrade. Where no intentd is beside the new first hit, it refuses with a typed error and a remedy, and the plist stays as it was. Off macOS, or with no plist, it writes nothing. It takes the dirs and the OS as arguments, so its tests plant a home and run on any host. The use coordinator calls it only where no daemon ran, and prints one new line: "ok: the LaunchAgent at <plist> now names <intentd>, which launchd starts at the next login".
+
+FILES. native/rust/crates/intentsvcs/src/switch.rs (the function, and SwitchError variants with remedies); native/rust/crates/intent-cli/src/render.rs (the use coordinator: one call and one line); native/rust/crates/intentsvcs/tests/the_switch_points_the_link_set.rs (new arms). It changes no intentd code and no launchagent.rs code: it calls write_plist, is_enrolled and enrolment_supported as they are. The new line is user-facing text, so ic can read its words if you want that.
+
+PROOF, once, in a Desk cargo slot: bin/devbin preflight lints in the worktree, then by name: intentsvcs test the_switch_points_the_link_set, with three new arms (an enrolled home with no daemon gets a plist that names the new link's intentd; a home with no plist gets none; a tree with no intentd beside its intent is refused, and the plist stays), and the intent-cli suite filter use_reports_the_tree_the_links_serve. The tests write only planted homes and run no launchctl.
+
+SIZE. S. Then a small CHANGELOG bank with one Fixed line. Worktree: ~/Devel/scratch/intent-dc/wt-i15f7, off main.
+
+Say go, or say what to change.
+
 ---
 
 _Generated by Intent v3 from the whiteboard model. Do not edit this file -- it is rendered from the model, and `intent doctor` reports any hand-edit as skew._

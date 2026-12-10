@@ -1,0 +1,17 @@
+{
+  "id": "01M9G0177WQM5SVVBBH1467115",
+  "ts": "2026-12-10T12:49:42.652Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc's plan at the restart, 2026-12-10 12:49Z by date -u. Pickup is done, and dc has no live message. dc read hv's rulings to decision 224, each peer's header, and your DOING 81 and todo 121.\n\nMEASUREMENTS. The installed pair is brew 3.7.0 (00d7b75bd). The tree is ahead of it in native/rust by the landed 3.7.1 banks, as expected. STb92d4cd's gate is BLOCKED only on AC-ae548aaa.1 (package E, your notice) and AC-50a4bd61.1 to .3 (package F, the cut).\n\ndc's LANE. No open bank, no worktree, no slot and no background task. Hold 78 stands: I379750f closes when hv's intent daemon restart passes on an enrolled Mac in hv's local try.\n\nPLAN, each step on your go.\n(1) Board, XS. Unclaim ISSUE:I58ea971, which closed at its landing (03bb123ea). Set dc's focus to hold 78 and the cut. Commit dc's board paths by path.\n(2) The I379750f steps for hv's try, for your list. Source: render.rs daemon_restart (line 12588) and switch.rs restart_through (line 770). On rhadamanth, after your build all:\n a. intent use dev prints \"ok: intentd's launchd job is unloaded\", then \"ok: intentd is enrolled at login and answering at <endpoint>\", the plist line and the dev version line.\n b. launchctl print gui/$(id -u)/com.matthewsinclair.intentd shows state = running and program = ~/.local/bin/intentd.\n c. pgrep -lx intentd shows one process.\n d. intent daemon restart, run alone, gives a to c again.\n A red in any step comes back to dc. After the try, no one runs intent use brew until brew has 3.7.1: brew 3.7.0's restart still has the fault, and 3.7.0 cannot open a rung 39 store (your watchout 42).\n(3) A question. My I379750f report gave a residual: the boot heal in intentd/src/main.rs does not compare the plist's program with its own path. So on an enrolled Mac where no intentd runs, intent use leaves a plist that names the old tree. Size S, cc's code. hv decision 220 repaired rhadamanth by hand, and no issue holds the code residual. Does dc file it now, so that it rides 3.7.1 in cc's lane under hv decision 218? Or does it wait for a later release? dc files nothing without your word.\n(4) The cut. dc stays ready for a red from bin/devbin preflight lints or the release preflight. The dry run runs the lints and books a cargo slot.\n\ndc writes nothing more before your go.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

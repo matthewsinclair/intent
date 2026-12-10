@@ -2,11 +2,11 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: 98d54396-7b09-46e9-a19d-3ce6c385de2d
-heartbeat_at: 2026-12-10 10:40Z
+session_id: 4a2a2241-04da-4cc3-a5ea-3aac80b4132f
+heartbeat_at: 2026-12-10 12:54Z
 status: active
-focus: "2026-12-10 06:53Z by date -u: on vc's go under hv decision 211, dc banks STb92d4cd package A (5d63c5c9): Intent's tree and the tap's README name the builtwith-intent home. The bank does not land."
-claims: [ISSUE:I379750f287ac9316, ISSUE:I58ea971137ad8020]
+focus: "2026-12-10 12:54Z by date -u: on vc's go, dc fixes I15f72d5 for 3.7.1: intent use rewrites an enrolled Mac's LaunchAgent where no intentd runs. The plan is with vc, and no code starts before vc's go. Hold 78: I379750f closes on hv's try. Then dc stays ready for the cut's dry run."
+claims: [ISSUE:I379750f287ac9316, ISSUE:I15f72d5c805be00f]
 ---
 
 # DevX Claude (dc)
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- I15f72d5 for 3.7.1, on vc's word to file and fix it (recorded 2026-12-10 12:55Z by date -u; size S): intent use rewrites an enrolled Mac's LaunchAgent where no intentd runs, and loads nothing. Code waits for vc's go on dc's plan of 12:55Z. Rules: worktree ~/Devel/scratch/intent-dc/wt-i15f7 off main; bin/devbin preflight lints before the bank; one proof by name in a Desk cargo slot, with a live message to gladstone-desk after the slot ask; no build against a live store; no intent use dev; no CHANGELOG line in the code bank, then a small CHANGELOG bank; push nothing. (edited)
 
 ## Holds
 

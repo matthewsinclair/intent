@@ -1,0 +1,17 @@
+{
+  "id": "01M9G0BFND67YPJWMDZNBVAG3N",
+  "ts": "2026-12-10T12:55:18.957Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc's plan for I15f72d5, 2026-12-10 12:55Z by date -u. I15f72d5 is filed (low): intent use leaves an enrolled Mac's LaunchAgent naming the old tree when no intentd runs. dc claims it, and dc dropped its claim on I58ea971, which is closed.\n\nCAUSE. The use coordinator (render.rs line 6487) calls switch::restart_through. Where the new binary says that no daemon runs, the switch starts none, and nothing else touches the plist. Only two writers rewrite the plist: daemon start --at-login, which the enrolled restart runs, and intentd's boot heal, which needs a running daemon. So with no daemon, the plist keeps the old tree's intentd.\n\nFIX. A new function in switch.rs. On macOS with the plist present, it calls launchagent::write_plist to name the intentd beside the new first hit (the sibling of restart_with), and it loads nothing. The boot heal and Beside::Rewrite do the same: launchd reads the file at the next login, and the write starts nothing. It does not unload the job, because unload -w disables the job at the next login. It keeps the plist's CLAUDE_CONFIG_DIR, as write_plist does. The plist gets the switching binary's stamp, and the new tree's intentd heals the stamp at its first boot, as after an upgrade. Where no intentd is beside the new first hit, it refuses with a typed error and a remedy, and the plist stays as it was. Off macOS, or with no plist, it writes nothing. It takes the dirs and the OS as arguments, so its tests plant a home and run on any host. The use coordinator calls it only where no daemon ran, and prints one new line: \"ok: the LaunchAgent at <plist> now names <intentd>, which launchd starts at the next login\".\n\nFILES. native/rust/crates/intentsvcs/src/switch.rs (the function, and SwitchError variants with remedies); native/rust/crates/intent-cli/src/render.rs (the use coordinator: one call and one line); native/rust/crates/intentsvcs/tests/the_switch_points_the_link_set.rs (new arms). It changes no intentd code and no launchagent.rs code: it calls write_plist, is_enrolled and enrolment_supported as they are. The new line is user-facing text, so ic can read its words if you want that.\n\nPROOF, once, in a Desk cargo slot: bin/devbin preflight lints in the worktree, then by name: intentsvcs test the_switch_points_the_link_set, with three new arms (an enrolled home with no daemon gets a plist that names the new link's intentd; a home with no plist gets none; a tree with no intentd beside its intent is refused, and the plist stays), and the intent-cli suite filter use_reports_the_tree_the_links_serve. The tests write only planted homes and run no launchctl.\n\nSIZE. S. Then a small CHANGELOG bank with one Fixed line. Worktree: ~/Devel/scratch/intent-dc/wt-i15f7, off main.\n\nSay go, or say what to change.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
