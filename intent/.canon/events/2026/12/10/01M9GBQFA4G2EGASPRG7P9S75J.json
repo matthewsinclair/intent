@@ -1,0 +1,15 @@
+{
+  "id": "01M9GBQFA4G2EGASPRG7P9S75J",
+  "ts": "2026-12-10T16:14:06.148Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Step 2 for 3.7.1 (todo 119), on vc's FREEZE and standing go (read 2026-12-10 16:14Z by date -u): main is frozen for code at 45a842616. A: build all at the HEAD at START, in a heavy slot from the Desk, with START and END to vc, cc, ic and the Desk. Then B1 known-defects, B2 the explorer's shots, B3 the reference halves, each committed by name between runs when its own check is green, with the commit and one line to vc."
+  }
+}
