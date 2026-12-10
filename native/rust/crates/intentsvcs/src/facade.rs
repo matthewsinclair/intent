@@ -7049,6 +7049,7 @@ impl Facade {
     if ask.needs_symbols() {
       self.mark_unindexed(&mut index, ask, Some(query))?;
     }
+    self.mark_not_held(&mut index, ask)?;
     // Issue 0356: a semantic tier asked for BY NAME that cannot answer says why,
     // rather than leaving an absent group to be read as "found nothing".
     let (semantic, unanswered) = if Tier::Semantic.asked(&ask.tiers) {
@@ -7377,6 +7378,30 @@ impl Facade {
     Ok(())
   }
 
+  /// Issue I169c1b8: a question whose path filter matches no file that the
+  /// index holds says so, whatever its kind and its tiers. The rule is
+  /// [`crate::search::not_held`]'s. This reads the rows it judges, and only
+  /// for a question with a path filter, because the rule gives no entry
+  /// without one.
+  ///
+  /// An index that has not read the tree holds no file anywhere. Its own note
+  /// says so and names the remedy ([`crate::search::IndexFreshness::unbuilt_note`]),
+  /// so it gets no entry here.
+  fn mark_not_held(
+    &self,
+    index: &mut crate::search::IndexFreshness,
+    ask: &crate::search::SearchQuery,
+  ) -> Result<(), FacadeError> {
+    if ask.path.is_none() || !index.built {
+      return Ok(());
+    }
+    let rows = self.store.index_files().map_err(FacadeError::Store)?;
+    if let Some(unindexed) = crate::search::not_held(&rows, ask) {
+      index.mark_unindexed(unindexed);
+    }
+    Ok(())
+  }
+
   /// The freshness block that every search answer starts from: what the
   /// index holds, when it was last reconciled (issue 0369), and whether it
   /// has read the whole tree (ST4ef9a52, WP 6baaa180).
@@ -7663,27 +7688,29 @@ impl Facade {
         // path that the index does not hold has only its extension, and no
         // read.
         let held = self.store.index_row(path).map_err(FacadeError::Store)?;
-        let (lang, recorded, lines) = match &held {
-          Some(row) => (
-            row.lang.clone(),
+        let extension = || crate::index::corpus::lang_of(std::path::Path::new(path));
+        let unindexed = match &held {
+          Some(row) => crate::search::unindexed_outline(
+            path,
+            row.lang.as_deref(),
             row.unindexed_reason.as_deref(),
             row.error_lines.as_deref(),
+            declared,
+            ask,
           ),
-          None => (
-            crate::index::corpus::lang_of(std::path::Path::new(path)).map(str::to_string),
-            None,
-            None,
-          ),
+          // Issue I169c1b8: an index that has read the tree and does not hold
+          // the file never read it, eg because git ignores it.
+          None if index.built => crate::search::not_held_outline(path, extension(), ask),
+          None => crate::search::unindexed_outline(path, extension(), None, None, declared, ask),
         };
-        if let Some(unindexed) =
-          crate::search::unindexed_outline(path, lang.as_deref(), recorded, lines, declared, ask)
-        {
+        if let Some(unindexed) = unindexed {
           index.mark_unindexed(unindexed);
         }
       }
       Asked::Name(name) => self.mark_unindexed(&mut index, ask, Some(name))?,
       Asked::Filters => self.mark_unindexed(&mut index, ask, None)?,
     }
+    self.mark_not_held(&mut index, ask)?;
     let mut groups = vec![TierGroup {
       tier: Tier::Structural,
       hits,

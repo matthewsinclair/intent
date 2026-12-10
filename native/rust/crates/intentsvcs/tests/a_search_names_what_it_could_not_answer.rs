@@ -17,9 +17,9 @@
 //! case is asserted here beside the moved one: without it, a green on staleness
 //! would also be green on marking everything stale.
 
-use crate::common::{Fixture, sample_thread};
+use crate::common::{Fixture, git_init_at, sample_thread};
 use intentsvcs::model::Attachment;
-use intentsvcs::search::SearchQuery;
+use intentsvcs::search::{SearchQuery, Unindexed};
 
 const BODY: &str = "# Notes\n\nA quokka lives in this section.\n";
 
@@ -149,5 +149,103 @@ fn a_line_is_reported_only_where_the_indexed_bytes_are_still_on_the_disk() {
     answer.index.stale.iter().any(|stale| stale == path),
     "the freshness block names the path: {:?}",
     answer.index.stale
+  );
+}
+
+/// Issue I169c1b8: **A PATH THAT HOLDS NO FILE THE INDEX HOLDS IS A GAP THAT
+/// THE ANSWER NAMES.** The index holds no git-ignored file, eg a dependency
+/// folder. A question under one found nothing and said `complete`, so a reader
+/// concluded that the name did not exist. The text and the context doors now
+/// name the gap. The entry names no file, because the index holds none there,
+/// and its words send the reader to grep under the path. The control: a path
+/// that holds a file answers whole, also when the file is of a language the
+/// question did not ask for. The outline door names the file that it was asked
+/// about.
+#[test]
+fn a_question_under_a_path_that_holds_no_indexed_file_says_so() {
+  let fx = Fixture::new();
+  git_init_at(fx.root());
+  fx.write_file(".gitignore", "intent/.cache/\ndeps/\n");
+  fx.write_file("lib/live.ex", "defmodule Live do\nend\n");
+  fx.write_file(
+    "deps/live/lib/async.ex",
+    "defmodule Live.Async do\n  def start_async, do: :ok\nend\n",
+  );
+  let mut f = fx.facade_on_disk();
+  f.index_rebuild().expect("rebuild");
+  let under = |glob: &str| SearchQuery {
+    path: Some(glob.to_string()),
+    langs: vec!["rust".to_string()],
+    ..SearchQuery::default()
+  };
+
+  let ignored = under("deps/**");
+  for answer in [
+    f.search_all("start_async", &ignored)
+      .expect("the text door answered"),
+    f.context("start_async", &ignored)
+      .expect("the context door answered"),
+  ] {
+    let not_held: Vec<_> = answer
+      .index
+      .unindexed
+      .iter()
+      .filter(|entry| entry.reason == Unindexed::NOT_HELD)
+      .collect();
+    let [entry] = not_held.as_slice() else {
+      panic!(
+        "one entry names the path that holds no indexed file: {:?}",
+        answer.index.unindexed
+      );
+    };
+    assert!(
+      entry.lang.is_none() && entry.paths.is_empty() && entry.paths_total == 0,
+      "the index holds no file under the path, so the entry names none: {entry:?}"
+    );
+    assert!(
+      entry.words().contains("grep under that path"),
+      "{}",
+      entry.words()
+    );
+    assert!(
+      !answer.index.complete(),
+      "an answer under a path that holds no indexed file is not complete"
+    );
+  }
+
+  let held = f
+    .context("start_async", &under("lib/**"))
+    .expect("the context door answered");
+  assert!(
+    held.index.complete(),
+    "a path that holds a file of another language holds a file, so the answer is whole: {:?}",
+    held.index
+  );
+
+  // AN OUTLINE OF A FILE THE INDEX DOES NOT HOLD was empty and said
+  // `complete`, so the file read as one that defines nothing.
+  let every = SearchQuery::default();
+  let outline = f
+    .outline("deps/live/lib/async.ex", &every)
+    .expect("the outline door answered");
+  assert!(
+    !outline.index.complete()
+      && outline.index.unindexed.iter().any(
+        |entry| entry.reason == Unindexed::NOT_HELD && entry.paths == ["deps/live/lib/async.ex"]
+      ),
+    "the outline names the file that the index does not hold: {:?}",
+    outline.index
+  );
+  let read = f
+    .outline("lib/live.ex", &every)
+    .expect("the outline door answered");
+  assert!(
+    read
+      .index
+      .unindexed
+      .iter()
+      .all(|entry| entry.reason != Unindexed::NOT_HELD),
+    "the control: the index holds this file: {:?}",
+    read.index
   );
 }

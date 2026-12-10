@@ -837,7 +837,10 @@ impl IndexFreshness {
   /// question needed symbols from was one the index did not parse (issue
   /// 0548, ST4ef9a52). A question by a name needs symbols from a file that the
   /// index cannot read whole only when the file's text can hold the name (hv
-  /// decisions 162 and 166, [`unindexed_for`]).
+  /// decisions 162 and 166, [`unindexed_for`]). A question whose path filter
+  /// matches no file that the index holds, and an outline of a file that it
+  /// does not hold, are not answered whole either ([`not_held`] and
+  /// [`not_held_outline`], issue I169c1b8).
   ///
   /// **A SKIP BY POLICY IS NOT INCOMPLETENESS** (issue 0430). Every whole-tree
   /// query on this repository answered `complete: false` for its binaries and
@@ -1048,14 +1051,17 @@ fn the_rest(total: usize, named: usize) -> Option<String> {
 /// definition" as the answer, which is also how a Highlander check concludes
 /// that a name is free.
 ///
-/// `lang` is `None` only for an outline of a file with no source language:
-/// no extension, `#!` line or `# shellcheck shell=` line names one
-/// ([`crate::index::corpus::lang_of_file`]).
+/// `lang` is `None` for two reasons, and `reason` says which. For
+/// [`Unindexed::NO_LANGUAGE`], an outline names a file with no source
+/// language: no extension, `#!` line or `# shellcheck shell=` line names one
+/// ([`crate::index::corpus::lang_of_file`]). For [`Unindexed::NOT_HELD`], the
+/// index holds no file at the question's path: its path filter
+/// ([`not_held`]) or the file that it outlines ([`not_held_outline`]).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Unindexed {
   pub lang: Option<String>,
-  /// A [`crate::index::symbols::reason`] spelling, or
-  /// [`Unindexed::NO_LANGUAGE`].
+  /// A [`crate::index::symbols::reason`] spelling, [`Unindexed::NO_LANGUAGE`]
+  /// or [`Unindexed::NOT_HELD`].
   pub reason: String,
   /// The files that the question counts ([`unindexed_for`]) with this
   /// language and this reason, in path order, up to [`PATHS_NAMED`] of them.
@@ -1082,6 +1088,11 @@ impl Unindexed {
   /// A file with no source language, for an outline of it.
   pub const NO_LANGUAGE: &'static str = "no-language";
 
+  /// A path where the index holds no file (issue I169c1b8). For a path
+  /// filter, the entry names no file, because the index holds none there. For
+  /// an outline, it names the file.
+  pub const NOT_HELD: &'static str = "not-held";
+
   /// How many files in all have this language and this reason: `paths_total`,
   /// or the length of `paths` where that is more.
   pub fn paths_count(&self) -> usize {
@@ -1095,8 +1106,19 @@ impl Unindexed {
   /// **THE PATHS ARE THE REMEDY.** The words name the files to grep, so a
   /// reader greps those and trusts the index for every other file. A count
   /// that the words do not name points to `intent index status --all`, which
-  /// lists every file.
+  /// lists every file. An entry for [`Unindexed::NOT_HELD`] that names no
+  /// file sends the reader to the path filter.
   pub fn words(&self) -> String {
+    // The reason decides first: both of the entries with no language have one.
+    if self.reason == Self::NOT_HELD {
+      return match self.paths.as_slice() {
+        [] => "no file that the index holds matches this question's path filter. The index holds no git-ignored file, so grep under that path.".to_string(),
+        paths => format!(
+          "the index does not hold {}. The index holds no git-ignored file, so read the file.",
+          paths.join(", ")
+        ),
+      };
+    }
     let Some(lang) = &self.lang else {
       return "the index gives this file no language: neither its extension nor its first line names a language that the index knows. Read the file.".to_string();
     };
@@ -1226,6 +1248,50 @@ pub fn unindexed_for<'a>(
       }
     })
     .collect()
+}
+
+/// The entry for a question whose path filter matches no file that the index
+/// holds, in any corpus and of any language, or `None` (issue I169c1b8).
+///
+/// **THE INDEX HOLDS NO GIT-IGNORED FILE**, eg a dependency folder or an
+/// ignored nested repository. A question under such a path found nothing,
+/// because the index read nothing there, and the answer said `complete`, so a
+/// reader concluded that the name did not exist. The entry names no file,
+/// because the index holds none to name, and its words send the reader to grep
+/// under the path filter. The `lang` filter does not apply: a path that holds
+/// files of other languages holds files, and the answer for it is whole.
+///
+/// A question with no path filter gets no entry. The index cannot name a file
+/// that it does not hold, so the search description says what it leaves out.
+pub fn not_held<'a>(
+  held: impl IntoIterator<Item = &'a crate::index::Row>,
+  ask: &SearchQuery,
+) -> Option<Unindexed> {
+  let glob = ask.path.as_deref()?;
+  let holds_one = held.into_iter().any(|row| glob_matches(glob, &row.path));
+  (!holds_one).then(|| not_held_entry(Vec::new()))
+}
+
+/// The entry for an outline of a file that the index does not hold, or
+/// `None` when the `lang` filter leaves the file out (issue I169c1b8). `lang`
+/// is the language that the file's extension names. The outline of such a
+/// file was empty and said `complete`, so a reader concluded that the file
+/// defined nothing. The entry names the file, and its words send the reader to
+/// read it.
+pub fn not_held_outline(path: &str, lang: Option<&str>, ask: &SearchQuery) -> Option<Unindexed> {
+  lang_asked(ask, lang).then(|| not_held_entry(vec![path.to_string()]))
+}
+
+/// The one shape of a [`Unindexed::NOT_HELD`] entry: no language, because the
+/// index holds none for a file that it does not hold, and the files it names.
+fn not_held_entry(paths: Vec<String>) -> Unindexed {
+  Unindexed {
+    lang: None,
+    reason: Unindexed::NOT_HELD.to_string(),
+    paths_total: paths.len(),
+    paths,
+    error_lines: BTreeMap::new(),
+  }
 }
 
 /// Whether a file's text can hold a symbol that a question by `name` matches
