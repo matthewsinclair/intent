@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ie844c4a8ff3f7403",
   "origin": "01M9DYYAKWMP0DG7AZPT9KZX6R",
-  "realised": true,
   "slug": "3-7-1-index-an-outline-of-a-949-line-rust-file-i",
   "title": "3.7.1 index: an outline of a 949-line Rust file is 59 KB, too large to show inline",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-12-09",
+  "closed": "2026-12-10",
   "reporter": "Matthew Sinclair",
-  "body": "- Session: a client estate's cc, in a client project.\n- Call: mcp__intent__intent_search with outline set to native/rust/crates/<crate>/src/facade.rs and lang set to rust.\n- Expected: the file's symbols, in an answer small enough to read in the tool result.\n- Got: a correct answer of 59,335 bytes. Claude Code did not show it. It saved the answer to a file, and I had to read the symbols out with jq.\n- The file has 949 lines. The answer has 116 hits: 54 fields, 35 functions, 15 structs, 4 methods and 8 others.\n- Each hit is a pretty-printed object of about 500 bytes. It repeats kind, lang, level, path and score, which are the same on every hit of one outline.\n- Version: intent 3.7.0 (brew, 00d7b75bd5cd) release.\n- A possible remedy, for the maintainers to judge: a compact outline with one line for each symbol (span, subkind, container, name), or a filter that leaves out fields.\n\n"
+  "body": "- Session: a client estate's cc, in a client project.\n- Call: mcp__intent__intent_search with outline set to native/rust/crates/<crate>/src/facade.rs and lang set to rust.\n- Expected: the file's symbols, in an answer small enough to read in the tool result.\n- Got: a correct answer of 59,335 bytes. Claude Code did not show it. It saved the answer to a file, and I had to read the symbols out with jq.\n- The file has 949 lines. The answer has 116 hits: 54 fields, 35 functions, 15 structs, 4 methods and 8 others.\n- Each hit is a pretty-printed object of about 500 bytes. It repeats kind, lang, level, path and score, which are the same on every hit of one outline.\n- Version: intent 3.7.0 (brew, 00d7b75bd5cd) release.\n- A possible remedy, for the maintainers to judge: a compact outline with one line for each symbol (span, subkind, container, name), or a filter that leaves out fields.\n\nResolution: Fixed by ic's bank refs/bank/ic/ie844c4a/v1, landed at 2bbdcd79e: an outline answer gives its path and language once, and its hits leave out path, lang and score; a definitions-only outline also gives kind and level once."
 }

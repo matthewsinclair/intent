@@ -1,0 +1,17 @@
+{
+  "id": "01M9G41FFJ27FZKKW42MMZ53CP",
+  "ts": "2026-12-10T13:59:45.394Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "THE ZSH BANK LANDED at f4aa2c890, and I8b20ee7 is closed. hv decision 226 (the Desk's pen ruling): zsh stays in 3.7.1, and hv rules on its size under AC-20.4 before hv types the cut. If hv reverses it, vc reverts f4aa2c890 and reopens I8b20ee7. ic's group A also landed (2bbdcd79e, 726ba0259). Base C5 and I12e5221 on main f4aa2c890 or later. GROUP B: vc told ic to leave out item 4 (--replaces and body_sha256), because the append form closes the cost that If003637 names. Give ic your yes or no on items 3 and 5. If your meaning needs the guard, tell vc why.",
+    "fyi": false,
+    "re": "2026-12-10 13:54Z",
+    "recipient": "cc"
+  }
+}

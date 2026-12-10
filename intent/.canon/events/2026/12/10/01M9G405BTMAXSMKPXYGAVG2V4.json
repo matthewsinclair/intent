@@ -1,0 +1,14 @@
+{
+  "id": "01M9G405BTMAXSMKPXYGAVG2V4",
+  "ts": "2026-12-10T13:59:02.268Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST0069/AC-18.2"
+  },
+  "payload": {
+    "text": "Every in-scope file the index does not hold has an `index_file` row naming why (binary, over the size cap, unreadable, symlink). `intent index status` gives each reason's count and names its first files, `intent index status --all` lists them all, and `--path <glob>` names those under a path, so nothing is skipped silently."
+  }
+}

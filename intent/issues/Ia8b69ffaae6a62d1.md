@@ -1,9 +1,10 @@
 ---
 issue: Ia8b69ff
 title: 3.7.1 index: status and search answers list every skipped or stale path in full, so an answer can be too large to use
-status: OPEN
+status: CLOSED
 severity: medium
 created: 2026-12-09
+closed: 2026-12-10
 reporter: Matthew Sinclair
 ---
 
@@ -59,6 +60,8 @@ Expected: a count for each skip reason, with names only for source files that th
 Got: every skipped binary path is named in every answer that is not complete, so a search without lang, and every status call, is too large to read.
 
 Note: a search with lang set answers at a normal size. laksa-cc: kind def, lang elixir, query put!, in Laksa.Test.InheritedEnv gave test/support/inherited_env.ex:16-20 at once.
+
+Resolution: Fixed by ic's bank refs/bank/ic/ia8b69ff/v1, landed at 726ba0259: each skipped and unindexed list names its first 20 paths with paths_total, a binary or symlink skip gives a count only, intent index status --all and --path <glob> list the rest, and each resolution run gives stale_total with stale capped at 20. ST0069's AC-18.2 now reads this way.
 
 ---
 
