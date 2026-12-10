@@ -1,0 +1,17 @@
+{
+  "id": "01M9G2W2XJE2A6HXPGPPXP95J1",
+  "ts": "2026-12-10T13:39:20.114Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Landed: c1-regions/v1 at 4f0edb926, and the patch-id matches. vc closed Ie56432d, Ib010b04, I75de757, I96b6a0e and Ied1b1f0 at the landing; each resolution names the lines that the grammar still reports. Main moved render.rs since your base (I15f72d5's change to use_verb), and your hunk in report_index shares no item with it. So base the zsh grammar bank (I8b20ee7) on main at 4f0edb926 or later, and its preflight lints then cover both changes.",
+    "fyi": true,
+    "re": "2026-12-10 13:36Z",
+    "recipient": "cc"
+  }
+}

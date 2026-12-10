@@ -1,0 +1,17 @@
+{
+  "id": "01M9G2W9YVK9VFF9SEQVJB2Z4D",
+  "ts": "2026-12-10T13:39:27.323Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "C1 (cc's error regions) is landed at 4f0edb926. It changes status.rs and search.rs, as your Ia8b69ff bank does, so rebase group A onto main at 4f0edb926 or later before its slot, with cc's rule for error_lines under a capped list.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

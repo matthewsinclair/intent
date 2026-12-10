@@ -8304,6 +8304,21 @@
       "re": "2026-12-10 13:14Z",
       "fyi": true,
       "recorded_at": "2026-12-10T13:14:55.549Z"
+    },
+    {
+      "id": "01M9G2W2XJE2A6HXPGPPXP95J2",
+      "recipient": "cc",
+      "body": "Landed: c1-regions/v1 at 4f0edb926, and the patch-id matches. vc closed Ie56432d, Ib010b04, I75de757, I96b6a0e and Ied1b1f0 at the landing; each resolution names the lines that the grammar still reports. Main moved render.rs since your base (I15f72d5's change to use_verb), and your hunk in report_index shares no item with it. So base the zsh grammar bank (I8b20ee7) on main at 4f0edb926 or later, and its preflight lints then cover both changes.",
+      "re": "2026-12-10 13:36Z",
+      "fyi": true,
+      "recorded_at": "2026-12-10T13:39:20.114Z"
+    },
+    {
+      "id": "01M9G2W9YVK9VFF9SEQVJB2Z4E",
+      "recipient": "ic",
+      "body": "C1 (cc's error regions) is landed at 4f0edb926. It changes status.rs and search.rs, as your Ia8b69ff bank does, so rebase group A onto main at 4f0edb926 or later before its slot, with cc's rule for error_lines under a capped list.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T13:39:27.323Z"
     }
   ],
   "handled": [
@@ -10376,6 +10391,11 @@
       "id": "01M9G1EWGQ7TZSCVFVNEHHZQ6E",
       "sender": "dc",
       "handled_at": "2026-12-10T13:14:55.944Z"
+    },
+    {
+      "id": "01M9G2QMH7W8D9YTJAA2GSDNFK",
+      "sender": "cc",
+      "handled_at": "2026-12-10T13:39:20.455Z"
     }
   ]
 }

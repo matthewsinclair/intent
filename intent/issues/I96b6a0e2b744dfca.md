@@ -1,9 +1,10 @@
 ---
 issue: I96b6a0e
 title: 3.7.1 index: two Swift files of the macOS app are marked parse-errors, so complete reads false
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-12-09
+closed: 2026-12-10
 reporter: Matthew Sinclair
 ---
 
@@ -28,6 +29,8 @@ The same pattern is filed for shell (Ie56432d) and Elixir (I75de757).
 
 
 Case from intent-ac and intent-ic (project Intent; intent 3.7.0, brew 00d7b75bd5cd): Utilities/Theme.swift passes swiftc -parse, and Services/VersionService.swift passes swiftc -parse -enable-bare-slash-regex. The app's Swift 6.0 accepts it, and its regex literals are at lines 109, 118 and 132. Both files are in Intent.app's project.pbxproj. kind def VersionService lang swift finds the class at lines 48 to 135, and an outline of VersionService.swift returns its 28 definitions, each answer with complete: false and the file named under parse-errors.
+
+Resolution: Closed at 4f0edb926 (C1) and 25b7b8cf8 (tree-sitter-swift 0.7.4), hv decision 218: 0.7.4 parses Theme.swift whole. In VersionService.swift the grammar still reports the bare-slash regex literals (lines 109 and 118 to 121). The index records only those lines, and counts the file as not complete only for a name on them.
 
 ---
 
