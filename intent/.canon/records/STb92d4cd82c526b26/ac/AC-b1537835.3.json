@@ -3,6 +3,7 @@
   "text": "The new Intent repository has the can_push_to_main ruleset, and its homepage is https://builtwithintent.dev. The tap's description matches Intent's.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "(non-test) vc's gh api reads, 2026-12-10 06:53Z by date -u: ruleset can_push_to_main (id 8088553, active, deletion and non_fast_forward) is on builtwith-intent/intent. Its homepage is https://builtwithintent.dev. The tap's description is: Homebrew tap for Intent: the why for agentic engineering."
   }
 }

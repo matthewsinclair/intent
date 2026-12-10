@@ -1,0 +1,15 @@
+{
+  "id": "01M9FBH38DWVMER52Y09KXQWDD",
+  "ts": "2026-12-10T06:51:22.765Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-10, first-hand in prose in vc's window, read by 06:51Z on vc's date -u; recorded 2026-12-10 06:51Z by date -u; hv's words verbatim in quotes, the rest vc's reading) THE MOVE TO THE builtwith-intent ORG GOES AHEAD AS STb92d4cd's DESIGN SAYS. hv, after vc's report on the thread: \"Ok, lets do it. Please begin. I'll let gladstone know.\" vc's reading, told to hv in the same window: the go accepts vc's recommendation on each of the four decisions in design.md section 8. (1a) Both repositories move by GitHub's transfer. (2a) The site's content repository, matthewsinclair/laksa-site-intent, stays. (3a) The Geodica tech page changes, and the What Next episode and the matthewsinclair.com posts stay as written. (4a) The bundle ids and the launchd label stay com.matthewsinclair.*. The go is also hv's word for package b1537835's two transfers. A push of main, the site push and the 3.7.1 cut still each wait for hv's word. hv tells gladstone-desk."
+  }
+}

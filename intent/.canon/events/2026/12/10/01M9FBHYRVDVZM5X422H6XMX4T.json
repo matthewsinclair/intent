@@ -1,0 +1,17 @@
+{
+  "id": "01M9FBHYRVDVZM5X422H6XMX4T",
+  "ts": "2026-12-10T06:51:50.939Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "STb92d4cd has one read for cc, on hv decision 211. When dc asks, read the change in dc's bank for package 5d63c5c9 to the remedy text in native/rust/crates/intentsvcs/src/macapp.rs and its test: the cask command and the release URL move to builtwith-intent. The bundle id stays (hv decision 211, 4a). Otherwise hold, as before.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

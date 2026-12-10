@@ -3,6 +3,7 @@
   "text": "github.com/builtwith-intent/intent and github.com/builtwith-intent/homebrew-intent are public, and they hold the history, the releases and the issues of the old repositories.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "(non-test) vc's gh api reads, 2026-12-10 06:53Z by date -u: builtwith-intent/intent and builtwith-intent/homebrew-intent are public, with the same repository id (719019987 for intent), the same stars, forks and open issue as before the move. Every release from before the move is on the new repository, eg v3.7.0 with its five assets. The old git URL gives main e685a36e7 and tag v3.7.0 c2ed682cf."
   }
 }

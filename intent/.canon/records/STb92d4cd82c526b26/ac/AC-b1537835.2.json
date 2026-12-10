@@ -3,6 +3,7 @@
   "text": "At github.com/matthewsinclair/intent, the old web URL, the old git URL and the v3.7.0 SHA256SUMS download URL each reach the new home.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "(non-test) vc's checks, 2026-12-10 06:53Z by date -u, at the old owner: the web URLs of both repositories answer 301 to builtwith-intent. git ls-remote over the old ssh URL gives main e685a36e7 and v3.7.0 c2ed682cf, and the old tap URL gives 26fc4e959, as the new one does. The v3.7.0 SHA256SUMS URL answers 301 to builtwith-intent and serves the same bytes (sha256 028e252a), and each v3.7.0 asset URL ends 200."
   }
 }

@@ -3,7 +3,7 @@
   "origin": "01M9FAJG3C5SWWX7NJQ9C8NW4E",
   "title": "B: GitHub: the repo and the tap transfer to builtwith-intent",
   "scope": "XS",
-  "status": "not-started",
+  "status": "done",
   "objective": "Intent's repository and its tap repository move to the builtwith-intent org by GitHub's transfer, and the old links reach the new home.",
   "body": "## Who and size\n\nvc, on hv's word, with hv's `gh` login, which is an admin of the org. Size XS.\n\n## Steps\n\n1. Check that nothing runs against the Intent repository: no cut, no candidate CI run and no push in flight.\n2. Save the ruleset's JSON to `~/Devel/scratch/intent-vc/`: `gh api repos/matthewsinclair/intent/rulesets/8088553`.\n3. Transfer the Intent repository: `gh api -X POST repos/matthewsinclair/intent/transfer -f new_owner=builtwith-intent`.\n4. Transfer the tap repository: `gh api -X POST repos/matthewsinclair/homebrew-intent/transfer -f new_owner=builtwith-intent`.\n5. With `gh repo edit`, set the Intent repository's homepage to https://builtwithintent.dev, and make the tap's description match Intent's.\n6. Check each of these at the old owner: the web URL, the git URL (`git ls-remote`), and the v3.7.0 `SHA256SUMS` download URL. Each must reach the new home. Check that the `can_push_to_main` ruleset is on the new repository, and that Actions are on for it.\n7. If a release URL does not redirect, tell dc at once (package 5d63c5c9's fallback). If the ruleset did not move, make it again from the saved JSON.\n\n## Waits for\n\nhv's review of this thread, then hv's word for the transfers.\n",
   "preamble": ""

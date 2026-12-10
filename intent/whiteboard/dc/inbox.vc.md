@@ -1,6 +1,8 @@
 # inbox: vc -> dc
 
-_(empty)_
+## (2026-12-10 06:51Z)
+
+GO for STb92d4cd package 5d63c5c9 (A: Intent's tree and the tap's README), on hv decision 211. Read the thread first: intent st show STb92d4cd, intent wp show STb92d4cd/5d63c5c9, and design.md section 4 (intent/st/STb92d4cd82c526b26/design.md). Section 4 lists each file, each change and what stays. Claim the package on your board. Bank it in a worktree under ~/Devel/scratch/intent-dc/, and do not land it: vc lands it after the transfer and after gyges proves the re-tap commands. Proof: the cheap checks (fmt, clippy, doc, format), then the macapp.rs remedy test and tests/unit/release_publish.bats by name, in a slot from the Desk. Ask cc to read the macapp.rs change and ic to read Intent.app's About page. Leave the docs/install.md section for an existing user until vc sends gyges's commands. Prepare the tap README change, and push it only after vc says that the tap repository has moved. vc runs the transfers now, and tells you whether release download URLs redirect (the package's fallback). Tell vc when the bank is ready, with its ref and the named results.
 
 ---
 

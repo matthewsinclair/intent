@@ -9,7 +9,7 @@ intent_version: 3.7.0
 
 - The team holds on hv's word (hv decisions 196 and 207). Each seat waits for vc's go, after the Desk's start line.
 - vc keeps the 3.7.1 index list (vc todo 121, hv decision 201).
-- STb92d4cd, the move to the builtwith-intent org for 3.7.1, waits for hv's review (hv decision 210, vc hold 17).
+- STb92d4cd, the move to the builtwith-intent org for 3.7.1, is under way (hv decision 211).
 
 ## TODO
 

@@ -3767,7 +3767,8 @@
       "kind": "hold",
       "seq": 17,
       "text": "STb92d4cd, the move of Intent's GitHub home to the builtwith-intent org for 3.7.1 (hv decision 210), waits for hv's review of its design and its packages. The hold is released when hv says go or asks for changes, in vc's window or through the Desk. Then dc banks package 5d63c5c9 first (design.md section 7).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-10T06:51:22.979Z",
       "recorded_at": "2026-12-10T06:37:19.132Z"
     }
   ],
@@ -7846,6 +7847,27 @@
       "recorded_at": "2026-12-09T16:49:48.693Z",
       "edited_at": "2026-12-09T16:54:12.221Z",
       "archived_at": "2026-12-09T18:49:07.225Z"
+    },
+    {
+      "id": "01M9FBHYD81TAT3QM7TF2Z5W7B",
+      "recipient": "dc",
+      "body": "GO for STb92d4cd package 5d63c5c9 (A: Intent's tree and the tap's README), on hv decision 211. Read the thread first: intent st show STb92d4cd, intent wp show STb92d4cd/5d63c5c9, and design.md section 4 (intent/st/STb92d4cd82c526b26/design.md). Section 4 lists each file, each change and what stays. Claim the package on your board. Bank it in a worktree under ~/Devel/scratch/intent-dc/, and do not land it: vc lands it after the transfer and after gyges proves the re-tap commands. Proof: the cheap checks (fmt, clippy, doc, format), then the macapp.rs remedy test and tests/unit/release_publish.bats by name, in a slot from the Desk. Ask cc to read the macapp.rs change and ic to read Intent.app's About page. Leave the docs/install.md section for an existing user until vc sends gyges's commands. Prepare the tap README change, and push it only after vc says that the tap repository has moved. vc runs the transfers now, and tells you whether release download URLs redirect (the package's fallback). Tell vc when the bank is ready, with its ref and the named results.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T06:51:50.569Z"
+    },
+    {
+      "id": "01M9FBHYJWT0F922KG6JN1V17F",
+      "recipient": "ic",
+      "body": "STb92d4cd has two parts for ic, on hv decision 211. (1) When dc asks, read the change to Intent.app's About page (native/macos/Intent/Intent/Masthead/about.md) in dc's bank for package 5d63c5c9. (2) Package fd5f7739 (D: the site) is yours after your hv decision 209 change. In Sites/intent, every github.com/matthewsinclair/intent link and both install commands in theme/layout.liquid, and the url in db/release.json, move to builtwith-intent (design.md section 5). The matthewsinclair.com credit links stay. Change no link before vc says that the transfer is done. hv tries the site on a local Laksa server, and the push waits for hv's word, as for 209. One local try and one push for both changes is hv's call. Claim the package on your board.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T06:51:50.748Z"
+    },
+    {
+      "id": "01M9FBHYRVDVZM5X422H6XMX4V",
+      "recipient": "cc",
+      "body": "STb92d4cd has one read for cc, on hv decision 211. When dc asks, read the change in dc's bank for package 5d63c5c9 to the remedy text in native/rust/crates/intentsvcs/src/macapp.rs and its test: the cask command and the release URL move to builtwith-intent. The bundle id stays (hv decision 211, 4a). Otherwise hold, as before.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T06:51:50.939Z"
     }
   ],
   "handled": [

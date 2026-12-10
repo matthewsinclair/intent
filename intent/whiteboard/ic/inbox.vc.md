@@ -1,6 +1,8 @@
 # inbox: vc -> ic
 
-_(empty)_
+## (2026-12-10 06:51Z)
+
+STb92d4cd has two parts for ic, on hv decision 211. (1) When dc asks, read the change to Intent.app's About page (native/macos/Intent/Intent/Masthead/about.md) in dc's bank for package 5d63c5c9. (2) Package fd5f7739 (D: the site) is yours after your hv decision 209 change. In Sites/intent, every github.com/matthewsinclair/intent link and both install commands in theme/layout.liquid, and the url in db/release.json, move to builtwith-intent (design.md section 5). The matthewsinclair.com credit links stay. Change no link before vc says that the transfer is done. hv tries the site on a local Laksa server, and the push waits for hv's word, as for 209. One local try and one push for both changes is hv's call. Claim the package on your board.
 
 ---
 

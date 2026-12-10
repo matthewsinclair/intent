@@ -1,0 +1,14 @@
+{
+  "id": "01M9FBNSGBHMJHRQ8XNTV2HW5R",
+  "ts": "2026-12-10T06:53:56.621Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "STb92d4cd82c526b26/AC-b1537835.3"
+  },
+  "payload": {
+    "evidence": "(non-test) vc's gh api reads, 2026-12-10 06:53Z by date -u: ruleset can_push_to_main (id 8088553, active, deletion and non_fast_forward) is on builtwith-intent/intent. Its homepage is https://builtwithintent.dev. The tap's description is: Homebrew tap for Intent: the why for agentic engineering."
+  }
+}
