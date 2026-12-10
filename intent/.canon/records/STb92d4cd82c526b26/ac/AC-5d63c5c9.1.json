@@ -1,0 +1,8 @@
+{
+  "id": "AC-5d63c5c9.1",
+  "text": "A grep of Intent's tree for matthewsinclair/intent, matthewsinclair/homebrew-intent and github.com/matthewsinclair finds only what design.md section 4, What stays, keeps.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

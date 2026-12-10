@@ -1,0 +1,15 @@
+{
+  "id": "01M9FAJFV6N8KBJ1VNMESDTSMV",
+  "ts": "2026-12-10T06:34:39.855Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "STb92d4cd82c526b26/5d63c5c9"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "A: Intent's tree and the tap's README name the builtwith-intent home"
+  }
+}

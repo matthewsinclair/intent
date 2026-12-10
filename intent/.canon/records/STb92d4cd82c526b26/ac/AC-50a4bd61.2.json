@@ -1,0 +1,8 @@
+{
+  "id": "AC-50a4bd61.2",
+  "text": "builtwith-intent/homebrew-intent carries the 3.7.1 formula and cask, and bin/devbin brew smoke --at-tag installed 3.7.1 cold from builtwith-intent/intent.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

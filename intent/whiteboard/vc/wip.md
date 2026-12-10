@@ -22,7 +22,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- STb92d4cd, the move of Intent's GitHub home to the builtwith-intent org for 3.7.1 (hv decision 210), waits for hv's review of its design and its packages. The hold is released when hv says go or asks for changes, in vc's window or through the Desk. Then dc banks package 5d63c5c9 first (design.md section 7).
 
 ## Watch-outs
 

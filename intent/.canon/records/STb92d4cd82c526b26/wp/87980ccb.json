@@ -1,0 +1,10 @@
+{
+  "id": "87980ccb",
+  "origin": "01M9FAJGCAP4RS9K6BWJHC1JKV",
+  "title": "C: Each machine moves to the new tap and the new remote",
+  "scope": "S",
+  "status": "not-started",
+  "objective": "rhadamanth, gyges and kovacs install Intent from the builtwith-intent tap, and the upstream remote of each Intent clone names the new home.",
+  "body": "## Who and size\n\ngyges-sysadm on gyges, vc on rhadamanth, and kovacs-sysadm on kovacs. vc asks each sysadm through the Desk. Size S: XS on each machine.\n\n## Order\n\n1. gyges first, right after package b1537835's transfer. gyges-sysadm runs the plan in `design.md` §3, and records the exact commands and their output. dc puts the commands that worked in `docs/install.md` (package 5d63c5c9).\n2. rhadamanth next, by vc, in a quiet slot that the Desk gives, with every seat idle, because the keg is out for a short time. It goes before the 3.7.1 cut, because the cut's brew smoke reads the new tap.\n3. kovacs last, by kovacs-sysadm, never beside a rhadamanth run (hv decision 45). kovacs skips `intent use brew` and intentd (hv decision 98).\n\n## On each machine\n\n- Remove the old tap, and install from the new one (`design.md` §3).\n- On a Mac, make launchd's job (`com.matthewsinclair.intentd`) the one intentd that runs (issue I379750f).\n- Point the `upstream` remote of each Intent clone at the builtwith-intent/intent repository.\n\n## Waits for\n\nPackage b1537835's transfer.\n",
+  "preamble": ""
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-87980ccb.3",
+  "text": "Each Intent clone on the three machines has its upstream remote at builtwith-intent/intent.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

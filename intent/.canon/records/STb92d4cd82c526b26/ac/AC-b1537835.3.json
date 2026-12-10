@@ -1,0 +1,8 @@
+{
+  "id": "AC-b1537835.3",
+  "text": "The new Intent repository has the can_push_to_main ruleset, and its homepage is https://builtwithintent.dev. The tap's description matches Intent's.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

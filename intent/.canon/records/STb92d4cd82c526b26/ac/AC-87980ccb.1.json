@@ -1,0 +1,8 @@
+{
+  "id": "AC-87980ccb.1",
+  "text": "On rhadamanth, gyges and kovacs, brew lists the builtwith-intent/intent tap and not matthewsinclair/intent, and names builtwith-intent/intent as the tap of intent, and of intent-app on the Macs.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-87980ccb.2",
+  "text": "After the move, intentd runs under launchd on rhadamanth and gyges, and intent --version names the brew tree on all three machines.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

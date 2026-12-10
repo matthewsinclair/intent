@@ -1,0 +1,15 @@
+{
+  "id": "01M9FAGDF5F26184W05N6BYR0K",
+  "ts": "2026-12-10T06:33:31.877Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-10, first-hand in prose in vc's window, read by 06:33Z on vc's date -u; recorded 2026-12-10 06:33Z by date -u; hv's words verbatim in quotes, the rest vc's) THE MOVE OF INTENT'S GITHUB HOME TO THE builtwith-intent ORG RIDES 3.7.1, IN ONE PASS, AND vc ELABORATES ITS THREAD FOR hv's REVIEW FIRST. hv: \"A question: how much work is involved in moving the public facing repo links over to a repo inside https://github.com/builtwith-intent? Can you make, start, and elaborate in detail a new steel thread to do this in one shot end-to-end across everything, locally here on this machine, on github, in the build process, etc, etc and then hold for me to review it. I'd like to get this out for the 3.7.1 release.\" The thread already exists: STb92d4cd, parked since hv decision 140. vc starts and elaborates it, and makes no second thread, because one concern has one thread. This ends the parking in hv decisions 140 and 151. No work starts before hv's review."
+  }
+}
