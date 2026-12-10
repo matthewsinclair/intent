@@ -3,7 +3,7 @@ node: cc
 name: Control Claude
 role: control
 session_id: ee613648-7732-4867-924a-0f3e3b0c54ce
-heartbeat_at: 2026-12-10 12:46Z
+heartbeat_at: 2026-12-10 13:07Z
 status: active
 focus: "2026-12-10 10:44Z by date -u: folded on fold order 54. Hold 73 holds the 3.7.1 lane until vc's go. Todo 85: the C2 bisect is done. WIP bank refs/bank/cc/c2-wip/v1."
 claims: []
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- THE 3.7.1 LANE, on vc's go of 2026-12-10 12:50Z (hv decision 218; hv decision 222 for the zsh grammar). Order: (1) tree-sitter-swift 0.7.4 and EXTRACTOR_VERSION up (XS). (2) C1, the error regions, store rung 40 (M): Ie56432d, I75de757, I96b6a0e, Ib010b04, and Ied1b1f0, which closes at C1's landing. (3) The zsh grammar for zsh files, I8b20ee7 (S). (4) C5, the ignored reach, I169c1b8 (S). (5) I12e5221, organize's digest (S). (6) The CHANGELOG bank (todo 84). C1's and C5's answer fields are agreed with ic before each bank. Banks that share symbols.rs stack, and each names its base. Worktrees under ~/Devel/scratch/intent-cc/.
+- THE 3.7.1 LANE, on vc's go of 2026-12-10 12:50Z (hv decision 218; hv decision 222 for the zsh grammar). Order: (1) tree-sitter-swift 0.7.4 and EXTRACTOR_VERSION up (XS): landed at 25b7b8cf8. (2) C1, the error regions, store rung 40 (M): Ie56432d, I75de757, I96b6a0e, Ib010b04, and Ied1b1f0, which closes at C1's landing. In the dev slot now. (3) The zsh grammar for zsh files, I8b20ee7 (S). (4) C5, the ignored reach, I169c1b8 (S). (5) I12e5221, organize's digest (S). (6) The CHANGELOG bank (todo 84). C1's and C5's answer fields are agreed with ic before each bank. Banks that share symbols.rs stack, and each names its base. Worktrees under ~/Devel/scratch/intent-cc/. From C1 on, each Rust bank's proof is bin/devbin preflight lints, all six checks, and its tests by name (vc, 13:02Z). (edited)
 
 ## TODO
 
