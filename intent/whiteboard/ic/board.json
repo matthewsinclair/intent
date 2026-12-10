@@ -3925,6 +3925,14 @@
       "state": "archived",
       "archived_at": "2026-12-10T08:31:16.357Z",
       "recorded_at": "2026-12-10T07:04:15.912Z"
+    },
+    {
+      "node": "ic",
+      "kind": "hold",
+      "seq": 56,
+      "text": "The browser-tab icon in a dark browser theme (ic's finding, sent to vc at about 2026-12-10 08:32Z by date -u). The tab shows assets/intent-logo.svg, the near-black mark, so on a dark tab strip it is hard to see. The fix is XS: a prefers-color-scheme: dark style in the tab icon's SVG. Released by hv's word, which vc asks for, or by hv's answer to ic first-hand. If yes, the fix rides hold 53's local try. ic makes no change before that. Written 2026-12-10 08:32Z by date -u.",
+      "state": "live",
+      "recorded_at": "2026-12-10T08:32:58.951Z"
     }
   ],
   "sent": [

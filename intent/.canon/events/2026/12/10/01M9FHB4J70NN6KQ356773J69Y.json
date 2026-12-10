@@ -1,0 +1,15 @@
+{
+  "id": "01M9FHB4J70NN6KQ356773J69Y",
+  "ts": "2026-12-10T08:32:58.951Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The browser-tab icon in a dark browser theme (ic's finding, sent to vc at about 2026-12-10 08:32Z by date -u). The tab shows assets/intent-logo.svg, the near-black mark, so on a dark tab strip it is hard to see. The fix is XS: a prefers-color-scheme: dark style in the tab icon's SVG. Released by hv's word, which vc asks for, or by hv's answer to ic first-hand. If yes, the fix rides hold 53's local try. ic makes no change before that. Written 2026-12-10 08:32Z by date -u."
+  }
+}
