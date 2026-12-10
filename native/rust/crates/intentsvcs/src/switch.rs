@@ -747,7 +747,11 @@ fn unlink_for_brew(report: &Report, lookup: Lookup<'_>) -> Result<Pointed, Switc
 /// What the restart through the new first hit printed.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Restarted {
+  /// Whether `daemon restart` ran: false where the new binary said that no
+  /// daemon runs, so the switch started none (issue I379750f).
+  pub ran: bool,
   /// `daemon restart`'s exit code; its output went to the caller's terminal.
+  /// `None` where it did not run, or where a signal killed it.
   pub code: Option<i32>,
   /// The new binary's `--version` line.
   pub version: String,
@@ -756,23 +760,49 @@ pub struct Restarted {
 /// The switch's last step (T5): the NEW binary's `intent daemon restart`, run
 /// by its link path so it starts its own sibling daemon, never a restart in
 /// this process, whose sibling is the old tree's; then that binary's line.
+///
+/// **ONLY WHERE A DAEMON RUNS** (issue I379750f). A restart starts a daemon
+/// whether or not one ran, so the switch put intentd on a machine that ran
+/// none, eg kovacs (hv decision 98). So the new binary's `daemon status
+/// --format json` answers first, and only `absent` skips the restart: `live`
+/// and `stale` are a daemon to restart, and an answer this cannot read
+/// restarts as before, so the caller reports the restart's own result.
 pub fn restart_through(binary: &Path) -> Result<Restarted, SwitchError> {
   let failed = |source| SwitchError::Restart {
     binary: binary.display().to_string(),
     source,
   };
-  let status = std::process::Command::new(binary)
-    .args(["daemon", "restart"])
-    .status()
+  let asked = std::process::Command::new(binary)
+    .args(["daemon", "status", "--format", "json"])
+    .output()
     .map_err(failed)?;
+  let ran = !answers_absent(&asked.stdout);
+  let code = if ran {
+    std::process::Command::new(binary)
+      .args(["daemon", "restart"])
+      .status()
+      .map_err(failed)?
+      .code()
+  } else {
+    None
+  };
   let version = std::process::Command::new(binary)
     .arg("--version")
     .output()
     .map_err(failed)?;
   Ok(Restarted {
-    code: status.code(),
+    ran,
+    code,
     version: String::from_utf8_lossy(&version.stdout).trim().to_string(),
   })
+}
+
+/// Whether `daemon status --format json` says that no daemon runs.
+fn answers_absent(stdout: &[u8]) -> bool {
+  serde_json::from_slice::<serde_json::Value>(stdout)
+    .ok()
+    .and_then(|answer| answer.get("state")?.as_str().map(|state| state == "absent"))
+    .unwrap_or(false)
 }
 
 /// One link's state: absent, a link into an Intent tree, a link elsewhere, or

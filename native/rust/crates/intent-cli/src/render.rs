@@ -6389,8 +6389,8 @@ fn install(m: &ArgMatches) -> Result<(), Failure> {
 /// T5). Bare, it reports which tree each link in `~/.local/bin` serves and runs
 /// the shadow check, changing nothing; with a tree it points the link set
 /// there, or removes it for brew, then restarts the daemon through the NEW
-/// first hit, never in this process, and prints that binary's line. Every
-/// decision is `intentsvcs::switch`'s.
+/// first hit where one runs, never in this process, and prints that binary's
+/// line. Every decision is `intentsvcs::switch`'s.
 fn use_verb(m: &ArgMatches) -> Result<(), Failure> {
   use intentsvcs::remedy::Remedy;
   use intentsvcs::switch;
@@ -6462,7 +6462,9 @@ fn use_verb(m: &ArgMatches) -> Result<(), Failure> {
     println!("unlinked: {}", link.display());
   }
   let restarted = switch::restart_through(&pointed.restart_with).map_err(fail)?;
-  if restarted.code != Some(0) {
+  if !restarted.ran {
+    println!("ok: no intentd was running, so none was started");
+  } else if restarted.code != Some(0) {
     return Err(Failure::Error(format!(
       "error: the link set now serves the {} tree at {}, and `{} daemon restart` did not succeed ({})\n  remedy: run `intent daemon restart` so the new tree's daemon serves",
       target.as_str(),
@@ -12537,11 +12539,22 @@ fn app_stop() -> Result<(), Failure> {
 /// recovered -- which is the case an operator reaches for `restart` in. A
 /// self-relaunch would need the very process that is not answering.
 ///
-/// **NEITHER HALF TAKES `--at-login`, DELIBERATELY.** That flag enrols or
+/// **THE VERB TAKES NO `--at-login`, DELIBERATELY.** That flag enrols or
 /// unenrols the launch agent, which is a different act from bouncing the
 /// process: a restart that silently unenrolled a machine would remove a
 /// property nobody asked it to touch, and one that enrolled would add one.
-/// Restart bounces what is running and leaves enrolment exactly as it found it.
+/// Restart bounces what is running and leaves enrolment as it found it.
+///
+/// **ON AN ENROLLED MAC, `launchd` RUNS THE DAEMON THAT THE RESTART STARTS**
+/// (issue I379750f). The plain stop and start spawned intentd outside
+/// `launchd`, and the plist's `KeepAlive` is false, so the job read not running
+/// while a daemon it did not own held the socket. So an enrolled restart
+/// unloads the job, which waits until `launchd`'s daemon exits, and stops any
+/// daemon that still runs, eg one that an older restart spawned. Then it does
+/// what `daemon start --at-login` does: it writes the plist for this build and
+/// loads it, and `RunAtLoad` starts the one daemon. The machine stays enrolled,
+/// and the job runs this build's `intentd`, which `intent use` needs when it
+/// restarts through a new tree.
 ///
 /// **IT PRINTS BOTH LINES RATHER THAN ONE, WHICH IS WHERE IT DIVERGES FROM `app
 /// restart` ON PURPOSE.** `daemon start`'s line carries the endpoint and the log
@@ -12550,8 +12563,18 @@ fn app_stop() -> Result<(), Failure> {
 /// holding the old URL is stale the moment this returns. Collapsing to a single
 /// summary line would drop the one datum the operator most needs afterwards.
 fn daemon_restart() -> Result<(), Failure> {
-  daemon_stop(false)?;
-  daemon_start(false)
+  let dirs = intentsvcs::userstate::dirs().map_err(|e| Failure::Error(e.render()))?;
+  let enrolled = launchagent::enrolment_supported(std::env::consts::OS).is_ok()
+    && launchagent::is_enrolled(&dirs);
+  if !enrolled {
+    daemon_stop(false)?;
+    return daemon_start(false);
+  }
+  let plist = intentsvcs::userstate::launch_agent_plist_under(&dirs);
+  launchagent::unload(&plist).map_err(|e| Failure::Error(e.render()))?;
+  println!("ok: intentd's launchd job is unloaded");
+  stop_whatever_is_running(&dirs)?;
+  daemon_start(true)
 }
 
 fn app_restart() -> Result<(), Failure> {

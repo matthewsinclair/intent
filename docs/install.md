@@ -155,22 +155,13 @@ The update that renames the tap prints a `Redirected tap` line that names `built
      $ brew install --cask builtwith-intent/intent/intent-app
    ```
 
-4. **If this machine runs intentd** (`intent daemon status` names one), run `intent use brew`. It removes any links that `intent use dev` or `intent use opt` put in `~/.local/bin`, so Homebrew's `intent` answers. Then it restarts intentd through that `intent`. On a machine that runs no intentd, skip this step.
+4. Run `intent use brew`. It removes any links that `intent use dev` or `intent use opt` put in `~/.local/bin`, so Homebrew's `intent` answers. Where intentd runs, it restarts intentd through that `intent`, and through launchd where intentd starts at login. Where no intentd runs, it starts none.
 
    ```
      $ intent use brew
    ```
 
-5. **On a Mac where intentd starts at login** (`~/Library/LaunchAgents/com.matthewsinclair.intentd.plist` exists), make launchd's job the one intentd that runs. Stop the intentd that step 4 started, then start the job:
-
-   ```
-     $ intent daemon stop
-     $ launchctl kickstart gui/$(id -u)/com.matthewsinclair.intentd
-   ```
-
-   `launchctl print gui/$(id -u)/com.matthewsinclair.intentd` then shows `state = running`.
-
-6. On a Mac where step 3 installed the cask, start Intent.app. Then check the install:
+5. On a Mac where step 3 installed the cask, start Intent.app. Then check the install:
 
    ```
      $ intent app start
@@ -180,9 +171,7 @@ The update that renames the tap prints a `Redirected tap` line that names `built
 
    `intent --version` names the release that the new tap serves, and `brew info` shows `Tap: builtwith-intent/intent`.
 
-**Steps 4 and 5 are written for 3.7.0.** In 3.7.0, `intent use brew` restarts intentd outside launchd, so launchd does not start it again when it stops. On a machine that runs no intentd, it starts one. Step 5 puts intentd back under launchd.
-
-**If intentd runs under `brew services`**, run `brew services stop intent` before step 2. In place of steps 4 and 5, run `brew services start builtwith-intent/intent/intent`.
+**If intentd runs under `brew services`**, run `brew services stop intent` before step 2. In place of step 4, run `brew services start builtwith-intent/intent/intent`.
 
 ## Upgrading
 

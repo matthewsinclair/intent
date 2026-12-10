@@ -16,14 +16,19 @@ use intentsvcs::install::{MANIFEST, Tree};
 use intentsvcs::remedy::Remedy;
 use intentsvcs::switch::{self, Fault, LinkState, RESTING, Serving, SwitchError, Target};
 
-/// A fake binary that logs `$0 $*` to `log`, and prints a line for
-/// `--version`.
+/// A fake binary that logs `$0 $*` to `log`, prints a line for `--version`,
+/// and answers `daemon status` with a live daemon.
 fn script(at: &Path, log: &Path) {
+  script_answering(at, log, "live");
+}
+
+/// [`script`], whose `daemon status` answers with `state`.
+fn script_answering(at: &Path, log: &Path, state: &str) {
   std::fs::create_dir_all(at.parent().expect("a parent")).expect("dir");
   std::fs::write(
     at,
     format!(
-      "#!/bin/sh\nprintf '%s %s\\n' \"$0\" \"$*\" >> '{}'\n[ \"$1\" = --version ] && echo 'intent 9.9.9 (planted)'\nexit 0\n",
+      "#!/bin/sh\nprintf '%s %s\\n' \"$0\" \"$*\" >> '{}'\n[ \"$1\" = --version ] && echo 'intent 9.9.9 (planted)'\n[ \"$1 $2\" = 'daemon status' ] && echo '{{\"state\":\"{state}\"}}'\nexit 0\n",
       log.display()
     ),
   )
@@ -600,6 +605,7 @@ fn the_restart_runs_the_new_link_by_its_own_path() {
   let lookup = path_of(vec![p.bin.clone()]);
   let pointed = switch::point_at(Target::Dev, &p.bin, &root, None, None, &lookup).expect("use dev");
   let restarted = switch::restart_through(&pointed.restart_with).expect("restart");
+  assert!(restarted.ran);
   assert_eq!(restarted.code, Some(0));
   assert_eq!(restarted.version, "intent 9.9.9 (planted)");
   let log = std::fs::read_to_string(&p.log).expect("the pair logged its calls");
@@ -608,5 +614,37 @@ fn the_restart_runs_the_new_link_by_its_own_path() {
       .lines()
       .any(|l| l == format!("{} daemon restart", p.bin.join("intent").display())),
     "the restart did not run the new link by its own path:\n{log}"
+  );
+}
+
+/// I379750f: where the new link says that no daemon runs, the switch starts
+/// none. It asks `daemon status` by the link's own path, and never runs
+/// `daemon restart`.
+#[test]
+fn the_restart_starts_no_daemon_where_none_runs() {
+  let p = Plant::new();
+  let root = p.dev("dev", true);
+  script_answering(
+    &root.join(switch::DEV_PAIR).join("intent"),
+    &p.log,
+    "absent",
+  );
+  let lookup = path_of(vec![p.bin.clone()]);
+  let pointed = switch::point_at(Target::Dev, &p.bin, &root, None, None, &lookup).expect("use dev");
+  let restarted = switch::restart_through(&pointed.restart_with).expect("restart");
+  assert!(!restarted.ran);
+  assert_eq!(restarted.code, None);
+  assert_eq!(restarted.version, "intent 9.9.9 (planted)");
+  let log = std::fs::read_to_string(&p.log).expect("the pair logged its calls");
+  let link = p.bin.join("intent");
+  assert!(
+    log
+      .lines()
+      .any(|l| l == format!("{} daemon status --format json", link.display())),
+    "the switch did not ask the new link for the daemon's state:\n{log}"
+  );
+  assert!(
+    !log.lines().any(|l| l.ends_with(" daemon restart")),
+    "the switch restarted a daemon where none ran:\n{log}"
   );
 }
