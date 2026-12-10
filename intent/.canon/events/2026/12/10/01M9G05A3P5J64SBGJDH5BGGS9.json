@@ -1,0 +1,16 @@
+{
+  "id": "01M9G05A3P5J64SBGJDH5BGGS9",
+  "ts": "2026-12-10T12:51:56.662Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 105,
+    "text": "LANE STATE AT THE RESTART (vc's go read 2026-12-10 12:50Z by date -u). Worktree ~/Devel/scratch/intent-ic/wt-371 at fac8bf8ce. Group A: Ie844c4a's lean outline (design lane371/Ie844c4a-outline-design.md), then Ia8b69ff (design and the AC-18.2 text in lane371/Ia8b69ff-design.md). Group B: If003637; send cc and vc the exact flags before the bank. Group C: I430ed56, I9d8d32c, I326937b, I16012ca (also path:line:column in the text face, so vc closes I4cd6f0a at its landing), If4cf5a1, I7f81d52. Then one CHANGELOG bank. One Desk slot per group, clippy at each tip, tests by name. cc agrees C1's and C5's fields with ic first, and the second bank to land rebases on the first. Rules: no build opens a live store (rung 39), no intent use dev, no CHANGELOG line in a code bank."
+  }
+}

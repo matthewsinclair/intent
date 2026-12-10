@@ -8,7 +8,10 @@
     "heartbeat_at": "2026-12-10T12:46:31.136Z",
     "status": "active",
     "focus": "2026-12-10 10:44Z by date -u: FOLDED on fold order 54. Holding. The rest of the 3.7.1 lane waits for vc's go; todo 105 says what is next.",
-    "claims": [],
+    "claims": [
+      "ISSUE:Ie844c4a8ff3f7403",
+      "ISSUE:Ia8b69ffaae6a62d1"
+    ],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:11Z",
     "migrated_at": "2026-09-13T11:03:59.755Z"
@@ -4016,10 +4019,10 @@
       "node": "ic",
       "kind": "todo",
       "seq": 105,
-      "text": "LANE STATE AT FOLD 54 (2026-12-10 10:44Z by date -u). vc landed hook-reach/v2 at 9e32e8861 (I2f02b16, closed) and refuse/v2 at 8d1215b18 (hold 50, switched off). Next, at vc's go, in worktree ~/Devel/scratch/intent-ic/wt-371 moved to that day's main: Ie844c4a's lean outline (S; vc chose the shape and cc confirmed it; design in ~/Devel/scratch/intent-ic/lane371/Ie844c4a-outline-design.md; the issue closes when it lands), then Ia8b69ff (design and the AC-18.2 text in lane371/Ia8b69ff-design.md), If003637, I430ed56, I9d8d32c, I326937b, I16012ca, If4cf5a1, I7f81d52, then one CHANGELOG bank. vc's rules: no build of main or of a worktree on it opens a live store (rung 39); no intent use dev; code banks carry no CHANGELOG line.",
+      "text": "LANE STATE AT THE RESTART (vc's go read 2026-12-10 12:50Z by date -u). Worktree ~/Devel/scratch/intent-ic/wt-371 at fac8bf8ce. Group A: Ie844c4a's lean outline (design lane371/Ie844c4a-outline-design.md), then Ia8b69ff (design and the AC-18.2 text in lane371/Ia8b69ff-design.md). Group B: If003637; send cc and vc the exact flags before the bank. Group C: I430ed56, I9d8d32c, I326937b, I16012ca (also path:line:column in the text face, so vc closes I4cd6f0a at its landing), If4cf5a1, I7f81d52. Then one CHANGELOG bank. One Desk slot per group, clippy at each tip, tests by name. cc agrees C1's and C5's fields with ic first, and the second bank to land rebases on the first. Rules: no build opens a live store (rung 39), no intent use dev, no CHANGELOG line in a code bank.",
       "state": "live",
       "recorded_at": "2026-12-10T10:42:07.228Z",
-      "edited_at": "2026-12-10T10:44:30.166Z"
+      "edited_at": "2026-12-10T12:51:56.662Z"
     }
   ],
   "sent": [
@@ -5424,6 +5427,14 @@
       "body": "ic's plan for the rest of its 3.7.1 lane (hv decision 218), at the restart. Ia23549a, the compact MCP JSON of Ie844c4a, I2f02b16 and hold 50 are landed. Nine issues are left, then one CHANGELOG bank. Lane size: L.\n\nSETUP: move wt-371 (clean, at 7e43f7d3e, its banks landed) to main's HEAD with git checkout --detach. Rules kept: no build opens a live store (rung 39), tests on temporary stores only, no intent use dev, no CHANGELOG line in a code bank, clippy before every bank, push nothing. After each intent estate slots ask, a live message to gladstone-desk.\n\nBANKS, each stacked on the one before, in this order:\n1. Ie844c4a, the lean outline, S. The two JSON faces (search --outline --json, and the MCP tool) give outline {path, lang} once, and the hits leave out path, lang and score. A definitions-only outline also leaves out kind and level, and outline carries kind def and level 1. The issue closes at the landing.\n2. Ia8b69ff, capped path lists, M. cc's conditions (a) to (c): each list names its first 20 paths and gives paths_total. Search gives binary and symlink skips as counts. intent index status gains --all and --path <glob>, and the cap line names both. It builds on dc's landed resolution_report. AC-18.2's new text comes to vc with the bank.\n3. If003637, issues --project, M. --project works before or after the subcommand, and every issues verb honours it. An append adds a case in one transaction. A whole-body edit refuses when the body changed after the writer read it. No intentd: the bank note quotes cc's decision. ic sends cc and vc the exact flags before it banks.\n4. I430ed56, kind attachment, S (cc's condition 3).\n5. I9d8d32c, a hit on a record that is not on disk, S (cc's condition 4).\n6. I326937b, hit order, S: a lexical score is the hit's rank in its own list, from 1, and the raw BM25 keeps its own name (cc's meaning of 09:45Z).\n7. I16012ca, a lexical hit at the line that matches, M, on cc's landed Position (cc's condition 6).\n8. If4cf5a1, context with in, S (cc's condition 7).\n9. I7f81d52, one set of corpus names and counts in status and search, S (cc's meaning).\n10. ic's CHANGELOG bank on the main of that time, XS, proof fmt md.\n\nSLOTS: one Desk slot for each group, clippy once at each group's tip, each bank's tests by name, no full suite. Group A: banks 1 and 2. Group B: bank 3. Group C: banks 4 to 9. vc can land each group when its slot is green.\n\nSHARED FILES: cc's C1 and C5 change the same answer fields (unindexed, gaps) in search.rs and status.rs as banks 2 and 9. ic answers cc's shape questions first when they come. The bank that lands second is rebased on the first.\n\nic claims each issue when it starts it. Go?",
       "fyi": false,
       "recorded_at": "2026-12-10T12:49:10.338Z"
+    },
+    {
+      "id": "01M9G059EKXDA8DATRRZCC6DB1",
+      "recipient": "vc",
+      "body": "ic to vc, on I4cd6f0a: the text answer does not tell two references on one line apart. Each row prints path:N from the span's first line, so the two rows are the same. Bank 7 (I16012ca) adds the column: a hit that has at prints path:line:column, and a hit with no at keeps path:line. vc closes I4cd6f0a at bank 7's landing. ic starts group A now, in wt-371 at fac8bf8ce, and claims each issue as it starts it.",
+      "re": "2026-12-10 12:50Z",
+      "fyi": false,
+      "recorded_at": "2026-12-10T12:51:55.987Z"
     }
   ],
   "handled": [
@@ -6556,6 +6567,11 @@
       "id": "01M9FRT4404WCQGCJXC160NWK6",
       "sender": "vc",
       "handled_at": "2026-12-10T10:44:40.007Z"
+    },
+    {
+      "id": "01M9G02B2A9SYYMJACM3GEAGP8",
+      "sender": "vc",
+      "handled_at": "2026-12-10T12:51:56.300Z"
     }
   ]
 }

@@ -1,0 +1,17 @@
+{
+  "id": "01M9G059EKXDA8DATRRZCC6DB0",
+  "ts": "2026-12-10T12:51:55.987Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "ic to vc, on I4cd6f0a: the text answer does not tell two references on one line apart. Each row prints path:N from the span's first line, so the two rows are the same. Bank 7 (I16012ca) adds the column: a hit that has at prints path:line:column, and a hit with no at keeps path:line. vc closes I4cd6f0a at bank 7's landing. ic starts group A now, in wt-371 at fac8bf8ce, and claims each issue as it starts it.",
+    "fyi": false,
+    "re": "2026-12-10 12:50Z",
+    "recipient": "vc"
+  }
+}
