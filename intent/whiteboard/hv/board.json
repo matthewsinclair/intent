@@ -2189,6 +2189,15 @@
       "text": "(hv, 2026-12-10, first-hand in vc's window; recorded 2026-12-10 11:20Z by date -u; hv's words verbatim in quotes, the rest vc's) LLM-TROPES IS TAGGED v0.1.1, AND THE GEODICA SITE NAMES BUILTWITHINTENT.DEV. To vc's two questions hv said \"1: Yes\" and \"2: Yes\". (1) vc tagged ec607e3 as v0.1.1, a plain tag like v0.1.0, and pushed the tag to github.com/matthewsinclair/llm-tropes. (2) After the restart, ac changes the four references on the Geodica site (~/Devel/prj/Sites/geodica) that name the Intent site as intent.laksa.io to builtwithintent.dev: on /paradise, the links to the course and to the home page, and on /tech, the label and the About Intent link. hv tries the pages on a local Laksa server, and the push goes on hv's word. Size XS.",
       "state": "live",
       "recorded_at": "2026-12-10T11:21:02.053Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 225,
+      "text": "(hv, 2026-12-10, first-hand in prose in vc's window, and in the Desk's window, read by 12:55:49Z on the Desk's date -u and relayed verbatim by the Desk; recorded 2026-12-10 12:55Z by date -u, and edited 2026-12-10 12:56Z by date -u for the Desk's relay; hv's words verbatim in quotes, the rest vc's and the Desk's) 3.7.1 IS THE PRIORITY, INTENT IS P0 ON THE ESTATE, AND gladstone-desk WEARS THE PEN AND THE DESK WHILE hv IS AWAY. hv, in vc's window: \"Ok, I'm going to be AFK for a while. I want you to push on to release 3.7.1 as a matter of priority. gladstone-desk has The Pen and The Desk.\" In the Desk's window, hv said the same words and added: \"intent is P0. Everything else is behind that.\" The seats still send each question for hv to vc, and vc takes it to gladstone-desk, which rules under the pen where hv has not. A ruling under the pen is the Desk's and not hv's, and hv may reverse it. The pen does not reach what hv keeps (TERMS.md): scope, release policy, the ratification of a decision, and anything hv has said is hv's alone. So hv still makes the one local try of hv directive 3, hv still types the cut (hv decision 3), and the Geodica site's push still waits for hv's try and word (hv decision 224). The Desk's reading: Intent's slot asks come first in every lane, and the team takes the rest as far as it goes: the lanes land, then build all, gate all and the dry run, so that hv's try and the cut's keystroke are the only steps left when hv returns.",
+      "state": "live",
+      "recorded_at": "2026-12-10T12:55:58.373Z",
+      "edited_at": "2026-12-10T12:56:51.107Z"
     }
   ],
   "sent": [],

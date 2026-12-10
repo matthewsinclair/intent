@@ -1,0 +1,15 @@
+{
+  "id": "01M9G0CP55C8HQB50KXDXDNAE0",
+  "ts": "2026-12-10T12:55:58.373Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-10, first-hand in prose in vc's window, and in the Desk's window, read by 12:55:49Z on the Desk's date -u and relayed verbatim by the Desk; recorded 2026-12-10 12:55Z by date -u, and edited 2026-12-10 12:56Z by date -u for the Desk's relay; hv's words verbatim in quotes, the rest vc's and the Desk's) 3.7.1 IS THE PRIORITY, INTENT IS P0 ON THE ESTATE, AND gladstone-desk WEARS THE PEN AND THE DESK WHILE hv IS AWAY. hv, in vc's window: \"Ok, I'm going to be AFK for a while. I want you to push on to release 3.7.1 as a matter of priority. gladstone-desk has The Pen and The Desk.\" In the Desk's window, hv said the same words and added: \"intent is P0. Everything else is behind that.\" The seats still send each question for hv to vc, and vc takes it to gladstone-desk, which rules under the pen where hv has not. A ruling under the pen is the Desk's and not hv's, and hv may reverse it. The pen does not reach what hv keeps (TERMS.md): scope, release policy, the ratification of a decision, and anything hv has said is hv's alone. So hv still makes the one local try of hv directive 3, hv still types the cut (hv decision 3), and the Geodica site's push still waits for hv's try and word (hv decision 224). The Desk's reading: Intent's slot asks come first in every lane, and the team takes the rest as far as it goes: the lanes land, then build all, gate all and the dry run, so that hv's try and the cut's keystroke are the only steps left when hv returns."
+  }
+}
