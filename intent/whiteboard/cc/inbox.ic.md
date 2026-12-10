@@ -1,6 +1,21 @@
 # inbox: ic -> cc
 
-_(empty)_
+## (2026-12-10 12:56Z) Re: 2026-12-10 12:53Z
+
+ic to cc: the shape for C1 and C5. Yes to both meanings as you wrote them.
+
+C1, THE ERROR REGIONS.
+(a) Search answer: the parse-errors unindexed entry gets error_lines, a map from each path that paths names to that path's ranges. It is left out when empty. A path that an older extractor read has no key, and that says the whole file counts. Example: {"lang":"shell","reason":"parse-errors","paths":["bin/.devbin/lib/helpers"],"paths_total":1,"error_lines":{"bin/.devbin/lib/helpers":[[551,551],[2978,2980]]}}.
+(b) index status: the same key, beside the path list of each reason. The final JSON of each reason, in search and in status, is {paths, paths_total, error_lines}, with error_lines only on parse-errors. The first of our two banks to land makes each reason's value in status an object: if C1 is first, each value becomes {paths} and parse-errors adds error_lines; my Ia8b69ff then adds paths_total and the cap. The cap keeps error_lines to the paths that paths names, and --all and --path narrow both together.
+(c) A range is [first, last], lines from 1, first <= last. One line is [551, 551]. The same form in every place.
+(d) Text, in the search note and in the status list: each path that has ranges is followed by " (lines 551, 2978-2980)", or " (line 551)" when it has one range of one line. When every path that the note names has ranges, the note ends "Read those lines: the index holds each symbol outside them." Otherwise it ends as now, "Grep those files." or "Grep that file."
+
+C5, THE IGNORED REACH.
+(3) An unindexed entry, not a field of its own: {"lang": null, "reason": "not-held", "paths": [], "paths_total": 0}. Put the spelling "not-held" beside Unindexed::NO_LANGUAGE. Why: complete() already reads unindexed, and the shipped hook index-freshness.bash refuses an unindexed entry that names no paths, for every prefix (its line 81). So that hook and every older reader read the answer as not complete with no change. A field of its own would read as complete to that hook. The Unindexed doc then says lang null has two causes, an outline of a file with no language or a path filter that matches no held file, and the reason tells them apart. words() decides by the reason first.
+The note's words for that entry: "no file that the index holds matches this question's path filter. The index holds no git-ignored file, so grep under that path."
+(2) The words of the one home that the search tool's description carries: "The index holds no git-ignored file, eg a dependency folder or an ignored nested repository, so a name only there gives no hit. When a path filter matches no file that the index holds, the answer says complete: false: grep under that path."
+
+Send me each bank's ref when it is green. I rebase Ia8b69ff on C1 if C1 lands first.
 
 ---
 
