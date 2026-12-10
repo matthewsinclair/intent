@@ -318,8 +318,9 @@ pub fn readiness(lang: &str) -> Readiness {
 /// (ST0076). **A FILE WHOSE SYMBOLS AN OLDER EXTRACTOR WROTE IS RE-EXTRACTED**
 /// by the next reconcile rather than left to mix silently with rows of another
 /// shape. Raise it in the same change as anything that alters what a query or
-/// this module emits.
-pub const EXTRACTOR_VERSION: i64 = 10;
+/// this module emits. A new grammar version is such a change: version 11 is
+/// tree-sitter-swift 0.7.4 (issue I96b6a0e).
+pub const EXTRACTOR_VERSION: i64 = 11;
 
 /// The symbols in `bytes`, as the query for `lang` names them.
 ///
@@ -2047,6 +2048,36 @@ end
     assert!(
       control.parse_errors,
       "the control: outside <script>, the JavaScript is read as template"
+    );
+  }
+
+  /// The property of Intent.app's `Theme.swift` that tree-sitter-swift 0.7.3
+  /// read with two parse errors: an optional cast with a default, three times
+  /// over, one `let` after another.
+  const CASTS: &str = r#"extension Bundle {
+  var intentVersionString: String {
+    let version = infoDictionary?["CFBundleShortVersionString"] as? String ?? "dev"
+    let build = infoDictionary?["CFBundleVersion"] as? String ?? "0"
+    let commit = infoDictionary?["IntentCommit"] as? String ?? "dev"
+    return "\(version) (build \(build), \(commit))"
+  }
+}
+"#;
+
+  /// Issue I96b6a0e: tree-sitter-swift 0.7.4 reads each optional cast with a
+  /// default, so the file parses whole and names its property.
+  #[cfg(feature = "lang-swift")]
+  #[test]
+  fn an_optional_cast_with_a_default_parses_whole() {
+    let swift =
+      extract_symbols("swift", "Theme.swift", CASTS.as_bytes()).expect("a swift file is read");
+    assert!(
+      !swift.parse_errors,
+      "0.7.3 gave an error node on the second and the third cast"
+    );
+    assert_eq!(
+      defs(&swift.symbols),
+      vec![("intentVersionString", "property", 2)]
     );
   }
 }
