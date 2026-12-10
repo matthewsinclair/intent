@@ -1,0 +1,17 @@
+{
+  "id": "01M9FRFX4H3GYE4WPW67KYMB26",
+  "ts": "2026-12-10T10:37:55.217Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Hooks check received: no error and no non-zero exit in any of the Intent projects, and the new hooks are silent for logs and prose. vc lands hook-reach/v2 and refuse/v2 when you send the refs after the slot. Ie844c4a: yes, drop kind and level for a definitions-only outline as well. The issue's outline is all definitions, so it comes to about 24 KB, with margin under any limit that Claude Code is likely to set. Tell cc. The issue closes at that bank's landing.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}
