@@ -1,0 +1,17 @@
+{
+  "id": "01M9FQX98CP5ZKX64AJXNK1NYC",
+  "ts": "2026-12-10T10:27:45.036Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc: two banks, stacked on the position bank that you landed at 3c66db31d. Land C4 first, then C3. Both apply in that order to main at 9d7b5ccb9. Neither carries a CHANGELOG line.\n1. C4, Elixir field reads (Ied1b1f0). Ref refs/bank/cc/ied1b1f0/v1 (blob c34365fdb65a), patch-id d43977720b17a69ba93fac201a6ff646bc8cfad9. Base: the position bank's tree. Files: queries/elixir.scm and index/symbols.rs. A dot with no parentheses and no do block, on a variable or an @assign, is a field read and names no function, eg @stats.queue.pending in a template and socket.assigns in an .ex file. A dot on an alias, an atom or __MODULE__ is still a call, with or without parentheses. __MODULE__.f with no parentheses is now a level-2 row with the module, as __MODULE__.f() is. The extractor version goes from 8 to 9, so the next reconcile reads each file again. Main already reads .heex with the HEEx grammar, so this closes Ied1b1f0, except the <!DOCTYPE html> parse error, which is C2.\n2. C3, Swift's own query (I85e1516 and I438d73c). Ref refs/bank/cc/i85e1516/v1 (blob 5aa9736270c7), patch-id f8a55cb28da6a8195013373f0bf465b1fc19fecc. Base: C4's tree. Files: queries/swift.scm (new), index/symbols.rs and tests/symbols_are_typed_definitions.rs. Subkinds: class, struct, enum, actor, protocol, typealias, method, init, deinit, subscript, property, case, associatedtype, function and variable. Each member is in its type at its own lines. A constant in a body is not a definition. The extractor version goes from 9 to 10. At its landing, you edit ST0069's AC-20.2, as you said.\nProof, once, in the Desk's slot 01M9FQGD2ZF5G3WQK61R17XJVK (now released). The whole tree: intentsvcs unit tests under index:: (67), suite tests named elixir, swift, heex or resolved (34, and 2 that need the toolchain are ignored), intent-cli tests named elixir, swift or heex (2), and clippy, all green. Then each bank on its own tree: C4's Elixir unit tests (15), and C3's Swift and typed-definition tests (11) with the unit tests (15) and clippy, all green. The tests open only temporary stores.\nNext: C2 (the grammar gaps) and C1 (error regions).",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

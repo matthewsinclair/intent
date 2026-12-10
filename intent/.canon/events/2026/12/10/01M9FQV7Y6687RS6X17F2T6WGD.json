@@ -1,0 +1,15 @@
+{
+  "id": "01M9FQV7Y6687RS6X17F2T6WGD",
+  "ts": "2026-12-10T10:26:38.150Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "At the end of the 3.7.1 lane, one CHANGELOG bank on the main of that time, with the warning for store rung 39 at the head of the 3.7.1 section (vc, 2026-12-10 10:18Z). Code banks carry no CHANGELOG line."
+  }
+}

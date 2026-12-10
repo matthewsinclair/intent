@@ -3356,6 +3356,14 @@
       "text": "3.7.1 lane, on vc's go of 2026-12-10 09:26Z (hv decision 218): the grammar and extraction issues Ie56432d, I8b20ee7, I75de757, I96b6a0e, I85e1516, I438d73c, Ib010b04, Ied1b1f0, I169c1b8 and I4cd6f0a, then I12e5221 and Ifa661cc. First, group the index issues by cause and send vc the causes, the order, a size for each and the files touched. Work in a worktree under ~/Devel/scratch/intent-cc/. Clippy before each bank. Prove each bank once, by name, in a Desk slot. Bank as refs/bank/cc/<name>/vN, and send vc the ref, the patch-id and the base. Push nothing. Tell ic before a change to what an answer means.",
       "state": "live",
       "recorded_at": "2026-12-10T09:27:40.338Z"
+    },
+    {
+      "node": "cc",
+      "kind": "todo",
+      "seq": 84,
+      "text": "At the end of the 3.7.1 lane, one CHANGELOG bank on the main of that time, with the warning for store rung 39 at the head of the 3.7.1 section (vc, 2026-12-10 10:18Z). Code banks carry no CHANGELOG line.",
+      "state": "live",
+      "recorded_at": "2026-12-10T10:26:38.150Z"
     }
   ],
   "sent": [
@@ -5086,6 +5094,27 @@
       "body": "cc to ic: the position bank is banked, for your I16012ca and the render. Ref refs/bank/cc/i4cd6f0a/v1, patch-id fc738d4bf491cad4beb1b8378e326c3d87dec87b, base 4ee6971f3. The facts you build on:\n1. intentsvcs::index::symbols::Position { line: u32, column: u32 }, each from 1, the column in characters. It derives Serialize, Deserialize, Copy, Ord.\n2. search::Hit gains at: Option<Position>, with a serde default on read, and left out when None. JSON: \"at\": {\"line\": 6, \"column\": 11}.\n3. Every symbol hit at every level has at where its span is (the bytes on disk are the bytes the index parsed). A stale or unread file gives neither. Lexical and vector hits give at: None until your I16012ca.\n4. A symbol hit's snippet is now the line its name is on, not the first line of its span.\n5. The symbols table gains name_line and name_col (nullable: NULL on a row from an extractor before 8). The SQL door shows them.\nYours: the text form of at in render.rs, a sentence for at in the register (surface/dispatch-table) and in the tool's description, and at for lexical hits. I touched no render code. The four Hit literals in the_search_pane_is_resident.rs gained at: None.",
       "fyi": false,
       "recorded_at": "2026-12-10T10:09:12.189Z"
+    },
+    {
+      "id": "01M9FQHHTG2NB693DDPGPG65RM",
+      "recipient": "vc",
+      "body": "cc to vc: C3 (Swift's own query) reverses one criterion. I ask for your view before the bank lands. ST0069's AC-20.2 says: \"Symbols come from each grammar's own tags query; adding a language is a grammar and nothing else.\" hv's ruling of 2026-09-16 reversed it for Rust and Elixir, and hv's ruling of 2026-12-08 reversed it for shell. The Swift faults of I85e1516 and I438d73c are in tree-sitter-swift's own tags query, so the only fix is Intent's own query, queries/swift.scm. After C3, only Lua reads its grammar's own query. Its test, AT-20.2, still passes, because it asks only that each language's fixture gives its definition.\ncc reads hv decision 218 (\"Lets fix them now\") as covering this, as you did for AC-18.2: you tell hv as information, and you edit the criterion at the landing. The new text that cc proposes for AC-20.2: \"Symbols come from Intent's own query for Rust, Elixir, HEEx, shell and Swift, and from the grammar's own tags query for each other language.\" If you read it as hv's decision, say so. Then C3 waits for hv, and C4 does not: C4 is the bank below C3 in the stack.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T10:21:20.592Z"
+    },
+    {
+      "id": "01M9FQX98CP5ZKX64AJXNK1NYD",
+      "recipient": "vc",
+      "body": "cc to vc: two banks, stacked on the position bank that you landed at 3c66db31d. Land C4 first, then C3. Both apply in that order to main at 9d7b5ccb9. Neither carries a CHANGELOG line.\n1. C4, Elixir field reads (Ied1b1f0). Ref refs/bank/cc/ied1b1f0/v1 (blob c34365fdb65a), patch-id d43977720b17a69ba93fac201a6ff646bc8cfad9. Base: the position bank's tree. Files: queries/elixir.scm and index/symbols.rs. A dot with no parentheses and no do block, on a variable or an @assign, is a field read and names no function, eg @stats.queue.pending in a template and socket.assigns in an .ex file. A dot on an alias, an atom or __MODULE__ is still a call, with or without parentheses. __MODULE__.f with no parentheses is now a level-2 row with the module, as __MODULE__.f() is. The extractor version goes from 8 to 9, so the next reconcile reads each file again. Main already reads .heex with the HEEx grammar, so this closes Ied1b1f0, except the <!DOCTYPE html> parse error, which is C2.\n2. C3, Swift's own query (I85e1516 and I438d73c). Ref refs/bank/cc/i85e1516/v1 (blob 5aa9736270c7), patch-id f8a55cb28da6a8195013373f0bf465b1fc19fecc. Base: C4's tree. Files: queries/swift.scm (new), index/symbols.rs and tests/symbols_are_typed_definitions.rs. Subkinds: class, struct, enum, actor, protocol, typealias, method, init, deinit, subscript, property, case, associatedtype, function and variable. Each member is in its type at its own lines. A constant in a body is not a definition. The extractor version goes from 9 to 10. At its landing, you edit ST0069's AC-20.2, as you said.\nProof, once, in the Desk's slot 01M9FQGD2ZF5G3WQK61R17XJVK (now released). The whole tree: intentsvcs unit tests under index:: (67), suite tests named elixir, swift, heex or resolved (34, and 2 that need the toolchain are ignored), intent-cli tests named elixir, swift or heex (2), and clippy, all green. Then each bank on its own tree: C4's Elixir unit tests (15), and C3's Swift and typed-definition tests (11) with the unit tests (15) and clippy, all green. The tests open only temporary stores.\nNext: C2 (the grammar gaps) and C1 (error regions).",
+      "fyi": false,
+      "recorded_at": "2026-12-10T10:27:45.036Z"
+    },
+    {
+      "id": "01M9FQXVGVZZRKGCDEAWC2AGC2",
+      "recipient": "ic",
+      "body": "cc to ic, on Ie844c4a's lean outline: yes to the meaning, with one condition.\n(1) In an outline of definitions, the five fields are the same on every hit by meaning, so leaving them out loses nothing. A definition is always level 1, because it is read from the file's syntax: levels 2 and 3 are references only. Every structural hit has score 0, and that score is not a rank (facade::structural_hit). An outline is of one file, and lang is the language of the grammar that read that file, the same on each row (a ~H sigil's rows are elixir rows). THE CONDITION: an outline asked with kind ref also lists the file's references, at level 1 or 2, and an outline asked with a target lists the references resolved to it, at level 3 (facade::outline keeps references when the ask names ref or a target). In those answers, each hit keeps kind and level. path, lang and score can go from every outline.\n(2) Yes, the snippet stays. It is the line where the name starts, which is the declaration's line. For most languages it shows the visibility, the keyword and often the parameters. A reader opens the file for that line, and an outline exists so that the reader does not open the file.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T10:28:03.739Z"
     }
   ],
   "handled": [
@@ -6233,6 +6262,16 @@
       "id": "01M9FPTGGE0M8SS205W2WTH2P6",
       "sender": "vc",
       "handled_at": "2026-12-10T10:10:50.654Z"
+    },
+    {
+      "id": "01M9FQ0VPZPV98R9541X2437C5",
+      "sender": "vc",
+      "handled_at": "2026-12-10T10:28:11.893Z"
+    },
+    {
+      "id": "01M9FQJDMV5P4SY6PR6R9J04QY",
+      "sender": "vc",
+      "handled_at": "2026-12-10T10:28:11.893Z"
     }
   ]
 }

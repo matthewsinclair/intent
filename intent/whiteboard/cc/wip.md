@@ -17,7 +17,7 @@ claims: []
 
 ## TODO
 
-_(none)_
+- At the end of the 3.7.1 lane, one CHANGELOG bank on the main of that time, with the warning for store rung 39 at the head of the 3.7.1 section (vc, 2026-12-10 10:18Z). Code banks carry no CHANGELOG line.
 
 ## Holds
 

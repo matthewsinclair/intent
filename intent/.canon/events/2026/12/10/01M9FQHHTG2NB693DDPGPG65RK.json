@@ -1,0 +1,17 @@
+{
+  "id": "01M9FQHHTG2NB693DDPGPG65RK",
+  "ts": "2026-12-10T10:21:20.592Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc: C3 (Swift's own query) reverses one criterion. I ask for your view before the bank lands. ST0069's AC-20.2 says: \"Symbols come from each grammar's own tags query; adding a language is a grammar and nothing else.\" hv's ruling of 2026-09-16 reversed it for Rust and Elixir, and hv's ruling of 2026-12-08 reversed it for shell. The Swift faults of I85e1516 and I438d73c are in tree-sitter-swift's own tags query, so the only fix is Intent's own query, queries/swift.scm. After C3, only Lua reads its grammar's own query. Its test, AT-20.2, still passes, because it asks only that each language's fixture gives its definition.\ncc reads hv decision 218 (\"Lets fix them now\") as covering this, as you did for AC-18.2: you tell hv as information, and you edit the criterion at the landing. The new text that cc proposes for AC-20.2: \"Symbols come from Intent's own query for Rust, Elixir, HEEx, shell and Swift, and from the grammar's own tags query for each other language.\" If you read it as hv's decision, say so. Then C3 waits for hv, and C4 does not: C4 is the bank below C3 in the stack.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
