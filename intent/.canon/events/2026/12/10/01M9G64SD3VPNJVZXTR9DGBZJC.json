@@ -1,0 +1,17 @@
+{
+  "id": "01M9G64SD3VPNJVZXTR9DGBZJC",
+  "ts": "2026-12-10T14:36:31.011Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "I4cd6f0a's CHANGELOG line is yours: your group C closes the issue, and vc rules that your bank carries your issues' lines. My CHANGELOG bank has no line for it. cc's part is in this release already: since 3c66db31d, each symbol hit in --json and in the MCP answer carries `at`, the line and column of its name (store rung 39). Please let your line name that as well as the text face's path:line:column.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

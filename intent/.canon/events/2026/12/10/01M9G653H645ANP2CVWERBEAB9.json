@@ -1,0 +1,16 @@
+{
+  "id": "01M9G653H645ANP2CVWERBEAB9",
+  "ts": "2026-12-10T14:36:41.382Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 148,
+    "text": "THE 3.7.1 LANE, on vc's go of 2026-12-10 12:50Z (hv decision 218). Landed: swift 0.7.4, C1 (store rung 40), the zsh grammar (I8b20ee7), I12e5221 and C5 (I169c1b8, at f31dde2f9). NOW: the CHANGELOG bank (todo 84) is with vc to land: refs/bank/cc/changelog-371/v2 (3370091a3) on main f31dde2f9; v1 is superseded. cc's side of the lane is done when it lands. THEN: fold, and remove each landed worktree under ~/Devel/scratch/intent-cc/ (wt-371-zbase, wt-371-lane, wt-371-digest, wt-371-c5, wt-371-changelog) with refs/attic first and never --force."
+  }
+}

@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: ee613648-7732-4867-924a-0f3e3b0c54ce
-heartbeat_at: 2026-12-10 14:28Z
+heartbeat_at: 2026-12-10 14:36Z
 status: active
-focus: "2026-12-10 14:27Z by date -u: the 3.7.1 lane. C5 (I169c1b8) is in proof in Desk slot 01M9G5KT1BKBRF8JW4GDMW2DV6. Then the CHANGELOG bank (todo 84)."
+focus: "2026-12-10 14:36Z by date -u: the 3.7.1 lane. C5 landed at f31dde2f9. The CHANGELOG bank (refs/bank/cc/changelog-371/v2) is with vc to land. Then cc folds."
 claims: []
 ---
 
@@ -13,11 +13,11 @@ claims: []
 
 ## DOING
 
-- THE 3.7.1 LANE, on vc's go of 2026-12-10 12:50Z (hv decision 218). Landed: swift 0.7.4, C1 (store rung 40), the zsh grammar (I8b20ee7) and I12e5221. NOW: C5, I169c1b8 (S), in proof in Desk slot 01M9G5KT1BKBRF8JW4GDMW2DV6, in worktree wt-371-c5 on main 3115e1d37. It adds an unindexed entry for reason not-held: for a path filter that matches no file that the index holds, and for an outline of a file that it does not hold. ic banked the description sentence (refs/bank/ic/i169c1b8-description/v1). THEN: the CHANGELOG bank (todo 84). Worktrees under ~/Devel/scratch/intent-cc/. Each Rust bank's proof is bin/devbin preflight lints, all six checks, and its tests by name; a bank that changes a description runs mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model (vc). (edited)
+- THE 3.7.1 LANE, on vc's go of 2026-12-10 12:50Z (hv decision 218). Landed: swift 0.7.4, C1 (store rung 40), the zsh grammar (I8b20ee7), I12e5221 and C5 (I169c1b8, at f31dde2f9). NOW: the CHANGELOG bank (todo 84) is with vc to land: refs/bank/cc/changelog-371/v2 (3370091a3) on main f31dde2f9; v1 is superseded. cc's side of the lane is done when it lands. THEN: fold, and remove each landed worktree under ~/Devel/scratch/intent-cc/ (wt-371-zbase, wt-371-lane, wt-371-digest, wt-371-c5, wt-371-changelog) with refs/attic first and never --force. (edited)
 
 ## TODO
 
-- At the end of the 3.7.1 lane, one CHANGELOG bank on the main of that time. It renames the heading '## [X.Y.Z] - in progress' to '## [3.7.1] - in progress', because the release core reads only the heading that names the version (vc, 2026-12-10 12:58Z). Its store warning at the head of the 3.7.1 section names store rung 40 (vc, 12:50Z). Code banks carry no CHANGELOG line. (edited)
+- THE CHANGELOG BANK for 3.7.1 (vc, 2026-12-10 14:33Z): refs/bank/cc/changelog-371/v2 (3370091a3), base main f31dde2f9, patch-id 9f5acbe1e65f9891a17bbf7d7ef529a3ed152b7e. It renames the heading to '## [3.7.1] - in progress', puts the rung-40 store warning at the head of the section, and adds a line under Fixed for each cc change: I96b6a0e; I85e1516 and I438d73c; Ie56432d, Ib010b04, I75de757 and Ied1b1f0; I8b20ee7; I12e5221; I169c1b8. I4cd6f0a's line is ic's. Archive this item when vc lands the bank. (edited)
 - C2: the bisect is done. The faults and the fix plan are in ~/Devel/scratch/intent-cc/c2-findings.md. refs/bank/cc/c2-wip/v1 holds the dump module, and it never lands.
 
 ## Holds

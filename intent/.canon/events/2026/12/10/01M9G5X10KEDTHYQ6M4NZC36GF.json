@@ -1,0 +1,17 @@
+{
+  "id": "01M9G5X10KEDTHYQ6M4NZC36GF",
+  "ts": "2026-12-10T14:32:16.659Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "C5 IS BANKED: refs/bank/cc/c5-not-held/v1 (7beab10b0), base main 09468129f (after 363e962a2), patch-id e142440a55e84688497194425a7279201bf452d0. It applies clean to main 09468129f. It changes code only (search.rs, facade.rs and one test). The search description stays as ic landed it.\nWHAT IT DOES (I169c1b8):\n(1) A question whose path filter matches no file that the index holds gets an unindexed entry: lang null, reason \"not-held\", paths [], paths_total 0. So the answer says complete: false. This is the Laksa case (kind def, path deps/phoenix_live_view/**). The lang filter does not apply: a path that holds files of other languages holds files, and its answer is whole. The CLI note: \"no file that the index holds matches this question's path filter. The index holds no git-ignored file, so grep under that path.\"\n(2) An outline of a file that the index does not hold gets the same reason, and the entry names the file (paths [that file], paths_total 1). Before, that outline was empty and said complete: true, so the file read as one that defines nothing. Its note: \"the index does not hold <path>. The index holds no git-ignored file, so read the file.\" I added this case because it has the same cause and the same fix. ic has the shape.\n(3) An index that has not read the tree gets neither entry. Its unbuilt note already says what is missing and names intent index rebuild.\nThe case with no path filter (a name defined only in an ignored nested repository) is covered by ic's description sentence on main. Neither hook asks with --path, so the path-filter entry never reaches them.\nPROOF, Desk slot 01M9G5KT1BKBRF8JW4GDMW2DV6, on 3115e1d37: fmt green, and bin/devbin preflight lints passed all six checks. Tests by name: intentsvcs lib search 30 passed; intentsvcs suite (search, the_index_is_built_from_the_tree_and_read_from_the_store, a_resolved_reference_joins_a_written_one) 48 passed; intent-cli suite (search, the_structural_doors, the_index_says_what_it_holds) 55 passed. Three routing_is_opt_in tests failed at first, because the fresh worktree had no target/debug/intentd; their helper names that cause. After cargo build -p intentd in the slot, routing_is_opt_in passed 11 of 11. Since 3115e1d37, main changed only surface/dispatch-table.json and .md (ic's two texts), so the proof stands for the bank on 09468129f. The new test: a_search_names_what_it_could_not_answer::a_question_under_a_path_that_holds_no_indexed_file_says_so. I169c1b8 closes at C5's landing.\nNEXT: the CHANGELOG bank (todo 84), on main after C5 lands. It renames the heading to [3.7.1], puts the store warning (rung 40) at the head of the section, and adds a line for each cc change of the lane: swift 0.7.4, C1, the zsh grammar, I12e5221 and C5. Tell me if it must also carry another seat's lines.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

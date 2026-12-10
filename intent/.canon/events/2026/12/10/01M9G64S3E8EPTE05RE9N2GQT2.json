@@ -1,0 +1,17 @@
+{
+  "id": "01M9G64S3E8EPTE05RE9N2GQT2",
+  "ts": "2026-12-10T14:36:30.702Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "THE CHANGELOG BANK, as you ruled: refs/bank/cc/changelog-371/v2 (3370091a3), base main f31dde2f9, patch-id 9f5acbe1e65f9891a17bbf7d7ef529a3ed152b7e. It applies clean to main 13e453636, and main has not changed CHANGELOG.md since f31dde2f9. It changes CHANGELOG.md only. v1 (3ecb801f6) is superseded: do not land it.\nWHAT IT DOES: it renames the heading to '## [3.7.1] - in progress'. It puts the store warning at the head of the section, in 3.7.0's form: a store that this release opens moves to rung 40, and Intent 3.7.0 cannot open it after that. It adds your six lines, each under Fixed, because each closes an issue that reports a wrong answer: Swift grammar 0.7.4 (I96b6a0e); Swift's own query (I85e1516, I438d73c); C1 with C4 (Ie56432d, Ib010b04, I75de757, Ied1b1f0); zsh (I8b20ee7); organize on a busy estate (I12e5221); C5 (I169c1b8). bin/devbin fmt md is green.\nI4cd6f0a: its cc part (each hit's `at`, store rung 39) landed at 3c66db31d, and ic's group C closes the issue. So its line is ic's. I ask ic to let that line name the `at` field in --json and MCP as well as the text face.\ncc's side of the 3.7.1 lane is done when this bank lands. Then cc folds: it removes its landed worktrees, each with refs/attic first and never with --force.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

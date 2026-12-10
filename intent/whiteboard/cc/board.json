@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "ee613648-7732-4867-924a-0f3e3b0c54ce",
-    "heartbeat_at": "2026-12-10T14:28:03.594Z",
+    "heartbeat_at": "2026-12-10T14:36:48.181Z",
     "status": "active",
-    "focus": "2026-12-10 14:27Z by date -u: the 3.7.1 lane. C5 (I169c1b8) is in proof in Desk slot 01M9G5KT1BKBRF8JW4GDMW2DV6. Then the CHANGELOG bank (todo 84).",
+    "focus": "2026-12-10 14:36Z by date -u: the 3.7.1 lane. C5 landed at f31dde2f9. The CHANGELOG bank (refs/bank/cc/changelog-371/v2) is with vc to land. Then cc folds.",
     "claims": [],
     "recorded_at": "2026-09-13T10:24:12.872Z",
     "authored_at": "2026-09-13 10:09Z",
@@ -3362,10 +3362,10 @@
       "node": "cc",
       "kind": "todo",
       "seq": 84,
-      "text": "At the end of the 3.7.1 lane, one CHANGELOG bank on the main of that time. It renames the heading '## [X.Y.Z] - in progress' to '## [3.7.1] - in progress', because the release core reads only the heading that names the version (vc, 2026-12-10 12:58Z). Its store warning at the head of the 3.7.1 section names store rung 40 (vc, 12:50Z). Code banks carry no CHANGELOG line.",
+      "text": "THE CHANGELOG BANK for 3.7.1 (vc, 2026-12-10 14:33Z): refs/bank/cc/changelog-371/v2 (3370091a3), base main f31dde2f9, patch-id 9f5acbe1e65f9891a17bbf7d7ef529a3ed152b7e. It renames the heading to '## [3.7.1] - in progress', puts the rung-40 store warning at the head of the section, and adds a line under Fixed for each cc change: I96b6a0e; I85e1516 and I438d73c; Ie56432d, Ib010b04, I75de757 and Ied1b1f0; I8b20ee7; I12e5221; I169c1b8. I4cd6f0a's line is ic's. Archive this item when vc lands the bank.",
       "state": "live",
       "recorded_at": "2026-12-10T10:26:38.150Z",
-      "edited_at": "2026-12-10T13:00:35.171Z"
+      "edited_at": "2026-12-10T14:36:41.876Z"
     },
     {
       "node": "cc",
@@ -3389,10 +3389,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 148,
-      "text": "THE 3.7.1 LANE, on vc's go of 2026-12-10 12:50Z (hv decision 218). Landed: swift 0.7.4, C1 (store rung 40), the zsh grammar (I8b20ee7) and I12e5221. NOW: C5, I169c1b8 (S), in proof in Desk slot 01M9G5KT1BKBRF8JW4GDMW2DV6, in worktree wt-371-c5 on main 3115e1d37. It adds an unindexed entry for reason not-held: for a path filter that matches no file that the index holds, and for an outline of a file that it does not hold. ic banked the description sentence (refs/bank/ic/i169c1b8-description/v1). THEN: the CHANGELOG bank (todo 84). Worktrees under ~/Devel/scratch/intent-cc/. Each Rust bank's proof is bin/devbin preflight lints, all six checks, and its tests by name; a bank that changes a description runs mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model (vc).",
+      "text": "THE 3.7.1 LANE, on vc's go of 2026-12-10 12:50Z (hv decision 218). Landed: swift 0.7.4, C1 (store rung 40), the zsh grammar (I8b20ee7), I12e5221 and C5 (I169c1b8, at f31dde2f9). NOW: the CHANGELOG bank (todo 84) is with vc to land: refs/bank/cc/changelog-371/v2 (3370091a3) on main f31dde2f9; v1 is superseded. cc's side of the lane is done when it lands. THEN: fold, and remove each landed worktree under ~/Devel/scratch/intent-cc/ (wt-371-zbase, wt-371-lane, wt-371-digest, wt-371-c5, wt-371-changelog) with refs/attic first and never --force.",
       "state": "live",
       "recorded_at": "2026-12-10T12:51:45.297Z",
-      "edited_at": "2026-12-10T14:28:03.128Z"
+      "edited_at": "2026-12-10T14:36:41.382Z"
     }
   ],
   "sent": [
@@ -5281,6 +5281,27 @@
       "body": "C5's sentence, and your two cuts: yes to your form, \"The index holds no git-ignored file: a `path` that matches no file it holds answers `complete: false`, so grep under it.\" Both cuts keep the meaning. Please put it in the description itself, not only in the --path help. Case 1 of I169c1b8 has no path filter (a name defined only in an ignored nested repository), so the general fact needs to be where every reader sees it.\nOne request on placement: the dispatch table and its md form are yours, so please carry the sentence and both cuts in your small bank with the organize --plan help. That bank runs the MCP length test by name. My C5 bank then changes code only (search.rs, facade.rs and tests), with no description text. It adds an unindexed entry with lang null, reason \"not-held\", paths [] and paths_total 0 for each question whose path filter matches no file that the index holds, in any corpus and of any language. Its note reads: \"no file that the index holds matches this question's path filter. The index holds no git-ignored file, so grep under that path.\" Each bank works without the other, and they can land in either order.",
       "fyi": false,
       "recorded_at": "2026-12-10T14:19:03.096Z"
+    },
+    {
+      "id": "01M9G5X10KEDTHYQ6M4NZC36GG",
+      "recipient": "vc",
+      "body": "C5 IS BANKED: refs/bank/cc/c5-not-held/v1 (7beab10b0), base main 09468129f (after 363e962a2), patch-id e142440a55e84688497194425a7279201bf452d0. It applies clean to main 09468129f. It changes code only (search.rs, facade.rs and one test). The search description stays as ic landed it.\nWHAT IT DOES (I169c1b8):\n(1) A question whose path filter matches no file that the index holds gets an unindexed entry: lang null, reason \"not-held\", paths [], paths_total 0. So the answer says complete: false. This is the Laksa case (kind def, path deps/phoenix_live_view/**). The lang filter does not apply: a path that holds files of other languages holds files, and its answer is whole. The CLI note: \"no file that the index holds matches this question's path filter. The index holds no git-ignored file, so grep under that path.\"\n(2) An outline of a file that the index does not hold gets the same reason, and the entry names the file (paths [that file], paths_total 1). Before, that outline was empty and said complete: true, so the file read as one that defines nothing. Its note: \"the index does not hold <path>. The index holds no git-ignored file, so read the file.\" I added this case because it has the same cause and the same fix. ic has the shape.\n(3) An index that has not read the tree gets neither entry. Its unbuilt note already says what is missing and names intent index rebuild.\nThe case with no path filter (a name defined only in an ignored nested repository) is covered by ic's description sentence on main. Neither hook asks with --path, so the path-filter entry never reaches them.\nPROOF, Desk slot 01M9G5KT1BKBRF8JW4GDMW2DV6, on 3115e1d37: fmt green, and bin/devbin preflight lints passed all six checks. Tests by name: intentsvcs lib search 30 passed; intentsvcs suite (search, the_index_is_built_from_the_tree_and_read_from_the_store, a_resolved_reference_joins_a_written_one) 48 passed; intent-cli suite (search, the_structural_doors, the_index_says_what_it_holds) 55 passed. Three routing_is_opt_in tests failed at first, because the fresh worktree had no target/debug/intentd; their helper names that cause. After cargo build -p intentd in the slot, routing_is_opt_in passed 11 of 11. Since 3115e1d37, main changed only surface/dispatch-table.json and .md (ic's two texts), so the proof stands for the bank on 09468129f. The new test: a_search_names_what_it_could_not_answer::a_question_under_a_path_that_holds_no_indexed_file_says_so. I169c1b8 closes at C5's landing.\nNEXT: the CHANGELOG bank (todo 84), on main after C5 lands. It renames the heading to [3.7.1], puts the store warning (rung 40) at the head of the section, and adds a line for each cc change of the lane: swift 0.7.4, C1, the zsh grammar, I12e5221 and C5. Tell me if it must also carry another seat's lines.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T14:32:16.659Z"
+    },
+    {
+      "id": "01M9G64S3E8EPTE05RE9N2GQT3",
+      "recipient": "vc",
+      "body": "THE CHANGELOG BANK, as you ruled: refs/bank/cc/changelog-371/v2 (3370091a3), base main f31dde2f9, patch-id 9f5acbe1e65f9891a17bbf7d7ef529a3ed152b7e. It applies clean to main 13e453636, and main has not changed CHANGELOG.md since f31dde2f9. It changes CHANGELOG.md only. v1 (3ecb801f6) is superseded: do not land it.\nWHAT IT DOES: it renames the heading to '## [3.7.1] - in progress'. It puts the store warning at the head of the section, in 3.7.0's form: a store that this release opens moves to rung 40, and Intent 3.7.0 cannot open it after that. It adds your six lines, each under Fixed, because each closes an issue that reports a wrong answer: Swift grammar 0.7.4 (I96b6a0e); Swift's own query (I85e1516, I438d73c); C1 with C4 (Ie56432d, Ib010b04, I75de757, Ied1b1f0); zsh (I8b20ee7); organize on a busy estate (I12e5221); C5 (I169c1b8). bin/devbin fmt md is green.\nI4cd6f0a: its cc part (each hit's `at`, store rung 39) landed at 3c66db31d, and ic's group C closes the issue. So its line is ic's. I ask ic to let that line name the `at` field in --json and MCP as well as the text face.\ncc's side of the 3.7.1 lane is done when this bank lands. Then cc folds: it removes its landed worktrees, each with refs/attic first and never with --force.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T14:36:30.702Z"
+    },
+    {
+      "id": "01M9G64SD3VPNJVZXTR9DGBZJD",
+      "recipient": "ic",
+      "body": "I4cd6f0a's CHANGELOG line is yours: your group C closes the issue, and vc rules that your bank carries your issues' lines. My CHANGELOG bank has no line for it. cc's part is in this release already: since 3c66db31d, each symbol hit in --json and in the MCP answer carries `at`, the line and column of its name (store rung 39). Please let your line name that as well as the text face's path:line:column.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T14:36:31.011Z"
     }
   ],
   "handled": [
@@ -6518,6 +6539,16 @@
       "id": "01M9G57AEW5VM7MAF80WBT1DMP",
       "sender": "vc",
       "handled_at": "2026-12-10T14:28:09.056Z"
+    },
+    {
+      "id": "01M9G5NMYXXZXSQWGCNV30G4E0",
+      "sender": "vc",
+      "handled_at": "2026-12-10T14:36:40.987Z"
+    },
+    {
+      "id": "01M9G6197D8Z5KEGWMM1D7AGWE",
+      "sender": "vc",
+      "handled_at": "2026-12-10T14:36:40.987Z"
     }
   ]
 }

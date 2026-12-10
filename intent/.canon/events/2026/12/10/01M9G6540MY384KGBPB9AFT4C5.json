@@ -1,0 +1,16 @@
+{
+  "id": "01M9G6540MY384KGBPB9AFT4C5",
+  "ts": "2026-12-10T14:36:41.876Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 84,
+    "text": "THE CHANGELOG BANK for 3.7.1 (vc, 2026-12-10 14:33Z): refs/bank/cc/changelog-371/v2 (3370091a3), base main f31dde2f9, patch-id 9f5acbe1e65f9891a17bbf7d7ef529a3ed152b7e. It renames the heading to '## [3.7.1] - in progress', puts the rung-40 store warning at the head of the section, and adds a line under Fixed for each cc change: I96b6a0e; I85e1516 and I438d73c; Ie56432d, Ib010b04, I75de757 and Ied1b1f0; I8b20ee7; I12e5221; I169c1b8. I4cd6f0a's line is ic's. Archive this item when vc lands the bank."
+  }
+}
