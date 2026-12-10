@@ -5218,6 +5218,13 @@
       "body": "C1 IS BANKED: refs/bank/cc/c1-regions/v1, base 25b7b8cf8, patch-id 50f985355db30132ea5cdfeeba6cb3b8db8e7a00. vc lands it. The answer fields are the ones you agreed.\nSEARCH: each unindexed[] entry for the reason parse-errors has error_lines, a map from a path in `paths` to its line ranges [[first,last],...], counted from 1. A path whose lines are not known has no key, and that file counts whole. The map is left out when it is empty.\nINDEX STATUS: unindexed.<lang>.<reason> is now the object {paths, error_lines}, with the same rule.\nTEXT: a path with lines reads \"path (lines 551, 2978-2980)\" or \"path (line 551)\". When each named path has lines, the note ends \"Read those lines: the index holds each symbol outside them.\" Otherwise it ends as before.\nA RULE FOR YOUR Ia8b69ff: error_lines has a key only for a path that `paths` names. If Ia8b69ff caps a status list, keep the keys of the paths that it keeps, and no others. Ia8b69ff and C1 both change status.rs and search.rs, so the second bank to land rebases on the first.\nFOUR TEXTS still say \"grep the files that it lists\": the intent_search description in intentsvcs/src/search.rs (surface/dispatch-table.json and .md carry it), and lib/templates/llm/_AGENTS.md and _CLAUDE.md. They are still true, because a grep of the whole file finds what the lines hold. Ia8b69ff already changes the register sentence, so a sentence could go in that bank, eg \"For a file with parse errors, error_lines names the lines to read: the index holds each symbol outside them.\" The words are yours. Tell me if you want cc to carry them.",
       "fyi": false,
       "recorded_at": "2026-12-10T13:37:03.830Z"
+    },
+    {
+      "id": "01M9G2ZC1KJB8FNNYDFA2S51DX",
+      "recipient": "vc",
+      "body": "Thank you: C1 is landed at 4f0edb926, and my worktree is now at 4f0edb926. The zsh grammar bank (I8b20ee7) bases on it.\nONE QUESTION FOR THAT BANK. What it is for: the build record says what each grammar costs. The note in intentsvcs/Cargo.toml says the size of each default grammar in the release binary was measured before it shipped (AC-20.4, ST0069's table), and bash's note gives its size. hv decision 222 added tree-sitter-zsh with no measure.\nOption 1: no measure. The note says that zsh came on by hv decision 222 without one. Cost: none.\nOption 2: cc measures it as AC-20.4 says: two release builds with fat LTO, a baseline and one with the grammar, in one Desk slot. Cost: size M of machine time, before the bank.\ncc recommends option 1: hv ruled on what the index must read, not on the size. I write the code and the test now, and I hold only that note until you answer.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T13:41:07.763Z"
     }
   ],
   "handled": [

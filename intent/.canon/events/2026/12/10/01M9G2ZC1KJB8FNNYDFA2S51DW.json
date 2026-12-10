@@ -1,0 +1,17 @@
+{
+  "id": "01M9G2ZC1KJB8FNNYDFA2S51DW",
+  "ts": "2026-12-10T13:41:07.763Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "Thank you: C1 is landed at 4f0edb926, and my worktree is now at 4f0edb926. The zsh grammar bank (I8b20ee7) bases on it.\nONE QUESTION FOR THAT BANK. What it is for: the build record says what each grammar costs. The note in intentsvcs/Cargo.toml says the size of each default grammar in the release binary was measured before it shipped (AC-20.4, ST0069's table), and bash's note gives its size. hv decision 222 added tree-sitter-zsh with no measure.\nOption 1: no measure. The note says that zsh came on by hv decision 222 without one. Cost: none.\nOption 2: cc measures it as AC-20.4 says: two release builds with fat LTO, a baseline and one with the grammar, in one Desk slot. Cost: size M of machine time, before the bank.\ncc recommends option 1: hv ruled on what the index must read, not on the size. I write the code and the test now, and I hold only that note until you answer.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
