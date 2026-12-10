@@ -2050,6 +2050,14 @@
       "text": "(hv, 2026-12-09, in gladstone-desk's window, by 18:40:43Z on the Desk's date -u; relayed to every vc by the Desk as fold order 53 of 18:47Z, and pasted into vc's window; not heard first-hand by vc; recorded 2026-12-09 18:49Z by date -u; hv's words verbatim in quotes as the Desk relayed them, the rest the Desk's order) THE ESTATE CLOSES EVERYTHING THAT IS NOT RUNNING NOW. hv: \"can we close everything else thats not running now? (after: fold at 19:00, rest tomorrow; dont kill something thats running  let it finish)\". Fold order 53 (quick): the Desk is held. Each vc and its seats bank open work, localfold with no wb release, commit their own paths by path, stop their background tasks and hold, with no push. Each vc replies FOLDED once for its team. The Desk then exits each window and stages tomorrow's start line. A run that is in flight finishes first. This brings hv decision 206's fold forward for all work that is not running.",
       "state": "live",
       "recorded_at": "2026-12-09T18:49:06.975Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 208,
+      "text": "(hv, 2026-12-10, first-hand in ac's window, read by ac by 06:04Z on ac's date -u; relayed to vc by ac, not heard first-hand by vc; recorded 2026-12-10 06:05Z by date -u; the wording ac's and vc's, not hv's verbatim) THE INTENT SITE'S HEADER NAV GETS A slack LINK, LEFT OF course, AND IT IS PUBLISHED NOW. The link goes to the Agentic Engineering Slack, https://builtwithagents.slack.com. ac changes one line in Sites/intent theme/layout.liquid, in the header only, not the footer. ac commits that path only, runs dlscan, and pushes Sites/intent main to local and upstream, with no force, no tag and no deploy. hv checks the link on the live site. The change does not touch the Tell me more mailto: links (vc todo 119).",
+      "state": "live",
+      "recorded_at": "2026-12-10T06:05:22.517Z"
     }
   ],
   "sent": [],
