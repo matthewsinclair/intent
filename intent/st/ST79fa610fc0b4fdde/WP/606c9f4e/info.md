@@ -2,7 +2,7 @@
 wp_id: WP-606c
 title: Tell me more: mailto: links on the site's buttons
 scope: XS
-status: Not Started
+status: WIP
 ---
 
 # WP-606c: Tell me more: mailto: links on the site's buttons
