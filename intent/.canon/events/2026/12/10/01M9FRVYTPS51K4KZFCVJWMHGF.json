@@ -1,0 +1,16 @@
+{
+  "id": "01M9FRVYTPS51K4KZFCVJWMHGF",
+  "ts": "2026-12-10T10:44:30.166Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 105,
+    "text": "LANE STATE AT FOLD 54 (2026-12-10 10:44Z by date -u). vc landed hook-reach/v2 at 9e32e8861 (I2f02b16, closed) and refuse/v2 at 8d1215b18 (hold 50, switched off). Next, at vc's go, in worktree ~/Devel/scratch/intent-ic/wt-371 moved to that day's main: Ie844c4a's lean outline (S; vc chose the shape and cc confirmed it; design in ~/Devel/scratch/intent-ic/lane371/Ie844c4a-outline-design.md; the issue closes when it lands), then Ia8b69ff (design and the AC-18.2 text in lane371/Ia8b69ff-design.md), If003637, I430ed56, I9d8d32c, I326937b, I16012ca, If4cf5a1, I7f81d52, then one CHANGELOG bank. vc's rules: no build of main or of a worktree on it opens a live store (rung 39); no intent use dev; code banks carry no CHANGELOG line."
+  }
+}
