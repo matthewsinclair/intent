@@ -154,9 +154,21 @@ const CONSUMERS: &[(&str, &str, Policy)] = &[
        runs whatever the hook prints, so the only thing a non-zero `intent` can cost is this hook's one \
        line. **An empty or unreadable answer adds NOTHING and exits 0**, as an answer with no definition, \
        or one that the index cannot give for the searched paths, does. The line also names `intent search` \
-       as a command for the Claude to run; the hook runs only the one call. What `intent search` owes it is \
-       that it prints its envelope on stdout and its diagnoses elsewhere, so a discarded stderr never \
-       removes part of the answer.",
+       as a command for the Claude to run; the hook runs this call and the reader's gate in \
+       `search-request.bash`, and no other. What `intent search` owes it is that it prints its envelope on \
+       stdout and its diagnoses elsewhere, so a discarded stderr never removes part of the answer.",
+    ),
+  ),
+  (
+    ".claude/scripts/search-request.bash",
+    "search",
+    Policy::Invokes(
+      "`|| true` plus `2>/dev/null` on `intent search --context <name> --path <glob> --limit 1 --json`, in \
+       `search_reach_names`, the reader's decline 3 (I2f02b16). Both index hooks source the reader and call \
+       it before their own question. **An empty or unreadable answer reads as no symbol of the name in the \
+       files that the search reads**, so the hook adds nothing and exits 0, the same outcome as the hook's \
+       own discard. It never blocks. What `intent search` owes it is that it prints its envelope on stdout \
+       and its diagnoses elsewhere.",
     ),
   ),
   (
@@ -398,9 +410,11 @@ fn found() -> BTreeSet<(String, String)> {
         stack.push(path);
         continue;
       }
+      // `.bash` is a library that a hook sources (`search-request.bash`), and
+      // it runs `intent` as the hook does, so it is read with the hooks.
       let executable = matches!(
         path.extension().and_then(|e| e.to_str()),
-        Some("sh" | "json" | "yml")
+        Some("sh" | "bash" | "json" | "yml")
       );
       if !executable {
         continue;

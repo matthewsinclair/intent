@@ -144,10 +144,11 @@ move_the_file() {
 
 @test "a Bash command over the length bound is silent even when it is one symbol search" {
   # The bound exists because the recogniser's walk is quadratic and the hook runs
-  # on every Bash call. The control answers; the only difference below is length.
-  run fire '{"tool_name":"Bash","tool_input":{"command":"grep -rn kestrel src/short"}}'
+  # on every Bash call. The control answers; the only difference below is length:
+  # each `./` names the same file again.
+  run fire '{"tool_name":"Bash","tool_input":{"command":"grep -rn kestrel src/lib.rs"}}'
   [ -n "$output" ]
-  long="src/$(printf 'a%.0s' $(seq 1 600))"
+  long="src/$(printf './%.0s' $(seq 1 300))lib.rs"
   run fire "{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"grep -rn kestrel $long\"}}"
   [ "$status" -eq 0 ]
   [ -z "$output" ]
@@ -209,14 +210,64 @@ move_the_file() {
 
 @test "the grep's own scope does not excuse a stale path in the answer" {
   # THE DEFECT THE FIRST BUILD HAD. Gating on the paths the GREP searched let a
-  # grep confined to docs/ pass on the strength of docs/ being clean, and then
-  # append hits in a src/ file that had moved. The subject of "complete for the
-  # paths involved" is what the APPENDED ANSWER names.
+  # grep pass on the strength of its own paths being clean, and then append
+  # hits in a src/ file that had moved. The subject of "complete for the paths
+  # involved" is what the APPENDED ANSWER names. The grep here reads a file
+  # that calls the name and has not moved, so it passes the gate on the files
+  # that the search reads (I2f02b16), and its answer names the moved file.
+  printf 'pub fn other() -> u32 { kestrel(3, 4) }\n' > src/other.rs
+  "$INTENT_BIN" index rebuild >/dev/null 2>&1
   watched
+  run fire '{"tool_name":"Grep","tool_input":{"pattern":"kestrel","path":"src/other.rs"}}'
+  [ -n "$output" ] || fail "the control is not answered"
   move_the_file
-  run fire '{"tool_name":"Grep","tool_input":{"pattern":"kestrel","path":"docs"}}'
+  run fire '{"tool_name":"Grep","tool_input":{"pattern":"kestrel","path":"src/other.rs"}}'
   [ "$status" -eq 0 ]
   [ -z "$output" ]
+}
+
+# I2f02b16: a grep of a log, of prose or of a git-ignored file looks for a word.
+# The name is defined in src/lib.rs, and the hook adds nothing for each of them.
+# The index reads .gitignore only in a git repository, so the project is one.
+@test "a search of files that hold no symbol of the name appends nothing" {
+  git init -q .
+  printf 'tmp/\n' > .gitignore
+  mkdir -p tmp docs
+  printf 'pub fn kestrel() {}\n' > tmp/scratch.rs
+  printf 'kestrel seen at 09:00\n' > notes.log
+  printf '# Notes\n\nThe kestrel flies.\n' > docs/notes.md
+  "$INTENT_BIN" index rebuild >/dev/null 2>&1
+  fake_rg_type_list "${TEST_TEMP_DIR}/fake-rg"
+  local cmd input
+  # The control first: each search of the source is answered, so each silence
+  # below is the rule and not a hook that never speaks.
+  for cmd in 'grep -n kestrel src/lib.rs' 'grep -rn --include=*.rs kestrel .' 'rg -g *.rs kestrel' 'rg -t rust kestrel'; do
+    run fire "{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"$cmd\"}}"
+    [ -n "$output" ] || fail "not answered: $cmd"
+  done
+  run fire '{"tool_name":"Grep","tool_input":{"pattern":"kestrel","type":"rust"}}'
+  [ -n "$output" ] || fail "not answered: a Grep call with the rust type"
+  for cmd in 'grep -n kestrel notes.log' 'grep -rn kestrel docs' 'grep -rn --include=*.md kestrel .' 'rg -g *.md kestrel' 'grep -n kestrel tmp/scratch.rs' 'rg -t md kestrel' 'rg --type=log kestrel' 'rg -t nosuch kestrel'; do
+    run fire "{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"$cmd\"}}"
+    [ "$status" -eq 0 ]
+    [ -z "$output" ] || fail "answered, should be silent: $cmd -> $output"
+  done
+  for input in '"glob":"*.md"' '"type":"md"'; do
+    run fire "{\"tool_name\":\"Grep\",\"tool_input\":{\"pattern\":\"kestrel\",$input}}"
+    [ "$status" -eq 0 ]
+    [ -z "$output" ] || fail "answered a Grep call with $input: $output"
+  done
+}
+
+@test "a search of a file that calls the name gets the definition in another file" {
+  # The gate reads the files that the search reads, and the answer does not:
+  # the definition is what the reader of a call wants to find.
+  printf 'pub fn other() -> u32 { kestrel(3, 4) }\n' > src/other.rs
+  "$INTENT_BIN" index rebuild >/dev/null 2>&1
+  run fire '{"tool_name":"Bash","tool_input":{"command":"grep -n kestrel src/other.rs"}}'
+  [ "$status" -eq 0 ]
+  printf '%s' "$output" | jq -r '.hookSpecificOutput.additionalContext' | grep -qE '^src/lib\.rs:[0-9]+  def$' \
+    || fail "the definition in src/lib.rs is not in the answer: $output"
 }
 
 @test "it never blocks: exit 0 on rubbish, on no stdin payload, and outside a project" {

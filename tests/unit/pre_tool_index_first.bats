@@ -56,6 +56,15 @@ read_request() {
   ' reader "$READER" "$1"
 }
 
+# The same, with the include globs that the reader read.
+read_globs() {
+  CLAUDE_PROJECT_DIR="$PROJ" bash -c '
+    . "$1"
+    search_request "$2" || { echo "declined"; exit 0; }
+    printf "symbol=%s reach=%s globs=%s\n" "$symbol" "${search_reach[*]}" "${search_globs[*]}"
+  ' reader "$READER" "$1"
+}
+
 # A watched project's search answers from the index as it stands, so a file
 # moved underneath it is named as stale. The shim gives the hook's search that
 # answer through the CLI's own `--no-reconcile`, with no daemon.
@@ -118,6 +127,56 @@ move_the_file() {
     printf '%s' "$output" | jq -e '.hookSpecificOutput.additionalContext | contains("kestrel")' \
       || { echo "no line: $cmd -> $output"; return 1; }
   done
+}
+
+# I2f02b16: a grep of a log, of prose or of a git-ignored file looks for a word.
+# The name is defined in src/lib.rs, and the hook is silent for each of them.
+# The index reads .gitignore only in a git repository, so the project is one.
+@test "a search of files that hold no symbol of the name gets no line" {
+  git init -q .
+  printf 'tmp/\n' > .gitignore
+  mkdir -p tmp docs
+  printf 'pub fn kestrel() {}\n' > tmp/scratch.rs
+  printf 'kestrel seen at 09:00\n' > notes.log
+  printf '# Notes\n\nThe kestrel flies.\n' > docs/notes.md
+  "$INTENT_BIN" index rebuild >/dev/null 2>&1
+  fake_rg_type_list "${TEST_TEMP_DIR}/fake-rg"
+  # The control first: each search of the source gets the line, so each
+  # silence below is the rule and not a hook that never speaks.
+  for cmd in 'grep -n kestrel src/lib.rs' 'grep -rn --include=*.rs kestrel .' 'rg -g *.rs kestrel' 'rg -t rust kestrel'; do
+    run fire "{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"$cmd\"},\"cwd\":\"$PROJ\"}"
+    [ -n "$output" ] || { echo "not answered: $cmd"; return 1; }
+  done
+  run fire "{\"tool_name\":\"Grep\",\"tool_input\":{\"pattern\":\"kestrel\",\"type\":\"rust\"},\"cwd\":\"$PROJ\"}"
+  [ -n "$output" ] || { echo "not answered: a Grep call with the rust type"; return 1; }
+  # A type that the table does not name is a reach that the reader cannot
+  # follow, so it is silent too.
+  for cmd in 'grep -n kestrel notes.log' 'grep -rn kestrel docs' 'grep -rn --include=*.md kestrel .' 'rg -g *.md kestrel' 'grep -n kestrel tmp/scratch.rs' 'rg -t md kestrel' 'rg --type=log kestrel' 'rg --type md kestrel' 'rg -t nosuch kestrel'; do
+    run fire "{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"$cmd\"},\"cwd\":\"$PROJ\"}"
+    [ "$status" -eq 0 ]
+    [ -z "$output" ] || { echo "answered, should be silent: $cmd -> $output"; return 1; }
+  done
+  for input in '"glob":"*.md"' '"type":"md"'; do
+    run fire "{\"tool_name\":\"Grep\",\"tool_input\":{\"pattern\":\"kestrel\",$input},\"cwd\":\"$PROJ\"}"
+    [ "$status" -eq 0 ]
+    [ -z "$output" ] || { echo "answered a Grep call with $input: $output"; return 1; }
+  done
+}
+
+@test "the reader reads the include glob and the file type of a grep, an rg and a Grep call" {
+  fake_rg_type_list "${TEST_TEMP_DIR}/fake-rg"
+  for cmd in 'grep -rn --include=*.rs kestrel src' 'grep -rn --include *.rs kestrel src' 'rg -g *.rs kestrel src' 'rg --glob=*.rs kestrel src' 'rg -g !*.md -g *.rs kestrel src' 'rg -t rust kestrel src' 'rg -trust kestrel src' 'rg --type=rust kestrel src' 'rg --type rust kestrel src' 'rg -T md -t rust kestrel src'; do
+    run read_globs "{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"$cmd\"},\"cwd\":\"$PROJ\"}"
+    [ "$output" = "symbol=kestrel reach=src globs=*.rs" ] || { echo "$cmd -> $output"; return 1; }
+  done
+  for input in '"glob":"*.rs"' '"type":"rust"'; do
+    run read_globs "{\"tool_name\":\"Grep\",\"tool_input\":{\"pattern\":\"kestrel\",\"path\":\"src\",$input},\"cwd\":\"$PROJ\"}"
+    [ "$output" = "symbol=kestrel reach=src globs=*.rs" ] || { echo "Grep $input -> $output"; return 1; }
+  done
+  run read_globs "{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"rg -t md kestrel src\"},\"cwd\":\"$PROJ\"}"
+  [ "$output" = "symbol=kestrel reach=src globs=*.markdown *.md" ]
+  run read_globs "{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"rg -t nosuch kestrel src\"},\"cwd\":\"$PROJ\"}"
+  [ "$output" = "declined" ]
 }
 
 @test "a name with no definition in the index gets no line" {

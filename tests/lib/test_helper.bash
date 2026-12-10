@@ -144,6 +144,20 @@ write_intent_stub() { # write_intent_stub <dir> <log> <rc> [line]
   chmod +x "$dir/intent"
 }
 
+# A fixed `rg --type-list` first on PATH, in <dir>, so that a hook that reads
+# a file type reads the same table on each machine, with or without ripgrep.
+fake_rg_type_list() { # fake_rg_type_list <dir>
+  local dir="$1"
+  mkdir -p "$dir"
+  cat > "$dir/rg" <<'EOS'
+#!/bin/sh
+[ "$1" = --type-list ] || exit 2
+printf '%s\n' 'log: *.log' 'md: *.markdown, *.md' 'rust: *.rs'
+EOS
+  chmod +x "$dir/rg"
+  export PATH="$dir:$PATH"
+}
+
 # Helper to check if command output contains expected text
 assert_output_contains() {
   local expected="$1"

@@ -28,13 +28,17 @@
 #   - The line is printed as JSON, `hookSpecificOutput.additionalContext`,
 #     because plain stdout never reaches the model (see the PostToolUse hook).
 #
-# WHEN IT SPEAKS. All three must hold, or it prints nothing:
+# WHEN IT SPEAKS. All four must hold, or it prints nothing:
 #
 #   1. `search_request` (`search-request.bash`, the reading that the PostToolUse
 #      hook uses too) reads the call as one search for one name that reads a
 #      file in the project.
-#   2. `intent search --kind def <name>` finds a definition of the name.
-#   3. The index answers for every path in the project that the search reads
+#   2. `search_reach_names` (the same file) finds the name as a symbol in a file
+#      that the search reads. A grep of a log, of prose or of a git-ignored
+#      script looks for a word, so a hint about the name in code is not
+#      related to it (I2f02b16).
+#   3. `intent search --kind def <name>` finds a definition of the name.
+#   4. The index answers for every path in the project that the search reads
 #      (`intent_index_answers_for`, `index-freshness.bash`). A hint to ask an
 #      index that cannot answer for those paths would send the Claude to a
 #      wrong or partial answer.
@@ -61,16 +65,19 @@ scripts_dir="${BASH_SOURCE[0]%/*}"
 . "$scripts_dir/search-request.bash" 2>/dev/null || exit 0
 search_request "$payload" || exit 0
 
+# Condition 2: the files that the search reads hold the name as a symbol.
+search_reach_names || exit 0
+
 answer="$(cd "$project_dir" && intent search --kind def "$symbol" --json 2>/dev/null || true)"
 [ -z "$answer" ] && exit 0
 
-# Condition 2: the index holds a definition of the name.
+# Condition 3: the index holds a definition of the name.
 printf '%s' "$answer" | jq -e '[.groups[]? | .hits[]? | select(.kind == "def")] | length > 0' >/dev/null 2>&1 || exit 0
 
 # shellcheck source=/dev/null
 . "$scripts_dir/index-freshness.bash" 2>/dev/null || exit 0
 
-# Condition 3: the index answers for each path that the search reads.
+# Condition 4: the index answers for each path that the search reads.
 for reach in "${search_reach[@]}"; do
   intent_index_answers_for "$answer" "$reach" || exit 0
 done

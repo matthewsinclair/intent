@@ -41,6 +41,15 @@
 #      `git -C` before the search, and one path inside the project is enough. A
 #      search that names no path reads the directory that it runs in. The check
 #      reads only the words of the paths, so it follows no link.
+#   3. A SEARCH OF FILES THAT HOLD NO SYMBOL OF THE NAME (I2f02b16). A grep of a
+#      log, of prose, or of a file that the index does not hold, eg a
+#      git-ignored script, looks for a word. The index's answer about the name
+#      elsewhere in the project is not related to it. `search_reach_names`
+#      asks the index about the files that the search reads, and each hook
+#      calls it after `search_request`, because it runs `intent`. A type
+#      filter (rg's `-t` and `--type`, the Grep tool's `type`) narrows those
+#      files as its globs do. `type_globs` reads the globs from
+#      `rg --type-list`, and a type that it cannot read declines the search.
 #
 # WHY BASH TOO. Measured across this project's session transcripts on
 # 2026-09-16: 3 Grep tool calls against 520 `git grep`s run through Bash and
@@ -48,8 +57,8 @@
 # tool almost never runs.
 
 # bash_search <command>: read the one search that a Bash command runs, or
-# return 1. It sets four globals, so call it in this shell, never in a command
-# substitution:
+# return 1. It sets these globals, so call it in this shell, never in a
+# command substitution:
 #
 #   search_pattern  the search's one pattern
 #   search_piped    1 when a `|` feeds the search, else 0
@@ -58,6 +67,11 @@
 #                   for the directory that the command starts in
 #   search_paths    the path operands after the pattern, as the command
 #                   writes them
+#   search_globs    each include glob that narrows the files that the search
+#                   reads: grep's `--include`, and rg's `-g`, `--glob` and
+#                   `--iglob` that do not start with `!`
+#   search_types    each file type that narrows the files that the search
+#                   reads: rg's `-t` and `--type`, as the command writes them
 #
 # **A RECOGNISER, NOT A SHELL PARSER, AND IT FAILS CLOSED.** It splits words on
 # quotes and backslashes and commands on `|`, `;`, `&`, `(`, `)` and newlines,
@@ -86,7 +100,7 @@ move_dir() {
 # shellcheck disable=SC1003,SC2016
 bash_search() {
   local cmd="$1" sep psep nl tab n i c q w have redir
-  search_pattern=""; search_piped=0; search_dir=""; search_paths=()
+  search_pattern=""; search_piped=0; search_dir=""; search_paths=(); search_globs=(); search_types=()
   # **TWO DECLINES BEFORE THE WALK, BECAUSE THE WALK IS QUADRATIC AND THIS RUNS
   # ON EVERY BASH CALL** (vc, measured 2026-09-17). `${cmd:$i:1}` re-scans from
   # the start, so a 6 KB command with no search in it took 0.75 s under
@@ -251,8 +265,21 @@ bash_search() {
         --regexp=*) patterns=$((patterns + 1)); pattern="${a#--regexp=}"; continue ;;
         --regexp) patterns=$((patterns + 1)); pattern="${args[$k]:-}"; k=$((k + 1)); continue ;;
         --file | --file=*) return 1 ;;
+        # An include glob narrows the files that the search reads. An rg glob
+        # that starts with `!` excludes, so it narrows nothing that the gate
+        # reads.
+        --include=* | --glob=* | --iglob=*)
+          case "${a#*=}" in '!'*) ;; *) search_globs+=("${a#*=}") ;; esac
+          continue ;;
+        --include | --glob | --iglob)
+          case "${args[$k]:-}" in '!'* | '') ;; *) search_globs+=("${args[$k]}") ;; esac
+          k=$((k + 1)); continue ;;
+        # A file type narrows the files as its globs do. `--type-not` excludes,
+        # so it narrows nothing that the gate reads.
+        --type=*) search_types+=("${a#*=}"); continue ;;
+        --type) search_types+=("${args[$k]:-}"); k=$((k + 1)); continue ;;
         --*=*) continue ;;
-        --after-context | --before-context | --context | --max-count | --include | --exclude | --exclude-dir | --glob | --iglob | --type | --type-not | --threads | --max-columns | --max-depth | --replace | --sort | --sortr | --encoding | --engine | --pre)
+        --after-context | --before-context | --context | --max-count | --exclude | --exclude-dir | --type-not | --threads | --max-columns | --max-depth | --replace | --sort | --sortr | --encoding | --engine | --pre)
           k=$((k + 1)); continue ;;
         --*) continue ;;
         -?*)
@@ -267,6 +294,10 @@ bash_search() {
                 case "$letter" in
                   e) patterns=$((patterns + 1)); pattern="$value" ;;
                   f) return 1 ;;
+                  # `g` and `t` are in rg's table only, so these are rg's
+                  # `-g` and `-t`.
+                  g) case "$value" in '!'* | '') ;; *) search_globs+=("$value") ;; esac ;;
+                  t) search_types+=("$value") ;;
                 esac
                 rest=""
                 ;;
@@ -336,16 +367,22 @@ project_relative() {
 
 # search_request <payload>: see the head of this file.
 search_request() {
-  local payload="$1" tool_name pattern="" grep_path command start_dir run_dir search_path abs
+  local payload="$1" tool_name pattern="" grep_path grep_glob grep_type command start_dir run_dir search_path abs type globs glob
   symbol=""; project_dir=""; project_root=""; search_reach=()
   search_dir=""
   search_paths=()
+  search_globs=()
+  search_types=()
   tool_name="$(printf '%s' "$payload" | jq -r '.tool_name // empty' 2>/dev/null || true)"
   case "$tool_name" in
     Grep)
       pattern="$(printf '%s' "$payload" | jq -r '.tool_input.pattern // empty' 2>/dev/null || true)"
       grep_path="$(printf '%s' "$payload" | jq -r '.tool_input.path // empty' 2>/dev/null || true)"
       [ -n "$grep_path" ] && search_paths=("$grep_path")
+      grep_glob="$(printf '%s' "$payload" | jq -r '.tool_input.glob // empty' 2>/dev/null || true)"
+      [ -n "$grep_glob" ] && search_globs=("$grep_glob")
+      grep_type="$(printf '%s' "$payload" | jq -r '.tool_input.type // empty' 2>/dev/null || true)"
+      [ -n "$grep_type" ] && search_types=("$grep_type")
       ;;
     Bash)
       command="$(printf '%s' "$payload" | jq -r '.tool_input.command // empty' 2>/dev/null || true)"
@@ -373,6 +410,16 @@ search_request() {
     *[!A-Za-z0-9_]*) symbol=""; return 1 ;;
   esac
 
+  # Decline 3's reach: each file type adds its globs. A type that `type_globs`
+  # cannot read leaves a reach that this reader cannot follow. `${a[@]+...}`
+  # because bash 3.2 reads an empty array as unset under `set -u`.
+  for type in ${search_types[@]+"${search_types[@]}"}; do
+    globs="$(type_globs "$type")" || { symbol=""; return 1; }
+    while IFS= read -r glob; do
+      [ -n "$glob" ] && search_globs+=("$glob")
+    done <<<"$globs"
+  done
+
   project_dir="${CLAUDE_PROJECT_DIR:-$PWD}"
   [ -d "$project_dir" ] || return 1
   project_root="$(resolve_path / "$project_dir")"
@@ -397,4 +444,57 @@ search_request() {
   fi
   [ "${#search_reach[@]}" -gt 0 ] || return 1
   return 0
+}
+
+# search_reach_names: return 0 when the index holds the name `symbol`, as a
+# definition or a reference, in a file that the search reads, else 1. This is
+# decline 3 at the head of this file. Call it after search_request has
+# returned 0. It runs `intent`, so search_request stays a reading of words.
+#
+# ONE QUESTION FOR EACH PATH THAT THE SEARCH READS, AND THE GLOBS ARE MATCHED
+# HERE. A directory is asked as `<dir>/**` and a file as itself. One type can
+# give many globs, eg rg's `sh`, and a question for each glob made the hook
+# wait for each one. So each file in the answer is matched here: an include
+# glob with no `/` against the file's name, because grep and rg match such a
+# glob at any depth, and a glob with a `/` against the file's path. A file that
+# the search names is read whatever its include glob says. A search of the
+# whole project with no include glob asks nothing here, because the hook's own
+# question is about the whole project.
+search_reach_names() {
+  local reach ask named file glob
+  for reach in "${search_reach[@]}"; do
+    named=0
+    if [ -n "$reach" ] && [ ! -d "$project_root/$reach" ]; then
+      ask="$reach"; named=1
+    elif [ "${#search_globs[@]}" -eq 0 ] && [ -z "$reach" ]; then
+      return 0
+    else
+      ask="${reach:+$reach/}**"
+    fi
+    while IFS= read -r file; do
+      [ -n "$file" ] || continue
+      { [ "$named" = 1 ] || [ "${#search_globs[@]}" -eq 0 ]; } && return 0
+      for glob in "${search_globs[@]}"; do
+        # The glob is a pattern here, so it stays unquoted.
+        # shellcheck disable=SC2053
+        case "$glob" in
+          */*) [[ "$file" == ${reach:+$reach/}$glob ]] && return 0 ;;
+          *) [[ "${file##*/}" == $glob ]] && return 0 ;;
+        esac
+      done
+    done < <(cd "$project_dir" && intent search --context "$symbol" --path "$ask" --limit 100000 --json 2>/dev/null | jq -r '.groups[].hits[].path' 2>/dev/null)
+  done
+  return 1
+}
+
+# type_globs <type>: print each glob of ripgrep's file type <type>, one to a
+# line, as `rg --type-list` gives them, or return 1 when no `rg` is on PATH or
+# rg has no such type. The Grep tool runs ripgrep, so its `type` reads the
+# same table.
+type_globs() {
+  local line
+  command -v rg >/dev/null 2>&1 || return 1
+  line="$(rg --type-list 2>/dev/null | awk -v type="$1" 'index($0, type ": ") == 1 { print substr($0, length(type) + 3) }')"
+  [ -n "$line" ] || return 1
+  printf '%s\n' "$line" | tr ',' '\n' | sed -e 's/^ *//'
 }

@@ -20,9 +20,13 @@
 #   stanza. Claude Code runs the hook once for each call either way.
 #
 # WHICH SEARCHES IT ANSWERS. The Grep tool, or a Bash command that runs one
-# `grep`, `rg` or `git grep` for one name, which reads a file in the project.
-# `search-request.bash`, beside this file, holds that reading, once, and the
-# PreToolUse hook `pre-tool-index-first.sh` reads searches with it too.
+# `grep`, `rg` or `git grep` for one name, which reads a file in the project
+# that holds the name as a symbol. `search-request.bash`, beside this file,
+# holds that reading, once, and the PreToolUse hook `pre-tool-index-first.sh`
+# reads searches with it too. A grep of a log, of prose or of a git-ignored
+# script looks for a word, so it gets nothing (I2f02b16). A grep of a file
+# that calls the name gets the whole answer, the definition elsewhere
+# included.
 #
 # Contract:
 #   - Invoked by PostToolUse with the tool-use JSON on stdin.
@@ -77,6 +81,7 @@ scripts_dir="${BASH_SOURCE[0]%/*}"
 # shellcheck source=/dev/null
 . "$scripts_dir/search-request.bash" 2>/dev/null || exit 0
 search_request "$payload" || exit 0
+search_reach_names || exit 0
 
 answer="$(cd "$project_dir" && intent search --context "$symbol" --json 2>/dev/null || true)"
 [ -z "$answer" ] && exit 0
