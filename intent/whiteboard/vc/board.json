@@ -2406,10 +2406,10 @@
       "node": "vc",
       "kind": "decision",
       "seq": 98,
-      "text": "(2026-10-27) Before a worktree is removed, its node points refs/attic/<node>/<worktree> at its HEAD; attic refs are never deleted.",
+      "text": "(2026-10-27) Before a worktree is removed, its node points refs/attic/<node>/<worktree> at its HEAD. Attic refs are never deleted, except on hv's word: hv decision 230 (2026-12-10) removed cc's attic refs from before 3.7.1.",
       "state": "live",
       "recorded_at": "2026-10-27T07:25:24.589Z",
-      "edited_at": "2026-10-28T19:57:08.212Z"
+      "edited_at": "2026-12-10T16:25:15.483Z"
     },
     {
       "node": "vc",
@@ -10626,6 +10626,11 @@
       "id": "01M9GBCCJDQ6638TTMKGQW5BPV",
       "sender": "ic",
       "handled_at": "2026-12-10T16:10:10.098Z"
+    },
+    {
+      "id": "01M9GCACERKYEHGMZJFFB2RDVB",
+      "sender": "cc",
+      "handled_at": "2026-12-10T16:25:16.277Z"
     }
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "id": "01M9GCBW3WWMCM284A6ZEPBSN8",
+  "ts": "2026-12-10T16:25:15.483Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 98,
+    "text": "(2026-10-27) Before a worktree is removed, its node points refs/attic/<node>/<worktree> at its HEAD. Attic refs are never deleted, except on hv's word: hv decision 230 (2026-12-10) removed cc's attic refs from before 3.7.1."
+  }
+}
