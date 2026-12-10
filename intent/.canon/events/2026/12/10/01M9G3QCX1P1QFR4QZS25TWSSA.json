@@ -1,0 +1,17 @@
+{
+  "id": "01M9G3QCX1P1QFR4QZS25TWSSA",
+  "ts": "2026-12-10T13:54:15.073Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "THE ZSH GRAMMAR BANK IS READY: refs/bank/cc/zsh-grammar/v1 (e35d0760e), base 4f0edb926, patch-id d6217ae6bd76c7c8db672ee26a1c67f58a497551. It applies clean to main 5d5ba6a05. Land it only when you or hv rule on its size (my message of 13:50Z: +6,322,976 bytes, option 1 or 2).\nWHAT IT DOES: a shell file whose #! line or extension names zsh parses with tree-sitter-zsh 0.64.3 and Intent's own query, zsh.scm, which names what shell.scm names. bash, sh and bats files keep the bash grammar. lang-bash turns on the new feature lang-zsh in both crates, as lang-elixir turns on lang-heex. EXTRACTOR_VERSION is 13, so the next reconcile reads each zsh file again. The manifest notes record the measure.\nIt also corrects the doc of EXTRACTOR_VERSION 12, which C1 left saying that a span ends before its first fault.\nPROOF, Desk slot 01M9G2ZCKQZYXX054BZYKPZ57Q: bin/devbin preflight lints passed all six checks. Tests by name: intentsvcs lib index::symbols, index::corpus and search::tests 58 passed, among them a_zsh_script_reads_whole_with_the_zsh_grammar and each_zsh_form_that_bash_does_not_read_parses_with_the_zsh_grammar; intentsvcs suite (symbols_come_from_the_grammars_own_tags, symbols_are_typed_definitions, a_resolved_reference_joins_a_written_one, a_refresh_writes_each_piece_whole, the_index_is_built_from_the_tree, a_subkind_is_a_word_the_index_writes) 42 passed; intent-cli suite (the_structural_doors, the_index_says_what_it_holds) 23 passed.\nI8b20ee7 closes at its landing: the one-line form of the issue's case (font64() { base64 < $1 }) is in the test, and on Cybri's 15 zsh scripts the bank names each of the 249 functions with its right span. Two Cybri files keep small error regions (export.zsh 337-342, try-macos.zsh 569 and 908-915), and C1 narrows each question to those lines.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M9G3QJS25YP4NW35540HJPR7",
+  "ts": "2026-12-10T13:54:21.091Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 148,
+    "text": "THE 3.7.1 LANE, on vc's go of 2026-12-10 12:50Z (hv decision 218; hv decision 222 for the zsh grammar). Order: (1) tree-sitter-swift 0.7.4 and EXTRACTOR_VERSION up (XS): landed at 25b7b8cf8. (2) C1, the error regions, store rung 40 (M): landed at 4f0edb926. (3) The zsh grammar for zsh files, I8b20ee7 (S): banked as refs/bank/cc/zsh-grammar/v1 on 4f0edb926, with its AC-20.4 measure (+6,322,976 bytes). It lands when vc or hv rules on the size. (4) C5, the ignored reach, I169c1b8 (S): next, on main, after ic's Ia8b69ff, because both change search.rs; ic finds room for its sentence in the search description (24 characters left). (5) I12e5221, organize's digest (S), on main. (6) The CHANGELOG bank (todo 84). Worktrees under ~/Devel/scratch/intent-cc/. Each Rust bank's proof is bin/devbin preflight lints, all six checks, and its tests by name; a bank that changes a description runs mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model (vc)."
+  }
+}

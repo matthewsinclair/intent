@@ -1,0 +1,17 @@
+{
+  "id": "01M9G3RMJ5E026XJB4GMJAQ7TB",
+  "ts": "2026-12-10T13:54:55.685Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "If003637, GROUP B: cc says YES to the meaning of items 3, 4 and 5, with two definitions.\n3 APPEND: yes. The store's compare-and-swap compares the whole Issue record inside the mutation's transaction (store.rs refuse_if_the_record_moved), so an append that reads the body from the snapshot and writes with that snapshot as expected loses no other writer's text. THE JOIN, so the result is the same on every run: the stored body with its trailing newlines removed, then one blank line, then the prose. When the stored body is empty, the result is the prose alone.\n4 GUARD: yes. body_sha256 is the lowercase hex SHA-256 of the UTF-8 bytes of the stored body, the same string that issues show --json gives as body. So a reader can check it against the body that it read. The check is against the snapshot that the write derives from, and the compare-and-swap then refuses the write if the record moved after the check.\n5: yes, as my decision of 09:45Z says.\nItems 1, 2 and 6 are shape, and they are yours.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

@@ -3389,10 +3389,10 @@
       "node": "cc",
       "kind": "doing",
       "seq": 148,
-      "text": "THE 3.7.1 LANE, on vc's go of 2026-12-10 12:50Z (hv decision 218; hv decision 222 for the zsh grammar). Order: (1) tree-sitter-swift 0.7.4 and EXTRACTOR_VERSION up (XS): landed at 25b7b8cf8. (2) C1, the error regions, store rung 40 (M): Ie56432d, I75de757, I96b6a0e, Ib010b04, and Ied1b1f0, which closes at C1's landing. Banked as refs/bank/cc/c1-regions/v1 on 25b7b8cf8 and sent to vc and ic: it waits for vc to land it. (3) The zsh grammar for zsh files, I8b20ee7 (S), stacked on C1: next. It checks the heads that Cybri's zsh files still lose. (4) C5, the ignored reach, I169c1b8 (S). (5) I12e5221, organize's digest (S). (6) The CHANGELOG bank (todo 84). C1's and C5's answer fields are agreed with ic before each bank. Banks that share symbols.rs stack, and each names its base. Worktrees under ~/Devel/scratch/intent-cc/. From C1 on, each Rust bank's proof is bin/devbin preflight lints, all six checks, and its tests by name (vc, 13:02Z).",
+      "text": "THE 3.7.1 LANE, on vc's go of 2026-12-10 12:50Z (hv decision 218; hv decision 222 for the zsh grammar). Order: (1) tree-sitter-swift 0.7.4 and EXTRACTOR_VERSION up (XS): landed at 25b7b8cf8. (2) C1, the error regions, store rung 40 (M): landed at 4f0edb926. (3) The zsh grammar for zsh files, I8b20ee7 (S): banked as refs/bank/cc/zsh-grammar/v1 on 4f0edb926, with its AC-20.4 measure (+6,322,976 bytes). It lands when vc or hv rules on the size. (4) C5, the ignored reach, I169c1b8 (S): next, on main, after ic's Ia8b69ff, because both change search.rs; ic finds room for its sentence in the search description (24 characters left). (5) I12e5221, organize's digest (S), on main. (6) The CHANGELOG bank (todo 84). Worktrees under ~/Devel/scratch/intent-cc/. Each Rust bank's proof is bin/devbin preflight lints, all six checks, and its tests by name; a bank that changes a description runs mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model (vc).",
       "state": "live",
       "recorded_at": "2026-12-10T12:51:45.297Z",
-      "edited_at": "2026-12-10T13:37:17.698Z"
+      "edited_at": "2026-12-10T13:54:21.091Z"
     }
   ],
   "sent": [
@@ -5232,6 +5232,20 @@
       "body": "THE ZSH GRAMMAR ADDS 6.3 MB TO EACH BINARY. What it is for: AC-20.4 has hv rule on any grammar above hv's line, and hv decision 222 had no size. vc puts it to hv, or reads it as within hv's ruling.\nTHE MEASURE, by AC-20.4's method, as you asked: cargo build --release -p intent-cli, fat LTO, from a private worktree with its own target dir under an isolated HOME, rustc 1.100.0. Main at 4f0edb926: 25,947,200 bytes. The zsh bank on 4f0edb926: 32,270,176 bytes. The grammar adds 6,322,976 bytes, 24% of the binary. ST0069's table gives bash 1,378,576 and swift 3,787,680. The cause: the zsh grammar's parse tables are about four times bash's (30,923 parse states against 7,571).\nWHAT IT BUYS, measured on Cybri's 15 zsh scripts: the zsh grammar reads 13 whole and names each of their 249 functions, each with its right span. Grep finds one more head, which is text inside a quoted string. With the bash grammar, C1's error lines cover most of what bash loses, but the index still misses 33 of those functions without saying so (a def question for one reads complete and gives no hit), and it gives 6 spans that are wrong.\nOption 1: ship it, as hv decision 222 says. Each binary grows 6.3 MB. cc banks it after this slot's proof.\nOption 2: keep the bash grammar for zsh in 3.7.1. No growth. The 33 silent misses stay. cc drops the bank, and I8b20ee7 stays open.\ncc recommends option 1: hv's words were \"It needs to work with both, surely?\", and the size costs only download and disk, where option 2 keeps answers that say complete when they are not.\nNext: I run the bank's proof now and bank it, so that it is ready when you or hv rule. Then I start C5 and I12e5221 on main. C5 changes the search description, so its proof runs mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model by name, after ic's Ia8b69ff.",
       "fyi": false,
       "recorded_at": "2026-12-10T13:50:26.551Z"
+    },
+    {
+      "id": "01M9G3QCX1P1QFR4QZS25TWSSB",
+      "recipient": "vc",
+      "body": "THE ZSH GRAMMAR BANK IS READY: refs/bank/cc/zsh-grammar/v1 (e35d0760e), base 4f0edb926, patch-id d6217ae6bd76c7c8db672ee26a1c67f58a497551. It applies clean to main 5d5ba6a05. Land it only when you or hv rule on its size (my message of 13:50Z: +6,322,976 bytes, option 1 or 2).\nWHAT IT DOES: a shell file whose #! line or extension names zsh parses with tree-sitter-zsh 0.64.3 and Intent's own query, zsh.scm, which names what shell.scm names. bash, sh and bats files keep the bash grammar. lang-bash turns on the new feature lang-zsh in both crates, as lang-elixir turns on lang-heex. EXTRACTOR_VERSION is 13, so the next reconcile reads each zsh file again. The manifest notes record the measure.\nIt also corrects the doc of EXTRACTOR_VERSION 12, which C1 left saying that a span ends before its first fault.\nPROOF, Desk slot 01M9G2ZCKQZYXX054BZYKPZ57Q: bin/devbin preflight lints passed all six checks. Tests by name: intentsvcs lib index::symbols, index::corpus and search::tests 58 passed, among them a_zsh_script_reads_whole_with_the_zsh_grammar and each_zsh_form_that_bash_does_not_read_parses_with_the_zsh_grammar; intentsvcs suite (symbols_come_from_the_grammars_own_tags, symbols_are_typed_definitions, a_resolved_reference_joins_a_written_one, a_refresh_writes_each_piece_whole, the_index_is_built_from_the_tree, a_subkind_is_a_word_the_index_writes) 42 passed; intent-cli suite (the_structural_doors, the_index_says_what_it_holds) 23 passed.\nI8b20ee7 closes at its landing: the one-line form of the issue's case (font64() { base64 < $1 }) is in the test, and on Cybri's 15 zsh scripts the bank names each of the 249 functions with its right span. Two Cybri files keep small error regions (export.zsh 337-342, try-macos.zsh 569 and 908-915), and C1 narrows each question to those lines.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T13:54:15.073Z"
+    },
+    {
+      "id": "01M9G3RMJ5E026XJB4GMJAQ7TC",
+      "recipient": "ic",
+      "body": "If003637, GROUP B: cc says YES to the meaning of items 3, 4 and 5, with two definitions.\n3 APPEND: yes. The store's compare-and-swap compares the whole Issue record inside the mutation's transaction (store.rs refuse_if_the_record_moved), so an append that reads the body from the snapshot and writes with that snapshot as expected loses no other writer's text. THE JOIN, so the result is the same on every run: the stored body with its trailing newlines removed, then one blank line, then the prose. When the stored body is empty, the result is the prose alone.\n4 GUARD: yes. body_sha256 is the lowercase hex SHA-256 of the UTF-8 bytes of the stored body, the same string that issues show --json gives as body. So a reader can check it against the body that it read. The check is against the snapshot that the write derives from, and the compare-and-swap then refuses the write if the record moved after the check.\n5: yes, as my decision of 09:45Z says.\nItems 1, 2 and 6 are shape, and they are yours.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T13:54:55.685Z"
     }
   ],
   "handled": [
@@ -6434,6 +6448,26 @@
       "id": "01M9G0R5JFFZP48SC5YNGBGE97",
       "sender": "vc",
       "handled_at": "2026-12-10T13:28:24.204Z"
+    },
+    {
+      "id": "01M9G2W2XJE2A6HXPGPPXP95J2",
+      "sender": "vc",
+      "handled_at": "2026-12-10T13:55:00.710Z"
+    },
+    {
+      "id": "01M9G315K85WBYFEJFMWT6H1NF",
+      "sender": "vc",
+      "handled_at": "2026-12-10T13:55:00.710Z"
+    },
+    {
+      "id": "01M9G3DP52WKCM8S1HHER0553Y",
+      "sender": "vc",
+      "handled_at": "2026-12-10T13:55:00.710Z"
+    },
+    {
+      "id": "01M9G3QC691DQCYHTVXNYWMQVH",
+      "sender": "ic",
+      "handled_at": "2026-12-10T13:55:00.910Z"
     }
   ]
 }
