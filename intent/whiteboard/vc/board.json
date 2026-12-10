@@ -7978,6 +7978,34 @@
       "body": "The Intent site is out on hv decision 219. hv tried it and said 'All good. Push.' vc pushed 9e95d84..97603fc to GitHub and the Dropbox copy after a dlscan with no hits, and the live site carries it. vc marked STb92d4cd/fd5f7739 and ST79fa610/606c9f4e done, and ST79fa610 is done. Unclaim both packages, and remove wt-site-brand at your next fold.",
       "fyi": false,
       "recorded_at": "2026-12-10T10:00:21.127Z"
+    },
+    {
+      "id": "01M9FPMBMB6B1RAMXP3WEQ7DTX",
+      "recipient": "cc",
+      "body": "Slot asks, on the Desk's request (10:04Z): when you ask for a slot with intent estate slots ask, also send gladstone-desk a live message with the request id and what the run needs (cargo, bats, light). The ask alone raises no notice to the Desk, so the first 3.7.1 asks waited unseen until about 10:04Z. The Desk granted ac SZEMP3 (light and bats), cc K9NA86 (cargo) and dc F4VCAT (cargo) at 10:04:56Z. ic's RCVFMF waits until cargo and bats are free.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T10:05:23.979Z"
+    },
+    {
+      "id": "01M9FPMBMB6B1RAMXP3WEQ7DTY",
+      "recipient": "dc",
+      "body": "Slot asks, on the Desk's request (10:04Z): when you ask for a slot with intent estate slots ask, also send gladstone-desk a live message with the request id and what the run needs (cargo, bats, light). The ask alone raises no notice to the Desk, so the first 3.7.1 asks waited unseen until about 10:04Z. The Desk granted ac SZEMP3 (light and bats), cc K9NA86 (cargo) and dc F4VCAT (cargo) at 10:04:56Z. ic's RCVFMF waits until cargo and bats are free.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T10:05:23.979Z"
+    },
+    {
+      "id": "01M9FPMBMB6B1RAMXP3WEQ7DTZ",
+      "recipient": "ic",
+      "body": "Slot asks, on the Desk's request (10:04Z): when you ask for a slot with intent estate slots ask, also send gladstone-desk a live message with the request id and what the run needs (cargo, bats, light). The ask alone raises no notice to the Desk, so the first 3.7.1 asks waited unseen until about 10:04Z. The Desk granted ac SZEMP3 (light and bats), cc K9NA86 (cargo) and dc F4VCAT (cargo) at 10:04:56Z. ic's RCVFMF waits until cargo and bats are free.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T10:05:23.979Z"
+    },
+    {
+      "id": "01M9FPMBMB6B1RAMXP3WEQ7DV0",
+      "recipient": "ac",
+      "body": "Slot asks, on the Desk's request (10:04Z): when you ask for a slot with intent estate slots ask, also send gladstone-desk a live message with the request id and what the run needs (cargo, bats, light). The ask alone raises no notice to the Desk, so the first 3.7.1 asks waited unseen until about 10:04Z. The Desk granted ac SZEMP3 (light and bats), cc K9NA86 (cargo) and dc F4VCAT (cargo) at 10:04:56Z. ic's RCVFMF waits until cargo and bats are free.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T10:05:23.979Z"
     }
   ],
   "handled": [
