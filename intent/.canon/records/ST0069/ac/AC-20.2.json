@@ -1,6 +1,6 @@
 {
   "id": "AC-20.2",
-  "text": "Symbols come from each grammar's own tags query; adding a language is a grammar and nothing else.",
+  "text": "Symbols come from Intent's own query for Rust, Elixir, HEEx, shell and Swift, and from the grammar's own tags query for each other language.",
   "kind": "test",
   "state": {
     "is": "computed"

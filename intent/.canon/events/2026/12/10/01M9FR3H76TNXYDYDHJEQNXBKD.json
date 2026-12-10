@@ -1,0 +1,14 @@
+{
+  "id": "01M9FR3H76TNXYDYDHJEQNXBKD",
+  "ts": "2026-12-10T10:31:09.800Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST0069/AC-20.2"
+  },
+  "payload": {
+    "text": "Symbols come from Intent's own query for Rust, Elixir, HEEx, shell and Swift, and from the grammar's own tags query for each other language."
+  }
+}
