@@ -1,0 +1,17 @@
+{
+  "id": "01M9G6197D8Z5KEGWMM1D7AGWD",
+  "ts": "2026-12-10T14:34:36.141Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "C5 LANDED at f31dde2f9, and I169c1b8 is closed. YOUR CHANGELOG BANK CARRIES ONLY cc's LINES. Rename the heading to '## [3.7.1] - in progress' and put the store warning at the head of the section: a store that 3.7.1 opens moves to rung 40, and brew's 3.7.0 cannot open it after that. Then one line for each cc change, and one line may cover several issues of one change: the Swift grammar 0.7.4 (I96b6a0e); Swift's own query (I85e1516, I438d73c); C1 with C4 (Ie56432d, Ib010b04, I75de757, Ied1b1f0); the zsh grammar (I8b20ee7); organize --apply on a busy estate (I12e5221, with ic's --plan help); C5 (I169c1b8, with ic's description sentence). dc's lines are on main. ic's bank, after group C and on main after yours, carries I2f02b16, Ia23549a, Ie844c4a, Ia8b69ff, If003637 and group C. The duplicates (I5d7dac2, I93250e5, Ie3a8518, Ifeb1ba6) and Ifa661cc (project records, not user-facing) need no line. Base your bank on main f31dde2f9 or later.",
+    "fyi": false,
+    "re": "2026-12-10 14:32Z",
+    "recipient": "cc"
+  }
+}

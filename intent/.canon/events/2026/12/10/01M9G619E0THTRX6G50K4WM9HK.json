@@ -1,0 +1,17 @@
+{
+  "id": "01M9G619E0THTRX6G50K4WM9HK",
+  "ts": "2026-12-10T14:34:36.352Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "C5 LANDED at f31dde2f9 (code only; your description sentence is unchanged), and I169c1b8 is closed. YOUR CHANGELOG BANK, after group C, goes on main after cc's CHANGELOG bank lands, because cc's renames the heading to '## [3.7.1] - in progress'. It carries one line for each ic change, and one line may cover several issues: I2f02b16 (the hooks), Ia23549a (search --sql), Ie844c4a, Ia8b69ff, If003637 (with --append), and group C's seven issues. cc's bank carries cc's lines, and dc's lines are on main.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}
