@@ -9281,7 +9281,7 @@ impl Facade {
     {
       return Err(FacadeError::Organize(organize::OrganizeError::TreeMoved {
         detail: format!(
-          "the plan you were shown measured the tree as {shown} and it now measures {}, so the removals about to run are not the ones that were printed",
+          "the plan you were shown measured the threads' and the issues' files as {shown} and they now measure {}, so the removals about to run are not the ones that were printed",
           plan.digest
         ),
       }));
@@ -14103,7 +14103,10 @@ impl Facade {
     }
 
     let previous = self.store.file_index().map_err(FacadeError::Store)?;
-    let (_, digest) = organize::observe(&self.project, &previous).map_err(FacadeError::Organize)?;
+    // `sync` reads the whole tree, so its plan pins the digest of every file
+    // (issue I12e5221); an organize plan pins the narrower one.
+    let (tree, _) = organize::observe(&self.project, &previous).map_err(FacadeError::Organize)?;
+    let digest = tree.digest_of_every_file();
     // **AN UNMERGED VIEW STOPS THE INGEST TOO**: it refuses a tree holding
     // conflict markers, so neither it nor the views step can be previewed
     // until the apply has written over them.

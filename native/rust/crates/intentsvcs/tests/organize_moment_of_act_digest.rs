@@ -156,3 +156,45 @@ fn a_plan_with_nothing_to_remove_does_not_consult_the_digest() {
   );
   assert!(!report.hydrated.is_empty(), "and it must actually hydrate");
 }
+
+/// Issue I12e5221: a team estate writes its boards and its event log at each
+/// `wb` verb, and the digest read every file of the walk, so `organize
+/// --apply` was refused while the seats worked. It reads the files that a plan
+/// decides from and acts on: a write to a board or to the event log leaves it,
+/// and a write to a thread's realised file or to its record moves it.
+#[test]
+fn a_write_to_a_board_or_the_event_log_leaves_the_digest_and_a_write_to_a_thread_moves_it() {
+  let fx = Fixture::new();
+  fx.write_thread(&sample_thread("ST0001"));
+  let project = fx.project();
+  let canon = intentsvcs::ingest::read(&project).expect("canon reads");
+  intentsvcs::views::write_all(&project, &canon, &ctx()).expect("write views");
+  let observe = || intentsvcs::organize::observe(&project, &[]).expect("observes the tree");
+  let (tree_before, before) = observe();
+
+  fx.write_file("intent/whiteboard/cc/board.json", "{\"node\": \"cc\"}\n");
+  fx.write_file("intent/.canon/events/2026/12/10/01M9G4B0ARD.json", "{}\n");
+  let (tree_after, after_peers) = observe();
+  assert_ne!(
+    tree_after.digest_of_every_file(),
+    tree_before.digest_of_every_file(),
+    "the control: the walk must read the board and the event, or the next assertion proves nothing"
+  );
+  assert_eq!(
+    after_peers, before,
+    "a board and an event decide no plan, so a write to them must leave the digest"
+  );
+
+  fx.write_at(&project.info_view("ST0001"), "# a peer's render\n");
+  let (_, after_view) = observe();
+  assert_ne!(
+    after_view, before,
+    "a thread's realised file is one that a plan acts on"
+  );
+
+  let record = project.thread_json("ST0001");
+  let text = fx.read_at(&record);
+  fx.write_at(&record, &format!("{text}\n"));
+  let (_, after_record) = observe();
+  assert_ne!(after_record, after_view, "a thread's record decides a plan");
+}

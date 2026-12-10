@@ -229,14 +229,16 @@ pub(crate) fn row_file(
 /// this work package cheap to exercise.
 #[derive(Debug, Clone, Default)]
 pub struct TreeState {
-  /// Every file present under the realised locations.
+  /// Every file that [`observe`]'s walk found, which is the project's whole
+  /// scope.
   pub present: BTreeSet<PathBuf>,
-  /// SHA-256 of the ATTACHMENTS on disk, lowercase hex.
+  /// SHA-256 of each file in `present`, lowercase hex.
   ///
-  /// **Attachments only, and the omission is deliberate.** A view's identity is
-  /// its rendered bytes, which the plan already holds in `renderable`; hashing
-  /// one would be a second way to ask a question already answered exactly, and
-  /// the second way is the one that goes stale.
+  /// **[`plan`] reads it for an attachment only, and the omission is
+  /// deliberate.** A view's identity is its rendered bytes, which the plan
+  /// already holds in `renderable`; hashing one would be a second way to ask a
+  /// question already answered exactly, and the second way is the one that goes
+  /// stale. The digests read it for each file that they cover (issue I12e5221).
   pub sha256: BTreeMap<PathBuf, String>,
   /// The text of each thread cover (`info.md`) on disk, by path (issue 0641).
   ///
@@ -253,12 +255,24 @@ pub struct TreeState {
   pub folds: bool,
 }
 
+impl TreeState {
+  /// The digest of every file in `present`: each path and the SHA-256 of its
+  /// bytes, in path order. `sync`'s plan pins it, because `sync` reads the
+  /// whole tree. An organize plan pins the narrower digest that [`observe`]
+  /// returns (issue I12e5221).
+  pub fn digest_of_every_file(&self) -> String {
+    digest_of(self.sha256.iter())
+  }
+}
+
 /// A decided run, not yet applied.
 #[derive(Debug, Clone)]
 pub struct Plan {
   pub steps: Vec<Step>,
-  /// The tree digest as measured while planning. Re-computed immediately before
-  /// the irreversible step; any difference refuses the run.
+  /// The digest of the threads' and the issues' files, as [`observe`] measured
+  /// them while planning. Re-computed immediately before the irreversible step;
+  /// any difference refuses the run. A write to any other file leaves it as it
+  /// was (issue I12e5221).
   pub digest: String,
   /// AC-00.1's ship gate, resolved while planning.
   ///
@@ -394,10 +408,11 @@ pub enum OrganizeError {
     withheld: Vec<PathBuf>,
   },
 
-  /// The moment-of-act digest (AC-04.5). Something wrote to the tree between
-  /// planning and applying.
+  /// The moment-of-act digest (AC-04.5). Something wrote to a file that the
+  /// plan decides from or acts on between planning and applying (issue
+  /// I12e5221).
   #[error(
-    "refusing to apply: the tree changed between the plan and the act ({detail}). Every read verb materialises the store on access, so a peer running `intent st list` is enough -- re-run and it will re-plan against what is there now."
+    "refusing to apply: a file that this plan decides from or acts on changed between the plan and the act ({detail}). A peer's write to a thread or an issue is enough -- re-run and it will re-plan against what is there now."
   )]
   TreeMoved { detail: String },
 
@@ -581,6 +596,16 @@ fn thread_file(project: &Project, path: &Path) -> Option<PathBuf> {
 /// a fingerprint of one moment against a plan built from another, so the guard
 /// could pass while the thing it guards had already moved.
 ///
+/// **THE DIGEST READS THE FILES THAT A PLAN DECIDES FROM AND ACTS ON, AND NO
+/// OTHER FILE** (issue I12e5221): each file that [`Project::owner_of`] gives to
+/// a thread or an issue, which holds its records and its realised form, and the
+/// two files that decide for every record, the realisation manifest and the
+/// project record. It read every file of the walk, and a team estate writes its
+/// boards and its event log at each `wb` verb, so the digest moved between the
+/// plan and the act and `organize --apply` was refused while the seats worked.
+/// [`TreeState::digest_of_every_file`] is the digest of the whole walk, which
+/// `sync`'s plan pins.
+///
 /// **It reuses `sync::scan` rather than walking the tree again.** That function
 /// already owns what counts as an estate file: the gitignore-derived corpus,
 /// `SKIPPED_DIRS`, the name-ordered deterministic walk, and the sha256 of every
@@ -606,21 +631,26 @@ pub fn observe(
   let entries =
     crate::sync::scan(root, previous).map_err(|source| OrganizeError::Scan { source })?;
 
+  let manifest = project.intentfiles_path();
+  let project_record = project.project_json();
   let mut present = BTreeSet::new();
   let mut sha256 = BTreeMap::new();
   let mut covers = BTreeMap::new();
+  // The files that the digest reads, as the doc above names them.
+  let mut decides = BTreeSet::new();
   // Sorted by construction: `scan` walks name-ordered, and both collections are
   // ordered maps. The digest below depends on that and must not depend on it
   // silently, so it re-derives its order from the map rather than the walk.
   for entry in &entries {
     let path = root.join(&entry.path);
+    let owner = project.owner_of(&path);
     // A cover is found by asking `Project` where a thread's cover lives, so the
     // layout is spelled once. A cover that is not UTF-8 holds no section the
     // sync could carry back, so it is not recorded and is rendered over as
     // before.
-    let is_cover = match project.owner_of(&path) {
+    let is_cover = match &owner {
       Some(Named::Thread(id)) => {
-        let cover = project.info_view(&id);
+        let cover = project.info_view(id);
         let key = |p: &Path| crate::project::key_from(root, p);
         cover == path || (folds && key(&path) == key(&cover))
       }
@@ -635,21 +665,14 @@ pub fn observe(
         covers.insert(path.clone(), text);
       }
     }
+    if owner.is_some() || path == manifest || path == project_record {
+      decides.insert(path.clone());
+    }
     present.insert(path.clone());
     sha256.insert(path, entry.sha256.clone());
   }
 
-  let mut hasher = <sha2::Sha256 as sha2::Digest>::new();
-  for (path, sha) in &sha256 {
-    sha2::Digest::update(&mut hasher, path.to_string_lossy().as_bytes());
-    sha2::Digest::update(&mut hasher, b"\0");
-    sha2::Digest::update(&mut hasher, sha.as_bytes());
-    sha2::Digest::update(&mut hasher, b"\n");
-  }
-  let digest = sha2::Digest::finalize(hasher)
-    .iter()
-    .map(|b| format!("{b:02x}"))
-    .collect::<String>();
+  let digest = digest_of(sha256.iter().filter(|(path, _)| decides.contains(*path)));
 
   Ok((
     TreeState {
@@ -660,6 +683,24 @@ pub fn observe(
     },
     digest,
   ))
+}
+
+/// The digest of `files`, each a path and the SHA-256 of its bytes, in the
+/// order given: the one hasher of [`observe`] and of
+/// [`TreeState::digest_of_every_file`], so the two cannot spell a file two
+/// ways.
+fn digest_of<'a>(files: impl Iterator<Item = (&'a PathBuf, &'a String)>) -> String {
+  let mut hasher = <sha2::Sha256 as sha2::Digest>::new();
+  for (path, sha) in files {
+    sha2::Digest::update(&mut hasher, path.to_string_lossy().as_bytes());
+    sha2::Digest::update(&mut hasher, b"\0");
+    sha2::Digest::update(&mut hasher, sha.as_bytes());
+    sha2::Digest::update(&mut hasher, b"\n");
+  }
+  sha2::Digest::finalize(hasher)
+    .iter()
+    .map(|b| format!("{b:02x}"))
+    .collect::<String>()
 }
 
 /// Compute a plan without touching the tree.
@@ -1117,7 +1158,7 @@ pub struct Report {
   /// other removal on this report is named. A prune that happened silently
   /// would be the one line of this verb an operator could not review.
   pub pruned: Vec<PathBuf>,
-  /// The tree digest of the plan this report came from.
+  /// The digest of the plan this report came from.
   ///
   /// **IT IS HERE SO A CALLER CAN PIN A LATER RUN TO THE PLAN IT SHOWED A
   /// HUMAN** (hv, 2026-09-12: silent deletion). A preview and the `--apply`
