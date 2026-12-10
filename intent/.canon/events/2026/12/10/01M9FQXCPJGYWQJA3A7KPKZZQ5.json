@@ -1,0 +1,15 @@
+{
+  "id": "01M9FQXCPJGYWQJA3A7KPKZZQ5",
+  "ts": "2026-12-10T10:27:48.562Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "VC'S FOUR POINTS (read 2026-12-10 10:27Z by date -u). vc landed sql-wide and mcp-compact. (1) Ie844c4a stays open: an outline answer gives the fields that repeat on each hit once (kind, lang, level, path, score), S; ic asked cc's yes. (2) I2f02b16: read the type filter (rg -t, --type, the Grep tool's type) in hook-reach/v2, with a bats case. (3) Send hook-reach/v2 and refuse/v2 on main when the hooks check is done. (4) Done: refs/bank/ic/refuse/wip-on-8c97becb4 is deleted. vc's rules: no build of main or of a worktree on it opens a live store (rung 39); no intent use dev; code banks carry no CHANGELOG line, and ic sends one CHANGELOG bank at the end of the lane."
+  }
+}

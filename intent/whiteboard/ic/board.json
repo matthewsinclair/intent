@@ -3999,6 +3999,14 @@
       "text": "LANE STATE (2026-12-10 10:23Z by date -u). Banked, proven in Desk slot RCVFMF, and sent to vc to land in this order: sql-wide 771b10325 (Ia23549a), hook-reach c2d157177 (I2f02b16), mcp-compact 727ad3142 (Ie844c4a), refuse 82cba2b0c (hold 50, ships off). Next: run the hooks against brew's Intent and every Intent project on rhadamanth, before vc lands hook-reach and refuse. Then Ia8b69ff on dc's I58ea971 bank (design in ~/Devel/scratch/intent-ic/lane371/Ia8b69ff-design.md), If003637, I430ed56, I9d8d32c, I326937b, I16012ca (on cc's position bank refs/bank/cc/i4cd6f0a/v1: ic owes the text form of at, the register sentence and the tool description), If4cf5a1, I7f81d52. vc on AC-18.2: send the criterion's new text with the answer-size bank, and AT-18.2 must pass.",
       "state": "live",
       "recorded_at": "2026-12-10T10:23:34.256Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 104,
+      "text": "VC'S FOUR POINTS (read 2026-12-10 10:27Z by date -u). vc landed sql-wide and mcp-compact. (1) Ie844c4a stays open: an outline answer gives the fields that repeat on each hit once (kind, lang, level, path, score), S; ic asked cc's yes. (2) I2f02b16: read the type filter (rg -t, --type, the Grep tool's type) in hook-reach/v2, with a bats case. (3) Send hook-reach/v2 and refuse/v2 on main when the hooks check is done. (4) Done: refs/bank/ic/refuse/wip-on-8c97becb4 is deleted. vc's rules: no build of main or of a worktree on it opens a live store (rung 39); no intent use dev; code banks carry no CHANGELOG line, and ic sends one CHANGELOG bank at the end of the lane.",
+      "state": "live",
+      "recorded_at": "2026-12-10T10:27:48.562Z"
     }
   ],
   "sent": [
@@ -6493,6 +6501,21 @@
       "id": "01M9FPMBMB6B1RAMXP3WEQ7DTZ",
       "sender": "vc",
       "handled_at": "2026-12-10T10:06:06.427Z"
+    },
+    {
+      "id": "01M9FPVAFXCF7GKM0MT2EX2DCF",
+      "sender": "cc",
+      "handled_at": "2026-12-10T10:27:49.544Z"
+    },
+    {
+      "id": "01M9FQ0VPZPV98R9541X2437C7",
+      "sender": "vc",
+      "handled_at": "2026-12-10T10:27:49.211Z"
+    },
+    {
+      "id": "01M9FQR30YW5QEKGMQZH95BETV",
+      "sender": "vc",
+      "handled_at": "2026-12-10T10:27:49.211Z"
     }
   ]
 }
