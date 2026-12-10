@@ -1,0 +1,16 @@
+{
+  "id": "01M9G0N4F3HDSDVNMRV3VH3XYY",
+  "ts": "2026-12-10T13:00:35.171Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 84,
+    "text": "At the end of the 3.7.1 lane, one CHANGELOG bank on the main of that time. It renames the heading '## [X.Y.Z] - in progress' to '## [3.7.1] - in progress', because the release core reads only the heading that names the version (vc, 2026-12-10 12:58Z). Its store warning at the head of the 3.7.1 section names store rung 40 (vc, 12:50Z). Code banks carry no CHANGELOG line."
+  }
+}

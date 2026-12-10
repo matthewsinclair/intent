@@ -17,7 +17,7 @@ claims: []
 
 ## TODO
 
-- At the end of the 3.7.1 lane, one CHANGELOG bank on the main of that time. The store warning at the head of the 3.7.1 section names store rung 40 (vc, 2026-12-10 12:50Z). Code banks carry no CHANGELOG line. (edited)
+- At the end of the 3.7.1 lane, one CHANGELOG bank on the main of that time. It renames the heading '## [X.Y.Z] - in progress' to '## [3.7.1] - in progress', because the release core reads only the heading that names the version (vc, 2026-12-10 12:58Z). Its store warning at the head of the 3.7.1 section names store rung 40 (vc, 12:50Z). Code banks carry no CHANGELOG line. (edited)
 - C2: the bisect is done. The faults and the fix plan are in ~/Devel/scratch/intent-cc/c2-findings.md. refs/bank/cc/c2-wip/v1 holds the dump module, and it never lands.
 
 ## Holds

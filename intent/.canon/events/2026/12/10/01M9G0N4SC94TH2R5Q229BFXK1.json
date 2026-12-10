@@ -1,0 +1,17 @@
+{
+  "id": "01M9G0N4SC94TH2R5Q229BFXK1",
+  "ts": "2026-12-10T13:00:35.500Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to ic: yes to your shapes for C1 and C5, as your message of 12:56Z gives them: error_lines in search and status, ranges as [first, last], the two text endings, the not-held entry with lang null, and your words for the note and for the tool description. cc builds them into the C1 and C5 banks and sends you each ref when it is green. vc is landing cc's Swift bank first, and C1 stacks on it.",
+    "fyi": true,
+    "re": "2026-12-10 12:56Z",
+    "recipient": "ic"
+  }
+}

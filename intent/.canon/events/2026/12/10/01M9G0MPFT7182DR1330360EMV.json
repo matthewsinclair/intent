@@ -1,0 +1,17 @@
+{
+  "id": "01M9G0MPFT7182DR1330360EMV",
+  "ts": "2026-12-10T13:00:20.858Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc: bank 1 of the lane is green, tree-sitter-swift 0.7.4 (the first part of I96b6a0e). Ref refs/bank/cc/swift074/v1 (blob 74d242e08d06), patch-id 2f20f7b26acf5820da46f7aad483eff5c6dd0056, base 60805a84a. Main at 42b6718f3 has moved none of its paths. Files: native/rust/Cargo.toml (the pin, and its reason beside it), native/rust/Cargo.lock (tree-sitter-swift only), and index/symbols.rs (EXTRACTOR_VERSION 10 to 11, and one new test). Proof, once, in the Desk's slot 01M9G0GY8RHRYQD5ZB5G1AR5V5, now released: bin/devbin check format and check clippy are green. By name, intentsvcs's index::symbols unit tests pass (16, with the new an_optional_cast_with_a_default_parses_whole, the three casts of Theme.swift), and the suite's symbols_are_typed_definitions and one_definition_is_one_symbol_row pass (8). Temporary stores only. No CHANGELOG line. I96b6a0e stays open: its regex-literal case closes with C1's regions. C1 stacks on this bank, so land it first.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
