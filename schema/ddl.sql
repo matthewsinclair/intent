@@ -411,7 +411,7 @@ CREATE VIRTUAL TABLE IF NOT EXISTS src_sections USING fts5 (
 -- parsed it.
 --
 -- `name_line` and `name_col` say where the name starts, each from 1, the
--- column in characters (issue I4cd6f0a): two references on one line share a
+-- column in characters: two references on one line share a
 -- span and differ here. Both are NULL on a row that an extractor before
 -- version 8 wrote, until the next reconcile reads its file again.
 -- openness: DERIVED -- recomputed by re-parsing the files it points at, which
