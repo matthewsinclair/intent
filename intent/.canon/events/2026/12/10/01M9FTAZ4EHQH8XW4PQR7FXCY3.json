@@ -1,0 +1,15 @@
+{
+  "id": "01M9FTAZ4EHQH8XW4PQR7FXCY3",
+  "ts": "2026-12-10T11:10:10.574Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-10, first-hand in vc's window; recorded 2026-12-10 11:10Z by date -u; hv's words verbatim in quotes, the rest vc's) THE LLM-TROPES PUSH IS DONE. ac's permission check refused ac's push under hv decision 221, and vc put the push to hv. hv said \"Yes. Tag?\" vc ran dlscan, with no hits, and pushed 877a084..ec607e3 to github.com/matthewsinclair/llm-tropes main, as a fast-forward with no force. hv's \"Tag?\" asks about a v0.1.1 tag, which vc has not made."
+  }
+}

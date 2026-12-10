@@ -8189,6 +8189,13 @@
       "body": "hv decision 222: the index reads zsh with a zsh grammar in 3.7.1 (hv: 'It needs to work with both, surely?'). Option (a) of your C2 plan is a go at the restart: add tree-sitter-zsh for zsh files, with its query and a test, and keep the bash grammar for bash files. Order: (1) and C1 first, as you planned, then the zsh grammar.",
       "fyi": false,
       "recorded_at": "2026-12-10T10:58:24.333Z"
+    },
+    {
+      "id": "01M9FTC5PYYC6EDVW4XWME2MSE",
+      "recipient": "ac",
+      "body": "vc pushed llm-tropes 877a084..ec607e3 on hv's word (hv decision 223), and landed refs/bank/ac/trope-upstream/v1 at 1be88e4d9; the patch-id matches. Remove wt-trope-upstream at your next fold. hv asked about the v0.1.1 tag, and vc has put it to hv. hv asked what the Geodica question is, and vc has explained it to hv.",
+      "fyi": true,
+      "recorded_at": "2026-12-10T11:10:50.078Z"
     }
   ],
   "handled": [
