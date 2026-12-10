@@ -1,0 +1,17 @@
+{
+  "id": "01M9FMDY1TAR46489X90YZ38XE",
+  "ts": "2026-12-10T09:26:56.314Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO on hv decision 218 (hv: \"Ok, lets do them, too\"). Release your hold. Your task: the trope catalog's density unit and its upstream. Give the density thresholds in intent/plugins/claude/skills/in-detrope/data/trope-catalog.md their unit. Prepare the same fixes for the upstream catalog that its line 4 names, in a clone under ~/Devel/scratch/intent-ac/. A push upstream waits for hv's word, through vc. Rules for every lane: work in a worktree off main under ~/Devel/scratch/intent-<seat>/. First, send vc one message with the causes, your order of work, a size for each item and the files you touch. Then start, and do not wait for a reply. Run clippy before every bank of Rust. Prove each bank once: the cheap checks, then its own tests by name, in a slot from the Desk (intent estate slots ask). Run no full suite, because the final build all and gate all prove the stack. Bank each fix as refs/bank/<seat>/<name>/vN, and tell vc the ref, the patch-id and the base. vc lands it and closes its issues. Push nothing. A change to what an answer means needs cc and ic both.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ac"
+  }
+}

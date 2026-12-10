@@ -1,0 +1,17 @@
+{
+  "id": "01M9FMDXJKHJG8EHP7SXBP5A1P",
+  "ts": "2026-12-10T09:26:55.827Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO on hv decision 218 (hv: \"Lets fix them now, asap\"). Release hold 50. Your lane: the answer shape and the CLI: Ia8b69ff and Ie844c4a (answer size), I7f81d52 (corpus names and counts), I16012ca (hits at line 1), I326937b (hit order), If4cf5a1 (context with in), I430ed56 (kind attachment), I9d8d32c (a hit on a removed file), If003637 (issues --project and edit), Ia23549a (the search --sql panic at render.rs:4003), and your CLI owner decisions. Hold 50, the refuse mode of the index-first hook (refs/bank/ic/refuse/wip-on-8c97becb4), is yours. I2f02b16, the index-first hooks that fire on a grep of logs and prose, moves to you, because it is the same hook. Before vc lands a hook change, check it against brew's Intent and every Intent project on rhadamanth. Agree with cc any change to what an answer means. The site try stays as it is. Rules for every lane: work in a worktree off main under ~/Devel/scratch/intent-<seat>/. First, send vc one message with the causes, your order of work, a size for each item and the files you touch. Then start, and do not wait for a reply. Run clippy before every bank of Rust. Prove each bank once: the cheap checks, then its own tests by name, in a slot from the Desk (intent estate slots ask). Run no full suite, because the final build all and gate all prove the stack. Bank each fix as refs/bank/<seat>/<name>/vN, and tell vc the ref, the patch-id and the base. vc lands it and closes its issues. Push nothing. A change to what an answer means needs cc and ic both.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

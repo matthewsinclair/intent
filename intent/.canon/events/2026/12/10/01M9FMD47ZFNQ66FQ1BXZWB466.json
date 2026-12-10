@@ -1,0 +1,15 @@
+{
+  "id": "01M9FMD47ZFNQ66FQ1BXZWB466",
+  "ts": "2026-12-10T09:26:29.887Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-10, first-hand in vc's window; recorded 2026-12-10 09:26Z by date -u; hv's words verbatim in quotes, the rest vc's) 3.7.1: THE TEAM FIXES EVERY OPEN ISSUE NOW, AND THE OTHER 3.7.1 ITEMS, AND THEN hv CUTS 3.7.1. hv's answers to vc's four points on what is left before the cut: \"1: I've already done that.\" (gyges and kovacs are on the new tap, by hv's hand); \"2: Lets fix them now, asap.\" (every open issue: the 3.7.1 index list of vc todo 121, and I379750f, I12e5221, Ifa661cc, Ia23549a and If003637); \"3: Ok, lets do them, too\" (ic hold 50, dc todo 112, the trope catalog's density unit and its upstream, and ic's CLI owner decisions); \"4: Ok\" (a dry run, then hv types the cut). This ends the hold of hv decisions 196, 206 and 207 for this work. vc reads \"now, asap\" as follows: hv does not review a 3.7.1 plan first. Each seat sends vc its causes, its order of work and its sizes, and then starts. A seat stops for hv only for a decision that is hv's, eg a change to what an answer means that cc and ic do not agree on, or a push. hv can correct this reading. The lanes: cc has the grammar and extraction issues, and I12e5221 and Ifa661cc. ic has the answer shape and the CLI, Ia23549a, hold 50 and I2f02b16, because both are the index-first hook. dc has I379750f, I58ea971 and todo 112. ac has the trope catalog. vc lands each bank, closes each issue at its landing, and books the final build, gate and dry run."
+  }
+}
