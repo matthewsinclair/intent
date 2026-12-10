@@ -99,11 +99,12 @@ fn a_skipped_file_is_named_on_the_surface() {
   }
 }
 
-/// Issue 0430: **a skip by policy is listed and leaves the answer whole; a
+/// Issue 0430: **a skip by policy is counted and leaves the answer whole; a
 /// skip that hid text makes it partial.** A binary file holds nothing a text
 /// query could match, so an answer that reported it as incomplete sent every
 /// whole-tree query to grep. An unreadable file is the control: its text is
-/// unread, and the answer must still say so.
+/// unread, and the answer must still say so. Issue Ia8b69ff: the answer has an
+/// entry for each reason, and only a gap names its files.
 #[test]
 fn a_binary_skip_is_listed_and_an_unreadable_one_makes_the_answer_partial() {
   use std::os::unix::fs::PermissionsExt;
@@ -121,20 +122,21 @@ fn a_binary_skip_is_listed_and_an_unreadable_one_makes_the_answer_partial() {
     assert_eq!(code, 0, "terminal search failed: {terminal_err}");
     (answer["index"].clone(), terminal_err)
   };
-  let reason_of = |index: &serde_json::Value, path: &str| -> Option<String> {
+  let entry = |index: &serde_json::Value, reason: &str| -> serde_json::Value {
     index["skipped"]
       .as_array()
       .expect("skipped is a list")
       .iter()
-      .find(|skip| skip["path"] == path)
-      .and_then(|skip| skip["reason"].as_str().map(str::to_string))
+      .find(|skip| skip["reason"] == reason)
+      .cloned()
+      .unwrap_or_else(|| panic!("no `{reason}` entry: {index}"))
   };
 
   let (index, terminal_err) = freshness(root);
-  assert_eq!(
-    reason_of(&index, "logo.png").as_deref(),
-    Some("binary"),
-    "the binary is still listed: {index}"
+  let binary = entry(&index, "binary");
+  assert!(
+    binary["paths"] == serde_json::json!([]) && binary["paths_total"].as_u64() > Some(0),
+    "the binary is counted, and names no path: {index}"
   );
   assert_eq!(
     index["complete"], true,
@@ -153,9 +155,9 @@ fn a_binary_skip_is_listed_and_an_unreadable_one_makes_the_answer_partial() {
 
   let (index, terminal_err) = freshness(root);
   assert_eq!(
-    reason_of(&index, "secret.txt").as_deref(),
-    Some("unreadable"),
-    "the control needs the file skipped as unreadable: {index}"
+    entry(&index, "unreadable")["paths"],
+    serde_json::json!(["secret.txt"]),
+    "the control needs the file skipped as unreadable, and named: {index}"
   );
   assert_eq!(
     index["complete"], false,
@@ -243,7 +245,9 @@ fn status_lists_each_file_the_index_did_not_parse_and_the_tool_answers_the_same(
   let reason = intentsvcs::index::symbols::blind_to("shell", shell_declared)
     .expect("this build or this fixture leaves shell unparsed, which is the case under test");
 
-  let (out, err, code) = run(&["index", "status"], root);
+  // `--all`, so the list under the line is every file it counts (issue
+  // Ia8b69ff).
+  let (out, err, code) = run(&["index", "status", "--all"], root);
   assert_eq!(code, 0, "status failed: {err}");
   let head = format!("unindexed: shell {reason}  ");
   let mut lines = out.lines();
@@ -271,11 +275,9 @@ fn status_lists_each_file_the_index_did_not_parse_and_the_tool_answers_the_same(
   assert_eq!(code, 0, "status --json failed: {err}");
   let json: serde_json::Value = serde_json::from_str(&json).expect("the report is JSON");
   assert_eq!(
-    json["unindexed"]["shell"][reason]["paths"]
-      .as_array()
-      .map(Vec::len),
-    Some(count),
-    "the JSON lists the same files: {json}"
+    json["unindexed"]["shell"][reason]["paths_total"],
+    serde_json::json!(count),
+    "the JSON counts the same files: {json}"
   );
 
   let (_, frames) = crate::common::mcp_session(
@@ -299,5 +301,85 @@ fn status_lists_each_file_the_index_did_not_parse_and_the_tool_answers_the_same(
   assert_eq!(
     tool["built"], json["built"],
     "the tool says whether the index read the tree, as the terminal does"
+  );
+}
+
+/// Issue Ia8b69ff: **each list names its first paths and counts them all**,
+/// and `--all` and `--path` reach the terminal and the tool alike. A project
+/// with thousands of images gave a report that no agent could read in one
+/// call.
+#[test]
+fn each_list_names_its_first_paths_and_all_and_path_reach_both_faces() {
+  use intentsvcs::index::status::PATHS_NAMED;
+  let dir = estate();
+  let root = dir.path();
+  std::fs::create_dir_all(root.join("site")).expect("make site/");
+  let planted: Vec<String> = (0..=PATHS_NAMED)
+    .map(|n| format!("site/img{n:03}.png"))
+    .collect();
+  for path in &planted {
+    std::fs::write(root.join(path), [0u8, 1, 2, 0, 255]).expect("plant a binary file");
+  }
+  let (_, err, code) = run(&["index", "rebuild"], root);
+  assert_eq!(code, 0, "rebuild failed: {err}");
+
+  // The terminal names the first paths under the glob, and counts the rest.
+  let (out, err, code) = run(&["index", "status", "--path", "site/**"], root);
+  assert_eq!(code, 0, "status failed: {err}");
+  let more = planted.len() - PATHS_NAMED;
+  assert!(
+    out.contains(&format!("skipped: binary  {}\n", planted.len()))
+      && out.contains(&format!("  {}\n", planted[PATHS_NAMED - 1]))
+      && !out.contains(&planted[PATHS_NAMED])
+      && out.contains(&format!(
+        "  and {more} more: intent index status --all lists them all"
+      )),
+    "the first paths, then a line that counts the rest: {out}"
+  );
+  let (all, err, code) = run(&["index", "status", "--path", "site/**", "--all"], root);
+  assert_eq!(code, 0, "status --all failed: {err}");
+  assert!(
+    all.contains(&planted[PATHS_NAMED]) && !all.contains("lists them all"),
+    "`--all` names every path: {all}"
+  );
+
+  // The JSON gives the same lists, and the tool takes `path` and `all` as the
+  // terminal takes its flags.
+  let (json, err, code) = run(&["index", "status", "--json", "--path", "site/**"], root);
+  assert_eq!(code, 0, "status --json failed: {err}");
+  let json: serde_json::Value = serde_json::from_str(&json).expect("the report is JSON");
+  assert_eq!(
+    json["skipped"]["binary"],
+    serde_json::json!({"paths": planted[..PATHS_NAMED].to_vec(), "paths_total": planted.len()}),
+    "{json}"
+  );
+  let (every, err, code) = run(
+    &["index", "status", "--json", "--path", "site/**", "--all"],
+    root,
+  );
+  assert_eq!(code, 0, "status --json --all failed: {err}");
+  let every: serde_json::Value = serde_json::from_str(&every).expect("the report is JSON");
+  let (_, frames) = crate::common::mcp_session(
+    root,
+    None,
+    &[
+      r#"{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"drive","version":"0"}}}"#,
+      r#"{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"intent_index_status","arguments":{"path":"site/**","all":true}}}"#,
+    ],
+  );
+  let text = frames
+    .iter()
+    .find(|frame| frame["id"] == 2)
+    .and_then(|frame| frame["result"]["content"][0]["text"].as_str())
+    .expect("the tool answers text-wrapped JSON");
+  let tool: serde_json::Value = serde_json::from_str(text).expect("the tool's answer is JSON");
+  assert_eq!(
+    tool["skipped"], every["skipped"],
+    "the tool names what the terminal names"
+  );
+  assert_eq!(
+    every["skipped"]["binary"]["paths"],
+    serde_json::json!(planted),
+    "{every}"
   );
 }

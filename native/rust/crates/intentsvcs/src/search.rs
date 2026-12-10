@@ -22,6 +22,7 @@
 use crate::id::IdKind;
 use crate::index::corpus::{Corpus, SkipReason};
 use crate::index::resolved::{self, Row, Run};
+use crate::index::status::PATHS_NAMED;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -273,9 +274,11 @@ pub mod rule {
     "lang and path narrow what the answer must cover, and complete is judged for that reach alone";
   /// The grep rule: the listed files are the remedy.
   pub const GREP: &str = "grep the files that it lists, and trust the index for every other file";
-  /// A list capped at [`super::UNINDEXED_NAMED`] points on.
+  /// A list capped at [`crate::index::status::PATHS_NAMED`] points on. The
+  /// status report caps its lists too, so the words name `--all` (issue
+  /// Ia8b69ff).
   pub const CAPPED: &str =
-    "where an entry's paths_total is more than its list, intent index status lists them all";
+    "where an entry's paths_total is more than its list, intent index status --all lists them all";
   /// An index that has never read the whole tree (`built: false`).
   pub const UNBUILT: &str = "the index has not read this tree: grep, and tell the person that intent index rebuild reads it";
   /// How the index finds a file's language (cc's rule, WP f2b25cd5): the
@@ -339,7 +342,7 @@ pub struct ResolutionState {
   /// **BOUNDED, WITH THE TOTAL BESIDE IT** (issue 0549). Every answer carried
   /// the whole list, and it does not change between answers until `intent
   /// index resolve` runs, so an agent paid for every stale file on every
-  /// lookup. `intent index status` lists them all.
+  /// lookup. `intent index status --all` lists them all.
   #[serde(default, skip_serializing_if = "Vec::is_empty")]
   pub stale: Vec<String>,
   /// How many files are stale in all, of which `stale` names the first few.
@@ -469,32 +472,40 @@ pub fn resolution_states(
 }
 
 /// One language's run as `intent index status` reports it in JSON: the run's
-/// own fields, with `cause` and `remedy` beside them where the language is not
+/// own fields, its stale paths named as the report names its lists (issue
+/// Ia8b69ff), and `cause` and `remedy` beside them where the language is not
 /// current (issue I58ea971).
 #[derive(Debug, Serialize)]
 pub struct RunReport<'a> {
   #[serde(flatten)]
-  pub run: &'a Run,
+  pub run: crate::index::resolved::NamedRun<'a>,
   #[serde(skip_serializing_if = "Option::is_none")]
   pub cause: Option<String>,
   #[serde(skip_serializing_if = "Option::is_none")]
   pub remedy: Option<String>,
 }
 
-/// Every language's run as a [`RunReport`], keyed as `runs` is.
+/// Every language's run as a [`RunReport`], keyed as `runs` is, with its stale
+/// paths named as `listing` says.
 ///
-/// **ONE HOME FOR THE STATUS JSON'S RESOLUTION**: the terminal's `--json` and
-/// the MCP tool both serialize this, so the two faces cannot word one run two
-/// ways, and a search answer's [`ResolutionState`] takes its two strings from
-/// the same functions.
-pub fn resolution_report(runs: &BTreeMap<String, Run>) -> BTreeMap<&str, RunReport<'_>> {
+/// **ONE HOME FOR THE STATUS JSON'S RESOLUTION**: the status report
+/// ([`crate::index::status::report`]) that both JSON faces serialise takes it
+/// from here, so the two faces cannot word one run two ways, and a search
+/// answer's [`ResolutionState`] takes its two strings from the same functions.
+pub fn resolution_report<'a>(
+  runs: &'a BTreeMap<String, Run>,
+  listing: &crate::index::status::Listing,
+) -> BTreeMap<&'a str, RunReport<'a>> {
   runs
     .iter()
     .map(|(lang, run)| {
       let state = run.language_state();
       let tool = Some(run.tool.as_str()).filter(|tool| !tool.is_empty());
       let report = RunReport {
-        run,
+        run: crate::index::resolved::NamedRun {
+          run,
+          stale: listing.named(&run.stale),
+        },
         cause: resolution_cause(state, Some(run)),
         remedy: resolution_remedy(lang, state, tool),
       };
@@ -638,7 +649,7 @@ pub fn resolution_words(lang: &str, state: &ResolutionState) -> String {
     facts.push(match more {
       0 => format!("stale: {}", named.join(", ")),
       more => format!(
-        "stale: {} and {more} more -- `intent index status` lists them all",
+        "stale: {} and {more} more -- `intent index status --all` lists them all",
         named.join(", ")
       ),
     });
@@ -703,11 +714,11 @@ pub struct IndexFreshness {
   /// `prose` and `code` when WP-18 lands). The keys are not enumerated here:
   /// a corpus the index gains appears in the answer the day it is added.
   pub corpora: BTreeMap<String, CorpusState>,
-  /// What was in scope and deliberately not indexed, each with its reason.
-  /// **A named exclusion, never a silent absence** (AC-13.2's rule, applied to
-  /// the answer rather than to the corpus). A skip by policy is listed here
-  /// too, and only a skip that [`Skipped::leaves_a_gap`] makes the answer
-  /// incomplete (issue 0430).
+  /// What was in scope and deliberately not indexed, one entry for each
+  /// reason ([`skipped_for`]). **A named exclusion, never a silent absence**
+  /// (AC-13.2's rule, applied to the answer rather than to the corpus). A skip
+  /// by policy is counted here too, and only a skip that
+  /// [`Skipped::leaves_a_gap`] makes the answer incomplete (issue 0430).
   pub skipped: Vec<Skipped>,
   /// Paths whose indexed bytes no longer match the disk.
   pub stale: Vec<String>,
@@ -882,14 +893,6 @@ impl IndexFreshness {
     }
   }
 
-  /// Record something in scope that was not indexed, and why.
-  pub fn mark_skipped(&mut self, path: impl Into<String>, reason: impl Into<String>) {
-    self.skipped.push(Skipped {
-      path: path.into(),
-      reason: reason.into(),
-    });
-  }
-
   /// Record files of one language that a structural answer could not see,
   /// with the reason (issue 0548, ST4ef9a52).
   pub fn mark_unindexed(&mut self, unindexed: Unindexed) {
@@ -912,11 +915,21 @@ pub struct CorpusState {
   pub files: usize,
 }
 
-/// Something in scope that was not indexed, and why.
-#[derive(Debug, Clone, Serialize, Deserialize)]
+/// The files in scope that were not indexed for one reason ([`skipped_for`]).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Skipped {
-  pub path: String,
   pub reason: String,
+  /// The first [`PATHS_NAMED`] files with this reason, in path order, where
+  /// the skip leaves a gap, and none where it does not.
+  ///
+  /// **DEFAULTED ON THE WIRE**, as `paths_total` is: an older daemon sent one
+  /// entry for each file, and such an entry reads as a reason with no file
+  /// named, so a gap among them is still a gap.
+  #[serde(default)]
+  pub paths: Vec<String>,
+  /// How many files the question reaches with this reason.
+  #[serde(default)]
+  pub paths_total: usize,
 }
 
 impl Skipped {
@@ -926,6 +939,103 @@ impl Skipped {
   pub fn leaves_a_gap(&self) -> bool {
     SkipReason::parse(&self.reason).is_none_or(SkipReason::leaves_a_gap)
   }
+
+  /// How many files in all have this reason: `paths_total`, or the length of
+  /// `paths` where that is more.
+  pub fn paths_count(&self) -> usize {
+    self.paths_total.max(self.paths.len())
+  }
+
+  /// What a reader is owed for a skip that leaves a gap: the files to grep,
+  /// with the rest counted, in the form of [`Unindexed::words`]. The terminal
+  /// prints it.
+  pub fn words(&self) -> String {
+    let total = self.paths_count();
+    let files = if total == 1 { "file" } else { "files" };
+    let reason = &self.reason;
+    if self.paths.is_empty() {
+      // An entry that names no file, eg from a daemon older than `paths`.
+      let count = if total == 0 {
+        String::new()
+      } else {
+        format!("{total} ")
+      };
+      return format!(
+        "the index did not read {count}{files} that this question can reach ({reason}). intent index status --all lists them."
+      );
+    }
+    let those = if self.paths.len() == 1 {
+      "that file"
+    } else {
+      "those files"
+    };
+    let mut words = format!(
+      "the index did not read {total} {files} that this question can reach ({reason}): {}. Grep {those}.",
+      self.paths.join(", ")
+    );
+    if let Some(rest) = the_rest(total, self.paths.len()) {
+      words.push(' ');
+      words.push_str(&rest);
+    }
+    words
+  }
+}
+
+/// The skipped files that a text answer reaches, one entry for each reason
+/// (issues 0370 and Ia8b69ff).
+///
+/// **THE REACH IS THE FILES THE QUESTION'S FILTERS LET THROUGH**, as for
+/// [`unindexed_for`]: the `path` glob and the `lang` filter.
+///
+/// **AN ENTRY NAMES FILES ONLY WHERE ITS SKIP LEAVES A GAP.** A binary file
+/// or a symlink hides no text that a query could match, so its entry counts
+/// its files and names none: a site with thousands of images put each one in
+/// every answer, and made the answer too large to read. An entry that leaves
+/// a gap names its first [`PATHS_NAMED`] files, the files a reader greps.
+pub fn skipped_for<'a>(
+  held: impl IntoIterator<Item = &'a crate::index::Row>,
+  ask: &SearchQuery,
+) -> Vec<Skipped> {
+  let mut files: BTreeMap<&str, Vec<&str>> = BTreeMap::new();
+  for row in held {
+    let Some(reason) = row.skipped_reason.as_deref() else {
+      continue;
+    };
+    let in_reach = lang_asked(ask, row.lang.as_deref())
+      && ask
+        .path
+        .as_deref()
+        .is_none_or(|glob| glob_matches(glob, &row.path));
+    if in_reach {
+      files.entry(reason).or_default().push(&row.path);
+    }
+  }
+  files
+    .into_iter()
+    .map(|(reason, mut paths)| {
+      paths.sort_unstable();
+      let mut skipped = Skipped {
+        reason: reason.to_string(),
+        paths: Vec::new(),
+        paths_total: paths.len(),
+      };
+      if skipped.leaves_a_gap() {
+        skipped.paths = paths
+          .into_iter()
+          .take(PATHS_NAMED)
+          .map(str::to_string)
+          .collect();
+      }
+      skipped
+    })
+    .collect()
+}
+
+/// The sentence that counts the files a capped list does not name, or `None`
+/// where the list names them all (issue Ia8b69ff).
+fn the_rest(total: usize, named: usize) -> Option<String> {
+  let more = total.saturating_sub(named);
+  (more > 0).then(|| format!("And {more} more: intent index status --all lists them all."))
 }
 
 /// Files of one language that a structural answer could not see, and why
@@ -948,17 +1058,16 @@ pub struct Unindexed {
   /// [`Unindexed::NO_LANGUAGE`].
   pub reason: String,
   /// The files that the question counts ([`unindexed_for`]) with this
-  /// language and this reason, in path order, up to [`UNINDEXED_NAMED`] of
-  /// them.
+  /// language and this reason, in path order, up to [`PATHS_NAMED`] of them.
   ///
   /// **DEFAULTED ON THE WIRE**, so an answer from an older daemon, which
   /// named no files, reads as it did then.
   #[serde(default)]
   pub paths: Vec<String>,
   /// How many files the question counts with this language and this reason,
-  /// of which `paths` names the first. `intent index status` lists them all,
-  /// with each file of this language and reason that the question does not
-  /// count.
+  /// of which `paths` names the first. `intent index status --all` lists them
+  /// all, with each file of this language and reason that the question does
+  /// not count.
   #[serde(default)]
   pub paths_total: usize,
   /// The lines of the parse errors of each file that `paths` names, for the
@@ -968,11 +1077,6 @@ pub struct Unindexed {
   #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
   pub error_lines: BTreeMap<String, Vec<crate::index::LineRange>>,
 }
-
-/// How many files an unindexed entry names before it counts the rest (cc's
-/// ruling, the design's section 4). A bound on the answer, not a
-/// measurement: `intent index status` lists every one.
-pub const UNINDEXED_NAMED: usize = 20;
 
 impl Unindexed {
   /// A file with no source language, for an outline of it.
@@ -990,8 +1094,8 @@ impl Unindexed {
   ///
   /// **THE PATHS ARE THE REMEDY.** The words name the files to grep, so a
   /// reader greps those and trusts the index for every other file. A count
-  /// that the words do not name points to `intent index status`, which lists
-  /// every file.
+  /// that the words do not name points to `intent index status --all`, which
+  /// lists every file.
   pub fn words(&self) -> String {
     let Some(lang) = &self.lang else {
       return "the index gives this file no language: neither its extension nor its first line names a language that the index knows. Read the file.".to_string();
@@ -1014,7 +1118,7 @@ impl Unindexed {
         format!("{total} ")
       };
       return format!(
-        "the index {reads} {count}{lang} {files} that this question can reach ({reason}). intent index status lists them."
+        "the index {reads} {count}{lang} {files} that this question can reach ({reason}). intent index status --all lists them."
       );
     }
     // Issue Ie56432d: a file whose error lines are known is read on those
@@ -1037,11 +1141,9 @@ impl Unindexed {
       "the index {reads} {total} {lang} {files} that this question can reach ({reason}): {}. {remedy}",
       named.join(", ")
     );
-    let more = total - shown.len();
-    if more > 0 {
-      words.push_str(&format!(
-        " And {more} more: intent index status lists them all."
-      ));
+    if let Some(rest) = the_rest(total, shown.len()) {
+      words.push(' ');
+      words.push_str(&rest);
     }
     words
   }
@@ -1111,7 +1213,7 @@ pub fn unindexed_for<'a>(
     .into_iter()
     .map(|((lang, reason), mut rows)| {
       rows.sort_unstable_by(|a, b| a.path.cmp(&b.path));
-      let named = &rows[..rows.len().min(UNINDEXED_NAMED)];
+      let named = &rows[..rows.len().min(PATHS_NAMED)];
       Unindexed {
         lang: Some(lang.to_string()),
         reason: reason.to_string(),
@@ -2247,14 +2349,14 @@ mod tests {
     );
   }
 
-  /// ST4ef9a52 AT-f1c524c5.1: an entry names its first [`UNINDEXED_NAMED`]
+  /// ST4ef9a52 AT-f1c524c5.1: an entry names its first [`PATHS_NAMED`]
   /// files, in path order, and counts them all.
   #[cfg(feature = "lang-rust")]
   #[test]
   fn an_entry_names_its_first_files_and_counts_them_all() {
     use crate::index::symbols::reason::PARSE_ERRORS;
     let declared = ["rust".to_string()];
-    let paths: Vec<String> = (0..=UNINDEXED_NAMED)
+    let paths: Vec<String> = (0..=PATHS_NAMED)
       .rev()
       .map(|n| format!("src/f{n:03}.rs"))
       .collect();
@@ -2268,7 +2370,7 @@ mod tests {
     };
     let mut sorted = paths.clone();
     sorted.sort();
-    assert_eq!(entry.paths, sorted[..UNINDEXED_NAMED].to_vec());
+    assert_eq!(entry.paths, sorted[..PATHS_NAMED].to_vec());
     assert_eq!(entry.paths_total, paths.len());
   }
 
@@ -2456,7 +2558,7 @@ mod tests {
       ),
       (
         entry(NO_GRAMMAR, &["a", "b", "c"], 15),
-        "the index names no symbols in 15 shell files that this question can reach (no-grammar): a, b, c. Grep those files. And 12 more: intent index status lists them all.",
+        "the index names no symbols in 15 shell files that this question can reach (no-grammar): a, b, c. Grep those files. And 12 more: intent index status --all lists them all.",
       ),
       (
         entry(UNPARSABLE, &["a", "b"], 2),
@@ -2536,34 +2638,86 @@ mod tests {
     );
   }
 
-  /// Issue 0430: a skip by policy is listed and leaves the answer whole; a
+  /// Issue 0430: a skip by policy is counted and leaves the answer whole; a
   /// skip that hid text, or a reason this build does not know, does not.
+  /// Issue Ia8b69ff: one entry for each reason, and only a gap names files,
+  /// its first [`PATHS_NAMED`] in path order, beside the count of them all.
   #[test]
   fn only_a_skip_that_hid_text_makes_the_answer_incomplete() {
+    let skipped = |path: &str, reason: &str| crate::index::Row {
+      skipped_reason: Some(reason.to_string()),
+      ..held(path, None, None)
+    };
+    let planted = |rows: &[crate::index::Row], reason: &str| -> Vec<String> {
+      let mut paths: Vec<String> = rows
+        .iter()
+        .filter(|row| row.skipped_reason.as_deref() == Some(reason))
+        .map(|row| row.path.clone())
+        .collect();
+      paths.sort();
+      paths
+    };
+    let policy = [
+      skipped("assets/logo.png", SkipReason::Binary.as_str()),
+      skipped("assets/icon.png", SkipReason::Binary.as_str()),
+      skipped("bin/int", SkipReason::Symlink.as_str()),
+    ];
     let mut freshness = IndexFreshness::new(BTreeMap::new(), true);
-    freshness.mark_skipped("assets/logo.png", SkipReason::Binary.as_str());
-    freshness.mark_skipped("bin/int", SkipReason::Symlink.as_str());
+    freshness.skipped = skipped_for(&policy, &SearchQuery::default());
     assert!(
       freshness.complete(),
       "a binary and a symlink hold no text a query could match: {:?}",
       freshness.skipped
     );
-    assert_eq!(freshness.skipped.len(), 2, "both are still listed");
+    for reason in [SkipReason::Binary.as_str(), SkipReason::Symlink.as_str()] {
+      let entry = freshness.skipped.iter().find(|skip| skip.reason == reason);
+      assert_eq!(
+        entry.map(|skip| (skip.paths.len(), skip.paths_total)),
+        Some((0, planted(&policy, reason).len())),
+        "`{reason}` is counted and names no file: {:?}",
+        freshness.skipped
+      );
+    }
+    let bin = SearchQuery {
+      path: Some("bin/**".to_string()),
+      ..SearchQuery::default()
+    };
+    assert_eq!(
+      skipped_for(&policy, &bin)
+        .iter()
+        .map(|skip| skip.reason.as_str())
+        .collect::<Vec<_>>(),
+      vec![SkipReason::Symlink.as_str()],
+      "the path glob narrows the reach"
+    );
 
     for reason in [
       SkipReason::TooLarge.as_str(),
       SkipReason::Unreadable.as_str(),
       "a-later-reason",
     ] {
+      let mut rows: Vec<crate::index::Row> = (0..=PATHS_NAMED)
+        .rev()
+        .map(|n| skipped(&format!("vendor/f{n:03}.json"), reason))
+        .collect();
+      rows.extend(policy.iter().cloned());
       let mut partial = freshness.clone();
-      partial.mark_skipped("vendor/huge.json", reason);
+      partial.skipped = skipped_for(&rows, &SearchQuery::default());
       assert!(!partial.complete(), "`{reason}` leaves a gap");
-      assert_eq!(
-        partial
-          .gaps()
-          .map(|skip| skip.path.as_str())
-          .collect::<Vec<_>>(),
-        vec!["vendor/huge.json"]
+      let gaps: Vec<&Skipped> = partial.gaps().collect();
+      let [gap] = gaps.as_slice() else {
+        panic!("one reason leaves a gap: {gaps:?}");
+      };
+      let every = planted(&rows, reason);
+      assert_eq!(gap.paths, every[..PATHS_NAMED].to_vec(), "the first files");
+      assert_eq!(gap.paths_total, every.len(), "and the count of them all");
+      let more = every.len() - PATHS_NAMED;
+      assert!(
+        gap.words().ends_with(&format!(
+          "And {more} more: intent index status --all lists them all."
+        )),
+        "{}",
+        gap.words()
       );
     }
   }
@@ -2939,7 +3093,7 @@ mod tests {
     assert_eq!(json["stale_total"], 8);
     assert!(
       resolution_words("rust", &bounded).ends_with(
-        "stale: src/f0.rs, src/f1.rs, src/f2.rs, src/f3.rs, src/f4.rs and 3 more -- `intent index status` lists them all"
+        "stale: src/f0.rs, src/f1.rs, src/f2.rs, src/f3.rs, src/f4.rs and 3 more -- `intent index status --all` lists them all"
       ),
       "{}",
       resolution_words("rust", &bounded)

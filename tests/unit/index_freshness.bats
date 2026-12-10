@@ -73,3 +73,27 @@ def_answer() {
   run intent_index_answers_for "$envelope" "src"
   [ "$status" -ne 0 ]
 }
+
+# Issue Ia8b69ff: a binary skip is counted and hides no path; a skip that hides
+# text hides the paths it names, and every path once it counts more than it
+# names; an entry from an Intent older than 3.7.1 hides the path it names.
+@test "a skip hides the paths it names, and a binary skip hides none" {
+  printf 'PNG\0\1' > src/logo.png
+  "$INTENT_BIN" index rebuild >/dev/null 2>&1
+  # Past the fast path, so the rule itself decides.
+  envelope="$("$INTENT_BIN" search kestrel --json | jq -c '.index.complete = false')"
+  # The control: the binary is counted, and its entry names no path.
+  printf '%s' "$envelope" | jq -e '.index.skipped | any(.reason == "binary" and .paths == [] and .paths_total > 0)'
+  intent_index_answers_for "$envelope" "src"
+  gap="$(printf '%s' "$envelope" | jq -c '(.index.skipped[] | select(.reason == "binary")) |= (.reason = "unreadable" | .paths = ["src/logo.png"] | .paths_total = (.paths | length))')"
+  run intent_index_answers_for "$gap" "src"
+  [ "$status" -ne 0 ]
+  intent_index_answers_for "$gap" "lib"
+  cut="$(printf '%s' "$gap" | jq -c '(.index.skipped[] | select(.reason == "unreadable")) |= (.paths_total = (.paths | length) + 1)')"
+  run intent_index_answers_for "$cut" "lib"
+  [ "$status" -ne 0 ]
+  older="$(printf '%s' "$envelope" | jq -c '.index.skipped = [{"path": "src/logo.png", "reason": "binary"}]')"
+  run intent_index_answers_for "$older" "src"
+  [ "$status" -ne 0 ]
+  intent_index_answers_for "$older" "lib"
+}

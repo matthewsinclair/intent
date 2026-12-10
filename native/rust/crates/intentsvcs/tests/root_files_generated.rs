@@ -18,9 +18,10 @@
 //! A generator that kept everything fails those, and one that kept nothing
 //! fails the positive arms -- neither can pass by being lazy in one direction.
 
+use intentsvcs::index::status::PATHS_NAMED;
 use intentsvcs::project::Config;
 use intentsvcs::rootfiles::{self, Fault};
-use intentsvcs::search::{UNINDEXED_NAMED, rule, rules_missing_from};
+use intentsvcs::search::{rule, rules_missing_from};
 use intentsvcs::sync::ROOT_FILES;
 use intentsvcs::views::RenderContext;
 use testkit::repo_root;
@@ -652,7 +653,7 @@ fn each_template_carries_the_finding_code_rule_from_its_one_home() {
     missing.is_empty(),
     "_AGENTS.md's Finding code section does not carry {missing:?}:\n{agents}"
   );
-  let cap = format!("up to {UNINDEXED_NAMED} files");
+  let cap = format!("up to {PATHS_NAMED} files");
   assert!(
     agents.contains(&cap),
     "_AGENTS.md's Finding code section does not say `{cap}`:\n{agents}"

@@ -1701,38 +1701,15 @@ fn tool_answer(
     }
     "index status" => {
       let status = f.index_status()?;
-      let mut skipped = serde_json::Map::new();
-      for reason in intentsvcs::index::status::REASONS {
-        let paths = status
-          .skipped
-          .get(reason.as_str())
-          .cloned()
-          .unwrap_or_default();
-        skipped.insert(reason.as_str().to_string(), json!(paths));
-      }
-      Ok(json!({
-        "held": status.held,
-        // The per-language readiness travels to the tool too: an agent deciding
-        // whether a structural answer can be empty-for-a-reason needs it more
-        // than a human does, because it cannot ask a follow-up question.
-        "grammars": status.grammars,
-        "skipped": skipped,
-        // Level 3 per language (ST0076 WP-05): an agent weighing a resolved
-        // caller list needs the stale paths as much as the counts, and the
-        // cause and remedy of a language that is not current (issue I58ea971).
-        "resolution": intentsvcs::search::resolution_report(&status.resolution),
-        // ST0090 WP-01: when the index was last reconciled, as the CLI's
-        // report names it.
-        "reconciled_at": status.reconciled_at,
-        // ST4ef9a52, WP 1e95293d: whether the index has read the whole tree,
-        // and every held file it did not parse, by language and reason, as
-        // the CLI's report gives them. A search answer names a few and points
-        // here.
-        "built": status.built(),
-        "built_at": status.built_at,
-        "unindexed": status.unindexed,
-        "empty": status.is_empty(),
-      }))
+      // **THE TERMINAL'S REPORT, AND NO SECOND ASSEMBLY OF IT** (issue
+      // Ia8b69ff): each list names its first paths and counts them all, and
+      // `all` and `path` reach the tool as `--all` and `--path` reach the
+      // terminal.
+      let listing = intentsvcs::index::status::Listing {
+        all: opt_b(path, map, "all")?,
+        path: opt_s(path, map, "path")?.map(str::to_string),
+      };
+      val(path, &intentsvcs::index::status::report(&status, &listing))
     }
     "export" => {
       let format = opt_s(path, map, "format")?;

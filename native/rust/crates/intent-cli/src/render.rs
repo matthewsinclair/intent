@@ -4286,11 +4286,10 @@ fn report_search(
     for stale in &answer.index.stale {
       eprintln!("warning: {stale} has changed since it was indexed -- its hits carry no line");
     }
+    // Issue Ia8b69ff: one note for each reason that left a gap, naming its
+    // first files and counting the rest.
     for skipped in answer.index.gaps() {
-      eprintln!(
-        "note: {} was not indexed -- {}",
-        skipped.path, skipped.reason
-      );
+      eprintln!("note: {}", skipped.words());
     }
     // Issue 0548: a language a structural answer could not see.
     for unindexed in &answer.index.unindexed {
@@ -5680,7 +5679,12 @@ fn index(m: &ArgMatches) -> Result<(), Failure> {
     Some(("status", m)) => {
       let f = open()?;
       let status = f.index_status().map_err(fail)?;
-      report_index(&status, m.get_flag("json"), false)
+      // Issue Ia8b69ff: which paths each list names.
+      let listing = intentsvcs::index::status::Listing {
+        all: m.get_flag("all"),
+        path: m.get_one::<String>("path").cloned(),
+      };
+      report_index(&status, &listing, m.get_flag("json"), false)
     }
     Some(("rebuild", m)) => {
       // **THE ONE VERB THAT OPENS THROUGH THE REPAIR** (issue 0453): every
@@ -5688,7 +5692,8 @@ fn index(m: &ArgMatches) -> Result<(), Failure> {
       // ordinary way refused behind the damage it exists to repair.
       let mut f = open_for(StoreNeed::IndexRepair)?;
       let status = f.index_rebuild().map_err(fail)?;
-      report_index(&status, m.get_flag("json"), true)
+      let listing = intentsvcs::index::status::Listing::default();
+      report_index(&status, &listing, m.get_flag("json"), true)
     }
     Some(("resolve", m)) => {
       let mut f = open()?;
@@ -5741,8 +5746,14 @@ fn report_resolved(
       Err(Failure::Verdict)
     };
   }
+  // A resolve lists every stale path, as it did: the cap is the status
+  // report's (issue Ia8b69ff), and a run that stored leaves few.
+  let every = intentsvcs::index::status::Listing {
+    all: true,
+    path: None,
+  };
   for (lang, run) in &outcome.resolution {
-    for line in resolution_lines(lang, run) {
+    for line in resolution_lines(lang, run, &every) {
       println!("{line}");
     }
   }
@@ -5776,10 +5787,14 @@ fn report_resolved(
 /// (ST0090 WP-01, AC-01.2): `Run::language_state`, never the run's own word,
 /// which read `current` above the stale list below it (issue 0664).
 ///
-/// **THE STALE PATHS ARE LISTED, NEVER COUNTED**, for the reason the skipped
-/// paths are: the reader wants to know whether the file in front of them is
-/// one of them.
-fn resolution_lines(lang: &str, run: &intentsvcs::index::resolved::Run) -> Vec<String> {
+/// **THE STALE PATHS ARE NAMED, NEVER ONLY COUNTED**, for the reason the
+/// skipped paths are: the reader wants to know whether the file in front of
+/// them is one of them. `listing` says which it names (issue Ia8b69ff).
+fn resolution_lines(
+  lang: &str,
+  run: &intentsvcs::index::resolved::Run,
+  listing: &intentsvcs::index::status::Listing,
+) -> Vec<String> {
   let t = &run.tally;
   let mut lines = vec![format!(
     "resolution: {lang}  {}  {}",
@@ -5824,11 +5839,12 @@ fn resolution_lines(lang: &str, run: &intentsvcs::index::resolved::Run) -> Vec<S
       ));
     }
   }
-  match run.stale.len() {
+  let stale = listing.named(&run.stale);
+  match stale.paths_total {
     0 => lines.push("  stale: none".to_string()),
     n => {
       lines.push(format!("  stale: {n}"));
-      lines.extend(run.stale.iter().map(|path| format!("    {path}")));
+      lines.extend(named_lines(&stale, "    ", str::to_string));
     }
   }
   // **A LANGUAGE THAT IS NOT CURRENT ENDS ON ITS REMEDY** (issue I58ea971), in
@@ -5842,11 +5858,11 @@ fn resolution_lines(lang: &str, run: &intentsvcs::index::resolved::Run) -> Vec<S
 
 /// One rendering for both verbs.
 ///
-/// **THE SKIPPED PATHS ARE THE ANSWER AND ARE NEVER COLLAPSED TO A COUNT**
-/// (AC-18.2, and cc asked for it explicitly). `3 skipped` is silence with a
-/// number on it: the operator looking for one file still cannot tell whether it
-/// is among them, which is the question they came with. A count belongs in a
-/// commit message, not on a surface a person reads to find something.
+/// **EACH LIST NAMES ITS FIRST PATHS AND COUNTS THEM ALL** (AC-18.2; issue
+/// Ia8b69ff). A count alone is silence with a number on it: the operator
+/// looking for one file cannot tell whether it is among them. A list of every
+/// path can be too large to read, so each list names its first paths, and
+/// `--all` and `--path` name the rest. `listing` says which it names.
 ///
 /// **A REASON WITH NOTHING UNDER IT IS STILL NAMED.** `index::status::REASONS`
 /// carries the four in report order, and printing only the reasons that fired
@@ -5854,40 +5870,23 @@ fn resolution_lines(lang: &str, run: &intentsvcs::index::resolved::Run) -> Vec<S
 /// build does not check for symlinks".
 fn report_index(
   status: &intentsvcs::index::status::Status,
+  listing: &intentsvcs::index::status::Listing,
   json: bool,
   rebuilt: bool,
 ) -> Result<(), Failure> {
+  let report = intentsvcs::index::status::report(status, listing);
   if json {
-    let held: serde_json::Map<String, serde_json::Value> = status
-      .held
-      .iter()
-      .map(|(corpus, n)| (corpus.clone(), serde_json::json!(n)))
-      .collect();
-    let skipped: serde_json::Map<String, serde_json::Value> = intentsvcs::index::status::REASONS
-      .iter()
-      .map(|reason| {
-        let paths = status
-          .skipped
-          .get(reason.as_str())
-          .cloned()
-          .unwrap_or_default();
-        (reason.as_str().to_string(), serde_json::json!(paths))
+    // **THE TOOL'S REPORT, WITH `rebuilt` BESIDE IT**, which only this face's
+    // rebuild can say (issue Ia8b69ff).
+    let rendered = serde_json::to_value(&report)
+      .map(|mut value| {
+        if let Some(object) = value.as_object_mut() {
+          object.insert("rebuilt".to_string(), serde_json::json!(rebuilt));
+        }
+        value
       })
-      .collect();
-    let rendered = serde_json::to_string_pretty(&serde_json::json!({
-      "held": held,
-      "grammars": status.grammars,
-      "skipped": skipped,
-      "sizes": status.sizes,
-      "resolution": intentsvcs::search::resolution_report(&status.resolution),
-      "reconciled_at": status.reconciled_at,
-      "built": status.built(),
-      "built_at": status.built_at,
-      "unindexed": status.unindexed,
-      "empty": status.is_empty(),
-      "rebuilt": rebuilt,
-    }))
-    .map_err(|e| {
+      .and_then(|value| serde_json::to_string_pretty(&value))
+      .map_err(|e| {
       Failure::Error(format!(
         "error: the index summary could not be rendered: {e}\n  remedy: this is a fault in the CLI rather than in the index or the store."
       ))
@@ -5929,39 +5928,59 @@ fn report_index(
     println!("size: {family}  {bytes} bytes");
   }
   for reason in intentsvcs::index::status::REASONS {
-    let paths = status.skipped.get(reason.as_str());
-    match paths {
+    let named = report
+      .skipped
+      .get(reason.as_str())
+      .filter(|named| named.paths_total > 0);
+    match named {
       None => println!("skipped: {}  none", reason.as_str()),
-      Some(paths) => {
-        println!("skipped: {}  {}", reason.as_str(), paths.len());
-        for path in paths {
-          println!("  {path}");
+      Some(named) => {
+        println!("skipped: {}  {}", reason.as_str(), named.paths_total);
+        for line in named_lines(named, "  ", str::to_string) {
+          println!("{line}");
         }
       }
     }
   }
   // **EACH FILE THE INDEX HOLDS AND DID NOT PARSE, BY LANGUAGE AND REASON**
   // (ST4ef9a52, WP 1e95293d), in the form of the skipped block. A search
-  // names a few of them and points here, so this lists them all.
-  if status.unindexed.is_empty() {
+  // names a few of them and points here.
+  if report.unindexed.is_empty() {
     println!("unindexed: none");
   }
-  for (lang, reasons) in &status.unindexed {
+  for (lang, reasons) in &report.unindexed {
     for (reason, files) in reasons {
-      println!("unindexed: {lang} {reason}  {}", files.paths.len());
+      println!("unindexed: {lang} {reason}  {}", files.named.paths_total);
       // Issue Ie56432d: a file with parse errors names their lines.
-      for path in &files.paths {
-        let lines = files.error_lines.get(path).map(Vec::as_slice);
-        println!("  {}", intentsvcs::index::with_lines(path, lines));
+      let shown = |path: &str| {
+        intentsvcs::index::with_lines(path, files.error_lines.get(path).map(Vec::as_slice))
+      };
+      for line in named_lines(&files.named, "  ", shown) {
+        println!("{line}");
       }
     }
   }
   for (lang, run) in &status.resolution {
-    for line in resolution_lines(lang, run) {
+    for line in resolution_lines(lang, run, listing) {
       println!("{line}");
     }
   }
   Ok(())
+}
+
+/// A list's paths and then the line that counts the rest, each set in by
+/// `indent` (issue Ia8b69ff). `shown` gives the line for each path.
+fn named_lines<'a>(
+  named: &'a intentsvcs::index::status::Named,
+  indent: &'a str,
+  shown: impl Fn(&str) -> String + 'a,
+) -> impl Iterator<Item = String> + 'a {
+  named
+    .paths
+    .iter()
+    .map(move |path| shown(path))
+    .chain(named.rest())
+    .map(move |line| format!("{indent}{line}"))
 }
 
 /// AC-06.2: the health report.
@@ -19277,7 +19296,11 @@ mod tests {
       stale: Vec::new(),
     };
     assert_eq!(
-      resolution_lines("elixir", &run),
+      resolution_lines(
+        "elixir",
+        &run,
+        &intentsvcs::index::status::Listing::default()
+      ),
       vec![
         "resolution: elixir  current  elixir".to_string(),
         "  stored: run 2 at 2026-09-17T12:00:00Z  joined 0 of 30 files  matched 0  unmatched 0  dropped 0  ambiguous 0".to_string(),
@@ -19308,8 +19331,9 @@ mod tests {
       tally: Tally::default(),
       stale: stale.iter().map(|path| path.to_string()).collect(),
     };
+    let listing = intentsvcs::index::status::Listing::default();
     let first = |run: &Run| {
-      resolution_lines("rust", run)
+      resolution_lines("rust", run, &listing)
         .into_iter()
         .next()
         .expect("a first line")
@@ -19329,7 +19353,7 @@ mod tests {
       "a run that did not store keeps its own word whatever is stale"
     );
     assert_eq!(
-      resolution_lines("rust", &run(CURRENT, &["src/two.rs"]))
+      resolution_lines("rust", &run(CURRENT, &["src/two.rs"]), &listing)
         .last()
         .map(String::as_str),
       Some(

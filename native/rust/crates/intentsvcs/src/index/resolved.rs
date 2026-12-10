@@ -367,9 +367,10 @@ pub struct Run {
   /// Paths whose rows were resolved against written rows the index no longer
   /// holds, in path order: the file's bytes moved, or the extractor did.
   ///
-  /// **PATHS, NOT A COUNT**, for the reason `index status` lists its skipped
+  /// **PATHS, NOT A COUNT**, for the reason `index status` names its skipped
   /// files: a reader deciding whether a caller list can be trusted needs to
-  /// know whether the file in front of them is one of them.
+  /// know whether the file in front of them is one of them. A status report
+  /// names the first of them and counts them all ([`NamedRun`]).
   pub stale: Vec<String>,
 }
 
@@ -401,25 +402,31 @@ impl Run {
 /// name, and the last run's own word stays readable as `outcome`. The
 /// destructuring names every field, so a field added to `Run` does not compile
 /// until this says where it goes.
-impl serde::Serialize for Run {
-  fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-    #[derive(serde::Serialize)]
-    struct Shape<'a> {
-      state: &'a str,
-      outcome: &'a str,
-      tool: &'a str,
-      path: &'a Option<String>,
-      line: &'a Option<u32>,
-      detail: &'a Option<String>,
-      resolved_at: &'a Option<String>,
-      run: &'a u64,
-      files: &'a u64,
-      joined: &'a u64,
-      symbols_version: &'a Option<i64>,
-      #[serde(flatten)]
-      tally: &'a Tally,
-      stale: &'a [String],
-    }
+#[derive(serde::Serialize)]
+struct Shape<'a> {
+  state: &'a str,
+  outcome: &'a str,
+  tool: &'a str,
+  path: &'a Option<String>,
+  line: &'a Option<u32>,
+  detail: &'a Option<String>,
+  resolved_at: &'a Option<String>,
+  run: &'a u64,
+  files: &'a u64,
+  joined: &'a u64,
+  symbols_version: &'a Option<i64>,
+  #[serde(flatten)]
+  tally: &'a Tally,
+  stale: &'a [String],
+  #[serde(skip_serializing_if = "Option::is_none")]
+  stale_total: Option<usize>,
+}
+
+impl Run {
+  /// The run's JSON shape, naming `stale` of its stale paths, with
+  /// `stale_total` beside them where it is given. `state` is the whole run's,
+  /// whatever `stale` names.
+  fn shape<'a>(&'a self, stale: &'a [String], stale_total: Option<usize>) -> Shape<'a> {
     let Run {
       state,
       tool,
@@ -432,24 +439,51 @@ impl serde::Serialize for Run {
       joined,
       symbols_version,
       tally,
-      stale,
+      stale: _,
     } = self;
+    Shape {
+      state: self.language_state(),
+      outcome: state,
+      tool,
+      path,
+      line,
+      detail,
+      resolved_at,
+      run,
+      files,
+      joined,
+      symbols_version,
+      tally,
+      stale,
+      stale_total,
+    }
+  }
+}
+
+impl serde::Serialize for Run {
+  fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+    serde::Serialize::serialize(&self.shape(&self.stale, None), serializer)
+  }
+}
+
+/// A run as `intent index status` reports it: its stale paths named as the
+/// report's [`crate::index::status::Listing`] names them, with `stale_total`
+/// beside them (issue Ia8b69ff).
+///
+/// **THE STATE IS THE WHOLE RUN'S.** A report narrowed to a path that holds
+/// no stale file still says `stale` for a run that has stale files elsewhere.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct NamedRun<'a> {
+  pub run: &'a Run,
+  pub stale: crate::index::status::Named,
+}
+
+impl serde::Serialize for NamedRun<'_> {
+  fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
     serde::Serialize::serialize(
-      &Shape {
-        state: self.language_state(),
-        outcome: state,
-        tool,
-        path,
-        line,
-        detail,
-        resolved_at,
-        run,
-        files,
-        joined,
-        symbols_version,
-        tally,
-        stale: stale.as_slice(),
-      },
+      &self
+        .run
+        .shape(&self.stale.paths, Some(self.stale.paths_total)),
       serializer,
     )
   }

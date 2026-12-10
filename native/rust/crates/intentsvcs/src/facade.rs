@@ -6914,27 +6914,12 @@ impl Facade {
 
     // Issue 0370: a file the index holds as skipped is part of the answer's
     // freshness, scoped by the filters as staleness is, so a miss inside one is
-    // never a confident miss.
+    // never a confident miss. Issue Ia8b69ff: one entry for each reason.
     if Tier::Lexical.asked(&ask.tiers)
       && (ask.kinds.is_empty() || ask.kinds.contains(&HitKind::File))
     {
-      for row in self.store.index_files().map_err(FacadeError::Store)? {
-        let Some(reason) = row.skipped_reason else {
-          continue;
-        };
-        let in_path = ask
-          .path
-          .as_deref()
-          .is_none_or(|glob| crate::search::glob_matches(glob, &row.path));
-        let in_lang = ask.langs.is_empty()
-          || row
-            .lang
-            .as_deref()
-            .is_some_and(|lang| ask.langs.iter().any(|asked| asked == lang));
-        if in_path && in_lang {
-          index.mark_skipped(row.path, reason.as_str());
-        }
-      }
+      let rows = self.store.index_files().map_err(FacadeError::Store)?;
+      index.skipped = crate::search::skipped_for(&rows, ask);
     }
 
     let mut hits = Vec::new();

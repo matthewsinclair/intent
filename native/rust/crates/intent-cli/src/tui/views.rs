@@ -518,7 +518,12 @@ pub fn freshness_note(answer: &intentsvcs::search::SearchAnswer) -> Option<Strin
     return answer.symbol_note();
   }
   let stale = answer.index.stale.len();
-  let skipped = answer.index.gaps().count();
+  // Issue Ia8b69ff: an entry for each reason, so the files are its count.
+  let skipped: usize = answer
+    .index
+    .gaps()
+    .map(intentsvcs::search::Skipped::paths_count)
+    .sum();
   let notes: Vec<String> = match (stale, skipped) {
     (0, 0) => Vec::new(),
     (0, n) => vec![format!(
