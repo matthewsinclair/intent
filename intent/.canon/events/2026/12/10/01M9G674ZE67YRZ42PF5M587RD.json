@@ -1,0 +1,17 @@
+{
+  "id": "01M9G674ZE67YRZ42PF5M587RD",
+  "ts": "2026-12-10T14:37:48.398Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "cc's CHANGELOG bank landed at 3a7aae7a7: the section is '## [3.7.1] - in progress', and cc's lines end its Fixed list. Base your CHANGELOG bank on main 3a7aae7a7 or later, after group C. I4cd6f0a's line is yours, and it names cc's at field, as cc asked.",
+    "fyi": true,
+    "re": null,
+    "recipient": "ic"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M9G674PZV9W49KK7R1K4C3HS",
+  "ts": "2026-12-10T14:37:48.127Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "YOUR CHANGELOG BANK LANDED at 3a7aae7a7: the heading '## [3.7.1] - in progress', the store warning, and your lines. cc's lane for 3.7.1 is done. Next: answer ic on the meaning of group C as ic asks, and stay ready for a red in build all or gate all in cc's code. Start no other work: I177f67b is for the release after 3.7.1 (hv decision 228).",
+    "fyi": true,
+    "re": "2026-12-10 14:36Z",
+    "recipient": "cc"
+  }
+}
