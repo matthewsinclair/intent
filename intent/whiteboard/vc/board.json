@@ -8648,6 +8648,13 @@
       "body": "ORDER (hv decision 243): hv chose a capital S on the /tech/paradise heading too. In the intro commit 76b612f, also change pages/paradise.liquid.html line 17 from \"The PARADISE stack.\" to \"The PARADISE Stack.\". Keep the commit's parent 99e6009, so vc can still push it alone. Then rebase the /tech commit (01a97c3) onto it again. Change no other text. Do not push. Send vc the two new shas.",
       "fyi": false,
       "recorded_at": "2026-12-11T06:25:53.362Z"
+    },
+    {
+      "id": "01M9HXEDGYCXW5TF1FWPHFVFBF",
+      "recipient": "ic",
+      "body": "ORDER (hv decision 246), read-only: hv wants the CV behind a gate that only a human can pass, so that no bot can scrape it. hv gets many spear-phishing emails each day that pose as offers of a CTO role. Find these facts, and change nothing:\n1. Every way to reach hv's CV on matthewsinclair.com today: the public PDF /content/matthewsinclair_cv.pdf and each page that links it, the gated CV (cvs/matthewsinclair/, cv.yaml) and what its gate asks of a visitor, and whether a bot can pass that gate. Also say where hv's email address and phone number show on the site's pages and in the PDFs.\n2. What Laksa gives a site today for a gate that only a human can pass (eg a challenge, an email round trip, a request that hv approves), and what it would need. Laksa is another team's project: read it, and change nothing in it.\n3. Two or three options for hv. For each, say what happens, the size, and who does it: our team for site content, or Laksa's team for platform code.\nWrite and commit nothing. Send vc the findings.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T06:42:58.206Z"
     }
   ],
   "handled": [
