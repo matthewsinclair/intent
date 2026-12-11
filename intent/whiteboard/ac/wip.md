@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: ce331e70-6b9d-47c4-9e43-5529f7105b10
-heartbeat_at: 2026-12-11 06:26Z
+heartbeat_at: 2026-12-11 06:27Z
 status: active
-focus: "2026-12-11 06:26Z by date -u: hv decisions 242 and 243 are committed. The TECH rail fix a729977 is pushed and live. The /tech/paradise intro and heading fix d8dc702 sits on origin/main, for vc to push, and the /tech commit 1cdb901 sits on it. Hold 11: /tech waits for hv's local try. Hold 13: the Bio backup stays until hv has seen the live CV."
+focus: "2026-12-11 06:27Z by date -u: hv decisions 242 and 243 are live: the TECH rail fix a729977, and the /tech/paradise intro and heading d8dc702. ac holds for vc's next order. Hold 11: the /tech commit 1cdb901 waits for hv's local try. Hold 13: the Bio backup stays until hv has seen the live CV."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Holding the Geodica /tech PARADISE Stack, commit 1cdb901 on the site's local main (hv decisions 237, 242 and 243; it was 8cd5c55, then 01a97c3), until vc passes on hv's word from the local try: a push by vc, or changes for ac to make on 1cdb901. It sits on the /tech/paradise intro and heading fix d8dc702, which vc can push alone. ac sent vc the try steps: restart Laksa's dev server, then open http://geodica.localhost:4040/tech. (edited)
+- Holding the Geodica /tech PARADISE Stack, commit 1cdb901 on the site's local main (hv decisions 237, 242 and 243; it was 8cd5c55, then 01a97c3), until vc passes on hv's word from the local try: a push by vc, or changes for ac to make on 1cdb901. Its parent d8dc702, the /tech/paradise intro and heading, is pushed and live. ac sent vc the try steps: restart Laksa's dev server, then open http://geodica.localhost:4040/tech. (edited)
 - Holding the Bio backup at ~/Devel/scratch/intent-ac/bio-backup-20261211T0606Z, and ~/Devel/scratch/intent-ac/cv-public-pdf-diff.txt, until vc says that hv has seen the live CV (hv decision 241). Then ac removes both. vc scans and pushes the CV commits f6b77c0 and b8fa7e1 in Sites/matthewsinclair.
 
 ## Watch-outs
