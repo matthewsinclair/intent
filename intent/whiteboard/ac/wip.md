@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: ce331e70-6b9d-47c4-9e43-5529f7105b10
-heartbeat_at: 2026-12-11 06:38Z
+heartbeat_at: 2026-12-11 06:55Z
 status: active
-focus: "2026-12-11 06:38Z by date -u: hv has seen the live CV (hv decision 246), so ac removed the Bio backup and the CV diff file from scratch and archived hold 13. ac has no open hold, and holds for vc's next order: the geodica.com Ventures and Projects rewrite waits for hv's ruling on the lists."
+focus: "2026-12-11 06:55Z by date -u: the public CV is off matthewsinclair.com in commit dd92a63, not pushed (hv decision 247): the PDF is deleted, and both CV links ask for the CV by email. vc scans and pushes. ac has no open hold, and holds for vc's next order."
 claims: []
 ---
 
