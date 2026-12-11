@@ -1,9 +1,9 @@
 ---
 st_id: STb92d4cd
 title: Move Intent's GitHub home to the builtwith-intent org
-status: WIP
+status: Completed
 created: 2026-12-07
-completed:
+completed: 2026-12-11
 ---
 
 # STb92d4cd: Move Intent's GitHub home to the builtwith-intent org

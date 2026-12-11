@@ -2,7 +2,7 @@
 wp_id: WP-ae54
 title: E: Other projects' teams hear of the move
 scope: XS
-status: WIP
+status: Done
 ---
 
 # WP-ae54: E: Other projects' teams hear of the move

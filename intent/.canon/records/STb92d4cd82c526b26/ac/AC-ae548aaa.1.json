@@ -1,8 +1,9 @@
 {
   "id": "AC-ae548aaa.1",
-  "text": "vc sent one notice through the Desk that names each team's files from design.md section 6, and the Desk confirmed that it reached each named team.",
+  "text": "vc sent one notice through the Desk that names each team's files from design.md section 6, and for each named team the Desk confirmed that the notice reached it or holds the notice for that team's next start (hv decision 257).",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "hv decision 257 (hv's board, recorded 2026-12-11 08:54Z by date -u): the notice's last 4 rows (Cybri, Herdrtool, Baize, Arca) do not hold package E open, and the Desk holds the notice for each of those teams and delivers it at that team's next start. vc sent the notice through the Desk on 2026-12-10 (2a3b071f0)."
   }
 }

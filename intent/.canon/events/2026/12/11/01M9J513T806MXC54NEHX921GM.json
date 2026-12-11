@@ -1,0 +1,14 @@
+{
+  "id": "01M9J513T806MXC54NEHX921GM",
+  "ts": "2026-12-11T08:55:30.890Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "STb92d4cd82c526b26/AC-ae548aaa.1"
+  },
+  "payload": {
+    "evidence": "hv decision 257 (hv's board, recorded 2026-12-11 08:54Z by date -u): the notice's last 4 rows (Cybri, Herdrtool, Baize, Arca) do not hold package E open, and the Desk holds the notice for each of those teams and delivers it at that team's next start. vc sent the notice through the Desk on 2026-12-10 (2a3b071f0)."
+  }
+}
