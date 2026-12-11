@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- hv decision 235, the Projects page on builtwithintent.dev: committed in Sites/intent at 39c1505, local, not pushed. Next: the molt and devbin URLs from vc, then hv's try on a local Laksa server. vc pushes on hv's word.
+_(none)_
 
 ## TODO
 
