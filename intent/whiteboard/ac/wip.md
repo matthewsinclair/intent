@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: ce331e70-6b9d-47c4-9e43-5529f7105b10
-heartbeat_at: 2026-12-11 06:55Z
+heartbeat_at: 2026-12-11 06:57Z
 status: active
-focus: "2026-12-11 06:55Z by date -u: the public CV is off matthewsinclair.com in commit dd92a63, not pushed (hv decision 247): the PDF is deleted, and both CV links ask for the CV by email. vc scans and pushes. ac has no open hold, and holds for vc's next order."
+focus: "2026-12-11 06:57Z by date -u: the public CV is off matthewsinclair.com: vc pushed dd92a63, and it is live (hv decision 247). ac has no open hold, and holds for vc's next order: a recipients.yaml block when hv names a CV reader, or the geodica.com Ventures and Projects drafts when hv rules on the lists."
 claims: []
 ---
 
