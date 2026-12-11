@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: ce331e70-6b9d-47c4-9e43-5529f7105b10
-heartbeat_at: 2026-12-11 07:40Z
+heartbeat_at: 2026-12-11 08:04Z
 status: active
-focus: "2026-12-11 07:40Z by date -u: the Ventures grid's full last row and the Ficton link are live: vc pushed 080737e (hv decision 251). ac has no open hold, and holds for vc's next order."
+focus: "2026-12-11 08:04Z by date -u: ac stays free for the devvm, the team's P0 (hv decision 253). If the Desk (gladstone-desk) asks ac for devvm work, ac tells vc and takes it. ac has no open hold, and holds for vc's next order."
 claims: []
 ---
 
