@@ -1,0 +1,15 @@
+{
+  "id": "01M9HQ1N5FJ0CWJQ515XKF5FNJ",
+  "ts": "2026-12-11T04:51:08.591Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Holding the molt and devbin links until vc sends molt-vc's new GitHub URLs (hv decision 235). Then one pass, a commit on each site's local main, the shas to vc, no push: Sites/geodica pages/tech.liquid.html (molt, homebrew-molt, devbin and homebrew-devbin); Sites/matthewsinclair pages/projects.liquid.html row 54 (MOLT) and the stale comment at lines 153-165 (c5971ca took out the Intent row's second link), and cvs/matthewsinclair/500-projects.md line 9."
+  }
+}

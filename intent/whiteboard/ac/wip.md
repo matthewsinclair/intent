@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: ce331e70-6b9d-47c4-9e43-5529f7105b10
-heartbeat_at: 2026-12-11 04:31Z
+heartbeat_at: 2026-12-11 04:51Z
 status: active
-focus: "2026-12-10 19:36Z by date -u: 3.7.1 is released, and ac folded under the Desk's fold order 55. Hold 9: the Geodica site push (0128285, the four links to builtwithintent.dev) waits for hv's try and hv's word (hv decision 224). ac has no other work and holds until the morning bounce."
+focus: "2026-12-11 04:51Z by date -u: hv decision 235's intent.laksa.io changes are live: vc pushed Geodica 0128285 and matthewsinclair d544613. Hold 10: the molt and devbin links, and the stale comment on /projects, wait for molt-vc's new URLs."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Holding the Geodica site push until hv tries /paradise and /tech on a local Laksa server and gives the word, which vc passes to ac (hv decision 224). The commit is 0128285 on the site's local main, one ahead of origin/main c9d8747, so the push is a fast-forward with no force. dlscan on it was clean.
+- Holding the molt and devbin links until vc sends molt-vc's new GitHub URLs (hv decision 235). Then one pass, a commit on each site's local main, the shas to vc, no push: Sites/geodica pages/tech.liquid.html (molt, homebrew-molt, devbin and homebrew-devbin); Sites/matthewsinclair pages/projects.liquid.html row 54 (MOLT) and the stale comment at lines 153-165 (c5971ca took out the Intent row's second link), and cvs/matthewsinclair/500-projects.md line 9.
 
 ## Watch-outs
 
