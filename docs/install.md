@@ -120,17 +120,34 @@ If a command fails with an error naming a path rather than an argument, this tab
 
 ## Moving to the builtwith-intent tap
 
-Intent's Homebrew tap is now `builtwith-intent/intent`. GitHub sends the old tap's address to the new repository, and Homebrew follows it. **At its first update after the move, Homebrew renames the tap on the machine**, and the installed formula and cask then come from the new tap. Nothing is reinstalled, so intentd and Intent.app keep running. The rename drops the trust of the old tap name. Homebrew does not load a formula from a tap that is not trusted, so trust the new tap once. Then check the install:
+Intent's Homebrew tap is now `builtwith-intent/intent`. GitHub sends the old tap's address to the new repository, and Homebrew follows it. **At its first update after the move, Homebrew renames the tap on the machine**, and the installed formula and cask then come from the new tap. Nothing is reinstalled, so intentd and Intent.app keep running. The rename drops the trust of the old tap name. Homebrew does not load a formula from a tap that is not trusted, so trust the new tap once, after the rename. Update, then check the taps:
 
 ```
   $ brew update
+  $ brew tap
+```
+
+The update that renames the tap prints a `Redirected tap` line that names `builtwith-intent/intent`. The update that `brew install` and `brew upgrade` run first can also do the rename, so you may not see that line. **The tap has moved when `brew tap` lists `builtwith-intent/intent` and no `matthewsinclair/intent`.** Only then, trust the new tap and check the install:
+
+```
   $ brew trust builtwith-intent/intent
   $ brew info intent
 ```
 
-The update that renames the tap prints a `Redirected tap` line that names `builtwith-intent/intent`. The update that `brew install` and `brew upgrade` run first can also do the rename, so you may not see that line. `brew info intent` then shows `Tap: builtwith-intent/intent`.
+`brew info intent` then shows `Tap: builtwith-intent/intent`.
 
-**Move the install by hand if `brew update` prints `Refusing automatic redirect`, or if `brew info intent` does not show `Tap: builtwith-intent/intent`.** If the machine had the new tap already, Homebrew keeps the old tap too, and the machine has both. **Do not keep both taps**: each one holds a formula named `intent`. Homebrew has no command that moves an install from one tap to another, so remove the old tap and install from the new one. A `brew install` by the full name trusts what it installs, so these steps need no `brew trust`.
+**Do not trust the new tap before the rename.** Homebrew renames the tap only when its update reaches GitHub's API. Unless the old tap is trusted as a tap, a trust of the new name before the rename makes Homebrew refuse the rename. Each later update then prints `Refusing automatic redirect`. A `brew install` by the old full name trusts only the formula, so the old tap is not trusted as a tap.
+
+**If the tap did not move**, the update did not reach GitHub's API, eg because the machine had no network. Run `brew update` again later, or with `HOMEBREW_GITHUB_API_TOKEN` set.
+
+**If the machine trusted the new tap before the rename**, remove that trust, then update again:
+
+```
+  $ brew untrust builtwith-intent/intent
+  $ brew update
+```
+
+**Move the install by hand if `brew update` still prints `Refusing automatic redirect`, or if `brew info intent` still does not show `Tap: builtwith-intent/intent`.** If the machine had the new tap already, Homebrew keeps the old tap too, and the machine has both. **Do not keep both taps**: each one holds a formula named `intent`. Homebrew has no command that moves an install from one tap to another, so remove the old tap and install from the new one. A `brew install` by the full name trusts what it installs, so these steps need no `brew trust`.
 
 **The machine has no Homebrew `intent` between steps 2 and 3.** In that time, the hooks and the MCP server of a Claude Code session fail. Move the machine when no session is working.
 
@@ -172,6 +189,8 @@ The update that renames the tap prints a `Redirected tap` line that names `built
    `intent --version` names the release that the new tap serves, and `brew info` shows `Tap: builtwith-intent/intent`.
 
 **If intentd runs under `brew services`**, run `brew services stop intent` before step 2. In place of step 4, run `brew services start builtwith-intent/intent/intent`.
+
+**After the move, name the formula `intent` or `builtwith-intent/intent/intent`.** `brew upgrade` and `brew outdated` by the old full name, `matthewsinclair/intent/intent`, stop with an error that starts `This command requires the tap`. `brew install` by the old full name taps the old name again, beside the new tap, and the machine then has both taps. **Never install by the old full name.** Some release notes from before the move give `brew upgrade matthewsinclair/intent/intent`. Use the command in [Upgrading](#upgrading) in its place.
 
 ## Upgrading
 

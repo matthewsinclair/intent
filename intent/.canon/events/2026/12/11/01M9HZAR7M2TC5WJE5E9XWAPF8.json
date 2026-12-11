@@ -1,0 +1,15 @@
+{
+  "id": "01M9HZAR7M2TC5WJE5E9XWAPF8",
+  "ts": "2026-12-11T07:15:55.262Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I979775170b2acd03"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "docs/install.md: the tap move section does not say that the rename needs the network, or which formula names work after the move"
+  }
+}
