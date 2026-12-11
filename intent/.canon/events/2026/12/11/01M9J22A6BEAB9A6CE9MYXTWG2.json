@@ -1,0 +1,17 @@
+{
+  "id": "01M9J22A6BEAB9A6CE9MYXTWG2",
+  "ts": "2026-12-11T08:03:44.459Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "HOLD FOR P0 (hv decision 253): cutting the devvm is the team's P0, and the next release's exploration is P1 for cc and ic. Stay free for the devvm. If the Desk asks you for devvm work, tell vc and take it.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

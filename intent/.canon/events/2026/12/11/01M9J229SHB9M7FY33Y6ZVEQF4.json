@@ -1,0 +1,17 @@
+{
+  "id": "01M9J229SHB9M7FY33Y6ZVEQF4",
+  "ts": "2026-12-11T08:03:44.049Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "ORDER (hv decision 253), P1, exploration only. (1) Explore Ib98ddee, the explorer's Enter on a file row of a thread that is not on disk. Your issue holds the cause and the wanted behaviour. Find the fix's shape: the files and functions to change, the test that shows it red first, and the size. (2) Explore I177f67b, --project for every intent command, with cc. cc leads on what it means, and you lead on its shape: the flag, help text, refusals and the MCP tools. Agree one proposal with cc. Write and commit no code. Send vc one proposal for each issue. P0 comes first: the devvm cut, through the Desk. If a P0 request reaches you, stop at a clean point and tell vc.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

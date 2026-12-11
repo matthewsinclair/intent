@@ -2415,6 +2415,14 @@
       "text": "(hv, 2026-12-11, first-hand in vc's window; recorded 2026-12-11 07:54Z by date -u; hv's words verbatim in quotes) THE NEW geodica.com VENTURES AND /tech PROJECTS ARE ACCEPTED, AND hv TAKES wrighter.io TO prodinfra. vc reported that the ficton.net easter egg's links answer as follows: wrighter.io does not answer, and frontdesk.ficton.net and storyfield.io ask for a login. hv: \"That's all expected, except wrighter.io not working. I'll take that up with prodinfra now. The rest is all good to go.\" This closes the look of hv decisions 245, 248, 250 and 251.",
       "state": "live",
       "recorded_at": "2026-12-11T07:54:25.795Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 253,
+      "text": "(hv, 2026-12-11, first-hand in vc's window; recorded 2026-12-11 08:03Z by date -u; hv's words verbatim in quotes) THE TEAM DOES THE EXPLORATORY WORK ON THE NEXT RELEASE'S ISSUES AS P1, BEHIND THE P0 OF CUTTING THE DEVVM. hv, quoting vc's question \"Shall I start ic on the explorer issue and cc with ic on --project now\": \"Yes, do the exploratory work, but its P1 behind the P0 of cutting the devvm. I've told gladstone the same thing.\" vc's reading: ic explores Ib98ddee, and cc and ic explore I177f67b. Each sends vc a proposal with the cause, the fix's shape, its size and its proof, and writes no code until vc's next word. dc and ac stay free for the devvm. A devvm request through the Desk comes first, and stops the exploration at a clean point.",
+      "state": "live",
+      "recorded_at": "2026-12-11T08:03:43.774Z"
     }
   ],
   "sent": [],

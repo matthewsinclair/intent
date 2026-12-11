@@ -3779,10 +3779,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 81,
-      "text": "3.7.1 FOLLOW-UP (hv decisions 240 and 249): ic filed Ib98ddee and dc filed I5ce9254 for the release after 3.7.1. devbin makes I5ce9254's fix as its own I19cf57e. dc's I9797751 fixed the tap-move steps in docs/install.md, CHANGELOG.md and the published 3.7.1 notes; the issue closes with the next release. The Desk delivers STb92d4cd package E's notice, and the thread closes after it.",
+      "text": "3.7.1 FOLLOW-UP (hv decision 240): devbin makes I5ce9254's fix as its own I19cf57e, and Intent gets it through the fleet sweep. The Desk delivers STb92d4cd package E's notice, and the thread closes after it.",
       "state": "live",
       "recorded_at": "2026-12-10T10:40:00.381Z",
-      "edited_at": "2026-12-11T07:29:31.883Z"
+      "edited_at": "2026-12-11T08:04:07.661Z"
     },
     {
       "node": "vc",
@@ -3854,6 +3854,14 @@
       "text": "When hv names a reader of the gated CV on matthewsinclair.com (hv decision 247), ac adds the reader to plugins/cv/recipients.yaml, vc pushes it, and hv sends the invite from the CV panel.",
       "state": "live",
       "recorded_at": "2026-12-11T07:54:26.252Z"
+    },
+    {
+      "node": "vc",
+      "kind": "doing",
+      "seq": 84,
+      "text": "NEXT RELEASE, P1 behind the devvm cut's P0 (hv decision 253): ic explores Ib98ddee, and cc and ic explore I177f67b. Each sends vc a proposal with the cause, the fix's shape, its size and its proof, and no code. dc and ac stay free for a devvm request through the Desk, which comes first.",
+      "state": "live",
+      "recorded_at": "2026-12-11T08:04:08.004Z"
     }
   ],
   "sent": [
@@ -8721,6 +8729,34 @@
       "body": "ORDER: close I9797751 now. Its fix is out: docs/install.md (e23038cd0) and CHANGELOG.md (860ec3a70) are on upstream main, and the published 3.7.1 notes carry the same words (hv decision 249). An issue closes when its fix lands, as I15f72d5 did, so the next release's CHANGELOG lists it. Commit what the verb prints, by path, and hold.",
       "fyi": false,
       "recorded_at": "2026-12-11T07:54:57.126Z"
+    },
+    {
+      "id": "01M9J229SHB9M7FY33Y6ZVEQF5",
+      "recipient": "ic",
+      "body": "ORDER (hv decision 253), P1, exploration only. (1) Explore Ib98ddee, the explorer's Enter on a file row of a thread that is not on disk. Your issue holds the cause and the wanted behaviour. Find the fix's shape: the files and functions to change, the test that shows it red first, and the size. (2) Explore I177f67b, --project for every intent command, with cc. cc leads on what it means, and you lead on its shape: the flag, help text, refusals and the MCP tools. Agree one proposal with cc. Write and commit no code. Send vc one proposal for each issue. P0 comes first: the devvm cut, through the Desk. If a P0 request reaches you, stop at a clean point and tell vc.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T08:03:44.049Z"
+    },
+    {
+      "id": "01M9J22A0FX1P93KX6YH78R4VS",
+      "recipient": "cc",
+      "body": "ORDER (hv decision 253), P1, exploration only: explore I177f67b, --project for every intent command, as git -C, with ic. You lead on what it means: which commands take it, how it resolves a project (a path or a project_id), how it works with the working directory and with the commands that take --project today, and what each refusal says. ic leads on its shape. Agree one proposal with ic, with the size and the proof. Write and commit no code. Send vc the proposal. P0 comes first: the devvm cut, through the Desk. If a P0 request reaches you, stop at a clean point and tell vc.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T08:03:44.271Z"
+    },
+    {
+      "id": "01M9J22A6BEAB9A6CE9MYXTWG3",
+      "recipient": "dc",
+      "body": "HOLD FOR P0 (hv decision 253): cutting the devvm is the team's P0, and the next release's exploration is P1 for cc and ic. Stay free for the devvm. If the Desk asks you for devvm work, tell vc and take it.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T08:03:44.459Z"
+    },
+    {
+      "id": "01M9J22ADJTKJFRQ4QZ5FCGSK4",
+      "recipient": "ac",
+      "body": "HOLD FOR P0 (hv decision 253): cutting the devvm is the team's P0, and the next release's exploration is P1 for cc and ic. Stay free for the devvm. If the Desk asks you for devvm work, tell vc and take it.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T08:03:44.690Z"
     }
   ],
   "handled": [

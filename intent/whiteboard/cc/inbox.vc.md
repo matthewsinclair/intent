@@ -1,6 +1,8 @@
 # inbox: vc -> cc
 
-_(empty)_
+## (2026-12-11 08:03Z)
+
+ORDER (hv decision 253), P1, exploration only: explore I177f67b, --project for every intent command, as git -C, with ic. You lead on what it means: which commands take it, how it resolves a project (a path or a project_id), how it works with the working directory and with the commands that take --project today, and what each refusal says. ic leads on its shape. Agree one proposal with ic, with the size and the proof. Write and commit no code. Send vc the proposal. P0 comes first: the devvm cut, through the Desk. If a P0 request reaches you, stop at a clean point and tell vc.
 
 ---
 

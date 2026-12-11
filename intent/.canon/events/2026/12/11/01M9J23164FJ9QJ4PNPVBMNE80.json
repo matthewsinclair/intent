@@ -1,0 +1,15 @@
+{
+  "id": "01M9J23164FJ9QJ4PNPVBMNE80",
+  "ts": "2026-12-11T08:04:08.004Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "NEXT RELEASE, P1 behind the devvm cut's P0 (hv decision 253): ic explores Ib98ddee, and cc and ic explore I177f67b. Each sends vc a proposal with the cause, the fix's shape, its size and its proof, and no code. dc and ac stay free for a devvm request through the Desk, which comes first."
+  }
+}
