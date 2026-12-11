@@ -13,8 +13,9 @@ claims: [STb92d4cd82c526b26/ae548aaa]
 
 ## DOING
 
-- 3.7.1 FOLLOW-UP (hv decision 240): devbin makes I5ce9254's fix as its own I19cf57e, and Intent gets it through the fleet sweep. The Desk delivers STb92d4cd package E's notice, and the thread closes after it. (edited)
-- NEXT RELEASE, P1 behind the devvm cut's P0 (hv decision 253): ic explores Ib98ddee, and cc and ic explore I177f67b. Each sends vc a proposal with the cause, the fix's shape, its size and its proof, and no code. dc and ac stay free for a devvm request through the Desk, which comes first.
+- 3.7.1 FOLLOW-UP (hv decision 240): devbin makes I5ce9254's fix as its own I19cf57e, and Intent gets it through the fleet sweep. ic closes STb92d4cd package E and then the thread (hv decision 257). The Desk delivers the notice's last 4 rows at each team's start. (edited)
+- NEXT RELEASE BUILD, P1 behind the devvm cut's P0 (hv decisions 253 and 254): ic banks Ib98ddee, cc banks I177f67b's core, and ic banks its shape on top. Each builder proves its bank red first in its worktree and sends vc the sha. Nothing lands until hv tries a pair built from the three banks, which vc arranges. Then one landing, and each seat's CHANGELOG bank (vc watchout 43). (edited)
+- ORG README (hv decision 255): ac adds Molt and devbin to the builtwith-intent org's profile README. vc scans and pushes it, and sends the Desk the result.
 
 ## TODO
 

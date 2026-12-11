@@ -1,0 +1,15 @@
+{
+  "id": "01M9J4YFB0SW417DWKKFNV1716",
+  "ts": "2026-12-11T08:54:04.384Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-11, first-hand in vc's question dialog in vc's window; recorded 2026-12-11 08:54Z by date -u; the question and options vc's wording, the choice hv's, quoted) THE NEXT RELEASE'S TWO FIXES ARE BUILT NOW: THE EXPLORER FIX (Ib98ddee) AND --project ON EVERY COMMAND (I177f67b). vc's question: \"Two fixes for the release after 3.7.1 are planned and agreed by their owners. (1) Explorer (Ib98ddee): Enter on a file row of a thread that is not on disk writes nothing, and the status row names `intent st hydrate <ID>`. ic builds it, size S. (2) --project on every command (I177f67b): any intent command acts on another project on this machine, named by a path or by its name, as git -C does, from the terminal or through MCP. cc builds the core half, then ic the command-line half, landed together, size L. Any devvm request comes first. Build them now?\" hv chose \"Build both now (Recommended)\", whose text was: \"ic builds the explorer fix while cc builds the core half of --project. Then ic builds the command-line half on top. You try both on the local build before they land.\" vc's reading: each builder banks in its own worktree, proves its bank red first (vc decision 149) and sends vc the sha. Nothing lands until hv has tried a pair built from the three banks (hv directive 3). The devvm cut stays P0 (hv decision 253)."
+  }
+}

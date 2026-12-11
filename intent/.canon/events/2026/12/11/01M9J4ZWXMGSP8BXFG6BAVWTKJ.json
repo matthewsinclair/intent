@@ -1,0 +1,15 @@
+{
+  "id": "01M9J4ZWXMGSP8BXFG6BAVWTKJ",
+  "ts": "2026-12-11T08:54:51.060Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ORG README (hv decision 255): ac adds Molt and devbin to the builtwith-intent org's profile README. vc scans and pushes it, and sends the Desk the result."
+  }
+}

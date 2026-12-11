@@ -2423,6 +2423,38 @@
       "text": "(hv, 2026-12-11, first-hand in vc's window; recorded 2026-12-11 08:03Z by date -u; hv's words verbatim in quotes) THE TEAM DOES THE EXPLORATORY WORK ON THE NEXT RELEASE'S ISSUES AS P1, BEHIND THE P0 OF CUTTING THE DEVVM. hv, quoting vc's question \"Shall I start ic on the explorer issue and cc with ic on --project now\": \"Yes, do the exploratory work, but its P1 behind the P0 of cutting the devvm. I've told gladstone the same thing.\" vc's reading: ic explores Ib98ddee, and cc and ic explore I177f67b. Each sends vc a proposal with the cause, the fix's shape, its size and its proof, and writes no code until vc's next word. dc and ac stay free for the devvm. A devvm request through the Desk comes first, and stops the exploration at a clean point.",
       "state": "live",
       "recorded_at": "2026-12-11T08:03:43.774Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 254,
+      "text": "(hv, 2026-12-11, first-hand in vc's question dialog in vc's window; recorded 2026-12-11 08:54Z by date -u; the question and options vc's wording, the choice hv's, quoted) THE NEXT RELEASE'S TWO FIXES ARE BUILT NOW: THE EXPLORER FIX (Ib98ddee) AND --project ON EVERY COMMAND (I177f67b). vc's question: \"Two fixes for the release after 3.7.1 are planned and agreed by their owners. (1) Explorer (Ib98ddee): Enter on a file row of a thread that is not on disk writes nothing, and the status row names `intent st hydrate <ID>`. ic builds it, size S. (2) --project on every command (I177f67b): any intent command acts on another project on this machine, named by a path or by its name, as git -C does, from the terminal or through MCP. cc builds the core half, then ic the command-line half, landed together, size L. Any devvm request comes first. Build them now?\" hv chose \"Build both now (Recommended)\", whose text was: \"ic builds the explorer fix while cc builds the core half of --project. Then ic builds the command-line half on top. You try both on the local build before they land.\" vc's reading: each builder banks in its own worktree, proves its bank red first (vc decision 149) and sends vc the sha. Nothing lands until hv has tried a pair built from the three banks (hv directive 3). The devvm cut stays P0 (hv decision 253).",
+      "state": "live",
+      "recorded_at": "2026-12-11T08:54:04.384Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 255,
+      "text": "(hv, 2026-12-11, first-hand in the Desk's question dialog, read by the Desk's 08:49:13Z (date -u); relayed verbatim to vc by gladstone-desk; recorded 2026-12-11 08:54Z by date -u; the question and options the Desk's wording, the choice hv's, quoted) THE builtwith-intent ORG'S PROFILE README ADDS MOLT AND DEVBIN. The Desk's question: \"The builtwith-intent org's GitHub profile README still describes only Intent. Add Molt and devbin?\" hv chose \"Add both now (Recommended)\", whose text is: \"intent-vc's ac adds Molt and devbin to the org profile README (repo builtwith-intent/.github), in the same style as the Projects page, and pushes it on this word. Size XS. It goes public at once.\" vc's reading: ac commits it, and vc scans and pushes it on this word.",
+      "state": "live",
+      "recorded_at": "2026-12-11T08:54:04.642Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 256,
+      "text": "(hv, 2026-12-11, first-hand in the Desk's question dialog, read by the Desk's 08:49:13Z (date -u); relayed verbatim to vc by gladstone-desk; recorded 2026-12-11 08:54Z by date -u; the question and options the Desk's wording, the choice hv's, quoted) THE CV PDFs: hv CHOSE A RE-RENDER, AND vc FINDS NOTHING TO RE-RENDER. The Desk's question: \"Two CV PDFs on matthewsinclair.com still link to github.com/matthewsinclair/molt (the redirect keeps the link working). intent-vc has not said whether decision 235 covers them. What happens?\" hv chose \"Re-render and push (Recommended)\", whose text is: \"intent-vc's ac makes matthewsinclair_cv.pdf and matthewsinclair-cv-full-3p.pdf again from their sources (500-projects.md now names the new home), scans and pushes on this word. Size XS.\" vc's finding, read on the site repo at dd92a63: matthewsinclair_cv.pdf is off the site since hv decision 247 (dd92a63). The gated cvs/matthewsinclair/matthewsinclair-cv-full-3p.pdf already links to https://github.com/builtwith-intent/molt, from ac's refresh f6b77c0 (06:08Z). No file in the site repo names the old home. So nothing is re-rendered or pushed, and vc tells hv so.",
+      "state": "live",
+      "recorded_at": "2026-12-11T08:54:04.883Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 257,
+      "text": "(hv, 2026-12-11, first-hand in the Desk's question dialog, read by the Desk's 08:49:13Z (date -u); relayed to vc by gladstone-desk; recorded 2026-12-11 08:54Z by date -u; hv's choice verbatim in quotes, the rest the Desk's and vc's wording) THE MOVE NOTICE'S LAST FOUR ROWS DO NOT HOLD PACKAGE E OPEN: IT CLOSES NOW, AND THE DESK DELIVERS. For the notice's last 4 rows (Cybri, Herdrtool, Baize, Arca), hv chose \"Close now, Desk delivers\": Molt and devbin close their package E today, and the Desk delivers the notice at each team's start. The question named Molt's and devbin's threads. vc reads hv's word the same way for Intent's STb92d4cd package E, which waits on the same 4 rows, as the Desk does. ic, which holds the package, brings AC-ae548aaa.1's text into line with this ruling, satisfies it, and closes the package and then the thread.",
+      "state": "live",
+      "recorded_at": "2026-12-11T08:54:05.114Z"
     }
   ],
   "sent": [],

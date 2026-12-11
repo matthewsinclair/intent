@@ -1,0 +1,15 @@
+{
+  "id": "01M9J4YFTKPGAP0JPV7RFXR89R",
+  "ts": "2026-12-11T08:54:04.883Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-11, first-hand in the Desk's question dialog, read by the Desk's 08:49:13Z (date -u); relayed verbatim to vc by gladstone-desk; recorded 2026-12-11 08:54Z by date -u; the question and options the Desk's wording, the choice hv's, quoted) THE CV PDFs: hv CHOSE A RE-RENDER, AND vc FINDS NOTHING TO RE-RENDER. The Desk's question: \"Two CV PDFs on matthewsinclair.com still link to github.com/matthewsinclair/molt (the redirect keeps the link working). intent-vc has not said whether decision 235 covers them. What happens?\" hv chose \"Re-render and push (Recommended)\", whose text is: \"intent-vc's ac makes matthewsinclair_cv.pdf and matthewsinclair-cv-full-3p.pdf again from their sources (500-projects.md now names the new home), scans and pushes on this word. Size XS.\" vc's finding, read on the site repo at dd92a63: matthewsinclair_cv.pdf is off the site since hv decision 247 (dd92a63). The gated cvs/matthewsinclair/matthewsinclair-cv-full-3p.pdf already links to https://github.com/builtwith-intent/molt, from ac's refresh f6b77c0 (06:08Z). No file in the site repo names the old home. So nothing is re-rendered or pushed, and vc tells hv so."
+  }
+}

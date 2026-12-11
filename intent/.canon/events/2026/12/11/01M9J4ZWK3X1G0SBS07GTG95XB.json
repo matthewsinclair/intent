@@ -1,0 +1,16 @@
+{
+  "id": "01M9J4ZWK3X1G0SBS07GTG95XB",
+  "ts": "2026-12-11T08:54:50.723Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 81,
+    "text": "3.7.1 FOLLOW-UP (hv decision 240): devbin makes I5ce9254's fix as its own I19cf57e, and Intent gets it through the fleet sweep. ic closes STb92d4cd package E and then the thread (hv decision 257). The Desk delivers the notice's last 4 rows at each team's start."
+  }
+}

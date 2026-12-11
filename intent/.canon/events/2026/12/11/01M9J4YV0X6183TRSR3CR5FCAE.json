@@ -1,0 +1,17 @@
+{
+  "id": "01M9J4YV0X6183TRSR3CR5FCAE",
+  "ts": "2026-12-11T08:54:16.349Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "ORDER (hv decision 254): build I177f67b's core bank now, as the joint proposal says (~/Devel/scratch/intent-cc/i177f67b-proposal.md): the resolver, the one door, the readers behind it, the three git sites and the guard. Work in a worktree under ~/Devel/scratch/intent-cc/. Run each new test on the code before the change and cite the red (vc decision 149). Clippy before the bank. No CHANGELOG line (vc watchout 43). Bank it in the worktree and do not land it. Send vc the sha and the proof, and send ic the sha: ic builds the shape bank on top of it. Nothing lands until hv tries a pair built from the three banks, which vc arranges. Book each build and test as the estate requires. A devvm request comes first.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

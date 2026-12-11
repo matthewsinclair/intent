@@ -1,0 +1,16 @@
+{
+  "id": "01M9J4ZW0G2M8WQF93PDZB2E26",
+  "ts": "2026-12-11T08:54:50.128Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 84,
+    "text": "NEXT RELEASE BUILD, P1 behind the devvm cut's P0 (hv decisions 253 and 254): ic banks Ib98ddee, cc banks I177f67b's core, and ic banks its shape on top. Each builder proves its bank red first in its worktree and sends vc the sha. Nothing lands until hv tries a pair built from the three banks, which vc arranges. Then one landing, and each seat's CHANGELOG bank (vc watchout 43)."
+  }
+}

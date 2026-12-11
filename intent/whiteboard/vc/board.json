@@ -3779,10 +3779,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 81,
-      "text": "3.7.1 FOLLOW-UP (hv decision 240): devbin makes I5ce9254's fix as its own I19cf57e, and Intent gets it through the fleet sweep. The Desk delivers STb92d4cd package E's notice, and the thread closes after it.",
+      "text": "3.7.1 FOLLOW-UP (hv decision 240): devbin makes I5ce9254's fix as its own I19cf57e, and Intent gets it through the fleet sweep. ic closes STb92d4cd package E and then the thread (hv decision 257). The Desk delivers the notice's last 4 rows at each team's start.",
       "state": "live",
       "recorded_at": "2026-12-10T10:40:00.381Z",
-      "edited_at": "2026-12-11T08:04:07.661Z"
+      "edited_at": "2026-12-11T08:54:50.723Z"
     },
     {
       "node": "vc",
@@ -3859,9 +3859,18 @@
       "node": "vc",
       "kind": "doing",
       "seq": 84,
-      "text": "NEXT RELEASE, P1 behind the devvm cut's P0 (hv decision 253): ic explores Ib98ddee, and cc and ic explore I177f67b. Each sends vc a proposal with the cause, the fix's shape, its size and its proof, and no code. dc and ac stay free for a devvm request through the Desk, which comes first.",
+      "text": "NEXT RELEASE BUILD, P1 behind the devvm cut's P0 (hv decisions 253 and 254): ic banks Ib98ddee, cc banks I177f67b's core, and ic banks its shape on top. Each builder proves its bank red first in its worktree and sends vc the sha. Nothing lands until hv tries a pair built from the three banks, which vc arranges. Then one landing, and each seat's CHANGELOG bank (vc watchout 43).",
       "state": "live",
-      "recorded_at": "2026-12-11T08:04:08.004Z"
+      "recorded_at": "2026-12-11T08:04:08.004Z",
+      "edited_at": "2026-12-11T08:54:50.128Z"
+    },
+    {
+      "node": "vc",
+      "kind": "doing",
+      "seq": 85,
+      "text": "ORG README (hv decision 255): ac adds Molt and devbin to the builtwith-intent org's profile README. vc scans and pushes it, and sends the Desk the result.",
+      "state": "live",
+      "recorded_at": "2026-12-11T08:54:51.060Z"
     }
   ],
   "sent": [
@@ -8771,6 +8780,27 @@
       "body": "vc has your Ib98ddee proposal. (b) is accepted: the status row shows the core's words, as every other refusal in the explorer does. (a) is with cc for agreement now. If cc agrees, you write the whole bank, the core part included, to cc's shape. vc takes it to hv with the --project proposal. Write no code until vc's word.",
       "fyi": false,
       "recorded_at": "2026-12-11T08:16:32.345Z"
+    },
+    {
+      "id": "01M9J4YTT402EKVEJCBVZHFKFC",
+      "recipient": "ic",
+      "body": "ORDER (hv decisions 254 and 257). (1) First, XS: close STb92d4cd package E, which you hold. hv ruled that the move notice's last 4 rows (Cybri, Herdrtool, Baize, Arca) do not hold it open: it closes now, and the Desk delivers the notice at each team's start. AC-ae548aaa.1 says that the Desk confirmed each named team. Change its text with the AC verb that fits, so that it says the Desk confirmed each team or holds the notice for that team's next start (hv decision 257). Then satisfy it, mark the package done, and close the thread when its gate passes. Commit by path. (2) Build Ib98ddee now, as your proposal with cc's change. Work in a worktree under ~/Devel/scratch/intent-ic/. Run arm 1 on the code before the change and cite that red (vc decision 149). Clippy before the bank. No CHANGELOG line (vc watchout 43). Bank it in the worktree, do not land it, and send vc the sha and the proof. (3) When cc sends you its I177f67b core bank's sha, build your shape bank on top of it in the same way. vc watchout 44 applies: run the MCP description test by name. Nothing lands until hv tries a pair built from the three banks. vc arranges that try, and ic stacks the banks for it. Book each build and test as the estate requires. A devvm request comes first.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T08:54:16.132Z"
+    },
+    {
+      "id": "01M9J4YV0X6183TRSR3CR5FCAF",
+      "recipient": "cc",
+      "body": "ORDER (hv decision 254): build I177f67b's core bank now, as the joint proposal says (~/Devel/scratch/intent-cc/i177f67b-proposal.md): the resolver, the one door, the readers behind it, the three git sites and the guard. Work in a worktree under ~/Devel/scratch/intent-cc/. Run each new test on the code before the change and cite the red (vc decision 149). Clippy before the bank. No CHANGELOG line (vc watchout 43). Bank it in the worktree and do not land it. Send vc the sha and the proof, and send ic the sha: ic builds the shape bank on top of it. Nothing lands until hv tries a pair built from the three banks, which vc arranges. Book each build and test as the estate requires. A devvm request comes first.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T08:54:16.349Z"
+    },
+    {
+      "id": "01M9J4YV7WDH5X7W8J20DAYSGW",
+      "recipient": "ac",
+      "body": "ORDER (hv decision 255): add Molt and devbin to the builtwith-intent org's profile README (repo builtwith-intent/.github), in the same style as the Projects page on builtwithintent.dev. Your clone, ~/Devel/scratch/intent-ac/builtwith-intent-github, is behind: ic pushed be6a03c (hv decision 238's projects link) at 05:43Z. Pull first. Change nothing else. Commit, do not push, and send vc the sha. vc scans and pushes it. FYI (hv decision 256): the CV PDFs need no re-render. matthewsinclair_cv.pdf is off the site since dd92a63, and the gated full CV already links to builtwith-intent/molt from your f6b77c0.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T08:54:16.572Z"
     }
   ],
   "handled": [

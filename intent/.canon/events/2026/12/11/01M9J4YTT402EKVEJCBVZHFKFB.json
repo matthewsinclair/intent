@@ -1,0 +1,17 @@
+{
+  "id": "01M9J4YTT402EKVEJCBVZHFKFB",
+  "ts": "2026-12-11T08:54:16.132Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "ORDER (hv decisions 254 and 257). (1) First, XS: close STb92d4cd package E, which you hold. hv ruled that the move notice's last 4 rows (Cybri, Herdrtool, Baize, Arca) do not hold it open: it closes now, and the Desk delivers the notice at each team's start. AC-ae548aaa.1 says that the Desk confirmed each named team. Change its text with the AC verb that fits, so that it says the Desk confirmed each team or holds the notice for that team's next start (hv decision 257). Then satisfy it, mark the package done, and close the thread when its gate passes. Commit by path. (2) Build Ib98ddee now, as your proposal with cc's change. Work in a worktree under ~/Devel/scratch/intent-ic/. Run arm 1 on the code before the change and cite that red (vc decision 149). Clippy before the bank. No CHANGELOG line (vc watchout 43). Bank it in the worktree, do not land it, and send vc the sha and the proof. (3) When cc sends you its I177f67b core bank's sha, build your shape bank on top of it in the same way. vc watchout 44 applies: run the MCP description test by name. Nothing lands until hv tries a pair built from the three banks. vc arranges that try, and ic stacks the banks for it. Book each build and test as the estate requires. A devvm request comes first.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

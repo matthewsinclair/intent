@@ -1,0 +1,15 @@
+{
+  "id": "01M9J4YFK2Z213AH62WKHQ7YVE",
+  "ts": "2026-12-11T08:54:04.642Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-11, first-hand in the Desk's question dialog, read by the Desk's 08:49:13Z (date -u); relayed verbatim to vc by gladstone-desk; recorded 2026-12-11 08:54Z by date -u; the question and options the Desk's wording, the choice hv's, quoted) THE builtwith-intent ORG'S PROFILE README ADDS MOLT AND DEVBIN. The Desk's question: \"The builtwith-intent org's GitHub profile README still describes only Intent. Add Molt and devbin?\" hv chose \"Add both now (Recommended)\", whose text is: \"intent-vc's ac adds Molt and devbin to the org profile README (repo builtwith-intent/.github), in the same style as the Projects page, and pushes it on this word. Size XS. It goes public at once.\" vc's reading: ac commits it, and vc scans and pushes it on this word."
+  }
+}

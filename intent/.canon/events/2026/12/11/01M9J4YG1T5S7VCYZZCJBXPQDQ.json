@@ -1,0 +1,15 @@
+{
+  "id": "01M9J4YG1T5S7VCYZZCJBXPQDQ",
+  "ts": "2026-12-11T08:54:05.114Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-11, first-hand in the Desk's question dialog, read by the Desk's 08:49:13Z (date -u); relayed to vc by gladstone-desk; recorded 2026-12-11 08:54Z by date -u; hv's choice verbatim in quotes, the rest the Desk's and vc's wording) THE MOVE NOTICE'S LAST FOUR ROWS DO NOT HOLD PACKAGE E OPEN: IT CLOSES NOW, AND THE DESK DELIVERS. For the notice's last 4 rows (Cybri, Herdrtool, Baize, Arca), hv chose \"Close now, Desk delivers\": Molt and devbin close their package E today, and the Desk delivers the notice at each team's start. The question named Molt's and devbin's threads. vc reads hv's word the same way for Intent's STb92d4cd package E, which waits on the same 4 rows, as the Desk does. ic, which holds the package, brings AC-ae548aaa.1's text into line with this ruling, satisfies it, and closes the package and then the thread."
+  }
+}
