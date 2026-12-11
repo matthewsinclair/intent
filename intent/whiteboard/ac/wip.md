@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: ce331e70-6b9d-47c4-9e43-5529f7105b10
-heartbeat_at: 2026-12-11 07:18Z
+heartbeat_at: 2026-12-11 07:36Z
 status: active
-focus: "2026-12-11 07:18Z by date -u: the geodica.com Ventures and /tech drafts are commits 216be77 and a5e4203, not pushed (hv decisions 245 and 248). Hold 14: they wait for hv's look on the local build, and vc pushes on hv's word."
+focus: "2026-12-11 07:36Z by date -u: the geodica.com Ventures and /tech pages are live: vc pushed 216be77 and a5e4203 (hv decision 250), so hold 14 is archived. The last row of the Ventures grid waits for hv's word. ac has no open hold, and holds for vc's next order."
 claims: []
 ---
 
@@ -21,11 +21,12 @@ _(none)_
 
 ## Holds
 
-- Holding the Geodica Ventures and /tech drafts, commit 216be77 and the spacing fix a5e4203 on top of it, on the site's local main (hv decisions 245 and 248), until vc passes on hv's word from the local look: a push by vc, or changes for ac to make. vc ruled on ac's four points: the grid's last row waits for hv, the three public repositories stay out, the four ventures in development carry no stack line, and the mt-1 fix is a5e4203. (edited)
+_(none)_
 
 ## Watch-outs
 
 - When ac asks for a slot with intent estate slots ask, ac also sends gladstone-desk a live message with the request id and what the run needs: the ask alone raises no notice to the Desk (vc, 2026-12-10). Start a granted slot with the same --named set that the ask named.
+- Laksa's dev server serves geodica from its database (serving mode database in laksa_dev), so a restart does not show the site's checkout. Never send hv local try steps for geodica: hv looks at the live site after vc's push (hv decision 250).
 
 ## Decisions
 

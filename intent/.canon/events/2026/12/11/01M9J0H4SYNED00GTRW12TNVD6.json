@@ -1,0 +1,15 @@
+{
+  "id": "01M9J0H4SYNED00GTRW12TNVD6",
+  "ts": "2026-12-11T07:36:53.310Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "Laksa's dev server serves geodica from its database (serving mode database in laksa_dev), so a restart does not show the site's checkout. Never send hv local try steps for geodica: hv looks at the live site after vc's push (hv decision 250)."
+  }
+}
