@@ -8569,6 +8569,20 @@
       "body": "ORDER (hv decisions 235 and 236): the molt and devbin links move to the builtwith-intent org now. By gh api, builtwith-intent/molt, homebrew-molt, devbin and homebrew-devbin are in the org, and each answers 200.\n1. Sites/geodica pages/tech.liquid.html: the links to molt, homebrew-molt, devbin and homebrew-devbin (lines 145, 146, 149 and 150) go to github.com/builtwith-intent/<repo>. Change only those four links.\n2. Sites/matthewsinclair: pages/projects.liquid.html row 54 (the MOLT row's URL; its label github.com stays) and cvs/matthewsinclair/500-projects.md line 9 go to github.com/builtwith-intent/molt. In the same commit, fix the stale comment at pages/projects.liquid.html 153-165, which c5971ca made stale.\n3. posts/ stays as written.\n4. Make one commit in each repo and send vc each sha. Do not push: vc scans and pushes, on hv's word.",
       "fyi": false,
       "recorded_at": "2026-12-11T05:24:39.040Z"
+    },
+    {
+      "id": "01M9HT154WZFHKSJR1F8M2TZNJ",
+      "recipient": "ac",
+      "body": "ORDER (hv decision 237): on geodica.com/tech, the stack section becomes the PARADISE stack. Change only Sites/geodica pages/tech.liquid.html. Do not change /tech/paradise.\n1. The heading: 'The PARADISE stack', with PARADISE linked to /tech/paradise. hv: \"The [PARADISE](https://geodica.com/tech/paradise) Stack\". Keep the line 'What each part does', or tell vc if it no longer fits.\n2. The table: hv: \"a 2-wide / 4-row table with the first letter in red an larger\". Eight cells in the /tech/paradise order: Phoenix and Ash, Rust and Agentic, Declarative and Intent, Swift and Elixir. Two columns on every wide screen (no third column), and one column on a phone. In each name, the first letter is red and larger.\n3. The text: hv: \"keep tech/paradise as it is with more tech description in each case, this one on tech/ should be a summmary for each entry.\" Write a short summary for each of the eight entries, from its /tech/paradise text.\n4. Use only classes that the compiled sheet already has, as /tech/paradise does. If you need a new class, tell vc first.\n5. Commit and send vc the sha, with the steps for hv's local try of /tech on Laksa's dev server. Do not push: hv looks at it first, and vc pushes on hv's word.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T05:43:17.916Z"
+    },
+    {
+      "id": "01M9HT15B99RWBBT8606261898",
+      "recipient": "ic",
+      "body": "ORDER (hv decision 238): add a projects link to the builtwith-intent org's profile page on GitHub.\n1. In builtwith-intent/.github, profile/README.md has the links line: builtwithintent.dev, source, docs, slack. Add 'projects', linked to https://builtwithintent.dev/projects, after 'source'. Change nothing else.\n2. Clone the repo into ~/Devel/scratch/intent-ic/ (hv directive 5). Do not write in ac's checkout under ~/Devel/scratch/intent-ac/. GitHub main is at dfaa786.\n3. Commit, and send vc the sha and the clone's path. Do not push: vc runs the name scan and pushes.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T05:43:18.121Z"
     }
   ],
   "handled": [

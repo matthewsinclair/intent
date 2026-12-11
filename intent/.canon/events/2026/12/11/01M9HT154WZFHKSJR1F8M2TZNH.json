@@ -1,0 +1,17 @@
+{
+  "id": "01M9HT154WZFHKSJR1F8M2TZNH",
+  "ts": "2026-12-11T05:43:17.916Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "ORDER (hv decision 237): on geodica.com/tech, the stack section becomes the PARADISE stack. Change only Sites/geodica pages/tech.liquid.html. Do not change /tech/paradise.\n1. The heading: 'The PARADISE stack', with PARADISE linked to /tech/paradise. hv: \"The [PARADISE](https://geodica.com/tech/paradise) Stack\". Keep the line 'What each part does', or tell vc if it no longer fits.\n2. The table: hv: \"a 2-wide / 4-row table with the first letter in red an larger\". Eight cells in the /tech/paradise order: Phoenix and Ash, Rust and Agentic, Declarative and Intent, Swift and Elixir. Two columns on every wide screen (no third column), and one column on a phone. In each name, the first letter is red and larger.\n3. The text: hv: \"keep tech/paradise as it is with more tech description in each case, this one on tech/ should be a summmary for each entry.\" Write a short summary for each of the eight entries, from its /tech/paradise text.\n4. Use only classes that the compiled sheet already has, as /tech/paradise does. If you need a new class, tell vc first.\n5. Commit and send vc the sha, with the steps for hv's local try of /tech on Laksa's dev server. Do not push: hv looks at it first, and vc pushes on hv's word.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ac"
+  }
+}

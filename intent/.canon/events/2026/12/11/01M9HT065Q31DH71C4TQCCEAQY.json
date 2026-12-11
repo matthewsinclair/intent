@@ -1,0 +1,15 @@
+{
+  "id": "01M9HT065Q31DH71C4TQCCEAQY",
+  "ts": "2026-12-11T05:42:46.199Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-11, first-hand in vc's question dialog in vc's window; recorded 2026-12-11 05:42Z by date -u; the options' wording vc's, the choice hv's) THE builtwith-intent ORG'S PROFILE PAGE ON GITHUB GETS A PROJECTS LINK. The question: \"The builtwith-intent org's profile page on GitHub describes only Intent. Its link line (builtwithintent.dev, source, docs, slack) does not link the new projects page that lists molt and devbin. Should a \"projects\" link to builtwithintent.dev/projects go on that line?\" hv chose \"Yes, add the link (Recommended)\": \"ic adds one link to the org profile README's link line. I scan it and push it to the org's .github repo. Size XS.\" The other option was \"No, leave it\"."
+  }
+}
