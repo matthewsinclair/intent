@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: ce331e70-6b9d-47c4-9e43-5529f7105b10
-heartbeat_at: 2026-12-11 06:08Z
+heartbeat_at: 2026-12-11 06:11Z
 status: active
-focus: "2026-12-11 06:08Z by date -u: hv's CV is rebuilt in Bio with the new links, and the gated CV PDF is commit f6b77c0 in Sites/matthewsinclair, not pushed (hv decision 239). Hold 12: the public CV PDF waits for hv's choice. Hold 11: Geodica /tech 8cd5c55 waits for hv's local try."
+focus: "2026-12-11 06:11Z by date -u: hv's CV is rebuilt with the new links. The gated CV PDF (f6b77c0) and the public CV PDF (b8fa7e1) are committed in Sites/matthewsinclair, and vc scans and pushes them (hv decisions 239 and 241). Hold 13 keeps the Bio backup until hv has seen the live CV. Hold 11: Geodica /tech 8cd5c55 waits for hv's local try."
 claims: []
 ---
 
@@ -22,7 +22,7 @@ _(none)_
 ## Holds
 
 - Holding the Geodica /tech PARADISE stack, commit 8cd5c55 on the site's local main (hv decision 237 and its amendment), until vc passes on hv's word from the local try: a push by vc, or changes for ac to make on 8cd5c55. ac sent vc the try steps: restart Laksa's dev server, then open http://geodica.localhost:4040/tech.
-- Holding the refresh of Sites/matthewsinclair content/matthewsinclair_cv.pdf until vc passes on hv's choice (hv decision 239): (a) copy the new ~/Dropbox/Career/Bio/_out/matthewsinclair-cv-full-1p.pdf over it and commit, which also brings the 2026-10-11 Bio text (Available from spring 2027; the BCG roles one to a line); (b) leave it with its old links; (c) patch only its three /URIs. Diff: ~/Devel/scratch/intent-ac/cv-public-pdf-diff.txt. Bio backup: ~/Devel/scratch/intent-ac/bio-backup-20261211T0606Z. The gated CV PDF is commit f6b77c0, for vc to push.
+- Holding the Bio backup at ~/Devel/scratch/intent-ac/bio-backup-20261211T0606Z, and ~/Devel/scratch/intent-ac/cv-public-pdf-diff.txt, until vc says that hv has seen the live CV (hv decision 241). Then ac removes both. vc scans and pushes the CV commits f6b77c0 and b8fa7e1 in Sites/matthewsinclair.
 
 ## Watch-outs
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M9HVMB61DHC386K5W73XE437",
+  "ts": "2026-12-11T06:11:15.265Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Holding the Bio backup at ~/Devel/scratch/intent-ac/bio-backup-20261211T0606Z, and ~/Devel/scratch/intent-ac/cv-public-pdf-diff.txt, until vc says that hv has seen the live CV (hv decision 241). Then ac removes both. vc scans and pushes the CV commits f6b77c0 and b8fa7e1 in Sites/matthewsinclair."
+  }
+}
