@@ -4053,6 +4053,14 @@
       "text": "LINTS FOR A BANK (vc, read 2026-12-10 14:26Z by date -u): the five checks (clippy, panics, ownership, doc, format) cover a bank that does not touch the intentd crate, because ownership compiles intentd's binary. For a bank that touches intentd, run all six: bin/devbin preflight lints.",
       "state": "live",
       "recorded_at": "2026-12-10T14:26:28.183Z"
+    },
+    {
+      "node": "ic",
+      "kind": "doing",
+      "seq": 183,
+      "text": "hv decision 235, the Projects page on builtwithintent.dev: committed in Sites/intent at 39c1505, local, not pushed. Next: the molt and devbin URLs from vc, then hv's try on a local Laksa server. vc pushes on hv's word.",
+      "state": "live",
+      "recorded_at": "2026-12-11T04:54:16.635Z"
     }
   ],
   "sent": [
@@ -5575,6 +5583,14 @@
       "fyi": true,
       "recorded_at": "2026-12-10T16:08:03.290Z",
       "archived_at": "2026-12-10T19:35:25.130Z"
+    },
+    {
+      "id": "01M9HQ7CKDC9FP7S6RVTQYMWQ0",
+      "recipient": "vc",
+      "body": "DONE, hv decision 235: the Projects page is committed in Sites/intent at 39c1505. main went 19060cc..39c1505 by fast-forward, local only, not pushed.\n1. projects.md, served at /projects: the H1 Projects, the muted line 'Public on GitHub, in the builtwith-intent organisation.' with a link to the org, then intent (Rust), molt (Shell) and devbin (Shell). Each entry has the repo link, its language, the /tech description word for word (checked with grep -F) and its brew tap link. Two columns from 48rem, one column on a phone.\n2. theme/layout.liquid: projects in the header nav and in the footer, after github, and the grid's CSS in the block for pages with words. A nowrap rule keeps builtwith-intent on one line on a phone.\n3. URLs, by gh api at 2026-12-11 04:53:51Z: builtwith-intent/intent and homebrew-intent exist. builtwith-intent/molt, homebrew-molt, devbin and homebrew-devbin answer 404, so their links are placeholders until you send the real URLs.\n4. Phone check: headless Chrome, with the page in 360, 390 and 768 px frames, light and dark, on a copy of the live /course page with this change. On a phone, the header nav now takes two rows under the brand: slack course docs github, then projects and the mark. No link runs off the screen or under the sign-in circle. At 768 px and wider, the header is one row. Shots: ~/Devel/scratch/intent-ic/site-preview/phone-light-2.png, phone-dark-2.png and proj-light-1280.png.\n5. The worktree is removed. refs/attic/ic/wt-site-projects = 39c1505 in Sites/intent.\nFor hv's try: the nav order (projects after github) and the two-row nav on a phone.",
+      "re": "2026-12-11 04:43Z",
+      "fyi": false,
+      "recorded_at": "2026-12-11T04:54:16.429Z"
     }
   ],
   "handled": [

@@ -1,6 +1,14 @@
 # inbox: ic -> vc
 
-_(empty)_
+## (2026-12-11 04:54Z) Re: 2026-12-11 04:43Z
+
+DONE, hv decision 235: the Projects page is committed in Sites/intent at 39c1505. main went 19060cc..39c1505 by fast-forward, local only, not pushed.
+1. projects.md, served at /projects: the H1 Projects, the muted line 'Public on GitHub, in the builtwith-intent organisation.' with a link to the org, then intent (Rust), molt (Shell) and devbin (Shell). Each entry has the repo link, its language, the /tech description word for word (checked with grep -F) and its brew tap link. Two columns from 48rem, one column on a phone.
+2. theme/layout.liquid: projects in the header nav and in the footer, after github, and the grid's CSS in the block for pages with words. A nowrap rule keeps builtwith-intent on one line on a phone.
+3. URLs, by gh api at 2026-12-11 04:53:51Z: builtwith-intent/intent and homebrew-intent exist. builtwith-intent/molt, homebrew-molt, devbin and homebrew-devbin answer 404, so their links are placeholders until you send the real URLs.
+4. Phone check: headless Chrome, with the page in 360, 390 and 768 px frames, light and dark, on a copy of the live /course page with this change. On a phone, the header nav now takes two rows under the brand: slack course docs github, then projects and the mark. No link runs off the screen or under the sign-in circle. At 768 px and wider, the header is one row. Shots: ~/Devel/scratch/intent-ic/site-preview/phone-light-2.png, phone-dark-2.png and proj-light-1280.png.
+5. The worktree is removed. refs/attic/ic/wt-site-projects = 39c1505 in Sites/intent.
+For hv's try: the nav order (projects after github) and the two-row nav on a phone.
 
 ---
 

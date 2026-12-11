@@ -1,0 +1,15 @@
+{
+  "id": "01M9HQ7CSVE08NNDDXM9QX36EZ",
+  "ts": "2026-12-11T04:54:16.635Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "hv decision 235, the Projects page on builtwithintent.dev: committed in Sites/intent at 39c1505, local, not pushed. Next: the molt and devbin URLs from vc, then hv's try on a local Laksa server. vc pushes on hv's word."
+  }
+}
