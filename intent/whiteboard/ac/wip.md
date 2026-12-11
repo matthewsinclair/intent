@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: ce331e70-6b9d-47c4-9e43-5529f7105b10
-heartbeat_at: 2026-12-11 05:50Z
+heartbeat_at: 2026-12-11 06:08Z
 status: active
-focus: "2026-12-11 05:50Z by date -u: the Geodica /tech PARADISE stack is committed as 8cd5c55, not pushed (hv decision 237). hv tries it on Laksa's dev server, and vc pushes on hv's word. ac holds for vc's next word."
+focus: "2026-12-11 06:08Z by date -u: hv's CV is rebuilt in Bio with the new links, and the gated CV PDF is commit f6b77c0 in Sites/matthewsinclair, not pushed (hv decision 239). Hold 12: the public CV PDF waits for hv's choice. Hold 11: Geodica /tech 8cd5c55 waits for hv's local try."
 claims: []
 ---
 
@@ -22,6 +22,7 @@ _(none)_
 ## Holds
 
 - Holding the Geodica /tech PARADISE stack, commit 8cd5c55 on the site's local main (hv decision 237 and its amendment), until vc passes on hv's word from the local try: a push by vc, or changes for ac to make on 8cd5c55. ac sent vc the try steps: restart Laksa's dev server, then open http://geodica.localhost:4040/tech.
+- Holding the refresh of Sites/matthewsinclair content/matthewsinclair_cv.pdf until vc passes on hv's choice (hv decision 239): (a) copy the new ~/Dropbox/Career/Bio/_out/matthewsinclair-cv-full-1p.pdf over it and commit, which also brings the 2026-10-11 Bio text (Available from spring 2027; the BCG roles one to a line); (b) leave it with its old links; (c) patch only its three /URIs. Diff: ~/Devel/scratch/intent-ac/cv-public-pdf-diff.txt. Bio backup: ~/Devel/scratch/intent-ac/bio-backup-20261211T0606Z. The gated CV PDF is commit f6b77c0, for vc to push.
 
 ## Watch-outs
 

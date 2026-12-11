@@ -1,0 +1,15 @@
+{
+  "id": "01M9HVFY8KXDT7XPVRWSCG65J9",
+  "ts": "2026-12-11T06:08:50.963Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Holding the refresh of Sites/matthewsinclair content/matthewsinclair_cv.pdf until vc passes on hv's choice (hv decision 239): (a) copy the new ~/Dropbox/Career/Bio/_out/matthewsinclair-cv-full-1p.pdf over it and commit, which also brings the 2026-10-11 Bio text (Available from spring 2027; the BCG roles one to a line); (b) leave it with its old links; (c) patch only its three /URIs. Diff: ~/Devel/scratch/intent-ac/cv-public-pdf-diff.txt. Bio backup: ~/Devel/scratch/intent-ac/bio-backup-20261211T0606Z. The gated CV PDF is commit f6b77c0, for vc to push."
+  }
+}
