@@ -2343,6 +2343,14 @@
       "text": "(hv, 2026-12-11, first-hand in vc's question dialog in vc's window; recorded 2026-12-11 06:25Z by date -u; the question's wording vc's, from ac's question, the choice hv's) \"PARADISE Stack\" IS A NAME, WITH A CAPITAL S, ON THE /tech/paradise HEADING TOO. vc asked: \"Your text writes \"PARADISE Stack\" with a capital S, as a name. The matthewsinclair TECH rail now says \"the PARADISE Stack\", and the /tech heading waiting for your try says \"The PARADISE Stack\". The main heading of geodica.com/tech/paradise still says \"The PARADISE stack.\" with a small s. Should that heading say \"Stack\" too? The intro's \"our preferred stack\" stays lower case, because it is not the name.\" hv chose \"Capital S there too (Recommended)\": \"ac changes the /tech/paradise heading to \"The PARADISE Stack.\" in the intro fix before I push it. All three places then spell the name the same way. Size XS.\" The other option was \"Keep the small s\". This executes with hv decision 242.",
       "state": "live",
       "recorded_at": "2026-12-11T06:25:53.091Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 244,
+      "text": "(hv, 2026-12-11, first-hand in vc's window and then vc's question dialog; recorded 2026-12-11 06:30Z by date -u; hv's words verbatim in quotes, the question's wording vc's) THE PARADISE STACK TABLE ON GEODICA'S /tech GOES OUT NOW, AND hv's LOCAL TRY IS NOT NEEDED FOR IT. hv, with a screenshot of the live /tech still showing \"The stack\" and \"What each part does\": \"What happened here? That was updated/fixed locally, but somehow hasn't made it to prod yet?\" vc said that it held the change for hv's local try (hv directive 3), and asked: \"The PARADISE Stack table for geodica.com/tech (commit 1cdb901) is only in the local Geodica checkout. It waits for your local try, under your rule that you try a UI change locally before it goes out. Push it now?\" hv chose \"Push it now\": \"You have seen it locally, or you do not need to. I scan 1cdb901 and push it to origin, local and upstream. It is live in about a minute, and I check it.\" The other option was \"Try it locally first\". This executes hv decisions 237 and 243.",
+      "state": "live",
+      "recorded_at": "2026-12-11T06:30:05.171Z"
     }
   ],
   "sent": [],

@@ -1,0 +1,15 @@
+{
+  "id": "01M9HWPTKKW75DHTTJFCZ5RRCQ",
+  "ts": "2026-12-11T06:30:05.171Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-11, first-hand in vc's window and then vc's question dialog; recorded 2026-12-11 06:30Z by date -u; hv's words verbatim in quotes, the question's wording vc's) THE PARADISE STACK TABLE ON GEODICA'S /tech GOES OUT NOW, AND hv's LOCAL TRY IS NOT NEEDED FOR IT. hv, with a screenshot of the live /tech still showing \"The stack\" and \"What each part does\": \"What happened here? That was updated/fixed locally, but somehow hasn't made it to prod yet?\" vc said that it held the change for hv's local try (hv directive 3), and asked: \"The PARADISE Stack table for geodica.com/tech (commit 1cdb901) is only in the local Geodica checkout. It waits for your local try, under your rule that you try a UI change locally before it goes out. Push it now?\" hv chose \"Push it now\": \"You have seen it locally, or you do not need to. I scan 1cdb901 and push it to origin, local and upstream. It is live in about a minute, and I check it.\" The other option was \"Try it locally first\". This executes hv decisions 237 and 243."
+  }
+}

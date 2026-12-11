@@ -1,0 +1,16 @@
+{
+  "id": "01M9HWQT3JDXBNZV3P7633THZG",
+  "ts": "2026-12-11T06:30:37.426Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 83,
+    "text": "SITES (hv decision 241): ac's Bio backup in ~/Devel/scratch/intent-ac/ goes when hv has seen the live CV."
+  }
+}
