@@ -1,0 +1,16 @@
+{
+  "id": "01M9HY7DBQYR2QCCPVJ29HF4M6",
+  "ts": "2026-12-11T06:56:37.239Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 83,
+    "text": "SITES (hv decisions 245 and 247): hv rules on vc's Ventures and Projects lists, then ac rewrites the Ventures on geodica.com's home page and the projects on its /tech page. When hv names a reader of the gated CV, ac adds the reader to recipients.yaml, and hv sends the invite from the CV panel."
+  }
+}
