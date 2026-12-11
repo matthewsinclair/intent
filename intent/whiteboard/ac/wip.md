@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: ce331e70-6b9d-47c4-9e43-5529f7105b10
-heartbeat_at: 2026-12-11 07:17Z
+heartbeat_at: 2026-12-11 07:18Z
 status: active
-focus: "2026-12-11 07:17Z by date -u: the geodica.com Ventures and /tech drafts are commit 216be77, not pushed (hv decisions 245 and 248). Hold 14: they wait for hv's look on the local build, and vc pushes on hv's word."
+focus: "2026-12-11 07:18Z by date -u: the geodica.com Ventures and /tech drafts are commits 216be77 and a5e4203, not pushed (hv decisions 245 and 248). Hold 14: they wait for hv's look on the local build, and vc pushes on hv's word."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Holding the Geodica Ventures and /tech drafts, commit 216be77 on the site's local main (hv decisions 245 and 248), until vc passes on hv's word from the local look: a push by vc, or changes for ac to make on 216be77. ac sent vc four points for hv: two empty cells end the grid, three public repositories left In the open, no stack for the four ventures in development, and the old mt-1 gap.
+- Holding the Geodica Ventures and /tech drafts, commit 216be77 and the spacing fix a5e4203 on top of it, on the site's local main (hv decisions 245 and 248), until vc passes on hv's word from the local look: a push by vc, or changes for ac to make. vc ruled on ac's four points: the grid's last row waits for hv, the three public repositories stay out, the four ventures in development carry no stack line, and the mt-1 fix is a5e4203. (edited)
 
 ## Watch-outs
 

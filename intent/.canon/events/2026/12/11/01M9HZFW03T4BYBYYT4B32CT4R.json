@@ -1,0 +1,16 @@
+{
+  "id": "01M9HZFW03T4BYBYYT4B32CT4R",
+  "ts": "2026-12-11T07:18:42.947Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 14,
+    "text": "Holding the Geodica Ventures and /tech drafts, commit 216be77 and the spacing fix a5e4203 on top of it, on the site's local main (hv decisions 245 and 248), until vc passes on hv's word from the local look: a push by vc, or changes for ac to make. vc ruled on ac's four points: the grid's last row waits for hv, the three public repositories stay out, the four ventures in development carry no stack line, and the mt-1 fix is a5e4203."
+  }
+}
