@@ -14,7 +14,7 @@ claims: [STb92d4cd82c526b26/ae548aaa]
 ## DOING
 
 - 3.7.1 FOLLOW-UP (hv decisions 240 and 249): ic filed Ib98ddee and dc filed I5ce9254 for the release after 3.7.1. devbin makes I5ce9254's fix as its own I19cf57e. dc's I9797751 fixed the tap-move steps in docs/install.md, CHANGELOG.md and the published 3.7.1 notes; the issue closes with the next release. The Desk delivers STb92d4cd package E's notice, and the thread closes after it. (edited)
-- SITES (hv decisions 245 and 248): ac drafts the new Ventures on geodica.com's home page and the new projects on /tech. hv looks at both on the local build, and they go out on hv's word. When hv names a reader of the gated CV (hv decision 247), ac adds the reader to recipients.yaml, and hv sends the invite from the CV panel. (edited)
+- SITES (hv decisions 248 and 250): hv looks at the new Ventures and /tech projects on geodica.com, and rules on the Ventures grid's last row. When hv names a reader of the gated CV (hv decision 247), ac adds the reader to recipients.yaml, and hv sends the invite from the CV panel. (edited)
 
 ## TODO
 
@@ -33,6 +33,7 @@ _(none)_
 - A live message (SendMessage) carries no clock stamp of its own. Only the board copy carries one, read by date -u in the same command as its write. A stamp in a call that runs beside the clock read is not a read: on 2026-12-09, vc twice wrote a stamp that no clock gave, to cc and ic at 06:12Z and to dc and the Desk at 06:47Z.
 - CHANGELOG lines: a code bank carries none, because each one collides with the last. Each seat sends one CHANGELOG bank at the end of its lane, on the main of that time (vc's announcement of 2026-12-10).
 - A bank that changes a dispatch row's help or an MCP tool's description runs mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model by name: Claude Code gives the model only the first 4096 characters of a description. I58ea971 (03bb123ea) made the search description 4201 characters, and main was red on that test until ic's Ia8b69ff bank (ic's finding, 2026-12-10).
+- On Laksa's dev server, geodica serves from the database (its serving mode is "database" in laksa_dev), so a local try of an unpushed geodica change shows the old pages. A local try of geodica needs its serving mode set to Auto in http://localhost:4040/sites/geodica/settings. intent and matthewsinclair serve from their checkouts.
 
 ## Decisions
 

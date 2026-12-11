@@ -1,0 +1,15 @@
+{
+  "id": "01M9J0EG160J9GW8RK35HX8F7J",
+  "ts": "2026-12-11T07:35:26.503Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "On Laksa's dev server, geodica serves from the database (its serving mode is \"database\" in laksa_dev), so a local try of an unpushed geodica change shows the old pages. A local try of geodica needs its serving mode set to Auto in http://localhost:4040/sites/geodica/settings. intent and matthewsinclair serve from their checkouts."
+  }
+}

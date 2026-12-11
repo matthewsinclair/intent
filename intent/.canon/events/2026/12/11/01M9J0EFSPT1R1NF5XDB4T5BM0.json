@@ -1,0 +1,15 @@
+{
+  "id": "01M9J0EFSPT1R1NF5XDB4T5BM0",
+  "ts": "2026-12-11T07:35:26.262Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-11, first-hand in vc's window; recorded 2026-12-11 07:35Z by date -u; hv's words verbatim in quotes) THE VENTURES AND PROJECTS DRAFTS GO OUT NOW, AND hv LOOKS AT THEM ON geodica.com. hv's local look showed the old pages after a restart (hv: \"Nope. Nothing has changed.\" and \"I restarted the laksa server before I refreshed those pages.\"). vc found the cause: in Laksa's dev database, geodica's serving mode is \"database\", while intent and matthewsinclair are \"auto\", so the dev server serves geodica's last synced copy and never reads the checkout. vc offered a switch to Auto in the site's settings, or a push and a look on geodica.com. hv: \"Push it, I'll look on geodica.com\". vc pushes 216be77 and a5e4203 (hv decisions 245 and 248). The last row of the Ventures grid, one plot and two empty cells, is open for hv's look."
+  }
+}
