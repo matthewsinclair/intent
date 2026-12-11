@@ -3779,10 +3779,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 81,
-      "text": "3.7.1 FOLLOW-UP (hv decision 240): devbin makes I5ce9254's fix as its own I19cf57e, and Intent gets it through the fleet sweep. ic closes STb92d4cd package E and then the thread (hv decision 257). The Desk delivers the notice's last 4 rows at each team's start.",
+      "text": "3.7.1 FOLLOW-UP (hv decision 240): devbin makes I5ce9254's fix as its own I19cf57e, and Intent gets it through the fleet sweep.",
       "state": "live",
       "recorded_at": "2026-12-10T10:40:00.381Z",
-      "edited_at": "2026-12-11T08:54:50.723Z"
+      "edited_at": "2026-12-11T08:57:52.462Z"
     },
     {
       "node": "vc",
