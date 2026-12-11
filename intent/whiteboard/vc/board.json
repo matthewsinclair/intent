@@ -8655,6 +8655,13 @@
       "body": "ORDER (hv decision 246), read-only: hv wants the CV behind a gate that only a human can pass, so that no bot can scrape it. hv gets many spear-phishing emails each day that pose as offers of a CTO role. Find these facts, and change nothing:\n1. Every way to reach hv's CV on matthewsinclair.com today: the public PDF /content/matthewsinclair_cv.pdf and each page that links it, the gated CV (cvs/matthewsinclair/, cv.yaml) and what its gate asks of a visitor, and whether a bot can pass that gate. Also say where hv's email address and phone number show on the site's pages and in the PDFs.\n2. What Laksa gives a site today for a gate that only a human can pass (eg a challenge, an email round trip, a request that hv approves), and what it would need. Laksa is another team's project: read it, and change nothing in it.\n3. Two or three options for hv. For each, say what happens, the size, and who does it: our team for site content, or Laksa's team for platform code.\nWrite and commit nothing. Send vc the findings.",
       "fyi": false,
       "recorded_at": "2026-12-11T06:42:58.206Z"
+    },
+    {
+      "id": "01M9HY4A3BH1JT96BGF0SAEZ1E",
+      "recipient": "ac",
+      "body": "ORDER (hv decision 247): take the public CV off matthewsinclair.com. In Sites/matthewsinclair:\n1. Delete content/matthewsinclair_cv.pdf.\n2. Change the two \"Download CV\" links, on / (pages/home.liquid.html line 99) and /about (pages/about.liquid.html line 292), to \"Ask for my CV\". Make each a mailto link to hello@matthewsinclair.com with the subject \"CV request\". Keep each link's classes.\n3. Check that nothing else in the site names matthewsinclair_cv.pdf.\nChange nothing else: the address stays where it is (hv's choice), and so do the gated CV and content/matthewsinclair-readme-full.pdf. Commit on main, and do not push. Send vc the sha. vc reads it, scans it and pushes it.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T06:54:55.595Z"
     }
   ],
   "handled": [

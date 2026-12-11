@@ -1,0 +1,17 @@
+{
+  "id": "01M9HY4A3BH1JT96BGF0SAEZ1D",
+  "ts": "2026-12-11T06:54:55.595Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "ORDER (hv decision 247): take the public CV off matthewsinclair.com. In Sites/matthewsinclair:\n1. Delete content/matthewsinclair_cv.pdf.\n2. Change the two \"Download CV\" links, on / (pages/home.liquid.html line 99) and /about (pages/about.liquid.html line 292), to \"Ask for my CV\". Make each a mailto link to hello@matthewsinclair.com with the subject \"CV request\". Keep each link's classes.\n3. Check that nothing else in the site names matthewsinclair_cv.pdf.\nChange nothing else: the address stays where it is (hv's choice), and so do the gated CV and content/matthewsinclair-readme-full.pdf. Commit on main, and do not push. Send vc the sha. vc reads it, scans it and pushes it.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ac"
+  }
+}

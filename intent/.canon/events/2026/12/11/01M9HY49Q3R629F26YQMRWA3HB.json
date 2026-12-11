@@ -1,0 +1,15 @@
+{
+  "id": "01M9HY49Q3R629F26YQMRWA3HB",
+  "ts": "2026-12-11T06:54:55.203Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-11, first-hand in vc's question dialog in vc's window; recorded 2026-12-11 06:54Z by date -u; the questions' wording vc's, from ic's findings, the choices hv's) THE PUBLIC CV COMES OFF matthewsinclair.com, AND A PERSON ASKS FOR THE GATED CV BY EMAIL. hv's ADDRESS STAYS AS IT IS FOR NOW. vc asked: \"How should a person get your CV? Today the home and About pages of matthewsinclair.com link a public CV PDF as \"Download CV\", and anyone, bots included, can fetch it. The site also has a gated CV that bots cannot pass: each reader gets a personal link and a password from you.\" hv chose \"Remove the public CV (Recommended)\": \"ac deletes the public PDF and changes both \"Download CV\" links to an \"Ask for my CV\" email link. You add each person you trust as a reader of the gated CV, and send the invite from the CV panel. Our team does it, size S. Copies already in caches and web archives stay there.\" The other options were \"Remove it, add a request form\" and \"A challenge on the PDF\". vc asked: \"Your address hello@matthewsinclair.com is in the footer of every page on matthewsinclair.com, on four of its pages, in old posts, and on page 1 of every PDF. So a bot finds it without the CV. Change that too?\" hv chose \"Only the CV for now (Recommended)\": \"The address stays where it is. Only the CV changes.\" The other option was \"Bring me options\". This executes hv decision 246."
+  }
+}
