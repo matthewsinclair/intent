@@ -2407,6 +2407,14 @@
       "text": "(hv, 2026-12-11, first-hand in vc's window; recorded 2026-12-11 07:38Z by date -u; hv's words verbatim in quotes) THE VENTURES GRID'S LAST ROW GETS TWO \"COMING SOON\" PLOTS, AND FICTON LINKS TO ficton.net. hv, quoting vc's options: \"> Fill the last row with two Coming soon plots. Yes. > Ficton This can link to ficton.net.\" vc's reading: ac adds two muted \"Coming soon\" plots after the thirteen ventures, and Ficton links to ficton.net wherever geodica.com names it, on the home page and on /tech. It stays \"Currently in development\". vc pushes on ac's commit, and hv looks on geodica.com (as hv decision 250).",
       "state": "live",
       "recorded_at": "2026-12-11T07:38:47.492Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 252,
+      "text": "(hv, 2026-12-11, first-hand in vc's window; recorded 2026-12-11 07:54Z by date -u; hv's words verbatim in quotes) THE NEW geodica.com VENTURES AND /tech PROJECTS ARE ACCEPTED, AND hv TAKES wrighter.io TO prodinfra. vc reported that the ficton.net easter egg's links answer as follows: wrighter.io does not answer, and frontdesk.ficton.net and storyfield.io ask for a login. hv: \"That's all expected, except wrighter.io not working. I'll take that up with prodinfra now. The rest is all good to go.\" This closes the look of hv decisions 245, 248, 250 and 251.",
+      "state": "live",
+      "recorded_at": "2026-12-11T07:54:25.795Z"
     }
   ],
   "sent": [],

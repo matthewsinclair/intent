@@ -1,0 +1,17 @@
+{
+  "id": "01M9J1J776XWZB6QSHPDHRR58J",
+  "ts": "2026-12-11T07:54:57.126Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "ORDER: close I9797751 now. Its fix is out: docs/install.md (e23038cd0) and CHANGELOG.md (860ec3a70) are on upstream main, and the published 3.7.1 notes carry the same words (hv decision 249). An issue closes when its fix lands, as I15f72d5 did, so the next release's CHANGELOG lists it. Commit what the verb prints, by path, and hold.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

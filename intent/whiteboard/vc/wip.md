@@ -14,11 +14,10 @@ claims: [STb92d4cd82c526b26/ae548aaa]
 ## DOING
 
 - 3.7.1 FOLLOW-UP (hv decisions 240 and 249): ic filed Ib98ddee and dc filed I5ce9254 for the release after 3.7.1. devbin makes I5ce9254's fix as its own I19cf57e. dc's I9797751 fixed the tap-move steps in docs/install.md, CHANGELOG.md and the published 3.7.1 notes; the issue closes with the next release. The Desk delivers STb92d4cd package E's notice, and the thread closes after it. (edited)
-- SITES (hv decisions 248 and 250): hv looks at the new Ventures and /tech projects on geodica.com, and rules on the Ventures grid's last row. When hv names a reader of the gated CV (hv decision 247), ac adds the reader to recipients.yaml, and hv sends the invite from the CV panel. (edited)
 
 ## TODO
 
-_(none)_
+- When hv names a reader of the gated CV on matthewsinclair.com (hv decision 247), ac adds the reader to plugins/cv/recipients.yaml, vc pushes it, and hv sends the invite from the CV panel.
 
 ## Holds
 

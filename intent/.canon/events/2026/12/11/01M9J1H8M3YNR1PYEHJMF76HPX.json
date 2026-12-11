@@ -1,0 +1,15 @@
+{
+  "id": "01M9J1H8M3YNR1PYEHJMF76HPX",
+  "ts": "2026-12-11T07:54:25.795Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-11, first-hand in vc's window; recorded 2026-12-11 07:54Z by date -u; hv's words verbatim in quotes) THE NEW geodica.com VENTURES AND /tech PROJECTS ARE ACCEPTED, AND hv TAKES wrighter.io TO prodinfra. vc reported that the ficton.net easter egg's links answer as follows: wrighter.io does not answer, and frontdesk.ficton.net and storyfield.io ask for a login. hv: \"That's all expected, except wrighter.io not working. I'll take that up with prodinfra now. The rest is all good to go.\" This closes the look of hv decisions 245, 248, 250 and 251."
+  }
+}
