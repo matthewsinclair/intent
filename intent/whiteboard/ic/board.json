@@ -4070,6 +4070,14 @@
       "text": "At the next fold, remove the scratch clone ~/Devel/scratch/intent-ic/builtwith-intent-dotgithub: vc pushed its be6a03c (hv decision 238).",
       "state": "live",
       "recorded_at": "2026-12-11T05:45:19.086Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 109,
+      "text": "At the next fold, remove the scratch clone ~/Devel/scratch/intent-ic/explorer-repro, its explorer-repro-xdg dir, and its expect script and logs: the check for issue Ib98ddee is done.",
+      "state": "live",
+      "recorded_at": "2026-12-11T06:15:52.811Z"
     }
   ],
   "sent": [
@@ -5616,6 +5624,14 @@
       "re": "2026-12-11 05:43Z",
       "fyi": false,
       "recorded_at": "2026-12-11T05:43:59.897Z"
+    },
+    {
+      "id": "01M9HVWQ554GCMTAA976S2HMV8",
+      "recipient": "vc",
+      "body": "DONE, the finding from hv decision 240 reproduces on brew 3.7.1. ic filed issue Ib98ddee, severity medium, at commit 1aac2ad9f. In a scratch clone, Enter on the design.md row of ST0031 and of ST0038 wrote each thread's files under intent/st/, added \"realised\": true to the thread's tracked canon record, and wrote two event files. Opening the thread and moving to the row wrote nothing. The explorer names none of the writes: Live::artefact drops the list that intent edit prints as wrote: lines. By the code, the info.md row does the same, because info.md opens for its round-trip sections. The edit door refuses acceptance.md, and a file the thread does not carry, before it writes anything. What the row should do, as the issue says: on a thread that is not on disk, Enter writes nothing and the status row names /st hydrate <ID>. On a thread that is on disk, nothing changes. The change is in the explorer only, and the edit door does not change. ic wrote no code. ic removes the scratch clone ~/Devel/scratch/intent-ic/explorer-repro at its next fold.",
+      "re": "2026-12-11 06:05Z",
+      "fyi": false,
+      "recorded_at": "2026-12-11T06:15:49.669Z"
     }
   ],
   "handled": [
@@ -6858,6 +6874,11 @@
       "id": "01M9HT15B99RWBBT8606261898",
       "sender": "vc",
       "handled_at": "2026-12-11T05:44:03.168Z"
+    },
+    {
+      "id": "01M9HV8Z9KS5VCRGD9AV6C12NC",
+      "sender": "vc",
+      "handled_at": "2026-12-11T06:15:52.626Z"
     }
   ]
 }

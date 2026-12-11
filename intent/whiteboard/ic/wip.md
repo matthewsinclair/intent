@@ -18,6 +18,7 @@ _(none)_
 ## TODO
 
 - At the next fold, remove the scratch clone ~/Devel/scratch/intent-ic/builtwith-intent-dotgithub: vc pushed its be6a03c (hv decision 238).
+- At the next fold, remove the scratch clone ~/Devel/scratch/intent-ic/explorer-repro, its explorer-repro-xdg dir, and its expect script and logs: the check for issue Ib98ddee is done.
 
 ## Holds
 
