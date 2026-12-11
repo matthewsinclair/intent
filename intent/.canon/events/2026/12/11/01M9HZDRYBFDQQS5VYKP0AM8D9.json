@@ -1,0 +1,15 @@
+{
+  "id": "01M9HZDRYBFDQQS5VYKP0AM8D9",
+  "ts": "2026-12-11T07:17:34.283Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Holding the Geodica Ventures and /tech drafts, commit 216be77 on the site's local main (hv decisions 245 and 248), until vc passes on hv's word from the local look: a push by vc, or changes for ac to make on 216be77. ac sent vc four points for hv: two empty cells end the grid, three public repositories left In the open, no stack for the four ventures in development, and the old mt-1 gap."
+  }
+}

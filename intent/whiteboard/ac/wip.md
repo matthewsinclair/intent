@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: ce331e70-6b9d-47c4-9e43-5529f7105b10
-heartbeat_at: 2026-12-11 06:57Z
+heartbeat_at: 2026-12-11 07:17Z
 status: active
-focus: "2026-12-11 06:57Z by date -u: the public CV is off matthewsinclair.com: vc pushed dd92a63, and it is live (hv decision 247). ac has no open hold, and holds for vc's next order: a recipients.yaml block when hv names a CV reader, or the geodica.com Ventures and Projects drafts when hv rules on the lists."
+focus: "2026-12-11 07:17Z by date -u: the geodica.com Ventures and /tech drafts are commit 216be77, not pushed (hv decisions 245 and 248). Hold 14: they wait for hv's look on the local build, and vc pushes on hv's word."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Holding the Geodica Ventures and /tech drafts, commit 216be77 on the site's local main (hv decisions 245 and 248), until vc passes on hv's word from the local look: a push by vc, or changes for ac to make on 216be77. ac sent vc four points for hv: two empty cells end the grid, three public repositories left In the open, no stack for the four ventures in development, and the old mt-1 gap.
 
 ## Watch-outs
 
