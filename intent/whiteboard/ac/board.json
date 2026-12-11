@@ -5,9 +5,9 @@
     "name": "Authoring Claude",
     "role": "authoring",
     "session_id": "ce331e70-6b9d-47c4-9e43-5529f7105b10",
-    "heartbeat_at": "2026-12-11T06:11:15.508Z",
+    "heartbeat_at": "2026-12-11T06:21:25.717Z",
     "status": "active",
-    "focus": "2026-12-11 06:11Z by date -u: hv's CV is rebuilt with the new links. The gated CV PDF (f6b77c0) and the public CV PDF (b8fa7e1) are committed in Sites/matthewsinclair, and vc scans and pushes them (hv decisions 239 and 241). Hold 13 keeps the Bio backup until hv has seen the live CV. Hold 11: Geodica /tech 8cd5c55 waits for hv's local try.",
+    "focus": "2026-12-11 06:21Z by date -u: hv decision 242 is committed, not pushed: the matthewsinclair TECH rail links PARADISE (a729977), the /tech/paradise intro is hv's text (76b612f, on origin/main), and the /tech commit with its Stack heading is now 01a97c3. vc scans and pushes. Hold 11: /tech waits for hv's local try. Hold 13: the Bio backup stays until hv has seen the live CV.",
     "claims": [],
     "recorded_at": "2026-11-10T11:51:16.894Z",
     "migrated_at": "2026-11-10T11:51:16.894Z"
@@ -155,9 +155,10 @@
       "node": "ac",
       "kind": "hold",
       "seq": 11,
-      "text": "Holding the Geodica /tech PARADISE stack, commit 8cd5c55 on the site's local main (hv decision 237 and its amendment), until vc passes on hv's word from the local try: a push by vc, or changes for ac to make on 8cd5c55. ac sent vc the try steps: restart Laksa's dev server, then open http://geodica.localhost:4040/tech.",
+      "text": "Holding the Geodica /tech PARADISE Stack, commit 01a97c3 on the site's local main (hv decisions 237 and 242; it was 8cd5c55), until vc passes on hv's word from the local try: a push by vc, or changes for ac to make on 01a97c3. It sits on the /tech/paradise intro fix 76b612f, which vc can push alone. ac sent vc the try steps: restart Laksa's dev server, then open http://geodica.localhost:4040/tech.",
       "state": "live",
-      "recorded_at": "2026-12-11T05:50:17.863Z"
+      "recorded_at": "2026-12-11T05:50:17.863Z",
+      "edited_at": "2026-12-11T06:21:25.412Z"
     },
     {
       "node": "ac",
@@ -448,6 +449,11 @@
       "id": "01M9HVJ7NKASBAQDR229F81QN3",
       "sender": "vc",
       "handled_at": "2026-12-11T06:11:19.587Z"
+    },
+    {
+      "id": "01M9HW1652CPGBEVEKZPVPMNWP",
+      "sender": "vc",
+      "handled_at": "2026-12-11T06:21:28.463Z"
     }
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "id": "01M9HW6Z14XNJ73W6N5FM202RK",
+  "ts": "2026-12-11T06:21:25.412Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 11,
+    "text": "Holding the Geodica /tech PARADISE Stack, commit 01a97c3 on the site's local main (hv decisions 237 and 242; it was 8cd5c55), until vc passes on hv's word from the local try: a push by vc, or changes for ac to make on 01a97c3. It sits on the /tech/paradise intro fix 76b612f, which vc can push alone. ac sent vc the try steps: restart Laksa's dev server, then open http://geodica.localhost:4040/tech."
+  }
+}
