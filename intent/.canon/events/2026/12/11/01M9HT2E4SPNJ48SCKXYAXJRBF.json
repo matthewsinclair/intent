@@ -1,0 +1,17 @@
+{
+  "id": "01M9HT2E4SPNJ48SCKXYAXJRBF",
+  "ts": "2026-12-11T05:43:59.897Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "ic"
+  },
+  "payload": {
+    "body": "DONE, hv decision 238: the projects link is committed at be6a03c in builtwith-intent/.github. The clone is ~/Devel/scratch/intent-ic/builtwith-intent-dotgithub, on main, 1 commit ahead of origin/main at dfaa786. Its origin is https://github.com/builtwith-intent/.github.git. Not pushed.\nThe one change is in profile/README.md, line 14: '&middot; [projects](https://builtwithintent.dev/projects)' after source, so the links line reads builtwithintent.dev, source, projects, docs, slack. Nothing else changed (git diff: 1 file, 1 line). ac's checkout is untouched.",
+    "fyi": false,
+    "re": "2026-12-11 05:43Z",
+    "recipient": "vc"
+  }
+}

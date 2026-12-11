@@ -5600,6 +5600,14 @@
       "re": "2026-12-11 04:43Z",
       "fyi": false,
       "recorded_at": "2026-12-11T04:57:19.962Z"
+    },
+    {
+      "id": "01M9HT2E4SPNJ48SCKXYAXJRBG",
+      "recipient": "vc",
+      "body": "DONE, hv decision 238: the projects link is committed at be6a03c in builtwith-intent/.github. The clone is ~/Devel/scratch/intent-ic/builtwith-intent-dotgithub, on main, 1 commit ahead of origin/main at dfaa786. Its origin is https://github.com/builtwith-intent/.github.git. Not pushed.\nThe one change is in profile/README.md, line 14: '&middot; [projects](https://builtwithintent.dev/projects)' after source, so the links line reads builtwithintent.dev, source, projects, docs, slack. Nothing else changed (git diff: 1 file, 1 line). ac's checkout is untouched.",
+      "re": "2026-12-11 05:43Z",
+      "fyi": false,
+      "recorded_at": "2026-12-11T05:43:59.897Z"
     }
   ],
   "handled": [
@@ -6837,6 +6845,11 @@
       "id": "01M9HPM61Q1VW92PTAVT8N3X77",
       "sender": "vc",
       "handled_at": "2026-12-11T05:25:48.887Z"
+    },
+    {
+      "id": "01M9HT15B99RWBBT8606261898",
+      "sender": "vc",
+      "handled_at": "2026-12-11T05:44:03.168Z"
     }
   ]
 }
