@@ -3,9 +3,9 @@ node: ic
 name: Interface Claude
 role: interface
 session_id: f327cf7c-8acb-4109-aede-b38c6c1a09da
-heartbeat_at: 2026-12-11 08:04Z
+heartbeat_at: 2026-12-11 08:22Z
 status: active
-focus: "2026-12-10 19:35Z by date -u: folded for the night under the Desk's fold order 55, after v3.7.1 shipped at b377c9399. ic's lane is closed: every bank landed, the six issues are closed and unclaimed, and wt-371 is removed (refs/attic/ic/wt-371 = 4f9df6540). Open: vc's one explorer finding after the morning bounce on brew 3.7.1."
+focus: "2026-12-11 08:22Z by date -u: order 253 (hv decision 253) is done on ic's side. Both proposals are with vc: Ib98ddee (ic's, agreed by cc, 5a736effe) and I177f67b (joint with cc, sent by cc). ic holds both banks for vc's word, which follows hv's word."
 claims: []
 ---
 
@@ -22,7 +22,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Hold ic's two banks of order 253 until vc gives its word, which follows hv's word on both proposals (vc, 2026-12-11 08:16Z and later). (1) Ib98ddee: ic writes all of it, the core door and its two errors included, to cc's shape. (2) I177f67b: ic's bank (the globals row, the root flag, the refusals, the help, MCP and the integration test file), stacked on cc's bank and landed with it. No code before vc's word.
 
 ## Watch-outs
 
