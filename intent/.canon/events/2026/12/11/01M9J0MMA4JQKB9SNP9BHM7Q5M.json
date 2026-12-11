@@ -1,0 +1,15 @@
+{
+  "id": "01M9J0MMA4JQKB9SNP9BHM7Q5M",
+  "ts": "2026-12-11T07:38:47.492Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-11, first-hand in vc's window; recorded 2026-12-11 07:38Z by date -u; hv's words verbatim in quotes) THE VENTURES GRID'S LAST ROW GETS TWO \"COMING SOON\" PLOTS, AND FICTON LINKS TO ficton.net. hv, quoting vc's options: \"> Fill the last row with two Coming soon plots. Yes. > Ficton This can link to ficton.net.\" vc's reading: ac adds two muted \"Coming soon\" plots after the thirteen ventures, and Ficton links to ficton.net wherever geodica.com names it, on the home page and on /tech. It stays \"Currently in development\". vc pushes on ac's commit, and hv looks on geodica.com (as hv decision 250)."
+  }
+}

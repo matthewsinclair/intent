@@ -8698,6 +8698,13 @@
       "body": "ORDER (hv decision 249): hv chose your words for the 3.7.1 notes. In CHANGELOG.md's 3.7.1 move entry (line 14), replace the two sentences \"Homebrew moves an existing install to the new tap at its first `brew update` after the move. Then run `brew trust builtwith-intent/intent` once, as [Moving to the builtwith-intent tap](docs/install.md#moving-to-the-builtwith-intent-tap) says.\" with your words, exactly as you sent them. Change nothing else. Commit by path under I9797751, do not push, and send vc the sha. vc edits the published release with the same words. Your extra paragraph in install.md stays.",
       "fyi": false,
       "recorded_at": "2026-12-11T07:27:44.466Z"
+    },
+    {
+      "id": "01M9J0MMJAMM91J6M5X7Q03M82",
+      "recipient": "ac",
+      "body": "ORDER (hv decision 251): two changes in Sites/geodica, on a5e4203.\n1. Fill the Ventures grid's last row with two muted \"Coming soon\" plots after the thirteen ventures, as the old 09 plot was: no domain and no link.\n2. Ficton links to ficton.net, on the home page card (domain ficton.net) and on its /tech entry. It stays \"Currently in development\".\nChange nothing else. Commit, do not push, and send vc the sha. vc pushes it, and hv looks on geodica.com.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T07:38:47.754Z"
     }
   ],
   "handled": [

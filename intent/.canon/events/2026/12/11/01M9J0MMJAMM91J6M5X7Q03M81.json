@@ -1,0 +1,17 @@
+{
+  "id": "01M9J0MMJAMM91J6M5X7Q03M81",
+  "ts": "2026-12-11T07:38:47.754Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "ORDER (hv decision 251): two changes in Sites/geodica, on a5e4203.\n1. Fill the Ventures grid's last row with two muted \"Coming soon\" plots after the thirteen ventures, as the old 09 plot was: no domain and no link.\n2. Ficton links to ficton.net, on the home page card (domain ficton.net) and on its /tech entry. It stays \"Currently in development\".\nChange nothing else. Commit, do not push, and send vc the sha. vc pushes it, and hv looks on geodica.com.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ac"
+  }
+}

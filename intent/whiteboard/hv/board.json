@@ -2399,6 +2399,14 @@
       "text": "(hv, 2026-12-11, first-hand in vc's window; recorded 2026-12-11 07:35Z by date -u; hv's words verbatim in quotes) THE VENTURES AND PROJECTS DRAFTS GO OUT NOW, AND hv LOOKS AT THEM ON geodica.com. hv's local look showed the old pages after a restart (hv: \"Nope. Nothing has changed.\" and \"I restarted the laksa server before I refreshed those pages.\"). vc found the cause: in Laksa's dev database, geodica's serving mode is \"database\", while intent and matthewsinclair are \"auto\", so the dev server serves geodica's last synced copy and never reads the checkout. vc offered a switch to Auto in the site's settings, or a push and a look on geodica.com. hv: \"Push it, I'll look on geodica.com\". vc pushes 216be77 and a5e4203 (hv decisions 245 and 248). The last row of the Ventures grid, one plot and two empty cells, is open for hv's look.",
       "state": "live",
       "recorded_at": "2026-12-11T07:35:26.262Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 251,
+      "text": "(hv, 2026-12-11, first-hand in vc's window; recorded 2026-12-11 07:38Z by date -u; hv's words verbatim in quotes) THE VENTURES GRID'S LAST ROW GETS TWO \"COMING SOON\" PLOTS, AND FICTON LINKS TO ficton.net. hv, quoting vc's options: \"> Fill the last row with two Coming soon plots. Yes. > Ficton This can link to ficton.net.\" vc's reading: ac adds two muted \"Coming soon\" plots after the thirteen ventures, and Ficton links to ficton.net wherever geodica.com names it, on the home page and on /tech. It stays \"Currently in development\". vc pushes on ac's commit, and hv looks on geodica.com (as hv decision 250).",
+      "state": "live",
+      "recorded_at": "2026-12-11T07:38:47.492Z"
     }
   ],
   "sent": [],
