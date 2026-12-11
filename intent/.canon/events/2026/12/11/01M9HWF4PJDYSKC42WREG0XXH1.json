@@ -1,0 +1,17 @@
+{
+  "id": "01M9HWF4PJDYSKC42WREG0XXH1",
+  "ts": "2026-12-11T06:25:53.362Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "ORDER (hv decision 243): hv chose a capital S on the /tech/paradise heading too. In the intro commit 76b612f, also change pages/paradise.liquid.html line 17 from \"The PARADISE stack.\" to \"The PARADISE Stack.\". Keep the commit's parent 99e6009, so vc can still push it alone. Then rebase the /tech commit (01a97c3) onto it again. Change no other text. Do not push. Send vc the two new shas.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ac"
+  }
+}

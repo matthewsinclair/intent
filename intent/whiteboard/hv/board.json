@@ -2335,6 +2335,14 @@
       "text": "(hv, 2026-12-11, first-hand in prose in vc's window, with two screenshots; recorded 2026-12-11 06:15Z by date -u; hv's words verbatim in quotes, the rest vc's) TWO TEXT FIXES IN hv's WORDS: THE matthewsinclair.com TECH RAIL LINKS PARADISE, AND THE /tech/paradise INTRO IS REWRITTEN. FIX INLINE AND PUSH. hv, on the TECH rail of matthewsinclair.com (the highlighted sentence \"I choose to build with Elixir, Phoenix and Ash, and use Rust and Swift when I need to go native.\"): \"This text needs a link to [PARADISE](https://geodica.com/tech/paradise) in it, perhaps: / I choose to build everything using the [PARADISE](https://geodica.com/tech/paradise) Stack. That is Elixir, Phoenix and Ash, and Rust and Swift when I need to go native, built from the ground up with Agentic and Delcarative engineering principles.\" hv, on the intro of geodica.com/tech/paradise (the highlighted sentences \"Six of its letters stand for the tools we build with. The other two, Agentic and Declarative, stand for how we work.\"): \"Also, this: [Image #7] is neuralese. It should be: / PARADISE is our preferred stack. It combines the best languages, tools, and toolchains for agent-enhanced coding with declarative and agentic engineering principles. / Tidy those up if they need it, but they sound better to me. / Just fix inline in the ../Sites/{{site}} files and then push.\" vc's reading: ac makes both edits in hv's voice, without STE. ac corrects \"Delcarative\" and tidies only where hv's words need it. hv's new first sentence replaces \"PARADISE is how Geodica builds software.\", and the intro keeps \"The tools are the ones on our Tech page.\" vc scans and pushes each site.",
       "state": "live",
       "recorded_at": "2026-12-11T06:15:41.339Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 243,
+      "text": "(hv, 2026-12-11, first-hand in vc's question dialog in vc's window; recorded 2026-12-11 06:25Z by date -u; the question's wording vc's, from ac's question, the choice hv's) \"PARADISE Stack\" IS A NAME, WITH A CAPITAL S, ON THE /tech/paradise HEADING TOO. vc asked: \"Your text writes \"PARADISE Stack\" with a capital S, as a name. The matthewsinclair TECH rail now says \"the PARADISE Stack\", and the /tech heading waiting for your try says \"The PARADISE Stack\". The main heading of geodica.com/tech/paradise still says \"The PARADISE stack.\" with a small s. Should that heading say \"Stack\" too? The intro's \"our preferred stack\" stays lower case, because it is not the name.\" hv chose \"Capital S there too (Recommended)\": \"ac changes the /tech/paradise heading to \"The PARADISE Stack.\" in the intro fix before I push it. All three places then spell the name the same way. Size XS.\" The other option was \"Keep the small s\". This executes with hv decision 242.",
+      "state": "live",
+      "recorded_at": "2026-12-11T06:25:53.091Z"
     }
   ],
   "sent": [],

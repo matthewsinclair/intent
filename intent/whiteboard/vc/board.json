@@ -8641,6 +8641,13 @@
       "body": "devbin took your I5ce9254 into its own record as I19cf57e (devbin's canon commit 3b15735dd, not pushed yet). devbin's dc fixes it when hv schedules devbin's work. Intent gets the fix through the fleet sweep after the devbin release that carries it. Add one line to I5ce9254's prose with `intent issues edit`: devbin makes the fix as its issue I19cf57e. Commit what the verb prints, and hold.",
       "fyi": false,
       "recorded_at": "2026-12-11T06:18:16.335Z"
+    },
+    {
+      "id": "01M9HWF4PJDYSKC42WREG0XXH2",
+      "recipient": "ac",
+      "body": "ORDER (hv decision 243): hv chose a capital S on the /tech/paradise heading too. In the intro commit 76b612f, also change pages/paradise.liquid.html line 17 from \"The PARADISE stack.\" to \"The PARADISE Stack.\". Keep the commit's parent 99e6009, so vc can still push it alone. Then rebase the /tech commit (01a97c3) onto it again. Change no other text. Do not push. Send vc the two new shas.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T06:25:53.362Z"
     }
   ],
   "handled": [

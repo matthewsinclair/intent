@@ -1,0 +1,15 @@
+{
+  "id": "01M9HWF4E3J113S81MX3F655V4",
+  "ts": "2026-12-11T06:25:53.091Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-11, first-hand in vc's question dialog in vc's window; recorded 2026-12-11 06:25Z by date -u; the question's wording vc's, from ac's question, the choice hv's) \"PARADISE Stack\" IS A NAME, WITH A CAPITAL S, ON THE /tech/paradise HEADING TOO. vc asked: \"Your text writes \"PARADISE Stack\" with a capital S, as a name. The matthewsinclair TECH rail now says \"the PARADISE Stack\", and the /tech heading waiting for your try says \"The PARADISE Stack\". The main heading of geodica.com/tech/paradise still says \"The PARADISE stack.\" with a small s. Should that heading say \"Stack\" too? The intro's \"our preferred stack\" stays lower case, because it is not the name.\" hv chose \"Capital S there too (Recommended)\": \"ac changes the /tech/paradise heading to \"The PARADISE Stack.\" in the intro fix before I push it. All three places then spell the name the same way. Size XS.\" The other option was \"Keep the small s\". This executes with hv decision 242."
+  }
+}
