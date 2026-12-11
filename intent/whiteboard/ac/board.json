@@ -5,9 +5,9 @@
     "name": "Authoring Claude",
     "role": "authoring",
     "session_id": "ce331e70-6b9d-47c4-9e43-5529f7105b10",
-    "heartbeat_at": "2026-12-11T06:27:53.613Z",
+    "heartbeat_at": "2026-12-11T06:31:51.566Z",
     "status": "active",
-    "focus": "2026-12-11 06:27Z by date -u: hv decisions 242 and 243 are live: the TECH rail fix a729977, and the /tech/paradise intro and heading d8dc702. ac holds for vc's next order. Hold 11: the /tech commit 1cdb901 waits for hv's local try. Hold 13: the Bio backup stays until hv has seen the live CV.",
+    "focus": "2026-12-11 06:31Z by date -u: the Geodica /tech PARADISE Stack (1cdb901) is live on hv decision 244, so hold 11 is archived. ac holds for vc's next order. Hold 13: the Bio backup stays until hv has seen the live CV.",
     "claims": [],
     "recorded_at": "2026-11-10T11:51:16.894Z",
     "migrated_at": "2026-11-10T11:51:16.894Z"
@@ -156,7 +156,8 @@
       "kind": "hold",
       "seq": 11,
       "text": "Holding the Geodica /tech PARADISE Stack, commit 1cdb901 on the site's local main (hv decisions 237, 242 and 243; it was 8cd5c55, then 01a97c3), until vc passes on hv's word from the local try: a push by vc, or changes for ac to make on 1cdb901. Its parent d8dc702, the /tech/paradise intro and heading, is pushed and live. ac sent vc the try steps: restart Laksa's dev server, then open http://geodica.localhost:4040/tech.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T06:31:51.339Z",
       "recorded_at": "2026-12-11T05:50:17.863Z",
       "edited_at": "2026-12-11T06:27:53.268Z"
     },
