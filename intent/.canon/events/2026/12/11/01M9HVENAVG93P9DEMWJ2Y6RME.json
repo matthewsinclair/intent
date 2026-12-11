@@ -1,0 +1,14 @@
+{
+  "id": "01M9HVENAVG93P9DEMWJ2Y6RME",
+  "ts": "2026-12-11T06:08:09.053Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "STb92d4cd82c526b26/AC-50a4bd61.1"
+  },
+  "payload": {
+    "evidence": "gh release view v3.7.1 -R builtwith-intent/intent, read by vc 2026-12-11: https://github.com/builtwith-intent/intent/releases/tag/v3.7.1, published 2026-12-10T19:03:44Z"
+  }
+}

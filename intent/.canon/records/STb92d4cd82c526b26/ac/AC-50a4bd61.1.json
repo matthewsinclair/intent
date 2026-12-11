@@ -3,6 +3,7 @@
   "text": "The v3.7.1 release is on github.com/builtwith-intent/intent.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "gh release view v3.7.1 -R builtwith-intent/intent, read by vc 2026-12-11: https://github.com/builtwith-intent/intent/releases/tag/v3.7.1, published 2026-12-10T19:03:44Z"
   }
 }

@@ -1,0 +1,17 @@
+{
+  "id": "01M9HV88ZT8PA6T7JKGEN11YB6",
+  "ts": "2026-12-11T06:04:39.802Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "ORDER (hv decision 239): rebuild hv's CV in ~/Dropbox/Career/Bio with the new links, and refresh the matthewsinclair site's CV from that build.\n1. Before any edit, copy each source file that you change to ~/Devel/scratch/intent-ac/, because the Bio folder has no git.\n2. In Professional/_src/cv/500-projects.md, line 5 goes from intent.laksa.io to builtwithintent.dev and line 9 from github.com/matthewsinclair/molt to github.com/builtwith-intent/molt. In 300-experience-current.md, line 7 goes from intent.laksa.io to builtwithintent.dev. Change the URL only, as on the site this morning.\n3. Read bin/README.md and run bin/publish as it says. Keep VERSION at 2026.1 unless the README says that a rebuild changes it, and tell vc which.\n4. Refresh Sites/matthewsinclair as cvs/matthewsinclair/cv.yaml says: re-split matthewsinclair-cv-full-3p.md into the nine section files, and copy bio.md and both PDFs unchanged. content/matthewsinclair_cv.pdf differs from _out's full-3p PDF: find which output it is a copy of (commit ecd57a1), and refresh it from the same output. If no output matches it, tell vc and do not guess.\n5. If the refresh changes anything other than the three links, do not commit it. Send vc the diff, because it is hv's unreleased CV text.\n6. Check that no site PDF has an old /URI (intent.laksa.io or github.com/matthewsinclair/molt).\n7. Commit in Sites/matthewsinclair, and send vc the sha and the path of the new PDF for hv to look at. Do not push.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ac"
+  }
+}

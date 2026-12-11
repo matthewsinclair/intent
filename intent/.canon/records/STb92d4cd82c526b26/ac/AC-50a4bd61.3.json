@@ -3,6 +3,7 @@
   "text": "The 3.7.1 release notes say that Intent moved, and how a user moves to the new tap.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "the v3.7.1 release notes on github.com/builtwith-intent/intent, first entry: Intent's home on GitHub is now the builtwith-intent org; it gives brew install builtwith-intent/intent/intent, the first brew update that moves an existing install, brew trust builtwith-intent/intent, and docs/install.md#moving-to-the-builtwith-intent-tap (read by vc 2026-12-11)"
   }
 }

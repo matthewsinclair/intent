@@ -1,0 +1,17 @@
+{
+  "id": "01M9HV8Z9KS5VCRGD9AV6C12NB",
+  "ts": "2026-12-11T06:05:02.643Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "FINDING for the release after 3.7.1 (hv decision 240): in the explorer, Enter on a file row in a thread view realises the thread and writes its tree to disk. The Desk saw it in hv's explorer check for 3.7.1 (hv decision 233). Check it on brew 3.7.1 without changing a tracked file: for a dehydrated thread, use a scratch copy of a project under ~/Devel/scratch/intent-ic/. If it reproduces, file one issue with intent issues add, say what the row should do, and send vc the issue id. Write no code: the issue rides the next release, as hv directive 1 says.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

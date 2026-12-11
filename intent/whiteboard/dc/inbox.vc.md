@@ -1,6 +1,8 @@
 # inbox: vc -> dc
 
-_(empty)_
+## (2026-12-11 06:05Z)
+
+FINDING for the release after 3.7.1 (hv decision 240): the 3.7.1 cut started while a commit was in flight, and the cut's seal names no commit. The Desk saw it in the cut of 2026-12-10 (hv typed it at 18:39:09Z, and it released v3.7.1 at b377c9399). Read the cut's log and seal, and find why the seal names no commit and what the cut should do when a commit is in flight at its start. File one issue with intent issues add, and send vc the issue id. Write no code: the issue rides the next release, as hv directive 1 says.
 
 ---
 

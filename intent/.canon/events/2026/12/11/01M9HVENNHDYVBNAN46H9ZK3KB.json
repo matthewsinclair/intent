@@ -1,0 +1,14 @@
+{
+  "id": "01M9HVENNHDYVBNAN46H9ZK3KB",
+  "ts": "2026-12-11T06:08:09.394Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "STb92d4cd82c526b26/AC-50a4bd61.3"
+  },
+  "payload": {
+    "evidence": "the v3.7.1 release notes on github.com/builtwith-intent/intent, first entry: Intent's home on GitHub is now the builtwith-intent org; it gives brew install builtwith-intent/intent/intent, the first brew update that moves an existing install, brew trust builtwith-intent/intent, and docs/install.md#moving-to-the-builtwith-intent-tap (read by vc 2026-12-11)"
+  }
+}

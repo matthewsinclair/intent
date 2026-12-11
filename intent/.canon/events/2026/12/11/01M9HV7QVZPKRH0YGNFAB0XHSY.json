@@ -1,0 +1,15 @@
+{
+  "id": "01M9HV7QVZPKRH0YGNFAB0XHSY",
+  "ts": "2026-12-11T06:04:22.271Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-11, first-hand in vc's question dialog in vc's window; recorded 2026-12-11 06:04Z by date -u; the options' wording vc's, the choice hv's) hv's CV IS REBUILT FROM THE BIO FOLDER WITH THE NEW LINKS, AND THE SITE'S CV IS REFRESHED FROM THAT BUILD. The question: \"The two CV PDFs on matthewsinclair.com still link intent.laksa.io (twice) and github.com/matthewsinclair/molt (once). They are copies of a build from ~/Dropbox/Career/Bio (VERSION 2026.1, bin/publish). The site's cv.yaml says to refresh the CV from a new build, not to edit it on the site. This morning ac edited two of the site's CV text files on vc's order, so the site's CV text and the Bio source now differ. What should happen?\" hv chose \"Rebuild the CV now (Recommended)\": \"ac changes the three old links in the Bio CV source (Professional/_src/cv/500-projects.md and 300-experience-current.md) and runs bin/publish. Then ac refreshes the site's CV files and both PDFs from the new build, as cv.yaml says. You look at the new PDF, then I scan and push. Size S.\" The other options were \"Fix the source, rebuild later\" and \"Leave the Bio folder\"."
+  }
+}

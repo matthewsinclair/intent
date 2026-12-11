@@ -2303,6 +2303,22 @@
       "text": "(hv, 2026-12-11, first-hand in vc's question dialog in vc's window; recorded 2026-12-11 05:42Z by date -u; the options' wording vc's, the choice hv's) THE builtwith-intent ORG'S PROFILE PAGE ON GITHUB GETS A PROJECTS LINK. The question: \"The builtwith-intent org's profile page on GitHub describes only Intent. Its link line (builtwithintent.dev, source, docs, slack) does not link the new projects page that lists molt and devbin. Should a \"projects\" link to builtwithintent.dev/projects go on that line?\" hv chose \"Yes, add the link (Recommended)\": \"ic adds one link to the org profile README's link line. I scan it and push it to the org's .github repo. Size XS.\" The other option was \"No, leave it\".",
       "state": "live",
       "recorded_at": "2026-12-11T05:42:46.199Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 239,
+      "text": "(hv, 2026-12-11, first-hand in vc's question dialog in vc's window; recorded 2026-12-11 06:04Z by date -u; the options' wording vc's, the choice hv's) hv's CV IS REBUILT FROM THE BIO FOLDER WITH THE NEW LINKS, AND THE SITE'S CV IS REFRESHED FROM THAT BUILD. The question: \"The two CV PDFs on matthewsinclair.com still link intent.laksa.io (twice) and github.com/matthewsinclair/molt (once). They are copies of a build from ~/Dropbox/Career/Bio (VERSION 2026.1, bin/publish). The site's cv.yaml says to refresh the CV from a new build, not to edit it on the site. This morning ac edited two of the site's CV text files on vc's order, so the site's CV text and the Bio source now differ. What should happen?\" hv chose \"Rebuild the CV now (Recommended)\": \"ac changes the three old links in the Bio CV source (Professional/_src/cv/500-projects.md and 300-experience-current.md) and runs bin/publish. Then ac refreshes the site's CV files and both PDFs from the new build, as cv.yaml says. You look at the new PDF, then I scan and push. Size S.\" The other options were \"Fix the source, rebuild later\" and \"Leave the Bio folder\".",
+      "state": "live",
+      "recorded_at": "2026-12-11T06:04:22.271Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 240,
+      "text": "(hv, 2026-12-11, first-hand in vc's question dialog in vc's window; recorded 2026-12-11 06:04Z by date -u; the options' wording vc's, the choice hv's) INTENT'S 3.7.1 FOLLOW-UP RUNS NOW, AND THIS MORNING'S HOLD ENDS FOR IT. The question: \"Intent's 3.7.1 follow-up has been on hold since your hold this morning. It has four parts: close the move thread's record of the 3.7.1 cut (STb92d4cd package F); run intent upgrade and intent claude upgrade --apply from brew 3.7.1; send ic and dc last night's two findings for the next release; push Intent's board-only commits to upstream after a clean name scan. Run it now?\" hv chose \"Yes, run it now (Recommended)\": \"vc does all four and commits what the verbs write. Size S. No build, test, release or code push.\" The other option was \"Not yet\".",
+      "state": "live",
+      "recorded_at": "2026-12-11T06:04:22.684Z"
     }
   ],
   "sent": [],
