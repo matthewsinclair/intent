@@ -1,0 +1,15 @@
+{
+  "id": "01M9HPM685NY0YK18P5DPVPYFM",
+  "ts": "2026-12-11T04:43:47.333Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "SITES (hv decision 235): vc coordinates the content changes in Sites/intent, Sites/geodica and Sites/matthewsinclair. NOW: vc scans and pushes ac's Geodica fix 0128285; ac moves the matthewsinclair site's intent.laksa.io links to builtwithintent.dev, and vc scans and pushes them. NEXT: molt-vc's new URLs come through the Desk; then ac changes the molt and devbin links, and ic finishes the Projects page. hv looks at the page on a local Laksa server, and vc pushes on hv's word. The 3.7.1 bounce steps in DOING 81 wait for hv's word."
+  }
+}

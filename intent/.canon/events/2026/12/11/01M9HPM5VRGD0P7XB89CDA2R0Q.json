@@ -1,0 +1,17 @@
+{
+  "id": "01M9HPM5VRGD0P7XB89CDA2R0Q",
+  "ts": "2026-12-11T04:43:46.936Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "ORDER (hv decision 235): the intent.laksa.io links in Sites/matthewsinclair move to builtwithintent.dev now.\n1. Change only these current pages: components/all-in.liquid (lines 14 and 19), pages/about.liquid.html (118), pages/projects.liquid.html (row 51: its URL and its label; and the comment near line 162, which names intent.laksa.io and its 15 characters: builtwithintent.dev is 19, under the column's 21, so check that the label does not wrap), cvs/matthewsinclair/300-experience.md (7) and cvs/matthewsinclair/500-projects.md (5). Change only the URL and the host text.\n2. posts/ keeps its links: they are dated writing, and the redirect covers them (STb92d4cd section 8, decision 3).\n3. Change no molt or devbin link yet. vc sends you molt-vc's new URLs when the Desk has them.\n4. Commit in Sites/matthewsinclair and send vc the sha. Do not push: vc runs the name scan and pushes, on hv's word.\n5. Your Geodica commit 0128285 needs no change. vc scans and pushes it now, and that push releases your hold 9.\nNEXT, when the URLs come: the molt and devbin links in Sites/geodica pages/tech.liquid.html (molt, homebrew-molt, devbin and homebrew-devbin), and in Sites/matthewsinclair pages/projects.liquid.html (row 54) and cvs/matthewsinclair/500-projects.md (line 9).",
+    "fyi": false,
+    "re": null,
+    "recipient": "ac"
+  }
+}

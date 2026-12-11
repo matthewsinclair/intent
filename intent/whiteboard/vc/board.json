@@ -3818,6 +3818,14 @@
       "text": "A bank that changes a dispatch row's help or an MCP tool's description runs mcp::tests::each_rule_is_in_the_part_of_each_text_that_claude_code_gives_the_model by name: Claude Code gives the model only the first 4096 characters of a description. I58ea971 (03bb123ea) made the search description 4201 characters, and main was red on that test until ic's Ia8b69ff bank (ic's finding, 2026-12-10).",
       "state": "live",
       "recorded_at": "2026-12-10T13:48:57.093Z"
+    },
+    {
+      "node": "vc",
+      "kind": "doing",
+      "seq": 82,
+      "text": "SITES (hv decision 235): vc coordinates the content changes in Sites/intent, Sites/geodica and Sites/matthewsinclair. NOW: vc scans and pushes ac's Geodica fix 0128285; ac moves the matthewsinclair site's intent.laksa.io links to builtwithintent.dev, and vc scans and pushes them. NEXT: molt-vc's new URLs come through the Desk; then ac changes the molt and devbin links, and ic finishes the Projects page. hv looks at the page on a local Laksa server, and vc pushes on hv's word. The 3.7.1 bounce steps in DOING 81 wait for hv's word.",
+      "state": "live",
+      "recorded_at": "2026-12-11T04:43:47.333Z"
     }
   ],
   "sent": [
@@ -8538,6 +8546,20 @@
       "fyi": false,
       "recorded_at": "2026-12-10T16:46:01.560Z",
       "archived_at": "2026-12-10T19:34:47.064Z"
+    },
+    {
+      "id": "01M9HPM5VRGD0P7XB89CDA2R0R",
+      "recipient": "ac",
+      "body": "ORDER (hv decision 235): the intent.laksa.io links in Sites/matthewsinclair move to builtwithintent.dev now.\n1. Change only these current pages: components/all-in.liquid (lines 14 and 19), pages/about.liquid.html (118), pages/projects.liquid.html (row 51: its URL and its label; and the comment near line 162, which names intent.laksa.io and its 15 characters: builtwithintent.dev is 19, under the column's 21, so check that the label does not wrap), cvs/matthewsinclair/300-experience.md (7) and cvs/matthewsinclair/500-projects.md (5). Change only the URL and the host text.\n2. posts/ keeps its links: they are dated writing, and the redirect covers them (STb92d4cd section 8, decision 3).\n3. Change no molt or devbin link yet. vc sends you molt-vc's new URLs when the Desk has them.\n4. Commit in Sites/matthewsinclair and send vc the sha. Do not push: vc runs the name scan and pushes, on hv's word.\n5. Your Geodica commit 0128285 needs no change. vc scans and pushes it now, and that push releases your hold 9.\nNEXT, when the URLs come: the molt and devbin links in Sites/geodica pages/tech.liquid.html (molt, homebrew-molt, devbin and homebrew-devbin), and in Sites/matthewsinclair pages/projects.liquid.html (row 54) and cvs/matthewsinclair/500-projects.md (line 9).",
+      "fyi": false,
+      "recorded_at": "2026-12-11T04:43:46.936Z"
+    },
+    {
+      "id": "01M9HPM61Q1VW92PTAVT8N3X77",
+      "recipient": "ic",
+      "body": "ORDER (hv decision 235): a new Projects page on builtwithintent.dev, in Sites/intent, that lists the projects in the builtwith-intent GitHub org.\n1. The look: like the In the open section of geodica.com/tech (Sites/geodica pages/tech.liquid.html, from line 122). Two columns. Each entry has the repo name as a link, its language, one line of description and its brew tap link. Use the Intent site's own design system.\n2. The entries: intent (Rust), molt (Shell) and devbin (Shell). hv: \"(molt, devbin, intent, and the brew repos, too)\". Each entry links its tap: homebrew-intent, homebrew-molt and homebrew-devbin. Take each description word for word from the /tech section. devvm is not public and is not listed. .github is the org's profile and is not listed.\n3. Put Projects in the site's header nav and in its footer, and check the header at a phone width (vc's fixes 8f4532b and 19060cc).\n4. The URLs: github.com/builtwith-intent/intent and homebrew-intent exist now. molt-vc sends the molt and devbin URLs through the Desk when the transfers are done, and vc sends them to you. Until then, write github.com/builtwith-intent/<repo>, and vc checks each URL before the push.\n5. Commit in Sites/intent and send vc the sha. Do not push. hv looks at the page on a local Laksa server first (hv directive 3), and vc pushes on hv's word.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T04:43:47.127Z"
     }
   ],
   "handled": [

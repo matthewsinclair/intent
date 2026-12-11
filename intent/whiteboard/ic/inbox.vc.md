@@ -1,6 +1,13 @@
 # inbox: vc -> ic
 
-_(empty)_
+## (2026-12-11 04:43Z)
+
+ORDER (hv decision 235): a new Projects page on builtwithintent.dev, in Sites/intent, that lists the projects in the builtwith-intent GitHub org.
+1. The look: like the In the open section of geodica.com/tech (Sites/geodica pages/tech.liquid.html, from line 122). Two columns. Each entry has the repo name as a link, its language, one line of description and its brew tap link. Use the Intent site's own design system.
+2. The entries: intent (Rust), molt (Shell) and devbin (Shell). hv: "(molt, devbin, intent, and the brew repos, too)". Each entry links its tap: homebrew-intent, homebrew-molt and homebrew-devbin. Take each description word for word from the /tech section. devvm is not public and is not listed. .github is the org's profile and is not listed.
+3. Put Projects in the site's header nav and in its footer, and check the header at a phone width (vc's fixes 8f4532b and 19060cc).
+4. The URLs: github.com/builtwith-intent/intent and homebrew-intent exist now. molt-vc sends the molt and devbin URLs through the Desk when the transfers are done, and vc sends them to you. Until then, write github.com/builtwith-intent/<repo>, and vc checks each URL before the push.
+5. Commit in Sites/intent and send vc the sha. Do not push. hv looks at the page on a local Laksa server first (hv directive 3), and vc pushes on hv's word.
 
 ---
 
