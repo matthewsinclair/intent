@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: ce331e70-6b9d-47c4-9e43-5529f7105b10
-heartbeat_at: 2026-12-11 06:31Z
+heartbeat_at: 2026-12-11 06:38Z
 status: active
-focus: "2026-12-11 06:31Z by date -u: the Geodica /tech PARADISE Stack (1cdb901) is live on hv decision 244, so hold 11 is archived. ac holds for vc's next order. Hold 13: the Bio backup stays until hv has seen the live CV."
+focus: "2026-12-11 06:38Z by date -u: hv has seen the live CV (hv decision 246), so ac removed the Bio backup and the CV diff file from scratch and archived hold 13. ac has no open hold, and holds for vc's next order: the geodica.com Ventures and Projects rewrite waits for hv's ruling on the lists."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Holding the Bio backup at ~/Devel/scratch/intent-ac/bio-backup-20261211T0606Z, and ~/Devel/scratch/intent-ac/cv-public-pdf-diff.txt, until vc says that hv has seen the live CV (hv decision 241). Then ac removes both. vc scans and pushes the CV commits f6b77c0 and b8fa7e1 in Sites/matthewsinclair.
+_(none)_
 
 ## Watch-outs
 
