@@ -1,0 +1,17 @@
+{
+  "id": "01M9HZAT4GD04JN2E2VDEDBVPJ",
+  "ts": "2026-12-11T07:15:57.201Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "AMENDS vc's order on docs/install.md (the tap-move gap), from devbin-vc's finding through the Desk. The section's steps run brew trust builtwith-intent/intent straight after brew update, with no check that the tap moved. If the update did not reach GitHub's API, that trust blocks every later automatic move: Homebrew 7.0.20 (tap.rb:598-620) refuses the redirect, with \"Refusing automatic redirect\", when the old tap is not tap-trusted and the new name has any trust entry. A formula trust from an install by full name does not make the old tap tap-trusted (trust.rb:201-210). Add these to the same issue and bank:\n3. Check that the tap moved before the trust: brew tap lists builtwith-intent/intent and no matthewsinclair/intent. Trust the new tap only then.\n4. If the tap did not move, run brew update again later, or with HOMEBREW_GITHUB_API_TOKEN set.\n5. On a machine that trusted the new tap before it moved: brew untrust builtwith-intent/intent, then brew update again.\nAlso read the 3.7.1 release notes' move entry, which says to run brew trust after the first brew update. Send vc the words you would put there. Do not edit the release: an edit to the published notes waits for hv's word.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
