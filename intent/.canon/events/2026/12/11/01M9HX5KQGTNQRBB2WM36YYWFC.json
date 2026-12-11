@@ -1,0 +1,15 @@
+{
+  "id": "01M9HX5KQGTNQRBB2WM36YYWFC",
+  "ts": "2026-12-11T06:38:09.648Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-11, first-hand in vc's question dialog, with a screenshot of the Ventures section on geodica.com's home page; recorded 2026-12-11 06:38Z by date -u; hv's words verbatim in quotes, the questions' wording vc's) GEODICA'S HOME PAGE LISTS VENTURES, AND ITS TECH PAGE LISTS PROJECTS. A VENTURE IN DEVELOPMENT IS SHOWN, AND THE PAGE SAYS SO. vc asked which projects the /tech section \"What we build with it\" should show. hv chose \"Every public one (Recommended)\". vc asked whether /tech should name Ficton while ficton.net shows its stealth page. hv answered: \"Yes, show it, but say \"Currently in development...\" (or words to that effect). The same goes for Ventures here. I actually think we need to take a beat and rationalise the lists so that front page has Ventures and the tech page has projects. Let's quickly do that now before we continue. Give me two lists: Ventures and Projects (here). A Venture is a standalone business idea that Geodica has launched. A Project is some code that we've written. Some are a bit of both. If one is in both lists, then we talk about it as a venture in the venture section and as code in the project section. Ok?\" Of the four projects that the section showed, hv said: \"I never made such a ruling, that just emerged with only those four in it.\" vc's reading: vc gives hv the two lists in chat first, and no site changes until hv has ruled on them."
+  }
+}

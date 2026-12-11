@@ -2351,6 +2351,22 @@
       "text": "(hv, 2026-12-11, first-hand in vc's window and then vc's question dialog; recorded 2026-12-11 06:30Z by date -u; hv's words verbatim in quotes, the question's wording vc's) THE PARADISE STACK TABLE ON GEODICA'S /tech GOES OUT NOW, AND hv's LOCAL TRY IS NOT NEEDED FOR IT. hv, with a screenshot of the live /tech still showing \"The stack\" and \"What each part does\": \"What happened here? That was updated/fixed locally, but somehow hasn't made it to prod yet?\" vc said that it held the change for hv's local try (hv directive 3), and asked: \"The PARADISE Stack table for geodica.com/tech (commit 1cdb901) is only in the local Geodica checkout. It waits for your local try, under your rule that you try a UI change locally before it goes out. Push it now?\" hv chose \"Push it now\": \"You have seen it locally, or you do not need to. I scan 1cdb901 and push it to origin, local and upstream. It is live in about a minute, and I check it.\" The other option was \"Try it locally first\". This executes hv decisions 237 and 243.",
       "state": "live",
       "recorded_at": "2026-12-11T06:30:05.171Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 245,
+      "text": "(hv, 2026-12-11, first-hand in vc's question dialog, with a screenshot of the Ventures section on geodica.com's home page; recorded 2026-12-11 06:38Z by date -u; hv's words verbatim in quotes, the questions' wording vc's) GEODICA'S HOME PAGE LISTS VENTURES, AND ITS TECH PAGE LISTS PROJECTS. A VENTURE IN DEVELOPMENT IS SHOWN, AND THE PAGE SAYS SO. vc asked which projects the /tech section \"What we build with it\" should show. hv chose \"Every public one (Recommended)\". vc asked whether /tech should name Ficton while ficton.net shows its stealth page. hv answered: \"Yes, show it, but say \"Currently in development...\" (or words to that effect). The same goes for Ventures here. I actually think we need to take a beat and rationalise the lists so that front page has Ventures and the tech page has projects. Let's quickly do that now before we continue. Give me two lists: Ventures and Projects (here). A Venture is a standalone business idea that Geodica has launched. A Project is some code that we've written. Some are a bit of both. If one is in both lists, then we talk about it as a venture in the venture section and as code in the project section. Ok?\" Of the four projects that the section showed, hv said: \"I never made such a ruling, that just emerged with only those four in it.\" vc's reading: vc gives hv the two lists in chat first, and no site changes until hv has ruled on them.",
+      "state": "live",
+      "recorded_at": "2026-12-11T06:38:09.648Z"
+    },
+    {
+      "node": "hv",
+      "kind": "decision",
+      "seq": 246,
+      "text": "(hv, 2026-12-11, first-hand in vc's window; recorded 2026-12-11 06:38Z by date -u; hv's words verbatim in quotes) THE CV GOES BEHIND A GATE THAT ONLY A HUMAN CAN PASS. hv, of the live public CV at matthewsinclair.com/content/matthewsinclair_cv.pdf: \"That's ok, for now. But I am getting a baggillon spam emails a day trying to spearphish me under the guise of a new CTO role. I need to get the CV locked down behind some kind of gate that means it needs a human to get hold of it, and it can't be robot scraped ...\" vc's reading: hv has seen the live CV, so ac's Bio backup goes (hv decision 241). vc finds how the site gates its CV today and puts the options to hv.",
+      "state": "live",
+      "recorded_at": "2026-12-11T06:38:09.913Z"
     }
   ],
   "sent": [],

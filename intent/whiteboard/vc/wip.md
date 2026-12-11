@@ -14,7 +14,7 @@ claims: [STb92d4cd82c526b26/ae548aaa]
 ## DOING
 
 - 3.7.1 FOLLOW-UP (hv decision 240): ic filed Ib98ddee and dc filed I5ce9254 for the release after 3.7.1. devbin makes I5ce9254's fix as its own I19cf57e, and Intent gets it through the fleet sweep. The Desk delivers STb92d4cd package E's notice to the other teams, and the thread closes after it. (edited)
-- SITES (hv decision 241): ac's Bio backup in ~/Devel/scratch/intent-ac/ goes when hv has seen the live CV. (edited)
+- SITES (hv decisions 245 and 246): hv rules on vc's Ventures and Projects lists, then ac rewrites the Ventures on geodica.com's home page and the projects on its /tech page. vc finds how matthewsinclair.com gates its CV today, and puts the options for a human-only gate to hv. (edited)
 
 ## TODO
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M9HX5KZSAZ9W4FVE49B30XJC",
+  "ts": "2026-12-11T06:38:09.913Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-11, first-hand in vc's window; recorded 2026-12-11 06:38Z by date -u; hv's words verbatim in quotes) THE CV GOES BEHIND A GATE THAT ONLY A HUMAN CAN PASS. hv, of the live public CV at matthewsinclair.com/content/matthewsinclair_cv.pdf: \"That's ok, for now. But I am getting a baggillon spam emails a day trying to spearphish me under the guise of a new CTO role. I need to get the CV locked down behind some kind of gate that means it needs a human to get hold of it, and it can't be robot scraped ...\" vc's reading: hv has seen the live CV, so ac's Bio backup goes (hv decision 241). vc finds how the site gates its CV today and puts the options to hv."
+  }
+}
