@@ -1,0 +1,15 @@
+{
+  "id": "01M9HTDZ87Y6FW0RPFK8WRT2CY",
+  "ts": "2026-12-11T05:50:17.863Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "ac"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Holding the Geodica /tech PARADISE stack, commit 8cd5c55 on the site's local main (hv decision 237 and its amendment), until vc passes on hv's word from the local try: a push by vc, or changes for ac to make on 8cd5c55. ac sent vc the try steps: restart Laksa's dev server, then open http://geodica.localhost:4040/tech."
+  }
+}
