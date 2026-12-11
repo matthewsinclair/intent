@@ -3779,10 +3779,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 81,
-      "text": "3.7.1 AFTER THE RELEASE (hv decisions 233 and 234; v3.7.1 is at b377c9399): step 4 is green on rhadamanth, gyges and kovacs (the Desk, 19:14Z to 19:30Z), and step 5 is done. The Intent team holds until the morning bounce (the Desk's fold order 55, on hv's word of 19:01Z). AT THE BOUNCE: vc sends ic the explorer finding (Enter on a file row in a thread view realises the thread and writes the tree) and dc the cut's finding (the cut started while a commit was in flight, and its seal names no commit). Then Intent runs intent upgrade and intent claude upgrade --apply from brew 3.7.1, and vc commits what the verbs print. vc checks the criteria of STb92d4cd package F (3.7.1 is cut from the new home) against the release, and closes the package. Main is not pushed past b377c9399: the push waits for hv's word. Still open: ac's four Geodica links (hv decision 224, push on hv's word), hv's phone check of vc's builtwithintent.dev layout fixes (site commits 8f4532b and 19060cc), and I177f67b (next: hv decision 228 put it after 3.7.1).",
+      "text": "3.7.1 FOLLOW-UP (hv decision 240): ic and dc file their two findings as issues for the release after 3.7.1. The Desk delivers STb92d4cd package E's notice to the other teams, and the thread closes after it. vc pushes Intent's board commits to local and upstream after a clean dlscan.",
       "state": "live",
       "recorded_at": "2026-12-10T10:40:00.381Z",
-      "edited_at": "2026-12-10T19:44:37.511Z"
+      "edited_at": "2026-12-11T06:10:17.386Z"
     },
     {
       "node": "vc",
@@ -3828,6 +3828,14 @@
       "archived_at": "2026-12-11T05:29:24.904Z",
       "recorded_at": "2026-12-11T04:43:47.333Z",
       "edited_at": "2026-12-11T05:24:39.536Z"
+    },
+    {
+      "node": "vc",
+      "kind": "doing",
+      "seq": 83,
+      "text": "SITES (hv decisions 237, 239 and 241): hv's local try of the PARADISE stack table on Geodica's /tech (8cd5c55) is open, and it goes out on hv's word. ac refreshes the public CV PDF, and vc scans and pushes it with the gated CV (f6b77c0).",
+      "state": "live",
+      "recorded_at": "2026-12-11T06:10:17.720Z"
     }
   ],
   "sent": [
@@ -8611,6 +8619,13 @@
       "body": "FINDING for the release after 3.7.1 (hv decision 240): the 3.7.1 cut started while a commit was in flight, and the cut's seal names no commit. The Desk saw it in the cut of 2026-12-10 (hv typed it at 18:39:09Z, and it released v3.7.1 at b377c9399). Read the cut's log and seal, and find why the seal names no commit and what the cut should do when a commit is in flight at its start. File one issue with intent issues add, and send vc the issue id. Write no code: the issue rides the next release, as hv directive 1 says.",
       "fyi": false,
       "recorded_at": "2026-12-11T06:05:02.868Z"
+    },
+    {
+      "id": "01M9HVJ7NKASBAQDR229F81QN3",
+      "recipient": "ac",
+      "body": "ORDER (hv decision 241): hv chose to push the gated CV (f6b77c0) and to refresh the public CV. Copy ~/Dropbox/Career/Bio/_out/matthewsinclair-cv-full-1p.pdf over Sites/matthewsinclair content/matthewsinclair_cv.pdf, unchanged. Check that it has no old /URI, and commit on top of f6b77c0. Send vc the sha. Do not push: vc scans and pushes both commits together.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T06:10:06.132Z"
     }
   ],
   "handled": [

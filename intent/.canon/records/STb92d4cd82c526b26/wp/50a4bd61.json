@@ -3,7 +3,7 @@
   "origin": "01M9FAJH4YDMXJ7V95EE7B88FG",
   "title": "F: 3.7.1 is cut from the new home",
   "scope": "XS",
-  "status": "wip",
+  "status": "done",
   "objective": "The 3.7.1 cut publishes from the new home: the release on builtwith-intent/intent, the formula and the cask on builtwith-intent/homebrew-intent, and a cold install from the new tap.",
   "body": "## Who and size\n\nvc runs the cut's steps, and hv types the cut (hv decision 3). The move adds no run, because this is the 3.7.1 cut (hv directive 1). Size XS beyond the cut.\n\n## Proof\n\n`bin/devbin cut publish` publishes the release to `release.repo`, and the formula and the cask to the tap that devbin derives from it. `bin/devbin brew smoke --at-tag` then installs 3.7.1 cold from `builtwith-intent/intent`. These two steps are the end-to-end proof of the build path.\n\n## Release notes\n\nThe 3.7.1 release notes say that Intent moved, and how a user moves to the new tap, in the commands that package 87980ccb proved.\n\n## Waits for\n\nPackage 5d63c5c9 landed, package 87980ccb done on rhadamanth, and the rest of 3.7.1's work.\n",
   "preamble": ""

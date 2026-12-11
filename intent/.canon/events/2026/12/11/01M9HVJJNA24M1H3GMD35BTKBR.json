@@ -1,0 +1,16 @@
+{
+  "id": "01M9HVJJNA24M1H3GMD35BTKBR",
+  "ts": "2026-12-11T06:10:17.386Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 81,
+    "text": "3.7.1 FOLLOW-UP (hv decision 240): ic and dc file their two findings as issues for the release after 3.7.1. The Desk delivers STb92d4cd package E's notice to the other teams, and the thread closes after it. vc pushes Intent's board commits to local and upstream after a clean dlscan."
+  }
+}

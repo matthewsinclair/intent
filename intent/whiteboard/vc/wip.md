@@ -13,7 +13,8 @@ claims: [STb92d4cd82c526b26/ae548aaa]
 
 ## DOING
 
-- 3.7.1 AFTER THE RELEASE (hv decisions 233 and 234; v3.7.1 is at b377c9399): step 4 is green on rhadamanth, gyges and kovacs (the Desk, 19:14Z to 19:30Z), and step 5 is done. The Intent team holds until the morning bounce (the Desk's fold order 55, on hv's word of 19:01Z). AT THE BOUNCE: vc sends ic the explorer finding (Enter on a file row in a thread view realises the thread and writes the tree) and dc the cut's finding (the cut started while a commit was in flight, and its seal names no commit). Then Intent runs intent upgrade and intent claude upgrade --apply from brew 3.7.1, and vc commits what the verbs print. vc checks the criteria of STb92d4cd package F (3.7.1 is cut from the new home) against the release, and closes the package. Main is not pushed past b377c9399: the push waits for hv's word. Still open: ac's four Geodica links (hv decision 224, push on hv's word), hv's phone check of vc's builtwithintent.dev layout fixes (site commits 8f4532b and 19060cc), and I177f67b (next: hv decision 228 put it after 3.7.1). (edited)
+- 3.7.1 FOLLOW-UP (hv decision 240): ic and dc file their two findings as issues for the release after 3.7.1. The Desk delivers STb92d4cd package E's notice to the other teams, and the thread closes after it. vc pushes Intent's board commits to local and upstream after a clean dlscan. (edited)
+- SITES (hv decisions 237, 239 and 241): hv's local try of the PARADISE stack table on Geodica's /tech (8cd5c55) is open, and it goes out on hv's word. ac refreshes the public CV PDF, and vc scans and pushes it with the gated CV (f6b77c0).
 
 ## TODO
 

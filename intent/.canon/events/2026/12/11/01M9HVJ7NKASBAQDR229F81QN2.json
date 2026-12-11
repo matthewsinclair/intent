@@ -1,0 +1,17 @@
+{
+  "id": "01M9HVJ7NKASBAQDR229F81QN2",
+  "ts": "2026-12-11T06:10:06.132Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "ORDER (hv decision 241): hv chose to push the gated CV (f6b77c0) and to refresh the public CV. Copy ~/Dropbox/Career/Bio/_out/matthewsinclair-cv-full-1p.pdf over Sites/matthewsinclair content/matthewsinclair_cv.pdf, unchanged. Check that it has no old /URI, and commit on top of f6b77c0. Send vc the sha. Do not push: vc scans and pushes both commits together.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ac"
+  }
+}

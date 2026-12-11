@@ -1,0 +1,15 @@
+{
+  "id": "01M9HVJJZR61ANJCCN8QGQQQ0C",
+  "ts": "2026-12-11T06:10:17.720Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "SITES (hv decisions 237, 239 and 241): hv's local try of the PARADISE stack table on Geodica's /tech (8cd5c55) is open, and it goes out on hv's word. ac refreshes the public CV PDF, and vc scans and pushes it with the gated CV (f6b77c0)."
+  }
+}

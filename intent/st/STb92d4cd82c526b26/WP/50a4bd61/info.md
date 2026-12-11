@@ -2,7 +2,7 @@
 wp_id: WP-50a4
 title: F: 3.7.1 is cut from the new home
 scope: XS
-status: WIP
+status: Done
 ---
 
 # WP-50a4: F: 3.7.1 is cut from the new home

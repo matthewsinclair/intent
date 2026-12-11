@@ -1,0 +1,14 @@
+{
+  "id": "01M9HVHQHF6A6B7AKAQJ61HMFE",
+  "ts": "2026-12-11T06:09:49.617Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "STb92d4cd82c526b26/AC-50a4bd61.2"
+  },
+  "payload": {
+    "evidence": "the 3.7.1 cut's log tmp/release/20261210-1839.RELEASE.out (run 6b42f1cc, errors file empty): line 1498 publishes intent v3.7.1 to builtwith-intent/homebrew-intent, main 19ae29778ecb; line 1504 reinstalls cold from the tap; line 1552 'smoke: the installed keg at /opt/homebrew/Cellar/intent/3.7.1 answers every arm.'; the keg's INSTALL_RECEIPT.json names tap builtwith-intent/intent (dc's evidence, read by vc 2026-12-11)"
+  }
+}

@@ -3,6 +3,7 @@
   "text": "builtwith-intent/homebrew-intent carries the 3.7.1 formula and cask, and bin/devbin brew smoke --at-tag installed 3.7.1 cold from builtwith-intent/intent.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "the 3.7.1 cut's log tmp/release/20261210-1839.RELEASE.out (run 6b42f1cc, errors file empty): line 1498 publishes intent v3.7.1 to builtwith-intent/homebrew-intent, main 19ae29778ecb; line 1504 reinstalls cold from the tap; line 1552 'smoke: the installed keg at /opt/homebrew/Cellar/intent/3.7.1 answers every arm.'; the keg's INSTALL_RECEIPT.json names tap builtwith-intent/intent (dc's evidence, read by vc 2026-12-11)"
   }
 }
