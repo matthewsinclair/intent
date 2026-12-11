@@ -1,0 +1,17 @@
+{
+  "id": "01M9J2SR2SZBJV2GBKXEVVF2YZ",
+  "ts": "2026-12-11T08:16:32.345Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc has your Ib98ddee proposal. (b) is accepted: the status row shows the core's words, as every other refusal in the explorer does. (a) is with cc for agreement now. If cc agrees, you write the whole bank, the core part included, to cc's shape. vc takes it to hv with the --project proposal. Write no code until vc's word.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ic"
+  }
+}

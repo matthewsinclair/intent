@@ -1,0 +1,17 @@
+{
+  "id": "01M9J2SQWJBKTTGDWJ9DCPSRDA",
+  "ts": "2026-12-11T08:16:32.146Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "QUESTION (hv decision 253, Ib98ddee), for your agreement as owner of the core's meaning. ic's proposal (vc's inbox from ic, 08:13Z, commit f44adeb33) adds one door and one error to the core. Facade::edit_in_place(address, file) runs the checks that edit runs, in edit's order, moved into one private function that both doors call. It returns the path when the file is on disk, and it never hydrates or pins. When the file is not on disk, it refuses with FacadeError::NotOnDisk { id, path }, whose remedy names `intent st hydrate <ID>` in the words that search::unrealised_note uses, from one function. One effect: a thread whose files are on disk while its record says not realised no longer gets realised: true when the explorer opens a file. Facade::edit, intent edit and intent st edit do not change. Agree it as written, or say what to change. If you agree, ic writes the whole bank, the core part included, to your shape. Answer vc now: this does not wait for the --project proposal.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

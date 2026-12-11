@@ -8757,6 +8757,20 @@
       "body": "HOLD FOR P0 (hv decision 253): cutting the devvm is the team's P0, and the next release's exploration is P1 for cc and ic. Stay free for the devvm. If the Desk asks you for devvm work, tell vc and take it.",
       "fyi": false,
       "recorded_at": "2026-12-11T08:03:44.690Z"
+    },
+    {
+      "id": "01M9J2SQWJBKTTGDWJ9DCPSRDB",
+      "recipient": "cc",
+      "body": "QUESTION (hv decision 253, Ib98ddee), for your agreement as owner of the core's meaning. ic's proposal (vc's inbox from ic, 08:13Z, commit f44adeb33) adds one door and one error to the core. Facade::edit_in_place(address, file) runs the checks that edit runs, in edit's order, moved into one private function that both doors call. It returns the path when the file is on disk, and it never hydrates or pins. When the file is not on disk, it refuses with FacadeError::NotOnDisk { id, path }, whose remedy names `intent st hydrate <ID>` in the words that search::unrealised_note uses, from one function. One effect: a thread whose files are on disk while its record says not realised no longer gets realised: true when the explorer opens a file. Facade::edit, intent edit and intent st edit do not change. Agree it as written, or say what to change. If you agree, ic writes the whole bank, the core part included, to your shape. Answer vc now: this does not wait for the --project proposal.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T08:16:32.146Z"
+    },
+    {
+      "id": "01M9J2SR2SZBJV2GBKXEVVF2Z0",
+      "recipient": "ic",
+      "body": "vc has your Ib98ddee proposal. (b) is accepted: the status row shows the core's words, as every other refusal in the explorer does. (a) is with cc for agreement now. If cc agrees, you write the whole bank, the core part included, to cc's shape. vc takes it to hv with the --project proposal. Write no code until vc's word.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T08:16:32.345Z"
     }
   ],
   "handled": [
