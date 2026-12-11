@@ -1,0 +1,17 @@
+{
+  "id": "01M9HW1652CPGBEVEKZPVPMNWN",
+  "ts": "2026-12-11T06:18:16.098Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "ORDER (hv decision 242): two text fixes in hv's words, then a push. hv: \"Tidy those up if they need it, but they sound better to me. Just fix inline in the ../Sites/{{site}} files and then push.\" `intent wb show hv` has hv's words verbatim. Write in hv's voice, not in STE.\n1. Sites/matthewsinclair, components/all-in.liquid line 14, the TECH rail. Replace \"I choose to build with Elixir, Phoenix and Ash, and use Rust and Swift when I need to go native.\" with hv's text: \"I choose to build everything using the PARADISE Stack. That is Elixir, Phoenix and Ash, and Rust and Swift when I need to go native, built from the ground up with Agentic and Declarative engineering principles.\" Link PARADISE to https://geodica.com/tech/paradise, with the class of the paragraph's other links. Keep the links on Elixir, Phoenix, Ash, Rust and Swift. hv typed \"Delcarative\": spell it \"Declarative\". The old next sentence, \"I also make extensive use of Agentic Engineering principles, supported by the Intent toolchain.\", now says the principles a second time. Tidy it: say the principles once, and keep the Intent link. vc suggests that hv's second sentence ends \", and supported by the Intent toolchain.\" and that the old sentence goes. Commit on main, on b8fa7e1.\n2. Sites/geodica, pages/paradise.liquid.html line 24, the intro. Replace \"PARADISE is how Geodica builds software. Six of its letters stand for the tools we build with. The other two, Agentic and Declarative, stand for how we work.\" with hv's text: \"PARADISE is our preferred stack. It combines the best languages, tools, and toolchains for agent-enhanced coding with declarative and agentic engineering principles.\" Keep \"The tools are the ones on our Tech page.\" and its link. Make this commit on origin/main (99e6009), so that vc can push it without 8cd5c55, which waits for hv's local try. Then rebase 8cd5c55 onto it. The checkout must hold both commits when you finish, because hv's local try reads it.\n3. In the /tech commit, make the heading \"The PARADISE Stack\", with a capital S. hv wrote \"Stack\" in decision 237 and again today.\nDo not push. Send vc the sha of each fix and the new sha of the /tech commit.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ac"
+  }
+}

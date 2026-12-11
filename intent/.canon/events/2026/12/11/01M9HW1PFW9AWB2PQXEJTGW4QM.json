@@ -1,0 +1,16 @@
+{
+  "id": "01M9HW1PFW9AWB2PQXEJTGW4QM",
+  "ts": "2026-12-11T06:18:32.829Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 83,
+    "text": "SITES (hv decisions 237, 241 and 242): ac puts hv's two text fixes on the matthewsinclair TECH rail and the Geodica /tech/paradise intro, and vc pushes them without the /tech table. hv's local try of the PARADISE Stack table on Geodica's /tech (8cd5c55) is open, and it goes out on hv's word. ac's Bio backup goes when hv has seen the live CV."
+  }
+}

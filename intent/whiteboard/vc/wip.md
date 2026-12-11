@@ -13,8 +13,8 @@ claims: [STb92d4cd82c526b26/ae548aaa]
 
 ## DOING
 
-- 3.7.1 FOLLOW-UP (hv decision 240): ic and dc file their two findings as issues for the release after 3.7.1. The Desk delivers STb92d4cd package E's notice to the other teams, and the thread closes after it. vc pushes Intent's board commits to local and upstream after a clean dlscan. (edited)
-- SITES (hv decisions 237, 239 and 241): hv's local try of the PARADISE stack table on Geodica's /tech (8cd5c55) is open, and it goes out on hv's word. ac refreshes the public CV PDF, and vc scans and pushes it with the gated CV (f6b77c0).
+- 3.7.1 FOLLOW-UP (hv decision 240): ic filed Ib98ddee and dc filed I5ce9254 for the release after 3.7.1. devbin makes I5ce9254's fix as its own I19cf57e, and Intent gets it through the fleet sweep. The Desk delivers STb92d4cd package E's notice to the other teams, and the thread closes after it. (edited)
+- SITES (hv decisions 237, 241 and 242): ac puts hv's two text fixes on the matthewsinclair TECH rail and the Geodica /tech/paradise intro, and vc pushes them without the /tech table. hv's local try of the PARADISE Stack table on Geodica's /tech (8cd5c55) is open, and it goes out on hv's word. ac's Bio backup goes when hv has seen the live CV. (edited)
 
 ## TODO
 

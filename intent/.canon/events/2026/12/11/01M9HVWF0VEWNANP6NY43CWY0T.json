@@ -1,0 +1,15 @@
+{
+  "id": "01M9HVWF0VEWNANP6NY43CWY0T",
+  "ts": "2026-12-11T06:15:41.339Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-11, first-hand in prose in vc's window, with two screenshots; recorded 2026-12-11 06:15Z by date -u; hv's words verbatim in quotes, the rest vc's) TWO TEXT FIXES IN hv's WORDS: THE matthewsinclair.com TECH RAIL LINKS PARADISE, AND THE /tech/paradise INTRO IS REWRITTEN. FIX INLINE AND PUSH. hv, on the TECH rail of matthewsinclair.com (the highlighted sentence \"I choose to build with Elixir, Phoenix and Ash, and use Rust and Swift when I need to go native.\"): \"This text needs a link to [PARADISE](https://geodica.com/tech/paradise) in it, perhaps: / I choose to build everything using the [PARADISE](https://geodica.com/tech/paradise) Stack. That is Elixir, Phoenix and Ash, and Rust and Swift when I need to go native, built from the ground up with Agentic and Delcarative engineering principles.\" hv, on the intro of geodica.com/tech/paradise (the highlighted sentences \"Six of its letters stand for the tools we build with. The other two, Agentic and Declarative, stand for how we work.\"): \"Also, this: [Image #7] is neuralese. It should be: / PARADISE is our preferred stack. It combines the best languages, tools, and toolchains for agent-enhanced coding with declarative and agentic engineering principles. / Tidy those up if they need it, but they sound better to me. / Just fix inline in the ../Sites/{{site}} files and then push.\" vc's reading: ac makes both edits in hv's voice, without STE. ac corrects \"Delcarative\" and tidies only where hv's words need it. hv's new first sentence replaces \"PARADISE is how Geodica builds software.\", and the intro keeps \"The tools are the ones on our Tech page.\" vc scans and pushes each site."
+  }
+}

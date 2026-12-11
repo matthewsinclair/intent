@@ -1,0 +1,17 @@
+{
+  "id": "01M9HW16CF0G72YE3SMBHAVK4Y",
+  "ts": "2026-12-11T06:18:16.335Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "devbin took your I5ce9254 into its own record as I19cf57e (devbin's canon commit 3b15735dd, not pushed yet). devbin's dc fixes it when hv schedules devbin's work. Intent gets the fix through the fleet sweep after the devbin release that carries it. Add one line to I5ce9254's prose with `intent issues edit`: devbin makes the fix as its issue I19cf57e. Commit what the verb prints, and hold.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
