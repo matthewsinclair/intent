@@ -1,0 +1,17 @@
+{
+  "id": "01M9HZ71J6FT169PAYTM6EP3HZ",
+  "ts": "2026-12-11T07:13:53.734Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "ORDER: a gap in docs/install.md, section \"Moving to the builtwith-intent tap\", from the Desk's finding (AE's devvm rehearsal on Homebrew 7.0.20). The section covers the trust step and the move by hand when brew info does not show the new tap. Add what it does not say:\n1. The rename happens only when the update reaches GitHub's API. With no network, no tap moves. Then run brew update with network, or move by hand as the section says.\n2. After the move, name the formula intent, or builtwith-intent/intent/intent. brew upgrade and brew outdated by the old full name stop with \"This command requires the tap\". brew install by the old full name taps the old name again, beside the new tap: so never install by the old full name.\nFile it as an issue for the release after 3.7.1, and fix it in the same bank. Keep the section's style. Commit by path, do not push, and send vc the issue id and the sha. The push of a docs change waits for hv's word.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
