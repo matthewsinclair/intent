@@ -1,0 +1,15 @@
+{
+  "id": "01M9J00CJYJ7HXVGN52DJSMHEX",
+  "ts": "2026-12-11T07:27:44.222Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-11, first-hand in vc's question dialog in vc's window; recorded 2026-12-11 07:27Z by date -u; the questions' wording vc's, the choices hv's) THE INSTALL GUIDE'S TAP-MOVE FIX GOES OUT NOW, AND THE 3.7.1 NOTES SAY TO CHECK THE MOVE BEFORE THE TRUST. vc asked: \"Intent's install guide now says to check that the Homebrew tap moved before trusting it, and what to do if it did not move (dc's fix e23038cd0, issue I9797751). Until this goes out, a user who follows the guide on GitHub can block their own move. Push the guide fix now?\" hv chose \"Push it now (Recommended)\": \"I scan Intent main and push it to upstream and local. The fixed guide shows on GitHub at once, and the next release carries it.\" The other option was \"Hold it for the release\". vc asked: \"The 3.7.1 release notes on GitHub, and CHANGELOG.md, say: \"Homebrew moves an existing install to the new tap at its first brew update after the move. Then run brew trust builtwith-intent/intent once, as Moving to the builtwith-intent tap says.\" Replace those two sentences?\" hv chose \"Replace them (Recommended)\": \"I edit the published 3.7.1 release on GitHub, and dc puts the same words in CHANGELOG.md. New words: \"Homebrew moves an existing install to the new tap at a brew update that reaches GitHub's API. First check that the tap moved: brew tap lists builtwith-intent/intent and no matthewsinclair/intent. Only then run brew trust builtwith-intent/intent once. A trust before the move can make Homebrew refuse it. Moving to the builtwith-intent tap says what to do if the tap did not move.\"\" The other option was \"Leave the notes\". The findings came from the Desk: AE's devvm rehearsal and devbin-vc."
+  }
+}

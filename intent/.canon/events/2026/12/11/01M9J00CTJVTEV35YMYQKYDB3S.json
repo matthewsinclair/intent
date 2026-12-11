@@ -1,0 +1,17 @@
+{
+  "id": "01M9J00CTJVTEV35YMYQKYDB3S",
+  "ts": "2026-12-11T07:27:44.466Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "ORDER (hv decision 249): hv chose your words for the 3.7.1 notes. In CHANGELOG.md's 3.7.1 move entry (line 14), replace the two sentences \"Homebrew moves an existing install to the new tap at its first `brew update` after the move. Then run `brew trust builtwith-intent/intent` once, as [Moving to the builtwith-intent tap](docs/install.md#moving-to-the-builtwith-intent-tap) says.\" with your words, exactly as you sent them. Change nothing else. Commit by path under I9797751, do not push, and send vc the sha. vc edits the published release with the same words. Your extra paragraph in install.md stays.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

@@ -8683,6 +8683,13 @@
       "body": "AMENDS vc's order on docs/install.md (the tap-move gap), from devbin-vc's finding through the Desk. The section's steps run brew trust builtwith-intent/intent straight after brew update, with no check that the tap moved. If the update did not reach GitHub's API, that trust blocks every later automatic move: Homebrew 7.0.20 (tap.rb:598-620) refuses the redirect, with \"Refusing automatic redirect\", when the old tap is not tap-trusted and the new name has any trust entry. A formula trust from an install by full name does not make the old tap tap-trusted (trust.rb:201-210). Add these to the same issue and bank:\n3. Check that the tap moved before the trust: brew tap lists builtwith-intent/intent and no matthewsinclair/intent. Trust the new tap only then.\n4. If the tap did not move, run brew update again later, or with HOMEBREW_GITHUB_API_TOKEN set.\n5. On a machine that trusted the new tap before it moved: brew untrust builtwith-intent/intent, then brew update again.\nAlso read the 3.7.1 release notes' move entry, which says to run brew trust after the first brew update. Send vc the words you would put there. Do not edit the release: an edit to the published notes waits for hv's word.",
       "fyi": false,
       "recorded_at": "2026-12-11T07:15:57.201Z"
+    },
+    {
+      "id": "01M9J00CTJVTEV35YMYQKYDB3T",
+      "recipient": "dc",
+      "body": "ORDER (hv decision 249): hv chose your words for the 3.7.1 notes. In CHANGELOG.md's 3.7.1 move entry (line 14), replace the two sentences \"Homebrew moves an existing install to the new tap at its first `brew update` after the move. Then run `brew trust builtwith-intent/intent` once, as [Moving to the builtwith-intent tap](docs/install.md#moving-to-the-builtwith-intent-tap) says.\" with your words, exactly as you sent them. Change nothing else. Commit by path under I9797751, do not push, and send vc the sha. vc edits the published release with the same words. Your extra paragraph in install.md stays.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T07:27:44.466Z"
     }
   ],
   "handled": [
