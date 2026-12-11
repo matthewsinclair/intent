@@ -1,0 +1,15 @@
+{
+  "id": "01M9HRXTH7ENEXHRHHH6MPXXN7",
+  "ts": "2026-12-11T05:24:00.167Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-11, first-hand in vc's window, with two screenshots of http://intent.localhost:4040/projects, one at a desktop width and one at a narrow width; recorded 2026-12-11 05:23Z by date -u; hv's words verbatim in quotes, the rest vc's) hv's LOCAL TRY OF THE INTENT SITE'S PROJECTS PAGE PASSED. hv: \"LGTM, normal desktop and constrained width.\" hv started Laksa's dev server and opened ic's page at Sites/intent 39c1505, as hv directive 3 asks. By 2026-12-11 05:23Z, builtwith-intent/molt, homebrew-molt, devbin and homebrew-devbin were in the org (gh api), and each GitHub link on the page answered 200. So vc scans and pushes the page under hv decision 235, and ac changes the molt and devbin links on the Geodica and matthewsinclair sites."
+  }
+}

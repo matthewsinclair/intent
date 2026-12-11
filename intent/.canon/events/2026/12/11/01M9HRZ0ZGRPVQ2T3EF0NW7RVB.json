@@ -1,0 +1,16 @@
+{
+  "id": "01M9HRZ0ZGRPVQ2T3EF0NW7RVB",
+  "ts": "2026-12-11T05:24:39.536Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 82,
+    "text": "SITES (hv decisions 235 and 236): vc coordinates the content changes in Sites/intent, Sites/geodica and Sites/matthewsinclair. DONE and live: the intent.laksa.io fixes (Geodica 0128285, matthewsinclair d544613). PUSHED: ic's Projects page (Sites/intent 39c1505), after hv's local try. NOW: ac moves the molt and devbin links on Geodica /tech and matthewsinclair.com to the builtwith-intent org, and vc scans and pushes them. The 3.7.1 bounce steps in DOING 81 wait for hv's word."
+  }
+}

@@ -3823,9 +3823,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 82,
-      "text": "SITES (hv decision 235): vc coordinates the content changes in Sites/intent, Sites/geodica and Sites/matthewsinclair. NOW: vc scans and pushes ac's Geodica fix 0128285; ac moves the matthewsinclair site's intent.laksa.io links to builtwithintent.dev, and vc scans and pushes them. NEXT: molt-vc's new URLs come through the Desk; then ac changes the molt and devbin links, and ic finishes the Projects page. hv looks at the page on a local Laksa server, and vc pushes on hv's word. The 3.7.1 bounce steps in DOING 81 wait for hv's word.",
+      "text": "SITES (hv decisions 235 and 236): vc coordinates the content changes in Sites/intent, Sites/geodica and Sites/matthewsinclair. DONE and live: the intent.laksa.io fixes (Geodica 0128285, matthewsinclair d544613). PUSHED: ic's Projects page (Sites/intent 39c1505), after hv's local try. NOW: ac moves the molt and devbin links on Geodica /tech and matthewsinclair.com to the builtwith-intent org, and vc scans and pushes them. The 3.7.1 bounce steps in DOING 81 wait for hv's word.",
       "state": "live",
-      "recorded_at": "2026-12-11T04:43:47.333Z"
+      "recorded_at": "2026-12-11T04:43:47.333Z",
+      "edited_at": "2026-12-11T05:24:39.536Z"
     }
   ],
   "sent": [
@@ -8560,6 +8561,13 @@
       "body": "ORDER (hv decision 235): a new Projects page on builtwithintent.dev, in Sites/intent, that lists the projects in the builtwith-intent GitHub org.\n1. The look: like the In the open section of geodica.com/tech (Sites/geodica pages/tech.liquid.html, from line 122). Two columns. Each entry has the repo name as a link, its language, one line of description and its brew tap link. Use the Intent site's own design system.\n2. The entries: intent (Rust), molt (Shell) and devbin (Shell). hv: \"(molt, devbin, intent, and the brew repos, too)\". Each entry links its tap: homebrew-intent, homebrew-molt and homebrew-devbin. Take each description word for word from the /tech section. devvm is not public and is not listed. .github is the org's profile and is not listed.\n3. Put Projects in the site's header nav and in its footer, and check the header at a phone width (vc's fixes 8f4532b and 19060cc).\n4. The URLs: github.com/builtwith-intent/intent and homebrew-intent exist now. molt-vc sends the molt and devbin URLs through the Desk when the transfers are done, and vc sends them to you. Until then, write github.com/builtwith-intent/<repo>, and vc checks each URL before the push.\n5. Commit in Sites/intent and send vc the sha. Do not push. hv looks at the page on a local Laksa server first (hv directive 3), and vc pushes on hv's word.",
       "fyi": false,
       "recorded_at": "2026-12-11T04:43:47.127Z"
+    },
+    {
+      "id": "01M9HRZ0G06SFPZDBG4M0M1ZVP",
+      "recipient": "ac",
+      "body": "ORDER (hv decisions 235 and 236): the molt and devbin links move to the builtwith-intent org now. By gh api, builtwith-intent/molt, homebrew-molt, devbin and homebrew-devbin are in the org, and each answers 200.\n1. Sites/geodica pages/tech.liquid.html: the links to molt, homebrew-molt, devbin and homebrew-devbin (lines 145, 146, 149 and 150) go to github.com/builtwith-intent/<repo>. Change only those four links.\n2. Sites/matthewsinclair: pages/projects.liquid.html row 54 (the MOLT row's URL; its label github.com stays) and cvs/matthewsinclair/500-projects.md line 9 go to github.com/builtwith-intent/molt. In the same commit, fix the stale comment at pages/projects.liquid.html 153-165, which c5971ca made stale.\n3. posts/ stays as written.\n4. Make one commit in each repo and send vc each sha. Do not push: vc scans and pushes, on hv's word.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T05:24:39.040Z"
     }
   ],
   "handled": [
