@@ -1,0 +1,15 @@
+{
+  "id": "01M9HYPG62WYT2CRCPZKKQ8X2P",
+  "ts": "2026-12-11T07:04:51.650Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "(hv, 2026-12-11, first-hand in vc's window, then vc's question dialog; recorded 2026-12-11 07:04Z by date -u; hv's words verbatim in quotes) THE VENTURES AND PROJECTS LISTS FOR geodica.com, AS hv RULED ON vc's DRAFT LISTS. hv, in prose: \"Live: all good, except 8 should be in \"currently in development\" / In devel: yep, all good (+ buildwitharc moves here) / Projects: Yep, no links for the projects that are also ventures that are in stealth (ie Baize, builtwitharca, Ficton). Don't show private code repos at all here / OSS: Yep, except, I want all of the builtwith-intent/ public repos moved to its own section \"Agentic Engineering\" (motl, devbin, intent) / Private: not to be shown anywhere / Questions: / 1: Yes, see above. It's a venture and a project, but I want it its own section / 2: Ignore thses: Ctrl Alt Compete, The Institute for Nothing, Nether Zero (ØNTHR), Outback Tokyo. Move Trellis to be with Arca and Baize as 'coming soon'. Wrighter is part of Fictor. Don't mention this: Appendix3 anywhere as it is closed and the domain expires soon. / 3: Arca (builtwitharca.dev/) is in development with Baize, Ficton / 4: None, for now. Perhaps an \"Other projects: Gtools, Pipeliner, Orac, ... watch this space\" (no links, just the words). Or something like that.\" vc then asked: \"You said Intent is a venture and a project, and gets its own section. On /tech, that section is \"Agentic Engineering\", with Intent, Molt and Devbin. What does geodica.com's home page show for Intent?\" hv chose \"A card among the ventures\": \"Intent also gets a card with the live ventures on the home page, linking builtwithintent.dev. /tech keeps the Agentic Engineering section.\" The other options were \"Nothing: /tech only\" and \"Its own home page section\". vc's reading: the home page shows live Laksa, Prolix, Quantum Fax Machine, What Next?, Gyre & Gymble, Snorkeltoast, Conflab and Intent, then Webber, Arca, Baize, Ficton and Trellis as in development. /tech shows the code behind the ventures, the Agentic Engineering section, the other open-source projects and one line of other projects with no links. \"Anywhere\" for the closed company reads as the sites' copy. ac drafts both pages, and hv looks at them before they go out."
+  }
+}
