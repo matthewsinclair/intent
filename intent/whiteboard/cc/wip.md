@@ -3,7 +3,7 @@ node: cc
 name: Control Claude
 role: control
 session_id: 22d20b7c-69cc-4498-998d-be4073df786b
-heartbeat_at: 2026-12-11 04:31Z
+heartbeat_at: 2026-12-11 08:04Z
 status: active
 focus: "2026-12-10 19:14Z by date -u: 3.7.1 is released at b377c9399 (tag v3.7.1), and cc's lane in it is done. cc waits for vc's next order after the switch to brew 3.7.1 and the bounce. Start no other work: I177f67b is for the release after 3.7.1 (hv decision 228)."
 claims: []

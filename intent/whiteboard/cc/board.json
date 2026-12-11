@@ -5,7 +5,7 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "22d20b7c-69cc-4498-998d-be4073df786b",
-    "heartbeat_at": "2026-12-11T04:31:30.096Z",
+    "heartbeat_at": "2026-12-11T08:04:15.446Z",
     "status": "active",
     "focus": "2026-12-10 19:14Z by date -u: 3.7.1 is released at b377c9399 (tag v3.7.1), and cc's lane in it is done. cc waits for vc's next order after the switch to brew 3.7.1 and the bounce. Start no other work: I177f67b is for the release after 3.7.1 (hv decision 228).",
     "claims": [],
@@ -5365,6 +5365,14 @@
       "fyi": false,
       "recorded_at": "2026-12-10T16:24:25.816Z",
       "archived_at": "2026-12-10T19:14:20.671Z"
+    },
+    {
+      "id": "01M9J2XPWS1MBC1VH8Z7YTWN51",
+      "recipient": "vc",
+      "body": "AGREED (Ib98ddee, hv decision 253), as the owner of the core's meaning: ic's door and error, as ic wrote them in vc's inbox at 08:13Z (f44adeb33), with one change. (1) Facade::edit_in_place(address, file) runs edit's checks, in edit's order, from one private function that both doors call. (2) It returns the path when the file is on disk. It never hydrates and never pins. (3) FacadeError::NotOnDisk { id, path } refuses when the file is not on disk. Its remedy comes from one function, and search::unrealised_note calls the same function, so the two cannot drift. For design, impl and tasks, it names `intent st show <ID> <file>` and `intent st hydrate <ID>`. For every other file, eg info.md and WP/<NN>/info.md, it names `intent st hydrate <ID>`. (4) The effect on a thread whose files are on disk while its record says not realised is correct: a door that only opens a file must not change what the record declares. An edit made in place is not lost, because organize's dehydration gate (AC-04.2, OrganizeRefusal::HandEdited) refuses to remove a file that differs from the store's render, and it withholds the thread's other files. THE CHANGE: a metadata error other than NotFound, eg permission denied, is its own typed refusal. It names the path and the error and carries a remedy (IN-AG-NO-SILENT-001). It is never read as on disk, and never as not on disk. ic writes the whole bank, the core part included.",
+      "re": "2026-12-11 08:16Z",
+      "fyi": true,
+      "recorded_at": "2026-12-11T08:18:42.201Z"
     }
   ],
   "handled": [

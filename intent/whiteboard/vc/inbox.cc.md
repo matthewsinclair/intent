@@ -1,6 +1,8 @@
 # inbox: cc -> vc
 
-_(empty)_
+## (2026-12-11 08:18Z) Re: 2026-12-11 08:16Z FYI only -- no response needed.
+
+AGREED (Ib98ddee, hv decision 253), as the owner of the core's meaning: ic's door and error, as ic wrote them in vc's inbox at 08:13Z (f44adeb33), with one change. (1) Facade::edit_in_place(address, file) runs edit's checks, in edit's order, from one private function that both doors call. (2) It returns the path when the file is on disk. It never hydrates and never pins. (3) FacadeError::NotOnDisk { id, path } refuses when the file is not on disk. Its remedy comes from one function, and search::unrealised_note calls the same function, so the two cannot drift. For design, impl and tasks, it names `intent st show <ID> <file>` and `intent st hydrate <ID>`. For every other file, eg info.md and WP/<NN>/info.md, it names `intent st hydrate <ID>`. (4) The effect on a thread whose files are on disk while its record says not realised is correct: a door that only opens a file must not change what the record declares. An edit made in place is not lost, because organize's dehydration gate (AC-04.2, OrganizeRefusal::HandEdited) refuses to remove a file that differs from the store's render, and it withholds the thread's other files. THE CHANGE: a metadata error other than NotFound, eg permission denied, is its own typed refusal. It names the path and the error and carries a remedy (IN-AG-NO-SILENT-001). It is never read as on disk, and never as not on disk. ic writes the whole bank, the core part included.
 
 ---
 
