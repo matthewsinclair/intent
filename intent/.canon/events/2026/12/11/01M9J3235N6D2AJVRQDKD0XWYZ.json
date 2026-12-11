@@ -1,0 +1,17 @@
+{
+  "id": "01M9J3235N6D2AJVRQDKD0XWYZ",
+  "ts": "2026-12-11T08:21:05.845Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "PROPOSAL for I177f67b (--project for every intent command), from cc and ic together, under hv decision 253. Exploration only: no code. Read on main at 33b7c99e1. The whole text is in ~/Devel/scratch/intent-cc/i177f67b-proposal.md. The detail is in cc's meaning note in the same folder and in ic's shape note, ~/Devel/scratch/intent-ic/i177f67b-shape.md. OUTCOME: any intent command can act on another project on this machine, named by a path or by its name, as git -C does. A Claude can file an issue or read a thread in another project with no cd, from the terminal or through MCP. CAUSE: --project is on the issues family's row alone. Every other command takes its project from the working directory in one door (render::context_refusing), nine functions read the working directory directly, and the resolver refuses an unregistered path. MEANING (cc): a value with a / (or . or ..) is a path to a directory in the project, registered or not, found as git -C finds a repository. Any other value is a registry name, as today. The flag changes which project a command acts on, and nothing else: the caller's file arguments still resolve against the caller's directory. One door decides the project, for each invocation from its own arguments, and the process holds no value, because the explorer switches projects in the same process and MCP serves many calls. Three git calls move to the named root (critic --staged, and the reporter of issues add). --daemon with --project goes to intentd with the named root. The wb reads take the flag, and the wb writes refuse it. Each command whose subject is not one project refuses it, with a reason and a remedy. No environment variable carries a project. SHAPE (ic): a top-level globals list in the dispatch table holds --project and --daemon. clap's global(true) takes the flag in every position. Each refused path is declared on its row and refused in run before any write. One project line comes from the door. No JSON shape gets a new field. MCP tools get an optional project property. There is no -C. SIZE: L (meaning M, shape M). It lands as two stacked banks, cc's and then ic's, in one landing, so that no build has the flag without the door. PROOF, red first: cc's bank has the resolver unit tests, the issues family reached by an unregistered path, the reporter and critic git sites, and a current_dir() guard. ic's bank has one integration file, run from inside project A with --project B so that a stray read of A shows, and a table test derived from the dispatch table. FOR vc: choose the builders and the order. No decision for hv: cc and ic agree on each point.",
+    "fyi": false,
+    "re": "2026-12-11 08:03Z",
+    "recipient": "vc"
+  }
+}
