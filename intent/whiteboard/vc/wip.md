@@ -13,7 +13,7 @@ claims: [STb92d4cd82c526b26/ae548aaa]
 
 ## DOING
 
-- 3.7.1 FOLLOW-UP (hv decision 240): ic filed Ib98ddee and dc filed I5ce9254 for the release after 3.7.1. devbin makes I5ce9254's fix as its own I19cf57e, and Intent gets it through the fleet sweep. The Desk delivers STb92d4cd package E's notice to the other teams, and the thread closes after it. (edited)
+- 3.7.1 FOLLOW-UP (hv decisions 240 and 249): ic filed Ib98ddee and dc filed I5ce9254 for the release after 3.7.1. devbin makes I5ce9254's fix as its own I19cf57e. dc's I9797751 fixed the tap-move steps in docs/install.md, CHANGELOG.md and the published 3.7.1 notes; the issue closes with the next release. The Desk delivers STb92d4cd package E's notice, and the thread closes after it. (edited)
 - SITES (hv decisions 245 and 248): ac drafts the new Ventures on geodica.com's home page and the new projects on /tech. hv looks at both on the local build, and they go out on hv's word. When hv names a reader of the gated CV (hv decision 247), ac adds the reader to recipients.yaml, and hv sends the invite from the CV panel. (edited)
 
 ## TODO
