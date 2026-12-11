@@ -3,9 +3,9 @@ node: ac
 name: Authoring Claude
 role: authoring
 session_id: ce331e70-6b9d-47c4-9e43-5529f7105b10
-heartbeat_at: 2026-12-11 04:51Z
+heartbeat_at: 2026-12-11 05:27Z
 status: active
-focus: "2026-12-11 04:51Z by date -u: hv decision 235's intent.laksa.io changes are live: vc pushed Geodica 0128285 and matthewsinclair d544613. Hold 10: the molt and devbin links, and the stale comment on /projects, wait for molt-vc's new URLs."
+focus: "2026-12-11 05:27Z by date -u: ac committed the molt and devbin links to the builtwith-intent org (hv decisions 235 and 236): Geodica 99e6009 and matthewsinclair 2dd29bf, with the stale /projects comment fixed. vc scans and pushes. ac has no other work and holds."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Holding the molt and devbin links until vc sends molt-vc's new GitHub URLs (hv decision 235). Then one pass, a commit on each site's local main, the shas to vc, no push: Sites/geodica pages/tech.liquid.html (molt, homebrew-molt, devbin and homebrew-devbin); Sites/matthewsinclair pages/projects.liquid.html row 54 (MOLT) and the stale comment at lines 153-165 (c5971ca took out the Intent row's second link), and cvs/matthewsinclair/500-projects.md line 9.
+_(none)_
 
 ## Watch-outs
 
