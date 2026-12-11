@@ -3833,10 +3833,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 83,
-      "text": "SITES (hv decisions 237, 241 and 242): ac puts hv's two text fixes on the matthewsinclair TECH rail and the Geodica /tech/paradise intro, and vc pushes them without the /tech table. hv's local try of the PARADISE Stack table on Geodica's /tech (8cd5c55) is open, and it goes out on hv's word. ac's Bio backup goes when hv has seen the live CV.",
+      "text": "SITES (hv decisions 237 and 241): hv's local try of the PARADISE Stack table on Geodica's /tech (1cdb901) is open, and it goes out on hv's word. ac's Bio backup goes when hv has seen the live CV.",
       "state": "live",
       "recorded_at": "2026-12-11T06:10:17.720Z",
-      "edited_at": "2026-12-11T06:18:32.829Z"
+      "edited_at": "2026-12-11T06:27:34.660Z"
     }
   ],
   "sent": [

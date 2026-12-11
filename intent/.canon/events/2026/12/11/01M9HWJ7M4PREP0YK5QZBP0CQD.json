@@ -1,0 +1,16 @@
+{
+  "id": "01M9HWJ7M4PREP0YK5QZBP0CQD",
+  "ts": "2026-12-11T06:27:34.660Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 83,
+    "text": "SITES (hv decisions 237 and 241): hv's local try of the PARADISE Stack table on Geodica's /tech (1cdb901) is open, and it goes out on hv's word. ac's Bio backup goes when hv has seen the live CV."
+  }
+}
