@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- At the next fold, remove the scratch clone ~/Devel/scratch/intent-ic/builtwith-intent-dotgithub: vc pushed its be6a03c (hv decision 238).
 
 ## Holds
 

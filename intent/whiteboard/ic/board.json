@@ -4062,6 +4062,14 @@
       "state": "archived",
       "archived_at": "2026-12-11T05:25:49.051Z",
       "recorded_at": "2026-12-11T04:54:16.635Z"
+    },
+    {
+      "node": "ic",
+      "kind": "todo",
+      "seq": 108,
+      "text": "At the next fold, remove the scratch clone ~/Devel/scratch/intent-ic/builtwith-intent-dotgithub: vc pushed its be6a03c (hv decision 238).",
+      "state": "live",
+      "recorded_at": "2026-12-11T05:45:19.086Z"
     }
   ],
   "sent": [
