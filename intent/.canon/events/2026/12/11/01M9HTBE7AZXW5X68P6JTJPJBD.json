@@ -1,0 +1,17 @@
+{
+  "id": "01M9HTBE7AZXW5X68P6JTJPJBD",
+  "ts": "2026-12-11T05:48:54.890Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "fe0da6d7-6cca-425a-abca-b31e3c399be1",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "AMENDMENT to the order of hv decision 237, from hv first-hand in vc's window at 2026-12-11 05:48Z by date -u: drop the line 'What each part does'. hv: \"Drop that. It's gumpf. Rather \"The thoroughly modern tech stack for agentic engineering\"\". The muted line beside 'The PARADISE stack' is: The thoroughly modern tech stack for agentic engineering. Everything else in the order stands.",
+    "fyi": false,
+    "re": null,
+    "recipient": "ac"
+  }
+}

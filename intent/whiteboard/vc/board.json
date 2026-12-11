@@ -8583,6 +8583,13 @@
       "body": "ORDER (hv decision 238): add a projects link to the builtwith-intent org's profile page on GitHub.\n1. In builtwith-intent/.github, profile/README.md has the links line: builtwithintent.dev, source, docs, slack. Add 'projects', linked to https://builtwithintent.dev/projects, after 'source'. Change nothing else.\n2. Clone the repo into ~/Devel/scratch/intent-ic/ (hv directive 5). Do not write in ac's checkout under ~/Devel/scratch/intent-ac/. GitHub main is at dfaa786.\n3. Commit, and send vc the sha and the clone's path. Do not push: vc runs the name scan and pushes.",
       "fyi": false,
       "recorded_at": "2026-12-11T05:43:18.121Z"
+    },
+    {
+      "id": "01M9HTBE7AZXW5X68P6JTJPJBE",
+      "recipient": "ac",
+      "body": "AMENDMENT to the order of hv decision 237, from hv first-hand in vc's window at 2026-12-11 05:48Z by date -u: drop the line 'What each part does'. hv: \"Drop that. It's gumpf. Rather \"The thoroughly modern tech stack for agentic engineering\"\". The muted line beside 'The PARADISE stack' is: The thoroughly modern tech stack for agentic engineering. Everything else in the order stands.",
+      "fyi": false,
+      "recorded_at": "2026-12-11T05:48:54.890Z"
     }
   ],
   "handled": [
